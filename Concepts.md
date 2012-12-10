@@ -2,7 +2,6 @@
 
 <wiki:toc max_depth="4" />
 
-<BR><BR>
 # <u>Storage</u>
 
 It's the real physical database. It can be:
@@ -14,7 +13,6 @@ A Storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_
 
 http://www.orientechnologies.com/images/orientdb-storage.png
 
-<BR>
 # <u>Cluster</u>
 
 <wiki:comment>
