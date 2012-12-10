@@ -10,7 +10,7 @@
 1. Interested about the future of OrientDB ? Look at the [[Roadmap]]
 1. Need [NuvolaBase Professional Support](http://www.nuvolabase.com/site/professional.html)?
 1. Need a [course](http://www.nuvolabase.com/site/training.html)?
-1. Follow OrientDB at the next [[Events|Events]]!
+1. Follow OrientDB at the next [[Events]]!
 1. Meet the [[Team]] behind OrientDB
 
 ## Reference documentation
@@ -18,23 +18,23 @@
 - [[Architecture]]
 - [Main concepts](Concepts)
 - [URL](Concepts#Database_URL), [Record](Concepts#Record), [Document](Concepts#Document), [RecordID](Concepts#RecordID), [Class](Concepts#Class), [Relationships](Concepts#Relationships), [Database](Concepts#Database), [Storage](Concepts#Storage), [Cluster](Concepts#Cluster), [Data Segment](Concepts#Data_Segment)
-- [[Use Cases|Common use cases resolved]]
+- [Common use cases resolved](Use Cases)
 - **Hot Topics**
-- All the [[Types|Supported types]]
+- All the [Supported types](Types)
 - Object Oriented [[Inheritance]]
 - [[Functions]]
 - [[Security]] architecture
 - [[Indexes]] to speed up searches
 - [[Caching]] levels
-- [[Distributed Architecture|Distributed architecture]] clustering multiple OrientDB servers all together. Look also at the [[Distributed Routing|Routing]], [[Replication]] and [[Distributed Configuration|Distributed Database configuration]]
+- [[Distributed Architecture]] clustering multiple OrientDB servers all together. Look also at the [[Distributed Routing]], [[Replication]] and [[Distributed Configuration]]
 - [[Logging]] strategies
 - ACID [[Transactions]]
-- [[Binary Data|Binary data management (BLOB)]]
-- [[Programming Language Bindings|Drivers and Language Bindings (supported programming languages)]] - [[Plugins]]
-- [[Performance Tuning|Configuration and Performance tuning]], [[Profiler]]
+- [Binary Data](Binary data management (BLOB))
+- [Programming Language Bindings](Drivers and Language Bindings (supported programming languages)) - [[Plugins]]
+- [Configuration and Performance tuning](Performance Tuning), [[Profiler]]
 - [Import from RDBMS](ImportFromRDBMS), how to import Relational exports
 - [[Troubleshooting]]
-- [[Troubleshooting Java|Troubleshooting Java API]]
+- [Troubleshooting Java](Troubleshooting Java API)
 
 - API
 - [Java APIs](JavaAPI)
