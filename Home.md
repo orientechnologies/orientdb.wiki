@@ -3,7 +3,7 @@
 ## Are you new in OrientDB?
 
 1. What is OrientDB? Look at [[Presentations]] to know the main features
-1. [[Download]] and [[Installation|Install]] OrientDB
+1. [[Download]] and [Install](Installation) OrientDB
 1. Start using OrientDB from [[Tutorials]]
 1. Have question, troubles, problems? Jump to the [OrientDB User Group](http://groups.google.com/group/orient-database)
 1. [Who is using OrientDB in production?](Production_deployments)
@@ -16,7 +16,7 @@
 ## Reference documentation
 
 - [[Architecture]]
-- [[Concepts|Main concepts]]
+- [Main concepts](Concepts)
 - [URL](Concepts#Database_URL), [Record](Concepts#Record), [Document](Concepts#Document), [RecordID](Concepts#RecordID), [Class](Concepts#Class), [Relationships](Concepts#Relationships), [Database](Concepts#Database), [Storage](Concepts#Storage), [Cluster](Concepts#Cluster), [Data Segment](Concepts#Data_Segment)
 - [[Use Cases|Common use cases resolved]]
 - **Hot Topics**
