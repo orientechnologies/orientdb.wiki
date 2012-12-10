@@ -1,0 +1,75 @@
+# Problems and Troubleshooting on using Java API
+
+<wiki:toc max_depth="4" />
+
+## OConcurrentModificationException: Cannot update record #X:Y in storage 'Z' because the version is not the latest. Probably you are updating an old record or it has been modified by another user (db=vA your=vB)
+
+This exception happens because you're running in a Multi Version Control Check (MVCC) system and another thread/user has updated the record you're saving. To fix this problem you can:
+- if you're running in a multi-thread application and your JVM is the only client is writing to the database then disabling the Level1 cache could be enough: http://code.google.com/p/orient/wiki/Caching#Level_1
+- disable MVCC by setting the {db.mvcc} parameter to false: {{{java -Ddb.mvcc=false}}}
+- If you're using the GraphDB api look at: [concurrency](http://code.google.com/p/orient/wiki/GraphDatabaseRaw#ConcurrencyGraphDB)
+
+If you want to leave the MVCC and write code concurrency proof:
+    for( int retry = 0; retry < maxRetries; ++retry ) {
+      try{
+        // APPLY CHANGES
+        document.field( name, "Luca" );
+    
+        document.save();
+        break;
+      } catch( ONeedRetryException e ) {
+        // RELOAD IT TO GET LAST VERSION
+        document.reload();
+      }
+    }
+
+Where {{{maxRetries}}} is the maximum number of attempt of reloading.
+
+## Run in OSGi context
+
+(by Raman Gupta)
+OrientDB uses [ServiceRegistry](http://docs.oracle.com/javase/1.4.2/docs/api/javax/imageio/spi/ServiceRegistry.html) to load OIndexFactory and some OSGi container couldn't be happy with it.
+
+One solution is to set the TCCL so that the [ServiceRegistry](http://docs.oracle.com/javase/1.4.2/docs/api/javax/imageio/spi/ServiceRegistry.html) lookup works inside of osgi:
+    ODatabaseObjectTx db = null;
+    ClassLoader origClassLoader = Thread.currentThread().getContextClassLoader();
+    try {
+      ClassLoader orientClassLoader = OIndexes.class.getClassLoader();
+      Thread.currentThread().setContextClassLoader(orientClassLoader);
+      db = objectConnectionPool.acquire(dbUrl, username, password);
+    } finally {
+      Thread.currentThread().setContextClassLoader(origClassLoader);
+    }
+Because the [ServiceLoader](http://docs.oracle.com/javase/6/docs/api/java/util/ServiceLoader.html) uses the thread context classloader, you can configure it to use the classloader of the OrientDB bundle so that it finds the entries in META-INF/services.
+
+Another way is to embed the dependencies in configuration in the Maven pom.xml file under plugin(maven-bundle-plugin)/configuration/instructions:
+
+    <Embed-Dependency>
+      orientdb-client,
+      orient-commons,
+      orientdb-core,
+      orientdb-enterprise,
+      orientdb-object,
+      javassist
+    </Embed-Dependency>
+
+Including only the jars you need. Look at [Which library do I use?](JavaAPI#Which_library_do_I_use?)
+
+## Database instance has been released to the pool. Get another database instance from the pool with the right username and password
+
+This is a generic error telling that the database has been found closed while using it. 
+
+Check the stack trace to find the reason of it:
+
+## OLazyObjectIterator
+
+This is the case when you're working with [[Object Database|Object Database API]] and a field contains a collection or a map loaded in lazy. On iteration it needs an open database to fetch linked records.
+
+Solutions:
+- assure to leave the database open while browsing the field
+- or early load all the instances (just iterate the items)
+- define a fetch-plan to load the entire object tree in one shoot and then work offline. If you need to save the object back to the database then reopen the database and call {{{db.save( object )}}}.
+
+## Stack Overflow on saving objects
+
+This could be due to the high deep of the graph, usually when you create many records. To fix it save the records more often.
