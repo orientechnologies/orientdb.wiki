@@ -8,11 +8,11 @@ The Where condition is shared among many SQL commands.
 
 # Syntax
 
-{{{[<operator> <item>}}}
+`[<item>] <operator> <item>`
 
 # Items
 
-And {{{item}}} can be:
+And `item` can be:
 
 <table>
   <tr><td>*What*</td><td>*Description*</td><td>*Example*</td><td>*Available since*</td></tr>
