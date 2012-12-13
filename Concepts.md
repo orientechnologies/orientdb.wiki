@@ -210,7 +210,7 @@ The database must be opened as:
 
 OrientDB has its own [URL](http://en.wikipedia.org/wiki/Uniform_Resource_Locator) format:
 
-{{{<engine>:<db-name>}}}
+    <engine>:<db-name>
 
 Where:
 - **db-name** is the database name and depends on the engine used (see below)
