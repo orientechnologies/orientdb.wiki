@@ -4,7 +4,7 @@ The **SQL Insert** command creates a new record into the database. Records can b
 
 ## Syntax
 
-{{{INSERT INTO <Class>|cluster:<cluster>|index:<index> [<cluster>](cluster) [VALUES (<expression>[,]((<field>[,]*))*)]|[<field> = <expression>[,](SET)*]}}}
+    INSERT INTO <Class>|cluster:<cluster>|index:<index> [<cluster>](cluster) [VALUES (<expression>[,]((<field>[,]*))*)]|[<field> = <expression>[,](SET)*]
 
 ## Examples
 
