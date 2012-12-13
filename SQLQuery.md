@@ -4,7 +4,7 @@ Orient supports the SQL language to execute queries against the engine. Look at 
 
 # Syntax =
 
-{{{SELECT [FROM <Target> [LET <Assignment>*](<Projections>]) [<Condition>*](WHERE) [BY <Field>](GROUP) [BY <Fields>* [ASC|DESC](ORDER)*] [<SkipRecords>](SKIP) [<MaxRecords>](LIMIT)}}}
+    SELECT [FROM <Target> [LET <Assignment>*](<Projections>]) [<Condition>*](WHERE) [BY <Field>](GROUP) [BY <Fields>* [ASC|DESC](ORDER)*] [<SkipRecords>](SKIP) [<MaxRecords>](LIMIT)
 
 - **[Projections](#Projections)**, optionals, are what you want to extract from the query as result set. Look at [Projections](#Projections). Available since 0.9.25.
 - **Target** can be a class, a cluster, a single [RID](Concepts#RecordID) or a set of [RID](Concepts#RecordID)s. **Class** is the class name where to execute the query, while specyfing **cluster** with the 'cluster:' prefix is the cluster name where to execute the query. Use one or more [RID](Concepts#RecordID)s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
