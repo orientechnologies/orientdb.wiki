@@ -6,7 +6,7 @@ The **SQL Alter Class** command alters a class in the schema.
 
 ## Syntax
 
-{{{ALTER CLASS <class> <attribute-name> <attribute-value>}}}
+    ALTER CLASS <class> <attribute-name> <attribute-value>
 
 Where:
 - **class** is the class name to change
@@ -29,7 +29,7 @@ Change the name of the class 'Account':
 
 Change the oversize factor of the class 'Account':
 
-{{{ALTER CLASS Account OVERSIZE 2}}}
+    ALTER CLASS Account OVERSIZE 2
 
 Adds a cluster by name to a class (since v1.1.0):
     ALTER CLASS Account ADDCLUSTER account2
