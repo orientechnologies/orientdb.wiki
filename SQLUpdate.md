@@ -4,7 +4,9 @@ Update one or more records into the current database. Remember that Orient can w
 
 ## Syntax
 
-{{{UPDATE <class>|cluster:<cluster>> SET|INCREMENT [= <field-value>](<field-name>)[<field-name> = <field-value>](,)* [<conditions>](WHERE) [<max-records>](LIMIT)}}}
+```UPDATE <class>|cluster:<cluster>>
+SET|INCREMENT [= <field-value>](<field-name>)[<field-name> = <field-value>](,)* [<conditions>]
+(WHERE) [<max-records>](LIMIT)```
 
 Where:
 - **SET** updates the field
@@ -12,11 +14,13 @@ Where:
 
 For COLLECTIONS:
 
-{{{UPDATE <class>|cluster:<cluster>> [[<field-name> = <field-value>](ADD|REMOVE])[<field-name> = <field-value>](,)* [<conditions>](WHERE)}}}
+```UPDATE <class>|cluster:<cluster>> [[<field-name> = <field-value>]
+(ADD|REMOVE])[<field-name> = <field-value>](,)* [<conditions>](WHERE)```
 
 For MAPS:
 
-{{{UPDATE <class>|cluster:<cluster>> [[<field-name> = <map-key> [,<map-value>]](PUT|REMOVE])[<field-name> = <map-key> [,<map-value>]](,)* [<conditions>](WHERE)}}}
+```UPDATE <class>|cluster:<cluster>> [[<field-name> = <map-key> [,<map-value>]]
+(PUT|REMOVE])[<field-name> = <map-key> [,<map-value>]](,)* [<conditions>](WHERE)```
 
 Note that [RecordID](Concepts#RecordID) must be prefixed with '#'. Example: #12:3.
 
