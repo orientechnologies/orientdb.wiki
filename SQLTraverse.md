@@ -8,7 +8,7 @@ To know more look at [[Java Traverse|Java Traverse]] page.
 
 # Syntax
 
-{{{TRAVERSE [FROM <target> [LET <Assignment>*](<[class.]field>|*|any()|all()]) [<condition>*](WHILE)  [<max-records>](LIMIT)}}}
+    TRAVERSE [FROM <target> [LET <Assignment>*](<[class.]field>|*|any()|all()]) [<condition>*](WHILE)  [<max-records>](LIMIT)
 
 - **[fields](#Fields)** are the list of fields you want to traverse.
 - **[target](#Target)** can be a class, one or more clusters, a single [RID](Concepts#RecordID), a set of [RID](Concepts#RecordID)s or another command like another TRAVERSE (as recursion) or a [SELECT](SQLQuery)
