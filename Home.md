@@ -62,7 +62,7 @@
 - [HTTP RESTful API](OrientDB_REST)
 
 - Query languages:
-- [SQL](SQL)
+- [[SQL]]
 - [SQL expression syntax](SQLWhere) - [Operators](SQLWhere#Operators) - [Functions](SQLWhere#Functions)
 - [Select](SQLQuery) used as command and for queries
 - [Traverse](SQLTraverse) to cross records by relationships
