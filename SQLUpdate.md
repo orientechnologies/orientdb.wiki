@@ -47,7 +47,9 @@ To know more about conditions look at [WHERE conditions](SQLWhere).
 ### Example 7: Update an embedded document
 
 Update command can take a JSON as value to update:
+
     > update Account set address = { "street" : "Melrose Avenue", "city" : { "name" : "Beverly Hills" } }
+
 ### Example 8: update only the first 20 records that satisfy a condition
 
     > update Profile set nick = 'Luca' where nick is null limit 20
