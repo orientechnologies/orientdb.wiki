@@ -63,7 +63,7 @@
 
 - Query languages:
 - [SQL](SQL)
-- [SQL expression syntax](SQL Where) - [Operators](SQL Where#Operators) - [Functions](SQL Where#Functions)
+- [SQL expression syntax](SQL-Where) - [Operators](SQL-Where#Operators) - [Functions](SQL-Where#Functions)
 - [Select](SQLQuery) used as command and for queries
 - [Traverse](SQLTraverse) to cross records by relationships
 - [Insert](SQLInsert) to insert new records
