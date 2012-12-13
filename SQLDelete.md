@@ -4,7 +4,7 @@ The **SQL Delete** command deletes one or more records from the database. The se
 
 ## Syntax
 
-{{{DELETE FROM <Class>|cluster:<cluster>|index:<index> [<Condition>*](WHERE) [BY <Fields>* [ASC|DESC](ORDER)*] [<MaxRecords>](LIMIT)}}}
+    DELETE FROM <Class>|cluster:<cluster>|index:<index> [<Condition>*](WHERE) [BY <Fields>* [ASC|DESC](ORDER)*] [<MaxRecords>](LIMIT)
 
 
 The [WHERE](SQLWhere) clause is common to the other SQL commands.
@@ -13,7 +13,7 @@ The [WHERE](SQLWhere) clause is common to the other SQL commands.
 
 Delete all the records with surname equals to 'unknown' ignoring the case:
 
-{{{delete from Profile where surname.toLowerCase() = 'unknown' }}}
+    delete from Profile where surname.toLowerCase() = 'unknown'
 
 
 To know more about other SQL commands look at [SQL commands](SQL).
