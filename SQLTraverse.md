@@ -13,12 +13,12 @@ To know more look at [[Java Traverse|Java Traverse]] page.
 - **[fields](#Fields)** are the list of fields you want to traverse.
 - **[target](#Target)** can be a class, one or more clusters, a single [RID](Concepts#RecordID), a set of [RID](Concepts#RecordID)s or another command like another TRAVERSE (as recursion) or a [SELECT](SQLQuery)
 - **[LET](SQLQuery#LET_block)** is the part that bind context variables to be used in projections, conditions or sub-queries
-- **[while](SQLWhere)** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using {{{$depth < <x>}}} where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
+- **[while](SQLWhere)** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using `$depth < <x>` where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
 - **max-records** sets the maximum result the command can return
 
 ## Fields
 
-Are the list of fields you want to traverse. If {{{*}}}, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [[Inheritance|Polymorphism]] is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
+Are the list of fields you want to traverse. If `*`, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [[Inheritance|Polymorphism]] is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
 
 Field names are case-sensitive, classes not.
 
@@ -37,13 +37,13 @@ Traverse command uses the following variables in the context:
 - **$current**, current record iterated. To access to the upper level record in nested queries use $parent.$current
 - **$depth**, as the current depth of nesting
 - **$depth**, as the current depth of nesting
-- **$path**, as the string representation of the current path. Example {{{#6:0.in.#5:0#.out}}}. You can also display it with -> {{{select $path from (traverse ** from V)}}}
+- **$path**, as the string representation of the current path. Example `#6:0.in.#5:0#.out`. You can also display it with -> `select $path from (traverse ** from V)`
 - **$stack*, as the List of operation in the stack. Use it to access to the history of the traversal. It's a List<OTraverseAbstractProcess<?>> where process implementations are:
 - **OTraverseRecordSetProcess**, usually the first one it's the base target of traverse
 - **OTraverseRecordProcess**, represent a traversed record
 - **OTraverseFieldProcess**, represent a traversal through a record's field
 - **OTraverseMultiValueProcess**, use on fields that are multivalue: arrays, collections and maps
-- **$history**, as the set of all the records traversed as a {{{Set<ORID>}}}.
+- **$history**, as the set of all the records traversed as a `Set<ORID>`.
 
 # Examples
 
@@ -87,8 +87,8 @@ To return or use the current path in traversal refer to the **$path** variable:
 Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [[Graph Database|Graph Database]] model.
 
 Following this model all is based on the concepts of the Vertex (or Node) as the class "V" and the Edge (or Arc, Connection, Link, etc.) as the class "E". So if you want to traverse in a direction you have to use the class name when declare the traversing fields. Below the directions:
-- **OUTGOING**, use {{{V.out, E.in}}} because vertices are connected with the "out" field but the edge exits as "in" field.
-- **INCOMING**, use {{{V.in, E.out}}} because vertices are connected with the "in" field but the edge enters as "out" field.
+- **OUTGOING**, use `V.out, E.in` because vertices are connected with the "out" field but the edge exits as "in" field.
+- **INCOMING**, use `V.in, E.out` because vertices are connected with the "in" field but the edge enters as "out" field.
 
 Example of traversing all the outgoing vertices found starting from the vertex with id #10:3434:
     traverse V.out, E.in from #10:3434
