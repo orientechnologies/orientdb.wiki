@@ -2,13 +2,16 @@
 
 # Introduction
 
-OrientDB supports [[Transactions|transactions]]. Once a transaction is [[Console Command Begin|begun]] you can abort changes in transactions by using the **rollback** command.
+OrientDB supports [[transactions|Transactions]]. Once a transaction is [[begun|Console-Command-Begin]] you can abort changes in transactions by using the **rollback** command.
 # Syntax
 
+```java
     rollback
+```
 
 ## Example
 
+```java
     orientdb> begin
     Transaction 1 is running
     
@@ -35,3 +38,4 @@ OrientDB supports [[Transactions|transactions]]. Once a transaction is [[Console
     orientdb> select from account where name like 'tx%'
     
     0 item(s) found. Query executed in 0.037 sec(s).
+```

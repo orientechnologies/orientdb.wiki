@@ -7,7 +7,9 @@ The **Drop Cluster** command definitely deletes a cluster. This will delete the 
 
 ## Syntax
 
+```xml
     DROP CLUSTER <cluster-name>
+```
 
 Where:
 - **cluster-name** is the name of the cluster.
@@ -16,12 +18,14 @@ Where:
 
 Delete the current local database:
 
+```java
     DROP CLUSTER Person
+```
 
 deletes the cluster named 'Person' with all Person records.
 
-To create a new cluster use the [[Console Command Create Cluster|Create Cluster]] command.
+To create a new cluster use the [[Create Cluster|Console-Command-Create-Cluster]] command.
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

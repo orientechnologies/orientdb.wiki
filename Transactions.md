@@ -10,7 +10,7 @@ In some situations transactions can improve performance, typically in the client
 
 # Record IDs
 
-OrientDB uses temporary [RecordID](Concepts#RecordID)s with transaction as scope that will be transformed to finals once the transactions is successfully committed to the database. This avoid to ask for a free slot every time a client creates a record.
+OrientDB uses temporary [[RecordID|Concepts#recordid]]s with transaction as scope that will be transformed to finals once the transactions is successfully committed to the database. This avoid to ask for a free slot every time a client creates a record.
 
 # Fail-over
 
@@ -33,12 +33,13 @@ At start-up the OrientDB Engine checks to if it is restarting from a crash. In t
 
 Default mode. Each operation is executed instantly.
 
-Calls to {{{begin()}}},  {{{commit()}}} and  {{{rollback()}}} have no effect.
+Calls to <code>begin()</code>,  <code>commit()</code> and  <code>rollback()</code> have no effect.
 
 ## Optimistic Transaction
 
 This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it.
 
+```java
     db.open("remote:localhost:7777/petshop");
     
     try{
@@ -52,13 +53,14 @@ This mode uses the well known [Multi Version Control System (MVCC)](http://en.wi
     } finally{
       db.close();
     }
+```
 
-In Optimistic transaction new records take temporary [RecordID](Concepts#RecordID)s to avoid to ask to the server a new [RecordID](Concepts#RecordID) every time. Temporary [RecordID](Concepts#RecordID)s have Cluster Id -1 and Cluster Position < -1. When a new transaction begun the counter is reset to -1:-2. So if you create 3 new records you'll have:
+In Optimistic transaction new records take temporary [[RecordID|Concepts#recordid]]s to avoid to ask to the server a new [[RecordID|Concepts#recordid]] every time. Temporary [[RecordID|Concepts#recordid]]s have Cluster Id -1 and Cluster Position < -1. When a new transaction begun the counter is reset to -1:-2. So if you create 3 new records you'll have:
 - -1:-2
 - -1:-3
 - -1:-4
 
-At commit time these record temporary [RecordID](Concepts#RecordID)s will be converted in the final ones.
+At commit time these record temporary [[RecordID|Concepts#recordid]]s will be converted in the final ones.
 
 ## Pessimistic Transaction
 
@@ -71,21 +73,29 @@ By default OrientDB, uses the Operating System's capabilities to speed up access
 If you have a reliable IO system such as RAID hardware device this is not a problem. But if you run OrientDB on top of non-reliable HW (no RAID controller) or you want to reduce at the minimum database integrity problems on improvise crash of the Server machine then enable a synch for each transaction log operation.
 
 Via JVM configuration:
+```java
     java ... -Dtx.log.synch=true ...
+```
 
 or via API:
+```java
     OGlobalConfiguration.TX_LOG_SYNCH.setValue(true);
+```
 
 You can also execute a synch against every single database file once transaction commit is completed.
 
 Via JVM configuration:
+```java
     java ... -Dtx.commit.synch=true ...
+```
 or via API:
+```java
     OGlobalConfiguration.TX_COMMIT_SYNCH.setValue(true);
+```
 
 # Tuning
 
-For further information look at [Transaction tuning](PerformanceTuning#Wise_use_of_transactions) to know more.
+For further information look at [[Transaction tuning|Performance-Tuning#wise_use_of_transactions]] to know more.
 
 # Distributed environment
 

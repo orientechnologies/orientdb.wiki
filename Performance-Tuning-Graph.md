@@ -2,11 +2,11 @@
 
 <wiki:toc max_depth="4" />
 
-This guide is specific for the Graph Database. Please be sure to read the generic guide to the [[Performance Tuning|Performance Tuning]].
+This guide is specific for the Graph Database. Please be sure to read the generic guide to the [[Performance Tuning|Performance-Tuning]].
 
 # Massive Insertion
 
-See [Generic improvement on massive insertion](PerformanceTuning#Massive_Insertion).
+See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]].
 
 ## Reduce vertex objects
 
@@ -15,6 +15,7 @@ You can avoid the creation of a new ODocument for each new vertex by reusing it 
 *NOTE: This trick works ONLY IN NON-TRANSACTIONAL contexts, because during transactions the documents could be kept in memory until commit.*
 
 Example:
+```java
     db.declareIntent( new OIntentMassiveInsert() );
     
     ODocument doc = db.createVertex("myVertex");
@@ -27,8 +28,11 @@ Example:
     }
     
     db.declareIntent( null );
+```
 
 ## Cache management
 
-Graph Database, by default, caches the most used elements. For massive insertion is strongly suggested to disable cache to avoid to keep all the element in memory. [Massive Insert Intent](PerformanceTuning#Use_the_Massive_Insert_intent) automatically sets it to false.
+Graph Database, by default, caches the most used elements. For massive insertion is strongly suggested to disable cache to avoid to keep all the element in memory. [[Massive Insert Intent|Performance-Tuning#use_the_massive_insert_intent]] automatically sets it to false.
+```java
     graph.setRetainObjects(false);
+```

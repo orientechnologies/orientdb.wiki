@@ -6,7 +6,9 @@ Reloads a record by its record-id from the current database ignoring the cache. 
 
 ## Syntax
 
-{{{reload record <record-id>}}}
+```
+reload record <record-id>
+```
 
 Where:
 
@@ -14,6 +16,7 @@ Where:
 
 ## Example
 
+```java
     > reload record 5:5
     
     --------------------------------------------------
@@ -25,6 +28,7 @@ Where:
                  surname : Obama               
                     city : null                
     --------------------------------------------------
+```
 
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

@@ -20,12 +20,15 @@ http://stackoverflow.com/questions/3856536/how-to-pass-a-string-scala-vararg-to-
 You can only use java collections when define pojos. If you use scala collections, they can be persisted, but can't be queried.
 
 This's not a problem, if you imported:
+```java
     import scala.collection.JavaConverters._
     import scala.collection.JavaConversions._
+```
 You don't need to convert Java and Scala collections manually (even don't need to invoke `.asJava` or `.asScala`) You can treat these java collections as scala's.
 
 ## models.scala
 
+```java
     package models
     
     import javax.persistence.{Version, Id}
@@ -54,8 +57,10 @@ You don't need to convert Java and Scala collections manually (even don't need t
     
     	override def toString = "Question: " + this.id + ", title: " + this.title + ", belongs: " + user.name
     }
+```
 ## test.scala
 
+```java
     package models
     
     import com.orientechnologies.orient.core.id.ORecordId
@@ -68,7 +73,7 @@ You don't need to convert Java and Scala collections manually (even don't need t
     	implicit def dbWrapper(db: ODatabaseObjectTx) = new {
     		def queryBySql[T](sql: String, params: AnyRef*): List[T] = {
     			val params4java = params.toArray
-    			val results: java.util.List[T] = db.query(new OSQLSynchQuery[T](sql), params4java: _*)
+    			val results: java.util.List[T] = db.query(new OSQLSynchQuery[[T|SQL]], params4java: _*)
     			results.asScala.toList
     		}
     	}
@@ -151,3 +156,4 @@ You don't need to convert Java and Scala collections manually (even don't need t
     		db.close()
     	}
     }
+```

@@ -7,9 +7,11 @@ OrientDB natively handles binary data, namely BLOB. However there are some consi
 
 Sometimes it's better to store binary records in a different path then default database directory to benefit of faster HD (like a SSD) or just to go in parallel if the OS and HW configuration allow this.
 
-In this case create a new [data-segment](Concepts#Data_Segment) and [cluster](Concepts#Cluster) in a different path (available since v1.0):
+In this case create a new [[data-segment|Concepts#data_segment]] and [[cluster|Concepts#cluster]] in a different path (available since v1.0):
+```java
     db.addDataSegment("binary", "/mnt/ssd");
     db.addCluster("physical", "binary", "/mnt/ssd", "binary" );
+```
 
 All the records in cluster "binary" will reside in files created under the directory "/mnt/ssd".
 
@@ -20,9 +22,11 @@ All the records in cluster "binary" will reside in files created under the direc
 This is the simpler way to handle binary data: store them to the file system and just keep the path to retrieve them.
 
 Example:
+```java
     ODocument doc = new ODocument(db);
     doc.field("binary", "/usr/local/orientdb/binary/test.pdf");
     doc.save();
+```
 
 Pros:
 - Easy to write
@@ -33,9 +37,11 @@ Cons:
 ## Store it as Document's field
 
 ODocument class is able to manage binary data in form of {{{byte[(byte array). Example:
+```java
     ODocument doc = new ODocument(db);
     doc.field("binary", "Binary data".getBytes());
     doc.save();
+```
 
 This is the easiest way to keep the binary data inside the database, but it's not really efficient on large BLOB because the binary content is serialized in Base64. This means a waste of space (33% more) and a run-time cost in marshalling/unmarshalling.
 
@@ -50,8 +56,10 @@ Cons:
 The ORecordBytes class is a record implementation able to store binary content without conversions (see above). This is the faster way to handle binary data with OrientDB but needs a separate record to handle it.
 
 Example:
+```java
     ORecordBytes record = new ORecordBytes(db, "Binary data".getBytes());
     record.save();
+```
 
 Since this is a separate record, the best way to reference it is to link it to a Document record. Example:
 533cfa8bbbc04f9d46a381af8632dd06
@@ -71,13 +79,14 @@ Cons:
 
 OrientDB can store up to 2Gb as record content. But there are other limitations on network buffers and file sizes you should tune to reach the 2GB barrier.
 
-However managing big chunks of binary data means having big {{{byte[](]}}})}}}  structures in RAM and this could cause a Out Of Memory of the JVM. Many users reported that splitting the binary data in chunks it's the best solution.
+However managing big chunks of binary data means having big <code>byte[](]</code>)}}}  structures in RAM and this could cause a Out Of Memory of the JVM. Many users reported that splitting the binary data in chunks it's the best solution.
 
 Continuing from the last example we could handle not a single reference against one ORecordBytes record but multiple references. A One-To-Many relationship. For this purpose the LINKLIST type fits perfect because maintains the order.
 
-To avoid OrientDB caches in memory large records use the massive insert intent and keep in the collection the [RID](Concepts#RID), not the entire records.
+To avoid OrientDB caches in memory large records use the massive insert intent and keep in the collection the [[RID|Concepts#rid]], not the entire records.
 
 Example to store in OrientDB the file content:
+```java
     database.declareIntent( new OIntentMassiveInsert() );
     
     List<ORID> chunks = new ArrayList<ORID>();
@@ -101,14 +110,17 @@ Example to store in OrientDB the file content:
     database.save( record );
     
     database.declareIntent( null );
+```
 
 Example to read back the file content:
+```java
     record.setLazyLoad(false);
     for (OIdentifiable id : (List<OIdentifiable>) record.field("data")) {
       ORecordBytes chunk = (ORecordBytes) id.getRecord();
       chunk.toOutputStream(out);
       chunk.unload();
     }
+```
 
 Pros:
 - Fastest and compact solution

@@ -6,10 +6,13 @@ Execute the query against the database using the SQL language.
 
 ## Syntax
 
-{{{select <conditions>}}}
+```
+select <conditions>
+```
 
 ## Example
 
+```java
     > select from person
     
     ---+--------+--------------------+--------------------+--------------------+--------------------+--------------------
@@ -24,7 +27,8 @@ Execute the query against the database using the SQL language.
       6|     5:6|5:4                 |null                |Natasha             |Obama               |null
     ---+--------+--------------------+--------------------+--------------------+--------------------+--------------------
     7 item(s) found. Query executed in 0.025 sec(s).
+```
 
-To know more about the SQL syntax used in Orient take a look to: [SQL Query](SQLQuery).
+To know more about the SQL syntax used in Orient take a look to: [[SQL Query|SQL-Query]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

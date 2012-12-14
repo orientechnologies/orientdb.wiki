@@ -6,14 +6,16 @@ Indexes can be:
 
 - **UNIQUE**, doesn't allow duplicated
 - **NOTUNIQUE**, allows duplicates
-- **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator [CONTAINSTEXT](SQLWhere#Operators)
+- **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator [[CONTAINSTEXT|SQL-Where#operators]]
 
 ## Syntax
 
+```xml
     CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
+```
 Where:
 
-- **name** logical name of index. Can be **{{{<class>.<property>}}}** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
+- **name** logical name of index. Can be **<code><class>.<property></code>** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
 - **class-name** name of class that automatic index created for. Class with such name must already exist in database
 - **prop-names** comma-separated list of properties that this automatic index is created for. Property with such name must already exist in schema. If property belongs to one of the Map types (LINKMAP, EMBEDDEDMAP) you can specify will be keys or values used for index generation. Use "by key" or "by value" expressions for that, if nothing will be specified keys will be used during index creation.
 - **type**, between 'unique', 'notunique' and 'fulltext'
@@ -26,23 +28,31 @@ List of key types can be used for creation manual composite indexes, but such in
 ## Examples
 
 Examples of non-automatic index to store dates manually:
+```java
     CREATE INDEX mostRecentRecords unique date
+```
 
 Examples of automatic index bound to the property "id" of class "User":
+```java
     CREATE PROPERTY User.id BINARY
     CREATE INDEX User.id UNIQUE
+```
 
 Examples of index for "thumbs" property of class "Movie".   
+```java
     CREATE INDEX thumbsAuthor ON Movie (thumbs) unique;
     CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique; 
     CREATE INDEX thumbsValue ON Movie (thumbs by value) unique; 
+```
 
 Composite index example:
+```java
     CREATE PROPERTY Book.author STRING
     CREATE PROPERTY Book.title STRING
     CREATE PROPERTY Book.publicationYears EMBEDDEDLIST INTEGER
     CREATE INDEX books ON Book (author, title, publicationYears) UNIQUE
+```
 
-For complete index guide look at [[Indexes|Index guide]].
+For complete index guide look at [[Index guide|Indexes]].
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].

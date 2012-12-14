@@ -8,9 +8,11 @@ OrientDB has en embedded profiler that collects all the metrics about the engine
 
 When you incur in problems, the best way to produce information about OrientDB is activating a regular dump of the profiler. Set this configuration variable at start:
 
+```java
     java ... -Dprofiler.autoDump.reset=true -Dprofiler.autoDump.interval=60 -Dprofiler.enabled=true ...
+```
 
-This will dump the profiler in the console every 60 seconds and resets the metrics after the dump. For more information about settings look at [Parameters](PerformanceTuning#Parameters).
+This will dump the profiler in the console every 60 seconds and resets the metrics after the dump. For more information about settings look at [[Parameters|Performance-Tuning#parameters]].
 
 # Metric type
 
@@ -36,18 +38,19 @@ A hook value is not collected in central way, but it's gathered at runtime by ca
 
 Follows the main categories of metrics:
 
-- **{{{db.<db-name>}}}**: database related metrics
-- **{{{db.<db-name>.cache}}}**: metrics about db's caching
-- **{{{db.<db-name>.index}}}**: metrics about db's indexes
-- **{{{system}}}**: system metrics like CPU, memory, OS, etc.
-- **{{{system.disk}}}**: File system metrics
-- **{{{process}}}**: not strictly related to database but to the process (JVM) that is running OrientDB as client, server or embedded
-- **{{{process.network}}}**: network metrics
-- **{{{process.runtime}}}**: process's runtime information like memory used, etc
-- **{{{server}}}**: server related metrics
+- **<code>db.<db-name></code>**: database related metrics
+- **<code>db.<db-name>.cache</code>**: metrics about db's caching
+- **<code>db.<db-name>.index</code>**: metrics about db's indexes
+- **<code>system</code>**: system metrics like CPU, memory, OS, etc.
+- **<code>system.disk</code>**: File system metrics
+- **<code>process</code>**: not strictly related to database but to the process (JVM) that is running OrientDB as client, server or embedded
+- **<code>process.network</code>**: network metrics
+- **<code>process.runtime</code>**: process's runtime information like memory used, etc
+- **<code>server</code>**: server related metrics
 
 Example of profiler values extracted from the server after test suite is run (http://localhost:2480/profiler/realtime):
 
+```java
     {
         "realtime": {
             "from": 1344531312356,
@@ -1746,3 +1749,4 @@ Example of profiler values extracted from the server after test suite is run (ht
             }
         }
     }
+```

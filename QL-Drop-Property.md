@@ -6,7 +6,9 @@ The **SQL Drop Property** command removes a property from the schema. This doesn
 
 ## Syntax
 
+```xml
     DROP PROPERTY <class>.<property>
+```
 
 Where:
 - **class** is the class of the schema
@@ -16,10 +18,12 @@ Where:
 
 Remove the property 'name' in class 'User':
 
+```java
     DROP PROPERTY user.name
+```
 
 To create a new property use the [Create Property](SQLCreateProperty) command.
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

@@ -3,6 +3,7 @@
 Starting from release 0.9.20, OrientDB supports fetching strategies by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records.
 
 Example:
+```java
     Invoice
      3:100 
        |
@@ -16,6 +17,7 @@ Example:
        | orders
        +--------->* [OrderItem OrderItem OrderItem]
                     [  8:12      8:19      8:23   ]
+```
 
 By default OrientDB loads all the linked records in lazy way. So in this example the linked "customer", "city" and "orders" fields are not loaded until are traversed. If you need the entire tree it could be slow the lazy loading of every single linked records. In this case it would need 7 different loads. If the database is open on a remote server they are 7 different network calls.
 
@@ -35,18 +37,20 @@ The fetch plan comes in form of a String and can be used at run-time on:
 
 The syntax is:
 
-{{{<fieldPath>:<depth-level>*}}}
+```
+<fieldPath>:<depth-level>*
+```
 
 Where:
-- **fieldPath**, is the field name path, expected in dot dotation, starting from the root record or the wildcard {{{*}}} for "any" field
+- **fieldPath**, is the field name path, expected in dot dotation, starting from the root record or the wildcard <code>*</code> for "any" field
 - **depth-level**, is the deep level requested. 0 = Load only current record, 1-N = load only the first-Nth connected record. -1 = unlimited
 
 To express multiple rules separate them by spaces.
 
 Examples with the record tree above:
-- {{{"**:-1"}}}: fetches the entire tree recursively
-- {{{"**:-1 orders:0"}}}: fetches all the records recursevly but the "orders" field in root class. Note that in "orders" field will be loaded only its direct content (only records 8:12,8:19,8:23, none of other records inside them will be loaded).
-- {{{"*:0 address.city.country:0"}}}: fetches only not-document fields in the root class and address.city.country field  (records 10:1,11:2,12:3).
+- <code>"**:-1"</code>: fetches the entire tree recursively
+- <code>"**:-1 orders:0"</code>: fetches all the records recursevly but the "orders" field in root class. Note that in "orders" field will be loaded only its direct content (only records 8:12,8:19,8:23, none of other records inside them will be loaded).
+- <code>"*:0 address.city.country:0"</code>: fetches only not-document fields in the root class and address.city.country field  (records 10:1,11:2,12:3).
 
 ## Circular dependencies
 
@@ -56,13 +60,17 @@ OrientDB handles circular dependencies avoid any loop while fetches linked recor
 
 ### Execute a query with a custom fetch plan
 
+```xml
     List<ODocument> resultset = database.query(new OSQLSynchQuery<ODocument>("select * from Profile").setFetchPlan("*:-1"));
+```
 
 ### Browse objects using a custom fetch plan
 
+```java
     for (Account a : database.browseClass(Account.class).setFetchPlan("*:0 addresses:-1")) {
       System.out.println( a.getName() );
     }
+```
 **Important:** fetching Object will mean their presence inside your domain entities. So if you load an object using fetchplan **:0 all LINK** type references won't be loaded.
 
 
@@ -74,16 +82,18 @@ OrientDB handles circular dependencies avoid any loop while fetches linked recor
 
 The syntax is:
 
-{{{<[<class>.]field>:<depth-level>*}}}
+```
+<[<class>.]field>:<depth-level>*
+```
 
 Where:
-- **class**, optional, is the class that owns the {{{field}}}. If not specified, then all the fields called as {{{field}}} of any class traversed will be subject to the rule. **class** follows the object oriented inheritance, so if your class extends other classes (or implements interfaces) the rules are applyied recursively traversing the object inheritance
-- **field**, is the field name or the wildcard {{{*}}} for "any" field
+- **class**, optional, is the class that owns the <code>field</code>. If not specified, then all the fields called as <code>field</code> of any class traversed will be subject to the rule. **class** follows the object oriented inheritance, so if your class extends other classes (or implements interfaces) the rules are applyied recursively traversing the object inheritance
+- **field**, is the field name or the wildcard <code>*</code> for "any" field
 - **depth-level**, is the deep level requested. 0 = no load (therefore lazy-loading), 1-N = load only the first connected record. -1 = unlimited
 
 To express multiple rules separate them by spaces.
 
 Examples with the record tree above:
-- {{{"**:-1"}}}: fetches the entire tree recursively
-- {{{"**:-1 orders:0"}}}: fetches all the records but the "orders". Note that "orders" has no the prefix of the class, so any field named "orders" will be not loaded
-- {{{"*:-1 City.country:0"}}}: fetches all the records but the country field of City class
+- <code>"**:-1"</code>: fetches the entire tree recursively
+- <code>"**:-1 orders:0"</code>: fetches all the records but the "orders". Note that "orders" has no the prefix of the class, so any field named "orders" will be not loaded
+- <code>"*:-1 City.country:0"</code>: fetches all the records but the country field of City class

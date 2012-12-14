@@ -4,7 +4,9 @@ The **SQL Alter Database** command update database settings.
 
 ## Syntax
 
-{{{ALTER DATABASE <attribute-name> <attribute-value>}}}
+```
+ALTER DATABASE <attribute-name> <attribute-value>
+```
 
 Where:
 - **attribute-name** between those supported:
@@ -18,6 +20,8 @@ Where:
 
 ### Change the database type to "graph"
 
+```java
     ALTER DATABASE TYPE graph
+```
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].

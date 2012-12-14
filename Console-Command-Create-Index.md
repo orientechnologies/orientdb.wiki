@@ -7,14 +7,16 @@ The **SQL Create Index** command creates an index on a property defined in the s
 Indexes can be:
 - **unique**, doesn't allow duplicated
 - **not unique**, allows duplicates
-- **full-text**, by indexing any single word of the text. It's used in query with the operator [CONTAINSTEXT](SQLWhere#Operators)
+- **full-text**, by indexing any single word of the text. It's used in query with the operator [[CONTAINSTEXT|SQL-Where#operators]]
 
 ## Syntax
 
+```xml
     CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
+```
 Where:
 
-- **name** logical name of index. Can be **{{{<class>.<property>}}}** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
+- **name** logical name of index. Can be **<code><class>.<property></code>** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
 - **class-name** name of class that automatic index created for. Class with such name must already exist in database
 - **prop-names** comma-separated list of properties that this automatic index is created for. Property with such name must already exist in schema
 - **type**, between 'unique', 'notunique' and 'fulltext'
@@ -22,12 +24,14 @@ Where:
 
 ## Examples
 
+```java
     CREATE INDEX users.Id unique
+```
 
 For more information look at [Create index command](SQLCreateIndex).
 
-For complete index guide look at [[Indexes|Index guide]].
+For complete index guide look at [[Index guide|Indexes]].
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

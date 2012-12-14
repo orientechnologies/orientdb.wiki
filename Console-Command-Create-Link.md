@@ -6,10 +6,13 @@ The **Create Link** command creates links between two or more records of type Do
 
 Consider this example where the class "Post" has a relationship 1-N to "Comment":
 
+```java
     Post 1 ---> * Comment
+```
 
 In a Relational database you'll have something like that:
 
+```java
     Table Post
     +----+----------------+
     | Id | Title          |
@@ -28,6 +31,7 @@ In a Relational database you'll have something like that:
     | 41 |   20   | First again  |
     | 82 |   20   | Second Again |
     +----+--------+--------------+
+```
 
 Using OrientDB, instead, you have direct relationship as in your object model. So the navigation is from *Post* to *Comment* and not viceversa as for Relational model. For this reason you need to create a link as **INVERSE**.
 
@@ -46,4 +50,4 @@ CREATE LINK comments FROM comments.!PostId To posts.Id INVERSE
 
 To know more about other SQL commands look at [SQL SQL commands](INVERSE]}}}).
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

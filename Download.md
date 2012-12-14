@@ -2,7 +2,7 @@
 
 # Instructions for the impatient people
 
-Download an **[Official release](http://code.google.com/p/orient/downloads/list)** or get single binaries as jars form the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.3.0-SNAPSHOT/)**? Once you've download OrientDB follow the **[[Installation|Installation instructions]]**.
+Download an **[Official release](http://code.google.com/p/orient/downloads/list)** or get single binaries as jars form the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.3.0-SNAPSHOT/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
 
 <wiki:toc max_depth="4" />
 
@@ -26,14 +26,14 @@ Once used you can tell us your story to be published between the [Production dep
 
 OrientDB comes with 2 distributions:
 - OrientDB, the main distribution
-- OrientDB **[[Graph Ed Tutorial|Graph Edition]]**
+- OrientDB **[[Graph Edition|Graph-Ed-Tutorial]]**
 
-The **[[Graph Ed Tutorial|Graph Edition]]** is the same of OrientDB main package with something more:
-- [[Graph Database Tinkerpop|TinkerPop Blueprints]] API/Driver
-- [[Gremlin|TinkerPop GREMLIN]] language
+The **[[Graph Edition|Graph-Ed-Tutorial]]** is the same of OrientDB main package with something more:
+- [[TinkerPop Blueprints|Graph-Database-Tinkerpop]] API/Driver
+- [[TinkerPop GREMLIN|Gremlin]] language
 - 'tinkerpop' example database instead of 'demo' database of default distribution
 
-If you have planned to use the [TinkerPop stack](http://www.tinkerpop.com) download the **[[Graph Ed Tutorial|Graph Edition]]**, otherwise the base distribution is enough. Consider that you can start with the base distribution and then switch to the **[[Graph Ed Tutorial|Graph Edition]]**.
+If you have planned to use the [TinkerPop stack](http://www.tinkerpop.com) download the **[[Graph Edition|Graph-Ed-Tutorial]]**, otherwise the base distribution is enough. Consider that you can start with the base distribution and then switch to the **[[Graph Edition|Graph-Ed-Tutorial]]**.
 
 # Version numbers
 
@@ -71,6 +71,7 @@ Add this snippet in your pom.xml file:
 
 ## Add "bundle" artifact type to the list of Maven types
 
+```xml
     <build>
       <plugins>
         <plugin>
@@ -81,6 +82,7 @@ Add this snippet in your pom.xml file:
         </plugin>
       </plugins>
     </build>
+```
 
 ## Maven repository for stables
 
@@ -88,6 +90,7 @@ Starting from 1.0rc9 the repository is the official Sonatype Maven repository, s
 
 # Last stable
 
+```xml
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
@@ -120,9 +123,11 @@ Starting from 1.0rc9 the repository is the official Sonatype Maven repository, s
         <enabled>true</enabled>
       </snapshots>
     </repository>
+```
 # Last snapshot (compiles and pass all the test cases)
 
 Snapshots are hosted on official Maven Sonatype.org repository.
+```xml
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
@@ -159,3 +164,4 @@ Snapshots are hosted on official Maven Sonatype.org repository.
       <name>Sonatype Nexus Snapshots</name>
       <url>https://oss.sonatype.org/content/repositories/snapshots</url>
     </repository>
+```

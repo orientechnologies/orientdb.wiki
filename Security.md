@@ -6,7 +6,7 @@ The security model of OrientDB is based on well known concepts built on users an
 
 # Database security
 
-http://www.orientechnologies.com/images/orientdb-dbsecurity.png
+[[http://www.orientechnologies.com/images/orientdb-dbsecurity.png]]
 
 ## User
 
@@ -24,21 +24,31 @@ The user status is stored in the field "status" and can be: "SUSPENDED" and "ACT
 ### Work with users
 
 To browse all the database's users use:
+```java
     select from ouser
+```
 
 To create a new user use the SQL INSERT remembering to assign the status 'ACTIVE' and a valid role as in this example:
+```java
     insert into ouser set name = 'jay', password = 'JaY', status = 'ACTIVE', roles = (select from ORole where name = 'reader')
+```
 
 To change the user name use:
+```java
     update ouser set name = 'jay' where name = 'reader'
+```
 
 In the same way to change the user password use:
+```java
     update ouser set password = 'hello' where name = 'reader'
+```
 
 The password will be saved in hash format using the algorithm SHA-256. The trigger "OUserTrigger" will encrypt the password transparently before the record is saved.
 
 To disable a user change the status from 'ACTIVE' to 'SUSPENDED'. In this example we disable all the users but "admin":
+```xml
     update ouser set status= 'SUSPENDED' where name <> 'admin'
+```
 
 ## Role
 
@@ -49,7 +59,9 @@ A role decides if it's allowed to execute an operation against a resource. Mainl
 ### = Create a new role =
 
 To create a new role use the SQL INSERT remembering to assign the status 'ACTIVE' and a valid role as in this example:
+```java
     insert into orole set name = 'developer', mode = 0
+```
 
 ### Working modes
 
@@ -76,22 +88,24 @@ A role can have none or all the permissions above.
 ### Resources
 
 Resources are strings bound to OrientDB concepts:
-- {{{database}}}
-- {{{database.class}}}
-- {{{database.class.<class-name>}}}
-- {{{database.cluster}}}
-- {{{database.cluster.<cluster-name>}}}
-- {{{database.query}}}
-- {{{database.command}}}
-- {{{database.config}}}
-- {{{database.hook.record}}}
-- {{{server.admin}}}
+- <code>database</code>
+- <code>database.class</code>
+- <code>database.class.<class-name></code>
+- <code>database.cluster</code>
+- <code>database.cluster.<cluster-name></code>
+- <code>database.query</code>
+- <code>database.command</code>
+- <code>database.config</code>
+- <code>database.hook.record</code>
+- <code>server.admin</code>
 
 Example:
 
 Enable to the role "motorcyclist" the access to all the classes but the "Car" class:
+```java
     update orole put rules = "database.class.*", "ALL" where name = "motorcyclist"
     update orole put rules = "database.class.Car", "NONE" where name = "motorcyclist"
+```
 
 ## Grant and revoke permissions
 
@@ -101,37 +115,44 @@ To grant and revoke permissions use the [and [SQLRevoke](SQLGrant]) commands.
 
 Since v. 1.2.0 OrientDB supports security at record level. This is also called "horizontal security" because doesn't act to the schema (vertically) but per single record. This feature is so powerful we can totally separate database's records as sand-boxes where each "Restricted" records can't be accessed by non authorized users.
 
-To activate this kind of advanced security let the [classes](Concepts#Class) you want to have such kind of security system to extends the **ORestricted** super class.
+To activate this kind of advanced security let the [[classes|Concepts#class]] you want to have such kind of security system to extends the **ORestricted** super class.
 
 Every time a class extends the **ORestricted** class, OrientDB, by a hook, injects a check before each CRUD operation:
-- **CREATE** new document: set the current database's user in the **{{{_allow}}}** field. To change this behavior look at [Customize on creation](#Customize_on_creation)
-- **READ** a document: check if the current user or its roles are enlisted in the **{{{_allow}}}** or **{{{_allowRead}}}** fields. If not the record is skipped. This let each queries to work per user basis
-- **UPDATE** a document: check if the current user or its roles are enlisted in the **{{{_allow}}}** or **{{{_allowUpdate}}}** field. If not a OSecurityException is thrown
-- **DELETE** a document: check if the current user or its roles are enlisted in the **{{{_allow}}}** or **{{{_allowDelete}}}** field. If not a OSecurityException is thrown
+- **CREATE** new document: set the current database's user in the **<code>_allow</code>** field. To change this behavior look at [Customize on creation](#Customize_on_creation)
+- **READ** a document: check if the current user or its roles are enlisted in the **<code>_allow</code>** or **<code>_allowRead</code>** fields. If not the record is skipped. This let each queries to work per user basis
+- **UPDATE** a document: check if the current user or its roles are enlisted in the **<code>_allow</code>** or **<code>_allowUpdate</code>** field. If not a OSecurityException is thrown
+- **DELETE** a document: check if the current user or its roles are enlisted in the **<code>_allow</code>** or **<code>_allowDelete</code>** field. If not a OSecurityException is thrown
 
-The "allow" fields (**{{{_allow}}}**, **{{{_allowRead}}}**, **{{{_allowUpdate}}}**, **{{{_allowDelete}}}**) can contain instances of **OUser** and **ORole** records (both classes extends OIdentity). Use **OUser** to allow single [users](#User) and **ORole** to allow all the users that are part of these [roles](#Role).
+The "allow" fields (**<code>_allow</code>**, **<code>_allowRead</code>**, **<code>_allowUpdate</code>**, **<code>_allowDelete</code>**) can contain instances of **OUser** and **ORole** records (both classes extends OIdentity). Use **OUser** to allow single [users](#User) and **ORole** to allow all the users that are part of these [roles](#Role).
 
 ### Customize on creation
 
-By default everytime someone creates a Restricted record (when its class extends the ORestricted class) the current user is inserted in the "{{{_allow}}}" field. This can be changed by setting custom properties in the class schema supporting these properties:
-- **onCreate.fields**, to specify the names of the fields to set. By default is "{{{_allow}}}" but you can specify here "{{{_allowRead}}}", "{{{_allowUpdate}}}" and "{{{_allowDelete}}}" or a combination of them. Use the comma to separate multiple fields
+By default everytime someone creates a Restricted record (when its class extends the ORestricted class) the current user is inserted in the "<code>_allow</code>" field. This can be changed by setting custom properties in the class schema supporting these properties:
+- **onCreate.fields**, to specify the names of the fields to set. By default is "<code>_allow</code>" but you can specify here "<code>_allowRead</code>", "<code>_allowUpdate</code>" and "<code>_allowDelete</code>" or a combination of them. Use the comma to separate multiple fields
 - **onCreate.identityType**, to specify if the user's object will be inserted or its role (the first one). By default is set "user", but you can also use "role"
 
 Example to avoid the user can delete a new post:
+```java
     orientdb> alter class Post custom onCreate.fields=_allowRead,_allowUpdate
+```
 
 Example to assign its role instead of user to the new Post instances created:
+```java
     orientdb> alter class Post custom onCreate.identityType=role
+```
 
 ### Use case
 
 You want to enable this security in a BLOG like application. First create the document class, like "Post" that extends "ORestricted". Then if the user "Luke" creates a new post and the user "Steve" make the same each user can't access the Post instances created by each other.
 
+```java
     orientdb> connect remote:localhost/blog admin admin
     orientdb> create class Post extends ORestricted
     Class 'Post' created successfully
+```
 
 The user "Luke", registered as OUser "luke" having RID #5:5, logs in and create a new Post:
+```java
     orientdb> connect remote:localhost/blog luke luke
     orientdb> insert into Post set title = "Yesterday in Italy"
     Created document #18:0
@@ -142,8 +163,10 @@ The user "Luke", registered as OUser "luke" having RID #5:5, logs in and create 
     +-----+--------------+-----------------------+
     |#18:0| [#5:5]       | Yesterday in Italy    |
     +-----+--------------+-----------------------+
+```
 
 Then the user Steve, registered as OUser "steve" having RID #5:6, logs in too and create a new Post:
+```java
     orientdb> connect remote:localhost/blog steve steve
     orientdb> insert into Post set title = "My Nutella cake"
     Created document #18:1
@@ -154,13 +177,17 @@ Then the user Steve, registered as OUser "steve" having RID #5:6, logs in too an
     +-----+--------------+-----------------------+
     |#18:1| [#5:6]       | My Nutella cake       |
     +-----+--------------+-----------------------+
+```
 
-Each user can see only the record where they have access. Now try to allow the user Steve (rid #5:6) to access to the first Luke's post adding the Steve's RID in the **{{{_allow}}}** field:
+Each user can see only the record where they have access. Now try to allow the user Steve (rid #5:6) to access to the first Luke's post adding the Steve's RID in the **<code>_allow</code>** field:
 
+```java
     orientdb> connect remote:localhost/blog luke luke
     orientdb> update #18:0 add _allow = #5:6
+```
 
 Now if Steve executes the same query as before, the result changes:
+```java
     orientdb> connect remote:localhost/blog steve steve
     orientdb> select from Post
     +-----+--------------+-----------------------+
@@ -169,15 +196,19 @@ Now if Steve executes the same query as before, the result changes:
     |#18:0| [#5:5]       | Yesterday in Italy    |
     |#18:1| [#5:6]       | My Nutella cake       |
     +-----+--------------+-----------------------+
+```
 
 Now we would like to let to Steve to only read posts by Luke but not to modify them. So we're going to remove Steve from the generic "_allow" field to insert into the "_allowRead":
 
+```java
     orientdb> connect remote:localhost/blog luke luke
     orientdb> update #18:0 remove _allow = #5:6
     orientdb> update #18:0 add _allowRead = #5:6
+```
 
 Now if Steve connects and displays all the Post instances he will continue to display the Luke's post but can't update or delete them.
 
+```java
     orientdb> connect remote:localhost/blog steve steve
     orientdb> select from Post
     +-----+--------------+-----------------------+
@@ -189,8 +220,9 @@ Now if Steve connects and displays all the Post instances he will continue to di
     
     orientdb> delete from #18:0
     !Error: Cannot delete record #18:0 because the access to the resource is restricted
+```
 
-You can enable this feature even on graphs. Follow this tutorial to look how to create a [[Partitioned Graphs|partitioned graph]].
+You can enable this feature even on graphs. Follow this tutorial to look how to create a [[partitioned graph|Partitioned-Graphs]].
 
 # OrientDB Server security
 
@@ -202,13 +234,13 @@ Since the passwords are in clear, who is installing OrientDB have to protect the
 
 ## Server's resources
 
-This section contains all the available server's resources. Each user can declare what resources has access. Wildcard {{{*}}} means any resources. **root** server user, by default, has all the privileges, so it can access to all the managed databases.
+This section contains all the available server's resources. Each user can declare what resources has access. Wildcard <code>*</code> means any resources. **root** server user, by default, has all the privileges, so it can access to all the managed databases.
 
 <table>
-  <tr><td>**Resource**</td><td>**Description**</td></tr>
+  <tr><th>Resource</th><th>Description</th></tr>
   <tr><td>server.info</td><td>Retrieves the server information and statistics</td></tr>
   <tr><td>server.listDatabases</td><td>Lists the available databases on the server</td></tr>
   <tr><td>database.create</td><td>Creates a new database in the server</td></tr>
   <tr><td>database.drop</td><td>Drops a database</td></tr>
-  <tr><td>database.passthrough</td><td>Starting from 1.0rc7 the server's user can access to all the managed databases if has the resource **database.passthrough** defined. Example:{{{<user name="replicator" password="repl" resources="database.passthrough" />}}}</td></tr>
+  <tr><td>database.passthrough</td><td>Starting from 1.0rc7 the server's user can access to all the managed databases if has the resource **database.passthrough** defined. Example:<code><user name="replicator" password="repl" resources="database.passthrough" /></code></td></tr>
 </table>

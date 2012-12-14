@@ -20,6 +20,7 @@ In our example we'll use Buckets to group key/value entries by types. The role o
 
 ## Usage of the Bucket/Key/Value model
 
+```java
     Bucket:customer
      |
      +-----> orient=Orient Technologies
@@ -37,20 +38,23 @@ In our example we'll use Buckets to group key/value entries by types. The role o
      |
      +-----> 32323={ "type":"keyboard", "model":"Logitech 222", quantity: 15 }
      +-----> 39494={ "type":"mouse", "model":"Saitek ergo", quantity: 100 }
+```
 
 ## Relationships
 
-Relationships are managed using the key of the target document. Look to the {{{order/3455}}}. It has the attribute "items" that is a collection of embedded objects. This is a regular 1-N relationship. In the Relational world they are the foreign keys on the target table, while here we have the relationships on the main object that lead the relationship direction. These embedded objects have the attribute "stock" that contains the relationship to the objects stored in the "stock" bucket.
+Relationships are managed using the key of the target document. Look to the <code>order/3455</code>. It has the attribute "items" that is a collection of embedded objects. This is a regular 1-N relationship. In the Relational world they are the foreign keys on the target table, while here we have the relationships on the main object that lead the relationship direction. These embedded objects have the attribute "stock" that contains the relationship to the objects stored in the "stock" bucket.
 
 ## Helper entries and buckets
 
 As you can see there is a key "last" in the bucket "order". This is a conventional key that indicates always the last order. In this way you can obtain the last order by asking:
 
-{{{HTTP GET http://localhost:8000/example/order/last}}}
+```
+HTTP GET http://localhost:8000/example/order/last
+```
 
 This key is just a helper entry. It could be useful create one or more helper buckets to store something like:
-- all the orders to ship: {{{/orderToShip/}}}
-- the user permissions by creating a new bucket foreach user group. It could be help to use prefix to distinguish it among the others. In the followinng example the prefix used is "user": {{{/user_admin/, /user_basic/, etc.}}}
+- all the orders to ship: <code>/orderToShip/</code>
+- the user permissions by creating a new bucket foreach user group. It could be help to use prefix to distinguish it among the others. In the followinng example the prefix used is "user": <code>/user_admin/, /user_basic/, etc.</code>
 - all the most recent entries updated. For example it could be useful to display the most recent articles in a CMS like application. The application is responsable to leave only X items
 
 ## Write the application code

@@ -6,10 +6,13 @@ Display all the information about the selected class
 
 ## Syntax
 
-{{{info class <class-name>}}}
+```
+info class <class-name>
+```
 
 ## Example
 
+```java
     > info class profile
     
     Class................: Profile (id=4)
@@ -26,6 +29,7 @@ Display all the information about the selected class
      surname                       |  1 | STRING      | null                          |           | false     | false    | 3    | 30   |
      photo                         |  0 | TRANSIENT   | null                          |           | false     | false    |      |      |
     -------------------------------+----+-------------+-------------------------------+-----------+-----------+----------+------+------+
+```
 
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

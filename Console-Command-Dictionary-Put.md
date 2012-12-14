@@ -2,11 +2,13 @@
 
 # Dictionary put
 
-Associate in the database dictionary a record to a key to be found later using a [[Console Command Dictionary Get|dictionary get]] command.
+Associate in the database dictionary a record to a key to be found later using a [[dictionary get|Console-Command-Dictionary-Get]] command.
 
 ## Syntax
 
-{{{dictionary put <key> <record-id> }}}
+```
+dictionary put <key> <record-id> 
+```
 
 Where:
 
@@ -15,6 +17,7 @@ Where:
 
 ## Example
 
+```java
     > dictionary put obama 5:4
     --------------------------------------------------
     Class: Person   id: 5:4   v.1
@@ -27,9 +30,10 @@ Where:
                     city : City@-6:2{name:Honolulu}
     --------------------------------------------------
     The entry obama=5:4 has been inserted in the database dictionary
+```
 
-To know all the keys stored in the database dictionary use the [[Console Command Dictionary Keys|dictionary keys]] command.
+To know all the keys stored in the database dictionary use the [[dictionary keys|Console-Command-Dictionary-Keys]] command.
 
-For complete index (and dictionary) guide look at [[Indexes|Index guide]].
+For complete index (and dictionary) guide look at [[Index guide|Indexes]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

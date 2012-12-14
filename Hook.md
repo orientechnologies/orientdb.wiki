@@ -9,6 +9,7 @@ Hook works like a trigger. Hook lets to the user application to intercept intern
 
 A hook is an implementation of the interface [ORecordHook](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java):
 
+```java
     public interface ORecordHook {
       public enum TYPE {
         ANY,
@@ -18,11 +19,13 @@ A hook is an implementation of the interface [ORecordHook](http://code.google.co
     
       public void onTrigger(TYPE iType, ORecord<?> iRecord);
     }
+```
 
 # The ORecordHookAbstract abstract class
 
 OrientDB comes with an abstract implementation of the [ORecordHook](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java) interface called [ORecordHookAbstract.java](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHookAbstract.java). It switches the callback event calling seperate methods for each one:
 
+```java
     public abstract class ORecordHookAbstract implements ORecordHook {
       public void onRecordBeforeCreate(ORecord<?> iRecord){}
       public void onRecordAfterCreate(ORecord<?> iRecord){}
@@ -33,6 +36,7 @@ OrientDB comes with an abstract implementation of the [ORecordHook](http://code.
       public void onRecordBeforeDelete(ORecord<?> iRecord){}
       public void onRecordAfterDelete(ORecord<?> iRecord){}
       ...
+```
 
 # Hook example
 
@@ -40,6 +44,7 @@ In this example the events "*before-create*" and "*after-delete*" are called dur
 - *before-create* is used to check custom validation rules
 - *after-delete* is used to maintain the references valid
 
+```java
     public class HookTest extends ORecordHookAbstract {
       public saveProfile(){
         ODatabaseObjectTx database = new ODatabaseObjectTx("remote:localhost/demo");
@@ -87,17 +92,19 @@ In this example the events "*before-create*" and "*after-delete*" are called dur
         }
       }
     }  
+```
 
 
 For more information take a look to the [HookTest.java](http://code.google.com/p/orient/source/browse/trunk/tests/src/test/java/com/orientechnologies/orient/test/database/auto/HookTest.java) source code.
 
 # Install server-side hooks
 
-To let a hook to be executed in the Server space you've to register it in the server {{{orientdb-server-config.xml}}} configuration file. 
+To let a hook to be executed in the Server space you've to register it in the server <code>orientdb-server-config.xml</code> configuration file. 
 
 ## Write your hook
 
 Example of a hook to execute custom validation rules:
+```java
     public class CustomValidationRules implements ORecordHook{
       /**
        * Apply custom validation rules
@@ -128,6 +135,7 @@ Example of a hook to execute custom validation rules:
         }
       }
     }
+```
 
 ## Deploy the hook
 
@@ -135,19 +143,24 @@ Once implemented create a .jar file containing your class and put it under the $
 
 ### Register it in the server configuration
 
-Change the {{{orientdb-server-config.xml}}} file adding your hook inside the {{{<hooks>}}} tag. The position can be one of following values FIRST, EARLY, REGULAR, LATE, LAST:
+Change the <code>orientdb-server-config.xml</code> file adding your hook inside the <code><hooks></code> tag. The position can be one of following values FIRST, EARLY, REGULAR, LATE, LAST:
+```xml
     <hook class="org.orientdb.test.MyHook" position="REGULAR"/>
+```
 
 ## Configurable hooks
 
 If your hook must be configurable with external parameters write the parameters in the orientdb-server-config.xml file:
+```xml
     <hook class="org.orientdb.test.MyHook" position="REGULAR">
       <parameters>
         <parameter name="userCanDelete" value="admin" />
       </parameters>
     </hook>
+```
 
 And in your Java class implement the config() method to read the parameter:
+```java
       private String userCanDelete;
       ...
       public void config(OServer oServer, OServerParameterConfiguration[] iParams) {
@@ -158,3 +171,4 @@ And in your Java class implement the config() method to read the parameter:
         }
       }
       ...
+```

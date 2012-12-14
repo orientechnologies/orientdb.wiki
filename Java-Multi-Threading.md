@@ -2,13 +2,15 @@
 
 # Introduction
 
-OrientDB supports multi-threads access to the database. {{{ODatabase*}}} instances are not thread-safe, so you've to get *an instance per thread* and each database instance can be used *only in one thread per time*.
+OrientDB supports multi-threads access to the database. <code>ODatabase*</code> instances are not thread-safe, so you've to get *an instance per thread* and each database instance can be used *only in one thread per time*.
 
-Multiple database instances points to the same storage by using the same URL. In this case Storage is thread-save and orchestrates requests from different {{{ODatabase*}}} instances.
+Multiple database instances points to the same storage by using the same URL. In this case Storage is thread-save and orchestrates requests from different <code>ODatabase*</code> instances.
 
+```java
     ODatabaseDocument1------+
                             +----> OStorageLocal (url=local:/temp/db)
     ODatabaseDocument2------+
+```
 
 Database instances share the following objects:
 - schema
@@ -20,6 +22,7 @@ These objects are synchronized for concurrent contexts by storing the current da
 The current database is always reset for all common operations like load, save, etc.
 
 Example of using two database in the same thread:
+```java
     ODocument rec1 = database1.newInstance();
     ODocument rec2 = database2.newInstance();
     
@@ -28,15 +31,19 @@ Example of using two database in the same thread:
     
     rec2.field("name", "Luke");
     database2.save(rec2); // force saving in database2 no matter where the record came from
+```
 
 # Manual control
 
 Beware when you reuse database instances from different threads or then a thread handle multiple databases. In this case you can override the current database by calling this manually:
 
+```java
     ODatabaseRecordThreadLocal.INSTANCE.set( database );
+```
 
 Where database is the current database instance. Example:
 
+```java
     ODocument rec1 = database1.newInstance();
     ODocument rec2 = database2.newInstance();
     
@@ -47,18 +54,22 @@ Where database is the current database instance. Example:
     ODatabaseRecordThreadLocal.INSTANCE.set( database2 );
     rec2.field("name", "Luke");
     rec2.save();
+```
 
 # Custom database factory
 
 Since v1.2 Orient provides an interface to manage custom database management in MultiThreading cases:
 
+```java
     public interface ODatabaseThreadLocalFactory {
     
       public ODatabaseRecord getThreadDatabase();
     
     }
+```
 
 Examples:
+```java
     public class MyCustomRecordFactory implements ODatabaseThreadLocalFactory {
     
       public ODatabaseRecord getDb(){
@@ -76,17 +87,21 @@ Examples:
       }
     
     }
+```
 
 Registering the factory:
 
+```java
     ODatabaseThreadLocalFactory customFactory = new MyCustomRecordFactory();
      Orient.instance().registerThreadDatabaseFactory(customFactory);
+```
 
 When a database is not found in current thread it will be called the factory getDb() to retrieve the database instance.
 
 ## Close a database
 
 What happens if you are working with two databases and close one? The Thread Local isn't a stack, so you loose the previous database in use. Example:
+```java
     ODatabaseDocumentTx db1 = new ODatabaseDocumentTx("local:/temo/db1").create();
     
     ODatabaseDocumentTx db2 = new ODatabaseDocumentTx("local:/temo/db2").create();
@@ -98,12 +113,14 @@ What happens if you are working with two databases and close one? The Thread Loc
     ODatabaseRecordThreadLocal.INSTANCE.set( db1 );
     
     ...
+```
 
 # What about running transaction?
 
 Transactions are bound to a database, so if you change the current database while a tx is running, the deleted and saved objects remain attached to the original database transaction. When it commits, the objects are committed.
 
 Example:
+```java
     ODatabaseDocumentTx db1 = new ODatabaseDocumentTx("local:/temo/db1").create();
     
     db1.begin();
@@ -119,3 +136,4 @@ Example:
     doc2.save(); // THIS IS BOUND TO DB2 BECAUSE IT'S THE CURRENT ONE
     
     db1.commit(); // WILL COMMIT DOC1 ONLY
+```

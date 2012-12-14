@@ -6,10 +6,13 @@ Return all the properties setted.
 
 ## Syntax
 
-{{{properties}}}
+```
+properties
+```
 
 ## Example
 
+```java
     > properties
     
     PROPERTIES:
@@ -18,9 +21,10 @@ Return all the properties setted.
     +---------------------+----------------------+
     | limit               = 20                   |
     +---------------------+----------------------+
+```
 
 ## See also
 
-To change a property value use the [[Console Command Set|set]].
+To change a property value use the [[set|Console-Command-Set]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

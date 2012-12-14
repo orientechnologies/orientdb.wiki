@@ -1,16 +1,16 @@
 # Key/Value Server
 
-http://www.orientechnologies.com/images/orient_kv_small.png
+[[http://www.orientechnologies.com/images/orient_kv_small.png]]
 
 <wiki:toc max_depth="4" />
 
 # Introduction
 
-http://www.orientechnologies.com/images/orientkv-screenshoot-mid.png
+[[http://www.orientechnologies.com/images/orientkv-screenshoot-mid.png]]
 
-Orient Key/Value Server (KV-Server from now) has been built on top of [[Document Database|Orient Document Database]]. The KV-Server is a multi-thread Java application that listen commands on a TCP/IP socket at the port 2431. The port can be changed in the [configuration](#Configuration) file.
+Orient Key/Value Server (KV-Server from now) has been built on top of [[Orient Document Database|Document-Database]]. The KV-Server is a multi-thread Java application that listen commands on a TCP/IP socket at the port 2431. The port can be changed in the [configuration](#Configuration) file.
 
-Orient KV-Server groups key/value pairs inside buckets. If you come from the Relational DBMS world and you'd like to know how to use a Key/Value paradigm in place of the classic Relational one, take a look to the [[Key Value Example|"Bucket/Key/Value paradigm as replacement of the Relational DBMS"]].
+Orient KV-Server groups key/value pairs inside buckets. If you come from the Relational DBMS world and you'd like to know how to use a Key/Value paradigm in place of the classic Relational one, take a look to the [["Bucket/Key/Value paradigm as replacement of the Relational DBMS"|Key-Value-Example]].
 
 ## Bucket
 
@@ -20,11 +20,11 @@ All the entries are grouped in Buckets. Buckets are containers of entries. Using
 
 Orient Key/Value Server scales out very well in a cluster with thousands of running machines: Orient will divide the load among all the nodes. Cluster, by default, works in auto-discovery mode: when a node starts it attaches itself to the cluster if any. When a node goes down the cluster auto rebalances itself.
 
-http://www.orientechnologies.com/images/orientkv-cluster-ring.png
+[[http://www.orientechnologies.com/images/orientkv-cluster-ring.png]]
 
-http://www.orientechnologies.com/images/orientkv-cluster-work.png
+[[http://www.orientechnologies.com/images/orientkv-cluster-work.png]]
 
-http://www.orientechnologies.com/images/orientkv-cluster-failover.png
+[[http://www.orientechnologies.com/images/orientkv-cluster-failover.png]]
 
 Orient uses [Hazelcast](http://www.hazelcast.com) to handle the partitioned cluster among nodes. In the partitioned version Orient delegates to Hazelcast all the management of the distributed Map. Hazelcast envolves the OrientDB engine in these conditions:
 - When an entry is not found, it <b>searches</b> the key in the OrientDB.
@@ -36,11 +36,11 @@ Orient uses [Hazelcast](http://www.hazelcast.com) to handle the partitioned clus
 
 ## Start a single node server
 
-Execute the script {{{bin/orient-kv.sh}}} (or {{{bin/orient-kv.bat}}} in MS Windows systems). If the port 2431 is busy the next one will be taken. By default the range is 2431-2440 but you can change it in [configuration](#Single_machine_configuration).
+Execute the script <code>bin/orient-kv.sh</code> (or <code>bin/orient-kv.bat</code> in MS Windows systems). If the port 2431 is busy the next one will be taken. By default the range is 2431-2440 but you can change it in [configuration](#Single_machine_configuration).
 
 ## Start a clustered multi node server
 
-Execute the script {{{bin/orient-kv-partition.sh}}} (or {{{bin/orient-kv-partition.bat}}} in MS Windows systems). If the port 2431 is busy the next one will be taken. By default the range is 2431-2440 but you can change it in [configuration](#Multi-nodes_configuration).
+Execute the script <code>bin/orient-kv-partition.sh</code> (or <code>bin/orient-kv-partition.bat</code> in MS Windows systems). If the port 2431 is busy the next one will be taken. By default the range is 2431-2440 but you can change it in [configuration](#Multi-nodes_configuration).
 
 During the start, the KV-Server searches for an available cluster using the configuration setted. If a cluster is found, then it attaches to it and the cluster network is re-configured to use the new server. If no one cluster is available, then a new network cluster is created with a single node until other nodes will attach to it.
 
@@ -54,6 +54,7 @@ CTRL+C or Soft kill of the process to be sure that the opened databases close so
 
 This is the content of the default <b>config/orient-kv.config</b> file contained in the distribution:
 
+```xml
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     <!-- Orient Key/Value Server configuration -->
     <orient-server>
@@ -80,11 +81,13 @@ This is the content of the default <b>config/orient-kv.config</b> file contained
             <entry name="asynch-commit-delay" value="5000" />
     	</properties>
     </orient-server>
+```
 
 ## Multi-nodes configuration
 
 This is the content of the default <b>config/orient-kv-partition.config</b> file contained in the distribution:
 
+```xml
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
     <!-- Orient Key/Value Server configuration -->
     <orient-server>
@@ -116,6 +119,7 @@ This is the content of the default <b>config/orient-kv-partition.config</b> file
             <entry name="asynch-commit-delay" value="5000" />
         </properties>
     </orient-server>
+```
 
 ## Handlers
 
@@ -132,7 +136,7 @@ The protocols supported today are:
 
 ## Listeners
 
-You can configure multiple listeners by adding items under the {{{<listeners>}}} tag and selecting the ip-address and TCP/IP port to bind. The protocol used must be listed in the [protocols section](#Protocols).
+You can configure multiple listeners by adding items under the <code><listeners></code> tag and selecting the ip-address and TCP/IP port to bind. The protocol used must be listed in the [protocols section](#Protocols).
 
 ## Storages
 
@@ -144,6 +148,7 @@ The create database command enlist a new storage in this section.
 
 The cluster configuration, instead, is located in the <b>config/hazelcast.xml</b> file. This is the default one:
 
+```xml
     <hazelcast>
     	<group>
     		<name>orientkv</name>
@@ -242,6 +247,7 @@ The cluster configuration, instead, is located in the <b>config/hazelcast.xml</b
     		<eviction-percentage>25</eviction-percentage>
     	</map>
     </hazelcast>
+```
 
 For more information visit the [Hazelcast page](http://www.hazelcast.com/documentation.jsp#Config).
 
@@ -251,11 +257,11 @@ For more information visit the [Hazelcast page](http://www.hazelcast.com/documen
 
 # Download and install it
 
-[Download latest](http://code.google.com/p/orient/downloads/list?can=2&q=kv+latest) and [[Key Value Server Install|install it]].
+[Download latest](http://code.google.com/p/orient/downloads/list?can=2&q=kv+latest) and [[install it|Key-Value-Server-Install]].
 
 # Benchmarks
 
-[[Key Value Benchmarks|Benchmarks]].
+[[Benchmarks|Key-Value-Benchmarks]].
 
 # Roadmap
 

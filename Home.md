@@ -7,7 +7,7 @@
 ## Are you new in OrientDB?
 
 1. What is OrientDB? Look at [[Presentations]] to know the main features
-1. [[Download]] and [Install](Installation) OrientDB
+1. [[Download]] and [[Install|Installation]] OrientDB
 1. Start using OrientDB from [[Tutorials]]
 1. Have question, troubles, problems? Jump to the [OrientDB User Group](http://groups.google.com/group/orient-database)
 1. [Who is using OrientDB in production?](Production_deployments)
@@ -20,11 +20,11 @@
 ## Reference documentation
 
 - [[Architecture]]
-- [Main concepts](Concepts)
-- [URL](Concepts#Database_URL), [Record](Concepts#Record), [Document](Concepts#Document), [RecordID](Concepts#RecordID), [Class](Concepts#Class), [Relationships](Concepts#Relationships), [Database](Concepts#Database), [Storage](Concepts#Storage), [Cluster](Concepts#Cluster), [Data Segment](Concepts#Data_Segment)
-- [Common use cases resolved](Use Cases)
+- [[Main concepts|Concepts]]
+- [[URL|Concepts#database_url]], [[Record|Concepts#record]], [[Document|Concepts#document]], [[RecordID|Concepts#recordid]], [[Class|Concepts#class]], [[Relationships|Concepts#relationships]], [[Database|Concepts#database]], [[Storage|Concepts#storage]], [[Cluster|Concepts#cluster]], [[Data Segment|Concepts#data_segment]]
+- [[Common use cases resolved|Use-Cases]]
 - **Hot Topics**
-- All the [Supported types](Types)
+- All the [[Supported types|Types]]
 - Object Oriented [[Inheritance]]
 - [[Functions]]
 - [[Security]] architecture
@@ -35,83 +35,83 @@
 - ACID [[Transactions]]
 - [Binary Data](Binary data management (BLOB))
 - [Programming Language Bindings](Drivers and Language Bindings (supported programming languages)) - [[Plugins]]
-- [Configuration and Performance tuning](Performance Tuning), [[Profiler]]
-- [Import from RDBMS](ImportFromRDBMS), how to import Relational exports
+- [[Configuration and Performance tuning|Performance-Tuning]], [[Profiler]]
+- [[Import from RDBMS|Import-From-RDBMS]], how to import Relational exports
 - [[Troubleshooting]]
 - [Troubleshooting Java](Troubleshooting Java API)
 
 - API
-- [Java APIs](JavaAPI)
+- [[Java APIs|Java-API]]
 - [JavaDoc (latest version)](http://www.orientdb.org/releases/latest/javadoc/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
-- [[Document Database|Document Database]]
-- [[Object Database|Object Database]]
-- [Object to record Java binding](Object2RecordJavaBinding)
+- [[Document Database|Document-Database]]
+- [[Object Database|Object-Database]]
+- [[Object to record Java binding|Object-2-Record-Java-Binding]]
 - [[Graph Database]]
-- [[Graph Database Raw|Native raw implementation]]
-- [[Graph Database Tinkerpop|Tinkerpop implementation]] with the usage of Gremlin language
-- [[Java Traverse|Traverse records]]
+- [[Native raw implementation|Graph-Database-Raw]]
+- [[Tinkerpop implementation|Graph-Database-Tinkerpop]] with the usage of Gremlin language
+- [[Traverse records|Java-Traverse]]
 - [JDBC](JDBC)
-- [[Java Web Apps|Use it from Java Web Applications]]
-- [[Server Management Java|Manage remote server instance via API]]
-- [[Java Multi Threading|Multi Threading]]
-- [[Fetching Strategies|Fetching strategies]]
-- [[Schema|Manage the Schema]]
-- [[Hook|Hooks - Triggers]]
-- [[Embedded Server|Embed the Server]]
-- [[Troubleshooting Java|Troubleshooting Java API]]
-- [[Scala Language|Scala API]]
-- [Javascript API](JavascriptAPI)
+- [[Use it from Java Web Applications|Java-Web-Apps]]
+- [[Manage remote server instance via API|Server-Management-Java]]
+- [[Multi Threading|Java-Multi-Threading]]
+- [[Fetching strategies|Fetching-Strategies]]
+- [[Manage the Schema|Schema]]
+- [[Hooks - Triggers|Hook]]
+- [[Embed the Server|Embedded-Server]]
+- [[Troubleshooting Java API|Troubleshooting-Java]]
+- [[Scala API|Scala-Language]]
+- [[Javascript API|Javascript-API]]
 - [HTTP RESTful API](OrientDB_REST)
 
 - Query languages:
 - [[SQL]]
-- [SQL expression syntax](SQLWhere) - [Operators](SQLWhere#Operators) - [Functions](SQLWhere#Functions)
-- [Select](SQLQuery) used as command and for queries
-- [Traverse](SQLTraverse) to cross records by relationships
-- [Insert](SQLInsert) to insert new records
-- [Update](SQLUpdate) to update one or more records
-- [Delete](SQLDelete) to delete one or more records
-- [Create Vertex](SQLCreateVertex), [Create Edge](SQLCreateEdge), [Delete Edge](SQLDeleteEdge) and [Delete Vertex](SQLDeleteVertex) to work with graphs
+- [[SQL expression syntax|SQL-Where]] - [[Operators|SQL-Where#operators]] - [[Functions|SQL-Where#functions]]
+- [[Select|SQL-Query]] used as command and for queries
+- [[Traverse|SQL-Traverse]] to cross records by relationships
+- [[Insert|SQL-Insert]] to insert new records
+- [[Update|SQL-Update]] to update one or more records
+- [[Delete|SQL-Delete]] to delete one or more records
+- [[Create Vertex|SQL-Create-Vertex]], [[Create Edge|SQL-Create-Edge]], [[Delete Edge|SQL-Delete-Edge]] and [[Delete Vertex|SQL-Delete-Vertex]] to work with graphs
 - [Truncate Class](SQLTruncateClass), [Truncate Cluster](SQLTruncateCluster), [Truncate Record](SQLTruncateRecord)
 - [Grant](SQLGrant) and [Revoke](SQLRevoke)
-- [Create Class](SQLCreateClass), [Alter Class](SQLAlterClass), [Drop Class](SQLDropClass), [Create Property](SQLCreateProperty), [Alter Property](SQLAlterProperty), [Drop Property](SQLDropProperty)
+- [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [[Drop Class|SQL-Drop-Class]], [Create Property](SQLCreateProperty), [Alter Property](SQLAlterProperty), [Drop Property](SQLDropProperty)
 - [Create Index](SQLCreateIndex), [Rebuild Index](SQLRebuildIndex), [Drop Index](SQLDropIndex)
 - [Create Link](SQLCreateLink)
 - [Find References](SQLFindReferences)
 - [Alter Database](SQLAlterDatabase), [Alter Cluster](SQLAlterCluster)
 - [Explain](SQLExplain)
 - [[Pagination]]
-- [[Pivoting With Query|Pivoting with query]]
-- [Syntax](SQLSyntax)
-- [[Javascript Command|Javascript]]
+- [[Pivoting with query|Pivoting-With-Query]]
+- [[Syntax|SQL-Syntax]]
+- [[Javascript|Javascript-Command]]
 - [[Gremlin]] Graph manipulation language
 
 - **Tools**:
-- [DB Server](DBServer) - ([roadmap](http://code.google.com/p/orient/issues/list?can=2&q=db&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles) - [history](http://code.google.com/p/orient/source/browse/trunk/history-db.txt))
+- [[DB Server|DB-Server]] - ([roadmap](http://code.google.com/p/orient/issues/list?can=2&q=db&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles) - [history](http://code.google.com/p/orient/source/browse/trunk/history-db.txt))
 - Plugins:
-- [[Automatic Backup|Automatic backup]]
-- [[Mail Plugin|EMail Plugin]]
+- [[Automatic backup|Automatic-Backup]]
+- [[EMail Plugin|Mail-Plugin]]
 - [JMX Plugin](JMXPlugin)
-- [[Distributed Server Manager|Distributed Server Manager]]
-- [Server-side script interpreter](JavascriptCommand#Enable_Server_side_scripting)
+- [[Distributed Server Manager|Distributed-Server-Manager]]
+- [[Server-side script interpreter|Javascript-Command#enable_server_side_scripting]]
 - [HTTP RESTful Protocol](OrientDB_REST)
-- [[Network Binary Protocol|Network BINARY protocol]]
-- [Wrapping as a Windows Service](WrappingAsAWindowsService)
+- [[Network BINARY protocol|Network-Binary-Protocol]]
+- [[Wrapping as a Windows Service|Wrapping-As-A-Windows-Service]]
 - [OrientDB Studio app](OrientDB_Studio)
-- [[Gephi|Gephi Graph Analysis Visual tool]]
-- [[Rexster|Rexster Support and configuration]]
-- [[Console Commands|Console]]
-- [[Console Command Connect|Connect]], [[Console Command Disconnect|Disconnect]]
-- Database: [[Console Command Create Db|Create Database]], [[Console Command Drop Db|Drop Database]]
-- Information: [[Console Command Info|Info]], [[Console Command Clusters|Clusters]], [[Console Command Browse Cluster|Browse Cluster]],
-- [[Console Command Info Class|Info Class]], [[Console Command Classes|Classes]], [[Console Command Browse Class|Browse Class]]
-- Transactions: [[Console Command Begin|Begin]], [[Console Command Commit|Commit]], [[Console Command Rollback|Rollback]]
-- Dictionary: [[Console Command Dictionary Keys|Dictionary Keys]], [[Console Command Dictionary Get|Dictionary Get]], [[Console Command Dictionary Put|Dictionary Put]], [[Console Command Dictionary Remove|Dictionary Remove]]
-- [[Console Command Load Record|Load Record]], [[Console Command Reload Record|Reload Record]], [[Console Command Display Record|Display Record]], [[Console Command Export Record|Export Record]]
-- [[Console Command Export|Export database]], [[Console Command Import|Import database]]
-- Config: [[Console Command Config|Config]], [[Console Command Config Get|Config Get]], [[Console Command Config Set|Config Set]]
-- [[Console Command Profiler|Profiler]], [[Console Command Declare Intent|Declare Intent]], [[Console Command Properties|Properties]], [[Console Command Get|Get]], [[Console Command Set|Set]]
-- [[Console Command Freeze Db|Freeze Database]], [[Console Command Release Db|Release Database]]
+- [[Gephi Graph Analysis Visual tool|Gephi]]
+- [[Rexster Support and configuration|Rexster]]
+- [[Console|Console-Commands]]
+- [[Connect|Console-Command-Connect]], [[Disconnect|Console-Command-Disconnect]]
+- Database: [[Create Database|Console-Command-Create-Db]], [[Drop Database|Console-Command-Drop-Db]]
+- Information: [[Info|Console-Command-Info]], [[Clusters|Console-Command-Clusters]], [[Browse Cluster|Console-Command-Browse-Cluster]],
+- [[Info Class|Console-Command-Info-Class]], [[Classes|Console-Command-Classes]], [[Browse Class|Console-Command-Browse-Class]]
+- Transactions: [[Begin|Console-Command-Begin]], [[Commit|Console-Command-Commit]], [[Rollback|Console-Command-Rollback]]
+- Dictionary: [[Dictionary Keys|Console-Command-Dictionary-Keys]], [[Dictionary Get|Console-Command-Dictionary-Get]], [[Dictionary Put|Console-Command-Dictionary-Put]], [[Dictionary Remove|Console-Command-Dictionary-Remove]]
+- [[Load Record|Console-Command-Load-Record]], [[Reload Record|Console-Command-Reload-Record]], [[Display Record|Console-Command-Display-Record]], [[Export Record|Console-Command-Export-Record]]
+- [[Export database|Console-Command-Export]], [[Import database|Console-Command-Import]]
+- Config: [[Config|Console-Command-Config]], [[Config Get|Console-Command-Config-Get]], [[Config Set|Console-Command-Config-Set]]
+- [[Profiler|Console-Command-Profiler]], [[Declare Intent|Console-Command-Declare-Intent]], [[Properties|Console-Command-Properties]], [[Get|Console-Command-Get]], [[Set|Console-Command-Set]]
+- [[Freeze Database|Console-Command-Freeze-Db]], [[Release Database|Console-Command-Release-Db]]
 
 - **Misc**:
 - [Continuous integration](http://datastorm.com.ua/jenkins/) kindly hosted and managed by Andrey Lomakin

@@ -4,7 +4,9 @@ The **SQL Grant** command change the permission of a role granting the access to
 
 ## Syntax
 
-{{{GRANT <permission> ON <resource> TO <role>}}}
+```
+GRANT <permission> ON <resource> TO <role>
+```
 
 Where:
 - **permission** can be:
@@ -16,10 +18,10 @@ Where:
 - ALL, all permissions
 - **resource**, the target resource where to change the permissions
 - database, as the access to the whole database
-- database.class, as the access to the records contained in a class. Use {{{**}}} to indicate all the classes
-- database.cluster, as the access to the records contained in a cluster. Use {{{**}}} to indicate all the clusters
+- database.class, as the access to the records contained in a class. Use <code>**</code> to indicate all the classes
+- database.cluster, as the access to the records contained in a cluster. Use <code>**</code> to indicate all the clusters
 - database.query, as the ability to execute query (READ is enought)
-- database.command, as the ability to execute SQL commands. CREATE is for [SQL INSERT](SQLInsert), READ is for [SQL SELECT](SQLQuery), UPDATE for [SQL UPDATE](SQLUpdate) and DELETE is for [SQL DELETE](SQLDelete)
+- database.command, as the ability to execute SQL commands. CREATE is for [[SQL INSERT|SQL-Insert]], READ is for [[SQL SELECT|SQL-Query]], UPDATE for [[SQL UPDATE|SQL-Update]] and DELETE is for [[SQL DELETE|SQL-Delete]]
 - database.config, as the ability to access to the configuration. Valid permissions are READ and UPDATE
 - database.hook.record, as the ability to set hooks
 - server.admin, as the ability to access to the server resources
@@ -29,7 +31,9 @@ Where:
 
 Grant the permission to *update* any records in *cluster Account* to the *role "backoffice"*.
 
-{{{GRANT update ON database.cluster.Account TO backoffice}}}
+```
+GRANT update ON database.cluster.Account TO backoffice
+```
 
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].

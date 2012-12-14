@@ -2,11 +2,11 @@
 
 <wiki:toc max_depth="4" />
 
-This guide is specific for the Document Database. Please be sure to read the generic guide to the [[Performance Tuning|Performance Tuning]].
+This guide is specific for the Document Database. Please be sure to read the generic guide to the [[Performance Tuning|Performance-Tuning]].
 
 # Massive Insertion
 
-See [Generic improvement on massive insertion](PerformanceTuning#Massive_Insertion).
+See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]].
 
 ## Avoid document creation
 
@@ -15,6 +15,7 @@ You can avoid the creation of a new ODocument for each insertion by using the OD
 *NOTE: This trick works ONLY IN NON-TRANSACTIONAL contexts, because during transactions the documents could be kept in memory until commit.*
 
 Example:
+```java
     db.declareIntent( new OIntentMassiveInsert() );
     
     ODocument doc = new ODocument(db);
@@ -27,3 +28,4 @@ Example:
     }
     
     db.declareIntent( null );
+```

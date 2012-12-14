@@ -6,7 +6,9 @@ This command display all the records of a cluster.
 
 ## Syntax
 
-{{{browse cluster <cluster-name>}}}
+```
+browse cluster <cluster-name>
+```
 
 Where:
 
@@ -14,6 +16,7 @@ Where:
 
 ## Example
 
+```java
     > browse cluster City
     
     ---+--------+-------------------
@@ -23,5 +26,6 @@ Where:
       1|    -6:1|London
       2|    -6:2|Honolulu
     ---+--------+-------------------
+```
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

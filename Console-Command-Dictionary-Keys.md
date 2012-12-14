@@ -6,10 +6,13 @@ Display all the keys stored in the database dictionary.
 
 ## Syntax
 
-{{{dictionary keys}}}
+```
+dictionary keys
+```
 
 ## Example
 
+```java
     > dictionary keys
     
     Found 4 keys:
@@ -17,9 +20,10 @@ Display all the keys stored in the database dictionary.
     #1: key-147
     #2: key-146
     #3: key-145
+```
 
-To load the associated record use the [[Console Command Dictionary Get|dictionary get]] {{{<key>}}}.
+To load the associated record use the [[dictionary get|Console-Command-Dictionary-Get]] <code><key></code>.
 
-For complete index (and dictionary) guide look at [[Indexes|Index guide]].
+For complete index (and dictionary) guide look at [[Index guide|Indexes]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

@@ -1,7 +1,7 @@
 # Gephi Graph manipulation visual tool
 
 
-https://gephi.org/wp-content/themes/gephi/images/illustrations/home_screenshot.jpg
+[[https://gephi.org/wp-content/themes/gephi/images/illustrations/home_screenshot.jpg]]
 
 <wiki:toc max_depth="4" />
 
@@ -40,7 +40,7 @@ Before to import a graph assure a OrientDB server instance is running somewhere.
 1. Go to the **Overview** view (click on **Overview** top left button)
 1. Click on the **Streaming** tab on the left
 1. Click on the big **+** green button
-1. Insert as **Source URL** the query you want to execute. Example:  {{{http://localhost:2480/gephi/demo/sql/select%20from%20v/100}}} (below more information about the syntax of query)
+1. Insert as **Source URL** the query you want to execute. Example:  <code>http://localhost:2480/gephi/demo/sql/select%20from%20v/100</code> (below more information about the syntax of query)
 1. Select as **Stream type** the **JSON** format (OrientDB talks in JSON)
 1. Enable the **Use Basic Authentication** and insert the user and password of OrientDB database you want to access. The default user is "admin" as user and password
 1. Click on **OK** button
@@ -49,37 +49,47 @@ Before to import a graph assure a OrientDB server instance is running somewhere.
 
 The OrientDB's "/gephi" HTTP command allow to execute any query. The format is:
 
+```xml
     http://<host>:<port>/gephi/<database>/<language>/<query>[/<limit>]
+```
 
 Where:
-- **{{{host}}}** is the host name or the ip address where the OrientDB server is running. If you're executing OrientDB on the same machine where Gephi is running use "localhost"
-- **{{{port}}}** is the port number where the OrientDB server is running. By default is 2480.
-- **{{{database}}}** is the database name
-- **{{{language}}}**
-- **{{{query}}}**, the query text following the [URL encoding rules](http://www.w3schools.com/tags/ref_urlencode.asp). For example to use the spaces use {{{%20}}}, so the query {{{select from v}}} becomes {{{select%20from%20v}}}
-- **{{{limit}}}**, optional, set the limit of the result set. If not defined 20 is taken by default. {{{-1}}} means no limits
+- **<code>host</code>** is the host name or the ip address where the OrientDB server is running. If you're executing OrientDB on the same machine where Gephi is running use "localhost"
+- **<code>port</code>** is the port number where the OrientDB server is running. By default is 2480.
+- **<code>database</code>** is the database name
+- **<code>language</code>**
+- **<code>query</code>**, the query text following the [URL encoding rules](http://www.w3schools.com/tags/ref_urlencode.asp). For example to use the spaces use <code>%20</code>, so the query <code>select from v</code> becomes <code>select%20from%20v</code>
+- **<code>limit</code>**, optional, set the limit of the result set. If not defined 20 is taken by default. <code>-1</code> means no limits
 
 ## SQL Graph language
 
-To use the OrientDB's SQL language use **{{{sql}}}** as language. For more information look at the [SQL syntax](SQLQuery).
+To use the OrientDB's SQL language use **<code>sql</code>** as language. For more information look at the [[SQL syntax|SQL-Query]].
 
 For example, to return the first 1,000 vertices (class V) with outgoing connections the query would be:
+```java
     select from V where out.size() > 0
+```
 
 Executed on "localhost" against the "demo" database + encoding becomes:
+```java
     http://localhost:2480/gephi/demo/sql/select%20from%20V%20where%20out.size()%20%3E%200/1000
+```
 
 This is the output:
-https://gephi.org/wp-content/themes/gephi/images/screenshots/layout2.png
+[[https://gephi.org/wp-content/themes/gephi/images/screenshots/layout2.png]]
 
 ## GREMLIN language
 
-To use the powerful GREMLIN language to retrieve the graph or a portion of it use **{{{gremlin}}}** as language. For more information look at the [[Gremlin|GREMLIN syntax]].
+To use the powerful GREMLIN language to retrieve the graph or a portion of it use **<code>gremlin</code>** as language. For more information look at the [[GREMLIN syntax|Gremlin]].
 
 For example, to return the first 100 vertices:
+```java
     g.V[0..99]
+```
 
 Executed on "localhost" against the "demo" database + encoding becomes:
+```java
     http://localhost:2480/gephi/demo/gremlin/g.V%5B0..99%5D/-1
+```
 
 For more information about using Gephi look at [Learn how to use Gephi](http://gephi.org/users/)

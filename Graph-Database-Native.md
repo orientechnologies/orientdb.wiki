@@ -6,7 +6,7 @@
 
 *NOTE: This API will be deprecated soon. Use [[Graph Database Raw]] or [[Graph Database Tinkerpop]].*
 
-OrientDB provides natively the class [ODatabaseGraphTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/ODatabaseGraphTx.java) to handle graphs in easy way. Furthermore, starting from v. 0.9.22, OrientDB provides an implementation of the [[Graph Database Tinkerpop|Tinkerpop stack]]. You can use both APIs together.
+OrientDB provides natively the class [ODatabaseGraphTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/ODatabaseGraphTx.java) to handle graphs in easy way. Furthermore, starting from v. 0.9.22, OrientDB provides an implementation of the [[Tinkerpop stack|Graph-Database-Tinkerpop]]. You can use both APIs together.
 
 Main graph classes:
 - [ODatabaseGraphTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/ODatabaseGraphTx.java): Main class to handle graphs
@@ -17,14 +17,17 @@ Main graph classes:
 
 ## Create an empty database
 
-Launch the [[Console Commands|console]] and type:
+Launch the [[console|Console-Commands]] and type:
+```java
     > create database local:C:/temp/graph/graph admin admin local
+```
 
 *If you're using Linux, MacOsX or any other Operative System change the location of the database to adhere to its file system.*
 
 ## Create a graph of 1,000 vertexes
 
 This example creates a graph of 1,000 vertex. The root node will be bound to the database to get accessed for further uses (such as read). The graph has only one edge, so the deep level is of 1,000!
+```java
     ODatabaseGraphTx database = new ODatabaseGraphTx("local:C:/temp/graph/graph");
     database.open("admin", "admin");
     
@@ -39,15 +42,17 @@ This example creates a graph of 1,000 vertex. The root node will be bound to the
     database.setRoot("graph", rootNode);
     
     database.close();
+```
 
 The main points of the code above are:
-- {{{database.createVertex()}}}: creates a new vertex
-- {{{database.createVertex().set("id", 0)}}}: set the property "id" to the value 0 to the new created vertex object
-- {{{currentNode.link(newNode)}}}: links the current node to the new one. OrientDB creates a new edge between them
-- {{{database.setRoot("graph", rootNode)}}}: set the root vertex as a root node called "graph"
+- <code>database.createVertex()</code>: creates a new vertex
+- <code>database.createVertex().set("id", 0)</code>: set the property "id" to the value 0 to the new created vertex object
+- <code>currentNode.link(newNode)</code>: links the current node to the new one. OrientDB creates a new edge between them
+- <code>database.setRoot("graph", rootNode)</code>: set the root vertex as a root node called "graph"
 
 ## Browse the entire graph
 
+```java
     public static void main(String[] args) {
       ODatabaseGraphTx database = new ODatabaseGraphTx("local:C:/temp/graph/graph");
       database.open("admin", "admin");
@@ -64,10 +69,11 @@ The main points of the code above are:
         readAllTheGraph(node);
       }
     }
+```
 
 The main points of the code above are:
-- {{{database.getRoot("graph")}}}: get the root vertex by name ("graph")
-- {{{iNode.browseEdgeDestinations()}}}: browse all the edge destinations as the "destination" of each edge
+- <code>database.getRoot("graph")</code>: get the root vertex by name ("graph")
+- <code>iNode.browseEdgeDestinations()</code>: browse all the edge destinations as the "destination" of each edge
 
 # Build the graph
 
@@ -76,16 +82,19 @@ To build a graph you have to create vertexes and connect them with edges.
 ## Create vertexes
 
 To create a new vertex:
+```java
     OGraphVertex vertex = new OGraphVertex(db);
     vertex.set("type", "TV");
     vertex.set("brand", "Samsung");
     vertex.save();
+```
 
 To make the graph elements persistent, remember to call always the save() method against the new vertex.
 
 ## Create edges
 
-Use the {{{OGraphVertex.link( otherVertex )}}} to create a new edge between two vertexes. Use the method {{{OGraphVertex.link( otherVertex, class )}}} to specify also the class name of the edge to use. Example:
+Use the <code>OGraphVertex.link( otherVertex )</code> to create a new edge between two vertexes. Use the method <code>OGraphVertex.link( otherVertex, class )</code> to specify also the class name of the edge to use. Example:
+```java
     OGraphVertex vertex1 = new OGraphVertex(db);
     vertex1.set("name", "Jay");
     vertex1.set("surname", "Miner");
@@ -97,16 +106,17 @@ Use the {{{OGraphVertex.link( otherVertex )}}} to create a new edge between two 
     OGraphEdge edge = vertex1.link( vertex2 );
     edge.set("on", "1985");
     edge.save();
+```
 
 Remember to call the save() method against the new edge or any of the vertexes connected. save() is viral and save recursively all the dirty elements.
 
 ## Remove edges
 
-Use the {{{OGraphVertex.unlink( otherVertex )}}} to remove an edge between two vertexes.
+Use the <code>OGraphVertex.unlink( otherVertex )</code> to remove an edge between two vertexes.
 
 ## Delete vertexes
 
-On {{{OGraphVertex.delete()}}} method all the edges are unlinked before to delete the vertex. This assure the graph remains coherent.
+On <code>OGraphVertex.delete()</code> method all the edges are unlinked before to delete the vertex. This assure the graph remains coherent.
 
 # Query vertexes
 
@@ -115,10 +125,10 @@ OrientDB comes with a powerful query language based on SQL but with several exte
 ## Query targets
 
 Query can start from one or multiple root nodes. In SQL the queries can have as target only tables. In OrientDB you can use:
-- the entire [Class](Concepts#Class) (the closest concept to a Relational Table). Example: {{{SELECT FROM OGraphVertex WHERE name = 'test'}}}
-- the entire [Cluster](Concepts#Cluster) (the physical place where records reside). Example: {{{select from cluster:OGraphVertex WHERE outEdges.size() > 0}}}
-- a single [RID](Concepts#RecordID). Example: {{{select from 11:4 where any() traverse(0,10) (@class='Profile' && address.city = 'Rome')}}}
-- multiple [RID](Concepts#RecordID)s. Example: {{{select from [where outEdge.size() > 0}}}
+- the entire [[Class|Concepts#class]] (the closest concept to a Relational Table). Example: <code>SELECT FROM OGraphVertex WHERE name = 'test'</code>
+- the entire [[Cluster|Concepts#cluster]] (the physical place where records reside). Example: <code>select from cluster:OGraphVertex WHERE outEdges.size() > 0</code>
+- a single [[RID|Concepts#recordid]]. Example: <code>select from 11:4 where any() traverse(0,10) (@class='Profile' && address.city = 'Rome')</code>
+- multiple [[RID|Concepts#recordid]]s. Example: <code>select from [where outEdge.size() > 0</code>
 
 ## Traverse operator
 
@@ -142,7 +152,9 @@ Where:
 
 Returns the record with id "11:4" if traversing all its connections, up to the 10th level, there is a profile that lives in Rome:
 
-{{{select from 11:4 where any() traverse(0,10) (@class='Profile' && address.city = 'Rome') }}}
+```
+select from 11:4 where any() traverse(0,10) (@class='Profile' && address.city = 'Rome') 
+```
 
 # Polymorphism and custom types
 
@@ -152,6 +164,7 @@ All the vertex types must inherit the **OGraphVertex** at the highest point of t
 When you extends classes (or types, is the same concepts) you inherit all the fields and constraints of the extended class. Furthermore you can use the OrientDB query engine to execute polymorphic queries (see later).
 
 Example of class inheritance schema:
+```java
                OGraphVertex
                     |
                  Vehicle
@@ -159,19 +172,25 @@ Example of class inheritance schema:
                    / \
                   /   \
                 Car  Motocycle
+```
 
 This is the simple code that creates the classes:
+```java
       OClass vehicleClass = database.getMetadata().getSchema().createClass("GraphVehicle").setSuperClass(database.getMetadata().getSchema().getClass(OGraphVertex.class));
     
       database.getMetadata().getSchema().createClass("GraphCar").setSuperClass(vehicleClass);
       database.getMetadata().getSchema().createClass("GraphMotocycle").setSuperClass(vehicleClass);
       database.getMetadata().getSchema().save();
+```
 
 Create vertexes of custom type:
+```java
       OGraphVertex carNode = database.createVertex("GraphCar").set("brand", "Hyundai").set("model", "Coupe").set("year", 2003).save();
       OGraphVertex motoNode = database.createVertex("GraphMotocycle").set("brand", "Yamaha").set("model", "X-City 250").set("year", 2009).save();
+```
 
 Execute polymorphic queries against custom types:
+```xml
       List<OGraphVertex> result = database.query(new OSQLSynchQuery<OGraphVertex>("select from GraphVehicle"));
       Assert.assertEquals(result.size(), 2);
       for (OGraphVertex v : result) {
@@ -179,3 +198,4 @@ Execute polymorphic queries against custom types:
       }
     
       database.close();
+```

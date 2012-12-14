@@ -2,19 +2,22 @@
 
 # Export database
 
-Export the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [[Export Format|Export format]]. By default the file is compressed using the GZIP algorithm. The Export/Import commands allow to migrate between engine releases without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
+Export the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [[Export format|Export-Format]]. By default the file is compressed using the GZIP algorithm. The Export/Import commands allow to migrate between engine releases without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
 
-Then [[Console Command Import|Import]] it with the new one. The database will be imported and will be ready to be used.
+Then [[Import|Console-Command-Import]] it with the new one. The database will be imported and will be ready to be used.
 
 ## Syntax
 
+```xml
     export database <output-file>
+```
 
 Where:
 - output-file    Output file path
 
 ## Example
 
+```java
     orientdb> export database C:\temp\petshop.export
     
     Exporting current database to: C:\temp\petshop.export...
@@ -36,6 +39,7 @@ Where:
     - Exporting cluster 'order' (records=0) -> OK
     - Exporting cluster 'city' (records=3) -> OK
     Export of database completed.
+```
 
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

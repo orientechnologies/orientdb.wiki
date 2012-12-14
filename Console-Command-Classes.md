@@ -6,10 +6,13 @@ Display all the classes configured in the current database.
 
 ## Syntax
 
-{{{classes}}}
+```
+classes
+```
 
 ## Example
 
+```java
     > classes
     
     CLASSES:
@@ -26,5 +29,6 @@ Display all the classes configured in the current database.
     --------------------+------+------------------------------------------+-----------+
     TOTAL                                                                          16 |
     ----------------------------------------------------------------------------------+
+```
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

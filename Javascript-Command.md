@@ -12,7 +12,9 @@ Scripts can be executed client and server side. For the client side the user mus
 # Via Java API
 
 Execute a command like SQL but using the class OCommandScript passing the language to use. Javascript is installed by default. Example:
+```java
     db.command( new OCommandScript("Javascript", "print('hello world')") ).execute();
+```
 ## Via console
 
 Javascript code can be executed at client-side, the console, or server-side:
@@ -24,7 +26,9 @@ Since the semicolon (;) character is used in both console and Javascript languag
 OrientDB console uses a reserved keywork "end" to switch from the Javascript mode to the console mode.
 
 Example:
+```xml
     orientdb> connect remote:localhost/demo admin admin; js for( i = 0; i < 10; i++ ){ db.query('select from MapPoint') };end; exit
+```
 
 This line connects to the remote server and execute on the console 10 queries. The 'end' switch the mode back to the OrientDB console and then executes the console 'exit' command.
 
@@ -35,6 +39,7 @@ Below an example to display the result of a query server and client side.
 
 ### Interactive mode
 
+```java
     $ ./console.sh
     OrientDB console v.1.0-SNAPSHOT (build 11761) www.orientechnologies.com
     Type 'help' to display all the commands supported.
@@ -54,10 +59,12 @@ Below an example to display the result of a query server and client side.
     Script executed in 0,073000 sec(s). Returned 3 records
     
     orientdb> exit
+```
 
 ### Batch mode
 
 The same example above is execute in batch mode:
+```java
     $ ./console.sh "connect remote:localhost/demo admin admin;jss var r = db.query('select from ouser');print(r);r;exit"
     OrientDB console v.1.0-SNAPSHOT (build 11761) www.orientechnologies.com
     Type 'help' to display all the commands supported.
@@ -71,27 +78,34 @@ The same example above is execute in batch mode:
       2|     #4:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]
     ---+---------+--------------------+--------------------+--------------------+--------------------
     Script executed in 0,099000 sec(s). Returned 3 records
+```
 
 # Examples of usage
 
 ## Insert 1000 records
 
+```xml
     orientdb> js for( i = 0; i < 1000; i++ ){ db.query( 'insert into jstest (label) values ("test'+i+'")' ); }
+```
 
 ## Create documents using wrapped Java API
 
+```java
     orientdb> js new com.orientechnologies.orient.core.record.impl.ODocument('Profile').field('name', 'Luca').save()
     
     Client side script executed in 0,426000 sec(s). Value returned is: Profile#11:52{name:Luca} v3
+```
 
 # Enable Server side scripting
 
 For security reason server-side scripting is disabled by default on server. To enable it change the enable field to "true" in **orientdb-server-config.xml** file:
+```xml
     <!-- SERVER SIDE SCRIPT INTERPRETER. WARNING! THIS CAN BE A SECURITY HOLE: ENABLE IT ONLY IF CLIENTS ARE TRUSTED, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
     <handler class="com.orientechnologies.orient.server.handler.OServerSideScriptInterpreter">
       <parameters>
         <parameter name="enabled" value="true" />
       </parameters>
     </handler>
+```
 
 *NOTE: this will allow to clients to execute any code inside the server. Enable it only if clients are trusted.*

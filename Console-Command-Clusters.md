@@ -6,10 +6,13 @@ Display all the clusters configured in the current database.
 
 ## Syntax
 
-{{{clusters}}}
+```
+clusters
+```
 
 ## Example
 
+```java
     > clusters
     
     CLUSTERS:
@@ -31,9 +34,10 @@ Display all the clusters configured in the current database.
     --------------------+------+--------------------+-----------+
     TOTAL                                                  2807 |
     ------------------------------------------------------------+
+```
 
 ## See also
 
-To create a new cluster in the current database use the command [[Console Command Create Cluster|create cluster]].
+To create a new cluster in the current database use the command [[create cluster|Console-Command-Create-Cluster]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

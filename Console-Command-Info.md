@@ -6,10 +6,13 @@ Display all the information about the current database.
 
 ## Syntax
 
-{{{info}}}
+```
+info
+```
 
 ## Example
 
+```java
     Current database: ../databases/petshop/petshop
     CLUSTERS:
     --------------------+------+--------------------+-----------+
@@ -45,6 +48,7 @@ Display all the information about the current database.
     --------------------+------+------------------------------------------+-----------+
     TOTAL                                                                          16 |
     ----------------------------------------------------------------------------------+
+```
 
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

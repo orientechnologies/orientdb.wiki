@@ -4,43 +4,61 @@ Update one or more records in the current database. Remember that Orient can wor
 
 ## Syntax
 
-{{{update <class|cluster:<cluster>> set [<field-name> = <field-value>]([,])* [<conditions>](where)}}}
+```
+update <class|cluster:<cluster>> set [<field-name> = <field-value>]([,])* [<conditions>](where)
+```
 
 For COLLECTIONS:
 
-{{{update <class|cluster:<cluster>> [[[,](add|remove]) <field-name> = <field-value>]* [<conditions>](where)}}}
+```
+update <class|cluster:<cluster>> [[[,](add|remove]) <field-name> = <field-value>]* [<conditions>](where)
+```
 
 For MAPS:
 
-{{{update <class|cluster:<cluster>> [[[,](put|remove]) <field-name> = <map-key> [[where <conditions>](,<map-value>]]*)}}}
+```
+update <class|cluster:<cluster>> [[[,](put|remove]) <field-name> = <map-key> [[where <conditions>](,<map-value>]]*)
+```
 
 Note that [must be prefixed with '#'. Example: #12:3.
 
-To learn more about conditions look at [SQLWhere WHERE conditions](Concepts#RecordID]).
+To learn more about conditions look at [[SQLWhere WHERE conditions|Concepts#recordid]]].
 
 ## Examples
 
 ### Example 1: change the value of a field
 
+```java
     > update Profile set nick = 'Luca' where nick is null
     
     Updated 2 record(s) in 0,008000 sec(s).
+```
 ### Example 2: remove a field from all the records
 
+```java
     > update Profile remove nick
+```
 ### Example 3: Add a value into a collection
 
+```java
     > update Account add addresses = #12:0
+```
 ### Example 4: Remove a value from a collection
 
+```java
     > update Account remove addresses = #12:0
+```
 ### Example 5: Put a map entry into a map
 
+```java
     > update Account put addresses = 'Luca', #12:0
+```
 ### Example 6: Remove a value from a map
 
+```java
     > update Account remove addresses = 'Luca'
+```
 
-To learn more about the SQL syntax used by Orient take a look at: [SQL Query](SQLQuery).
+To learn more about the SQL syntax used by Orient take a look at: [[SQL Query|SQL-Query]].
 
-This is one of the commands of the Orient console. To see all the commands go to [[Console Commands|Console commands]].
+This is one of the commands of the Orient console. To see all the commands go to [[Console commands|Console-Commands]].

@@ -6,7 +6,9 @@ Change the value of a property.
 
 ## Syntax
 
-{{{config set <config-name> <config-value>}}}
+```
+config set <config-name> <config-value>
+```
 
 Where:
 
@@ -15,12 +17,14 @@ Where:
 
 ## Example
 
+```java
     > config set db.cache.enabled false
     
     Remote configuration value changed correctly
+```
 
 ## See also
 
-To know all the configuration values use the [[Console Command Config|config]]. To read a configuration value use the [[Console Command Config Get|config get]].
+To know all the configuration values use the [[config|Console-Command-Config]]. To read a configuration value use the [[config get|Console-Command-Config-Get]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

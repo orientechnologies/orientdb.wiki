@@ -15,7 +15,9 @@ Returns a list of document containing 2 fields:
 
 Get all the records that contains a link to 5:0
 
+```java
     find references 5:0
+```
 
 Result example:
 
@@ -32,6 +34,8 @@ Get all the records in Profile and !AnimalType classes that contains a link to 5
 
 Get all the records in Profile cluster and !AnimalType class that contains a link to 5:0 
 
+```java
     find references 5:0 [cluster:Profile,AnimalType]
+```
 
 To know more about other SQL commands look at [SQL SQL commands](class-list]}}}).

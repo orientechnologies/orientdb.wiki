@@ -4,7 +4,7 @@
 
 # Introduction
 
-OrientDB is a Document-Graph DBMS because has the features of both Document DBMS and Graph DBMS. This section explores the Graph capabilities of OrientDB. To better understand how OrientDB compares to other GraphDB in features and performance look at this [comparison](GraphDBComparison). To know more about Graph Databases look at the following presentations:
+OrientDB is a Document-Graph DBMS because has the features of both Document DBMS and Graph DBMS. This section explores the Graph capabilities of OrientDB. To better understand how OrientDB compares to other GraphDB in features and performance look at this [[comparison|GraphDB-Comparison]]. To know more about Graph Databases look at the following presentations:
 - [GraphDB PHP](http://www.slideshare.net/ingdavidino/graph-db-inphp) contains an amazing introduction to what GraphDB can do for you
 - [A walk in Graph Databases](http://www.slideshare.net/pierredewilde/a-walk-in-graph-databases-v10)
 
@@ -17,32 +17,40 @@ The GraphDB has few but strong concepts:
 - **Edge** or Arc, as the link between Vertexes. Edges can have properties and can be unidirectional or bidirectional
 - **Property**, is a value to assign to Vertexes and Edges. A property has a name and a value
 
-http://www.orientechnologies.com/images/graph-schema.png
+[[http://www.orientechnologies.com/images/graph-schema.png]]
 
 In this diagram on the left we represent the simplified domain of a PetShop application using the UML class diagram notation following the Object Oriented paradigm. How to model it using the OrientDB's graph model?
 
 OrientDB supports a superset of [TinkerPop Blueprints](http://blueprints.tinkerpop.com) model, the [Property Graph Model](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model). The difference is that with OrientDB you can create custom types of vertices and edges. In this example the orange classes are Vertex types, while the green one is the Edge type.
 
-To cross the graph you can use the powerful [[Gremlin|GREMLIN]] language, the OrientDB's SQL (an extended version of SQL with new operators to work with Trees and Graphs or a mix of both.
+To cross the graph you can use the powerful [[GREMLIN|Gremlin]] language, the OrientDB's SQL (an extended version of SQL with new operators to work with Trees and Graphs or a mix of both.
 
-http://www.orientechnologies.com/images/graph-instance.png
+[[http://www.orientechnologies.com/images/graph-instance.png]]
 
 Extract, per each food, the list of animals that eat that food:
+```java
     > SELECT name, in.out.in.name FROM Food
     
     Meat, [Gaudì,Kelly]
+```
 Extract the name of the animals that eat less than 1Kg of meat per day:
+```xml
     > SELECT name FROM Animal WHERE out.kgPerDay < 1 AND out[@class='Eat'].in.name = 'Meat'
     
     Gaudì
+```
 Extract the name of the animals that eat at 10 AM:
+```java
     > SELECT FROM Animal WHERE out[@class='Eat'].whenAsHours CONTAINS 10
     
     Kelly
-Usage of SQL + [[Gremlin|GREMLIN]] to extract all the outgoing vertices connected to 'Gaudì' Animal:
+```
+Usage of SQL + [[GREMLIN|Gremlin]] to extract all the outgoing vertices connected to 'Gaudì' Animal:
+```java
     > SELECT GREMLIN("current.out") FROM Animal where name = 'Gaudì'
     
     Kelly
+```
 
 # Usage
 
@@ -53,6 +61,7 @@ You can work with graphs using three approaches:
 
 # How is it implemented?
 
+```java
     +--------------+                                       +--------------+
     |              | out       * +------------+ in         |              |
     |              |------------>|            |----------->|              |
@@ -60,6 +69,7 @@ You can work with graphs using three approaches:
     |              |<------------|            |<-----------|              |
     |              |         out +------------+         in |              |
     +--------------+                                       +--------------+
+```
 Since the internal Document-Graph architecture of OrientDB is flexible and fast with links, the Object Database, Graph Database and Key/Value Database are all built on top of the Document Database interface ([ODatabaseDocumentTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.java) class). In reality there are other layers behind the Document Database but that APIs are not yet documented and probably are too raw to be used for a real use case (unless you're writing a distributed file system)...
 
 The GraphDB stores vertices in the class **[OGraphVertex](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/OGraphVertex.java)** just called **V** and edges in **[OGraphEdge](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/OGraphEdge.java)** just called **E**. Both classes extend [OGraphElement](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/OGraphElement.java) that extends [ODocumentWrapper](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/type/ODocumentWrapper.java).
@@ -81,29 +91,41 @@ Since the graph model has been built on top of OrientDB, you can use all the Ori
 # SQL
 
 Simple query against vertexes:
+```java
     SELECT FROM V WHERE out CONTAINS ( label = 'knows' )
+```
 
 Retrieves all the vertices connected to the outgoing edges.
+```java
     SELECT out.in AS labels FROM V WHERE out CONTAINS ( label IS NOT NULL )
+```
 
 Traverse all the retrieved nodes with name "Tom". The traversal cross the out edges but only where the linked (in) Vertex has label "Ferrari" and then forward to the:
+```java
     SELECT out[in.label = 'Ferrari'] FROM v WHERE name = 'Tom'
+```
 
 To know more about crossing graph in SQL projections look at [SQL Projections](Document_Field_Part#Use_in_graphs).
 
-Or if you've installed the [Graph(Ed)](http://code.google.com/p/orient/wiki/GraphEdTutorial) you can mix [[Gremlin|GREMLIN]] and SQL together:
+Or if you've installed the [Graph(Ed)](http://code.google.com/p/orient/wiki/GraphEdTutorial) you can mix [[GREMLIN|Gremlin]] and SQL together:
 
 Simple query against vertexes:
+```java
     SELECT GREMLIN( 'current.outE.inV' ) AS labels FROM V WHERE out CONTAINS ( label IS NOT NULL )
+```
 
 Get all the friends you know by traversing up 7th level the friends of your social network profile:
+```xml
     TRAVERSE friends FROM ( SELECT FROM Profile WHERE name = 'Jay Miner' ) WHERE $depth <= 7
+```
 
 Create a couple of vertices and connects them with an edge:
+```java
     CREATE VERTEX driver SET name = 'Magnum PI'
     CREATE VERTEX car SET brand = 'Ferrari'
     CREATE EDGE drive FROM #10:2 TO #13:6 SET since = 1980
+```
 
-For more information about TRAVERSE command look at [Traverse operator](SQLTraverse#Using_TRAVERSE_with_Graph_model_and_API).
+For more information about TRAVERSE command look at [[Traverse operator|SQL-Traverse#using_traverse_with_graph_model_and_api]].
 
 Do you have doubts if the Graph Model fits at the best your needs? Look at [http://code.google.com/p/orient/wiki/UseCases#Document_or_Graph_model?]

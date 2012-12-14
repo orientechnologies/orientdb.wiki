@@ -15,7 +15,7 @@ These benchmarks are made using [Apache Ab utility](http://httpd.apache.org/docs
 # Summary of the results
 
 <table>
-  <tr><td>**Test type**</td><td>**Total requests**</td><td>**Concurrent clients/threads**</td><td>**Configuration**</td><td>**Total time elapsed** (less is better)</td><td>**Requests per second** (more is better)</td><td>**Version**</td></tr>
+  <tr><th>Test type</th><th>Total requests</th><td>**Concurrent clients/threads**</td><th>Configuration</th><td>**Total time elapsed** (less is better)</td><td>**Requests per second** (more is better)</td><th>Version</th></tr>
   <tr><td>HTTP GET on /petshop/demo/key-1</td><td>100,000</td><td>1</td><td>Local Database</td><td>7.98 seconds</td><td>9,954</td><td>0.9.8</td></tr>
   <tr><td>HTTP GET on /petshop/demo/key-1</td><td>100,000</td><td>2</td><td>Local Database</td><td>10.04 seconds</td><td>12,521</td><td>0.9.8</td></tr>
   <tr><td>HTTP GET on /petshop/demo/key-1</td><td>100,000</td><td>10</td><td>Local Database</td><td>8.58 seconds</td><td>11,652</td><td>0.9.8</td></tr>
@@ -32,6 +32,7 @@ As you can see:
 
 == HTTP GET 100.000 times, executed by 10 concurrent threads.
 
+```xml
     C:\work\dev\orientechnologies\orientdb\releases\0.9.5\benchmarks>ab -n100000 -k -c10 This is ApacheBench, Version 2.3 <$Revision: 655654 $>
     Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
     Licensed to The Apache Software Foundation, http://www.apache.org/
@@ -87,3 +88,4 @@ As you can see:
       98%      1
       99%      1
      100%     18 (longest request)
+```

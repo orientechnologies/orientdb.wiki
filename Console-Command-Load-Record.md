@@ -6,7 +6,9 @@ Load a record by its record-id from the current database.
 
 ## Syntax
 
-{{{load record <record-id>}}}
+```
+load record <record-id>
+```
 
 Where:
 
@@ -14,6 +16,7 @@ Where:
 
 ## Example
 
+```java
     > load record 5:5
     
     --------------------------------------------------
@@ -25,6 +28,7 @@ Where:
                  surname : Obama               
                     city : null                
     --------------------------------------------------
+```
 
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

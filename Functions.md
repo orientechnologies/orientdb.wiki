@@ -16,11 +16,13 @@ These the features of OrientDB Functions:
 # Create your first function
 
 To start using Functions the simplest way is using the [[Studio]]. Open the database and go to the "Functions" panel. Then write as name "sum", add 2 parameters named "a" and "b" and now write the following code in the text area:
+```java
     return a + b;
+```
 
 Then click on the "Save" button. Well, your function has been saved and will appear on the left between the available functions. Now let's go to test it. On the bottom you will find your brand new function with 2 empty boxes. That's the place where to insert run-time parameter. Write 3 and 5 as parameters and click "Execute" to see the result. "8.0" will appear in the output box below.
 
-http://www.orientdb.org/images/orientdb-studio-function-sum.png
+[[http://www.orientdb.org/images/orientdb-studio-function-sum.png]]
 
 # Where my functions are saved?
 
@@ -39,26 +41,34 @@ Since OrientDB uses 1 record per function, the MVCC mechanism is used against co
 ## Usage via Java API
 
 Using OrientDB's functions from Java is straightforward. First get the reference to the Function Manager, get the right function and execute it passing the parameters if any. In this example parameters are passed by position:
+```java
     ODatabaseDocumentTx db = new ODatabaseDocumentTx("local:/tmp/db");
     db.open("admin", "admin");
     OFunction sum = db.getMetadata().getFunctionLibrary().getFunction("sum");
     Number result = sum.execute(3, 5);
+```
 
 You can execute functions passing parameters by name:
+```xml
     Map<String,Object> params = new HashMap<String,Object>();
     params.put("a", 3);
     params.put("b", 5);
     Number result = sum.execute(params);
+```
 
 ## Usage via HTTP REST
 
 Each function is exposed as a REST service allowing the receiving of parameters. parameters are passed by position.
 
 Below how to execute the "sum" function created before:
+```java
     http://localhost:2480/function/demo/sum/3/5
+```
 
 This will return a HTTP 202 OK with text:
+```java
     8.0
+```
 
 You can call with HTTP GET method only functions declared as "idempotent". Use HTTP POST to call any functions.
 
@@ -74,12 +84,16 @@ You can call methods against those objects to interact with the database.
 
 ## Execute a query
 
+```java
     return db.query("select name from ouser");
+```
 
 ## Execute a query with external parameters
 
 Create the new function with name "getyUserRoles" with the parameter "user". Then write this code:
+```java
     return db.query("select roles from ouser where name = ?", name );
+```
 
 The name parameter is bound as variable in Javascript! You can use to build your query.
 
@@ -94,18 +108,25 @@ This mechanism it's very powerful allowing to avoid re-deploying an application 
 Below an example of functions to build a repository for OUser records.
 
 **function user_getAll(){**
+```java
     return db.query("select from ouser" );
+```
 **}**
 
 **function user_getByName( name ){**
+```java
     return db.query("select from ouser where name = ?", name );
+```
 **}**
 
 **function user_getAdmin(){**
+```java
     return user_getByName("admin");
+```
 **}**
 
 **function user_create( name, role ){**
+```java
     var role = db.query("select from ORole where name = ?", roleName); 
     if( role == null ){
       response.send(404, "Role name not found", "text/plain", "Error: role name not found" );
@@ -121,36 +142,41 @@ Below an example of functions to build a repository for OUser records.
         response.send(500, "Error on creating new user", "text/plain", err.toString() );
       }
     }
+```
 **}**
 
-http://www.orientdb.org/images/orientdb-studio-function-repository.png
+[[http://www.orientdb.org/images/orientdb-studio-function-repository.png]]
 
 # Recursive calls
 
 Create the new function with name "factorial" with the parameter "n". Then write this code:
+```java
     if (num === 0)
       return 1;
     else
       return num * factorial( num - 1 );
+```
 
-http://www.orientdb.org/images/orientdb-studio-function-factorial.png
+[[http://www.orientdb.org/images/orientdb-studio-function-factorial.png]]
 
-This function calls it self to find the factorial number for {{{<num>}}} as parameter. The result is {{{3628800.0}}}.
+This function calls it self to find the factorial number for <code><num></code> as parameter. The result is <code>3628800.0</code>.
 
 # Server-Side functions
 
 Server-Side functions can be used as Servlet replacement. To know how to call a Server-Side function look at [Usage via HTTP REST](#Usage_via_HTTP_REST). When are called via HTTP REST protocol, OrientDB embeds two more variable:
-- **request**, as the HTTP request and implemented by {{{OHttpRequestWrapper}}} class
-- **response**, as the HTTP request response implemented by {{{OHttpResponseWrapper}}} class
-- **util**, as an utility class with helper functions to use inside the functions. It's implemented by {{{OFunctionUtilWrapper}}} class
+- **request**, as the HTTP request and implemented by <code>OHttpRequestWrapper</code> class
+- **response**, as the HTTP request response implemented by <code>OHttpResponseWrapper</code> class
+- **util**, as an utility class with helper functions to use inside the functions. It's implemented by <code>OFunctionUtilWrapper</code> class
 
 ## Request object
 
 Refer to this object as "request". Example:
+```java
       var params = request.getParameters();
+```
 
 <table>
-  <tr><td>**Method signature**</td><td>**Description**</td><td>**Return type**</td></tr>
+  <tr><th>Method signature</th><th>Description</th><th>Return type</th></tr>
   <tr><td>getContent()</td><td>Returns the request's content</td><td>String</td></tr>
   <tr><td>getUser()</td><td>Gets the request's user name</td><td>String</td></tr>
   <tr><td>getContentType()</td><td>Returns the request's content type</td><td>String</td></tr>
@@ -159,10 +185,10 @@ Refer to this object as "request". Example:
   <tr><td>getIfMatch()</td><td>Return the request's IF-MATCH header</td><td>String</td></tr>
   <tr><td>isMultipart()</td><td>Returns if the requests has multipart</td><td>boolean</td></tr>
   <tr><td>getArguments()</td><td>Returns the request's arguments passed in REST form. Example: /2012/10/26</td><td>String[]</td></tr>
-  <tr><td>getArgument({{{<position>}}})</td><td>Returns the request's argument by position, or null if not found</td><td>String</td></tr>
+  <tr><td>getArgument(<code><position></code>)</td><td>Returns the request's argument by position, or null if not found</td><td>String</td></tr>
   <tr><td>getParameters()</td><td>Returns the request's parameters</td><td>String</td></tr>
-  <tr><td>getParameter({{{<name>}}})</td><td>Returns the request's parameter by name or null if not found</td><td>String</td></tr>
-  <tr><td>hasParameters({{{<name>*}}})</td><td>Returns the number of parameters found between those passed</td><td>Integer</td></tr>
+  <tr><td>getParameter(<code><name></code>)</td><td>Returns the request's parameter by name or null if not found</td><td>String</td></tr>
+  <tr><td>hasParameters(<code><name>*</code>)</td><td>Returns the number of parameters found between those passed</td><td>Integer</td></tr>
   <tr><td>getSessionId()</td><td>Returns the session-id</td><td>String</td></tr>
   <tr><td>getURL()</td><td>Returns the request's URL</td><td>String</td></tr>
 </table>
@@ -170,6 +196,7 @@ Refer to this object as "request". Example:
 ## Response object
 
 Refer to this object as "response". Example:
+```java
     var roles = db.query("select from ORole where name = ?", roleName); 
     if( roles == null || roles.length == 0 ){
       response.send(404, "Role name not found", "text/plain", "Error: role name not found" );
@@ -185,9 +212,10 @@ Refer to this object as "response". Example:
         response.send(500, "Error on creating new user", "text/plain", err.toString() );
       }
     }
+```
 
 <table>
-  <tr><td>**Method signature**</td><td>**Description**</td><td>**Return type**</td></tr>
+  <tr><th>Method signature</th><th>Description</th><th>Return type</th></tr>
   <tr><td>getHeader()</td><td>Returns the response's additional headers</td><td>String</td></tr>
   <tr><td>setHeader(String header)</td><td>Sets the response's additional headers to send back. To specify multiple headers use the line breaks</td><td>Request object</td></tr>
   <tr><td>getContentType()</td><td>Returns the response's content type. If null will be automatically detected</td><td>String</td></tr>
@@ -201,26 +229,30 @@ Refer to this object as "response". Example:
   <tr><td>writeHeaders(String contentType, boolean keepAlive)</td><td>Sets the response's headers specifying when using the keep-alive or not</td><td>Request object</td></tr>
   <tr><td>writeLine(String content)</td><td>Writes a line in the response. A line feed will be appended at the end of the content</td><td>Request object</td></tr>
 </table>
-||writeContent(String content) ||Writes content directly to the response ||Request object|| 
-||writeRecords(List{{{<OIdentifiable>}}} records) ||Writes records as response. The records are serialized in JSON format ||Request object||
-|| writeRecords( List{{{<OIdentifiable>}}} records, String fetchPlan)||Writes records as response specifying a fetch-plan to serialize nested records. The records are serialized in JSON format ||Request object|| 
-||writeRecord(ORecord record) || Writes a record as response. The record is serialized in JSON format||Request object|| 
-|| writeRecord(ORecord record, String fetchPlan) || Writes a record as response. The record is serialized in JSON format||Request object|| 
-|| send(int code, String reason, String contentType, Object content) || Sends the complete HTTP response in one call||Request object|| 
-|| send(int code, String reason, String contentType, Object content, String headers) ||Sends the complete HTTP response in one call specifying additional headers. Keep-alive is set ||Request object||
-|| send(int code, String reason, String contentType, Object content, String headers, boolean keepAlive) || Sends the complete HTTP response in one call specifying additional headers ||Request object||
-|| sendStream(int code, String reason, String contentType, InputStream content, long size) || Sends the complete HTTP response in one call specifying a stream as content||Request object ||
-||flush() || Flushes the content to the TCP/IP socket ||Request object|| 
+<table><tbody>
+  <tr><td>writeContent(String content) </td><td>Writes content directly to the response </td><td>Request object</td></tr>
+  <tr><td>writeRecords(List<code><OIdentifiable></code> records) </td><td>Writes records as response. The records are serialized in JSON format </td><td>Request object</td></tr>
+  <tr><td> writeRecords( List<code><OIdentifiable></code> records, String fetchPlan)</td><td>Writes records as response specifying a fetch-plan to serialize nested records. The records are serialized in JSON format </td><td>Request object</td></tr>
+  <tr><td>writeRecord(ORecord record) </td><td> Writes a record as response. The record is serialized in JSON format</td><td>Request object</td></tr>
+  <tr><td> writeRecord(ORecord record, String fetchPlan) </td><td> Writes a record as response. The record is serialized in JSON format</td><td>Request object</td></tr>
+  <tr><td> send(int code, String reason, String contentType, Object content) </td><td> Sends the complete HTTP response in one call</td><td>Request object</td></tr>
+  <tr><td> send(int code, String reason, String contentType, Object content, String headers) </td><td>Sends the complete HTTP response in one call specifying additional headers. Keep-alive is set </td><td>Request object</td></tr>
+  <tr><td> send(int code, String reason, String contentType, Object content, String headers, boolean keepAlive) </td><td> Sends the complete HTTP response in one call specifying additional headers </td><td>Request object</td></tr>
+  <tr><td> sendStream(int code, String reason, String contentType, InputStream content, long size) </td><td> Sends the complete HTTP response in one call specifying a stream as content</td><td>Request object </td></tr>
+  <tr><td>flush() </td><td> Flushes the content to the TCP/IP socket </td><td>Request object</td></tr>
+</tbody></table>
 
 
 ## Util object
 
 Refer to this object as "util". Example:
+```java
     if( util.exists(year) ){
       print("\nYes, the year was passed!");
     }
+```
 
 <table>
-  <tr><td>**Method signature**</td><td>**Description**</td><td>**Return type**</td></tr>
-  <tr><td>exists({{{<variable>*}}})</td><td>Returns trues if any of the passed variables are defined. In JS, fr example, a variable is defined if it's not null and not equals to "undefined"</td><td>Boolean</td></tr>
+  <tr><th>Method signature</th><th>Description</th><th>Return type</th></tr>
+  <tr><td>exists(<code><variable>*</code>)</td><td>Returns trues if any of the passed variables are defined. In JS, fr example, a variable is defined if it's not null and not equals to "undefined"</td><td>Boolean</td></tr>
 </table>

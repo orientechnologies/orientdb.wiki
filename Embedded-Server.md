@@ -12,12 +12,13 @@ To embed an OrientDB Server inside a Java application you have to create the OSe
 ## Requirements
 
 In order to embed the server you need to include the following JARs in the classpath:
-- {{{orientdb-enterprise-**.jar}}}
-- {{{orientdb-server-**.jar}}}
+- <code>orientdb-enterprise-**.jar</code>
+- <code>orientdb-server-**.jar</code>
 
 ## Include the commands you need
 
 Even if most of the HTTP commands are auto registered assure to have all the commands you need. For example the static content must be registered. This is fundamental if you want to use OrientDB as Web Server providing static content like the Studio app:
+```xml
     <listener protocol="http" port-range="2480-2490" ip-address="0.0.0.0">
       <commands>
         <command implementation="com.orientechnologies.orient.server.network.protocol.http.command.get.OServerCommandGetStaticContent" pattern="GET|www GET|studio/ GET| GET|*.htm GET|*.html GET|*.xml GET|*.jpeg GET|*.jpg GET|*.png GET|*.gif GET|*.js GET|*.css GET|*.swf GET|*.ico GET|*.txt GET|*.otf GET|*.pjs GET|*.svg">
@@ -28,9 +29,11 @@ Even if most of the HTTP commands are auto registered assure to have all the com
         </command>
       </commands>
     </listener>
+```
 
 ## Use an embedded configuration
 
+```java
     import com.orientechnologies.orient.server.OServerMain;
     
     public class OrientDBEmbeddable {
@@ -60,10 +63,12 @@ Even if most of the HTTP commands are auto registered assure to have all the com
        + "</properties>" + "</orient-server>");
     	}
     }
+```
 
 ## Use custom file for configuration
 
 Use a regular File:
+```java
     public class OrientDBEmbeddable {
     
      public static void main(String[] args) throws Exception {
@@ -72,8 +77,10 @@ Use a regular File:
       server.activate();
      }
     }
+```
 
 Or an InputStream from the classloader:
+```java
     public class OrientDBEmbeddable {
     
      public static void main(String[] args) throws Exception {
@@ -82,10 +89,12 @@ Or an InputStream from the classloader:
       server.activate();
      }
     }
+```
 
 ## Shutdown
 
 OrientDB Server creates some threads internally as non-daemon threads, so they runs even if the main application exists. Use the OServer.shutdown() method to shutdown the server in soft way:
+```java
     import com.orientechnologies.orient.server.OServerMain;
     
     public class OrientDBEmbeddable {
@@ -98,3 +107,4 @@ OrientDB Server creates some threads internally as non-daemon threads, so they r
       server.shutdown();
      }
     }
+```

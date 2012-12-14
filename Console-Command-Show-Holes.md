@@ -6,10 +6,13 @@ OrientDB keep the free space as "holes". To remove the holes you have to compact
 
 # Syntax
 
+```java
     show holes
+```
 
 Example:
 
+```java
     orientdb> show holes
     
     Found 20 holes in database demo:
@@ -39,5 +42,6 @@ Example:
     +----------------------+----------------------+
     |      Total hole size |               1,95Kb |
     +----------------------+----------------------+
+```
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

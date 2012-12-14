@@ -3,7 +3,7 @@
 
 # Introduction
 
-The database instances are not thread-safe, so each thread needs a own instance. All the database instances will share the same connection to the storage for the same URL. For more information look at [[Java Multi Threading|Java Multi threads and databases]].
+The database instances are not thread-safe, so each thread needs a own instance. All the database instances will share the same connection to the storage for the same URL. For more information look at [[Java Multi threads and databases|Java-Multi-Threading]].
 
 Java WebApp runs inside a Servlet container with a pool of threads that work the requests.
 
@@ -13,6 +13,7 @@ There are mainly 2 solutions:
 
 # Manual control
 
+```java
     package com.orientechnologies.test;
     import javax.servlet.*;
     
@@ -32,6 +33,7 @@ There are mainly 2 solutions:
         }    
       }
     }
+```
 # Automatic control using Servlet Filters
 
 Servlets are the best way to automatise database control inside WebApps. The trick is to create a Filter that get a database from the pool and binds it in current ThreadLocal before to execute the Servlet code. Once returned the ThreadLocal is cleared and database released to the pool.
@@ -42,6 +44,7 @@ Servlets are the best way to automatise database control inside WebApps. The tri
 ### Create a database instance per request
 
 In this example a new database instance is created per request, opened and at the end closed.
+```java
     package com.orientechnologies.test;
     import javax.servlet.*;
     
@@ -57,10 +60,12 @@ In this example a new database instance is created per request, opened and at th
           }
       }
     }
+```
 
 ### Use the database pool
 
 In this example the database pool is used.
+```java
     package com.orientechnologies.test;
     import javax.servlet.*;
     
@@ -80,10 +85,12 @@ In this example the database pool is used.
           ODatabaseDocumentPool.global().close();
       }
     }
+```
 
 ## Register the filter
 
 Now we've create the filter class it needs to be registered in the **web.xml** file:
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <web-app xmlns="http://java.sun.com/xml/ns/j2ee"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -102,3 +109,4 @@ Now we've create the filter class it needs to be registered in the **web.xml** f
           <session-timeout>30</session-timeout>   
         </session-config> 
     </web-app>
+```

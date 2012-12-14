@@ -1,6 +1,6 @@
 # Tutorials
 
-This is a collection of tutorials about OrientDB. Look also at the [[Main|Main documentation]] page.
+This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
 
 # English
 
@@ -13,7 +13,7 @@ OrientDB User's Guide on a step-by-step tutorial approach :
 1. [The Java API](http://www.assembla.com/spaces/orientdb/wiki/The_Java_API_)
 
 Miscellaneous:
-- [[Graph Ed Tutorial|GraphEd Tutorial]], a step-by-step tutorial to use OrientDB as pure GraphDB starting from the download till the execution of GREMLIN queries
+- [[GraphEd Tutorial|Graph-Ed-Tutorial]], a step-by-step tutorial to use OrientDB as pure GraphDB starting from the download till the execution of GREMLIN queries
 - [Getting oriented with OrientDB](http://airodig.com/2010/05/22/getting-oriented-with-orientdb)
 - [Graph databases OrientDB to the rescue](http://www.odino.org/327/graph-databases-orientdb-to-the-rescue)
 - [Graph in PHP through OrientDB](http://www.odino.org/328/graph-in-php-through-orientdb)

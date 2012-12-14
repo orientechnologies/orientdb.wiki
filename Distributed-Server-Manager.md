@@ -1,10 +1,10 @@
 # Manage distributed clustered architecture
 
-Java class: {{{com.orientechnologies.orient.server.handler.distributed.ODistributedServerManager}}}
+Java class: <code>com.orientechnologies.orient.server.handler.distributed.ODistributedServerManager</code>
 
 # Introduction
 
-Configure a distributed clustered architecture. This task is configured as a [Server handler](DBServer#Handlers). The task can be configured in easy way by changing parameters:
+Configure a distributed clustered architecture. This task is configured as a [[Server handler|DB-Server#handlers]]. The task can be configured in easy way by changing parameters:
 - **enabled**: Enabled the plugin: true to enable, false to disable it
 - **name**: Cluster name. Default value is "default". Multiple clusters can coexist in the same network but using different names
 - **security.algorithm**: Name of the algorithm used to encrypt data sent over the network. Default is "Blowfish"
@@ -17,6 +17,7 @@ Configure a distributed clustered architecture. This task is configured as a [Se
 
 Default configuration in orientdb-server-config.xml
 
+```xml
     <handler class="com.orientechnologies.orient.server.handler.distributed.ODistributedServerManager">
       <parameters>
                     <parameter name="enabled" value="true"/>
@@ -34,3 +35,4 @@ Default configuration in orientdb-server-config.xml
         <parameter name="security.key" value="J5jzKmiJtZe0szez"/>
       </parameters>
     </handler>
+```

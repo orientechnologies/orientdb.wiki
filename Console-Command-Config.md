@@ -6,10 +6,13 @@ Displays the configuration where the opened database is located (local or remote
 
 ## Syntax
 
-{{{config}}}
+```
+config
+```
 
 ## Example
 
+```java
     > config
     
     REMOTE SERVER CONFIGURATION:
@@ -36,9 +39,10 @@ Displays the configuration where the opened database is located (local or remote
     | network.retry                      = 5                              |
     | treemap.entryPoints                = 30                             |
     +------------------------------------+--------------------------------+
+```
 
 ## See also
 
-To change a configuration value use the [[Console Command Config Set|config set]].
+To change a configuration value use the [[config set|Console-Command-Config-Set]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

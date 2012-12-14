@@ -4,7 +4,9 @@ The **SQL Drop Index** command removes an index on a property defined in the sch
 
 ## Syntax
 
+```xml
     DROP INDEX <index-name>|<class>.<property>
+```
 
 Where:
 - **class** is the class of the schema
@@ -12,8 +14,10 @@ Where:
 
 ## Examples
 
+```java
     DROP INDEX users.Id
+```
 
-For complete index guide look at [[Indexes|Index guide]].
+For complete index guide look at [[Index guide|Indexes]].
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].

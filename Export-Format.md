@@ -2,13 +2,14 @@
 
 # Introduction
 
-This page contains the format used by [[Console Command Export|Export Database]] and [[Console Command Import|Import Database]] tools. The file is 100% JSON compliant.
+This page contains the format used by [[Export Database|Console-Command-Export]] and [[Import Database|Console-Command-Import]] tools. The file is 100% JSON compliant.
 
 # Sections
 
 ## Info
 
 First section resuming the database information and all the version used to check compatibility on import.
+```java
     {
       "info":{
         "name": <database-name>, 
@@ -19,17 +20,21 @@ First section resuming the database information and all the version used to chec
         "schema-version": <schema-version>, 
         "mvrbtree-version": <mvrbtree-version>
       }
-|| **Parameter** || **Description** || **JSON Type** ||
-||database-name||Name of database||String||
-||default-cluster-id||Cluster Id used by default. Range: 0-32,767||Integer||
-||exporter-format||Version of Database exporter||Integer||
-||engine-version||Version of OrientDB||String||
-||storage-version||Version of Storage layer||Integer||
-||schema-version||Version of the schema exporter||Integer||
-||mvrbtree-version||Version of the MVRB-Tree||Integer||
+```
+<table><tbody>
+  <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
+  <tr><td>database-name</td><td>Name of database</td><td>String</td></tr>
+  <tr><td>default-cluster-id</td><td>Cluster Id used by default. Range: 0-32,767</td><td>Integer</td></tr>
+  <tr><td>exporter-format</td><td>Version of Database exporter</td><td>Integer</td></tr>
+  <tr><td>engine-version</td><td>Version of OrientDB</td><td>String</td></tr>
+  <tr><td>storage-version</td><td>Version of Storage layer</td><td>Integer</td></tr>
+  <tr><td>schema-version</td><td>Version of the schema exporter</td><td>Integer</td></tr>
+  <tr><td>mvrbtree-version</td><td>Version of the MVRB-Tree</td><td>Integer</td></tr>
+</tbody></table>
 
 ### Example
 
+```java
     {
       "info":{
         "name": "demo", 
@@ -40,15 +45,18 @@ First section resuming the database information and all the version used to chec
         "schema-version": 4, 
         "mvrbtree-version": 0
       }
+```
 ## Clusters
 
 Contains the database structure in clusters.
+```java
       "clusters": [
         {"name": <cluster-name>, "id": <cluster-id>, "type": <cluster-type>}
       ]
+```
 
 <table>
-  <tr><td>**Parameter**</td><td>**Description**</td><td>**JSON Type**</td></tr>
+  <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
   <tr><td>cluster-name</td><td>Name of cluster</td><td>String</td></tr>
   <tr><td>cluster-id</td><td>Cluster id. Range: 0-32,767</td><td>Integer</td></tr>
   <tr><td>cluster-type</td><td>Cluster type between "PHYSICAL", "LOGICAL" and "MEMORY"</td><td>String</td></tr>
@@ -56,14 +64,17 @@ Contains the database structure in clusters.
 
 ### Example
 
+```java
       "clusters": [
         {"name": "internal", "id": 0, "type": "PHYSICAL"}, 
         {"name": "index", "id": 1, "type": "PHYSICAL"}, 
         {"name": "default", "id": 2, "type": "PHYSICAL"}
       ]
+```
 ## Schema
 
 Contains the schema as classes and properties.
+```java
       "schema":{
         "version": <schema-version>, 
         "classes": [
@@ -74,18 +85,22 @@ Contains the schema as classes and properties.
           }
         ]
       }
-|| **Parameter** || **Description** || **JSON Type** ||
-||schema-version||Version of the record where the schema is stored. Range: 0-2,147,483,647||Integer||
-||class-name||Class name||String||
-||default-cluster-id||Default cluster id for the class. Represents the cluster where records will be stored||Integer||
-||cluster-ids||Array of cluster ids where the class records can be stored. The first is always the {{{<default-cluster-id>}}}||Array of Integer||
-||property-name||Name of the property||String||
-||property-type||Property type between the [[Types|supported ones]]||String||
-||property-is-mandatory||Is this property mandatory? true or false||Boolean||
-||property-not-null||The property can't accept null? true or false||Boolean||
+```
+<table><tbody>
+  <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
+  <tr><td>schema-version</td><td>Version of the record where the schema is stored. Range: 0-2,147,483,647</td><td>Integer</td></tr>
+  <tr><td>class-name</td><td>Class name</td><td>String</td></tr>
+  <tr><td>default-cluster-id</td><td>Default cluster id for the class. Represents the cluster where records will be stored</td><td>Integer</td></tr>
+  <tr><td>cluster-ids</td><td>Array of cluster ids where the class records can be stored. The first is always the <code><default-cluster-id></code></td><td>Array of Integer</td></tr>
+  <tr><td>property-name</td><td>Name of the property</td><td>String</td></tr>
+  <tr><td>property-type</td><td>Property type between the [[supported ones|Types]]</td><td>String</td></tr>
+  <tr><td>property-is-mandatory</td><td>Is this property mandatory? true or false</td><td>Boolean</td></tr>
+  <tr><td>property-not-null</td><td>The property can't accept null? true or false</td><td>Boolean</td></tr>
+</tbody></table>
 
 ### Example
 
+```java
       "schema":{
         "version": 210, 
         "classes": [
@@ -96,19 +111,22 @@ Contains the schema as classes and properties.
               {"name": "id", "type": "INTEGER", "mandatory": false, "not-null": false}
             ]
           }
+```
 ## Records
 
 Contains the exported records with metadata (prefixed by @) and fields.
+```java
      "records": [{
               "@type": <record-type>, "@rid": <record-id>, "@version": 0, "@class": <record-class>, 
               <field-name>: <field-value>, 
               ["@fieldTypes": "<field-name>=<field-type>"]
             }
+```
 
 <table>
-  <tr><td>**Parameter**</td><td>**Description**</td><td>**JSON Type**</td></tr>
+  <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
   <tr><td>record-type</td><td>Record type: d = document, b = binary, f = flat</td><td>String</td></tr>
-  <tr><td>record-id</td><td>[RecordID](Concepts#RecordID) in the format {{{#<cluster-id>:<cluster-position>}}}</td><td>String</td></tr>
+  <tr><td>record-id</td><td>[[RecordID|Concepts#recordid]] in the format <code>#<cluster-id>:<cluster-position></code></td><td>String</td></tr>
   <tr><td>record-version</td><td>Record version from 0 to 2,147,483,647</td><td>Integer</td></tr>
   <tr><td>record-class</td><td>Record class name</td><td>String</td></tr>
   <tr><td>field-name</td><td>Field name</td><td>String</td></tr>
@@ -118,6 +136,7 @@ Contains the exported records with metadata (prefixed by @) and fields.
 
 ### Example
 
+```java
       "records": [{
               "@type": "d", "@rid": "#12:476", "@version": 0, "@class": "Whiz", 
               "id": 476, 
@@ -132,9 +151,11 @@ Contains the exported records with metadata (prefixed by @) and fields.
               "@fieldTypes": "date=t"
             }
       ]
+```
 
 # Full Example
 
+```java
     {
       "info":{
         "name": "demo", 
@@ -353,3 +374,4 @@ Contains the exported records with metadata (prefixed by @) and fields.
             }
       ]
     }
+```

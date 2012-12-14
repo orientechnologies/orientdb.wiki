@@ -11,7 +11,7 @@ It's the real physical database. It can be:
 
 A Storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_Segment). You *must* move real files in your file system only by using the OrientDB APIs to avoid data corruption.
 
-http://www.orientechnologies.com/images/orientdb-storage.png
+[[http://www.orientechnologies.com/images/orientdb-storage.png]]
 
 # <u>Cluster</u>
 
@@ -59,7 +59,7 @@ The first file is the one that contains the real data. The '0' in the name indic
 
 Interaction between components: load record use case:
 
-http://www.orientechnologies.com/images/orientdb-loadrecord.png
+[[http://www.orientechnologies.com/images/orientdb-loadrecord.png]]
 
 # Record
 
@@ -73,6 +73,7 @@ There are several types of records.
 
 It's the most flexible record available in OrientDB. It's softly typed.  Types are the schema classes with the defined constraints, but can be  used also in schema-less mode. It handles fields in a flexible way. A  document can be easily imported and exported in JSON format.
 Example of a Document in JSON format:
+```java
     {
       "name": "Jay",
       "surname": "Miner",
@@ -86,6 +87,7 @@ Example of a Document in JSON format:
         }
       ]
     }
+```
 OrientDB Documents support complex [relationships](#Relationships). From a programmer's perspective this can be seen as a sort of persistent Map<String,Object>.
 
 ### Flat
@@ -132,27 +134,35 @@ _NOTE: available since 1.2.0_
 ## When to use class or cluster in queries?
 
 Look at this example: you create the class "Invoice" and the 2 clusters "invoice2011" and "invoice2012". This allow to query all the invoices by using the class as target in SQL select:
+```java
     SELECT FROM Invoice
+```
 If you want to filter per year 2012 and you've create a "year" field in Invoice class do:
+```java
     SELECT FROM Invoice where year = 2012
+```
 But splitting the Class Invoice in multiple clusters and inserting the invoice in the right cluster, one per year, allows you to reach the same goal using:
+```java
     SELECT FROM cluster:invoice2012
+```
 This is much faster because OrientDB doesn't need to browse all the cluster but only the right one-
 
 The combination Class/Cluster is very powerful and allows to resolve many use cases.
 
 # Relationships
 
-OrientDB supports two kind of relationships: *referenced* and *embedded*. OrientDB can manage relationships in a [http://code.google.com/p/orient/wiki/Schema#Define_relationships Schema](SQLCreateClass#Abstract_class].) or in Schema-less scenario.
+OrientDB supports two kind of relationships: *referenced* and *embedded*. OrientDB can manage relationships in a [[http://code.google.com/p/orient/wiki/Schema#Define_relationships Schema|SQL-Create-Class#abstract_class].]] or in Schema-less scenario.
 
 ## Referenced relationships
 
 Relationships in OrientDB are managed natively without computing costly JOINs as in the Relational DBMSs. In fact OrientDB stores the direct link(s) to the target objects of the relationship. This boost up the load of entire graph of connected objects like in Graph and Object DBMSs.
 Example:
+```java
                       customer
       Record A     ------------->    Record B
     CLASS=Invoice                 CLASS=Customer
       RID=5:23                       RID=10:2
+```
   
 <b>Record A</b> will contain the *reference* to **Record B** in the property called "customer". Note that both records are reachable by other records since they have a [RecordID](#RecordID).
 
@@ -171,14 +181,18 @@ This kind of relationships are expressed using the collection of links such as:
 ## Embedded relationships
 
 Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). It can be represented like the [UML Composition relationship](http://en.wikipedia.org/wiki/Class_diagram#Composition). The embedded record will not have an own [RecordID](#RecordID), since it can't be directly referenced by other records. It's only accessible through the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
+```java
                       address
       Record A     <>---------->   Record B
     CLASS=Account               CLASS=Address
       RID=5:23                     NO RID!
+```
 <b>Record A</b> will contain the entire **Record B** in the property called "address". **Record B** can be reached only by traversing the container record.
 
 Example:
+```java
     SELECT FROM account WHERE address.city = 'Rome'
+```
 
 ### 1-1 and N-1 embedded relationships
 
@@ -198,27 +212,33 @@ Until support for Inverse Relationships is implemented natively, the application
 
 # Database
 
-A database is an interface to access to the real [#Storage Storage](http://code.google.com/p/orient/issues/detail?id=7]).). The database knows all the high-level concepts such as Query, Schema, Metadata, Indexes, etc. OrientDB provides multiple database types. Take a look to the [Database types](JavaAPI#Database_types) to know more about it.
+A database is an interface to access to the real [#Storage Storage](http://code.google.com/p/orient/issues/detail?id=7]).). The database knows all the high-level concepts such as Query, Schema, Metadata, Indexes, etc. OrientDB provides multiple database types. Take a look to the [[Database types|Java-API#database_types]] to know more about it.
 
 Each server or JVM can handle multiple database instance, but the database name must be UNIQUE. So you can't manage at the same time 2 databases named "customer" in 2 different paths. To handle this case use the $ (dollar) as separator instead of / (slash). OrientDB will bind the entire name, so it will be unique, but at the file system level it will convert $ with / allowing multiple databases with the same name in different paths. Example:
+```java
     test$customers -> test/customers
     production$customers = production/customers
+```
 The database must be opened as:
+```java
     test = new ODatabaseDocumentTx("remote:localhost/test$customers");
     production =  ODatabaseDocumentTx("remote:localhost/production$customers");
+```
 ## Database URL
 
 OrientDB has its own [URL](http://en.wikipedia.org/wiki/Uniform_Resource_Locator) format:
 
+```xml
     <engine>:<db-name>
+```
 
 Where:
 - **db-name** is the database name and depends on the engine used (see below)
 - **[engine](http://code.google.com/p/orient/wiki/JavaAPI#Engines)** can be:
 
 <table>
-  <tr><td>**Engine**</td><td>**Description**</td><td>**Example**</td></tr>
-  <tr><td>remote</td><td>The storage will be opened via remote network connection. It requires a OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: {{{remote:<server>:[<port>]/db-name}}}. The port is optional and if not specified is 2480.</td><td>remote:localhost/petshop</td></tr>
+  <tr><th>Engine</th><th>Description</th><th>Example</th></tr>
+  <tr><td>remote</td><td>The storage will be opened via remote network connection. It requires a OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: <code>remote:<server>:[<port>]/db-name</code>. The port is optional and if not specified is 2480.</td><td>remote:localhost/petshop</td></tr>
   <tr><td>local</td><td>Direct access via the local File System using the path. In this configuration OrientDB runs as embedded. The database can't be opened by multiple processes (if you want this you have to use "remote" instead). It's the fastest access because it avoids any network connection and transfers</td><td>local:C:/temp/databases/petshop/petshop</td></tr>
   <tr><td>memory</td><td>Open a database completely in memory</td><td>memory:petshop</td></tr>
 </table>

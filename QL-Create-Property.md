@@ -47,18 +47,24 @@ The **SQL Create Property** command creates a new property in the schema. You ne
 
 Create the property 'name' of type 'STRING' in class 'User':
 
-{{{CREATE PROPERTY user.name STRING}}}
+```
+CREATE PROPERTY user.name STRING
+```
 
 Create a list of Strings as property 'tags' of type 'EMBEDDEDLIST' in class 'Profile'. The linked type is 'STRING':
 
-{{{CREATE PROPERTY profile.tags EMBEDDEDLIST STRING}}}
+```
+CREATE PROPERTY profile.tags EMBEDDEDLIST STRING
+```
 
 Create the property 'friends' of type 'EMBEDDEDMAP' in class 'Profile'. The linked class is profile itself (circular references):
 
-{{{CREATE PROPERTY profile.friends EMBEDDEDMAP Profile}}}
+```
+CREATE PROPERTY profile.friends EMBEDDEDMAP Profile
+```
 
 To remove a property use the [SQLRemoveProperty Remove Property](<linked-type>|<linked-class>]}}}) command.
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

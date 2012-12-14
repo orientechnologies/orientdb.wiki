@@ -13,18 +13,22 @@ You can "freeze" database, do file system snapshot, "release" database, copy sna
 
 ## Syntax
 
+```java
     FREEZE DATABASE
+```
 
 
 ## Examples
 
 Freezes the current database:
 
+```java
     FREEZE DATABASE
+```
 
 
-To release database use the [[Console Command Release Db|Release Database]] command.
+To release database use the [[Release Database|Console-Command-Release-Db]] command.
 
-To know more about SQL commands look at [SQL commands](SQL).
+To know more about SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

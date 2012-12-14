@@ -6,7 +6,9 @@ Display the details of the record of the last result set returned. This command 
 
 ## Syntax
 
-{{{ display [[<number>](record])}}}
+```
+ display [[<number>](record])
+```
 
 Where:
 
@@ -14,6 +16,7 @@ Where:
 
 ## Example
 
+```java
     > select * from person
     
     ---+--------+--------------------+--------------------+--------------------+--------------------+--------------------
@@ -39,5 +42,6 @@ Where:
                  surname : Obama               
                     city : null                
     --------------------------------------------------
+```
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

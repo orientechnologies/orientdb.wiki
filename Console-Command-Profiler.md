@@ -6,7 +6,9 @@ Control the [[Profiler]].
 
 ## Syntax
 
+```java
     profiler on|off|dump|reset
+```
 
 Where:
 
@@ -17,7 +19,9 @@ Where:
 
 ## Example
 
+```java
     > profiler on
     > profiler dump
+```
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

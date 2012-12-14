@@ -6,7 +6,9 @@ Return the value of the requested property
 
 ## Syntax
 
-{{{get <property-name>}}}
+```
+get <property-name>
+```
 
 Where:
 
@@ -14,12 +16,14 @@ Where:
 
 ## Example
 
+```java
     > get limit
     
     limit = 20
+```
 
 ## See also
 
-To know all the properties setted use the [[Console Command Properties|properties]].
+To know all the properties setted use the [[properties|Console-Command-Properties]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

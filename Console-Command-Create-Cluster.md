@@ -6,7 +6,9 @@ Create a new cluster in the current database. The cluster can be "physical" or "
 
 ## Syntax
 
-{{{create cluster <cluster-name> <cluster-type> <data-segment> <location> <position>}}}
+```
+create cluster <cluster-name> <cluster-type> <data-segment> <location> <position>
+```
 
 Where:
 
@@ -18,15 +20,17 @@ Where:
 
 ## Example
 
+```java
     orientdb> create cluster documents physical default default append
     
     Creating cluster [documents] of type 'physical' in database demo as last one...
     PHYSICAL cluster created correctly with id #68
+```
 
 ## See also
 
-To display all the cluster configured in the current database use the command [[Console Command Clusters|clusters]].
+To display all the cluster configured in the current database use the command [[clusters|Console-Command-Clusters]].
 
-To delete a cluster use the command [[Console Command Drop Cluster|Drop Cluster]].
+To delete a cluster use the command [[Drop Cluster|Console-Command-Drop-Cluster]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

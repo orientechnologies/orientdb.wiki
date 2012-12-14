@@ -13,7 +13,7 @@ To customize the OrientDB server you have two powerful tools:
 - [Handlers](#Handlers)
 - [Custom commands](#Custom_commands)
 
-To debug the server while you develop new feature follow [Debug the server](DBServer#Debug_the_server).
+To debug the server while you develop new feature follow [[Debug the server|DB-Server#debug_the_server]].
 
 # Handlers
 
@@ -26,6 +26,7 @@ To create a new handler create the class and register it in the OrientDB server 
 A Handler must implements the **[OServerHandler](http://www.google.com/codesearch/p?hl=en#Q2eMNvxgD0M/trunk/server/src/main/java/com/orientechnologies/orient/server/handler/OServerHandler.java&q=OServerHandler%20package:http://orient%5C.googlecode%5C.com&sa=N&cd=1&ct=rc)** interface or extends the **[OServerHandlerAbstract](http://www.google.com/codesearch/p?hl=en#Q2eMNvxgD0M/trunk/server/src/main/java/com/orientechnologies/orient/server/handler/OServerHandlerAbstract.java&q=OServerHandler%20package:http://orient%5C.googlecode%5C.com&d=10)** abstract class.
 
 Below an example of a handler that print every 5 seconds a message if the "log" parameters has been configured to be "true":
+```java
     package orientdb.test;
     
     public class PrinterHandler extends OServerHandlerAbstract {
@@ -52,11 +53,13 @@ Below an example of a handler that print every 5 seconds a message if the "log" 
         return "PrinterHandler";
       }
     }
+```
 
 ## Register the handler
 
 Once created register it to the server configuration in **orientdb-server-config.xml** file:
 
+```xml
     <orient-server>
       <handlers>
         <handler class="orientdb.test.DistributedRecordHook">
@@ -66,6 +69,7 @@ Once created register it to the server configuration in **orientdb-server-config
         </handler>
       </handlers>
       ...
+```
 
 Note that you can specify arbitrary parameters in form of name and value. Those parameters can be read by the **config()** method. In this example a parameter "log" is read. Look upon to the example of handler to know how to read parameters specified in configuration.
 
@@ -73,6 +77,7 @@ Note that you can specify arbitrary parameters in form of name and value. Those 
 
 As more complete example let's create a distributed record manager by installing hooks to all the server's databases and push these changes to the remote client caches.
 
+```java
     public class DistributedRecordHook extends OServerHandlerAbstract implements ORecordHook {
       private boolean log = false;
     
@@ -110,6 +115,7 @@ As more complete example let's create a distributed record manager by installing
         return "DistributedRecordHook";
       }
     }
+```
 
 # Custom commands
 
@@ -125,7 +131,7 @@ To learn how to create a custom command, let's begin with a command that just re
 
 OrientDB follows the convention that the command name is:
 
-**{{{OServerCommand<method><name>}}}**
+**<code>OServerCommand<method><name></code>**
 Where:
 - **method** is the HTTP method and can be: GET, POST, PUT, DELETE
 - **name** is the command name
@@ -133,6 +139,7 @@ Where:
 In our case the class name will be "OServerCommandGetHello". We want that the use must be authenticated against the database to execute it as any user. 
 
 Furthermore we'd like to receive via configuration if we must display the text in Italic or not, so for this purpose we'll declare a parameter named "italic" of type boolean (true or false).
+```java
     package org.example;
     
     public class OServerCommandGetHello extends OServerCommandAuthenticatedDbAbstract {  
@@ -173,8 +180,10 @@ Furthermore we'd like to receive via configuration if we must display the text i
         // RETURN ALWAYS FALSE, UNLESS YOU WANT TO EXECUTE COMMANDS IN CHAIN
         return false;
       }
+```
 
-Once created the command you need to register them through the **orientdb-server-config.xml** file. Put a new tag {{{<command>}}} under the tag {{{commands}}} of {{{<listener>}}} with attribute {{{protocol="http"}}}:
+Once created the command you need to register them through the **orientdb-server-config.xml** file. Put a new tag <code><command></code> under the tag <code>commands</code> of <code><listener></code> with attribute <code>protocol="http"</code>:
+```java
       ...
       <listener protocol="http" port-range="2480-2490" ip-address="0.0.0.0">
         <commands>
@@ -185,22 +194,28 @@ Once created the command you need to register them through the **orientdb-server
           </command>
         </commands>
       </listener>
+```
 
 Where:
 - **implementation** is the full class name of the command
-- **pattern** is how the command is called in the format: {{{<HTTP-method>|<name>}}}. In this case it's executed on HTTP GET with the URL: {{{/<name>}}}
+- **pattern** is how the command is called in the format: <code><HTTP-method>|<name></code>. In this case it's executed on HTTP GET with the URL: <code>/<name></code>
 - **parameters** specify parameters to pass to the command on startup
 - **entry** is the parameter pair name/value
 
 To test it open a browser at this address:
+```java
     http://localhost/hello/demo/Luca
+```
 
 You will see:
+```java
     Hello Luca
+```
 
 ## Complete example
 
 Below a more complex example taken by official distribution. It is the command that executes queries via HTTP. Note how to get a database instance to execute operation against the database:
+```java
     public class OServerCommandGetQuery extends OServerCommandAuthenticatedDbAbstract {
       private static final String[]	NAMES = { "GET|query/*" };
     
@@ -239,7 +254,8 @@ Below a more complex example taken by official distribution. It is the command t
         return NAMES;
       }
     }
+```
 
 # Include JARS in the classpath
 
-If your extensions need additional libraries put the additional jar files under the **{{{/lib}}}** folder of the server installation.
+If your extensions need additional libraries put the additional jar files under the **<code>/lib</code>** folder of the server installation.

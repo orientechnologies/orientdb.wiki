@@ -6,7 +6,9 @@ Change the value of a property.
 
 ## Syntax
 
-{{{set <property-name> <property-value>}}}
+```
+set <property-name> <property-value>
+```
 
 Where:
 
@@ -15,14 +17,16 @@ Where:
 
 ## Example
 
+```java
     > set limit 100
     
     Previous value was: 20
     
     limit = 100
+```
 
 ## See also
 
-To know all the properties setted use the [[Console Command Properties|properties]]. To read the property value use the [[Console Command Get|get]].
+To know all the properties setted use the [[properties|Console-Command-Properties]]. To read the property value use the [[get|Console-Command-Get]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

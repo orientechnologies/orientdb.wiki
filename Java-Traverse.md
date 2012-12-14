@@ -6,11 +6,11 @@ OrientDB is a graph database. This means that the focal point is on relationship
 
 The main concepts of Traversal are:
 - **target**, as the starting point where to traverse records. Can be:
-- **[class](Concepts#Class)**
-- **[cluster](Concepts#Cluster)**
-- **set of records**, specifying its [RecordID](Concepts#RecordID)
-- **sub-command** that returns an {{{Iterable<OIdentifiable>}}}. You can nest multiple [select](SQLSelect) and [traverse](SQLTraverse) all together
-- **fields**, the fields to traverse. Use {{{*}}}, {{{any()}}} or {{{all()}}} to traverse all the fields of a document
+- **[[class|Concepts#class]]**
+- **[[cluster|Concepts#cluster]]**
+- **set of records**, specifying its [[RecordID|Concepts#recordid]]
+- **sub-command** that returns an <code>Iterable<OIdentifiable></code>. You can nest multiple [select](SQLSelect) and [[traverse|SQL-Traverse]] all together
+- **fields**, the fields to traverse. Use <code>*</code>, <code>any()</code> or <code>all()</code> to traverse all the fields of a document
 - **limit**, the maximum number of records to retrieve
 - **predicate**, as the predicate to execute against each document traversed. If the predicate returns true, then the document is returned, otherwise is skipped
 
@@ -24,39 +24,42 @@ Below how to traverse using different approaches.
 
 # SQL Traverse
 
-The simpler available way to execute a traversal is using the [SQL Traverse command](SQLTraverse). Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
+The simpler available way to execute a traversal is using the [[SQL Traverse command|SQL-Traverse]]. Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
+```xml
     for (OIdentifiable id : new OSQLSynchQuery<ODocument>("traverse in, out from Movie while $depth <= 5")) {
       System.out.println(id);
     }
+```
 
-Look at the [command syntax](SQLTraverse) for more information.
+Look at the [[command syntax|SQL-Traverse]] for more information.
 
 # Native Fluent API
 
 *(Available since 1.0)*
-Native API supports fluent execution guaranteeing compact and readable syntax. The main class is **{{{OTraverse}}}**:
-- **{{{target(<iter:Iterable<OIdentifiable>>)}}}**, to specify the target as any iterable object like collections or arrays of OIdentifiable objects.
-- **{{{target(<iter:Iterator<OIdentifiable>>)}}}**, to specify the target as any iterator object. To specify a class use {{{database.browseClass(<class-name>).iterator()}}}
-- **{{{target(<record:OIdentifiable>, <record:OIdentifiable>, ... )}}}**, to specify the target as a var ars of OIterable objects
-- **{{{field(<field-name:string>)}}}**, to specify the document's field to traverse. To add multiple field call this method in chain. Example: {{{.field("in").field("out")}}}
-- **{{{fields(<field-name:string>, <field-name:string>, ...)}}}**, to specify multiple fields in one call passing a var args of Strings
-- **{{{fields(Collection<field-name:string>)}}}**, to specify multiple fields in one call passing a collection of String
-- **{{{limit(<max:int>)}}}**, as the maximum number of record returned
-- **{{{predicate(<predicate:OCommandPredicate>)}}}**, to specify a predicate to execute against each traversed record. If the predicate returns true, then the record is returned as result, otherwise false. it's common to create an anonymous class specifying the predicate at the fly
-- **{{{predicate(<predicate:OSQLPredicate>)}}}**, to specify the predicate using the SQL syntax.
+Native API supports fluent execution guaranteeing compact and readable syntax. The main class is **<code>OTraverse</code>**:
+- **<code>target(<iter:Iterable<OIdentifiable>>)</code>**, to specify the target as any iterable object like collections or arrays of OIdentifiable objects.
+- **<code>target(<iter:Iterator<OIdentifiable>>)</code>**, to specify the target as any iterator object. To specify a class use <code>database.browseClass(<class-name>).iterator()</code>
+- **<code>target(<record:OIdentifiable>, <record:OIdentifiable>, ... )</code>**, to specify the target as a var ars of OIterable objects
+- **<code>field(<field-name:string>)</code>**, to specify the document's field to traverse. To add multiple field call this method in chain. Example: <code>.field("in").field("out")</code>
+- **<code>fields(<field-name:string>, <field-name:string>, ...)</code>**, to specify multiple fields in one call passing a var args of Strings
+- **<code>fields(Collection<field-name:string>)</code>**, to specify multiple fields in one call passing a collection of String
+- **<code>limit(<max:int>)</code>**, as the maximum number of record returned
+- **<code>predicate(<predicate:OCommandPredicate>)</code>**, to specify a predicate to execute against each traversed record. If the predicate returns true, then the record is returned as result, otherwise false. it's common to create an anonymous class specifying the predicate at the fly
+- **<code>predicate(<predicate:OSQLPredicate>)</code>**, to specify the predicate using the SQL syntax.
 
 In the traverse command context iContext you can read/put any variable. Traverse command updates these variables:
 - **depth**, as the current depth of nesting
-- **path**, as the string representation of the current path. You can also display it. Example: {{{select $path from (traverse * from V)}}}
-- **stack**, as the List of operation in the stack. Use it to access to the history of the traversal. It's a {{{List<OTraverseAbstractProcess<?>>}}} where process implementations are:
-- **{{{OTraverseRecordSetProcess}}}**, usually the first one it's the base target of traverse
-- **{{{OTraverseRecordProcess}}}**, represent a traversed record
-- **{{{OTraverseFieldProcess}}}**, represent a traversal through a record's field
-- **{{{OTraverseMultiValueProcess}}}**, use on fields that are multivalue: arrays, collections and maps
-- **history**, as the set of records traversed as a {{{Set<ORID>}}}.
+- **path**, as the string representation of the current path. You can also display it. Example: <code>select $path from (traverse * from V)</code>
+- **stack**, as the List of operation in the stack. Use it to access to the history of the traversal. It's a <code>List<OTraverseAbstractProcess<?>></code> where process implementations are:
+- **<code>OTraverseRecordSetProcess</code>**, usually the first one it's the base target of traverse
+- **<code>OTraverseRecordProcess</code>**, represent a traversed record
+- **<code>OTraverseFieldProcess</code>**, represent a traversal through a record's field
+- **<code>OTraverseMultiValueProcess</code>**, use on fields that are multivalue: arrays, collections and maps
+- **history**, as the set of records traversed as a <code>Set<ORID></code>.
 
 ## Example using an anonymous OCommandPredicate as predicate
 
+```java
     for (OIdentifiable id : new OTraverse()
                   .field("in").field("out")
                   .target( database.browseClass("Movie").iterator() )
@@ -69,9 +72,11 @@ In the traverse command context iContext you can read/put any variable. Traverse
     
       System.out.println(id);
     }
+```
 
 ## Example using the OSQLPredicate as predicate
 
+```java
     for (OIdentifiable id : new OTraverse()
                   .field("in").field("out")
                   .target(database.browseClass("Movie").iterator())
@@ -79,10 +84,12 @@ In the traverse command context iContext you can read/put any variable. Traverse
     
       System.out.println(id);
     }
+```
 
 # = Other example
 
 OTraverse gets any Iterable, Iterator and Single/Multi OIdentifiable. There's also the limit() clause. To specify multiple fields use fields(). Full example:
+```java
     for (OIdentifiable id : new OTraverse()
                   .target(new ORecordId("#6:0"), new ORecordId("#6:1"))
                   .fields("out", "int")
@@ -91,3 +98,4 @@ OTraverse gets any Iterable, Iterator and Single/Multi OIdentifiable. There's al
     
       System.out.println( id);
     }
+```

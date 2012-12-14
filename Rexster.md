@@ -18,9 +18,11 @@ The OrientDB Graph Edition, aka "Graph(Ed)", contains [OrientDB](http://www.orie
 # Installation
 
 You can get the latest stable release of Rexster at the [Download Page](https://github.com/tinkerpop/rexster/downloads) (when writing the latest stable release is *0.4.1*) or you can build a snapshot by executing the following [Git](http://git-scm.com/) and [Maven](http://maven.apache.org/) commands:
+```java
     git clone https://github.com/tinkerpop/rexster.git
     cd rexster
     mvn clean install
+```
 Rexster is distributed as a zip file (also the building process creates a zip file) hence the installation consist in unzipping the archive in a directory of your choice. In the following sections, such directory is referred to as _$REXSTER_HOME_.<br/>
 After unzipping the archive, you should copy *orient-client.jar* and *orient-enterprise.jar* in _$REXSTER_HOME/target/rexster-0.5-SNAPSHOT-standalone/lib_ picking the same release used in the Rexster distribution you have installed (for example Rexster 0.5-SNAPSHOT uses OrientDB 1.0rc3).<br/>
 You can find more details about Rexster installation at the [Getting Started page](https://github.com/tinkerpop/rexster/wiki/Getting-Started).
@@ -29,6 +31,7 @@ You can find more details about Rexster installation at the [Getting Started pag
 
 Rexster configuration file *rexster.xml* is used to configure parameters such as: TCP ports used by Rexster server modules to listen for incoming connections; character set supported by the Rexster REST requests and responses; connection parameters of graph instances.
 In order to configure Rexster to connect to your OrientDB graph, locate the *rexster.xml* in the Rexster directory (in the O.5-SNAPSHOT version, it is at _$REXSTER_HOME/target/rexster-0.5-SNAPSHOT-standalone/bin_) and add the following snippet of code:
+```xml
     <rexster>
       ...
       <graphs>
@@ -46,6 +49,7 @@ In order to configure Rexster to connect to your OrientDB graph, locate the *rex
       ...
       </graphs>
     </rexster>
+```
 In the configuration file, there could be a sample `graph` element for an OrientDB instance (`<graph-name>orientdbsample<graph-name>`): you might edit it according to your needs.
 
 The `<graph-name>` element must be unique within the list of configured graphs and reports the name used to identify your graph.<br/>
@@ -61,6 +65,7 @@ The `<graph-file>` element reports the URL to the OrientDB database Rexster is e
 The `<username>` and `<password>` elements reports the credentials to access the graph (e.g. `admin` `admin`).<br/>
 You should indicate the location of the Rexster configuration file in the startup script _$REXSTER_HOME/rexster-start.bat_ or _$REXSTER_HOME/rexster-start.sh_ by adding the following parameter: `-configuration` *`path-to-rexster.xml`*
 For example, you should edit the startup script for Windows *rexster-start.bat* in order to look as depicted in following snippet of code (the configuration parameter should be added to the last line of the script):
+```java
     :: Windows launcher script for Rexster
     @echo on
     
@@ -74,6 +79,7 @@ For example, you should edit the startup script for Windows *rexster-start.bat* 
     
     cd %TARGET%\bin\
     call rexster-start.bat -webroot target/%TARGET%/bin/public %* -configuration D:\rexster-0.5-SNAPSHOT\target\rexster-0.5-SNAPSHOT-standalone\bin\rexster.xml
+```
 You can find more details about Rexster configuration at the [Rexster Configuration page](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration).
 ----
 # Run
@@ -82,10 +88,11 @@ You can find more details about Rexster configuration at the [Rexster Configurat
 In this section we present a step-by-step guide to Rexster-ify an OrientDB graph.<br/>
 We assume that:
 - you created a Blueprints enabled graph called *orientGraph* using the class `com.tinkerpop.blueprints.pgm.impls.orientdb.OrientGraph`
-- you inserted in the Rexster configuration file a `<graph>` element with the `<graph-name>` element set to `my-orient-graph` and the `graph-file` element set to `remote:orienthost/orientGraph` (if you do not remember how to do this, go back to the [Configuration](Rexster#Configuration) section).
+- you inserted in the Rexster configuration file a `<graph>` element with the `<graph-name>` element set to `my-orient-graph` and the `graph-file` element set to `remote:orienthost/orientGraph` (if you do not remember how to do this, go back to the [[Configuration|Rexster#configuration]] section).
 1. Be sure that the OrientDB server is running and you have properly configured the `<graph-file>` location and the access credentials of your graph.
 1. Execute the startup script (_$REXSTER_HOME/rexster-start.bat_ or _$REXSTER_HOME/rexster-start.sh_)
 1. The shell console appears and you should see the following log message (line 10 states that the OrientDB graph instance has been loaded):
+```java
     [INFO] WebServer - .:Welcome to Rexster:.
     [INFO] GraphConfigurationContainer - Graph emptygraph - tinkergraph[vertices:0 edges:0] loaded
     [INFO] RexsterApplicationGraph - Graph [tinkergraph] - configured with allowable namespace [tp:gremlin]
@@ -104,4 +111,5 @@ We assume that:
     [INFO] WebServer - Rexster Server running on: [http://localhost:8182]
     [INFO] WebServer - Dog House Server running on: [http://localhost:8183]
     [INFO] ShutdownManager$ShutdownSocketListener - Bound shutdown socket to /127.0.0.1:8184. Starting listener thread for shutdown requests.
+```
 1. Now you can use [Rexster REST API](https://github.com/tinkerpop/rexster/wiki/Basic-REST-API) and [The Dog House web application](https://github.com/tinkerpop/rexster/wiki/The-Dog-House) to retrieve and modify the data stored in the OrientDB graph.

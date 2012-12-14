@@ -18,29 +18,33 @@ OrientDB runs on every operating system that has an implementation of Java Virtu
 OrientDB requires Java SE 6 to be installed in order to deploy the Server component. Client applications can be written using Java SE 5.
 
 You can check which version of Java SE you have installed by typing "java -version" in a command shell (or a command prompt for Windows users):
+```java
     > java -version
     
     java version "1.6.0_20"
     Java(TM) SE Runtime Environment (build 1.6.0_20-b02)
     Java HotSpot(TM) Client VM (build 16.3-b01, mixed mode, sharing)
+```
 
 # Installation
 
 ## Regular distribution
 
-Orient is distributed in a ZIP file. You can download the latest version at the [[Download|Download Page]]. To install, just extract the contents of ZIP archive into a folder on your PC.
+Orient is distributed in a ZIP file. You can download the latest version at the [[Download Page|Download]]. To install, just extract the contents of ZIP archive into a folder on your PC.
 
 ### Contents of the archive
 
 The Orient distribution contains the following folders:
-|| **Folder** || **Description** ||
-|| benchmarks || Set of performance tests ||
-|| bin || Scripts to run Orient server and console ||
-|| config || Configuration files ||
-|| databases || Default place to store databases ||
-|| lib || Compiled Java archives with OrientDB ||
-|| log || Server log files ||
-|| www || A local mirror of a web site used by [[Key Value Server|Orient KeyValue Server]] ||
+<table><tbody>
+  <tr><th>Folder</th><th>Description</th></tr>
+  <tr><td> benchmarks </td><td> Set of performance tests </td></tr>
+  <tr><td> bin </td><td> Scripts to run Orient server and console </td></tr>
+  <tr><td> config </td><td> Configuration files </td></tr>
+  <tr><td> databases </td><td> Default place to store databases </td></tr>
+  <tr><td> lib </td><td> Compiled Java archives with OrientDB </td></tr>
+  <tr><td> log </td><td> Server log files </td></tr>
+  <tr><td> www </td><td> A local mirror of a web site used by [[Orient KeyValue Server|Key-Value-Server]] </td></tr>
+</tbody></table>
 
 ### Starting the server
 
@@ -49,11 +53,14 @@ To start OrientDB server, go to the `bin` folder and run script `server.sh` for 
 ### Running the console
 
 Once Orient is installed on your system, you can open the console by double-clicking on **console** script or by executing it from a command shell. The output should be like this:
+```java
     ORIENT database v.0.9.3 www.orientechnologies.com
     Type 'help' to display all the commands supported
     
     >
+```
 Type **?** to show all the commands supported by the console. FOr ore information about them, go to [[Console Commands]]. By typing **?** command, output will be the following:
+```java
     > ?
     
     AVAILABLE COMMANDS:
@@ -82,13 +89,19 @@ Type **?** to show all the commands supported by the console. FOr ore informatio
     * select              Execute a query against the database and display the results
     * help                Print this help
     * exit                Close the console
+```
 
-You can now open the demo database shipped with the OrientDB distribution by using the [[Console Command Connect|connect]] command:
-{{{connect local:../databases/demo/demo admin admin}}}
-This will open the database located "locally" in your file system using the administrator account. For more information about the databases and the proper formats of URLs go [here](Concepts#Database). The output of the previous command should be the following:
+You can now open the demo database shipped with the OrientDB distribution by using the [[connect|Console-Command-Connect]] command:
+```
+connect local:../databases/demo/demo admin admin
+```
+This will open the database located "locally" in your file system using the administrator account. For more information about the databases and the proper formats of URLs go [[here|Concepts#database]]. The output of the previous command should be the following:
+```java
     > connect local:../databases/demo/demo admin admin
     Connecting to database [local:../databases/demo/demo]...OK
-Once connected, you may view the information about the database by typing [[Console Command Info|info]] command:
+```
+Once connected, you may view the information about the database by typing [[info|Console-Command-Info]] command:
+```java
     > info
     Current database: ../databases/demo/demo
     CLUSTERS:
@@ -127,10 +140,11 @@ Once connected, you may view the information about the database by typing [[Cons
     ----------------------------------------------------------------------------------+
     
     >
+```
 
 
 Now you have OrientDB installed at your machine and we suggest you to study the following pages of the manual to start integrating it with your applications:
 
-- [Learn how to develop your very first application with OrientDB](JavaAPI)
+- [[Learn how to develop your very first application with OrientDB|Java-API]]
 
-- [[Console Commands|Get acquainted with the console]]
+- [[Get acquainted with the console|Console-Commands]]

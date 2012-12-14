@@ -16,14 +16,15 @@ Supported levels are those contained in the JRE class [java.util.logging.Level](
 - FINEST (lowest value)
 
 By default 2 loggers are installed:
-- **console**, as the output of the shell/command prompt that starts the application/server. Can be changed by setting the variable {{{log.console.level}}}
-- **file**, as the output to the log files. Can be changed by setting the {{{log.file.level}}}
+- **console**, as the output of the shell/command prompt that starts the application/server. Can be changed by setting the variable <code>log.console.level</code>
+- **file**, as the output to the log files. Can be changed by setting the <code>log.file.level</code>
 
 # Configuration file
 
 The logging strategies and policies can be configured using a file following the Java syntax: [Java Logging configuration](http://www.javapractices.com/topic/TopicAction.do?Id=143).
 
 Example taken from **orientdb-server-log.properties**:
+```java
     # Specify the handlers to create in the root logger
     # (all loggers are children of the root logger)
     # The following creates two handlers
@@ -48,10 +49,13 @@ Example taken from **orientdb-server-log.properties**:
     # Number of output files to cycle through, by appending an
     # integer to the base file name:
     java.util.logging.FileHandler.count=10
+```
 
 To tell to the JVM where the properties file is placed you need to set the *"java.util.logging.config.file"* system property to it. Example:
 
+```java
     > java -Djava.util.logging.config.file=mylog.properties ...
+```
 
 # Set the logging level
 
@@ -59,29 +63,37 @@ To change the logging level without modify the logging configuration just set th
 
 ## In the server configuration
 
-Open the file **orientdb-server-config.xml** and add or update these lines at the end of the file inside the {{{<properties>}}} section:
+Open the file **orientdb-server-config.xml** and add or update these lines at the end of the file inside the <code><properties></code> section:
+```xml
       <entry value="fine" name="log.console.level" />
       <entry value="fine" name="log.file.level" />
+```
 
 # = At startup
 
 Set the system property *"log.console.level"* and *"log.file.level"* to the levels you want using the -D parameter of java.
 
 Example:
+```java
     > java -Dlog.console.level=FINE ...
+```
 
 ### At run-time
 
-The system variable can be setted at startup using the {{{System.setProperty()}}} API. Example:
+The system variable can be setted at startup using the <code>System.setProperty()</code> API. Example:
+```java
     public void main(String[] args){
       System.setProperty("log.console.level", "FINE");
       ...
     }
+```
 
 
 ## Install Log formatter
 
 OrientDB Server uses own LogFormatter. To use the same by your application call:
+```java
     OLogManager.installCustomFormatter();
+```
 
 Before 1.0rc2 the custom LogFormatter was installed automatically.

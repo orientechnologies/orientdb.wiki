@@ -4,10 +4,12 @@ The **SQL Truncate Class** command truncates a record without loading it. Useful
 
 ## Syntax
 
-{{{TRUNCATE RECORD <rid>*}}}
+```
+TRUNCATE RECORD <rid>*
+```
 
 Where:
-- **rid** [RecordID](Concepts#RecordID) to truncate. To truncate multiple records in one shot, list all the [RecordIDs](Concepts#RecordID) separated by comma inside squared brackets.
+- **rid** [[RecordID|Concepts#recordid]] to truncate. To truncate multiple records in one shot, list all the [[RecordIDs|Concepts#recordid]] separated by comma inside squared brackets.
 
 ### Returns
 
@@ -16,14 +18,18 @@ The number of records truncated.
 ## Examples
 
 Truncates the record **#20:3**:
+```java
     TRUNCATE RECORD 20:3
+```
 
 Truncates 3 records all together:
+```java
     TRUNCATE RECORD [20:0, 20:1, 20:2]
+```
 
 
-See also [SQL Delete Command](SQLDelete).
+See also [[SQL Delete Command|SQL-Delete]].
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

@@ -8,7 +8,7 @@ Create a new database.
 
 {{{create database <database-url> <user> <password> <storage-type> [Where:
 
-- *database-url*   The url of the database to create in the format '{{{<mode>:<path>}}}'
+- *database-url*   The url of the database to create in the format '<code><mode>:<path></code>'
 - *user*           with local database is the database's user name, in remote database is the Server's administrator name
 - *password*       with local database is the server's password, in remote database is the Server's administrator password
 - *storage-type*   The type of the storage between 'local' for disk-based database and 'memory' for in memory only database.
@@ -28,4 +28,4 @@ Create a new database.
 To create a static database to use it from the server look at: 
 [http://code.google.com/p/orient/wiki/DBServer#Storages Server configuration storages](<db-type>]}}}).
 
-This is a command of the Orient console. To know all the commands go to [[Console Commands|Console commands]].
+This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].

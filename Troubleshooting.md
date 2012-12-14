@@ -3,7 +3,7 @@
 This page aims to link all the guides to Problems and Troubleshooting.
 
 **Sub sections**
-- [[Troubleshooting Java|Troubleshooting Java API]]
+- [[Troubleshooting Java API|Troubleshooting-Java]]
 
 ** Topics **
 <wiki:toc min_depth="2" max_depth="4" />
@@ -25,7 +25,7 @@ This means that probably default timeouts are too low and server side operation 
 
 Your maven configuration points to the old Orient Technologies repository: http://www.orientechnologies.com/listing/m2. Follow this configuration: [## Record id invalid -1:-2
 
-This message is relative to a temporary [Concepts#RecordID RecordID](Download#Via_MAVEN_repository].) generated inside a transaction. For more information look at [[Transactions]]. This means that the record hasn't been correctly serialized.
+This message is relative to a temporary [[Concepts#RecordID RecordID|Download#via_maven_repository].]] generated inside a transaction. For more information look at [[Transactions]]. This means that the record hasn't been correctly serialized.
 
 ## Brand new records are created with version major than 0
 
@@ -38,9 +38,13 @@ When OrientDB starts to serialize records goes recursively from the root A. When
 ## Why it's so slow with index and massive insertion?
 
 Try to enable automatic flush of index nodes. Via API:
+```java
     OGlobalConfiguration.MVRBTREE_LAZY_UPDATES.setValue(-1);
+```
 or via configuration:
+```java
     java ... -Dmvrbtree.optimizeThreshold=-1 ...
+```
 
 ## Error: com.orientechnologies.orient.core.db.record.ORecordLazySet cannot be cast to com.orientechnologies.orient.core.db.record.OIdentifiable
 
