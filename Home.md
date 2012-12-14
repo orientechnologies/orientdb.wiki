@@ -2,6 +2,8 @@
 
 [![Build Status](https://secure.travis-ci.org/nuvolabase/orientdb.png?branch=master)](https://travis-ci.org/nuvolabase/orientdb)
 
+**NOTE: This page has been moved with a script and therefore some links are not working. Until everything is fixed please refer to the original WiKi: http://code.google.com/p/orient/wiki/Main**
+
 ## Are you new in OrientDB?
 
 1. What is OrientDB? Look at [[Presentations]] to know the main features
