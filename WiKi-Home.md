@@ -11,7 +11,7 @@
 1. Start using OrientDB from [[Tutorials]]
 1. Have question, troubles, problems? Jump to the [OrientDB User Group](http://groups.google.com/group/orient-database)
 1. [Who is using OrientDB in production?](Production_deployments)
-1. Interested about the future of OrientDB ? Look at the [[Roadmap]]
+1. Interested about the future of OrientDB ? Look at the [Roadmap](https://github.com/nuvolabase/orientdb/issues/milestones)
 1. Need [NuvolaBase Professional Support](http://www.nuvolabase.com/site/professional.html)?
 1. Need a [course](http://www.nuvolabase.com/site/training.html)?
 1. Follow OrientDB at the next [[Events]]!
