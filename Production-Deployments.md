@@ -10,6 +10,10 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 <a href="http://www.sky.com"><img src="http://assets.sky.com/images/sky.jpg" /></a>
 [SKY](http://www.sky.com) uses OrientDB in production.
 
+### [Spielo](http://www.spielo.com)
+<a href="http://www.spielo.com"><img src="http://www.spielo.com/sites/all/themes/spieloloon/logo.png" /></a>
+[Spielo](http://www.spielo.com) SPIELO International™ designs, manufactures, and distributes top-performing games, cabinets, central systems, and associated software to legal gaming markets around the world. SPIELO uses OrientDB to store millions of documents every day. Thanks to OrientDB SPIELO can analyze its huge amount of data in real time.
+
 ### [NuvolaBase](http://www.nuvolabase.com)
 <a href="http://www.nuvolabase.com"><img src="http://www.nuvolabase.com/site/images/logo_hp.png" width="75" /></a>
 [NuvolaBase](http://www.nuvolabase.com) provides database as service in the Cloud. The entire infrastructure is based on OrientDB servers in clustered configuration with more than 500 online databases
