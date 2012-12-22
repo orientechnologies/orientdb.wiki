@@ -8,7 +8,7 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 
 ### [SKY](http://www.sky.com)
 <a href="http://www.sky.com"><img src="http://assets.sky.com/images/sky.jpg" /></a>
-[SKY](http://www.sky.com) uses OrientDB since 2011. 
+[SKY](http://www.sky.com) uses OrientDB in production.
 
 ### [NuvolaBase](http://www.nuvolabase.com)
 <a href="http://www.nuvolabase.com"><img src="http://www.nuvolabase.com/site/images/logo_hp.png" width="75" /></a>
