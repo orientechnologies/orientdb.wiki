@@ -2,11 +2,28 @@
 
 ## Next events
 
-<a href="http://techforum.mail.ru/"><img src="http://techforum.mail.ru/images/logomail.png" width="150" align="right" /></a>
-- October 17th 2012
-  - Moscow, Russia
-  - Fourth Forum Technology Mail.Ru Group will be held October 17, 2012 at the [Moscow Exhibition Center InfoSpace](http://info-space.ru/), and will focus on Web technologies. One day life is IT-community focus within the walls of the center [InfoSpace](http://info-space.ru/). Participants expect gigabytes of useful information about new trends in web technologies, reports and master classes by international IT-professionals with world-renowned experts and leading Mail.Ru Group. Since the first Forum of Technology, it became clear that it attracts a lot of attention, are interested in both experienced and novice developers and system administrators. Last year the event was attended by 800 people, and Spring Forum, held in April 2012, has collected more than a thousand students. In 2012 the event was decided to carry out not once, but twice a year - spring and fall. What will happen with the Forum: A wide range of topics - from the NoSQL and cloud technologies to languages, trends and programming techniques, as well as management of web development. Overseas speakers, high-level experts who will talk about new technologies and tools, authenticated scale projects.<p>Title of the talk: "OrientDB: the scalable Document-Graph Database"</p>
-  - Russian and English
+## Past events
+
+<a href="http://javaday.lv/"><img src="http://javaday.lv/img/logo.png" width="150" align="right" /></a>
+- November 29th 2012
+  - Riga, Latvia
+  - The conference is organised by Latvian Java User Group and Oracle at November 29th in Riga, Latvia. This is going to be a major Baltics IT event welcoming 200 Java programmers from the region. Registration is now open. Tickets are given out for EUR 10.59. For any questions please contact Latvian JUG.<p>Title of the talk: "Switching from the Relational to the Graph model"</p>
+  - English
+  - Luca Garulli
+
+
+<a href="http://allyourbaseconf.com"><img src="http://allyourbaseconf.com/assets/img/character-large.png" width="150" align="right" /></a>
+- November 23rd 2012
+  - Oxford, UK
+  - All Your Base Conference - A database conference for web developers. Join us for a one day conference to explore noSQL technologies, RDMS and client-side solutions, with talks from database creators and industry leaders.<p>Title of the talk: "Switching from the Relational to the Graph model"</p>
+  - English
+  - Luca Garulli
+
+<a href="http://jseverywhere.eu"><img src="http://jseverywhere.eu/wp-content/uploads/2012/07/logo-JSE-eu-square.png" width="150" align="right" /></a>
+- November 16-17 2012
+  - Paris, France
+  - For the first time in Europe, JS.everywhere() Europe is an event focused on the advancement and promotion of JavaScript in the enterprise. Join us in beautiful Paris for a full day of inspiring and informative talks focused on JavaScript by the industry's most passionate experts, preceded by a bonus day of in-depth Wakanday workshops (compliments of 4D), focused on the development platform for Web and mobile applications for enterprise.<p>Title of the talk: "OrientDB: a new collaborative way to develop Internet applications based on Javascript and NoSQL"</p>
+  - English
   - Luca Garulli
 
 <a href="http://topconf.com/Conference/Abstracts/TypesafeNoSQLisitpossible/tabid/214/language/en-US/Default.aspx"><img src="http://topconf.com/portals/0/Content/Bilder/Logos/Topconf%20logo%20160x160blank.png" width="150" align="right" /></a>
@@ -16,28 +33,12 @@
   - English
   - The user [Maciek Prochniak](http://topconf.com/Conference/Speakers/MaciejPr%C3%B3chniak/tabid/213/language/en-US/Default.aspx)
 
-<a href="http://jseverywhere.eu"><img src="http://jseverywhere.eu/wp-content/uploads/2012/07/logo-JSE-eu-square.png" width="150" align="right" /></a>
-- November 16-17 2012
-  - Paris, France
-  - For the first time in Europe, JS.everywhere() Europe is an event focused on the advancement and promotion of JavaScript in the enterprise. Join us in beautiful Paris for a full day of inspiring and informative talks focused on JavaScript by the industry's most passionate experts, preceded by a bonus day of in-depth Wakanday workshops (compliments of 4D), focused on the development platform for Web and mobile applications for enterprise.<p>Title of the talk: "OrientDB: a new collaborative way to develop Internet applications based on Javascript and NoSQL"</p>
-  - English
+<a href="http://techforum.mail.ru/"><img src="http://techforum.mail.ru/images/logomail.png" width="150" align="right" /></a>
+- October 17th 2012
+  - Moscow, Russia
+  - Fourth Forum Technology Mail.Ru Group will be held October 17, 2012 at the [Moscow Exhibition Center InfoSpace](http://info-space.ru/), and will focus on Web technologies. One day life is IT-community focus within the walls of the center [InfoSpace](http://info-space.ru/). Participants expect gigabytes of useful information about new trends in web technologies, reports and master classes by international IT-professionals with world-renowned experts and leading Mail.Ru Group. Since the first Forum of Technology, it became clear that it attracts a lot of attention, are interested in both experienced and novice developers and system administrators. Last year the event was attended by 800 people, and Spring Forum, held in April 2012, has collected more than a thousand students. In 2012 the event was decided to carry out not once, but twice a year - spring and fall. What will happen with the Forum: A wide range of topics - from the NoSQL and cloud technologies to languages, trends and programming techniques, as well as management of web development. Overseas speakers, high-level experts who will talk about new technologies and tools, authenticated scale projects.<p>Title of the talk: "OrientDB: the scalable Document-Graph Database"</p>
+  - Russian and English
   - Luca Garulli
-
-<a href="http://allyourbaseconf.com"><img src="http://allyourbaseconf.com/assets/img/character-large.png" width="150" align="right" /></a>
-- November 23rd 2012
-  - Oxford, UK
-  - All Your Base Conference - A database conference for web developers. Join us for a one day conference to explore noSQL technologies, RDMS and client-side solutions, with talks from database creators and industry leaders.<p>Title of the talk: "Switching from the Relational to the Graph model"</p>
-  - English
-  - Luca Garulli
-
-<a href="http://javaday.lv/"><img src="http://javaday.lv/img/logo.png" width="150" align="right" /></a>
-- November 29th 2012
-  - Riga, Latvia
-  - The conference is organised by Latvian Java User Group and Oracle at November 29th in Riga, Latvia. This is going to be a major Baltics IT event welcoming 200 Java programmers from the region. Registration is now open. Tickets are given out for EUR 10.59. For any questions please contact Latvian JUG.<p>Title of the talk: "Switching from the Relational to the Graph model"</p>
-  - English
-  - Luca Garulli
-
-## Past events
 
 <a href="http://2012.nosql-matters.org/bcn"><img src="http://2012.nosql-matters.org/cgn/wp-content/uploads/2012/02/Logo-NoSQL-matters-300dpi.jpg" width="150" align="right" /></a>
 - October 6 2012
