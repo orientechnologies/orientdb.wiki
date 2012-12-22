@@ -77,4 +77,4 @@ Update command can take a JSON as value to update:
 ```
 
 
-To know more about the SQL syntax used in Orient take a look to: [[SQL Query|SQL-Query]].
+To know more about the SQL syntax used in Orient take a look to: [[SQL-Query|SQL-Query]].

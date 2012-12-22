@@ -12,7 +12,7 @@ Additionally, there are performance considerations that should be considered on 
 65205b66ddede24ec097328bc88a7b84
 
 Queries:
-1. <code>select [...](label='employee'].in.id) from CountryType from [1. {{{select [...](...]</code>) from PersonType from [...]}}}}
+1. <code>select [...](label='employee'].in.id) from CountryType from [1. <code>select [...](...]</code>) from PersonType from [...]</code>}
 
 The query (1) will intend to apply the "where" filtering and projections to less number of vertices and, therefore will perform faster that the query (2). Therefore, it is advisable to assign the pivot class to the class with higher average of items relevant for the query to remove unnecessary loops from the evaluation, i.e. usually the one with lower multiplicity.
 

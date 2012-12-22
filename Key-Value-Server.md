@@ -136,7 +136,7 @@ The protocols supported today are:
 
 ## Listeners
 
-You can configure multiple listeners by adding items under the <code><listeners></code> tag and selecting the ip-address and TCP/IP port to bind. The protocol used must be listed in the [protocols section](#Protocols).
+You can configure multiple listeners by adding items under the <code>&lt;listeners&gt;</code> tag and selecting the ip-address and TCP/IP port to bind. The protocol used must be listed in the [protocols section](#Protocols).
 
 ## Storages
 

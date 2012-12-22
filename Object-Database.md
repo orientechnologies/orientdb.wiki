@@ -22,7 +22,7 @@ If you're using the Object Database interface connected to a remote server (not 
 
 # Introduction
 
-The OrientDB **Object Interface** works on top of the [[Document Database|Document-Database]] and works like an Object Database: manages Java objects directly. It uses the Java Reflection to register the classes  and [Javassist tool](http://www.jboss.org/javassist) to manage the Object-to-Document conversion. Please consider that the Java Reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made only at first time.
+The OrientDB **Object Interface** works on top of the [[Document-Database|Document-Database]] and works like an Object Database: manages Java objects directly. It uses the Java Reflection to register the classes  and [Javassist tool](http://www.jboss.org/javassist) to manage the Object-to-Document conversion. Please consider that the Java Reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made only at first time.
 
 Future implementation could use also the byte-code enhancement techniques in addition.
 
@@ -412,7 +412,7 @@ Example:
 
 Although OrientDB is part of NoSQL databases, supports the SQL engine, or at least a subset of it with such extensions to work with objects and graphs.
 
-To know more about the SQL syntax supported go to: [[SQL Query|SQL-Query]].
+To know more about the SQL syntax supported go to: [[SQL-Query|SQL-Query]].
 
 Example:
 
@@ -464,7 +464,7 @@ Until the release 1.0rc9 the Object Database was implemented as the class <code>
 
 **This implementation and documentation refers to all ODatabaseObjectXXX deprecated classes.**
 
-The Orient Object DB works on top of the [[Document Database|Document-Database]] and it's able to treat Java objects without the use of pre-processor, byte enhancer or Proxy classes. It uses the simpler way: the Java Reflection. Please consider that the Java reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made at first time. Future implementation could use the byte-code enhancement techniques in addition.
+The Orient Object DB works on top of the [[Document-Database|Document-Database]] and it's able to treat Java objects without the use of pre-processor, byte enhancer or Proxy classes. It uses the simpler way: the Java Reflection. Please consider that the Java reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made at first time. Future implementation could use the byte-code enhancement techniques in addition.
 
 Read more about the [[Binding between Java Objects and Records|Object-2-Record-Java-Binding]].
 

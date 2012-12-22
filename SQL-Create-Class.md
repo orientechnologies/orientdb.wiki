@@ -34,7 +34,7 @@ Create the class 'Car' with clusterId 10:
 
 ## Abstract class
 
-Create the class 'Person' as [Concepts#Abstract_Class abstract](ABSTRACT]):
+Create the class 'Person' as [[ABSTRACT]|Concepts#abstract_classabstract]]:
 ```java
     CREATE CLASS Person ABSTRACT
 ```
@@ -43,4 +43,4 @@ To remove a class use the [Drop Class](SQLRemoveClass) command.
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

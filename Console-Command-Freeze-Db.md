@@ -31,4 +31,4 @@ To release database use the [[Release Database|Console-Command-Release-Db]] comm
 
 To know more about SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

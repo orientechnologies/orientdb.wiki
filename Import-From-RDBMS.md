@@ -151,7 +151,7 @@ Leave only the <code>INSERT INTO</code> statements. OrientDB supports not only I
 
 ## Create links
 
-At this point you need to create links as relationships in OrientDB. The  [Create Link command](SQLCreateLink) creates links between two or more records of type Document. In facts in the Relational world relationships are resolved as foreign keys.
+At this point you need to create links as relationships in OrientDB. The  [[Create Link command|SQL-Create-Link]] creates links between two or more records of type Document. In facts in the Relational world relationships are resolved as foreign keys.
 
 Using OrientDB, instead, you have direct relationship as in your object model. So the navigation is from *Post* to *Comment* and not viceversa as for Relational model. For this reason you need to create a link as **INVERSE**.
 
@@ -222,4 +222,4 @@ Select all the posts commented today. In this case we're assuming a property "da
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

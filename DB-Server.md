@@ -206,10 +206,10 @@ Plug-ins (old name "Handler") are the way the OrientDB Server can be extended.
 To write your own plug-in read below [Extend the server](Extend_the_server).
 
 Available plugins:
-- [[Automatic Backup|Automatic-Backup]]
+- [[Automatic-Backup|Automatic-Backup]]
 - [[EMail Plugin|Mail-Plugin]]
-- [JMX Plugin](JMXPlugin)
-- [[Distributed Server Manager|Distributed-Server-Manager]]
+- [[JMX Plugin|JMX-Plugin]]
+- [[Distributed-Server-Manager|Distributed-Server-Manager]]
 - [[Server-side script interpreter|Javascript-Command#enable_server_side_scripting]]
 
 ## Protocols
@@ -221,7 +221,7 @@ The protocols supported today are:
 
 ## Listeners
 
-You can configure multiple listeners by adding items under the <code><listeners></code> tag and selecting the ip-address and TCP/IP port to bind. The protocol used must be listed in the [protocols section](#Protocols). Listeners can be configured with single port or port range. If a range of ports is specified, then it will try to acquire the first port available. If no such port is available, then an error is thrown.
+You can configure multiple listeners by adding items under the <code>&lt;listeners&gt;</code> tag and selecting the ip-address and TCP/IP port to bind. The protocol used must be listed in the [protocols section](#Protocols). Listeners can be configured with single port or port range. If a range of ports is specified, then it will try to acquire the first port available. If no such port is available, then an error is thrown.
 By default the Server configuration activates connections from both the protocols:
 - **binary**: by default the binary connections are listened to the port range 2424-2430.
 - **http**: by default the HTTP connections are listened to the port range 2480-2490.
@@ -243,7 +243,7 @@ Example of configuration:
                loaded-at-startup="true" />
 ```
 
-To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb) or create it dinamically using the [[Java API|Java-API]].
+To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb) or create it dinamically using the [[Java-API|Java-API]].
 
 ## Users
 
@@ -281,7 +281,7 @@ Supported resources are:
 
 ## Create new user with some privileges
 
-To configure a new user open the **config/orientdb-server-config.xml** file and add a new XML tag under the tag <code><users></code>:
+To configure a new user open the **config/orientdb-server-config.xml** file and add a new XML tag under the tag <code>&lt;users&gt;</code>:
 
 ```xml
     <users>

@@ -13,12 +13,12 @@ Bear in mind that field names are case-sensitive. If you have a class !MyClass w
 - [[Update|SQL-Update]] to update one or more records
 - [[Delete|SQL-Delete]] to delete one or more records
 - [[Create Vertex|SQL-Create-Vertex]] and [[Create Edge|SQL-Create-Edge]] to work with graphs
-- [Truncate Class](SQLTruncateClass), [Truncate Cluster](SQLTruncateCluster), [Truncate Record](SQLTruncateRecord)
-- [Grant](SQLGrant) and [Revoke](SQLRevoke)
-- [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [Drop Class](SQLRemoveClass), [Create Property](SQLCreateProperty), [Alter Property](SQLAlterProperty), [Drop Property](SQLRemoveProperty)
-- [Create Index](SQLCreateIndex), [Rebuild Index](SQLRebuildIndex), [Drop Index](SQLRemoveIndex)
-- [Create Link](SQLCreateLink)
-- [Find References](SQLFindReferences)
-- [Alter Database](SQLAlterDatabase), [Alter Cluster](SQLAlterCluster)
+- [[Truncate Class|SQL-Truncate-Class]], [[Truncate Cluster|SQL-Truncate-Cluster]], [[Truncate Record|SQL-Truncate-Record]]
+- [[Grant|SQL-Grant]] and [[Revoke|SQL-Revoke]]
+- [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [Drop Class](SQLRemoveClass), [[Create Property|SQL-Create-Property]], [[Alter Property|SQL-Alter-Property]], [Drop Property](SQLRemoveProperty)
+- [[Create Index|SQL-Create-Index]], [[Rebuild Index|SQL-Rebuild-Index]], [Drop Index](SQLRemoveIndex)
+- [[Create Link|SQL-Create-Link]]
+- [[Find References|SQL-Find-References]]
+- [[Alter Database|SQL-Alter-Database]], [[Alter Cluster|SQL-Alter-Cluster]]
 - [[Pagination]]
 - [[Syntax|SQL-Syntax]]

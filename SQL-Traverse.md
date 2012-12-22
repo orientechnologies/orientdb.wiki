@@ -4,7 +4,7 @@
 
 Traverse is a special command that retrieves the connected records crossing the relationships. This command works not only with graph API but at document level. This means you can traverse relationships between invoice and customers without the need to model the domain using the Graph API.
 
-To know more look at [[Java Traverse|Java-Traverse]] page.
+To know more look at [[Java-Traverse|Java-Traverse]] page.
 
 # Syntax
 
@@ -15,7 +15,7 @@ To know more look at [[Java Traverse|Java-Traverse]] page.
 - **[fields](#Fields)** are the list of fields you want to traverse.
 - **[target](#Target)** can be a class, one or more clusters, a single [[RID|Concepts#recordid]], a set of [[RID|Concepts#recordid]]s or another command like another TRAVERSE (as recursion) or a [[SELECT|SQL-Query]]
 - **[[LET|SQL-Query#let_block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
-- **[[while|SQL-Where]]** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using <code>$depth < <x></code> where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
+- **[[while|SQL-Where]]** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using <code>$depth &lt; &lt;x&gt;</code> where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
 - **max-records** sets the maximum result the command can return
 
 ## Fields
@@ -45,7 +45,7 @@ Traverse command uses the following variables in the context:
 - **OTraverseRecordProcess**, represent a traversed record
 - **OTraverseFieldProcess**, represent a traversal through a record's field
 - **OTraverseMultiValueProcess**, use on fields that are multivalue: arrays, collections and maps
-- **$history**, as the set of all the records traversed as a <code>Set<ORID></code>.
+- **$history**, as the set of all the records traversed as a <code>Set&lt;ORID&gt;</code>.
 
 # Examples
 
@@ -98,7 +98,7 @@ To return or use the current path in traversal refer to the **$path** variable:
 
 # Using TRAVERSE with Graph model and API
 
-Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [[Graph Database|Graph-Database]] model.
+Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [[Graph-Database|Graph-Database]] model.
 
 Following this model all is based on the concepts of the Vertex (or Node) as the class "V" and the Edge (or Arc, Connection, Link, etc.) as the class "E". So if you want to traverse in a direction you have to use the class name when declare the traversing fields. Below the directions:
 - **OUTGOING**, use <code>V.out, E.in</code> because vertices are connected with the "out" field but the edge exits as "in" field.

@@ -4,7 +4,7 @@
 
 OrientDB supports the [Multi Master replication](http://en.wikipedia.org/wiki/Multi-master_replication). This means that all the nodes in the cluster are Master and are able to read and write to the database. This allows to scale up horizontally without bottlenecks like most of any other RDBMS and NoSQL solution do.
 
-Replication works only in the [[Distributed architecture|Distributed-Architecture]] and is subject to [[Distributed routing|Distributed-Routing]] in the cluster.
+Replication works only in the [[Distributed-Architecture|Distributed-Architecture]] and is subject to [[Distributed-Routing|Distributed-Routing]] in the cluster.
 
 # How does it work?
 
@@ -75,6 +75,6 @@ All the Server Nodes are perfectly aligned to the last operation id.
 # Further readings
 
 Continue with:
-- [[Distributed architecture|Distributed-Architecture]]
-- [[Distributed routing|Distributed-Routing]] in the cluster
+- [[Distributed-Architecture|Distributed-Architecture]]
+- [[Distributed-Routing|Distributed-Routing]] in the cluster
 - [[Distributed database configuration|Distributed-Configuration]]

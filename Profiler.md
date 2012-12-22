@@ -38,9 +38,9 @@ A hook value is not collected in central way, but it's gathered at runtime by ca
 
 Follows the main categories of metrics:
 
-- **<code>db.<db-name></code>**: database related metrics
-- **<code>db.<db-name>.cache</code>**: metrics about db's caching
-- **<code>db.<db-name>.index</code>**: metrics about db's indexes
+- **<code>db.&lt;db-name&gt;</code>**: database related metrics
+- **<code>db.&lt;db-name&gt;.cache</code>**: metrics about db's caching
+- **<code>db.&lt;db-name&gt;.index</code>**: metrics about db's indexes
 - **<code>system</code>**: system metrics like CPU, memory, OS, etc.
 - **<code>system.disk</code>**: File system metrics
 - **<code>process</code>**: not strictly related to database but to the process (JVM) that is running OrientDB as client, server or embedded

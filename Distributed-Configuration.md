@@ -46,11 +46,11 @@ Example in **orientdb-cserver-config.xml** file:
     </orient-server>
 ```
 Where:
-- **<code><enabled></code>** to enable or disable the plugin. Can be **<code>true</code>** or **<code>false</code>**
-- **<code><alias></code>** the node's alias. If the alias is not specified, then <code><ip-address>:<port></code> will be taken, i.e. **<code>192.168.0.100:2424</code>**. Use this to assign a name that makes sense like "europe1" to the first european node.
-- **<code><configuration></code>** specifies the Hazelcast's file name
+- **<code>&lt;enabled&gt;</code>** to enable or disable the plugin. Can be **<code>true</code>** or **<code>false</code>**
+- **<code>&lt;alias&gt;</code>** the node's alias. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**. Use this to assign a name that makes sense like "europe1" to the first european node.
+- **<code>&lt;configuration&gt;</code>** specifies the Hazelcast's file name
 
-**<code><db.**></code>** is the configuration for the default database. To define ad-hoc configuration specify **<code>db.<db-name></code>** where **<code>db-name</code>** is the database's name to configure in clustering.
+**<code>&lt;db.**&gt;</code>** is the configuration for the default database. To define ad-hoc configuration specify **<code>db.&lt;db-name&gt;</code>** where **<code>db-name</code>** is the database's name to configure in clustering.
 
 ## Node configuration
 
@@ -63,9 +63,9 @@ The configuration can be set per single node. Use '<code>**</code>' to specify d
     }
 ```
 Where:
-- **<code><node-id></code>** is the node's id. If the alias is not specified, then <code><ip-address>:<port></code> will be taken, i.e. **<code>192.168.0.100:2424</code>**
-- **<code><default-cluster-id></code>** is the cluster's id
-- **<code><default-cluster-name></code>** is the cluster's name as string
+- **<code>&lt;node-id&gt;</code>** is the node's id. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**
+- **<code>&lt;default-cluster-id&gt;</code>** is the cluster's id
+- **<code>&lt;default-cluster-name&gt;</code>** is the cluster's name as string
 
 ## Record cluster configuration
 
@@ -84,21 +84,21 @@ The record cluster configuration specifies how to replicate a record cluster. Sy
     }
 ```
 Where:
-- **<code><cluster-name></code>** is the cluster's name as string
-- **<code><op-name</code>** can be:
+- **<code>&lt;cluster-name&gt;</code>** is the cluster's name as string
+- **<code>&lt;op-name</code>** can be:
 - **<code>create</code>** for creation
 - **<code>read</code>** for read by other nodes
 - **<code>update</code>** for update
 - **<code>delete</code>** for deletion
-- **<code><direction></code>** can be:
+- **<code>&lt;direction&gt;</code>** can be:
 - '**in**': if the operation can be executed on incoming requests from other nodes
 - '**out**': if the operation can be executed on outgoing requests against other nodes
 - '**in-out**': for both above
-- **<code><mode></code>** is the execution mode and can be:
+- **<code>&lt;mode&gt;</code>** is the execution mode and can be:
 - **<code>synchronous</code>** when the requester (the client) waits until the execution is completed. This assure the data is physically persisted in multiple places when the client receives the ACK. In case of error a conflict will be created.
 - **<code>asynchronous</code>** to don't wait for the replication because will be executed in background. In case of error a conflict will be created.
 - **<code>fire_and_forget</code>** to don't wait for the replication because will be executed in background forgetting the result. In case of error a conflict will NOT be created.
-- **<code><offline-max-buffer></code>** is the maximum size of log file before to mark the cluster as unaligned and therefore requiring a manual synchronization
+- **<code>&lt;offline-max-buffer&gt;</code>** is the maximum size of log file before to mark the cluster as unaligned and therefore requiring a manual synchronization
 
 The default cluster configuration is:
 ```java
@@ -127,8 +127,8 @@ The record class configuration specifies how to replicate a class. Syntax:
     }
 ```
 Where:
-- **<code><class-name></code>** is the class's name as string
-- **<code><default-cluster></code>** is the default cluster for the class.
+- **<code>&lt;class-name&gt;</code>** is the class's name as string
+- **<code>&lt;default-cluster&gt;</code>** is the default cluster for the class.
 
 ## Real world example
 

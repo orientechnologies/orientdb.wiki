@@ -143,7 +143,7 @@ Once implemented create a .jar file containing your class and put it under the $
 
 ### Register it in the server configuration
 
-Change the <code>orientdb-server-config.xml</code> file adding your hook inside the <code><hooks></code> tag. The position can be one of following values FIRST, EARLY, REGULAR, LATE, LAST:
+Change the <code>orientdb-server-config.xml</code> file adding your hook inside the <code>&lt;hooks&gt;</code> tag. The position can be one of following values FIRST, EARLY, REGULAR, LATE, LAST:
 ```xml
     <hook class="org.orientdb.test.MyHook" position="REGULAR"/>
 ```
@@ -161,14 +161,14 @@ If your hook must be configurable with external parameters write the parameters 
 
 And in your Java class implement the config() method to read the parameter:
 ```java
-      private String userCanDelete;
-      ...
-      public void config(OServer oServer, OServerParameterConfiguration[] iParams) {
-        for (OServerParameterConfiguration param : iParams) {
-          if (param.name.equalsIgnoreCase("userCanDelete")) {
-            userCanDelete = param.value;
-          }
-        }
-      }
-      ...
+private String userCanDelete;
+...
+public void config(OServer oServer, OServerParameterConfiguration[] iParams) {
+  for (OServerParameterConfiguration param : iParams) {
+    if (param.name.equalsIgnoreCase("userCanDelete")) {
+      userCanDelete = param.value;
+    }
+  }
+}
+...
 ```

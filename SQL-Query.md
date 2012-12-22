@@ -1,6 +1,6 @@
 # SQL Queries
 
-Orient supports the SQL language to execute queries against the engine. Look at the [[operators|SQL-Where#operators]] and [[functions|SQL-Where#functions]].
+Orient supports the SQL language to execute queries against the engine. Look at the [[operators|SQL-Where#operators]] and [[Functions|SQL-Where#functions]].
 
 # Syntax =
 
@@ -14,8 +14,8 @@ Orient supports the SQL language to execute queries against the engine. Look at 
 - **[LET](#LET_block)** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
 - **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending)
-- **SKIP** skips <code><SkipRecords></code> records from the result set. This is useful in [[pagination|Pagination]] together with LIMIT.
-- **LIMIT** sets the maximum record the query can return to <code><MaxRecords></code>. This is useful in [[pagination|Pagination]] together with SKIP.
+- **SKIP** skips <code>&lt;SkipRecords&gt;</code> records from the result set. This is useful in [[Pagination|Pagination]] together with LIMIT.
+- **LIMIT** sets the maximum record the query can return to <code>&lt;MaxRecords&gt;</code>. This is useful in [[Pagination|Pagination]] together with SKIP.
 
 *NOTE: Starting from 1.0rc7 the **RANGE** keyword has been removed. To execute range queries use the BETWEEN operator against @rid as explained  in [[Pagination]].*
 
@@ -37,9 +37,9 @@ OrientDB has extended projections to allow special operators like {{{[example:
 a343bce104a2f4af5783f9adf61a93e4
 
 The convention naming for the returned document's fields are:
-- the field name for plain fields <code>invoice -> invoice</code>
-- the first field name for chained fields, like <code>invoice.customer.name -> invoice</code>
-- the name of the function for functions, like <code>max(salary) -> max</code>
+- the field name for plain fields <code>invoice -&gt; invoice</code>
+- the first field name for chained fields, like <code>invoice.customer.name -&gt; invoice</code>
+- the name of the function for functions, like <code>max(salary) -&gt; max</code>
 
 If the target field already exists, a progressive number is used as prefix. Example:
 ```java

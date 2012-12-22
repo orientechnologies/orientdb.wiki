@@ -12,7 +12,7 @@ The Graph Edition, also called "Graph(Ed)", contains [OrientDB](http://www.orien
 - [Gremlin](http://wiki.github.com/tinkerpop/gremlin) is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
 - [Pipes](http://pipes.tinkerpop.com) is a graph-based data flow framework for Java 1.6+. A process graph is composed of a set of process vertices connected to one another by a set of communication edges. Pipes supports the splitting, merging, and transformation of data from input to output.
 
-No more pains when work with [TinkerPop](http://www.tinkerpop.com) stuff on top of OrientDB. This integration allows (finally!) to use both the power of OrientDB SQL engine and [[GREMLIN|Gremlin]] language. You can finally have the best of both worlds!
+No more pains when work with [TinkerPop](http://www.tinkerpop.com) stuff on top of OrientDB. This integration allows (finally!) to use both the power of OrientDB SQL engine and [[Gremlin|Gremlin]] language. You can finally have the best of both worlds!
 
 # Download
 
@@ -131,46 +131,46 @@ For more information about the databases and the proper formats of URLs go [[her
 ```
 Once connected, you may view the information about the database by typing [[info|Console-Command-Info]] command:
 ```java
-    > info
-    Current database: tinkerpop (url=remote:localhost/tinkerpop)
-    
-    CLUSTERS:
-    ----------------------------------------------+------+---------------------+-----------+
-     NAME                                         |  ID  | TYPE                | RECORDS   |
-    ----------------------------------------------+------+---------------------+-----------+
-     internal                                     |     0| Physical            |         3 |
-     index                                        |     1| Physical            |        16 |
-     default                                      |     2| Physical            |         0 |
-     orole                                        |     3| Physical            |         3 |
-     ouser                                        |     4| Physical            |         3 |
-     ographvertex                                 |     5| Physical            |       809 |
-     ographedge                                   |     6| Physical            |      8049 |
-    ----------------------------------------------+------+---------------------+-----------+
-     TOTAL                                                                            8883 |
-    ---------------------------------------------------------------------------------------+
-    
-    CLASSES:
-    ----------------------------------------------+------+---------------------+-----------+
-     NAME                                         |  ID  | CLUSTERS            | RECORDS   |
-    ----------------------------------------------+------+---------------------+-----------+
-     OGraphVertex                                 |    2 | 5                   |       809 |
-     ORole                                        |    0 | 3                   |         3 |
-     OGraphEdge                                   |    4 | 6                   |      8049 |
-     OUser                                        |    1 | 4                   |         3 |
-    ----------------------------------------------+------+---------------------+-----------+
-     TOTAL                                                                           17722 |
-    ---------------------------------------------------------------------------------------+
-    
-    INDEXES:
-    ----------------------------------------------+------------+----+-----------+
-     NAME                                         | TYPE       |AUTO| RECORDS   |
-    ----------------------------------------------+------------+----+-----------+
-     edges                                        | NOTUNIQUE  | Y  |        89 |
-     vertices                                     | NOTUNIQUE  | Y  |       977 |
-     dictionary                                   | DICTIONARY | N  |         0 |
-    ----------------------------------------------+------------+----+-----------+
-     TOTAL = 3                                                             1066 |
-    ----------------------------------------------------------------------------+
+> info
+Current database: tinkerpop (url=remote:localhost/tinkerpop)
+
+CLUSTERS:
+----------------------------------------------+------+---------------------+-----------+
+ NAME                                         |  ID  | TYPE                | RECORDS   |
+----------------------------------------------+------+---------------------+-----------+
+ internal                                     |     0| Physical            |         3 |
+ index                                        |     1| Physical            |        16 |
+ default                                      |     2| Physical            |         0 |
+ orole                                        |     3| Physical            |         3 |
+ ouser                                        |     4| Physical            |         3 |
+ ographvertex                                 |     5| Physical            |       809 |
+ ographedge                                   |     6| Physical            |      8049 |
+----------------------------------------------+------+---------------------+-----------+
+ TOTAL                                                                            8883 |
+---------------------------------------------------------------------------------------+
+
+CLASSES:
+----------------------------------------------+------+---------------------+-----------+
+ NAME                                         |  ID  | CLUSTERS            | RECORDS   |
+----------------------------------------------+------+---------------------+-----------+
+ OGraphVertex                                 |    2 | 5                   |       809 |
+ ORole                                        |    0 | 3                   |         3 |
+ OGraphEdge                                   |    4 | 6                   |      8049 |
+ OUser                                        |    1 | 4                   |         3 |
+----------------------------------------------+------+---------------------+-----------+
+ TOTAL                                                                           17722 |
+---------------------------------------------------------------------------------------+
+
+INDEXES:
+----------------------------------------------+------------+----+-----------+
+ NAME                                         | TYPE       |AUTO| RECORDS   |
+----------------------------------------------+------------+----+-----------+
+ edges                                        | NOTUNIQUE  | Y  |        89 |
+ vertices                                     | NOTUNIQUE  | Y  |       977 |
+ dictionary                                   | DICTIONARY | N  |         0 |
+----------------------------------------------+------------+----+-----------+
+ TOTAL = 3                                                             1066 |
+----------------------------------------------------------------------------+
 ```
 
 A lot of stuff! This database has been loaded with the input file taken from [TinkerPop](http://www.tinkerpop.com) project [graph-example-2.xml](https://raw.github.com/tinkerpop/blueprints/master/blueprints-test/src/main/resources/com/tinkerpop/blueprints/pgm/util/graphml/graph-example-2.xml).
@@ -178,7 +178,7 @@ A lot of stuff! This database has been loaded with the input file taken from [Ti
 The more relevant things are that we've 809 Vertices and 8049 Edges so it's a good training to get acquainted with GraphDBs.
 ## Execute the first GREMLIN script
 
-To execute [[GREMLIN|Gremlin]] scripts you can use the gremlin console (gremlin.sh/gremlin.bat) or OrientDB console by prefixing "gremlin" at the statement. Example to retrieve the first 10 vertices:
+To execute [[Gremlin|Gremlin]] scripts you can use the gremlin console (gremlin.sh/gremlin.bat) or OrientDB console by prefixing "gremlin" at the statement. Example to retrieve the first 10 vertices:
 ```java
     > gremlin g.V[0..9]
     
@@ -187,7 +187,7 @@ To execute [[GREMLIN|Gremlin]] scripts you can use the gremlin console (gremlin.
     Script executed in 0,049000 sec(s).
 ```
 
-Want to know more about [[GREMLIN|Gremlin]]? Follow this tutorial by [Marko Rodriguez](http://markorodriguez.com/):
+Want to know more about [[Gremlin|Gremlin]]? Follow this tutorial by [Marko Rodriguez](http://markorodriguez.com/):
 
 <wiki:video url="http://www.youtube.com/watch?v=5wpTtEBK4-E" />
 
@@ -224,7 +224,7 @@ Now go back again into the "*Query*" tab to try the power of the integration bet
 
 ## Command
 
-If you want to use raw [[GREMLIN|Gremlin]] click on the "**Command**" tab, select **GREMLIN** as language and type this text:
+If you want to use raw [[Gremlin|Gremlin]] click on the "**Command**" tab, select **GREMLIN** as language and type this text:
 ```java
     g.V[0..9]
 ```
@@ -233,27 +233,27 @@ That means "From the current Graph (**g** variable), get all the vertices (**V**
 
 [http://www.orientechnologies.com/images/graphed-tutorial-command.png]
 
-In this case raw [[GREMLIN|Gremlin]] engine will be called.
+In this case raw [[Gremlin|Gremlin]] engine will be called.
 
 # Java API
 
 ## GREMLIN() function
 
-This function enriches the OrientDB's SQL language to execute a [[GREMLIN|Gremlin]] statement for projections.
+This function enriches the OrientDB's SQL language to execute a [[Gremlin|Gremlin]] statement for projections.
 
 Example: retrieve the first 3 out edges of the first 2 vertexes:
 
 ```xml
     List<ODocument> resultset = db.query(new OSQLSynchQuery("SELECT GREMLIN( 'current.out[0..3]' ) as value from V limit 2"));
 ```
-The [[GREMLIN|Gremlin]] result will be contained inside the "value" field of the document retrieved.
+The [[Gremlin|Gremlin]] result will be contained inside the "value" field of the document retrieved.
 ```java
     resultset.get(0).field( "value" );
 ```
 
 ## GREMLIN command
 
-The OCommandGremlin is a new class to execute [[GREMLIN|Gremlin]] script. The usage is the same of SQL commands:
+The OCommandGremlin is a new class to execute [[Gremlin|Gremlin]] script. The usage is the same of SQL commands:
 
 ```java
     db.command(new OCommandGremlin("g.V[0..10]")).execute();

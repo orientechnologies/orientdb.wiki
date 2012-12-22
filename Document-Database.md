@@ -18,9 +18,9 @@ If you're using the Document Database interface connected to a remote server (no
 
 # Introduction
 
-The Orient Document DB is the base of higher-level implementation like [[ObjectDatabase|Object-Database]] and [[GraphDatabase|Graph-Database]]. The Document Database API has the following features:
+The Orient Document DB is the base of higher-level implementation like [[Object-Database|Object-Database]] and [[Graph-Database|Graph-Database]]. The Document Database API has the following features:
 - supports [Multi threads](#Multi-threading) access
-- supports [transactions](#Transactions)
+- supports [[#Transactions|Transactions]]
 - supports [queries](#Query)
 - supports [traverse](#Traverse)
 - very flexible: can be used in schema-full, schema-less or schema-hybrid mode.
@@ -47,7 +47,7 @@ This is the very first example. While the code is pretty clear and easy to under
 
 Before to execute any operation you need an opened database instance. You can [open an existent database](#Open_a_database) or [create a new one](#Create_a_new_database). Databases instances aren't thread safe, so use one database per thread.
 
-Before to open or create a database instance you need a valid URL. URL is where the database is available. URL says what kind of [[will be used. for example *memory:* means in-memory only database, *local:* is for embedded ones and *remote:* to use a remote database hosted on a up & running [DBServer OrientDB Server|Concepts#storage]]] instance. For more information look at [[Database URL|Concepts#database_url]].
+Before to open or create a database instance you need a valid URL. URL is where the database is available. URL says what kind of [[will be used. for example *memory:* means in-memory only database, *local:* is for embedded ones and *remote:* to use a remote database hosted on a up & running [[DBServer OrientDB Server|Concepts#storage]]] instance. For more information look at [[Database URL|Concepts#database_url]].
 
 Database instances must be closed once finished to release precious resources. To assure it the most common usage is to enclose all the database operations inside a try/finally block:
 ```java
@@ -184,7 +184,7 @@ Example:
 
 Although OrientDB is part of the NoSQL database community, it supports a subset of SQL that allows it to process links to documents and graphs.
 
-To know more about the SQL syntax supported go to: [[SQL Query|SQL-Query]].
+To know more about the SQL syntax supported go to: [[SQL-Query|SQL-Query]].
 
 Example of a SQL query:
 ```java
@@ -317,7 +317,7 @@ The Index Manager allows to manage the index life-cycle such as creation, deleti
 ```java
     OIndex<?> idx = database.getMetadata().getIndexManager().getIndex("Profile.name");
 ```
-Where "Profile.name" is the index name. Note that by default OrientDB assigns the name as <code><class>.<property></code> for automatic indexes created against a class's property.
+Where "Profile.name" is the index name. Note that by default OrientDB assigns the name as <code>&lt;class&gt;.&lt;property&gt;</code> for automatic indexes created against a class's property.
 
 The [OIndex](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndex.java) interface it's similar to a Java Map and provides methods to get, put, remove and count items. Examples of retrieving records using a UNIQUE index against the name and a NOTUNIQUE index against the gender:
 ```java

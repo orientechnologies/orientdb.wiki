@@ -17,13 +17,13 @@ This plugin is configured as a [[Server handler|DB-Server#handlers]]. The plugin
 <table>
   <tr><th>Name</th><th>Description</th><th>Type</th><th>Example</th><th>Since</th></tr>
   <tr><td>enabled</td><td>true to turn on, false (default) is turned off</td><td>boolean</td><td>true</td><td>1.2.0</td></tr>
-  <tr><td><code>profile.<name>.mail.smtp.host</code></td><td>The SMTP host name or ip-address</td><td>string</td><td>smtp.gmail.com</td><td>1.2.0</td></tr>
-  <tr><td><code>profile.<name>.mail.smtp.port</code></td><td>The SMTP port</td><td>number</td><td>587</td><td>1.2.0</td></tr>
-  <tr><td><code>profile.<name>.mail.smtp.auth</code></td><td>Authenticate in SMTP</td><td>boolean</td><td>true</td><td>1.2.0</td></tr>
-  <tr><td><code>profile.<name>.mail.smtp.starttls.enable</code></td><td>Enable the starttls</td><td>boolean</td><td>true</td><td>1.2.0</td></tr>
-  <tr><td><code>profile.<name>.mail.smtp.user</code></td><td>The SMTP username</td><td>string</td><td>yoda@starwars.com</td><td>1.2.0</td></tr>
-  <tr><td><code>profile.<name>.mail.smtp.password</code></td><td>The SMTP password</td><td>string</td><td>UseTh3F0rc3</td><td>1.2.0</td></tr>
-  <tr><td><code>profile.<name>.mail.date.format</code></td><td>The date format to use, default is "yyyy-MM-dd HH:mm:ss"</td><td>string</td><td>yyyy-MM-dd HH:mm:ss</td><td>1.2.0</td></tr>
+  <tr><td><code>profile.&lt;name&gt;.mail.smtp.host</code></td><td>The SMTP host name or ip-address</td><td>string</td><td>smtp.gmail.com</td><td>1.2.0</td></tr>
+  <tr><td><code>profile.&lt;name&gt;.mail.smtp.port</code></td><td>The SMTP port</td><td>number</td><td>587</td><td>1.2.0</td></tr>
+  <tr><td><code>profile.&lt;name&gt;.mail.smtp.auth</code></td><td>Authenticate in SMTP</td><td>boolean</td><td>true</td><td>1.2.0</td></tr>
+  <tr><td><code>profile.&lt;name&gt;.mail.smtp.starttls.enable</code></td><td>Enable the starttls</td><td>boolean</td><td>true</td><td>1.2.0</td></tr>
+  <tr><td><code>profile.&lt;name&gt;.mail.smtp.user</code></td><td>The SMTP username</td><td>string</td><td>yoda@starwars.com</td><td>1.2.0</td></tr>
+  <tr><td><code>profile.&lt;name&gt;.mail.smtp.password</code></td><td>The SMTP password</td><td>string</td><td>UseTh3F0rc3</td><td>1.2.0</td></tr>
+  <tr><td><code>profile.&lt;name&gt;.mail.date.format</code></td><td>The date format to use, default is "yyyy-MM-dd HH:mm:ss"</td><td>string</td><td>yyyy-MM-dd HH:mm:ss</td><td>1.2.0</td></tr>
 </table>
 
 Default configuration in orientdb-server-config.xml. Example:

@@ -1,6 +1,6 @@
 # SQL Create Edge
 
-This command creates a new Edge into the database. Edges, together with Vertices, are the main components of a [[Graph Database|Graph-Database]]. An Edge is a document of class OGraphEdge or a sub-class. Look also how to [[Create Vertex|SQL-Create-Vertex]].
+This command creates a new Edge into the database. Edges, together with Vertices, are the main components of a [[Graph-Database|Graph-Database]]. An Edge is a document of class OGraphEdge or a sub-class. Look also how to [[Create Vertex|SQL-Create-Vertex]].
 
 ## Syntax
 

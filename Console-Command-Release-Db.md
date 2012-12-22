@@ -30,4 +30,4 @@ To freeze database use the [[Freeze Database|Console-Command-Freeze-Db]] command
 
 To know more about SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

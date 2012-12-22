@@ -34,7 +34,7 @@ Every single database has a default manual index of type "DICTIONARY" called "**
 
 # Create an index
 
-Creates a new index. To create an automatic index bound to a schema property use section "ON" of create index command or use as name the <code><class.property></code> notation. But assure to have created the schema for it before the index. See the example below.
+Creates a new index. To create an automatic index bound to a schema property use section "ON" of create index command or use as name the <code>&lt;class.property&gt;</code> notation. But assure to have created the schema for it before the index. See the example below.
 
 Syntax:
 ```xml
@@ -42,7 +42,7 @@ Syntax:
 ```
 Where:
 
-- **name** logical name of index. Can be **<code><class>.<property></code>** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
+- **name** logical name of index. Can be **<code>&lt;class&gt;.&lt;property&gt;</code>** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
 - **class-name** name of class that automatic index created for. Class with such name must already exist in database
 - **prop-names** comma-separated list of properties for which automatic index is created for. Property with such name must already exist in schema. If property belongs to one of the Map types (LINKMAP, EMBEDDEDMAP) you can specify will be keys or values used for index generation. Use "by key" or "by value" expressions for that, if nothing will be specified keys will be used during index creation.
 - **type**, between 'unique', 'notunique' and 'fulltext'
@@ -75,7 +75,7 @@ Example of composite index
     CREATE INDEX books ON Book (author, title, publicationYears) unique
 ```
 
-For more information look at [Create index command](SQLCreateIndex).
+For more information look at [[Create index command|SQL-Create-Index]].
 
 # Drop an index
 

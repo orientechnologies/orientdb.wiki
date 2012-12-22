@@ -50,4 +50,4 @@ CREATE LINK comments FROM comments.!PostId To posts.Id INVERSE
 
 To know more about other SQL commands look at [SQL SQL commands](INVERSE]}}}).
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

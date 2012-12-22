@@ -33,10 +33,10 @@ Syntax:
     > copy database <database-name> <server-name>:<server-port> <database-type>
 ```
 Where:
-- <code><database-name></code> is the database name
-- <code><server-name>></code> remote server name as host or ip address
-- <code><server-port>></code> remote server port number
-- <code><database-type></code> is the database type between the supported ones: local, for persistent database, and memory for a volatile database
+- <code>&lt;database-name&gt;</code> is the database name
+- <code>&lt;server-name&gt;&gt;</code> remote server name as host or ip address
+- <code>&lt;server-port&gt;&gt;</code> remote server port number
+- <code>&lt;database-type&gt;</code> is the database type between the supported ones: local, for persistent database, and memory for a volatile database
 
 Example to copy the demo database to another server using it as a persistent (local) database:
 ```java
@@ -50,9 +50,9 @@ Syntax:
     > replication start <database-name> <server-name>:<server-port>
 ```
 Where:
-- <code><database-name></code> is the database name
-- <code><server-name>></code> remote server name as host or ip address
-- <code><server-port>></code> remote server port number
+- <code>&lt;database-name&gt;</code> is the database name
+- <code>&lt;server-name&gt;&gt;</code> remote server name as host or ip address
+- <code>&lt;server-port&gt;&gt;</code> remote server port number
 
 Example to start the replication against the database copied in the previous example:
 ```java
@@ -66,9 +66,9 @@ Syntax:
     > replication stop <database-name> <server-name>:<server-port>
 ```
 Where:
-- <code><database-name></code> is the database name
-- <code><server-name>></code> remote server name as host or ip address
-- <code><server-port>></code> remote server port number
+- <code>&lt;database-name&gt;</code> is the database name
+- <code>&lt;server-name&gt;&gt;</code> remote server name as host or ip address
+- <code>&lt;server-port&gt;&gt;</code> remote server port number
 
 Example to stop the replication against the one started in the previous example:
 ```java
@@ -83,9 +83,9 @@ Syntax:
     > replication align <database-name> <server-name>:<server-port>
 ```
 Where:
-- <code><database-name></code> is the database name
-- <code><server-name>></code> remote server name as host or ip address
-- <code><server-port>></code> remote server port number
+- <code>&lt;database-name&gt;</code> is the database name
+- <code>&lt;server-name&gt;&gt;</code> remote server name as host or ip address
+- <code>&lt;server-port&gt;&gt;</code> remote server port number
 
 Example to align the database replicated above:
 ```java
@@ -101,9 +101,9 @@ Syntax:
     > replication get journal <database-name> <server-name>:<server-port>
 ```
 Where:
-- <code><database-name></code> is the database name
-- <code><server-name>></code> remote server name as host or ip address
-- <code><server-port>></code> remote server port number
+- <code>&lt;database-name&gt;</code> is the database name
+- <code>&lt;server-name&gt;&gt;</code> remote server name as host or ip address
+- <code>&lt;server-port&gt;&gt;</code> remote server port number
 
 Example to display the replication journal against the one started in the previous example:
 ```java
@@ -126,9 +126,9 @@ Syntax:
     > replication reset journal <database-name> <server-name>:<server-port>
 ```
 Where:
-- <code><database-name></code> is the database name
-- <code><server-name>></code> remote server name as host or ip address
-- <code><server-port>></code> remote server port number
+- <code>&lt;database-name&gt;</code> is the database name
+- <code>&lt;server-name&gt;&gt;</code> remote server name as host or ip address
+- <code>&lt;server-port&gt;&gt;</code> remote server port number
 
 Example to reset the replication against the one started in the previous example:
 ```java
@@ -145,7 +145,7 @@ Syntax:
     > replication get conflicts <database-name>
 ```
 Where:
-- <code><database-name></code> is the database name
+- <code>&lt;database-name&gt;</code> is the database name
 
 Example to retrieve the replication conflicts:
 ```java

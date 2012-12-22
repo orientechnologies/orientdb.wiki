@@ -33,4 +33,4 @@ To display all the cluster configured in the current database use the command [[
 
 To delete a cluster use the command [[Drop Cluster|Console-Command-Drop-Cluster]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

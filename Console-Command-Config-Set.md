@@ -27,4 +27,4 @@ Where:
 
 To know all the configuration values use the [[config|Console-Command-Config]]. To read a configuration value use the [[config get|Console-Command-Config-Get]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

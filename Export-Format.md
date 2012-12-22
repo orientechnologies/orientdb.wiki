@@ -91,7 +91,7 @@ Contains the schema as classes and properties.
   <tr><td>schema-version</td><td>Version of the record where the schema is stored. Range: 0-2,147,483,647</td><td>Integer</td></tr>
   <tr><td>class-name</td><td>Class name</td><td>String</td></tr>
   <tr><td>default-cluster-id</td><td>Default cluster id for the class. Represents the cluster where records will be stored</td><td>Integer</td></tr>
-  <tr><td>cluster-ids</td><td>Array of cluster ids where the class records can be stored. The first is always the <code><default-cluster-id></code></td><td>Array of Integer</td></tr>
+  <tr><td>cluster-ids</td><td>Array of cluster ids where the class records can be stored. The first is always the <code>&lt;default-cluster-id&gt;</code></td><td>Array of Integer</td></tr>
   <tr><td>property-name</td><td>Name of the property</td><td>String</td></tr>
   <tr><td>property-type</td><td>Property type between the [[supported ones|Types]]</td><td>String</td></tr>
   <tr><td>property-is-mandatory</td><td>Is this property mandatory? true or false</td><td>Boolean</td></tr>
@@ -126,7 +126,7 @@ Contains the exported records with metadata (prefixed by @) and fields.
 <table>
   <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
   <tr><td>record-type</td><td>Record type: d = document, b = binary, f = flat</td><td>String</td></tr>
-  <tr><td>record-id</td><td>[[RecordID|Concepts#recordid]] in the format <code>#<cluster-id>:<cluster-position></code></td><td>String</td></tr>
+  <tr><td>record-id</td><td>[[RecordID|Concepts#recordid]] in the format <code>#&lt;cluster-id&gt;:&lt;cluster-position&gt;</code></td><td>String</td></tr>
   <tr><td>record-version</td><td>Record version from 0 to 2,147,483,647</td><td>Integer</td></tr>
   <tr><td>record-class</td><td>Record class name</td><td>String</td></tr>
   <tr><td>field-name</td><td>Field name</td><td>String</td></tr>

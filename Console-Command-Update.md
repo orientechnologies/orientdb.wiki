@@ -59,6 +59,6 @@ To learn more about conditions look at [[SQLWhere WHERE conditions|Concepts#reco
     > update Account remove addresses = 'Luca'
 ```
 
-To learn more about the SQL syntax used by Orient take a look at: [[SQL Query|SQL-Query]].
+To learn more about the SQL syntax used by Orient take a look at: [[SQL-Query|SQL-Query]].
 
-This is one of the commands of the Orient console. To see all the commands go to [[Console commands|Console-Commands]].
+This is one of the commands of the Orient console. To see all the commands go to [[Console-Commands|Console-Commands]].

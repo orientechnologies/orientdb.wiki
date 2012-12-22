@@ -66,8 +66,8 @@ To know all the commands supported by the Orient console open it and type **help
   <tr><td>[[create database|Console-Command-Create-Db]]</td><td>Creates a new database</td></tr>
   <tr><td>[[Console Command Create Data Segment|create datasegment]]</td><td>Creates a new data-segment</td></tr>
   <tr><td>[[create edge|SQL-Create-Edge]]</td><td>Create a new edge connecting two vertices</td></tr>
-  <tr><td>[create index](SQLCreateIndex)</td><td>Create a new index</td></tr>
-  <tr><td>[create link](SQLCreateLink)</td><td>Create a link reading a RDBMS JOIN</td></tr>
+  <tr><td>[[create index|SQL-Create-Index]]</td><td>Create a new index</td></tr>
+  <tr><td>[[create link|SQL-Create-Link]]</td><td>Create a link reading a RDBMS JOIN</td></tr>
   <tr><td>[[create vertex|SQL-Create-Vertex]]</td><td>Create a new vertex</td></tr>
   <tr><td>[[declare intent|Console-Command-Declare-Intent]]</td><td>Declares an intent</td></tr>
   <tr><td>[[delete|Console-Command-Delete]]</td><td>Deletes a record from the database using the SQL syntax. To know more about the [[SQL syntax go here|SQL-Query]]</td></tr>
@@ -81,15 +81,15 @@ To know all the commands supported by the Orient console open it and type **help
   <tr><td>[[drop class|SQL-Drop-Class]]</td><td>Drop a class</td></tr>
   <tr><td>[drop cluster](SQLDropCluster)</td><td>Drop a cluster</td></tr>
   <tr><td>[[drop database|Console-Command-Drop-Db]]</td><td>Drop a database</td></tr>
-  <tr><td>[drop index](SQLDropIndex)</td><td>Drop an index</td></tr>
-  <tr><td>[drop property](SQLDropProperty)</td><td>Drop a property from a schema class</td></tr>
-  <tr><td>[explain](SQLExplain)</td><td>Explain a command by displaying the profiling values while executing it</td></tr>
+  <tr><td>[[drop index|SQL-Drop-Index]]</td><td>Drop an index</td></tr>
+  <tr><td>[[drop property|SQL-Drop-Property]]</td><td>Drop a property from a schema class</td></tr>
+  <tr><td>[[explain|SQL-Explain]]</td><td>Explain a command by displaying the profiling values while executing it</td></tr>
   <tr><td>[[export database|Console-Command-Export]]</td><td>Exports a database</td></tr>
   <tr><td>[[export record|Console-Command-Export-Record]]</td><td>Exports a record in any of the supported format (i.e. json)</td></tr>
-  <tr><td>[find references](SQLFindReferences)</td><td>Find the references to a record</td></tr>
+  <tr><td>[[find references|SQL-Find-References]]</td><td>Find the references to a record</td></tr>
   <tr><td>[[Console Freeze Database|freeze database]]</td><td>Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [[Console Release Database|release database]] to release it</td></tr>
   <tr><td>[[get|Console-Command-Get]]</td><td>Returns the value of a property</td></tr>
-  <tr><td>[grant](SQLGrant)</td><td>Grants a permission to a user</td></tr>
+  <tr><td>[[grant|SQL-Grant]]</td><td>Grants a permission to a user</td></tr>
   <tr><td>[[import database|Console-Command-Import]]</td><td>Imports a database previously exported</td></tr>
   <tr><td>[[Console Command Indexes|Indexes]]</td><td>Displays information about indexes</td></tr>
   <tr><td>[[info|Console-Command-Info]]</td><td>Displays information about current status</td></tr>
@@ -99,16 +99,16 @@ To know all the commands supported by the Orient console open it and type **help
   <tr><td>[[jss|Javascript-Command#via_console]]</td><td>Executes a Javascript in the server</td></tr>
   <tr><td>[[Console Command List Databases|list databases]]</td><td>List the available databases</td></tr>
   <tr><td>[[load record|Console-Command-Load-Record]]</td><td>Loads a record in memory and set it as the current one</td></tr>
-  <tr><td>[[profiler|Console-Command-Profiler]]</td><td>Controls the [[Profiler]]</td></tr>
+  <tr><td>[[Profiler|Console-Command-Profiler]]</td><td>Controls the [[Profiler]]</td></tr>
   <tr><td>[[properties|Console-Command-Properties]]</td><td>Returns all the configured properties</td></tr>
   <tr><td>pwd</td><td>Display current path</td></tr>
-  <tr><td>[rebuild index](SQLRebuildIndex)</td><td>Rebuild an index</td></tr>
+  <tr><td>[[rebuild index|SQL-Rebuild-Index]]</td><td>Rebuild an index</td></tr>
   <tr><td>[[Console Release Database|release database]]</td><td>Releases a [[Console Freeze Database|frozed]] database</td></tr>
   <tr><td>[[reload record|Console-Command-Reload-Record]]</td><td>Reloads a record in memory and set it as the current one</td></tr>
   <tr><td>[[Console Command Reload Schema|reload schema]]</td><td>Reloads the schema</td></tr>
   <tr><td>[[rollback|Console-Command-Rollback]]</td><td>Rollbacks the active transaction started with [[begin|Console-Command-Begin]]</td></tr>
   <tr><td>[[select|Console-Command-Select]]</td><td>Executes a SQL query against the database and display the results. To know more about the [[SQL syntax go here|SQL-Query]]</td></tr>
-  <tr><td>[revoke](SQLRevoke)</td><td>Revokes a permission to a user</td></tr>
+  <tr><td>[[revoke|SQL-Revoke]]</td><td>Revokes a permission to a user</td></tr>
   <tr><td>[[set|Console-Command-Set]]</td><td>Changes the value of a property</td></tr>
   <tr><td>[[Console Command Sleep|sleep]]</td><td>Sleep for the time specified. Useful on scripts</td></tr>
   <tr><td>[[show holes|Console-Command-Show-Holes]]</td><td>Displays the database's holes</td></tr>

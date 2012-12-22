@@ -76,5 +76,5 @@ Today transactions can't be distributed across multiple servers. The transaction
 
 Continue with:
 - [[Replication]] of databases
-- [[Distributed routing|Distributed-Routing]] in the cluster
+- [[Distributed-Routing|Distributed-Routing]] in the cluster
 - [[Distributed database configuration|Distributed-Configuration]]

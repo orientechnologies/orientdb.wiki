@@ -54,7 +54,7 @@ Now let's go creating 2 users: "luca" and "steve". First ask the current roles i
       1|     #4:1|reader              |0                   |{database=2, database.schema=2, database.cluster.internal=2, database.cluster.orole=2, database.cluster.ouser=2, database.class.*=2, database.cluster.*=2, database.command=2, database.hook.record=2}|null
       2|     #4:2|writer              |0                   |{database=2, database.schema=7, database.cluster.internal=2, database.cluster.orole=2, database.cluster.ouser=2, database.class.*=15, database.cluster.*=15, database.command=15, database.hook.record=15}|null
     ---+---------+--------------------+--------------------+--------------------+--------------------
-    
+
     3 item(s) found. Query executed in 0.045 sec(s).
 ```
 Found it, it's the #4:2. Not create 2 users with as first role #4:2 (writer):
@@ -105,7 +105,7 @@ To check if everything is ok execute a select against vertices:
       0|     #9:0|food                |Pizza               |[1]                 |[1]
       1|     #9:1|restaurant          |Dante's Pizza       |[1]                 |null                |[1]
     ---+---------+--------------------+--------------------+--------------------+--------------------+--------------------
-    
+
     2 item(s) found. Query executed in 0.034 sec(s).
 ```
 # Create a simple graph as user 'Steve'
@@ -147,7 +147,7 @@ Now check the graph just created:
       0|     #9:2|car                 |Ferrari Modena      |[1]                 |[1]
       1|     #9:3|driver              |steve               |[1]                 |null                |[1]
     ---+---------+--------------------+--------------------+--------------------+--------------------+--------------------
-    
+
     2 item(s) found. Query executed in 0.034 sec(s).
 ```
 

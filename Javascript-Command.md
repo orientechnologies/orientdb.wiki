@@ -40,44 +40,44 @@ Below an example to display the result of a query server and client side.
 ### Interactive mode
 
 ```java
-    $ ./console.sh
-    OrientDB console v.1.0-SNAPSHOT (build 11761) www.orientechnologies.com
-    Type 'help' to display all the commands supported.
-    
-    orientdb> connect remote:localhost/demo admin admin
-    Connecting to database [remote:localhost/demo] with user 'admin'...OK
-    
-    orientdb> jss var r = db.query('select from ouser');print(r);r
-    
-    ---+---------+--------------------+--------------------+--------------------+--------------------
-      #| RID     |name                |password            |status              |roles
-    ---+---------+--------------------+--------------------+--------------------+--------------------
-      0|     #4:0|admin               |{SHA-256}8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918|ACTIVE              |[1]
-      1|     #4:1|reader              |{SHA-256}3D0941964AA3EBDCB00CCEF58B1BB399F9F898465E9886D5AEC7F31090A0FB30|ACTIVE              |[1]
-      2|     #4:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]
-    ---+---------+--------------------+--------------------+--------------------+--------------------
-    Script executed in 0,073000 sec(s). Returned 3 records
-    
-    orientdb> exit
+$ ./console.sh
+OrientDB console v.1.0-SNAPSHOT (build 11761) www.orientechnologies.com
+Type 'help' to display all the commands supported.
+
+orientdb> connect remote:localhost/demo admin admin
+Connecting to database [remote:localhost/demo] with user 'admin'...OK
+
+orientdb> jss var r = db.query('select from ouser');print(r);r
+
+---+---------+--------------------+--------------------+--------------------+--------------------
+  #| RID     |name                |password            |status              |roles
+---+---------+--------------------+--------------------+--------------------+--------------------
+  0|     #4:0|admin               |{SHA-256}8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918|ACTIVE              |[1]
+  1|     #4:1|reader              |{SHA-256}3D0941964AA3EBDCB00CCEF58B1BB399F9F898465E9886D5AEC7F31090A0FB30|ACTIVE              |[1]
+  2|     #4:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]
+---+---------+--------------------+--------------------+--------------------+--------------------
+Script executed in 0,073000 sec(s). Returned 3 records
+
+orientdb> exit
 ```
 
 ### Batch mode
 
 The same example above is execute in batch mode:
 ```java
-    $ ./console.sh "connect remote:localhost/demo admin admin;jss var r = db.query('select from ouser');print(r);r;exit"
-    OrientDB console v.1.0-SNAPSHOT (build 11761) www.orientechnologies.com
-    Type 'help' to display all the commands supported.
-    Connecting to database [remote:localhost/demo] with user 'admin'...OK
-    
-    ---+---------+--------------------+--------------------+--------------------+--------------------
-      #| RID     |name                |password            |status              |roles
-    ---+---------+--------------------+--------------------+--------------------+--------------------
-      0|     #4:0|admin               |{SHA-256}8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918|ACTIVE              |[1]
-      1|     #4:1|reader              |{SHA-256}3D0941964AA3EBDCB00CCEF58B1BB399F9F898465E9886D5AEC7F31090A0FB30|ACTIVE              |[1]
-      2|     #4:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]
-    ---+---------+--------------------+--------------------+--------------------+--------------------
-    Script executed in 0,099000 sec(s). Returned 3 records
+$ ./console.sh "connect remote:localhost/demo admin admin;jss var r = db.query('select from ouser');print(r);r;exit"
+OrientDB console v.1.0-SNAPSHOT (build 11761) www.orientechnologies.com
+Type 'help' to display all the commands supported.
+Connecting to database [remote:localhost/demo] with user 'admin'...OK
+
+---+---------+--------------------+--------------------+--------------------+--------------------
+  #| RID     |name                |password            |status              |roles
+---+---------+--------------------+--------------------+--------------------+--------------------
+  0|     #4:0|admin               |{SHA-256}8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918|ACTIVE              |[1]
+  1|     #4:1|reader              |{SHA-256}3D0941964AA3EBDCB00CCEF58B1BB399F9F898465E9886D5AEC7F31090A0FB30|ACTIVE              |[1]
+  2|     #4:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]
+---+---------+--------------------+--------------------+--------------------+--------------------
+Script executed in 0,099000 sec(s). Returned 3 records
 ```
 
 # Examples of usage

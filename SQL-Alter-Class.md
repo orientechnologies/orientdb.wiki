@@ -20,7 +20,7 @@ Where:
 - **ADDCLUSTER**, add a cluster to be part of the class (since v1.1.0)
 - **REMOVECLUSTER**, remove a cluster from a class. The cluster will be not deleted. (since v1.1.0)
 - **STRICTMODE**, enable or disable the strict mode. With the strict mode enabled you work in schema-full mode and you can't add new properties in record if the class
-- **CUSTOM**, to set custom properties. Property name and value must be expressed using the syntax: "<code><name>=<value></code>" without spaces between name and value
+- **CUSTOM**, to set custom properties. Property name and value must be expressed using the syntax: "<code>&lt;name&gt;=&lt;value&gt;</code>" without spaces between name and value
 - **attribute-value**, is the new attribute value to set
 
 ## Examples
@@ -58,4 +58,4 @@ To create a class use the [[Create Class|SQL-Create-Class]] command, to remove a
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

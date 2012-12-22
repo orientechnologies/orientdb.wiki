@@ -23,7 +23,7 @@ In this diagram on the left we represent the simplified domain of a PetShop appl
 
 OrientDB supports a superset of [TinkerPop Blueprints](http://blueprints.tinkerpop.com) model, the [Property Graph Model](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model). The difference is that with OrientDB you can create custom types of vertices and edges. In this example the orange classes are Vertex types, while the green one is the Edge type.
 
-To cross the graph you can use the powerful [[GREMLIN|Gremlin]] language, the OrientDB's SQL (an extended version of SQL with new operators to work with Trees and Graphs or a mix of both.
+To cross the graph you can use the powerful [[Gremlin|Gremlin]] language, the OrientDB's SQL (an extended version of SQL with new operators to work with Trees and Graphs or a mix of both.
 
 [[http://www.orientechnologies.com/images/graph-instance.png]]
 
@@ -45,7 +45,7 @@ Extract the name of the animals that eat at 10 AM:
     
     Kelly
 ```
-Usage of SQL + [[GREMLIN|Gremlin]] to extract all the outgoing vertices connected to 'Gaudì' Animal:
+Usage of SQL + [[Gremlin|Gremlin]] to extract all the outgoing vertices connected to 'Gaudì' Animal:
 ```java
     > SELECT GREMLIN("current.out") FROM Animal where name = 'Gaudì'
     
@@ -107,7 +107,7 @@ Traverse all the retrieved nodes with name "Tom". The traversal cross the out ed
 
 To know more about crossing graph in SQL projections look at [SQL Projections](Document_Field_Part#Use_in_graphs).
 
-Or if you've installed the [Graph(Ed)](http://code.google.com/p/orient/wiki/GraphEdTutorial) you can mix [[GREMLIN|Gremlin]] and SQL together:
+Or if you've installed the [Graph(Ed)](http://code.google.com/p/orient/wiki/GraphEdTutorial) you can mix [[Gremlin|Gremlin]] and SQL together:
 
 Simple query against vertexes:
 ```java

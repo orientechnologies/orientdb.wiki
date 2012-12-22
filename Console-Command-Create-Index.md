@@ -16,7 +16,7 @@ Indexes can be:
 ```
 Where:
 
-- **name** logical name of index. Can be **<code><class>.<property></code>** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
+- **name** logical name of index. Can be **<code>&lt;class&gt;.&lt;property&gt;</code>** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
 - **class-name** name of class that automatic index created for. Class with such name must already exist in database
 - **prop-names** comma-separated list of properties that this automatic index is created for. Property with such name must already exist in schema
 - **type**, between 'unique', 'notunique' and 'fulltext'
@@ -28,10 +28,10 @@ Where:
     CREATE INDEX users.Id unique
 ```
 
-For more information look at [Create index command](SQLCreateIndex).
+For more information look at [[Create index command|SQL-Create-Index]].
 
 For complete index guide look at [[Index guide|Indexes]].
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

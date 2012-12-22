@@ -2,7 +2,7 @@
 
 <wiki:toc max_depth="4" />
 
-This guide is specific for the Object Database. Please be sure to read the generic guide to the [[Performance Tuning|Performance-Tuning]].
+This guide is specific for the Object Database. Please be sure to read the generic guide to the [[Performance-Tuning|Performance-Tuning]].
 
 # Massive Insertion
 

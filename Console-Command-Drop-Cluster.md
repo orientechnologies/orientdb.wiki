@@ -28,4 +28,4 @@ To create a new cluster use the [[Create Cluster|Console-Command-Create-Cluster]
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

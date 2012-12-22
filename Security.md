@@ -90,9 +90,9 @@ A role can have none or all the permissions above.
 Resources are strings bound to OrientDB concepts:
 - <code>database</code>
 - <code>database.class</code>
-- <code>database.class.<class-name></code>
+- <code>database.class.&lt;class-name&gt;</code>
 - <code>database.cluster</code>
-- <code>database.cluster.<cluster-name></code>
+- <code>database.cluster.&lt;cluster-name&gt;</code>
 - <code>database.query</code>
 - <code>database.command</code>
 - <code>database.config</code>
@@ -242,5 +242,5 @@ This section contains all the available server's resources. Each user can declar
   <tr><td>server.listDatabases</td><td>Lists the available databases on the server</td></tr>
   <tr><td>database.create</td><td>Creates a new database in the server</td></tr>
   <tr><td>database.drop</td><td>Drops a database</td></tr>
-  <tr><td>database.passthrough</td><td>Starting from 1.0rc7 the server's user can access to all the managed databases if has the resource **database.passthrough** defined. Example:<code><user name="replicator" password="repl" resources="database.passthrough" /></code></td></tr>
+  <tr><td>database.passthrough</td><td>Starting from 1.0rc7 the server's user can access to all the managed databases if has the resource **database.passthrough** defined. Example:<code>&lt;user name="replicator" password="repl" resources="database.passthrough" /&gt;</code></td></tr>
 </table>

@@ -159,7 +159,7 @@ Create the new function with name "factorial" with the parameter "n". Then write
 
 [[http://www.orientdb.org/images/orientdb-studio-function-factorial.png]]
 
-This function calls it self to find the factorial number for <code><num></code> as parameter. The result is <code>3628800.0</code>.
+This function calls it self to find the factorial number for <code>&lt;num&gt;</code> as parameter. The result is <code>3628800.0</code>.
 
 # Server-Side functions
 
@@ -185,10 +185,10 @@ Refer to this object as "request". Example:
   <tr><td>getIfMatch()</td><td>Return the request's IF-MATCH header</td><td>String</td></tr>
   <tr><td>isMultipart()</td><td>Returns if the requests has multipart</td><td>boolean</td></tr>
   <tr><td>getArguments()</td><td>Returns the request's arguments passed in REST form. Example: /2012/10/26</td><td>String[]</td></tr>
-  <tr><td>getArgument(<code><position></code>)</td><td>Returns the request's argument by position, or null if not found</td><td>String</td></tr>
+  <tr><td>getArgument(<code>&lt;position&gt;</code>)</td><td>Returns the request's argument by position, or null if not found</td><td>String</td></tr>
   <tr><td>getParameters()</td><td>Returns the request's parameters</td><td>String</td></tr>
-  <tr><td>getParameter(<code><name></code>)</td><td>Returns the request's parameter by name or null if not found</td><td>String</td></tr>
-  <tr><td>hasParameters(<code><name>*</code>)</td><td>Returns the number of parameters found between those passed</td><td>Integer</td></tr>
+  <tr><td>getParameter(<code>&lt;name&gt;</code>)</td><td>Returns the request's parameter by name or null if not found</td><td>String</td></tr>
+  <tr><td>hasParameters(<code>&lt;name&gt;*</code>)</td><td>Returns the number of parameters found between those passed</td><td>Integer</td></tr>
   <tr><td>getSessionId()</td><td>Returns the session-id</td><td>String</td></tr>
   <tr><td>getURL()</td><td>Returns the request's URL</td><td>String</td></tr>
 </table>
@@ -231,8 +231,8 @@ Refer to this object as "response". Example:
 </table>
 <table><tbody>
   <tr><td>writeContent(String content) </td><td>Writes content directly to the response </td><td>Request object</td></tr>
-  <tr><td>writeRecords(List<code><OIdentifiable></code> records) </td><td>Writes records as response. The records are serialized in JSON format </td><td>Request object</td></tr>
-  <tr><td> writeRecords( List<code><OIdentifiable></code> records, String fetchPlan)</td><td>Writes records as response specifying a fetch-plan to serialize nested records. The records are serialized in JSON format </td><td>Request object</td></tr>
+  <tr><td>writeRecords(List<code>&lt;OIdentifiable&gt;</code> records) </td><td>Writes records as response. The records are serialized in JSON format </td><td>Request object</td></tr>
+  <tr><td> writeRecords( List<code>&lt;OIdentifiable&gt;</code> records, String fetchPlan)</td><td>Writes records as response specifying a fetch-plan to serialize nested records. The records are serialized in JSON format </td><td>Request object</td></tr>
   <tr><td>writeRecord(ORecord record) </td><td> Writes a record as response. The record is serialized in JSON format</td><td>Request object</td></tr>
   <tr><td> writeRecord(ORecord record, String fetchPlan) </td><td> Writes a record as response. The record is serialized in JSON format</td><td>Request object</td></tr>
   <tr><td> send(int code, String reason, String contentType, Object content) </td><td> Sends the complete HTTP response in one call</td><td>Request object</td></tr>
@@ -254,5 +254,5 @@ Refer to this object as "util". Example:
 
 <table>
   <tr><th>Method signature</th><th>Description</th><th>Return type</th></tr>
-  <tr><td>exists(<code><variable>*</code>)</td><td>Returns trues if any of the passed variables are defined. In JS, fr example, a variable is defined if it's not null and not equals to "undefined"</td><td>Boolean</td></tr>
+  <tr><td>exists(<code>&lt;variable&gt;*</code>)</td><td>Returns trues if any of the passed variables are defined. In JS, fr example, a variable is defined if it's not null and not equals to "undefined"</td><td>Boolean</td></tr>
 </table>

@@ -151,7 +151,7 @@ The combination Class/Cluster is very powerful and allows to resolve many use ca
 
 # Relationships
 
-OrientDB supports two kind of relationships: *referenced* and *embedded*. OrientDB can manage relationships in a [[http://code.google.com/p/orient/wiki/Schema#Define_relationships Schema|SQL-Create-Class#abstract_class].]] or in Schema-less scenario.
+OrientDB supports two kind of relationships: *referenced* and *embedded*. OrientDB can manage relationships in a [[http://code.google.com/p/orient/wiki/Schema#Define_relationships Schema|SQL-Create-Class#abstract_class]].]] or in Schema-less scenario.
 
 ## Referenced relationships
 
@@ -238,7 +238,7 @@ Where:
 
 <table>
   <tr><th>Engine</th><th>Description</th><th>Example</th></tr>
-  <tr><td>remote</td><td>The storage will be opened via remote network connection. It requires a OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: <code>remote:<server>:[<port>]/db-name</code>. The port is optional and if not specified is 2480.</td><td>remote:localhost/petshop</td></tr>
+  <tr><td>remote</td><td>The storage will be opened via remote network connection. It requires a OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: <code>remote:&lt;server&gt;:[&lt;port&gt;]/db-name</code>. The port is optional and if not specified is 2480.</td><td>remote:localhost/petshop</td></tr>
   <tr><td>local</td><td>Direct access via the local File System using the path. In this configuration OrientDB runs as embedded. The database can't be opened by multiple processes (if you want this you have to use "remote" instead). It's the fastest access because it avoids any network connection and transfers</td><td>local:C:/temp/databases/petshop/petshop</td></tr>
   <tr><td>memory</td><td>Open a database completely in memory</td><td>memory:petshop</td></tr>
 </table>

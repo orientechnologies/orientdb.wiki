@@ -2,32 +2,31 @@
 
 This page aims to link all the guides to Problems and Troubleshooting.
 
-**Sub sections**
+## Sub sections
 - [[Troubleshooting Java API|Troubleshooting-Java]]
 
-** Topics **
-<wiki:toc min_depth="2" max_depth="4" />
+## Topics
 
-## [Error occurred while locking memory: Unable to lock JVM memory. This can result in part of the JVM being swapped out, especially if mmapping of files enabled. Increase RLIMIT_MEMLOCK or run OrientDB server as root(ENOMEM)
+### [Error occurred while locking memory: Unable to lock JVM memory. This can result in part of the JVM being swapped out, especially if mmapping of files enabled. Increase RLIMIT_MEMLOCK or run OrientDB server as root(ENOMEM)
 
 Don't be scared about it: your OrientDB installation will work perfectly, just it could be slower with database larger than memory.
 
 This lock is needed in case of you work on OS which uses aggressive swapping like Linux. If there is the case when amount of available RAM is not enough to cache all MMAP content OS can swap out rarely used parts of Java heap to the disk and when GC is started to collect garbage we will have performance degradation, to prevent such situation Java heap is locked into memory and prohibited to be flushed on the disk. 
-## com.orientechnologies.orient.core.exception.OStorageException: Error on reading record from file 'default.0.oda', position 2333, size 122,14Mb: the record size is bigger then the file itself (233,99Kb)
+### com.orientechnologies.orient.core.exception.OStorageException: Error on reading record from file 'default.0.oda', position 2333, size 122,14Mb: the record size is bigger then the file itself (233,99Kb)
 
 This usually happens because the database has been corrupted by a hw/sw crash or a hard kill of the process during the writing to disk. If this happens on index clusters just rebuild indexes, otherwise re-import a previously exported database.
 
-## WARNIGN: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level
+### WARNIGN: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level
 
-This means that probably default timeouts are too low and server side operation need more time to complete. Follow these  [PerformanceTuning#Remote_connections.suggestions](MemoryLocker.lockMemory]).
+This means that probably default timeouts are too low and server side operation need more time to complete. Follow these  [[MemoryLocker.lockMemory]|Performance-Tuning#remote_connections.suggestions]].
 
-## Could not find artifact com.orientechnologies:orientdb-core:jar:1.0-SNAPSHOT in orientechnologies-repository(http://www.orientechnologies.com/listing/m2)
+### Could not find artifact com.orientechnologies:orientdb-core:jar:1.0-SNAPSHOT in orientechnologies-repository(http://www.orientechnologies.com/listing/m2)
 
-Your maven configuration points to the old Orient Technologies repository: http://www.orientechnologies.com/listing/m2. Follow this configuration: [## Record id invalid -1:-2
+Your maven configuration points to the old Orient Technologies repository: http://www.orientechnologies.com/listing/m2. Follow this configuration: [### Record id invalid -1:-2
 
-This message is relative to a temporary [[Concepts#RecordID RecordID|Download#via_maven_repository].]] generated inside a transaction. For more information look at [[Transactions]]. This means that the record hasn't been correctly serialized.
+This message is relative to a temporary [[Concepts#recordidrecordid|Download#via_maven_repository]].]] generated inside a transaction. For more information look at [[Transactions]]. This means that the record hasn't been correctly serialized.
 
-## Brand new records are created with version major than 0
+### Brand new records are created with version major than 0
 
 This happens in graphs. Think to this graph of records:
 
@@ -35,7 +34,7 @@ A -> B -> C -> A
 
 When OrientDB starts to serialize records goes recursively from the root A. When A is encountered again to avoid loops it saves the record as empty just to get the RecordID to store into the record C. When the serialization stack ends the record A (that was the first of the stack) is updated because has been created as first but empty.
 
-## Why it's so slow with index and massive insertion?
+### Why it's so slow with index and massive insertion?
 
 Try to enable automatic flush of index nodes. Via API:
 ```java
@@ -46,17 +45,17 @@ or via configuration:
     java ... -Dmvrbtree.optimizeThreshold=-1 ...
 ```
 
-## Error: com.orientechnologies.orient.core.db.record.ORecordLazySet cannot be cast to com.orientechnologies.orient.core.db.record.OIdentifiable
+### Error: com.orientechnologies.orient.core.db.record.ORecordLazySet cannot be cast to com.orientechnologies.orient.core.db.record.OIdentifiable
 
 This happens if you've migrated a database created with an old version of OrientDB where indexes were managed in different way. Just drop and recreate the indexes.
 
-## com.orientechnologies.common.concur.lock.OLockException: File '/tmp/databases/demo/default.0.oda' is locked by another process, maybe the database is in use by another process. Use the remote mode with a OrientDB server to allow multiple access to the same database
+### com.orientechnologies.common.concur.lock.OLockException: File '/tmp/databases/demo/default.0.oda' is locked by another process, maybe the database is in use by another process. Use the remote mode with a OrientDB server to allow multiple access to the same database
 
 This is because the database is locked by another process is using it. To fix:
 - check there's no a process is using OrientDB. Most of the times a OrientDB Server is running. Just shutdown it and retry
 - set the [storage.keepOpen](http://code.google.com/p/orient/wiki/PerformanceTuning#Parameters) setting to false
 
 
-## 012-04-20 11:29:56:132 SEVE Received unread response from /10.0.0.2:2434 for session=0, probably corrupted data from the network connection. Cleared dirty data in the buffer (330 bytes): [----7-c-o-m-.-o-r-i-e-n-t-e-c-h-n-o-l-o-g-i-e-s-.-c-o-m-m-o-n-.-c-o-n-c-u-r-.-l-o-c-k-.-O-L-o-c-k...] [OChannelBinaryClient
+### 012-04-20 11:29:56:132 SEVE Received unread response from /10.0.0.2:2434 for session=0, probably corrupted data from the network connection. Cleared dirty data in the buffer (330 bytes): [----7-c-o-m-.-o-r-i-e-n-t-e-c-h-n-o-l-o-g-i-e-s-.-c-o-m-m-o-n-.-c-o-n-c-u-r-.-l-o-c-k-.-O-L-o-c-k...] [OChannelBinaryClient
 
 This is a message of an old version of OrientDB: upgrade it.

@@ -29,4 +29,4 @@ Where:
 
 To know all the properties setted use the [[properties|Console-Command-Properties]]. To read the property value use the [[get|Console-Command-Get]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

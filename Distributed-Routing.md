@@ -2,7 +2,7 @@
 
 # Introduction
 
-When OrientDB is running in [[Distributed architecture|Distributed-Architecture]], uses a routing mechanism to:
+When OrientDB is running in [[Distributed-Architecture|Distributed-Architecture]], uses a routing mechanism to:
 - balance the load
 - assure there are no conflicts in the creation of new records
 
@@ -10,7 +10,7 @@ When OrientDB is running in [[Distributed architecture|Distributed-Architecture]
 
 # Distributed Hash Table
 
-The OrientDB [[Distributed architecture|Distributed-Architecture]] uses a [Distributed Hash Table (DHT)](http://en.wikipedia.org/wiki/Distributed_hash_table) to dynamically create partition with ranges of keys.
+The OrientDB [[Distributed-Architecture|Distributed-Architecture]] uses a [Distributed Hash Table (DHT)](http://en.wikipedia.org/wiki/Distributed_hash_table) to dynamically create partition with ranges of keys.
 
 ## What is a DHT?
 
@@ -40,6 +40,6 @@ Routing is usually associated with [[Replication]]. In this case the overhead is
 # Further readings
 
 Continue with:
-- [[Distributed architecture|Distributed-Architecture]]
+- [[Distributed-Architecture|Distributed-Architecture]]
 - [[Replication]]
 - [[Distributed database configuration|Distributed-Configuration]]

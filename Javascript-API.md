@@ -10,7 +10,7 @@ This API wraps the most common use cases in database usage. All parameters requi
 The full source code is available here: **[oriendb-api.js](http://code.google.com/p/orient/source/browse/trunk/server/src/site/js/orientdb-api.js)**.
 
 Example:
-```java
+```javascript
     var database = new ODatabase('http://localhost:2480/demo');
     databaseInfo = database.open();
     queryResult = database.query('select from Address where city.country.name = \'Italy\'');
@@ -26,10 +26,10 @@ Example:
 
 ODatabase object requires server URL and database name:
 
-Syntax: <code>new ODatabase(http://<host>:<port>/<databaseName>)</code>
+Syntax: <code>new ODatabase(http://&lt;host&gt;:&lt;port&gt;/&lt;databaseName&gt;)</code>
 
 Example:
-```java
+```javascript
     var orientServer = new ODatabase('http://localhost:2480/demo');
 ```
 
@@ -42,78 +42,78 @@ Method that connects to the server, it returns database information in JSON form
 
 ## Browser Authentication
 
-Syntax: <code><databaseInstance>.open()</code><br/>
+Syntax: <code>&lt;databaseInstance&gt;.open()</code><br/>
 *Note: This implementation asks to the browser to provide user and password.*
 
 Example:
-```java
+```javascript
     orientServer = new ODatabase('http://localhost:2480/demo');
     databaseInfo = orientServer.open();
 ```
 
 ## Javascript Authentication
 
-Syntax: <code><databaseInstance>.open(username,userpassword)</code>
+Syntax: <code>&lt;databaseInstance&gt;.open(username,userpassword)</code>
 
 Example:
-```java
+```javascript
     orientServer = new ODatabase('http://localhost:2480/demo');
     databaseInfo = orientServer.open('admin','admin');
 ```
 
 Return Example:
-```java
+```json
     {"classes": [
         {
-          "id": 0, 
-          "name": "ORole", 
-          "clusters": [3], 
-          "defaultCluster": 3, "records": 3, 
+          "id": 0,
+          "name": "ORole",
+          "clusters": [3],
+          "defaultCluster": 3, "records": 3,
           "properties": [
             {
-            "id": 0, 
-            "name": "mode", 
-            "type": "BYTE", 
-            "mandatory": false, 
-            "notNull": false, 
-            "min": null, 
-            "max": null, 
+            "id": 0,
+            "name": "mode",
+            "type": "BYTE",
+            "mandatory": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
             "indexed": false
-          }, 
+          },
             {
-            "id": 1, 
-            "name": "rules", 
-            "linkedType": "BYTE", 
-            "type": "EMBEDDEDMAP", 
-            "mandatory": false, 
-            "notNull": false, 
-            "min": null, 
-            "max": null, 
+            "id": 1,
+            "name": "rules",
+            "linkedType": "BYTE",
+            "type": "EMBEDDEDMAP",
+            "mandatory": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
             "indexed": false
           }
-      ]}, 
-    ], 
+      ]},
+    ],
     "dataSegments": [
         {"id": -1, "name": "default", "size": 10485760, "filled": 1380391, "maxSize": "0", "files": "[${STORAGE_PATH}/default.0.oda]"}
-      ], 
-    
+      ],
+
     "clusters": [
-        {"id": 0, "name": "internal", "type": "PHYSICAL", "records": 4, "size": 1048576, "filled": 60, "maxSize": "0", "files": "[${STORAGE_PATH}/internal.0.ocl]"}, 
-    ], 
-    
+        {"id": 0, "name": "internal", "type": "PHYSICAL", "records": 4, "size": 1048576, "filled": 60, "maxSize": "0", "files": "[${STORAGE_PATH}/internal.0.ocl]"},
+    ],
+
     "txSegment": [
         {"totalLogs": 0, "size": 1000000, "filled": 0, "maxSize": "50mb", "file": "${STORAGE_PATH}/txlog.otx"}
       ], "users": [
-        {"name": "admin", "roles": "[admin]"}, 
-        {"name": "reader", "roles": "[reader]"}, 
+        {"name": "admin", "roles": "[admin]"},
+        {"name": "reader", "roles": "[reader]"},
         {"name": "writer", "roles": "[writer]"}
-      ], 
-    
+      ],
+
       "roles": [
-        {"name": "admin", "mode": "ALLOW_ALL_BUT", 
+        {"name": "admin", "mode": "ALLOW_ALL_BUT",
           "rules": []
-        }, 
-        {"name": "reader", "mode": "DENY_ALL_BUT", 
+        },
+        {"name": "reader", "mode": "DENY_ALL_BUT",
           "rules": [{
             "name": "database", "create": false, "read": true, "update": false, "delete": false
             }, {
@@ -133,17 +133,17 @@ Return Example:
             }, {
             "name": "database.hook.record", "create": false, "read": true, "update": false, "delete": false
             }]
-        }, 
-    ], 
-    
+        },
+    ],
+
       "config":{
         "values": [
-          {"name": "dateFormat", "value": "yyyy-MM-dd"}, 
-          {"name": "dateTimeFormat", "value": "yyyy-MM-dd hh:mm:ss"}, 
-          {"name": "localeCountry", "value": ""}, 
-          {"name": "localeLanguage", "value": "en"}, 
+          {"name": "dateFormat", "value": "yyyy-MM-dd"},
+          {"name": "dateTimeFormat", "value": "yyyy-MM-dd hh:mm:ss"},
+          {"name": "localeCountry", "value": ""},
+          {"name": "localeLanguage", "value": "en"},
           {"name": "definitionVersion", "value": 0}
-        ], 
+        ],
         "properties": [
         ]
       }
@@ -158,21 +158,21 @@ Syntax: {{{<databaseInstance>.query(<queryText>,[_Note: limit and fetchPlan are 
 See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](limit],[fetchPlan])}}}<br/>)
 
 Simple Example:
-```java
+```javascript
     queryResult = orientServer.query('select from Address where city.country.name = \'Italy\'');
 ```
 
 Return Example:
-```java
+```json
     { "result": [{
-          "@rid": "12:0", "@class": "Address", 
-          "street": "Piazza Navona, 1", 
-          "type": "Residence", 
+          "@rid": "12:0", "@class": "Address",
+          "street": "Piazza Navona, 1",
+          "type": "Residence",
           "city": "#13:0"
         }, {
-          "@rid": "12:1", "@class": "Address", 
-          "street": "Piazza di Spagna, 111", 
-          "type": "Residence", 
+          "@rid": "12:1", "@class": "Address",
+          "street": "Piazza di Spagna, 111",
+          "type": "Residence",
           "city": "#13:0"
         }
       ]
@@ -180,31 +180,31 @@ Return Example:
 ```
 
 Fetched Example: fetching of all fields except "type"
-```java
+```javascript
     queryResult = orientServer.query('select from Address where city.country.name = \'Italy\'',null,'*:-1 type:0');
 ```
 
 Return Example 1:
-```java
+```json
     { "result": [{
-          "@rid": "12:0", "@class": "Address", 
-          "street": "Piazza Navona, 1", 
+          "@rid": "12:0", "@class": "Address",
+          "street": "Piazza Navona, 1",
           "city":{
-            "@rid": "13:0", "@class": "City", 
-            "name": "Rome", 
+            "@rid": "13:0", "@class": "City",
+            "name": "Rome",
             "country":{
-              "@rid": "14:0", "@class": "Country", 
+              "@rid": "14:0", "@class": "Country",
               "name": "Italy"
             }
           }
         }, {
-          "@rid": "12:1", "@version": 1, "@class": "Address", 
-          "street": "Piazza di Spagna, 111", 
+          "@rid": "12:1", "@version": 1, "@class": "Address",
+          "street": "Piazza di Spagna, 111",
           "city":{
-            "@rid": "13:0", "@class": "City", 
-            "name": "Rome", 
+            "@rid": "13:0", "@class": "City",
+            "name": "Rome",
             "country":{
-              "@rid": "14:0", "@class": "Country", 
+              "@rid": "14:0", "@class": "Country",
               "name": "Italy"
             }
           }
@@ -214,19 +214,19 @@ Return Example 1:
 ```
 
 Fetched Example: fetching of all fields except "city" (Class)
-```java
+```javascript
     queryResult = orientServer.query('select from Address where city.country.name = \'Italy\'',null,'*:-1 city:0');
 ```
 
 Return Example 2:
-```java
+```json
     { "result": [{
-           "@rid": "12:0", "@class": "Address", 
-           "street": "Piazza Navona, 1", 
+           "@rid": "12:0", "@class": "Address",
+           "street": "Piazza Navona, 1",
            "type": "Residence"
          }, {
-           "@rid": "12:1", "@version": 1, "@class": "Address", 
-           "street": "Piazza di Spagna, 111", 
+           "@rid": "12:1", "@version": 1, "@class": "Address",
+           "street": "Piazza di Spagna, 111",
            "type": "Residence"
         }
       ]
@@ -234,18 +234,18 @@ Return Example 2:
 ```
 
 Fetched Example: fetching of all fields except "country" of City class
-```java
+```javascript
     queryResult = orientServer.query('select from Address where city.country.name = \'Italy\'',null,'*:-1 City.country:0');
 ```
 
 Return Example 3:
-```java
+```json
     { "result": [{
-          "@rid": "12:0", "@class": "Address", 
-          "street": "Piazza Navona, 1", 
-          "type": "Residence", 
+          "@rid": "12:0", "@class": "Address",
+          "street": "Piazza Navona, 1",
+          "type": "Residence",
           "city":{
-              "@rid": "13:0", "@class": "City", 
+              "@rid": "13:0", "@class": "City",
               "name": "Rome"
           }
         }
@@ -257,26 +257,26 @@ Return Example 3:
 
 Method that executes arbitrary commands, it returns command result in text format.
 
-Syntax: <code><databaseInstance>.executeCommand(<commandText>)</code>
+Syntax: <code>&lt;databaseInstance&gt;.executeCommand(&lt;commandText&gt;)</code>
 
 Example 1 (insert):
-```java
+```javascript
     commandResult = orientServer.executeCommand('insert into Address (street,type) values (\'Via test 1\',\'Tipo test\')');
 ```
 
 Return Example 1 (created record):
-```java
+```javascript
     Address@14:177{street:Via test 1,type:Tipo test}
 ```
 
 <br/>
 Example 2 (delete):
-```java
+```javascript
     commandResult = orientServer.executeCommand('delete from Address where street = \'Via test 1\' and type = \'Tipo test\'');
 ```
 
 Return Example 2 (records deleted):
-```java
+```json
     5
 ```
 
@@ -290,35 +290,35 @@ Syntax: {{{<databaseInstance>.load(<recordID>,[_Note: fetchPlan is optional_<br/
 See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](fetchPlan])}}}<br/>)
 
 Simple Example:
-```java
+```javascript
     queryResult = orientServer.load('12:0');
 ```
 
 Return Example:
-```java
+```json
     {
-    "@rid": "12:0", "@class": "Address", 
-          "street": "Piazza Navona, 1", 
-          "type": "Residence", 
+    "@rid": "12:0", "@class": "Address",
+          "street": "Piazza Navona, 1",
+          "type": "Residence",
           "city": "#13:0"
         }
 ```
 
 Fetched Example: all fields fetched except "type"
-```java
+```javascript
     queryResult = orientServer.load('12:0', '*:-1 type:0');
 ```
 
 Return Example 1:
-```java
+```json
     {
-    "@rid": "12:0", "@class": "Address", 
-          "street": "Piazza Navona, 1", 
+    "@rid": "12:0", "@class": "Address",
+          "street": "Piazza Navona, 1",
           "city":{
-             "@rid": "13:0", 
-             "name": "Rome", 
+             "@rid": "13:0",
+             "name": "Rome",
              "country":{
-             "@rid": "14:0", 
+             "@rid": "14:0",
                  "name": "Italy"
               }
           }
@@ -329,24 +329,24 @@ Return Example 1:
 
 Method that retrieves information of a class, it returns the class informations in JSON format.
 
-Syntax: <code><databaseInstance>.classInfo(<className>)</code>
+Syntax: <code>&lt;databaseInstance&gt;.classInfo(&lt;className&gt;)</code>
 
 Example:
-```java
+```javascript
     addressInfo = orientServer.classInfo('Address');
 ```
 
 Return Example:
-```java
+```json
     { "result": [{
-          "@rid": "14:0", "@class": "Address", 
-          "street": "WA 98073-9717", 
-          "type": "Headquarter", 
+          "@rid": "14:0", "@class": "Address",
+          "street": "WA 98073-9717",
+          "type": "Headquarter",
           "city": "#12:1"
         }, {
-          "@rid": "14:1", "@class": "Address", 
-          "street": "WA 98073-9717", 
-          "type": "Headquarter", 
+          "@rid": "14:1", "@class": "Address",
+          "street": "WA 98073-9717",
+          "type": "Headquarter",
           "city": "#12:1"
         }
       ]
@@ -357,24 +357,24 @@ Return Example:
 
 Method that retrieves information of a cluster, it returns the class informations in JSON format.
 
-Syntax: <code><databaseInstance>.browseCluster(<className>)</code>
+Syntax: <code>&lt;databaseInstance&gt;.browseCluster(&lt;className&gt;)</code>
 
 Example:
-```java
+```javascript
     addressInfo = orientServer.browseCluster('Address');
 ```
 
 Return Example:
-```java
+```json
     { "result": [{
-          "@rid": "14:0", "@class": "Address", 
-          "street": "WA 98073-9717", 
-          "type": "Headquarter", 
+          "@rid": "14:0", "@class": "Address",
+          "street": "WA 98073-9717",
+          "type": "Headquarter",
           "city": "#12:1"
         }, {
-          "@rid": "14:1", "@class": "Address", 
-          "street": "WA 98073-9717", 
-          "type": "Headquarter", 
+          "@rid": "14:1", "@class": "Address",
+          "street": "WA 98073-9717",
+          "type": "Headquarter",
           "city": "#12:1"
         }
       ]
@@ -386,55 +386,55 @@ Return Example:
 Method that retrieves server informations, it returns the server informations in JSON format.<br/>
 *Note: Server information needs [[root|Security#orientdb_server_security]] username and password.*
 
-Syntax: <code><databaseInstance>.serverInfo()</code>
+Syntax: <code>&lt;databaseInstance&gt;.serverInfo()</code>
 
 Example:
-```java
+```javascript
     serverInfo = orientServer.serverInfo();
 ```
 
 Return Example:
-```java
+```json
     {
       "connections": [{
-        "id": "64", 
-        "id": "64", 
-        "remoteAddress": "127.0.0.1:51459", 
-        "db": "-", 
-        "user": "-", 
-        "protocol": "HTTP-DB", 
-        "totalRequests": "1", 
-        "commandInfo": "Server status", 
-        "commandDetail": "-", 
-        "lastCommandOn": "2010-12-23 12:53:38", 
-        "lastCommandInfo": "-", 
-        "lastCommandDetail": "-", 
-        "lastExecutionTime": "0", 
-        "totalWorkingTime": "0", 
+        "id": "64",
+        "id": "64",
+        "remoteAddress": "127.0.0.1:51459",
+        "db": "-",
+        "user": "-",
+        "protocol": "HTTP-DB",
+        "totalRequests": "1",
+        "commandInfo": "Server status",
+        "commandDetail": "-",
+        "lastCommandOn": "2010-12-23 12:53:38",
+        "lastCommandInfo": "-",
+        "lastCommandDetail": "-",
+        "lastExecutionTime": "0",
+        "totalWorkingTime": "0",
         "connectedOn": "2010-12-23 12:53:38"
-        }], 
+        }],
       "dbs": [{
-        "db": "demo", 
-        "user": "admin", 
-        "open": "open", 
+        "db": "demo",
+        "user": "admin",
+        "open": "open",
         "storage": "OStorageLocal"
-        }], 
+        }],
       "storages": [{
-        "name": "temp", 
-        "type": "OStorageMemory", 
-        "path": "", 
+        "name": "temp",
+        "type": "OStorageMemory",
+        "path": "",
         "activeUsers": "0"
         }, {
-        "name": "demo", 
-        "type": "OStorageLocal", 
-        "path": "/home/molino/Projects/Orient/releases/0.9.25-SNAPSHOT/db/databases/demo", 
+        "name": "demo",
+        "type": "OStorageLocal",
+        "path": "/home/molino/Projects/Orient/releases/0.9.25-SNAPSHOT/db/databases/demo",
         "activeUsers": "1"
-        }], 
+        }],
         "properties": [
           {"name": "server.cache.staticResources", "value": "false"
-          }, 
+          },
           {"name": "log.console.level", "value": "info"
-          }, 
+          },
           {"name": "log.file.level", "value": "fine"
           }
         ]
@@ -445,44 +445,44 @@ Return Example:
 
 Method that retrieves database Schema, it returns an array of classes (JSON parsed Object).
 
-Syntax: <code><databaseInstance>.schema()</code>
+Syntax: <code>&lt;databaseInstance&gt;.schema()</code>
 
 Example:
-```java
+```javascript
     schemaInfo = orientServer.schema();
 ```
 
 Return Example:
-```java
+```json
     {"classes": [
         {
-          "id": 0, 
-          "name": "ORole", 
-          "clusters": [3], 
-          "defaultCluster": 3, "records": 3, 
+          "id": 0,
+          "name": "ORole",
+          "clusters": [3],
+          "defaultCluster": 3, "records": 3,
           "properties": [
             {
-            "id": 0, 
-            "name": "mode", 
-            "type": "BYTE", 
-            "mandatory": false, 
-            "notNull": false, 
-            "min": null, 
-            "max": null, 
+            "id": 0,
+            "name": "mode",
+            "type": "BYTE",
+            "mandatory": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
             "indexed": false
-          }, 
+          },
             {
-            "id": 1, 
-            "name": "rules", 
-            "linkedType": "BYTE", 
-            "type": "EMBEDDEDMAP", 
-            "mandatory": false, 
-            "notNull": false, 
-            "min": null, 
-            "max": null, 
+            "id": 1,
+            "name": "rules",
+            "linkedType": "BYTE",
+            "type": "EMBEDDEDMAP",
+            "mandatory": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
             "indexed": false
           }
-      ]}, 
+      ]},
     ]
     }
 ```
@@ -491,30 +491,30 @@ Return Example:
 
 Return a schema class from the schema.
 
-Syntax: <code><databaseInstance>.getClass(<className>)</code>
+Syntax: <code>&lt;databaseInstance&gt;.getClass(&lt;className&gt;)</code>
 
 Example:
-```java
+```javascript
     var customerClass = orientServer.getClass('Customer');
 ```
 
 Return Example:
-```java
+```json
     {
-      "id": 0, 
-      "name": "Customer", 
-      "clusters": [3], 
-      "defaultCluster": 3, "records": 3, 
+      "id": 0,
+      "name": "Customer",
+      "clusters": [3],
+      "defaultCluster": 3, "records": 3,
       "properties": [
         {
-          "id": 0, 
-          "name": "name", 
-          "type": "STRING", 
-        }, 
+          "id": 0,
+          "name": "name",
+          "type": "STRING",
+        },
         {
-          "id": 1, 
-          "name": "surname", 
-          "type": "STRING", 
+          "id": 1,
+          "name": "surname",
+          "type": "STRING",
         }
       ]
     }
@@ -526,20 +526,20 @@ Return Example:
 
 Method that retrieves database Security Roles, it returns an array of Roles (JSON parsed Object).
 
-Syntax: <code><databaseInstance>.securityRoles()</code>
+Syntax: <code>&lt;databaseInstance&gt;.securityRoles()</code>
 
 Example:
-```java
+```javascript
     roles = orientServer.securityRoles();
 ```
 
 Return Example:
-```java
+```json
     { "roles": [
-        {"name": "admin", "mode": "ALLOW_ALL_BUT", 
+        {"name": "admin", "mode": "ALLOW_ALL_BUT",
           "rules": []
-        }, 
-        {"name": "reader", "mode": "DENY_ALL_BUT", 
+        },
+        {"name": "reader", "mode": "DENY_ALL_BUT",
           "rules": [{
             "name": "database", "create": false, "read": true, "update": false, "delete": false
             }, {
@@ -568,18 +568,18 @@ Return Example:
 
 Method that retrieves database Security Users, it returns an array of Users (JSON parsed Object).
 
-Syntax: <code><databaseInstance>.securityUsers()</code>
+Syntax: <code>&lt;databaseInstance&gt;.securityUsers()</code>
 
 Example:
-```java
+```javascript
     users = orientServer.securityUsers();
 ```
 
 Return Example:
-```java
+```json
     { "users": [
-        {"name": "admin", "roles": "[admin]"}, 
-        {"name": "reader", "roles": "[reader]"}, 
+        {"name": "admin", "roles": "[admin]"},
+        {"name": "reader", "roles": "[reader]"},
         {"name": "writer", "roles": "[writer]"}
       ]
     }
@@ -589,10 +589,10 @@ Return Example:
 
 Method that disconnects from the server.
 
-Syntax: <code><databaseInstance>.close()</code>
+Syntax: <code>&lt;databaseInstance&gt;.close()</code>
 
 Example:
-```java
+```javascript
     orientServer.close();
 ```
 
@@ -601,10 +601,10 @@ Example:
 Method that changes server URL in the database instance.<br/>
 You'll need to call the [open](#Open) method to reconnect to the new server.
 
-Syntax: <code><databaseInstance>.setDatabaseUrl(<newDatabaseUrl>)</code>
+Syntax: <code>&lt;databaseInstance&gt;.setDatabaseUrl(&lt;newDatabaseUrl&gt;)</code>
 
 Example:
-```java
+```javascript
     orientServer.setDatabaseUrl('http://localhost:3040')
 ```
 
@@ -613,10 +613,10 @@ Example:
 Method that changes database name in the database instance.<br/>
 You'll need to call the [open](#Open) method to reconnect to the new database.
 
-Syntax: <code><databaseInstance>.setDatabaseName(<newDatabaseName>)</code>
+Syntax: <code>&lt;databaseInstance&gt;.setDatabaseName(&lt;newDatabaseName&gt;)</code>
 
 Example:
-```java
+```javascript
     orientServer.setDatabaseName('demo2');
 ```
 
@@ -626,15 +626,15 @@ This API allows you to chose the return type, Javascript Object or JSON plain te
 
 **Important**: the javascript object is not always the evaluation of JSON plain text: for each document (identified by its Record ID) the JSON file contains only one expanded object, all other references are just its Record ID as String, so the API will reconstruct the real structure by re-linking all references to the matching javascript object.
 
-Syntax: <code>orientServer.setEvalResponse(<boolean>)</code>
+Syntax: <code>orientServer.setEvalResponse(&lt;boolean&gt;)</code>
 
-Examples: 
-```java
+Examples:
+```javascript
     orientServer.setEvalResponse(true);
 ```
 Return types will be Javascript Objects.
 
-```java
+```javascript
     orientServer.setEvalResponse(false);
 ```
 Return types will be JSON plain text.
@@ -642,20 +642,20 @@ Return types will be JSON plain text.
 # Cross-site scripting
 
 To invoke OrientDB cross-site you can use the [[Query]] command in GET and the JSONP protocol. Example:
-```xml
+```javascript
     <script type="text/javascript" src='http://127.0.0.1:2480/query/database/sql/select+from+XXXX?jsoncallback=var datajson='></script>
 ```
 
-This will put the result of the query ***<code>select from XXXX</code>*** into the ***<code>datajson</code>*** variable.
+This will put the result of the query ***<code>select from XXXX&lt;/code&gt;*** into the ***&lt;code&gt;datajson</code>*** variable.
 
 # Errors
 
 In case of errors the error message will be stored inside the database instance, retrievable by getErrorMessage() method.
 
-Syntax: <code><databaseInstance>.getErrorMessage()</code>
+Syntax: <code>&lt;databaseInstance&gt;.getErrorMessage()</code>
 
 Example:
-```java
+```javascript
     if (orientServer.getErrorMessage() != null){
            //write error message
     }

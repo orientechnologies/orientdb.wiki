@@ -100,8 +100,8 @@ The network protocol supports different types of information:
   <tr><th>short</th><td>2</td><td>2</td><td>Signed short type</td><td>01</td></tr>
   <tr><th>int</th><td>4</td><td>4</td><td>Signed integer type</td><td>0001</td></tr>
   <tr><th>long</th><td>8</td><td>8</td><td>Signed long type</td><td>00000001</td></tr>
-  <tr><th>bytes</th><td>4</td><td>N</td><td>Used for binary data. The format is <code>(length:int)[bytes)]((content:<length>)</code>. Send -1 as NULL</td><td><code>000511111</code></td></tr>
-  <tr><th>string</th><td>4</td><td>N</td><td>Used for text messages.The format is: <code>(length:int)[bytes)]((content:<length>)</code>. Send -1 as NULL</td><td><code>0005Hello</code></td></tr>
+  <tr><th>bytes</th><td>4</td><td>N</td><td>Used for binary data. The format is <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>000511111</code></td></tr>
+  <tr><th>string</th><td>4</td><td>N</td><td>Used for text messages.The format is: <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>0005Hello</code></td></tr>
   <tr><th>record</th><td>2</td><td>N</td><td>An entire record serialized. The format depends if a RID is passed or an entire record with its content. In case of null record then -2 as short is passed. In case of RID -3 is passes as short and then the RID: <code>(-3:short)(cluster-id:short)(cluster-position:long)</code>. In case of record: <code>(0:short)(record-type:byte)(cluster-id:short)(cluster-position:long)(record-version:int)(record-content:bytes)</code></td><td></td></tr>
 </tbody></table>
 || **strings** ||4||N||Used for multiple text messages. The format is: {{{(length:int)[# Record format
@@ -112,8 +112,8 @@ To know more about types look at [http://code.google.com/p/orient/wiki/Types Sup
 
 These are the rules:
 - Any string content must escape some characters:
-- <code>" -> \"</code>
-- <code>\ -> \\</code>
+- <code>" -&gt; \"</code>
+- <code>\ -&gt; \\</code>
 - The **class**, if present, is at the begin and must end with <code>@</code>. E.g. <code>Customer@</code>
 - Each **Field** must be present with its name and value separated by <code>:</code>. E.g.<code>name:"Barack"</code>
 - **Fields** must be separated by <code>,</code>. E.g. <code>name:"Barack",surname:"Obama"</code>
@@ -128,9 +128,9 @@ These are the rules:
 - **Dates** must be in the POSIX format (also called UNIX format: http://en.wikipedia.org/wiki/Unix_time). Are always stored as longs but end with:
 - the 't' character when it's DATETIME type (default in schema-less mode when a Date object is used). Datetime handles the maximum precision up to milliseconds. E.g. <code>lastUpdate:1296279468000t</code> is read as 2011-01-29 05:37:48
 - the 'a' character when it's DATE type. Date handles up to day as precision. E.g. <code>lastUpdate:1306281600000a</code> is read as 2011-05-25 00:00:00 (Available since 1.0rc2)
-- **[[Record Id|Concepts#recordid]]** (link) must be prefixed by <code>#</code>. A Record Id always has the format <code><cluster-id>:<cluster-position></code>. E.g. <code>location:#3:2</code>
+- **[[Record Id|Concepts#recordid]]** (link) must be prefixed by <code>#</code>. A Record Id always has the format <code>&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>. E.g. <code>location:#3:2</code>
 - **Embedded** documents are enclosed by parenthesis <code>(</code> and <code>)</code> characters. E.g. <code>(name:"rules")</code>. *Note: before SVN revision 2007 (0.9.24-snapshot) only <code>*</code> characters were used to begin and end the embedded document.*
-- **Collections** (array, list and sets) must be enclosed by <code>[and {{{](</code>)}}} characters. E.g.<code>[{{{[#10:3,#10:4](1,2,3]</code>,)}}} and <code>[There is a special case when use LINKSET type reported in detail in [#Special_use_of_LINKSET_types Special use of LINKSET types]((name:"Luca")]</code>.) section.
+- **Collections** (array, list and sets) must be enclosed by <code>[and <code>](</code>)</code> characters. E.g.<code>[<code>[#10:3,#10:4](1,2,3]</code>,)</code> and <code>[There is a special case when use LINKSET type reported in detail in [#Special_use_of_LINKSET_types Special use of LINKSET types]((name:"Luca")]</code>.) section.
 - **Maps** (as a collection of entries with key/value) must be enclosed in <code>{</code> and <code></code>} characters. E.g. <code>rules:{"database":2,"database.cluster.internal":2</code>} (NB. to set a value part of a key/value pair, set it to the text "null", without quotation marks. Eg. <code>rules:{"database_name":"fred","database_alias":null</code>})
 - **Null** fields have an empty value part of the field. E.g. <code>salary_cloned:,salary:</code>
 

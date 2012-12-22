@@ -131,7 +131,7 @@ To learn how to create a custom command, let's begin with a command that just re
 
 OrientDB follows the convention that the command name is:
 
-**<code>OServerCommand<method><name></code>**
+**<code>OServerCommand&lt;method&gt;&lt;name&gt;</code>**
 Where:
 - **method** is the HTTP method and can be: GET, POST, PUT, DELETE
 - **name** is the command name
@@ -182,7 +182,7 @@ Furthermore we'd like to receive via configuration if we must display the text i
       }
 ```
 
-Once created the command you need to register them through the **orientdb-server-config.xml** file. Put a new tag <code><command></code> under the tag <code>commands</code> of <code><listener></code> with attribute <code>protocol="http"</code>:
+Once created the command you need to register them through the **orientdb-server-config.xml** file. Put a new tag <code>&lt;command&gt;</code> under the tag <code>commands</code> of <code>&lt;listener&gt;</code> with attribute <code>protocol="http"</code>:
 ```java
       ...
       <listener protocol="http" port-range="2480-2490" ip-address="0.0.0.0">
@@ -198,7 +198,7 @@ Once created the command you need to register them through the **orientdb-server
 
 Where:
 - **implementation** is the full class name of the command
-- **pattern** is how the command is called in the format: <code><HTTP-method>|<name></code>. In this case it's executed on HTTP GET with the URL: <code>/<name></code>
+- **pattern** is how the command is called in the format: <code>&lt;HTTP-method&gt;|&lt;name&gt;</code>. In this case it's executed on HTTP GET with the URL: <code>/&lt;name&gt;</code>
 - **parameters** specify parameters to pass to the command on startup
 - **entry** is the parameter pair name/value
 

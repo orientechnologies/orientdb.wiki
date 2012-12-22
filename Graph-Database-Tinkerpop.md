@@ -154,7 +154,7 @@ Vertexes and Edges can have multiple properties where the key is a String and th
 
 - To set a property use the method <code>void setProperty(String key, Object value)</code>.
 - To get a property use the method <code>Object getProperty(String key)</code>.
-- To get all the properties use the method <code>Set<String> getPropertyKeys()</code>.
+- To get all the properties use the method <code>Set&lt;String&gt; getPropertyKeys()</code>.
 - To remove a property use the method <code>void removeProperty(String key)</code>.
 
 Example:
@@ -216,7 +216,7 @@ To create custom types you need to access to the raw graph database instance:
     graph.getRawGraph().createEdgeType("Sell");
 ```
 
-Now to create a vertex and an edge of a custom class you have to pass a special string as ID with this format: <code>"class:<class-name>"</code>. Pass this as first argument of addVertex() and addEdge() methods. Example:
+Now to create a vertex and an edge of a custom class you have to pass a special string as ID with this format: <code>"class:&lt;class-name&gt;"</code>. Pass this as first argument of addVertex() and addEdge() methods. Example:
 ```java
     Vertex product = graph.addVertex("class:Product");
     product.setProperty( "brand", "Commodore" );

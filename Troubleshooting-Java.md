@@ -1,7 +1,5 @@
 # Problems and Troubleshooting on using Java API
 
-<wiki:toc max_depth="4" />
-
 ## OConcurrentModificationException: Cannot update record #X:Y in storage 'Z' because the version is not the latest. Probably you are updating an old record or it has been modified by another user (db=vA your=vB)
 
 This exception happens because you're running in a Multi Version Control Check (MVCC) system and another thread/user has updated the record you're saving. To fix this problem you can:
@@ -10,7 +8,7 @@ This exception happens because you're running in a Multi Version Control Check (
 - If you're using the GraphDB api look at: [concurrency](http://code.google.com/p/orient/wiki/GraphDatabaseRaw#ConcurrencyGraphDB)
 
 If you want to leave the MVCC and write code concurrency proof:
-```xml
+```java
     for( int retry = 0; retry < maxRetries; ++retry ) {
       try{
         // APPLY CHANGES

@@ -31,7 +31,7 @@ When you create a new class by default a new physical cluster is created with th
 
 Each class contains one or more properties. This mode is similar to the classic Relational DBMS approach where you define tables before storing records.
 
-Example of creation of Account class. By default a new [Concepts#Physical_Cluster Physical Cluster](#Inheritance]) will be created to keep the class instances:
+Example of creation of Account class. By default a new [[#Inheritance]|Concepts#physical_clusterphysicalcluster]] will be created to keep the class instances:
 ```java
     OClass account = database.getMetadata().getSchema().createClass("Account");
 ```

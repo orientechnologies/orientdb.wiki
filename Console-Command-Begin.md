@@ -2,7 +2,7 @@
 
 # Introduction
 
-OrientDB supports [[transactions|Transactions]]. To begin a new transaction use the **begin** command. Once a transaction is begun to make persistent the changes you have to call the [[commit|Console-Command-Commit]] command. To abort the changes call [[rollback|Console-Command-Rollback]] command instead.
+OrientDB supports [[Transactions|Transactions]]. To begin a new transaction use the **begin** command. Once a transaction is begun to make persistent the changes you have to call the [[commit|Console-Command-Commit]] command. To abort the changes call [[rollback|Console-Command-Rollback]] command instead.
 
 # Syntax
 
@@ -30,7 +30,7 @@ OrientDB supports [[transactions|Transactions]]. To begin a new transaction use 
     ---+---------+--------------------
       0|    #9:-2|tx test
     ---+---------+--------------------
-    
+
     1 item(s) found. Query executed in 0.076 sec(s).
 ```
 
@@ -38,4 +38,4 @@ Until the commit all the new records will have a temporary RID with negative num
 
 ## See also
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

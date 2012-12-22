@@ -41,7 +41,7 @@ java -Dcache.size=10000 -Dstorage.keepOpen=true ...
 ```
 ### By server configuration
 
-Put in the <code><properties></code> section of the file **orientdb-server-config.xml** the entries to configure. Example:
+Put in the <code>&lt;properties&gt;</code> section of the file **orientdb-server-config.xml** the entries to configure. Example:
 ```java
       ...
       <properties>
@@ -115,7 +115,7 @@ To know more look at the Java enum: [OGlobalConfiguration.java](http://code.goog
   <tr><td>[[Profiler]]</td><td><code>profiler.enabled</code></td><td>false</td><td>false</td><td>false</td><td>false</td><td>true or false</td><td>Enable the recording of statistics and counters</td></tr>
   <tr><td>[[Profiler]]</td><td><code>profiler.autoDump.interval</code></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0=inactive >0=time in seconds</td><td>Dumps the profiler values at regular intervals. Time is expressed in seconds</td><td>1.0rc8</td></tr>
   <tr><td>[[Profiler]]</td><td><code>profiler.autoDump.reset</code></td><td>true</td><td>true</td><td>true</td><td>true</td><td>true or false</td><td>Resets the profiler at every auto dump</td><td>1.0rc8</td></tr>
-  <tr><td>[[Profiler]]</td><td><code>profiler.config</code></td><td>null</td><td>null</td><td>null</td><td>null</td><td>String with 3 values separated by comma with the format: <code><seconds-for-snapshot>,<archive-snapshot-size>,<summary-size></code></td><td>Configure the profiler</td><td>1.2.0</td></tr>
+  <tr><td>[[Profiler]]</td><td><code>profiler.config</code></td><td>null</td><td>null</td><td>null</td><td>null</td><td>String with 3 values separated by comma with the format: <code>&lt;seconds-for-snapshot&gt;,&lt;archive-snapshot-size&gt;,&lt;summary-size&gt;</code></td><td>Configure the profiler</td><td>1.2.0</td></tr>
   <tr><td>Log</td><td><code>log.console.level</code></td><td>info</td><td>info</td><td>info</td><td>info</td><td>fine, info, warn, error</td><td>Console's logging level</td></tr>
   <tr><td>Log</td><td><code>log.file.level</code></td><td>fine</td><td>fine</td><td>fine</td><td>fine</td><td>fine, info, warn, error</td><td>File's logging level</td></tr>
   <tr><td>Client</td><td><code>client.channel.minPool</code></td><td>1</td><td>1</td><td>1</td><td>1</td><td>1-N</td><td>Minimum size of the channel pool</td></tr>
@@ -198,7 +198,7 @@ means that probably default timeouts are too low and server side operation need 
 
 ## Use of indexes
 
-The first improvement to speed up queries is to create [[indexes|Indexes]] against the fields used in WHERE conditions. For example this query:
+The first improvement to speed up queries is to create [[Indexes|Indexes]] against the fields used in WHERE conditions. For example this query:
 ```java
     SELECT FROM Profile WHERE name = 'Jay' 
 ```

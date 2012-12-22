@@ -12,7 +12,7 @@ connect <database-url> <user-name> <user-password>
 
 Where:
 
-- **database-url**   The url of the database to connect in the format <code><mode>:<path></code>
+- **database-url**   The url of the database to connect in the format <code>&lt;mode&gt;:&lt;path&gt;</code>
 - **user**           The user name
 - **user-password**  The user password
 
@@ -35,9 +35,9 @@ Example:
 ```
 
 ```java
-    > connect local:../databases/demo/demo admin admin
-    
-    Connecting to database [local:../databases/demo/demo]...OK
+> connect local:../databases/demo/demo admin admin
+
+Connecting to database [local:../databases/demo/demo]...OK
 ```
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

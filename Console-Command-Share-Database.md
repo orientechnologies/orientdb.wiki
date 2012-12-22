@@ -18,7 +18,7 @@ Where:
 - **db-name**        Name of the database to share
 - **db-user**        Database user
 - **db-password**    Database password
-- **server-name**    Remote server's name as <code><address>:<port></code>
+- **server-name**    Remote server's name as <code>&lt;address&gt;:&lt;port&gt;</code>
 - **mode**           replication mode: 'synch' or 'asynch'
 
 ## Example
@@ -33,4 +33,4 @@ Where:
     Database 'demo' has been shared in 'synch' mode with '127.0.0.1:2425' the server 127.0.0.1:2425
 ```
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

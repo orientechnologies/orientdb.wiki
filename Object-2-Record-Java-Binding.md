@@ -10,7 +10,7 @@ The ObjectDatabase implementation makes things easier for the Java developer sin
 
 OrientDB uses Java reflection and [Javassist](http://www.javassist.org/) Proxy to bound POJOs to Records directly. Those proxied instances take care about the synchronization between the POJO and the underlying record. Every time you invoke a setter method against the POJO, the value is early bound into the record. Every time you call a getter method the value is retrieved from the record if the POJO's field value is null. Lazy loading works in this way too.
 
-So the Object Database class works as wrapper of the underlying [[Document Database|Document-Database]].
+So the Object Database class works as wrapper of the underlying [[Document-Database|Document-Database]].
 
 *NOTE: In case a non-proxied object is found it will be serialized, proxied and bounded to a corresponding Record.*
 
@@ -104,7 +104,7 @@ OrientDB uses the Java reflection to discovery the POJO classes. This is made on
 
 ## Default binding
 
-This is the default. It tries to use the getter and setter methods for the field if they exist, otherwise goes in RAW mode (see below). The convention for the getter is the same as Java: <code>get<field-name></code> where field-name is capitalized. The same is for setter but with 'set' as prefix instead of 'get': <code>set<field-name></code>. If the getter or setter is missing, then the raw binding will be used.
+This is the default. It tries to use the getter and setter methods for the field if they exist, otherwise goes in RAW mode (see below). The convention for the getter is the same as Java: <code>get&lt;field-name&gt;</code> where field-name is capitalized. The same is for setter but with 'set' as prefix instead of 'get': <code>set&lt;field-name&gt;</code>. If the getter or setter is missing, then the raw binding will be used.
 
 Example:
 Field '<code>String name</code>' -> <code>getName()</code> and <code>setName(String)</code>
@@ -116,7 +116,7 @@ Since v1.2 Orient provides the possibility of custom binding extending the OObje
 - The custom implementation must provide the <code>public String getFieldName(Method m)</code> to let orient know how to parse a field name starting from the accessing method name.
 In the case those two methods are not provided the [[default binding|Object-2-Record-Java-Binding#default_binding]] will be used
 
-The custom MethodFilter can be registered by calling <code>OObjectEntityEnhancer.getInstance().registerClassMethodFilter(Class<?>, customMethodFilter);</code>
+The custom MethodFilter can be registered by calling <code>OObjectEntityEnhancer.getInstance().registerClassMethodFilter(Class&lt;?&gt;, customMethodFilter);</code>
 
 Domain class example:
 ```java
@@ -185,7 +185,7 @@ You can save a POJO to the database by calling the method <code>save(pojo)</code
 
 # Fetching strategies
 
-Starting from release 0.9.20, OrientDB supports [[Fetching strategies|Fetching-Strategies]] by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records. The [ODatabaseObjectTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/object/ODatabaseObjectTx.java) uses the Fetch Plan also to determine how to bind the linked records to the POJO by building an object tree.
+Starting from release 0.9.20, OrientDB supports [[Fetching-Strategies|Fetching-Strategies]] by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records. The [ODatabaseObjectTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/object/ODatabaseObjectTx.java) uses the Fetch Plan also to determine how to bind the linked records to the POJO by building an object tree.
 
 # Custom types
 
@@ -384,7 +384,7 @@ There are 2 kinds of binding:
 
 ### Default binding
 
-This is the default. It tries to use the getter and setter methods for the field if they exist, otherwise goes in RAW mode (see below). The convention for the getter is the same as Java: <code>get<field-name></code> where field-name is capitalized. The same is for setter but with 'set' as prefix instead of 'get': <code>set<field-name></code>. If the getter or setter is missing, then the raw binding will be used.
+This is the default. It tries to use the getter and setter methods for the field if they exist, otherwise goes in RAW mode (see below). The convention for the getter is the same as Java: <code>get&lt;field-name&gt;</code> where field-name is capitalized. The same is for setter but with 'set' as prefix instead of 'get': <code>set&lt;field-name&gt;</code>. If the getter or setter is missing, then the raw binding will be used.
 
 Example:
 Field '<code>String name</code>' -> <code>getName()</code> and <code>setName(String)</code>
@@ -467,7 +467,7 @@ Callbacks are useful to free transient resources.
 
 == Fetching strategies =v
 
-Starting from release 0.9.20, OrientDB supports [[Fetching strategies|Fetching-Strategies]] by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records. The [ODatabaseObjectTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/object/ODatabaseObjectTx.java) uses the Fetch Plan also to determine how to bind the linked records to the POJO by building an object tree.
+Starting from release 0.9.20, OrientDB supports [[Fetching-Strategies|Fetching-Strategies]] by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records. The [ODatabaseObjectTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/object/ODatabaseObjectTx.java) uses the Fetch Plan also to determine how to bind the linked records to the POJO by building an object tree.
 
 ## Custom types
 

@@ -1,6 +1,6 @@
 # SQL Create Vertex
 
-This command creates a new Vertex into the database. Vertices, together with Edges, are the main components of a [[Graph Database|Graph-Database]]. A Vertex is a document of class OGraphVertex or a sub-class. Look also how to [[Create Edges|SQL-Create-Edge]].
+This command creates a new Vertex into the database. Vertices, together with Edges, are the main components of a [[Graph-Database|Graph-Database]]. A Vertex is a document of class OGraphVertex or a sub-class. Look also how to [[Create Edges|SQL-Create-Edge]].
 
 ## Syntax
 

@@ -63,7 +63,7 @@ To change the logging level without modify the logging configuration just set th
 
 ## In the server configuration
 
-Open the file **orientdb-server-config.xml** and add or update these lines at the end of the file inside the <code><properties></code> section:
+Open the file **orientdb-server-config.xml** and add or update these lines at the end of the file inside the <code>&lt;properties&gt;</code> section:
 ```xml
       <entry value="fine" name="log.console.level" />
       <entry value="fine" name="log.file.level" />

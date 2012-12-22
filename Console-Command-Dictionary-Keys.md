@@ -22,8 +22,8 @@ dictionary keys
     #3: key-145
 ```
 
-To load the associated record use the [[dictionary get|Console-Command-Dictionary-Get]] <code><key></code>.
+To load the associated record use the [[dictionary get|Console-Command-Dictionary-Get]] <code>&lt;key&gt;</code>.
 
 For complete index (and dictionary) guide look at [[Index guide|Indexes]].
 
-This is a command of the Orient console. To know all the commands go to [[Console commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].

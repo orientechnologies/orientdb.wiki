@@ -22,7 +22,7 @@ Following the tags example above, the expression *<code>tags[0,2](0]</code>*)}}}
 
 Inside square brackets put the item lower and upper bounds separated by "-".
 
-Following the tags example above, the expression *<code>tags[will return a list with {{{['Geek', 'Cool'](1-2]</code>*)}}}.
+Following the tags example above, the expression *<code>tags[will return a list with <code>['Geek', 'Cool'](1-2]</code>*)</code>.
 
 ## Usage in SQL query
 
