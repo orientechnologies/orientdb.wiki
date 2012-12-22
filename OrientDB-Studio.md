@@ -24,13 +24,13 @@ Even though Orient is a schema-less database you can declare classes (similar to
 
 The OrientDB Studio currently only supports adding and removing class properties. Creation of classes will be added at a future date.
 
-[[http://www.orientechnologies.com/images/orientdb-studio-schema.png]]
+[[http://www.orientdb.org/images/orientdb-studio-schema.png]]
 
 ## Structure
 
 This represents the [Concepts#Data_Segment Data segments](http://localhost:2480/].), the [[Clusters|Concepts#cluster]] and the Transaction log segment that are part of the [[Storage|Concepts#storage]]. Each of the [[Clusters|Concepts#cluster]] contains records. If you see no records within a given cluster, it is most probable that you don't have the necessary authorization for this. Typically, cluster metadata is visible only to the "admin" user.
 
-[[http://www.orientechnologies.com/images/orientdb-studio-structure.png]]
+[[http://www.orientdb.org/images/orientdb-studio-structure.png]]
 
 ## Security
 
@@ -42,7 +42,7 @@ Orient supports a flexible mechanism of user profiles. Each **user** can have on
 - **DELETE**, permission to *delete* the target resource
 - **ALL**, *full* permissions (all the permissions listed above)
 
-[[http://www.orientechnologies.com/images/orientdb-studio-security.png]]
+[[http://www.orientdb.org/images/orientdb-studio-security.png]]
 
 # Working with records
 
@@ -50,13 +50,13 @@ Orient supports a flexible mechanism of user profiles. Each **user** can have on
 
 To execute a query against the database, type your request in the lower text area of the "Query" tab. The supported language is an extension of standard SQL. To see the full syntax look at [[SQL Query language|SQL-Query]]. By default, the query result set is limited to 20 items. Set this to 0 to remove this limit but beware of large result sets; the reponse might be very slow on some browsers.
 
-[[http://www.orientechnologies.com/images/orientdb-studio-query.png]]
+[[http://www.orientdb.org/images/orientdb-studio-query.png]]
 
 ## Live edit
 
 Once a query has been executed, you can edit the record content inline by clicking on the row of the table. When finished editing, just press the ENTER key and the record will be updated. Check the output message on the bottom of the page to make sure that the record has been updated correctly. To abort editing, press the ESC key.
 
-[[http://www.orientechnologies.com/images/orientdb-studio-editrecord.png]]
+[[http://www.orientdb.org/images/orientdb-studio-editrecord.png]]
 
 ## Delete a record
 
@@ -68,7 +68,7 @@ Since Orient is a schema-less database you can create arbitrary fields in each r
 - Execute a query against the class you want to create, e.g. profile
 - Press the "New record" button and a new form will apear, showing the fields retrieved in the last query. Fill in the values and click on the "Submit" button. Make sure that you choose the class in the "class" field of the document record you're creating.
 
-[[http://www.orientechnologies.com/images/orientdb-studio-newrecord.png]]
+[[http://www.orientdb.org/images/orientdb-studio-newrecord.png]]
 
 ## Execute an arbitrary SQL command
 
@@ -77,7 +77,7 @@ Although OrientDB is a NoSQL dbms, it supports a subset of SQL with some extensi
 - [[Full syntax of SQL commands|SQL]]
 - [[Quick reference of SQL operators|SQL-Where]]
 
-[[http://www.orientechnologies.com/images/orientdb-studio-command.png]]
+[[http://www.orientdb.org/images/orientdb-studio-command.png]]
 
 # Execute HTTP RESTful raw commands
 
@@ -85,7 +85,7 @@ OrientDB Studio uses the [OrientDB HTTP REST protocol](OrientDB_REST) to communi
 
 An example of a simple query executed at raw level is shown below. The results are always in [JSON](http://en.wikipedia.org/wiki/JSON) format and appear in the middle of the page.
 
-[[http://www.orientechnologies.com/images/orientdb-studio-raw.png]]
+[[http://www.orientdb.org/images/orientdb-studio-raw.png]]
 
 # Monitor the server status
 
@@ -110,10 +110,10 @@ This panel shows all active connections in real time. Each connection has attrib
 - **Total Working Time**: the total time in milliseconds spent for all the commands executed on this connection
 - **Connected since**: the date-time when the connection was created
 
-[[http://www.orientechnologies.com/images/orientdb-studio-connections.png]]
+[[http://www.orientdb.org/images/orientdb-studio-connections.png]]
 
 ## Profiler
 
 Contains statistics and measurements about the internal state of OrientDB Server. This is useful for fine tuning.
 
-[[http://www.orientechnologies.com/images/orientdb-studio-profiler.png]]
+[[http://www.orientdb.org/images/orientdb-studio-profiler.png]]
