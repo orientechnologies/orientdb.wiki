@@ -7,7 +7,7 @@ Installation needs you have downloaded OrientDB before. If you haven't an Orient
 ## Operating System
 
 OrientDB runs on every operating system that has an implementation of Java Virtual Machine (JVM). These include:
-- All Linux distributions
+- All Linux distributions, included for ARM (Raspberry Pi, etc)
 - Mac OS X
 - Microsoft Windows from 95/NT onward
 - Sun Solaris
@@ -43,7 +43,7 @@ The Orient distribution contains the following folders:
   <tr><td> databases </td><td> Default place to store databases </td></tr>
   <tr><td> lib </td><td> Compiled Java archives with OrientDB </td></tr>
   <tr><td> log </td><td> Server log files </td></tr>
-  <tr><td> www </td><td> A local mirror of a web site used by [[Orient KeyValue Server|Key-Value-Server]] </td></tr>
+  <tr><td> www </td><td> [[Studio]] application </td></tr>
 </tbody></table>
 
 ### Starting the server
