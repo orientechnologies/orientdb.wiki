@@ -1,56 +1,11 @@
 # List of 3rd party plug-ins available for OrientDB
 
-If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bindings|Programming-Language-Bindings]].
+If you're looking for drivers or JDBC connector go to  [[Programming language bindings|Programming-Language-Bindings]].
 
-<a href="http://www.playframework.org"><img width="100" align="left" src="http://www.playframework.org/assets/images/logos/normal.png" /></a>
-[Play Framework plugin](http://www.playframework.org/modules/orientdb)
-<br/>
-<br/>
 
-<a href="https://gephi.org"><img width="100" align="left" src="https://gephi.org/wp-content/themes/gephi/images/logo.png" /></a>
-[[Gephi Visual tool|Gephi]] usage with OrientDB and the [Blueprints importer](https://github.com/datablend/gephi-blueprints-plugin/wiki)
-<br/>
-<br/>
-
-<a href="http://www.springsource.org"><img width="100" align="left" src="http://www.springsource.org/files/imagefield_default_images/placeholder_video_spring_projects.png" /></a>
-[spring-orientdb](https://github.com/megadix/orientdb-spring) is an attempt to provide a PlatformTransactionManager for OrientDB usable with the Spring Framework, in particular with @Transactional annotation. Apache 2 license
-<br/>
-<br/>
-
-[OrientDB session store](https://github.com/ffissore/connect-orientdb) for Connect
-
-<a href="http://forge.puppetlabs.com"><img width="100" align="left" src="http://puppetlabs.com/wp-content/themes/puppetlabs/images/puppet-labs.png" /></a>
-[Puppet module](https://github.com/example42/puppet-orientdb)
-<br/>
-<br/>
-
-<a href="http://tomcat.apache.org"><img width="100" align="left" src="http://tomcat.apache.org/images/tomcat.gif" /></a>
-[Apache Tomcat realm](http://wiki.apache.org/tomcat/OrientDBRealm) plugin by [Jonathan Tellier](mailto:jonathan.tellier@gmail.com)
-<br/>
-<br/>
-<br/>
-<br/>
-
-<a href="http://shibboleth.net"><img width="100" align="left" src="http://shibboleth.net/images/shibboleth_logo.png" /></a>
-[Shibboleth connector](https://wiki.shibboleth.net/confluence/display/SHIB2/OrientDB+Connector) by Jonathan Tellier. The [Shibboleth](http://shibboleth.net) System is a standards based, open source software package for web single sign-on across or within organizational boundaries. It allows sites to make informed authorization decisions for individual access of protected online resources in a privacy-preserving manner
-<br/>
-<br/>
-
-<a href="http://media.xircles.codehaus.org"><img width="100" align="left" src="http://media.xircles.codehaus.org/_projects/griffon/_logos/medium.png" /></a>
-[Griffon plugin](https://github.com/griffon/griffon-orientdb-plugin), Apache 2 license
-<br/>
-<br/>
-
-[OrientDB JCA connector](https://github.com/kirpi4ik/orientdb-jca) to access to OrientDB database via JCA API + XA Transactions
-
-[Pacer plugin](https://github.com/pdlug/pacer-orient) by Paul Dlug. [Pacer](https://github.com/pangloss/pacer) is a [JRuby](http://jruby.org/)  graph traversal framework built on the Tinkerpop stack. This plugin enables full OrientDB graph support in Pacer
-
-<a href="http://www.axonframework.org"><img width="100" align="left" src="http://www.axonframework.org/wp-content/uploads/AxonFramework_logoTxt.png" /></a>
-[EventStore for Axonframework](http://code.google.com/p/data-storm/), which uses fully transactional (full ACID support) NoSQL database OrientDB. [Axon Framework](http://code.google.com/p/axonframework/) helps build scalable, extensible and maintainable applications by supporting developers apply the Command Query Responsibility Segregation (CQRS) architectural pattern
-<br/>
-<br/>
-
-<a href="https://github.com/mproch/slick-orientdb#readme"><img width="100" align="left" src="http://slick.typesafe.com/resources/images/slick-logo.png" /></a>
-Accessing orientDB using Slick
-<br/>
-<br/>
+<table>
+  <tr><td>[[http://www.playframework.org/assets/images/logos/normal.png|http://www.playframework.org]]<br/>[[Play Framework plugin|http://www.playframework.org/modules/orientdb]]</td><td>[https://gephi.org/wp-content/themes/gephi/images/logo.png](https://gephi.org)<br/>[[Gephi Visual tool|Gephi]] usage with OrientDB and the [Blueprints importer](https://github.com/datablend/gephi-blueprints-plugin/wiki)</td><td>[http://www.springsource.org/files/imagefield_default_images/placeholder_video_spring_projects.png](http://www.springsource.org)<br/>[spring-orientdb](https://github.com/megadix/orientdb-spring) is an attempt to provide a PlatformTransactionManager for OrientDB usable with the Spring Framework, in particular with @Transactional annotation. Apache 2 license</td></tr>
+  <tr><td>[OrientDB session store](https://github.com/ffissore/connect-orientdb) for Connect</td><td>[http://puppetlabs.com/wp-content/themes/puppetlabs/images/puppet-labs.png](http://forge.puppetlabs.com)<br/> [Puppet module](https://github.com/example42/puppet-orientdb)</td><td>[http://tomcat.apache.org/images/tomcat.gif](http://tomcat.apache.org)<br/>[Apache Tomcat realm](http://wiki.apache.org/tomcat/OrientDBRealm) plugin by [Jonathan Tellier](mailto:jonathan.tellier@gmail.com)</td></tr>
+  <tr><td>[http://shibboleth.net/images/shibboleth_logo.png](http://shibboleth.net)<br/>[Shibboleth connector](https://wiki.shibboleth.net/confluence/display/SHIB2/OrientDB+Connector) by Jonathan Tellier. The [Shibboleth](http://shibboleth.net) System is a standards based, open source software package for web single sign-on across or within organizational boundaries. It allows sites to make informed authorization decisions for individual access of protected online resources in a privacy-preserving manner</td><td>[http://media.xircles.codehaus.org/_projects/griffon/_logos/medium.png](http://media.xircles.codehaus.org)<br/>[Griffon plugin](https://github.com/griffon/griffon-orientdb-plugin), Apache 2 license</td><td>[OrientDB JCA connector](https://github.com/kirpi4ik/orientdb-jca) to access to OrientDB database via JCA API + XA Transactions</td></tr>
+  <tr><td>[Pacer plugin](https://github.com/pdlug/pacer-orient) by Paul Dlug. [Pacer](https://github.com/pangloss/pacer) is a [JRuby](http://jruby.org/)  graph traversal framework built on the Tinkerpop stack. This plugin enables full OrientDB graph support in Pacer</td><td>[http://www.axonframework.org/wp-content/uploads/AxonFramework_logoTxt.png](http://www.axonframework.org)<br/>[EventStore for Axonframework](http://code.google.com/p/data-storm/), which uses fully transactional (full ACID support) NoSQL database OrientDB. [Axon Framework](http://code.google.com/p/axonframework/) helps build scalable, extensible and maintainable applications by supporting developers apply the Command Query Responsibility Segregation (CQRS) architectural pattern</td><td>[http://slick.typesafe.com/resources/images/slick-logo.png](https://github.com/mproch/slick-orientdb#readme) Accessing orientDB using Slick</td></tr>
+</table>

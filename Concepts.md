@@ -97,7 +97,7 @@ Records are strings. No fields are supported, no indexing, no schema.
 ## RecordID
 
 In OrientDB, each record has a unique ID. The RecordID is composed in this way:
-{{{#[Where:
+\#[\<cluster\>:\<position\>] Where:
 - cluster, is the cluster id. Positive numbers mean [#Physical_Cluster physical clusters](<cluster>:<position>]}}}). Negative numbers mean temporary records, like those used in result set for queries when using projections.
 - position, is the absolute position of the record inside a cluster.
 
