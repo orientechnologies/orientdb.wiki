@@ -40,8 +40,8 @@ Contributors (in alphabetic order):
 
 ## Alfonso Focareta
 <img src="http://www.orientdb.org/team/AlfonsoFocareta.jpg" width="150" align="right" style="padding: 0 0 10px 10px;" />
-**Description** Alfonso is working to the Enterprise features of OrientDB like the Full Text search. Alfonso contributed also in testing OrientDB in BigData environments
-**Company** [Pronetics](http://www.pronetics.com)
+**Description** Alfonso is working to the Enterprise features of OrientDB like the Full Text search. Alfonso contributed also in testing OrientDB in BigData environments<br/>
+**Company** [Pronetics](http://www.pronetics.com)<br/>
 **Since** 2012
 
 ## Anton Terekhov
@@ -54,6 +54,10 @@ Contributors (in alphabetic order):
 ## Artyom Loginov
 **Description** Artem took part in MMAP file improvement<br/>
 **Since** 2011
+
+## Dino Ciuffetti
+**Description** Dino is responsable of the Cloud infrastructure of NuvolaBase, providing OrientDB databases as service. He develop in PHP but his main skill is System Administrator and hacking on Linux platforms.<br/>
+**Since** 2012
 
 ## Federico Fissore
 <img src="http://www.gravatar.com/avatar/c8708e63ab90fd1628c403b3f286898d.png" width="150" align="right" style="padding: 0 0 10px 10px;" />
@@ -85,5 +89,4 @@ Contributors (in alphabetic order):
 **Company** [ONXPO](http://www.onxpo.com/)<br/>
 **Links** [Home Page](http://yojimbo87.github.com/) [GitHub](https://github.com/yojimbo87) [Twitter](https://twitter.com/yojimbo87) [LinkedId](http://www.linkedin.com/in/tomasbosak)<br/>
 **Since** 2012
-
 
