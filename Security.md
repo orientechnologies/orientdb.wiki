@@ -6,7 +6,7 @@ The security model of OrientDB is based on well known concepts built on users an
 
 # Database security
 
-[[http://www.orientechnologies.com/images/orientdb-dbsecurity.png]]
+![Security overview](http://www.orientdb.org/images/orientdb-dbsecurity.png)
 
 ## User
 
@@ -56,7 +56,7 @@ A role decides if it's allowed to execute an operation against a resource. Mainl
 
 ### Working with roles
 
-### = Create a new role =
+#### Create a new role
 
 To create a new role use the SQL INSERT remembering to assign the status 'ACTIVE' and a valid role as in this example:
 ```java
@@ -67,21 +67,21 @@ To create a new role use the SQL INSERT remembering to assign the status 'ACTIVE
 
 The supported "working modes" are:
 
-### = 1: allow all but (the rules) =
+### 1: allow all but (the rules)
 
 By default is a super user and exceptions are enlisted in the rules. If no rule is found for the requested resource, then it's allowed to execute the operation. Use this mainly for power users. "Admin" default role uses this mode and has no exception rules. This mode is written as "1" in database.
 
-### = 0: deny all but (the rules) =
+### 0: deny all but (the rules)
 
 By default it can't make nothing but the exceptions enlisted in the rules. This should be the default mode for all classic users. "Reader" and "Writer" default roles use this mode. This mode is written as "0" in database.
 
 ### Operations
 
 The supported operations are the classic CRUD operations:
-- (**C**)reate
-- (**R**)ead
-- (**U**)pdate
-- (**D**)elete
+- ( **C** )reate
+- ( **R** )ead
+- ( **U** )pdate
+- ( **D** )elete
 
 A role can have none or all the permissions above.
 
