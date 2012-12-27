@@ -31,6 +31,7 @@ Example:
 Pros:
 - Easy to write
 - 100% delegated to the File System
+
 Cons:
 - Binary data can't be automatically distributed using the OrientDB cluster
 
