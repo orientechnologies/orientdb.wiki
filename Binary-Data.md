@@ -48,6 +48,7 @@ This is the easiest way to keep the binary data inside the database, but it's no
 
 Pros:
 - Easy to write
+
 Cons:
 - Waste of space +33%
 - Run-time cost of marshalling/unmarshalling
@@ -73,6 +74,7 @@ ORecordBytes class can work with Java Streams:
 
 Pros:
 - Fast and compact solution
+
 Cons:
 - Slightly complex management
 
@@ -125,6 +127,7 @@ Example to read back the file content:
 
 Pros:
 - Fastest and compact solution
+
 Cons:
 - More complex management
 
