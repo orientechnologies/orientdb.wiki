@@ -10,7 +10,7 @@ OrientDB Studio is a client-side web application built using HTML, CSS and jQuer
 
 OrientDB server has a lightweight built-in HTTP server that responds REST JSON requests for managing data. It also provides the Studio admin interface which is based on JavaScript and it does not depend on any server-side templates.
 
-To get started, simply point your browser to [The Studio provides a form for connecting to the server where you can provide both the URL and the database name to be used, the defaults being "localhost" and "demo", respectively.
+To get started, simply point your browser to [http://localhost:2480/](http://localhost:2480/). The Studio provides a form for connecting to the server where you can provide both the URL and the database name to be used, the defaults being "localhost" and "demo", respectively.
 
 By default databases are created with users "admin", "writer" and "reader" where the password is equals to the name. If you've just created a new database login as admin/admin to have the full control of the database, but don't miss to change default passwords. For more information look at the Security page.
 
