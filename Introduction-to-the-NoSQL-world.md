@@ -12,4 +12,4 @@ Now we realized that there is something more powerful, productive, lean, flexibl
 
 Each of these categories has its own peculiarities and limitations. There is not one better than all the others, but depends on the use case in question. Moreover NoSQL means just that: Choose the best tool for your specific case. In this series of articles will look at **OrientDB**, NoSQL a product of new generation, open source.
 
-[OrientDB: first use](TutorialBasicFirstUse)
+[OrientDB: first use](OrientDB:-First-use)
