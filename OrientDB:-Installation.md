@@ -25,16 +25,4 @@ And wait for the compilation. Binaries will be placed under ../releases director
 The Mac OS X, Linux and UNIX OS in general have to change the permissions to execute scripts. All the scripts are in the "bin" directory. Type the following command:
     > chmod u+x bin/*.sh
 
-Both the distributions come with a database:
-- Classic Edition has the **demo** database as the result of all the test cases
-- Graph Edition has the **tinkerpop** database as the Graph of the Grateful Dead's concerts.
-
-At this point let's start the server by execution the **server.sh** (or **server.bat** on Windows) under the bin directory:
-
-    > cd bin
-    > ./server.sh
-
-This is the output of the OrientDB Server's console:
-
-![](http://farm6.static.flickr.com/5126/5265870686_4dfe3faf25_b.jpg)
-
+[Run the server](Run-the-server)
