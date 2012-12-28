@@ -40,6 +40,7 @@ This is the output of the OrientDB Server's console:
     2012-12-28 01:25:47:317 INFO OrientDB Server v1.3.0 is active. [OServer]
 
 These log messages explain what happens when a server start up:
+
 1. The server configuration is loaded from **config/orientdb-server-config.xml** file. To know more look at [[DB Server]]
 2. By default a "temp" database is always loaded in memory. This is a volatile database, use it to store temporary information
 3. Binary connections are listened on port 2424 of all the configured networks (0.0.0.0). If you want to change this configuration edit the **config/orientdb-server-config.xml** file and change the port/ip
