@@ -1,10 +1,10 @@
-
 To use the database let's start from the command line console by executing **console.sh** (or **console.bat** on Windows) in bin directory:
 
     > cd bin
     > ./console.sh
 
 This is the welcome message:
+
     OrientDB console v.1.4.0-SNAPSHOT (build 43) www.orientechnologies.com
     Type 'help' to display all the commands supported.
     
