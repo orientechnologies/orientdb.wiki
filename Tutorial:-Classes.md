@@ -15,7 +15,7 @@ The concept of [class](Concepts#class) is well known to those who program using 
      Actor                                        | 91                  |         3 |
      Address                                      | 19                  |       166 |
      Animal                                       | 17                  |         0 |
-     ....
+     ....                                         | ....                |      .... |
      Whiz                                         | 14                  |      1001 |
     ----------------------------------------------+---------------------+-----------+
      TOTAL                                                                    22775 |
