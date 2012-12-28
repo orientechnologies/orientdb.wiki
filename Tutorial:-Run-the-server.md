@@ -1,3 +1,5 @@
+Previous: [[Tutorial: Installation]]  ---  Next: [[Tutorial: Run the console]]
+
 After explaining the [meaning of NoSQL](Introduction-to-NoSQL) and motivations that have pushed developers and software companies to invest in these new products, we look forward to OrientDB: an open source project, released under the [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html), to ensure full freedom use, including commercial.
 
 # Install #
@@ -66,4 +68,4 @@ This is the output of the OrientDB Server's console:
     2012-12-28 01:25:47:314 INFO Mail plugin installed and active. Loaded 1 profile(s): [default] [OMailPlugin]
     2012-12-28 01:25:47:317 INFO OrientDB Server v1.4.0-SNAPSHOT is active. [OServer]
 
-Next: [[Run the console]]
+Previous: [[Tutorial: Installation]]  ---  Next: [[Tutorial: Run the console]]
