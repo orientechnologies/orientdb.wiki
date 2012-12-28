@@ -1,3 +1,5 @@
+Previous : [[Tutorial: Run the server]] - Next: [[Tutorial: Basic Concepts]]
+
 To use the database let's start from the command line console by executing **console.sh** (or **console.bat** on Windows) in bin directory:
 
     > cd bin
@@ -23,4 +25,4 @@ Both the distributions come with a database:
 
 If you've downloaded the Graph Edition replace "demo" with "tinkerpop". These two databases will be just fine as beginning to explore the characteristics of OrientDB till we will create a new one.
 
-Previous : [[Run the server]] - Next: [[Basic Concepts]]
+Previous : [[Tutorial: Run the server]] - Next: [[Tutorial: Basic Concepts]]
