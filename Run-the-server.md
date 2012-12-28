@@ -66,4 +66,4 @@ This is the output of the OrientDB Server's console:
     2012-12-28 01:25:47:314 INFO Mail plugin installed and active. Loaded 1 profile(s): [default] [OMailPlugin]
     2012-12-28 01:25:47:317 INFO OrientDB Server v1.4.0-SNAPSHOT is active. [OServer]
 
-Next: [Run the console]
+Next: [[Run the console]]
