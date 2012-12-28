@@ -54,10 +54,16 @@ To display the class Student use the [info class](Console-Info-Class) command:
     -------------------------------+-------------+-------------------------------+-----------+----------+----------+-----------+-----------+
      NAME                          | TYPE        | LINKED TYPE/CLASS             | MANDATORY | READONLY | NOT NULL |    MIN    |    MAX    |
     -------------------------------+-------------+-------------------------------+-----------+----------+----------+-----------+-----------+
-     birthDate                     | DATE        | null                          | false     | false     | false    |           |           |
-     name                          | STRING      | null                          | false     | false     | false    |           |           |
-     surname                       | STRING      | null                          | false     | false     | false    |           |           |
-    -------------------------------+-------------+-------------------------------+-----------+----------+-----------+-----------+
+     birthDate                     | DATE        | null                          | false     | false    | false    |           |           |
+     name                          | STRING      | null                          | false     | false    | false    |           |           |
+     surname                       | STRING      | null                          | false     | false    | false    |           |           |
+    -------------------------------+-------------+-------------------------------+-----------+----------+----------+-----------+-----------+
+
+To add a constraint use the [alter class](Console-Alter-Class) command. For example the name field should be at least 3 characters:
+
+    orientdb> alter property Student.name min 3
+    
+    Property updated successfully
 
 
 Previous : [[Tutorial: Run the console]] - Next: [[Tutorial: Clusters]]
