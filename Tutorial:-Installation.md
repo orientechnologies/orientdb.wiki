@@ -25,6 +25,7 @@ And wait for the compilation. Binaries will be placed under ../releases director
 
 ## Change permissions ##
 The Mac OS X, Linux and UNIX OS in general have to change the permissions to execute scripts. All the scripts are in the "bin" directory. Type the following command:
+
     > chmod u+x bin/*.sh
 
 Previous [[Tutorial: Introduction to the NoSQL world]] - Next: [[Tutorial: Run the server]]
