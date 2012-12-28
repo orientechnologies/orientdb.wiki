@@ -1,4 +1,6 @@
-After explaining the [meaning of NoSQL](Introduction-to-NoSQL) and motivations that have pushed developers and software companies to invest in these new products, we look forward to OrientDB: an open source project, released under the [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html), to ensure full freedom use, including commercial.
+Previous [[Tutorial: Introduction to the NoSQL world]] - Next: [[Tutorial: Run the server]]
+
+After explaining the [meaning of NoSQL](Tutorial: Introduction to the NoSQL world) and motivations that have pushed developers and software companies to invest in these new products, we look forward to OrientDB: an open source project, released under the [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html), to ensure full freedom use, including commercial.
 
 # Install #
 The only requirement for using this product is the installation of [Java 1.6 or higher](http://www.java.com/en/download/), regardless of operating system. 
