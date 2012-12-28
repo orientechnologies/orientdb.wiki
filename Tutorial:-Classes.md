@@ -4,7 +4,7 @@ As with the relational DBMS, in OrientDB we have the concept of [records](Concep
 
 The concept of [class](Concepts#class) is well known to those who program using object-oriented languages ​​and also in OrientDB is a type of data modeled according to certain rules. To know more about Classes look at [Wikipedia](http://en.wikipedia.org/wiki/Class_(computer_programming)).
 
-To list all the configured classes, type the "classes" command in the console:
+To list all the configured classes, type the [classes](Console-Command-Classes) command in the console:
 
     orientdb> classes
     
@@ -23,13 +23,13 @@ To list all the configured classes, type the "classes" command in the console:
      TOTAL                                                                    22775 |
     --------------------------------------------------------------------------------+
 
-To create a new class use the [create class](Console-Create-Class) command:
+To create a new class use the [create class](SQL-Create-Class) command:
 
     orientdb> create class Student
     
     Class created successfully. Total classes in database now: 92
 
-OrientDB allows to work in schema-less mode without defining properties. But properties are mandatory id you define indexes or constraints. To create a new property use the [create property](Console-Create-Property) command. Example of creating three properties against the Student class:
+OrientDB allows to work in schema-less mode without defining properties. But properties are mandatory id you define indexes or constraints. To create a new property use the [create property](SQL-Create-Property) command. Example of creating three properties against the Student class:
 
     orientdb> create property Student.name string
     
@@ -43,7 +43,7 @@ OrientDB allows to work in schema-less mode without defining properties. But pro
     
     Property created successfully with id=3
 
-To display the class Student use the [info class](Console-Info-Class) command:
+To display the class Student use the [info class](Console-Command-Info-Class) command:
 
     orientdb> info class Student
     
@@ -59,7 +59,7 @@ To display the class Student use the [info class](Console-Info-Class) command:
      surname                       | STRING      | null                          | false     | false    | false    |           |           |
     -------------------------------+-------------+-------------------------------+-----------+----------+----------+-----------+-----------+
 
-To add a constraint use the [alter class](Console-Alter-Class) command. For example the name field should be at least 3 characters:
+To add a constraint use the [alter class](SQL-Alter-Class) command. For example the name field should be at least 3 characters:
 
     orientdb> alter property Student.name min 3
     
