@@ -118,6 +118,6 @@ Type the "help" command to know all the available console commands:
     * help                                                                  Print this help
     * exit                                                                  Close the console
 
-For more information look at [[Console]] page.
+For more information look at [Console](Console-Commands) page.
 
 Previous : [[Tutorial: Run the server]] - Next: [[Tutorial: Basic Concepts]]
