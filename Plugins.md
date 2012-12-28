@@ -3,7 +3,8 @@
 If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bindings|Programming-Language-Bindings]].
 
 <a href="http://www.playframework.org"><img width="100" align="left" src="http://www.playframework.org/assets/images/logos/normal.png" /></a>
-[Play Framework plugin](http://www.playframework.org/modules/orientdb)
+[Play Framework 1.x plugin](http://www.playframework.org/modules/orientdb)<br/>
+[Play Framework 2.1 plugin](https://github.com/ratcashdev/play-with-orientdb)
 <br/>
 <br/>
 
