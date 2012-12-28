@@ -12,6 +12,7 @@ This is the welcome message:
     
     orientdb>
 
+## Connect to a database ##
 To connect to the server was launched before, you must run the *connect* command from the console by specifying the coordinates of the server, username and password. By default each database has the "admin" user with password "admin". To connect to the *demo* database of the local server use:
 
     > connect remote:localhost/demo admin admin
