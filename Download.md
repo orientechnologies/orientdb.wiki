@@ -8,9 +8,9 @@ Download an **[Official release](http://code.google.com/p/orient/downloads/list)
 
 # Badges
 
-Below the badges you can use in your web site, application and presentation to say to the world "Hey, I'm using OrientDB!". The best would be linking that button to the web site: *http://www.orientdb.org
+Below the badges you can use in your web site, application and presentation to say to the world "Hey, I'm using OrientDB!". The best would be linking that button to the web site: <http://www.orientdb.org>
 
-Once used you can tell us your story to be published between the [Production deployments page](Production_deployments).
+Once used you can tell us your story to be published between the [Production deployments page](Production-Deployments).
 
 <table>
   <tr><td>Description</td><td>Image normal size</td><td>Image small size</td></tr>
@@ -94,20 +94,20 @@ Starting from 1.0rc9 the repository is the official Sonatype Maven repository, s
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.0.1</version>
+      <version>1.3.0</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.0.1</version>
+      <version>1.3.0</version>
       <type>bundle</type>
     </dependency>
     <!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.0.1</version>
+      <version>1.3.0</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
@@ -131,13 +131,13 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.0.2-SNAPSHOT</version>
+      <version>1.4.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.0.2-SNAPSHOT</version>
+      <version>1.4.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     
@@ -145,16 +145,16 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.0.2-SNAPSHOT</version>
+      <version>1.4.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
     
     <!-- INCLUDE THIS IF YOU'RE USING THE TINKERPOP'S BLUEPRINTS API -->
     <dependency>
-      <groupId>com.orientechnologies</groupId>
-      <artifactId>orientdb-blueprints</artifactId>
-      <version>2.0.0o-SNAPSHOT</version>
+      <groupId>com.tinkerpop.blueprints</groupId>
+      <artifactId>blueprints-orient-graph</artifactId>
+      <version>2.2.0</version>
       <type>bundle</type>
     </dependency>
     <!-- END BLUEPRINTS DEPENDENCY -->
