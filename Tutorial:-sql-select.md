@@ -1,10 +1,14 @@
 Previous : [[Tutorial: Clusters]] - Next: [[Tutorial: SQL Select]]
 
-To query the database, the vast majority of products NoSQL has a proprietary language more or less complex. OrientDB, however, between the various supports just a subset of SQL with new entrants to exploit the potential of the graph schema-less and not in the relational world. Although this choice may seem counterintuitive, it's actually been pondered, because it was considered that most people know today that uses a SQL DBMS, those who approach certainly has a background OrientDB relational and SQL is also much more readable and a concise script Map Reduce.
-  In the next episode we'll see how to manipulate the records in the database using only the console and SQL linguagggio. Meanwhile, write these lines in the console:
-> select * from OUser
-> select * from cluster:OUser
- and see what happens. 
+Most of NoSQL products have custom query language. OrientDB, instead of inventing "Yet Another Query Language", started from plain SQL and extended it to support more complex concepts like Trees and Graphs. Why SQL? Because every single developer in the world already know SQL. Furthermore SQL is much more readable and concise than Map Reduce scripts.
+
+To start let's write a query that returns the same result of the previous "browse cluster ouser" and "browse class ouser":
+
+    > select from OUser
+
+
+
+    > select from cluster:OUser
 
 
 Previous : [[Tutorial: Clusters]] - Next: [[Tutorial: SQL Select]]
