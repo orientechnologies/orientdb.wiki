@@ -1,22 +1,38 @@
 Previous : [[Tutorial: Classes]] - Next: [[Tutorial: SQL Select]]
 
-Each record in OrientDB has its own self-assigned ID and unique within the database, composed of two parts <cluster-id>: <cluster-position>. What is a cluster ?
- The cluster is nothing but a grouping of records. The equivalent of the relational world would be a table, but a cluster can also record heterogeneous group, so the same type. Each database can have a maximum of 32,767 clusters (2^15) and each cluster can handle up to record 9,223,372,035,000,000,000 (2^63). The maximum size of a database to record and then record of 2^78, ie 302,231,454,903,657,000,000 records. Probably not even come close to these numbers, so the only limit that we really remember is the number of clusters.
+Each record in OrientDB has its own self-assigned unique ID within the database, composed of two parts <cluster-id>: <cluster-position>. What is a cluster?
 
- There are three types of clusters:
-- Physical cluster (physical or local), which writes directly to the file system;
-- Cluster memory (memory): All information on this type of cluster are volatile, and therefore will be lost to the termination of the process or the server if the database is remote.
+The [cluster](Concepts#cluster) is a place where are stored a group of records. The equivalent of the relational world would be a [Table](http://en.wikipedia.org/wiki/Table_(database)), but a cluster can also record heterogeneous records, for example Customers and Providers all together. Or again the "new Orders received today". But by default we have 1 class -> 1 cluster. All the records of a class go in the same cluster with the same name of the class.
 
-For the vast majority of cases the physical clusters are preferred because they are lighter and more efficient. When you want to store temporary information such as cache or application, the cluster "in memory" can be a good choice. The good news is that the default OrientDB always create physical clusters, so for now we can not worry too much.
+Each database can have a maximum of 32,767 clusters (2^15) and each cluster can handle up to record 9,223,372,035,000,000,000 (2^63). So the maximum size of a database is 2^78 records = 302,231,454,903,657,000,000 records. We never tested such numbers because the lack of hw resources, but we know for sure there are OrientDB users that have databases with Billions of records.
 
-To view all clusters from clusters console run the command:
+There are three types of clusters:
+- **Physical cluster** (or **local**), which is persistent because writes directly to the file system, 
+- **Memory Cluster** where everything is volatile, and therefore will be lost to the termination of the process or the server if the database is remote
+
+For the most cases the physical clusters are preferred because a database must be persistent. The good news is that by default OrientDB creates physical clusters, so for now don't worry too much about it.
+
+To view all clusters from clusters console run the [cluster](Console-Command-Clusters) command:
 
     orientdb> clusters
 
-In object-oriented model of OrientDB all instances of a class are stored in a clustered ad hoc. By convention, the name of the cluster and the class match, but you can change the schema at any time and for this reason if we execute OUser browsing the cluster, which is used in a previous example, we would have the same results because the class is associated OUser OUser cluster.
+    CLUSTERS:
+    ----------------------------------------------+------+---------------------+-----------+
+     NAME                                         |  ID  | TYPE                | RECORDS   |
+    ----------------------------------------------+------+---------------------+-----------+
+     account                                      |    11| PHYSICAL            |      1107 |
+     actor                                        |    91| PHYSICAL            |         3 |
+     address                                      |    19| PHYSICAL            |       166 |
+     animal                                       |    17| PHYSICAL            |         0 |
+     animalrace                                   |    16| PHYSICAL            |         2 |
+     ....                                         |  ....| ....                |      .... |
+    ----------------------------------------------+------+---------------------+-----------+
+     TOTAL                                                                           23481 |
+    ---------------------------------------------------------------------------------------+
+
+Since by default each class has own cluster we can query database's users by class or by cluster:
 
     orientdb> browse cluster OUser
-
 
 
 Previous : [[Tutorial: Classes]] - Next: [[Tutorial: SQL Select]]
