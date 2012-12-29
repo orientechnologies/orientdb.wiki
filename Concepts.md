@@ -151,7 +151,7 @@ The combination Class/Cluster is very powerful and allows to resolve many use ca
 
 # Relationships #
 
-OrientDB supports two kind of relationships: *referenced* and *embedded*. OrientDB can manage relationships in a [[http://code.google.com/p/orient/wiki/Schema#Define_relationships Schema|SQL-Create-Class#abstract_class]].]] or in Schema-less scenario.
+OrientDB supports two kind of relationships: *referenced* and *embedded*. OrientDB can manage relationships in a schema-full or in schema-less scenario.
 
 ## Referenced relationships ##
 
