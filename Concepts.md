@@ -7,7 +7,7 @@ It's the real physical database. It can be:
 
 A Storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_Segment). You *must* move real files in your file system only by using the OrientDB APIs to avoid data corruption.
 
-[[http://www.orientechnologies.com/images/orientdb-storage.png]]
+![](http://www.orientdb.org/images/orientdb-storage.png)
 
 # Cluster #
 
@@ -55,7 +55,7 @@ The first file is the one that contains the real data. The '0' in the name indic
 
 Interaction between components: load record use case:
 
-![](http://www.orientechnologies.com/images/orientdb-loadrecord.png)
+![](http://www.orientdb.org/images/orientdb-loadrecord.png)
 
 # Record
 
@@ -67,10 +67,9 @@ There are several types of records.
 
 ### Document ###
 
-It's the most flexible record available in OrientDB. It's softly typed.  Types are the schema classes with the defined constraints, but can be  used also in schema-less mode. It handles fields in a flexible way. A  document can be easily imported and exported in JSON format.
-Example of a Document in JSON format:
+It's the most flexible record available in OrientDB. It's softly typed.  Types are the schema classes with the defined constraints, but can be  used also in schema-less mode. It handles fields in a flexible way. A  document can be easily imported and exported in JSON format. Example of a Document in JSON format:
 
-```java
+```json
     {
       "name": "Jay",
       "surname": "Miner",
@@ -99,7 +98,7 @@ In OrientDB, each record has a unique ID. The RecordID (or RID) is composed in t
 ```
 
 Where:
-- cluster, is the cluster id. Positive numbers mean [#Physical_Cluster physical clusters](<cluster>:<position>]}}}). Negative numbers mean temporary records, like those used in result set for queries when using projections.
+- cluster, is the cluster id. Positive numbers mean persistent record. Negative numbers mean temporary records, like those used in result set for queries when using projections.
 - position, is the absolute position of the record inside a cluster.
 
 *NOTE: After the release 1.0rc4 the prefix character # is mandatory to recognize a RecordID.*
