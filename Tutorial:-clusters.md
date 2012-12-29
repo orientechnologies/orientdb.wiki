@@ -4,7 +4,7 @@ Even though we talked about classes, this is a logical concept in OrientDB. The 
 
 What is a cluster?
 
-The [cluster](Concepts#cluster) is a place where are stored a group of records. The equivalent of the relational world would be a [Table](http://en.wikipedia.org/wiki/Table_(database)), but a cluster can also record heterogeneous records, for example Customers and Providers all together. Or again the "new Orders received today". But by default we have one cluster per class. All the records of a class go in the same cluster with the same name of the class.
+The [cluster](Concepts#cluster) is a place where are stored a group of records. The equivalent of the relational world would be a *Table*, but a cluster can also record heterogeneous records, for example Customers and Providers all together. Or again the "new Orders received today". But by default we have one cluster per class. All the records of a class go in the same cluster with the same name of the class.
 
 There are three types of clusters:
 - **Physical cluster** (or **local**), which is persistent because writes directly to the file system, 
