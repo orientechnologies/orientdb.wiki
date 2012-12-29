@@ -34,5 +34,14 @@ Since by default each class has own cluster we can query database's users by cla
 
     orientdb> browse cluster OUser
 
+    ---+---------+--------------------+--------------------+--------------------+--------------------
+      #| RID     |name                |password            |status              |roles               
+    ---+---------+--------------------+--------------------+--------------------+--------------------
+      0|     #5:0|admin               |{SHA-256}8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918|ACTIVE              |[1]                 
+      1|     #5:1|reader              |{SHA-256}3D0941964AA3EBDCB00CCEF58B1BB399F9F898465E9886D5AEC7F31090A0FB30|ACTIVE              |[1]                 
+      2|     #5:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]                 
+    ---+---------+--------------------+--------------------+--------------------+--------------------
+
+The result is identical to "browse class ouser" executed before.
 
 Previous : [[Tutorial: Classes]] - Next: [[Tutorial: SQL Select]]
