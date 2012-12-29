@@ -1,14 +1,10 @@
 Previous : [[Tutorial: Classes]] - Next: [[Tutorial: SQL Select]]
 
-Each record in OrientDB has its own self-assigned unique ID within the database, composed of two parts
-
-    <cluster-id>: <cluster-position>
+Even though we talked about classes, this is a logical concept in OrientDB. The records are stored in [cluster](Concepts#cluster).
 
 What is a cluster?
 
-The [cluster](Concepts#cluster) is a place where are stored a group of records. The equivalent of the relational world would be a [Table](http://en.wikipedia.org/wiki/Table_(database)), but a cluster can also record heterogeneous records, for example Customers and Providers all together. Or again the "new Orders received today". But by default we have 1 class -> 1 cluster. All the records of a class go in the same cluster with the same name of the class.
-
-Each database can have a maximum of 32,767 clusters (2^15) and each cluster can handle up to record 9,223,372,035,000,000,000 (2^63). So the maximum size of a database is 2^78 records = 302,231,454,903,657,000,000 records. We never tested such numbers because the lack of hw resources, but we know for sure there are OrientDB users that have databases with Billions of records.
+The [cluster](Concepts#cluster) is a place where are stored a group of records. The equivalent of the relational world would be a [Table](http://en.wikipedia.org/wiki/Table_(database)), but a cluster can also record heterogeneous records, for example Customers and Providers all together. Or again the "new Orders received today". But by default we have one cluster per class. All the records of a class go in the same cluster with the same name of the class.
 
 There are three types of clusters:
 - **Physical cluster** (or **local**), which is persistent because writes directly to the file system, 
@@ -47,5 +43,15 @@ Since by default each class has own cluster we can query database's users by cla
     ---+---------+--------------------+--------------------+--------------------+--------------------
 
 The result is identical to "browse class ouser" executed before.
+
+Each record in OrientDB has its own self-assigned unique ID within the database, called [Record ID](Concepts#recordID) or RID that is composed of two parts:
+
+    <cluster-id>: <cluster-position>
+
+- **cluster-id** is the id of the cluster. Each database can have a maximum of 32,767 clusters (2^15)
+- **cluster-position** is the position of the record inside the cluster. Each cluster can handle up to 9,223,372,035,000,000,000 (2^63) records.
+
+So the maximum size of a database is 2^78 records = 302,231,454,903,657,000,000 records. We never tested such numbers because the lack of hw resources, but we know for sure there are OrientDB users that have databases with Billions of records.
+
 
 Previous : [[Tutorial: Classes]] - Next: [[Tutorial: SQL Select]]
