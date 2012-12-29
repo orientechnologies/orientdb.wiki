@@ -6,9 +6,15 @@ To start let's write a query that returns the same result of the previous "brows
 
     > select from OUser
 
+Starting from this simple query we can notice 2 interesting things:
+- this query has no projection. This stands for "the entire record" like using the star (*)
+- OUser is a class. By default queries are executed against classes
 
+The target can also be:
+- a **cluster**, by prefixing with "cluster:". Example: `select from cluster:OUser`
+- one or more **Record IDs**, by using directly the [RecordID](Concepts#recordId). Example: `select from #10:3` and `select from [#10:3, #10:3, #10:5]`
+- an **index**, by prefixing with "index:". Example: `select value from index:dictionary where key = 'Jay'`
 
-    > select from cluster:OUser
 
 
 Previous : [[Tutorial: Clusters]] - Next: [[Tutorial: SQL Select]]
