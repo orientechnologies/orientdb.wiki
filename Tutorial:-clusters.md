@@ -1,6 +1,10 @@
 Previous : [[Tutorial: Classes]] - Next: [[Tutorial: SQL Select]]
 
-Each record in OrientDB has its own self-assigned unique ID within the database, composed of two parts <cluster-id>: <cluster-position>. What is a cluster?
+Each record in OrientDB has its own self-assigned unique ID within the database, composed of two parts
+
+    <cluster-id>: <cluster-position>
+
+What is a cluster?
 
 The [cluster](Concepts#cluster) is a place where are stored a group of records. The equivalent of the relational world would be a [Table](http://en.wikipedia.org/wiki/Table_(database)), but a cluster can also record heterogeneous records, for example Customers and Providers all together. Or again the "new Orders received today". But by default we have 1 class -> 1 cluster. All the records of a class go in the same cluster with the same name of the class.
 
