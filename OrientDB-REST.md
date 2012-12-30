@@ -56,7 +56,7 @@ Commands are divided in two main categories:
 
 ## Authentication and security ##
 
-All the commands (but the [#Disconnect Disconnect](<database>/<arguments>]?callback=<callbackFunctionName>`)) need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
+All the commands (but the [Disconnect][#Disconnect] need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
 
 The HTTP client (or the Internet Browser) must send user and password using the HTTP Base authentication. Password is encoded using Base64 algorithm. Please note that if you want to encrypt the password using a safe mode take in consideration to use SSL connections.
 
@@ -320,11 +320,11 @@ Where:
 - *`limit`* is the maximum number of record to return. Optional, default is 20
 - *`fetchPlan`* is the fetching strategy to use. For more information look at [[Fetching Strategies|Fetching-Strategies]]. Optional, default is *:1 (1 depth level only)
 
-The *`command-text`* can appear in either the URL or the content of the POST transmission.
+The *command-text* can appear in either the URL or the content of the POST transmission.
 
-Where the command-text is included in the URL, it must be encoded as per  normal URL encoding.
+Where the command-text is included in the URL, it must be encoded as per normal URL encoding.
 
-Read the [SQL SQL section](<port>]/command/<database>/<language>[/<command-text>][/limit][/<fetchPlan>]`), or the [[Gremlin|Gremlin]] introduction for the type of commands.
+Read the [SQL] section or the [Gremlin] introduction for the type of commands.
 
 
 ### Example ###
@@ -370,7 +370,7 @@ HTTP response: `8.0`
 
 Retrieve all the information about a database.
 
-Syntax: `http://<server>:[<port>](<port>]/function/<database>/<name>[/<argument>*]`)/database/<database>`
+Syntax: `http://<server>:[<port>]/database/<database>`
 
 ### Example ###
 
@@ -425,7 +425,7 @@ HTTP response:
 
 Drop a database. Requires additional authentication to the server.
 
-Syntax: `http://<server>:[<port>](<port>]/database/<databaseName>/<storage>[/type]`)/database/<databaseName>`
+Syntax: `http://<server>:[<port>]/database/<databaseName>`
 
 Where:
 - **databaseName** is the name of database
@@ -473,7 +473,7 @@ HTTP response:
 
 Imports a database from an uploaded JSON text file.
 
-Syntax: `http://<server>:[<port>](<port>]/listDatabases`)/import/<database>`
+Syntax: `http://<server>:[<port>]/import/<database>`
 
 **Important**: Connect required: the connection with the selected database must be already established
 ### Example ###
@@ -511,11 +511,16 @@ HTTP response: empty.
 
 This is a key way to retrieve data from the database, especially when combined with a `<fetchplan>`. Where a single result is required then the RID can be used to retrieve that single document.
 
-Syntax: `http://<server>:[<port>](<port>]/disconnect`)/document/<database>/<record-id>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/<fetchPlan>]`)
+Syntax: `http://<server>:[<port>]/document/<database>/<record-id>[/<fetchPlan>]`
+
+Where:
+- `<record-id>` [Concepts#RecordID].
+- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching-Strategies] for more information.
 
 ### Example ###
 
 HTTP GET request: `http://localhost:2480/document/demo/9:0`
+
 HTTP response:
 ```json
     {
@@ -537,7 +542,7 @@ HTTP response:
 
 ### POST - Document ###
 
-Create a new document. Returns the Record-id assigned.
+Create a new document. Returns the [Record-id][Concepts#RecordID] assigned.
 
 Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
 
@@ -565,7 +570,8 @@ HTTP response: `9:11`
 
 Update a document. Remember to always pass the version to update. This prevent to update documents changed by other users (MVCC).
 
-Syntax: `http://<server>:[<port>](<port>]/document/<database>/<record-id>`)/document/<database>/<record-id>`
+Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
+
 ### Example
 
 HTTP PUT request: `http://localhost:2480/document/demo/9:0`
@@ -596,6 +602,7 @@ Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
 ### Example ###
 
 HTTP GET request: `http://localhost:2480/document/demo/9:0`
+
 HTTP response: empty
 
 ## Document By Class ##
@@ -604,11 +611,16 @@ HTTP response: empty
 
 Retrieve a document by cluster name and record position.
 
-Syntax: `http://<server>:[<port>](<port>]/document/<database>/<record-id>`)/documentbyclass/<database>/<class-name>/<record-position>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/fetchPlan]`)
+Syntax: `http://<server>:[<port>]/documentbyclass/<database>/<class-name>/<record-position>[/fetchPlan]`
+
+Where:
+- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching-Strategies] for more information.
+
 
 ### Example ###
 
 HTTP GET request: `http://localhost:2480/document/demo/Profile/0`
+
 HTTP response:
 ```json
     {
@@ -638,6 +650,7 @@ Syntax: `http://<server>:[<port>]/allocation/<database>`
 ### Example ###
 
 HTTP GET request: `http://localhost:2480/allocation/demo`
+
 HTTP response: 
 `{
   "size": 61910, 
@@ -751,7 +764,7 @@ HTTP GET request: `http://localhost:2480/query/demo/sql/select from Profile/20/*
 
 Retrieve information about the connected OrientDB Server. Requires additional authentication to the server.
 
-Syntax: `http://<server>:[<port>](<port>]/query/<database>/<language>/<query-text>[/<limit>][/<fetchPlan>]`)/server`
+Syntax: `http://<server>:[<port>]/server`
 
 ### Example ###
 
