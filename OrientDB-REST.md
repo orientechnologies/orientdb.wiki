@@ -1,10 +1,10 @@
-# OrientDB RESTful HTTP Protocol
+# OrientDB RESTful HTTP Protocol #
 
-# Introduction
+# Introduction #
 
 OrientDB RESTful HTTP protocol allows to talk with a [[OrientDB Server instance|DB-Server]] using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) and [JSON](http://en.wikipedia.org/wiki/JSON). OrientDB supports also a highly optimized [[Binary protocol|Network-Binary-Protocol]] for superior performances.
 
-## HTTP Methods
+## HTTP Methods ##
 
 This protocol uses the four methods of the HTTP protocol:
 
@@ -18,7 +18,7 @@ When using POST and PUT the following are important when preparing the contents 
 - Where data or data structure is involved the content is in JSON format
 - For OrientDB SQL or Gremlin the content itself is just text
 
-## Syntax
+## Syntax ##
 
 The REST API is very flexible, with the following features:
 - Data returned is in JSON format
@@ -31,10 +31,12 @@ The REST API is very flexible, with the following features:
 
 The REST syntax used is the same for all the four HTTP methods:
 
-Syntax: <code>http://&lt;server&gt;:&lt;port&gt;/&lt;command&gt;/[Results are always in [http://en.wikipedia.org/wiki/JSON JSON](&lt;database&gt;/&lt;arguments&gt;]</code>) format. Support for 'document' object types is through the use of the attribute <code>@type : 'd'</code>. This also applies when using inner document objects.
+Syntax: <code>http://<server>:<port>/<command>/[<database>/<arguments>]</code>
+
+Results are always in [JSON](http://en.wikipedia.org/wiki/JSON) format. Support for 'document' object types is through the use of the attribute `@type : 'd'`. This also applies when using inner document objects.
 Example:
 
-```java
+```json
     {
       "@type"  : "d"
       "Name"   : "Test",
@@ -46,11 +48,13 @@ Example:
 
 [JSONP](http://en.wikipedia.org/wiki/JSONP) is also supported by adding a *callback* parameter to the request (containing the callback function name).
 
-Syntax: {{{http://<server>:<port>/<command>/[Commands are divided in two main categories:
+Syntax: `http://<server>:<port>/<command>/[<database>/<arguments>]?callback=<callbackFunctionName>`
+
+Commands are divided in two main categories:
 - Server commands, such as to know server statistics and to create a new database
 - Database commands, all the commands against a database
 
-## Authentication and security
+## Authentication and security ##
 
 All the commands (but the [#Disconnect Disconnect](<database>/<arguments>]?callback=<callbackFunctionName></code>)) need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
 
@@ -59,14 +63,15 @@ The HTTP client (or the Internet Browser) must send user and password using the 
 Server commands use the realm "OrientDB Server", while the database commands use a realm per database in this form: <code>"OrientDB db-&lt;database&gt;"</code>, where <code>&lt;database&gt;</code> is the database name. In this way the Browser/HTTP client can reuse user and password inserted multiple times until the session expires or the "Disconnect" is called.
 
 
-## JSON data type handling and Schema-less mode
+## JSON data type handling and Schema-less mode ##
 
 Since OrientDB supports also schema-less/hybrid modes how to manage types? JSON doesn't support all the types OrientDB has, so how can I pass the right type when it's not defined in the schema?
 
 The answer is using the special field **"@fieldTypes"** as string containing all the field types separated by comma. Example:
-```java
+```json
     { "@class":"Account", "date": 1350426789, "amount": 100.34, "@fieldTypes": "date=t,amount=c" }
 ```
+
 The supported special types are:
 - 'f' for float
 - 'c' for decimal
@@ -77,19 +82,19 @@ The supported special types are:
 - 't' for datetime
 - 's' for short
 
-# HTTP commands
+# HTTP commands #
 
-## Connect
+## Connect ##
 
-### GET - Connect
+### GET - Connect ###
 
 Syntax: http://<server>:[<port>]/connect/<database>
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/connect/demo</code>
 HTTP response:
-```java
+```json
     {
     {
         "server": {
@@ -109,16 +114,16 @@ HTTP response:
 ```
 
 
-## Class
+## Class ##
 
-### GET - Class
+### GET - Class ###
 
 Gets informations about requested class.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/connect/&lt;database&gt;</code>)/class/<database>/<class-name></code>
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/connect/&lt;database&gt;/class/<database>/<class-name></code>
 
 HTTP response:
-```java
+```json
     { "class": {
         "name": "<class-name>"
         "properties": {
@@ -136,11 +141,11 @@ HTTP response:
 ```
 For more information about properties look at the [[supported types|Types]], or see the [[SQL Create property|SQL-Create-Property]] page for text values to be used when getting or posting class commands 
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/class/demo/Address</code>
 HTTP response:
-```java
+```json
     {
         "class": {
             "name": "Account",
@@ -173,7 +178,7 @@ HTTP response:
         }
     }
 ```
-### POST - Class
+### POST - Class ###
 
 Create a new class where the schema of the vertexes or edges is known. OrientDB allows (encourages) classes to be derived from other class definitions – this is achieved by using the [COMMAND](#POST_-_Command) call with an OrientDB SQL command.
 Returns the id of the new class created.
@@ -183,9 +188,9 @@ Syntax: http://<server>:[<port>]/class/<database>/<class-name>
 HTTP POST request: <code>http://localhost:2480/class/demo/Address2</code>
 HTTP response: <code>9</code>
 
-## Property
+## Property ##
 
-### POST - Property
+### POST - Property ###
 
 Create one or more properties into a given class. Returns the number of properties of the class.
 
@@ -195,7 +200,7 @@ Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/class/&lt;datab
 *Multiple property creation*<br/>
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;property-type&gt;]</code>)/property/<database>/<class-name>/</code><br/>
 *Requires a JSON document post request content*:
-```java
+```json
     {
         "fieldName": {
             "propertyType": "<property-type>"
@@ -214,8 +219,8 @@ Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;property-type&gt;]</code>
         }
     }
 ```
-<br/><br/>
-### Example
+
+### Example ##
 
 *Single property*:
 
@@ -235,7 +240,7 @@ HTTP response: <code>1</code><br/>
 *Multiple properties*:<br/>
 HTTP POST request: <code>http://localhost:2480/class/demo/</code><br/>
 HTTP POST content:<br/>
-```java
+```json
     {
         "name": {
             "propertyType": "STRING"
@@ -264,19 +269,22 @@ HTTP POST content:<br/>
 ```
 HTTP response: <code>6</code>
 
-## Cluster
+## Cluster ##
 
-### GET - Cluster
+### GET - Cluster ###
 
 Where the primary usage is a document db, or where the developer wants to optimise retrieval using the clustering of the database, use the CLUSTER command to browse the records of the requested cluster.
 
-Syntax: <code>http://&lt;server&gt;:[Where {{{&lt;limit&gt;</code> is optional and tells the maximum of records to load. Default is 20.
-### Example
+Syntax: <code>http://&lt;server&gt;:[
+
+Where <code>&lt;limit&gt;</code> is optional and tells the maximum of records to load. Default is 20.
+
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/cluster/demo/Address</code>
 
 HTTP response:
-```java
+```json
     { "schema": {
         "id": 5, 
         "name": "Address"
@@ -292,13 +300,13 @@ HTTP response:
     ...
 ```
 
-## Command
+## Command ##
 
-### POST - Command
+### POST - Command ###
 
 Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [http://code.google.com/p/orient/wiki/OrientDB_REST#Query Query](<port>]/cluster/<database>/<class-name>[/<limit>]</code>)).
 
-Syntax: <code>http://&lt;server&gt;:[{{{content: &lt;command-text&gt;</code>
+Syntax: <code>http://&lt;server&gt;:[<code>content: &lt;command-text&gt;</code>
 
 Where:
 - *<code>&lt;language&gt;</code>* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
@@ -314,10 +322,10 @@ Read the [SQL SQL section](<port>]/command/<database>/<language>[/<command-text>
 
 
 
-### Example
+### Example ###
 
 HTTP POST request: <code>http://localhost:2480/command/demo/sql</code>
-```java
+```json
 ```
 content: update Profile set online = false
 ```
@@ -332,40 +340,41 @@ HTTP POST request: <code>http://localhost:2480/command/demo/sql/update Profile s
 HTTP response: <code>10</code>
 
 
-## Function
+## Function ##
 
-### POST and GET - Function
+### POST and GET - Function ###
 
 Executes a server-side function against the database. Returns the result of the function that can be a string or a JSON containing the document(s) returned.
 
 The difference between GET and POST method calls are if the function has been declared as idempotent. In this case can be called also by GET, otherwise only POST is accepted.
 
-Syntax: {{{http://<server>:[Where
+Syntax: <code>http://<server>:[Where
 - *<code>&lt;name&gt;</code>* is the name of the function
 - *<code>&lt;argument&gt;</code>*, optional, are the arguments to pass to the function. They are passed by position.
 
 Creation of functions, when not using the Java API, can be done through the Studio in either Orient DB SQL or Java – see the [[OrientDB Functions page|Functions]].
 
-### Example
+### Example ###
 
 HTTP POST request: <code>http://localhost:2480/function/demo/sum/3/5</code>
 
 HTTP response: <code>8.0</code>
 
 
-## Database
+## Database ##
 
-### GET - Database
+### GET - Database ###
 
 Retrieve all the information about a database.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/function/&lt;database&gt;/&lt;name&gt;[/&lt;argument&gt;*]</code>)/database/<database></code>
-### Example
+
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/database/demo</code>
 
 HTTP response:
-```java
+```json
     {"classes": [
         {
           "id": 0, 
@@ -380,20 +389,21 @@ HTTP response:
         {
     ...
 ```
-### POST - Database
+### POST - Database ###
 
 Create a new database. Requires additional authentication to the server.
 
-Syntax: {{{http://<server>:[Where:
+Syntax: <code>http://<server>:[Where:
 - *storage* can be
 - 'local' for disk-based database
 - 'memory' for in memory only database.
 - *type*, is optional, and can be document or graph. By default is "document.
-### Example
+
+### Example ###
 
 HTTP POST request: <code>http://localhost:2480/database/demo2/local</code>
 HTTP response:
-```java
+```json
     {"classes": [
         {
           "id": 0, 
@@ -408,7 +418,7 @@ HTTP response:
         {
     ...
 ```
-### DELETE - Database
+### DELETE - Database ###
 
 Drop a database. Requires additional authentication to the server.
 
@@ -416,13 +426,14 @@ Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/database/&lt;da
 
 Where:
 - **databaseName** is the name of database
-### Example
+
+### Example ###
 
 HTTP DELETE request: <code>http://localhost:2480/database/demo2</code>
 HTTP response code 204
-## Export
+## Export ##
 
-### GET - Export
+### GET - Export ###
 
 Exports a gzip file that contains the database JSON export.
 
@@ -431,78 +442,79 @@ Syntax: http://<server>:[<port>]/export/<database>
 HTTP GET request: <code>http://localhost:2480/export/demo2</code>
 HTTP response: demo2.gzip file
 
-## List Databases
+## List Databases ##
 
-### GET - List Databases
+### GET - List Databases ###
 
 Retrieves the available databases. It needs the [[<port>]/export/<database></code>|Security#server's_resourcesserver'sresource]] "server.listDatabases".
 
-Syntax: {{{http://<server>:[To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
+Syntax: <code>http://<server>:[To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
 
 Example of configuration of "guest" server user:
 a15b5e6bb7d06bd5d6c35db97e51400b
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/listDatabases</code>
 HTTP response:
-```java
+```json
     {
       "@type": "d", "@version": 0, 
         "databases": ["demo", "temp"]
           }
 ```
 
-## Import
+## Import ##
 
-### POST - Import
+### POST - Import ###
 
 Imports a database from an uploaded JSON text file.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/listDatabases</code>)/import/<database></code>
 
 **Important**: Connect required: the connection with the selected database must be already established
-### Example
+### Example ###
 
 HTTP POST request: <code>http://localhost:2480/import/</code><br/>
 HTTP response: returns a JSON object containing the result text<br/>
 *Success*:
-```java
+```json
     {
     "responseText": "Database imported correctly"
     }
 ```
 
 _Fail::
-```java
+```json
     {
     "responseText": "Error message"
     }
 ```
 
-## Disconnect
+## Disconnect ##
 
-### GET - Disconnect
+### GET - Disconnect ###
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;]/disconnect</code>
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/disconnect</code>
 HTTP response: empty.
 
-## Document
+## Document ##
 
-### GET - Document
+### GET - Document ###
 
 This is a key way to retrieve data from the database, especially when combined with a <code>&lt;fetchplan&gt;</code>. Where a single result is required then the RID can be used to retrieve that single document.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/disconnect</code>)/document/<database>/<record-id>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/<fetchPlan>]</code><br/>)
-### Example
+
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/document/demo/9:0</code>
 HTTP response:
-```java
+```json
     {
       "_id": "9:0", 
       "_ver": 2, 
@@ -520,16 +532,16 @@ HTTP response:
 ```
 
 
-### POST - Document
+### POST - Document ###
 
 Create a new document. Returns the Record-id assigned.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;</code>
 
-### Example
+### Example ###
 
 HTTP POST request: <code>http://localhost:2480/document/demo</code>
-```java
+```json
     content: 
     {
       "@class": "Profile", 
@@ -545,7 +557,8 @@ HTTP POST request: <code>http://localhost:2480/document/demo</code>
     }
 ```
 HTTP response: <code>9:11</code>
-### PUT - Document
+
+### PUT - Document ###
 
 Update a document. Remember to always pass the version to update. This prevent to update documents changed by other users (MVCC).
 
@@ -553,7 +566,7 @@ Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/document/&lt;da
 ### Example
 
 HTTP PUT request: <code>http://localhost:2480/document/demo/9:0</code>
-```java
+```json
     content: 
     {
       "@class": "Profile", 
@@ -570,29 +583,31 @@ HTTP PUT request: <code>http://localhost:2480/document/demo/9:0</code>
     }
 ```
 HTTP response: empty
-### DELETE - Document
+
+### DELETE - Document ###
 
 Delete a document.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;</code>
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/document/demo/9:0</code>
 HTTP response: empty
 
-## Document By Class
+## Document By Class ##
 
-### GET Document by Class
+### GET Document by Class ###
 
 Retrieve a document by cluster name and record position.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;</code>)/documentbyclass/<database>/<class-name>/<record-position>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/fetchPlan]</code><br/>)
-### Example
+
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/document/demo/Profile/0</code>
 HTTP response:
-```java
+```json
     {
       "_id": "9:0", 
       "_ver": 2, 
@@ -609,82 +624,84 @@ HTTP response:
     }
 ```
 
-## Allocation
+## Allocation ##
 
-### GET - Allocation
+### GET - Allocation ###
 
 Retrieve information about the storage space of a disk-based database.
 
 Syntax: http://<server>:[<port>]/allocation/<database>
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/allocation/demo</code>
 HTTP response:
 18814ef0163abe80ae07d414228be47a
-## Index
+
+## Index ##
 
 _NOTE: Every single new database has the default manual index called "dictionary"._
-### GET - Index
+
+### GET - Index ###
 
 Retrieve a record looking into the index.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/allocation/&lt;database&gt;</code>)/index/<index-name>/<key></code>
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/dictionary/test</code>
 HTTP response:
-```java
+```json
     {
       "name" : "Jay",
       "surname" : "Miner"
     }
 ```
 
-### PUT - Index
+### PUT - Index ###
 
 Create or modify an index entry.
 
 Syntax: http://<server>:[<port>]/index/<index-name>/<key>
 
-### Example
+### Example ###
 
 HTTP PUT request: <code>http://localhost:2480/dictionary/test</code>
 5f9ad12713b97df592dd67bdeb8187db
 HTTP response:
 No response.
 
-### DELETE - Index
+### DELETE - Index ###
 
 Remove an index entry.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/index/&lt;index-name&gt;/&lt;key&gt;</code>)/index/<index-name>/<key></code>
 
-### Example
+### Example ###
 
 HTTP DELETE request: <code>http://localhost:2480/dictionary/test</code>
 HTTP response:
 No response.
 
-## Query
+## Query ##
 
-### GET - Query
+### GET - Query ###
 
 Execute a query against the database. Query means only idempotent commands like SQL SELECT and TRAVERSE. Idempotent means the command is read-only and can't change the database. Remember that in IE6 the URL can be maximum of 2,083 characters. Other browsers supports major length, but if you want to stay compatible with all limit to 2,083 characters.
 
-Syntax: {{{http://<server>:[Where:
+Syntax: <code>http://<server>:[Where:
 - *<code>&lt;language&gt;</code>* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
 - *<code>query-text</code>* is the text containing the query to execute
 - *<code>limit</code>* is the maximum number of record to return. Optional, default is 20
 - *<code>fetchPlan</code>* is the fetching strategy to use. For more information look at [[Fetching Strategies|Fetching-Strategies]]. Optional, default is *:1 (1 depth level only)
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/query/demo/sql/select from Profile</code>
 
 HTTP response:
-```java
+```json
     { "result": [
     {
       "_id": "-3:1", 
@@ -708,19 +725,19 @@ The same query with the limit to maximum 20 results using the fetch plan *:-1 th
 
 HTTP GET request: <code>http://localhost:2480/query/demo/sql/select from Profile/20/*:-1</code>
 
-## Server
+## Server ##
 
-### GET - Server
+### GET - Server ###
 
 Retrieve information about the connected OrientDB Server. Requires additional authentication to the server.
 
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/query/&lt;database&gt;/&lt;language&gt;/&lt;query-text&gt;[/&lt;limit&gt;][/&lt;fetchPlan&gt;]</code><br/>)/server</code>
 
-### Example
+### Example ###
 
 HTTP GET request: <code>http://localhost:2480/server</code>
 HTTP response:
-```java
+```json
     {
       "connections": [{
         "id": "4", 
