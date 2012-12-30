@@ -9,6 +9,7 @@ The [cluster](Concepts#cluster) is a place where are stored a group of records. 
 Understanding the concepts of class and clusters at the very beginning allows you to use the power of clusters at first stage while you're designing your new database.
 
 Even though by default one class = one cluster, a class can relies on multiple clusters. Why? This is because you can spawn records physically in multiple places. Example:
+
 ![Class-Custer](http://www.orientdb.org/images/class-clusters.png)
 
 The class "Customer" relies on 2 clusters:
@@ -23,13 +24,13 @@ When query the "Customer" class, all the involved clusters are scanned:
 
 ![Class-Custer](http://www.orientdb.org/images/class-query.png)
 
-But you can also query only one cluster:
+But if you know the type of customer you're looking for you can query *directly* the target cluster avoiding to scan all the others:
 
 ![Class-Custer](http://www.orientdb.org/images/class-query-cluster.png)
 
 The pros of using different physical places to store records are:
-- faster queries against clusters because are smaller
-- good partitioning allow to reduce usage of indexes
+- faster queries against clusters because are a sub-set of all the class's clusters
+- good partitioning allow to reduce/remove usage of indexes
 - parallel queries if on multiple disks
 
 There are three types of clusters:
@@ -70,6 +71,7 @@ Since by default each class has own cluster we can query database's users by cla
 
 The result is identical to "browse class ouser" executed before.
 
+## RecordID ##
 Each record in OrientDB has its own self-assigned unique ID within the database, called [Record ID](Concepts#recordID) or RID that is composed of two parts:
 
     <cluster-id>: <cluster-position>
