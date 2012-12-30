@@ -4,8 +4,6 @@
 
 OrientDB RESTful HTTP protocol allows to talk with a [[OrientDB Server instance|DB-Server]] using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) and [JSON](http://en.wikipedia.org/wiki/JSON). OrientDB supports also a highly optimized [[Binary protocol|Network-Binary-Protocol]] for superior performances.
 
-<wiki:toc max_depth="3" />
-
 ## HTTP Methods
 
 This protocol uses the four methods of the HTTP protocol:
@@ -54,7 +52,7 @@ Syntax: {{{http://<server>:<port>/<command>/[Commands are divided in two main ca
 
 ## Authentication and security
 
-All the commands (but the [#Disconnect Disconnect](<database>/<arguments>]?callback=<callbackFunctionName>}}})) need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
+All the commands (but the [#Disconnect Disconnect](<database>/<arguments>]?callback=<callbackFunctionName></code>)) need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
 
 The HTTP client (or the Internet Browser) must send user and password using the HTTP Base authentication. Password is encoded using Base64 algorithm. Please note that if you want to encrypt the password using a safe mode take in consideration to use SSL connections.
 
@@ -117,7 +115,7 @@ HTTP response:
 
 Gets informations about requested class.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/connect/&lt;database&gt;</code>)/class/<database>/<class-name>}}}
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/connect/&lt;database&gt;</code>)/class/<database>/<class-name></code>
 
 HTTP response:
 ```java
@@ -195,7 +193,7 @@ Create one or more properties into a given class. Returns the number of properti
 Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/class/&lt;database&gt;/&lt;class-name&gt;</code>)/property/<database>/<class-name>/<property-name>/[Creates a property named <code>&lt;property-name&gt;</code> in <code>&lt;class-name&gt;</code>. If <code>&lt;property-type&gt;</code> is not specified the property will be created as STRING.
 <br/><br/>
 *Multiple property creation*<br/>
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;property-type&gt;]</code>)/property/<database>/<class-name>/}}}<br/>
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;property-type&gt;]</code>)/property/<database>/<class-name>/</code><br/>
 *Requires a JSON document post request content*:
 ```java
     {
@@ -298,7 +296,7 @@ HTTP response:
 
 ### POST - Command
 
-Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [http://code.google.com/p/orient/wiki/OrientDB_REST#Query Query](<port>]/cluster/<database>/<class-name>[/<limit>]}}})).
+Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [http://code.google.com/p/orient/wiki/OrientDB_REST#Query Query](<port>]/cluster/<database>/<class-name>[/<limit>]</code>)).
 
 Syntax: <code>http://&lt;server&gt;:[{{{content: &lt;command-text&gt;</code>
 
@@ -312,7 +310,7 @@ The *<code>command-text</code>* can appear in either the URL or the content of t
 
 Where the command-text is included in the URL, it must be encoded as per  normal URL encoding.
 
-Read the [SQL SQL section](<port>]/command/<database>/<language>[/<command-text>][/limit][/<fetchPlan>]}}}), or the [[Gremlin|Gremlin]] introduction for the type of commands.
+Read the [SQL SQL section](<port>]/command/<database>/<language>[/<command-text>][/limit][/<fetchPlan>]</code>), or the [[Gremlin|Gremlin]] introduction for the type of commands.
 
 
 
@@ -361,7 +359,7 @@ HTTP response: <code>8.0</code>
 
 Retrieve all the information about a database.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/function/&lt;database&gt;/&lt;name&gt;[/&lt;argument&gt;*]</code>)/database/<database>}}}
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/function/&lt;database&gt;/&lt;name&gt;[/&lt;argument&gt;*]</code>)/database/<database></code>
 ### Example
 
 HTTP GET request: <code>http://localhost:2480/database/demo</code>
@@ -414,7 +412,7 @@ HTTP response:
 
 Drop a database. Requires additional authentication to the server.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/database/&lt;databaseName&gt;/&lt;storage&gt;[/type]</code>)/database/<databaseName>}}}
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/database/&lt;databaseName&gt;/&lt;storage&gt;[/type]</code>)/database/<databaseName></code>
 
 Where:
 - **databaseName** is the name of database
@@ -437,7 +435,7 @@ HTTP response: demo2.gzip file
 
 ### GET - List Databases
 
-Retrieves the available databases. It needs the [[<port>]/export/<database>}}}|Security#server's_resourcesserver'sresource]] "server.listDatabases".
+Retrieves the available databases. It needs the [[<port>]/export/<database></code>|Security#server's_resourcesserver'sresource]] "server.listDatabases".
 
 Syntax: {{{http://<server>:[To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
 
@@ -461,7 +459,7 @@ HTTP response:
 
 Imports a database from an uploaded JSON text file.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/listDatabases</code>)/import/<database>}}}
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/listDatabases</code>)/import/<database></code>
 
 **Important**: Connect required: the connection with the selected database must be already established
 ### Example
@@ -499,7 +497,7 @@ HTTP response: empty.
 
 This is a key way to retrieve data from the database, especially when combined with a <code>&lt;fetchplan&gt;</code>. Where a single result is required then the RID can be used to retrieve that single document.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/disconnect</code>)/document/<database>/<record-id>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/<fetchPlan>]}}}<br/>)
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/disconnect</code>)/document/<database>/<record-id>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/<fetchPlan>]</code><br/>)
 ### Example
 
 HTTP GET request: <code>http://localhost:2480/document/demo/9:0</code>
@@ -551,7 +549,7 @@ HTTP response: <code>9:11</code>
 
 Update a document. Remember to always pass the version to update. This prevent to update documents changed by other users (MVCC).
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;</code>)/document/<database>/<record-id>}}}
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;</code>)/document/<database>/<record-id></code>
 ### Example
 
 HTTP PUT request: <code>http://localhost:2480/document/demo/9:0</code>
@@ -589,7 +587,7 @@ HTTP response: empty
 
 Retrieve a document by cluster name and record position.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;</code>)/documentbyclass/<database>/<class-name>/<record-position>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/fetchPlan]}}}<br/>)
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;</code>)/documentbyclass/<database>/<class-name>/<record-position>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/fetchPlan]</code><br/>)
 ### Example
 
 HTTP GET request: <code>http://localhost:2480/document/demo/Profile/0</code>
@@ -631,7 +629,7 @@ _NOTE: Every single new database has the default manual index called "dictionary
 
 Retrieve a record looking into the index.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/allocation/&lt;database&gt;</code>)/index/<index-name>/<key>}}}
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/allocation/&lt;database&gt;</code>)/index/<index-name>/<key></code>
 
 ### Example
 
@@ -661,7 +659,7 @@ No response.
 
 Remove an index entry.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/index/&lt;index-name&gt;/&lt;key&gt;</code>)/index/<index-name>/<key>}}}
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/index/&lt;index-name&gt;/&lt;key&gt;</code>)/index/<index-name>/<key></code>
 
 ### Example
 
@@ -716,7 +714,7 @@ HTTP GET request: <code>http://localhost:2480/query/demo/sql/select from Profile
 
 Retrieve information about the connected OrientDB Server. Requires additional authentication to the server.
 
-Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/query/&lt;database&gt;/&lt;language&gt;/&lt;query-text&gt;[/&lt;limit&gt;][/&lt;fetchPlan&gt;]</code><br/>)/server}}}
+Syntax: <code>http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/query/&lt;database&gt;/&lt;language&gt;/&lt;query-text&gt;[/&lt;limit&gt;][/&lt;fetchPlan&gt;]</code><br/>)/server</code>
 
 ### Example
 
