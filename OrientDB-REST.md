@@ -304,7 +304,7 @@ HTTP response:
 
 ### POST - Command ###
 
-Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [http://code.google.com/p/orient/wiki/OrientDB_REST#Query Query](<port>]/cluster/<database>/<class-name>[/<limit>]</code>)).
+Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [Query](#Query)).
 
 Syntax: <code>http://<server>:[<port>]/command/<database>/<language>[/<command-text>][/limit][/<fetchPlan>]</code>
 <code>content: <command-text></code>
