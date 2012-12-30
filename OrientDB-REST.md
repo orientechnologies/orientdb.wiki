@@ -306,7 +306,8 @@ HTTP response:
 
 Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [http://code.google.com/p/orient/wiki/OrientDB_REST#Query Query](<port>]/cluster/<database>/<class-name>[/<limit>]</code>)).
 
-Syntax: <code>http://&lt;server&gt;:[<code>content: &lt;command-text&gt;</code>
+Syntax: <code>http://<server>:[<port>]/command/<database>/<language>[/<command-text>][/limit][/<fetchPlan>]</code>
+<code>content: <command-text></code>
 
 Where:
 - *<code>&lt;language&gt;</code>* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
@@ -321,15 +322,10 @@ Where the command-text is included in the URL, it must be encoded as per  normal
 Read the [SQL SQL section](<port>]/command/<database>/<language>[/<command-text>][/limit][/<fetchPlan>]</code>), or the [[Gremlin|Gremlin]] introduction for the type of commands.
 
 
-
 ### Example ###
 
 HTTP POST request: <code>http://localhost:2480/command/demo/sql</code>
-```json
-```
-content: update Profile set online = false
-```
-```
+content: <code>update Profile set online = false</code>
 
 HTTP response: <code>10</code>
 
@@ -348,7 +344,9 @@ Executes a server-side function against the database. Returns the result of the 
 
 The difference between GET and POST method calls are if the function has been declared as idempotent. In this case can be called also by GET, otherwise only POST is accepted.
 
-Syntax: <code>http://<server>:[Where
+Syntax: <code>http://<server>:[<port>]/function/<database>/<name>[/<argument>*]<server>
+
+Where
 - *<code>&lt;name&gt;</code>* is the name of the function
 - *<code>&lt;argument&gt;</code>*, optional, are the arguments to pass to the function. They are passed by position.
 
