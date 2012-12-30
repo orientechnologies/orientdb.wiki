@@ -12,15 +12,15 @@ load record <record-id>
 
 Where:
 
-- record-id      The unique Record Id of the record to load. If you don't have the Record Id execute a query first
+- record-id      The unique [Record Id](Concepts#RecordID) of the record to load. If you don't have the Record Id execute a query first
 
 ## Example
 
 ```java
-> load record 5:5
+> load record #5:5
 
 --------------------------------------------------
-Class: Person   id: 5:5   v.0
+Class: Person   id: #5:5   v.0
 --------------------------------------------------
               parent : Person@5:4{parent:null,children:[Person@5:5, Person@5:6],name:Barack,surname:Obama,city:City@-6:2}
             children : null
