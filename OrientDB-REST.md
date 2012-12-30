@@ -60,7 +60,7 @@ All the commands (but the [#Disconnect Disconnect](<database>/<arguments>]?callb
 
 The HTTP client (or the Internet Browser) must send user and password using the HTTP Base authentication. Password is encoded using Base64 algorithm. Please note that if you want to encrypt the password using a safe mode take in consideration to use SSL connections.
 
-Server commands use the realm "OrientDB Server", while the database commands use a realm per database in this form: `"OrientDB db-&lt;database&gt;"`, where `&lt;database&gt;` is the database name. In this way the Browser/HTTP client can reuse user and password inserted multiple times until the session expires or the "Disconnect" is called.
+Server commands use the realm "OrientDB Server", while the database commands use a realm per database in this form: `"OrientDB db-<database>"`, where `<database>` is the database name. In this way the Browser/HTTP client can reuse user and password inserted multiple times until the session expires or the "Disconnect" is called.
 
 
 ## JSON data type handling and Schema-less mode ##
@@ -120,7 +120,7 @@ HTTP response:
 
 Gets informations about requested class.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/connect/&lt;database&gt;/class/<database>/<class-name>`
+Syntax: `http://<server>:[<port>](<port>]/connect/<database>/class/<database>/<class-name>`
 
 HTTP response:
 ```json
@@ -195,10 +195,10 @@ HTTP response: `9`
 Create one or more properties into a given class. Returns the number of properties of the class.
 
 *Single property creation*<br/>
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/class/&lt;database&gt;/&lt;class-name&gt;`)/property/<database>/<class-name>/<property-name>/[Creates a property named `&lt;property-name&gt;` in `&lt;class-name&gt;`. If `&lt;property-type&gt;` is not specified the property will be created as STRING.
+Syntax: `http://<server>:[<port>](<port>]/class/<database>/<class-name>`)/property/<database>/<class-name>/<property-name>/[Creates a property named `<property-name>` in `<class-name>`. If `<property-type>` is not specified the property will be created as STRING.
 <br/><br/>
 *Multiple property creation*<br/>
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;property-type&gt;]`)/property/<database>/<class-name>/`<br/>
+Syntax: `http://<server>:[<port>](<property-type>]`)/property/<database>/<class-name>/`<br/>
 *Requires a JSON document post request content*:
 ```json
     {
@@ -275,9 +275,9 @@ HTTP response: `6`
 
 Where the primary usage is a document db, or where the developer wants to optimise retrieval using the clustering of the database, use the CLUSTER command to browse the records of the requested cluster.
 
-Syntax: `http://&lt;server&gt;:[
+Syntax: `http://<server>:[
 
-Where `&lt;limit&gt;` is optional and tells the maximum of records to load. Default is 20.
+Where `<limit>` is optional and tells the maximum of records to load. Default is 20.
 
 ### Example ###
 
@@ -310,7 +310,7 @@ Syntax: `http://<server>:[<port>]/command/<database>/<language>[/<command-text>]
 content: `<command-text>`
 
 Where:
-- *`&lt;language&gt;`* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
+- *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
 - *`command-text`* is the text containing the command to execute
 - *`limit`* is the maximum number of record to return. Optional, default is 20
 - *`fetchPlan`* is the fetching strategy to use. For more information look at [[Fetching Strategies|Fetching-Strategies]]. Optional, default is *:1 (1 depth level only)
@@ -347,8 +347,8 @@ The difference between GET and POST method calls are if the function has been de
 Syntax: `http://<server>:[<port>]/function/<database>/<name>[/<argument>*]<server>
 
 Where
-- *`&lt;name&gt;`* is the name of the function
-- *`&lt;argument&gt;`*, optional, are the arguments to pass to the function. They are passed by position.
+- *`<name>`* is the name of the function
+- *`<argument>`*, optional, are the arguments to pass to the function. They are passed by position.
 
 Creation of functions, when not using the Java API, can be done through the Studio in either Orient DB SQL or Java – see the [[OrientDB Functions page|Functions]].
 
@@ -365,7 +365,7 @@ HTTP response: `8.0`
 
 Retrieve all the information about a database.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/function/&lt;database&gt;/&lt;name&gt;[/&lt;argument&gt;*]`)/database/<database>`
+Syntax: `http://<server>:[<port>](<port>]/function/<database>/<name>[/<argument>*]`)/database/<database>`
 
 ### Example ###
 
@@ -420,7 +420,7 @@ HTTP response:
 
 Drop a database. Requires additional authentication to the server.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/database/&lt;databaseName&gt;/&lt;storage&gt;[/type]`)/database/<databaseName>`
+Syntax: `http://<server>:[<port>](<port>]/database/<databaseName>/<storage>[/type]`)/database/<databaseName>`
 
 Where:
 - **databaseName** is the name of database
@@ -468,7 +468,7 @@ HTTP response:
 
 Imports a database from an uploaded JSON text file.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/listDatabases`)/import/<database>`
+Syntax: `http://<server>:[<port>](<port>]/listDatabases`)/import/<database>`
 
 **Important**: Connect required: the connection with the selected database must be already established
 ### Example ###
@@ -493,7 +493,7 @@ _Fail::
 
 ### GET - Disconnect ###
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;]/disconnect`
+Syntax: `http://<server>:[<port>]/disconnect`
 
 ### Example ###
 
@@ -504,9 +504,9 @@ HTTP response: empty.
 
 ### GET - Document ###
 
-This is a key way to retrieve data from the database, especially when combined with a `&lt;fetchplan&gt;`. Where a single result is required then the RID can be used to retrieve that single document.
+This is a key way to retrieve data from the database, especially when combined with a `<fetchplan>`. Where a single result is required then the RID can be used to retrieve that single document.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/disconnect`)/document/<database>/<record-id>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/<fetchPlan>]`<br/>)
+Syntax: `http://<server>:[<port>](<port>]/disconnect`)/document/<database>/<record-id>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/<fetchPlan>]`<br/>)
 
 ### Example ###
 
@@ -534,7 +534,7 @@ HTTP response:
 
 Create a new document. Returns the Record-id assigned.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;`
+Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
 
 ### Example ###
 
@@ -560,7 +560,7 @@ HTTP response: `9:11`
 
 Update a document. Remember to always pass the version to update. This prevent to update documents changed by other users (MVCC).
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;`)/document/<database>/<record-id>`
+Syntax: `http://<server>:[<port>](<port>]/document/<database>/<record-id>`)/document/<database>/<record-id>`
 ### Example
 
 HTTP PUT request: `http://localhost:2480/document/demo/9:0`
@@ -586,7 +586,7 @@ HTTP response: empty
 
 Delete a document.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;`
+Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
 
 ### Example ###
 
@@ -599,7 +599,7 @@ HTTP response: empty
 
 Retrieve a document by cluster name and record position.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/document/&lt;database&gt;/&lt;record-id&gt;`)/documentbyclass/<database>/<class-name>/<record-position>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/fetchPlan]`<br/>)
+Syntax: `http://<server>:[<port>](<port>]/document/<database>/<record-id>`)/documentbyclass/<database>/<class-name>/<record-position>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/fetchPlan]`<br/>)
 
 ### Example ###
 
@@ -644,7 +644,7 @@ _NOTE: Every single new database has the default manual index called "dictionary
 
 Retrieve a record looking into the index.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/allocation/&lt;database&gt;`)/index/<index-name>/<key>`
+Syntax: `http://<server>:[<port>](<port>]/allocation/<database>`)/index/<index-name>/<key>`
 
 ### Example ###
 
@@ -674,7 +674,7 @@ No response.
 
 Remove an index entry.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/index/&lt;index-name&gt;/&lt;key&gt;`)/index/<index-name>/<key>`
+Syntax: `http://<server>:[<port>](<port>]/index/<index-name>/<key>`)/index/<index-name>/<key>`
 
 ### Example ###
 
@@ -689,7 +689,7 @@ No response.
 Execute a query against the database. Query means only idempotent commands like SQL SELECT and TRAVERSE. Idempotent means the command is read-only and can't change the database. Remember that in IE6 the URL can be maximum of 2,083 characters. Other browsers supports major length, but if you want to stay compatible with all limit to 2,083 characters.
 
 Syntax: `http://<server>:[Where:
-- *`&lt;language&gt;`* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
+- *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
 - *`query-text`* is the text containing the query to execute
 - *`limit`* is the maximum number of record to return. Optional, default is 20
 - *`fetchPlan`* is the fetching strategy to use. For more information look at [[Fetching Strategies|Fetching-Strategies]]. Optional, default is *:1 (1 depth level only)
@@ -729,7 +729,7 @@ HTTP GET request: `http://localhost:2480/query/demo/sql/select from Profile/20/*
 
 Retrieve information about the connected OrientDB Server. Requires additional authentication to the server.
 
-Syntax: `http://&lt;server&gt;:[&lt;port&gt;](&lt;port&gt;]/query/&lt;database&gt;/&lt;language&gt;/&lt;query-text&gt;[/&lt;limit&gt;][/&lt;fetchPlan&gt;]`<br/>)/server`
+Syntax: `http://<server>:[<port>](<port>]/query/<database>/<language>/<query-text>[/<limit>][/<fetchPlan>]`<br/>)/server`
 
 ### Example ###
 
