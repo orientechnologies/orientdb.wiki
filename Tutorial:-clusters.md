@@ -9,8 +9,25 @@ The [cluster](Concepts#cluster) is a place where are stored a group of records. 
 Understanding the concepts of class and clusters at the very beginning allows you to use the power of clusters at first stage while you're designing your new database.
 
 Even though by default one class = one cluster, a class can relies on multiple clusters. Why? This is because you can spawn records physically in multiple places. Example:
-
 ![Class-Custer](http://www.orientdb.org/images/class-clusters.png)
+
+The class "Customer" relies on 2 clusters:
+- *USA_customers*, containing all USA customers. This is the default one (look at the red star *)
+- *China_customers*, containing all USA customers
+
+The default cluster, in this case USA_customers, is used by default when the generic class "Customer" is used. Example:
+![Class-Custer](http://www.orientdb.org/images/class-newrecord.png)
+
+When query the "Customer" class, all the involved clusters are scanned:
+![Class-Custer](http://www.orientdb.org/images/class-query.png)
+
+But you can also query only one cluster:
+![Class-Custer](http://www.orientdb.org/images/class-query-cluster.png)
+
+The pros of using different physical places to store records are:
+- faster queries against clusters because are smaller
+- good partitioning allow to reduce usage of indexes
+- parallel queries if on multiple disks
 
 There are three types of clusters:
 - **Physical cluster** (or **local**), which is persistent because writes directly to the file system, 
