@@ -16,12 +16,15 @@ The class "Customer" relies on 2 clusters:
 - *China_customers*, containing all USA customers
 
 The default cluster, in this case USA_customers, is used by default when the generic class "Customer" is used. Example:
+
 ![Class-Custer](http://www.orientdb.org/images/class-newrecord.png)
 
 When query the "Customer" class, all the involved clusters are scanned:
+
 ![Class-Custer](http://www.orientdb.org/images/class-query.png)
 
 But you can also query only one cluster:
+
 ![Class-Custer](http://www.orientdb.org/images/class-query-cluster.png)
 
 The pros of using different physical places to store records are:
