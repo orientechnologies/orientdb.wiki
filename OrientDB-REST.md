@@ -633,13 +633,25 @@ HTTP response:
 
 Retrieve information about the storage space of a disk-based database.
 
-Syntax: http://<server>:[<port>]/allocation/<database>
+Syntax: `http://<server>:[<port>]/allocation/<database>`
 
 ### Example ###
 
 HTTP GET request: `http://localhost:2480/allocation/demo`
-HTTP response:
-18814ef0163abe80ae07d414228be47a
+HTTP response: 
+`{
+  "size": 61910, 
+  "segments": [
+    {"type": "d", "offset": 0, "size": 33154}, 
+    {"type": "h", "offset": 33154, "size": 4859}, 
+    {"type": "h", "offset": 3420, "size": 9392}, 
+    {"type": "d", "offset": 12812, "size": 49098}
+  ], 
+  "dataSize": 47659, 
+  "dataSizePercent": 76, 
+  "holesSize": 14251, 
+  "holesSizePercent": 24
+}`
 
 ## Index ##
 
@@ -649,7 +661,7 @@ _NOTE: Every single new database has the default manual index called "dictionary
 
 Retrieve a record looking into the index.
 
-Syntax: `http://<server>:[<port>](<port>]/allocation/<database>`)/index/<index-name>/<key>`
+Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 
 ### Example ###
 
@@ -666,26 +678,29 @@ HTTP response:
 
 Create or modify an index entry.
 
-Syntax: http://<server>:[<port>]/index/<index-name>/<key>
+Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 
 ### Example ###
 
 HTTP PUT request: `http://localhost:2480/dictionary/test`
-5f9ad12713b97df592dd67bdeb8187db
-HTTP response:
-No response.
+content: 
+`{
+  "name" : "Jay",
+  "surname" : "Miner"
+}`
+
+HTTP response: No response.
 
 ### DELETE - Index ###
 
 Remove an index entry.
 
-Syntax: `http://<server>:[<port>](<port>]/index/<index-name>/<key>`)/index/<index-name>/<key>`
+Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 
 ### Example ###
 
 HTTP DELETE request: `http://localhost:2480/dictionary/test`
-HTTP response:
-No response.
+HTTP response: No response.
 
 ## Query ##
 
