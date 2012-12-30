@@ -74,7 +74,7 @@ The result is identical to "browse class ouser" executed before.
 ## RecordID ##
 Each record in OrientDB has its own self-assigned unique ID within the database, called [Record ID](Concepts#recordID) or RID that is composed of two parts:
 
-    <cluster-id>: <cluster-position>
+    #<cluster-id>:<cluster-position>
 
 - **cluster-id** is the id of the cluster. Each database can have a maximum of 32,767 clusters (2^15)
 - **cluster-position** is the position of the record inside the cluster. Each cluster can handle up to 9,223,372,035,000,000,000 (2^63) records.
