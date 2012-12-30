@@ -6,6 +6,12 @@ What is a cluster?
 
 The [cluster](Concepts#cluster) is a place where are stored a group of records. The equivalent of the relational world would be a *Table*, but a cluster can also record heterogeneous records, for example Customers and Providers all together. Or again the "new Orders received today". But by default we have one cluster per class. All the records of a class go in the same cluster with the same name of the class.
 
+Understanding the concepts of class and clusters at the very beginning allows you to use the power of clusters at first stage while you're designing your new database.
+
+Even though by default one class = one cluster, a class can relies on multiple clusters. Why? This is because you can spawn records physically in multiple places. Example:
+
+![Class-Custer](http://www.orientdb.org/images/class-clusters.png)
+
 There are three types of clusters:
 - **Physical cluster** (or **local**), which is persistent because writes directly to the file system, 
 - **Memory Cluster** where everything is volatile, and therefore will be lost to the termination of the process or the server if the database is remote
