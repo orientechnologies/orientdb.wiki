@@ -183,7 +183,7 @@ HTTP response:
 Create a new class where the schema of the vertexes or edges is known. OrientDB allows (encourages) classes to be derived from other class definitions – this is achieved by using the [COMMAND](#POST_-_Command) call with an OrientDB SQL command.
 Returns the id of the new class created.
 
-Syntax: http://<server>:[<port>]/class/<database>/<class-name>
+Syntax: `http://<server>:[<port>]/class/<database>/<class-name>`
 
 HTTP POST request: `http://localhost:2480/class/demo/Address2`
 HTTP response: `9`
@@ -194,11 +194,16 @@ HTTP response: `9`
 
 Create one or more properties into a given class. Returns the number of properties of the class.
 
-*Single property creation*<br/>
-Syntax: `http://<server>:[<port>](<port>]/class/<database>/<class-name>`)/property/<database>/<class-name>/<property-name>/[Creates a property named `<property-name>` in `<class-name>`. If `<property-type>` is not specified the property will be created as STRING.
-<br/><br/>
-*Multiple property creation*<br/>
-Syntax: `http://<server>:[<port>](<property-type>]`)/property/<database>/<class-name>/`<br/>
+#### Single property creation ####
+
+Syntax: `http://<server>:[<port>]/property/<database>/<class-name>/<property-name>/[<property-type>]`
+
+Creates a property named `<property-name>` in `<class-name>`. If `<property-type>` is not specified the property will be created as STRING.
+
+#### Multiple property creation ####
+
+Syntax: `http://<server>:[<port>]/property/<database>/<class-name>/`
+
 *Requires a JSON document post request content*:
 ```json
     {
@@ -224,22 +229,22 @@ Syntax: `http://<server>:[<port>](<property-type>]`)/property/<database>/<class-
 
 *Single property*:
 
-String Property Example:<br/>
-HTTP POST request: `http://localhost:2480/class/demo/simpleField`<br/>
+String Property Example:
+HTTP POST request: `http://localhost:2480/class/demo/simpleField`
 HTTP response: `1`
 
-Type Property Example:<br/>
-HTTP POST request: `http://localhost:2480/class/demo/dateField/DATE`<br/>
+Type Property Example:
+HTTP POST request: `http://localhost:2480/class/demo/dateField/DATE`
 HTTP response: `1`
 
-Link Property Example:<br/>
-HTTP POST request: `http://localhost:2480/class/demo/linkField/LINK/Person`<br/>
-HTTP response: `1`<br/>
+Link Property Example:
+HTTP POST request: `http://localhost:2480/class/demo/linkField/LINK/Person`
+HTTP response: `1`
 
 
-*Multiple properties*:<br/>
-HTTP POST request: `http://localhost:2480/class/demo/`<br/>
-HTTP POST content:<br/>
+*Multiple properties*:
+HTTP POST request: `http://localhost:2480/class/demo/`
+HTTP POST content:
 ```json
     {
         "name": {
@@ -473,8 +478,8 @@ Syntax: `http://<server>:[<port>](<port>]/listDatabases`)/import/<database>`
 **Important**: Connect required: the connection with the selected database must be already established
 ### Example ###
 
-HTTP POST request: `http://localhost:2480/import/`<br/>
-HTTP response: returns a JSON object containing the result text<br/>
+HTTP POST request: `http://localhost:2480/import/`
+HTTP response: returns a JSON object containing the result text
 *Success*:
 ```json
     {
@@ -506,7 +511,7 @@ HTTP response: empty.
 
 This is a key way to retrieve data from the database, especially when combined with a `<fetchplan>`. Where a single result is required then the RID can be used to retrieve that single document.
 
-Syntax: `http://<server>:[<port>](<port>]/disconnect`)/document/<database>/<record-id>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/<fetchPlan>]`<br/>)
+Syntax: `http://<server>:[<port>](<port>]/disconnect`)/document/<database>/<record-id>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/<fetchPlan>]`)
 
 ### Example ###
 
@@ -599,7 +604,7 @@ HTTP response: empty
 
 Retrieve a document by cluster name and record position.
 
-Syntax: `http://<server>:[<port>](<port>]/document/<database>/<record-id>`)/documentbyclass/<database>/<class-name>/<record-position>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/fetchPlan]`<br/>)
+Syntax: `http://<server>:[<port>](<port>]/document/<database>/<record-id>`)/documentbyclass/<database>/<class-name>/<record-position>[See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](/fetchPlan]`)
 
 ### Example ###
 
@@ -729,7 +734,7 @@ HTTP GET request: `http://localhost:2480/query/demo/sql/select from Profile/20/*
 
 Retrieve information about the connected OrientDB Server. Requires additional authentication to the server.
 
-Syntax: `http://<server>:[<port>](<port>]/query/<database>/<language>/<query-text>[/<limit>][/<fetchPlan>]`<br/>)/server`
+Syntax: `http://<server>:[<port>](<port>]/query/<database>/<language>/<query-text>[/<limit>][/<fetchPlan>]`)/server`
 
 ### Example ###
 
