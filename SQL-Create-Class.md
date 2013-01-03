@@ -7,13 +7,13 @@ The **SQL Create Class** command creates a new class in the schema. *NOTE: If a 
 ## Syntax
 
 ```xml
-    CREATE CLASS <class> [<super-class>](EXTENDS) [<clusterId>*](CLUSTER)
+    CREATE CLASS <class> [EXTENDS <super-class>] [CLUSTER <clusterId>*]
 ```
 
 Where:
 - *class* is the class to create
 - *super-class*, optional, is the super-class to extend
-- *clusterId* can be a list separated by comma (,). At least one element is mandatory and it's also the default cluster id
+- *clusterId* can be a list separated by comma (,)
 
 ## Examples
 
