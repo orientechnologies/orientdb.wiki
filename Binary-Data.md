@@ -64,13 +64,28 @@ Example:
 ```
 
 Since this is a separate record, the best way to reference it is to link it to a Document record. Example:
-533cfa8bbbc04f9d46a381af8632dd06
+```java
+ORecordBytes record = new ORecordBytes(db, "Binary data".getBytes());
+
+ODocument doc = new ODocument(db);
+doc.field("id", 12345);
+doc.field("binary", record);
+doc.save();
+```
+
 
 In this way you can access to the binary data by traversing the "binary" field of the parent's document record.
-e41206cda0a9135a141f6424c0bbae36
+```java
+ORecordBytes record = doc.field("binary");
+byte[] content = record.toStream();
+```
 
 ORecordBytes class can work with Java Streams:
-1f2b8f42752d5332e72b48006e488b88
+```java
+ORecordBytes record = new ORecordBytes(db).fromInputStream(in);
+
+record.toOutputStream(out);
+```
 
 Pros:
 - Fast and compact solution
@@ -82,7 +97,7 @@ Cons:
 
 OrientDB can store up to 2Gb as record content. But there are other limitations on network buffers and file sizes you should tune to reach the 2GB barrier.
 
-However managing big chunks of binary data means having big <code>byte[](]</code>)}}}  structures in RAM and this could cause a Out Of Memory of the JVM. Many users reported that splitting the binary data in chunks it's the best solution.
+However managing big chunks of binary data means having big <code>byte[]</code> structures in RAM and this could cause a Out Of Memory of the JVM. Many users reported that splitting the binary data in chunks it's the best solution.
 
 Continuing from the last example we could handle not a single reference against one ORecordBytes record but multiple references. A One-To-Many relationship. For this purpose the LINKLIST type fits perfect because maintains the order.
 
