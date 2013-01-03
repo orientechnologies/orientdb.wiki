@@ -6,7 +6,11 @@ The **SQL Create Property** command creates a new property in the schema. You ne
 
 ## Syntax
 
-{{{CREATE PROPERTY <class>.<property> <type> [Where:
+```
+CREATE PROPERTY <class>.<property> <type>
+```
+
+Where:
 - *class* is the class of the schema
 - *property*, is the property created into the *class*
 - *type*, the type of the property. See 3d11e4af2d6dd98c88aa01bf659bdb85. It can be:
