@@ -112,7 +112,7 @@ HTTP response:
           "defaultCluster": 3, "records": 0}, 
     ...
 ```
-
+<a name="class" href="#class"></a>
 
 ## Class ##
 
