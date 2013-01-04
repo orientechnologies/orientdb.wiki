@@ -21,7 +21,7 @@ Example:
     ODocument doc = db.createVertex("myVertex");
     for( int i = 0; i < 1000000; ++i ){
       doc.reset();
-      doc.setClassname("myVertex");
+      doc.setClassName("myVertex");
       doc.field("id", i);
       doc.field("name", "Jason");
       doc.save();
