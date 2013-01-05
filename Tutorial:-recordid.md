@@ -30,7 +30,7 @@ To load directly a record via the console use the [Load record](Console-Command-
 The [Load record](Console-Command-Load-Record) command returns some useful information about this record:
 - It's a *document*. OrientDB supports different types of records, but this tutorials covers documents only
 - The *class* is "Company"
-- The current *version* is 8. OrientDB has a [MVCC system][Transactions#Optimistic-Transaction], but for now forget about it. Just know that every time you update a record its version is incremented by 1
+- The current *version* is 8. OrientDB has a [MVCC system](Transactions#Optimistic-Transaction), but for now forget about it. Just know that every time you update a record its version is incremented by 1
 - we've different field types, "salary" and "salary2" are floats, "employees" and "id" are integers, "name" is a string, "initialized" and "checkpoint" are booleans and "created" is a date-time
 - the field "addresses" has been not loaded and it's a LINK to another record #19:159. This is a [relationship](Concepts#Relationships)!
 
