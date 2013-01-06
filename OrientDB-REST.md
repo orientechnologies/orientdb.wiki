@@ -518,8 +518,8 @@ This is a key way to retrieve data from the database, especially when combined w
 Syntax: `http://<server>:[<port>]/document/<database>/<record-id>[/<fetchPlan>]`
 
 Where:
-- `<record-id>` [[See Concepts: RecordID|Concepts#wiki-recordID]].
-- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching-Strategies] for more information.
+- `<record-id>` [[See Concepts: RecordID|Concepts#wiki-recordID]]
+- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [[Fetching Strategies|Fetching-Strategies]] for more information.
 
 ### Example ###
 
@@ -550,7 +550,7 @@ HTTP GET request: `http://localhost:2480/document/demo/9:0/*:-1`
 
 ### POST - Document ###
 
-Create a new document. Returns the [Record-id][Concepts#RecordID] assigned.
+Create a new document. Returns the [[RecordID|Concepts#wiki-recordID]] assigned.
 
 Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
 
@@ -622,7 +622,7 @@ Retrieve a document by cluster name and record position.
 Syntax: `http://<server>:[<port>]/documentbyclass/<database>/<class-name>/<record-position>[/fetchPlan]`
 
 Where:
-- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching-Strategies] for more information.
+- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [[Fetching Strategies|Fetching-Strategies]] for more information.
 
 
 ### Example ###
