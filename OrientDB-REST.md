@@ -56,7 +56,7 @@ Commands are divided in two main categories:
 
 ## Authentication and security ##
 
-All the commands (but the [Disconnect](#Disconnect) need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
+All the commands (but the [Disconnect](#disconnect) need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
 
 The HTTP client (or the Internet Browser) must send user and password using the HTTP Base authentication. Password is encoded using Base64 algorithm. Please note that if you want to encrypt the password using a safe mode take in consideration to use SSL connections.
 
@@ -180,7 +180,7 @@ HTTP response:
 ```
 ### POST - Class ###
 
-Create a new class where the schema of the vertexes or edges is known. OrientDB allows (encourages) classes to be derived from other class definitions – this is achieved by using the [COMMAND](#POST_-_Command) call with an OrientDB SQL command.
+Create a new class where the schema of the vertexes or edges is known. OrientDB allows (encourages) classes to be derived from other class definitions – this is achieved by using the [COMMAND](#postCommand) call with an OrientDB SQL command.
 Returns the id of the new class created.
 
 Syntax: `http://<server>:[<port>]/class/<database>/<class-name>`
@@ -309,7 +309,7 @@ HTTP response:
 <a name="postCommand"/>
 ### POST - Command ###
 
-Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [Query](#Query)).
+Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [Query](#query)).
 
 Syntax: `http://<server>:[<port>]/command/<database>/<language>[/<command-text>][/limit][/<fetchPlan>]`
 content: `<command-text>`
@@ -324,7 +324,7 @@ The *command-text* can appear in either the URL or the content of the POST trans
 
 Where the command-text is included in the URL, it must be encoded as per normal URL encoding.
 
-Read the [SQL] section or the [Gremlin] introduction for the type of commands.
+Read the [[SQL section|SQL]] or the [[Gremlin introduction|Gremlin]] for the type of commands.
 
 
 ### Example ###
@@ -396,11 +396,11 @@ HTTP response:
 
 Create a new database. Requires additional authentication to the server.
 
-Syntax: `http://<server>:[Where:
+Syntax for the url `http://<server>: 
 - *storage* can be
 - 'local' for disk-based database
 - 'memory' for in memory only database.
-- *type*, is optional, and can be document or graph. By default is "document.
+- *type*, is optional, and can be document or graph. By default is a document.
 
 ### Example ###
 
@@ -445,13 +445,17 @@ Syntax: http://<server>:[<port>]/export/<database>
 HTTP GET request: `http://localhost:2480/export/demo2`
 HTTP response: demo2.gzip file
 
-## List Databases ##
+## List Databases
 
-### GET - List Databases ###
+### GET - List Databases
 
-Retrieves the available databases. It needs the [[<port>]/export/<database>`|Security#server's_resourcesserver'sresource]] "server.listDatabases".
+Retrieves the available databases.
+ 
+Syntax: `http://<server>:<port>/listDatabases`
 
-Syntax: `http://<server>:[To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
+To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
+
+For more details see [[Server Resources|Security#serverResources]]
 
 Example of configuration of "guest" server user:
 a15b5e6bb7d06bd5d6c35db97e51400b
@@ -493,7 +497,7 @@ _Fail::
     "responseText": "Error message"
     }
 ```
-
+<a name="disconnect"/>
 ##Disconnect##
 
 ### GET - Disconnect ###
@@ -719,6 +723,7 @@ Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 HTTP DELETE request: `http://localhost:2480/dictionary/test`
 HTTP response: No response.
 
+<a name="query"/>
 ## Query ##
 
 ### GET - Query ###
