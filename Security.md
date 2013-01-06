@@ -231,7 +231,7 @@ A single OrientDB server can manage several databases per time, each one with it
 When the OrientDB Server starts check if there is configured the "root" user. If not creates it into the config/server-config.xml file with an automatic generated very long password. Feel free to change the password, but restart the server to get the changes.
 
 Since the passwords are in clear, who is installing OrientDB have to protect the entire directory (not only config folder) to avoid any access to the not authorized users.
-
+<a name="serverResources"/>
 ## Server's resources
 
 This section contains all the available server's resources. Each user can declare what resources has access. Wildcard <code>*</code> means any resources. **root** server user, by default, has all the privileges, so it can access to all the managed databases.
