@@ -56,7 +56,7 @@ Commands are divided in two main categories:
 
 ## Authentication and security ##
 
-All the commands (but the [Disconnect](#Disconnect) need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
+All the commands (but the [[Disconnect|#Disconnect]] need a valid authentication before to get executed. The OrientDB Server checks if the Authorization HTTP header is present, otherwise answers with a request of authentication (HTTP error code: 401).
 
 The HTTP client (or the Internet Browser) must send user and password using the HTTP Base authentication. Password is encoded using Base64 algorithm. Please note that if you want to encrypt the password using a safe mode take in consideration to use SSL connections.
 
