@@ -455,7 +455,7 @@ Syntax: `http://<server>:<port>/listDatabases`
 
 To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
 
-For more details see [[Server Resources|Security#serverResources]]
+For more details see [[Server Resources|Security#wiki-serverResources]]
 
 Example of configuration of "guest" server user:
 a15b5e6bb7d06bd5d6c35db97e51400b
@@ -518,7 +518,7 @@ This is a key way to retrieve data from the database, especially when combined w
 Syntax: `http://<server>:[<port>]/document/<database>/<record-id>[/<fetchPlan>]`
 
 Where:
-- `<record-id>` [Concepts#RecordID].
+- `<record-id>` [[See Concepts: RecordID|Concepts#wiki-recordID]].
 - `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching-Strategies] for more information.
 
 ### Example ###
