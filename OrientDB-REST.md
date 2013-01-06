@@ -734,9 +734,9 @@ Where:
 - *`fetchPlan`* is the fetching strategy to use. For more information look at [[Fetching Strategies|Fetching-Strategies]]. Optional, default is *:1 (1 depth level only)
 
 Other key points:
-- To use commands that change the database (non-idempotent), see the [POST – Command section](# POST - Command )
+- To use commands that change the database (non-idempotent), see the [POST – Command section](#_POST_-_Command_)
 - The command-text included in the URL must be encoded as per a normal URL
-- See the [[SQL section]|SQL], or the [[Gremlin introduction]|gremlin] for the type of queries that can be sent
+- See the [[SQL section]|SQL]], or the [[Gremlin introduction]|gremlin]] for the type of queries that can be sent
 
 ### Example ###
 
