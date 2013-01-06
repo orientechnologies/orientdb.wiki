@@ -90,7 +90,7 @@ OrientDB Documents support complex [relationships](#Relationships). From a progr
 ### Flat ###
 
 Records are strings. No fields are supported, no indexing, no schema.
-
+<a name="recordID"/>
 ## RecordID ##
 
 In OrientDB, each record has a unique ID. The RecordID (or RID) is composed in this way:
