@@ -109,8 +109,7 @@ These operators apply directly to the fields. They are beyond the SQL standard b
   <tr><td>string</td><td><code>.toUpperCase()</code></td><td>returns the string in upper case</td><td>name.**toUpperCase()** == 'LUKE'</td><td>0.9.7</td></tr>
   <tr><td>string</td><td><code>.toLowerCase()</code></td><td>returns the string in lower case</td><td>name.**toLowerCase()** == 'luke'</td><td>0.9.7</td></tr>
   <tr><td>maps</td><td><code>.values()</code></td><td>Returns the map's values as a separate collection. Useful to use in conjunction with CONTAINS and CONTAINSALL operators</td><td>map.**values()** CONTAINSALL ( name is not null)</td><td>1.0rc1</td></tr>
-  <tr><td>string</td><td><code>.normalize( [<form>] [,<pattern-matching>] )</code></td><td><form> can be NDF, NFD, NFKC, NFKD. Default is NDF.
-<pattern-matching> if not defined is "\\p{InCombiningDiacriticalMarks}+"</td><td>name.normalize() and name.normalize('NFD')</td><td>1.4.0</td></tr>
+  <tr><td>string</td><td><code>.normalize( [<form>] [,<pattern-matching>] )</code></td><td>form can be NDF, NFD, NFKC, NFKD. Default is NDF. pattern-matching if not defined is "\\p{InCombiningDiacriticalMarks}+". For more information look at <a href="http://www.unicode.org/reports/tr15/tr15-23.html">Unicode Standard</a></td><td>name.normalize() and name.normalize('NFD')</td><td>1.4.0</td></tr>
 
 </table>
 
