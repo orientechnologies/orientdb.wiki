@@ -1,7 +1,5 @@
 # SQL Where conditions
 
-<wiki:toc max_depth="4" />
-
 # Introduction
 
 The Where condition is shared among many SQL commands.
@@ -15,7 +13,7 @@ The Where condition is shared among many SQL commands.
 And `item` can be:
 
 <table>
-  <tr><td>*What*</td><td>*Description*</td><td>*Example*</td><td>*Available since*</td></tr>
+  <tr><td>**What**</td><td>**Description**</td><td>**Example**</td><td>**Available since**</td></tr>
   <tr><td>field</td><td>Document field</td><td>where *price* > 1000000</td><td>0.9.1</td></tr>
   <tr><td><code>field[&lt;indexes&gt;](&lt;item&gt;])</code></td><td>Document field part. To know more about field part look at the full syntax: [[Document_Field_Part|Document-Field-Part]]</td><td>where **<code>tags[= 'Hi' or *<code>tags[0-3](1]</code>*)</code>** IN ('Hello') and *{{{employees[IS NOT NULL</td><td>1.0rc5</td></tr>
   <tr><td>record attribute</td><td>Record attribute name with @ as prefix</td><td>where *@class* = 'Profile'</td><td>0.9.21</td></tr>
@@ -111,6 +109,9 @@ These operators apply directly to the fields. They are beyond the SQL standard b
   <tr><td>string</td><td><code>.toUpperCase()</code></td><td>returns the string in upper case</td><td>name.**toUpperCase()** == 'LUKE'</td><td>0.9.7</td></tr>
   <tr><td>string</td><td><code>.toLowerCase()</code></td><td>returns the string in lower case</td><td>name.**toLowerCase()** == 'luke'</td><td>0.9.7</td></tr>
   <tr><td>maps</td><td><code>.values()</code></td><td>Returns the map's values as a separate collection. Useful to use in conjunction with CONTAINS and CONTAINSALL operators</td><td>map.**values()** CONTAINSALL ( name is not null)</td><td>1.0rc1</td></tr>
+  <tr><td>string</td><td><code>.normalize( [<form>] [,<pattern-matching>] )</code></td><td><form> can be NDF, NFD, NFKC, NFKD. Default is NDF.
+<pattern-matching> if not defined is "\\p{InCombiningDiacriticalMarks}+"</td><td>name.normalize() and name.normalize('NFD')</td><td>1.4.0</td></tr>
+
 </table>
 
 # Functions
