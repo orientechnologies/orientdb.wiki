@@ -58,7 +58,7 @@ This example creates a graph of 1,000 vertex. The root node will be bound to the
     ODocument rootNode = database.createVertex().field("id", 0);
     ODocument currentNode = rootNode;
     
-    for (int i = 1; i < 1000; ++i) {
+    for (int i = 1; i < 100; ++i) {
       ODocument newNode = database.createVertex().field("id", i);
       database.createEdge( currentNode, newNode);
       currentNode = newNode;
