@@ -76,7 +76,7 @@ The ODatabaseDocumentTx class is non thread-safe. For this reason use different 
 
 To create a database in a remote server you need the user/password of the remote OrientDB Server instance. By default the "root" user is created. Check this in the file config/orientdb-server-config.xml, where you will also find the password.
 ```java
-    new OServerAdmin("remote:petshop").connect("root", "kjhsdjfsdh128438ejhj").createDatabase("local").close();
+    new OServerAdmin("remote:dbhost/petshop").connect("root", "kjhsdjfsdh128438ejhj").createDatabase("petshop","local").close();
 ```
 ## Open a database
 ```java
