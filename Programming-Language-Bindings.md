@@ -29,7 +29,7 @@ This is the list of the known drivers to use OrientDB through different language
 
 <a href="http://www.php.net/"><img src="http://static.php.net/www.php.net/images/php.gif" /></a>
 ### PHP
-- [OrientDB-PHP](https://github.com/AntonTerekhov/OrientDB-PHP) binary protocol and [Orient CONGOW](https://github.com/congow/Orient) High level framework to use OrientDB from PHP
+- [OrientDB-PHP](https://github.com/AntonTerekhov/OrientDB-PHP) binary protocol and [Doctrine ODM](https://github.com/doctrine/orientdb-odm) High level framework to use OrientDB from PHP
 
 <a href="http://www.ruby-lang.org"><img src="http://www.ruby-lang.org/images/logo.gif" /></a>
 ### Ruby
