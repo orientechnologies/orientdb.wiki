@@ -2,7 +2,7 @@
 
 # Instructions for the impatient people
 
-Download an **[Official release](http://code.google.com/p/orient/downloads/list)** or get single binaries as jars form the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.3.0-SNAPSHOT/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
+Download an **[Official release](http://www.orientdb.org)** or get single binaries as jars form the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.3.0-SNAPSHOT/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
 
 <wiki:toc max_depth="4" />
 
@@ -47,7 +47,7 @@ This system is called "Semantic Versioning." Under this scheme, version numbers 
 
 ## Official distribution
 
-Download **latest official release** at  [this page](http://code.google.com/p/orient/downloads/list).
+Download **latest official release** at  [this page](http://www.orientdb.org).
 
 ## Download binaries from Maven repository
 
