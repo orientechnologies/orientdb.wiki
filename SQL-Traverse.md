@@ -8,7 +8,7 @@ To know more look at [[Java-Traverse|Java-Traverse]] page.
 
 # Syntax
 
-```xml
+```sql
     TRAVERSE [FROM <target> [LET <Assignment>*](<[class.]field>|*|any()|all()]) [<condition>*](WHILE)  [<max-records>](LIMIT)
 ```
 
