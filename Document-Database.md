@@ -75,11 +75,18 @@ The ODatabaseDocumentTx class is non thread-safe. For this reason use different 
 ### On a remote server
 
 To create a database in a remote server you need the user/password of the remote OrientDB Server instance. By default the "root" user is created on first startup of the server. Check this in the file config/orientdb-server-config.xml, where you will also find the password.
+
+To create a new document database called dbname on dbhost using filesystem storage (as opposed to in-memory storage):
 ```java
-    new OServerAdmin("remote:dbhost/petshop")
+    new OServerAdmin("remote:dbhost")
         .connect("root", "kjhsdjfsdh128438ejhj")
-        .createDatabase("petshop","local").close();
+        .createDatabase("dbname","document","local").close();
 ```
+
+To create a graph database replace "document" with "graph". 
+
+To store the database in memory replace "local" with "memory".
+
 ## Open a database
 ```java
     ODatabaseDocumentTx db = new ODatabaseDocumentTx ("remote:localhost/petshop").open("admin", "admin");
