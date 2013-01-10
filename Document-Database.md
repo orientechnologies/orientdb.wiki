@@ -47,7 +47,7 @@ This is the very first example. While the code is pretty clear and easy to under
 
 Before to execute any operation you need an opened database instance. You can [open an existent database](#Open_a_database) or [create a new one](#Create_a_new_database). Databases instances aren't thread safe, so use one database per thread.
 
-Before to open or create a database instance you need a valid URL. URL is where the database is available. URL says what kind of [[will be used. for example *memory:* means in-memory only database, *local:* is for embedded ones and *remote:* to use a remote database hosted on a up & running [[DBServer OrientDB Server|Concepts#storage]]] instance. For more information look at [[Database URL|Concepts#database_url]].
+Before to open or create a database instance you need a valid URL. URL is where the database is available. URL says what kind of database will be used. For example *memory:* means in-memory only database, *local:* is for embedded ones and *remote:* to use a remote database hosted on an up & running [[DBServer OrientDB Server|Concepts#storage]] instance. For more information look at [[Database URL|Concepts#database_url]].
 
 Database instances must be closed once finished to release precious resources. To assure it the most common usage is to enclose all the database operations inside a try/finally block:
 ```java
