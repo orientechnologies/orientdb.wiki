@@ -27,12 +27,15 @@ When finished call the <code>OServerAdmin.close()</code> method to release the n
 
 To create a new database in a remote server you can use the console's [[create database|Console-Command-Create-Db]] command  or via API using the <code>OServerAdmin.createDatabase()</code> method.
 ```java
-    // CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
+    // ANY VERSION: CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
     OServerAdmin serverAdmin = new OServerAdmin("remote:localhost/demo").connect("admin", "admin");
-    
-    
-    // DROP THE DATABASE
-    serverAdmin.createDatabase(null);
+    serverAdmin.createDatabase("graph", null);
+```
+
+```java
+    // VERSION >= 1.4: CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
+    OServerAdmin serverAdmin = new OServerAdmin("remote:localhost").connect("admin", "admin");
+    serverAdmin.createDatabase("demo", "graph", null);
 ```
 
 # Drop a database
@@ -41,9 +44,6 @@ To drop a database from a server you can use the console's  [[drop database|Cons
 ```java
     // CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
     OServerAdmin serverAdmin = new OServerAdmin("remote:localhost/demo").connect("admin", "admin");
-    
-    
-    // DROP THE DATABASE
     serverAdmin.dropDatabase("demo");
 ```
 
@@ -53,8 +53,6 @@ To check if a database exists in a server via API use the <code>OServerAdmin.exi
 ```java
     // CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
     OServerAdmin serverAdmin = new OServerAdmin("remote:localhost/demo").connect("admin", "admin");
-    
-    // DROP THE DATABASE
     serverAdmin.existsDatabase();
 ```
 
