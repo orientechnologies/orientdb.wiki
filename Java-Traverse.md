@@ -6,10 +6,10 @@ OrientDB is a graph database. This means that the focal point is on relationship
 
 The main concepts of Traversal are:
 - **target**, as the starting point where to traverse records. Can be:
-- **[[class|Concepts#class]]**
-- **[[cluster|Concepts#cluster]]**
-- **set of records**, specifying its [[RecordID|Concepts#recordid]]
-- **sub-command** that returns an <code>Iterable&lt;OIdentifiable&gt;</code>. You can nest multiple [select](SQLSelect) and [[traverse|SQL-Traverse]] all together
+ - **[[class|Concepts#class]]**
+ - **[[cluster|Concepts#cluster]]**
+ - **set of records**, specifying its [[RecordID|Concepts#recordid]]
+ - **sub-command** that returns an <code>Iterable&lt;OIdentifiable&gt;</code>. You can nest multiple [select](SQLSelect) and [[traverse|SQL-Traverse]] all together
 - **fields**, the fields to traverse. Use <code>*</code>, <code>any()</code> or <code>all()</code> to traverse all the fields of a document
 - **limit**, the maximum number of records to retrieve
 - **predicate**, as the predicate to execute against each document traversed. If the predicate returns true, then the document is returned, otherwise is skipped
