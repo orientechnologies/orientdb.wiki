@@ -25,7 +25,7 @@ Below how to traverse using different approaches.
 # SQL Traverse
 
 The simpler available way to execute a traversal is using the [[SQL Traverse command|SQL-Traverse]]. Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
-```xml
+```java
     for (OIdentifiable id : new OSQLSynchQuery<ODocument>("traverse in, out from Movie while $depth <= 5")) {
       System.out.println(id);
     }
