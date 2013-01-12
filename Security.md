@@ -109,7 +109,7 @@ Enable to the role "motorcyclist" the access to all the classes but the "Car" cl
 
 ## Grant and revoke permissions
 
-To grant and revoke permissions use the [and [SQLRevoke](SQLGrant]) commands.
+To grant and revoke permissions use the [SQLGrant](SQL-Grant) and [SQLRevoke](SQL-Revoke) commands.
 
 ## Record level security
 
