@@ -2,6 +2,13 @@
 
 ## Next events
 
+<a href="http://www.meetup.com/HTML5-Italy/events/98917382/"><img src="http://photos3.meetupstatic.com/photos/event/9/9/c/c/global_88479372.jpeg" width="150" align="right" /></a>
+- January 23rd 2013
+  - Rome, Italy
+  - "Internet Apps powered by NoSQL and Javascript" OrientDB is a NoSQL Document-Graph DBMS that supports server-side functions, something similar to the classic RDBMS stored procedures, but in the most used language of the Web: JavaScript. This integration opens up new possibilities for data and business logic where they live together. The new era of web development has just begun.
+  - Italian
+  - Luca Garulli
+
 ## Past events
 
 <a href="http://javaday.lv/"><img src="http://javaday.lv/img/logo.png" width="150" align="right" /></a>
