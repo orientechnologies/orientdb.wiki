@@ -61,7 +61,7 @@ To know all the commands supported by the Orient console open it and type **help
   <tr><td>[[connect|Console-Command-Connect]]</td><td>Connects to a database</td></tr>
   <tr><td>[[Console Command Copy Database|copy database]]</td><td>Copies a database to a remote server</td></tr>
   <tr><td>[[create cluster|Console-Command-Create-Cluster]]</td><td>Creates a new cluster inside a database</td></tr>
-  <tr><td>[[create class|Console-Command-Create-Db]]</td><td>Creates a new class</td></tr>
+  <tr><td>[[create class|Console-Command-Create-Class]]</td><td>Creates a new class</td></tr>
   <tr><td>[[create cluster|Console-Command-Create-Cluster]]</td><td>Creates a new record cluster</td></tr>
   <tr><td>[[create database|Console-Command-Create-Db]]</td><td>Creates a new database</td></tr>
   <tr><td>[[Console Command Create Data Segment|create datasegment]]</td><td>Creates a new data-segment</td></tr>
