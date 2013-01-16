@@ -14,7 +14,7 @@ Even though by default one class = one cluster, a class can relies on multiple c
 
 The class "Customer" relies on 2 clusters:
 - *USA_customers*, containing all USA customers. This is the default one (look at the red star *)
-- *China_customers*, containing all USA customers
+- *China_customers*, containing all Chinese customers
 
 The default cluster, in this case USA_customers, is used by default when the generic class "Customer" is used. Example:
 
