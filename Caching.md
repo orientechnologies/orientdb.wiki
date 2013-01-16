@@ -27,13 +27,13 @@ When the client application asks for a record OrientDB checks:
 In concurrent environment caching could throw problems when you need the freshest version of a record:
 - if you have only one JVM and one thread Caches can't be unaligned so always leave them on to improve performance
 - if you have only one JVM but multiple threads each thread owns a database instance with its Level-1 cache. Different Level-1 caches could contain different version of the same record. For this reason if you always need the last version of a record you can:
-- completely [Disable Level-1 cache](#Disable_Level-1_cache)
-- or unpin the record you don't want reside in cache using the [Manual control](#Manual_control)
-- or, in Java, reload the record by using the API <code>record.reload()</code>
+    - completely [Disable Level-1 cache](#Disable_Level-1_cache)
+    - or unpin the record you don't want reside in cache using the [Manual control](#Manual_control)
+    - or, in Java, reload the record by using the API <code>record.reload()</code>
 - if you have multiple JVMs also Level-2 cache could be unaligned. For this reason if you always need the last version of a record you can:
-- completely [Disable Level-1 cache](#Disable_Level-1_cache) and [Disable Level-2 cache](#Disable_Level-2_cache)
-- or unpin the record you don't want reside in cache using the [Manual control](#Manual_control)
-- or, in Java, reload the record by using the API <code>record.reload()</code>
+    - completely [Disable Level-1 cache](#Disable_Level-1_cache) and [Disable Level-2 cache](#Disable_Level-2_cache)
+    - or unpin the record you don't want reside in cache using the [Manual control](#Manual_control)
+    - or, in Java, reload the record by using the API <code>record.reload()</code>
 
 # Manual control
 
