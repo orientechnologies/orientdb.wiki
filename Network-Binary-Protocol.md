@@ -610,6 +610,12 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 # History
 
+## Version 13
+To support upcoming auto-sharding support feature following changes were done
+
+1. RECORD_LOAD flag to support ability to load tombstones was added.
+2. DATACLUSTER_COUNT flag to support ability to count tombstones in cluster was added.
+
 ## Version 12
 
 1. DB_OPEN returns the dataSegmentId foreach cluster
