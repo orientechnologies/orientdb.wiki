@@ -357,13 +357,12 @@ Where:
 
 Returns the number of records in one or more clusters.
 ```java
-    Request:  (cluster-count:short)(cluster-number:short)*(count-tombstones:byte)*
+    Request:  (cluster-count:short)(cluster-number:short)*
     Response: (records-in-clusters:long)
 ```
 Where:
 - **cluster-count** the number of requested clusters
 - **cluster-number** the cluster id of each single cluster
-- **count-tombstones** the flag which indicates whether deleted records should be taken in account. It is applicable for autosharded storage only, otherwise it is ignored. 
 - **records-in-clusters** is the total number of records found in the requested clusters
 
 ### Example
@@ -418,12 +417,13 @@ Where:
 Load a record by [[RecordID|Concepts#recordid]], according to a [[fetch plan|Fetching-Strategies]]
 
 ```java
-    Request:  (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)
+    Request:  (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)(load-tombstones:byte)
     Response: [(payload-status:byte)[(record-content:bytes)(record-version:int)(record-type:byte)]*]+
 ```
 Where:
 - **fetch-plan**, the [[fetch plan|Fetching-Strategies]] to use or an empty string
 - **ignore-cache**, tells if the cache must be ignored: 1 = ignore the cache, 0 = not ignore. since protocol v.9 (introduced in release 1.0rc9)
+- **load-tombstones**, the flag which indicates whether information about deleted record should be loaded. The flag is applied only to autosharded storage and ignored otherwise.
 - **payload-status** can be:
 - 0: no records remain to be fetched
 - 1: a record is returned as resultset
