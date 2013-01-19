@@ -357,12 +357,13 @@ Where:
 
 Returns the number of records in one or more clusters.
 ```java
-    Request:  (cluster-count:short)(cluster-number:short)*
+    Request:  (cluster-count:short)(cluster-number:short)*(count-tombstones:byte)*
     Response: (records-in-clusters:long)
 ```
 Where:
 - **cluster-count** the number of requested clusters
 - **cluster-number** the cluster id of each single cluster
+- **count-tombstones** the flag which indicates whether deleted records should be taken in account. It is applicable for autosharded storage only, otherwise it is ignored. 
 - **records-in-clusters** is the total number of records found in the requested clusters
 
 ### Example
