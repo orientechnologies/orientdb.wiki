@@ -621,6 +621,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 # Compatibility
 
 Current release of OrientDB server supports older client versions.
+- version 12: 100% compatible. 1.3-SNAPSHOT
 - version 11: 100% compatible. 1.0-SNAPSHOT
 - version 10: 100% compatible. 1.0rc9-SNAPSHOT
 - version 9: 100% compatible. 1.0rc9-SNAPSHOT
