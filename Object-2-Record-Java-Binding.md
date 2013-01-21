@@ -300,8 +300,9 @@ Example:
 OrientDB will save the [[Record Identity|Concepts#recordid]] in the **id** property even if getter/setter methods are not created.
 
 If you work with transactions you also need to store the Record Version in the POJO to allow MVCC. Use the [JPA](http://java.sun.com/developer/technicalArticles/J2EE/jpa) **[@Version](http://download.oracle.com/javaee/5/api/javax/persistence/Version.html)** annotation above the property interested. You can declare it as:
-- **Object** or **Integer**, the suggested, in this case OrientDB will store the version using a java.lang.Integer type
-- **String**, in this case OrientDB will store the string representation of the version
+- **java.lang.Object** (suggested) - a **com.orientechnologies.orient.core.version.OSimpleVersion** is used
+- **java.lang.Long**  
+- **java.lang.String**
 
 Example:
 
