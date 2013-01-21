@@ -84,6 +84,20 @@ The supported operations are the classic CRUD operations:
 - ( **D** )elete
 
 A role can have none or all the permissions above.
+Each permission is internally represented by a flag of a 4 digit bitmask.
+So the above permissions are:
+NONE:   #0000 - 0
+CREATE: #0001 - 1
+READ:   #0010 - 2
+UPDATE: #0100 - 4
+DELETE: #1000 - 8
+ALL:    #1111 - 15
+
+Of course you could make a combination of them.
+For example, if you want to allow only the Read and Update permissions, you could use
+READ:               #0001 - 1
+UPDATE:             #1000 - 8
+Permission to use:  #1001 - 9
 
 ### Resources
 
@@ -103,8 +117,8 @@ Example:
 
 Enable to the role "motorcyclist" the access to all the classes but the "Car" class:
 ```java
-    update orole put rules = "database.class.*", "ALL" where name = "motorcyclist"
-    update orole put rules = "database.class.Car", "NONE" where name = "motorcyclist"
+    update orole put rules = "database.class.*", 15 where name = "motorcyclist"
+    update orole put rules = "database.class.Car", 0 where name = "motorcyclist"
 ```
 
 ## Grant and revoke permissions
