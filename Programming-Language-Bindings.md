@@ -49,7 +49,9 @@ This is the list of the known drivers to use OrientDB through different language
 
 <a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" /></a>
 ### Node.js
-- [orientdb](https://github.com/gabipetrovay/node-orientdb) Binary protocol, in development yet. Branched from [east](https://github.com/yojimbo87/east) and  [Node-OrientDB](https://github.com/maggiolo00/node-orientdb) HTTP protocol based on JS driver
+- [orientdb](https://github.com/gabipetrovay/node-orientdb) Binary protocol, in development yet. Branched from [east](https://github.com/yojimbo87/east) 
+- [Node-OrientDB](https://github.com/maggiolo00/node-orientdb) HTTP protocol based on JS driver.
+- [Gremlin-Node](https://github.com/entrendipity/gremlin-node) to execute Gremlin queries against a remote OrientDB server
 
 <a href="http://clojure.org"><img src="http://clojure.org/space/showimage/clojure-icon.gif" /></a>
 ### Clojure
