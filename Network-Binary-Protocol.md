@@ -140,7 +140,7 @@ These are the rules:
 - **Maps** (as a collection of entries with key/value) must be enclosed in <code>{</code> and <code></code>} characters. E.g. <code>rules:{"database":2,"database.cluster.internal":2</code>} (NB. to set a value part of a key/value pair, set it to the text "null", without quotation marks. Eg. <code>rules:{"database_name":"fred","database_alias":null</code>})
 - **Null** fields have an empty value part of the field. E.g. <code>salary_cloned:,salary:</code>
 
-{{{[Simple example (line breaks introduced so it's visible on this page):
+Simple example (line breaks introduced so it's visible on this page):
 ```java
     Profile@nick:"ThePresident",follows:[],followers:[#10:5,#10:6],name:"Barack",surname:"Obama",
     location:#3:2,invitedBy:,salary_cloned:,salary:120.3f
