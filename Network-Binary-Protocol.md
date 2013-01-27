@@ -93,7 +93,8 @@ In explaining the network messages these conventions will be used:
 # Supported types
 
 The network protocol supports different types of information:
-<table><tbody>
+<table>
+ <tbody>
   <tr><th>Type</th><th>Minimum length in bytes</th><th>Maximum length in bytes</th><th>Notes</th><th>Example</th></tr>
   <tr><th>boolean</th><td>1</td><td>1</td><td>Single byte: 1 = true, 0 = false</td><td>1</td></tr>
   <tr><th>byte</th><td>1</td><td>1</td><td>Single byte, used to store small numbers and booleans</td><td>1</td></tr>
@@ -103,12 +104,17 @@ The network protocol supports different types of information:
   <tr><th>bytes</th><td>4</td><td>N</td><td>Used for binary data. The format is <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>000511111</code></td></tr>
   <tr><th>string</th><td>4</td><td>N</td><td>Used for text messages.The format is: <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>0005Hello</code></td></tr>
   <tr><th>record</th><td>2</td><td>N</td><td>An entire record serialized. The format depends if a RID is passed or an entire record with its content. In case of null record then -2 as short is passed. In case of RID -3 is passes as short and then the RID: <code>(-3:short)(cluster-id:short)(cluster-position:long)</code>. In case of record: <code>(0:short)(record-type:byte)(cluster-id:short)(cluster-position:long)(record-version:int)(record-content:bytes)</code></td><td></td></tr>
-</tbody></table>
-|| **strings** ||4||N||Used for multiple text messages. The format is: {{{(length:int)[# Record format
+  <tr><th>strings</th><td>4</td><td>N</td><td>Used for multiple text messages. The format is: <code>(length:int)[(Nth-string:string)]</code></td><td><code>00020005Hello0007World!</code></td></tr>
+ </tbody>
+</table>
+
+
+# Record format
+
 
 Documents are exchanged with the server component in a proprietary format (as a string) derived from JSON, but more compact. The string retrieved from the storage could be filled with spaces. This is due to the oversize feature if it is set. Just ignore the tailing spaces.
 
-To know more about types look at [http://code.google.com/p/orient/wiki/Types Supported types]((Nth-string:string)]}}}||<code>00020005Hello0007World!</code>||).
+To know more about types look at [http://code.google.com/p/orient/wiki/Types Supported types].
 
 These are the rules:
 - Any string content must escape some characters:
