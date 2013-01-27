@@ -434,6 +434,7 @@ Where:
 - 'b': raw bytes
 - 'f': flat data
 - 'd': document
+
 ## RECORD_CREATE
 
 Create a new record. Returns the position in the cluster of the new record. New records can have version > 0 (since v1.0) in case the RID has been recycled.
