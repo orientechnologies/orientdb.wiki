@@ -9,7 +9,7 @@ Then [[Import|Console-Command-Import]] it with the new one. The database will be
 ## Syntax
 By default the export command exports the full database, but there are some flags to disable some parts.
 
-```xml
+```
     export database <output-file> [-includeClass <class-name>*] [-excludeClass <class-name>*]
       [-includeCluster <cluster-name>*] [-excludeCluster <cluster-name>*]
       [-includeInfo <true|false>] [-includeClusterDefinitions <true|false>] [-includeSchema <true|false>]
@@ -59,7 +59,8 @@ Export of database completed.
 ```
 ### Export the database's functions only ###
 ```
-orientdb> export database functions.gz -includeClass=OFunction -includeInfo=false -includeClusterDefinitions=false -includeSchema=false -includeIndexDefinitions=false -includeManualIndexes=false
+orientdb> export database functions.gz -includeClass=OFunction -includeInfo=false -includeClusterDefinitions=false -includeSchema=false 
+                                       -includeIndexDefinitions=false -includeManualIndexes=false
 ```
 
 This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
