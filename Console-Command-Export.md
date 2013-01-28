@@ -9,11 +9,26 @@ Then [[Import|Console-Command-Import]] it with the new one. The database will be
 ## Syntax
 
 ```xml
-    export database <output-file> [-includeClass <class-name>*] [-excludeClass <class-name>*] [-excludeCluster <cluster-name>*] [-excludeCluster <cluster-name>*] [-includeInfo] [-includeClusterDefinitions] [-includeSchema] [-includeSecurity] [-includeRecords] [-includeIndexDefinitions] [-includeManualIndexes]
+    export database <output-file> [-includeClass <class-name>*] [-excludeClass <class-name>*]
+    [-includeCluster <cluster-name>*] [-excludeCluster <cluster-name>*]
+    [-includeInfo <true|false>] [-includeClusterDefinitions <true|false>] [-includeSchema <true|false>]
+    [-includeSecurity <true|false>] [-includeRecords <true|false>]
+    [-includeIndexDefinitions <true|false>] [-includeManualIndexes <true|false>]
 ```
 
 Where:
-- output-file    Output file path
+- *output-file* is the output file path
+- *-includeClass* includes few classes to export. Class names must be separated by spaces
+- *-excludeClass* excludes few classes to export. Class names must be separated by spaces
+- *-includeCluster* includes few clusters to export. Cluster names must be separated by spaces
+- *-excludeCluster* excludes few clusters to export. Cluster names must be separated by spaces
+- *-includeInfo* includes or not database's information
+- *-includeClusterDefinitions* includes or not definitions of clusters
+- *-includeSchema* includes or not the database's schema
+- *-includeSecurity* includes or not database's security
+- *-includeRecords* includes or not record contents
+- *-includeIndexDefinitions* includes or not database's index definition
+- *-includeManualIndexes* includes or not manual index contents
 
 ## Example
 
