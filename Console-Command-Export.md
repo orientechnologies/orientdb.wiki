@@ -9,7 +9,7 @@ Then [[Import|Console-Command-Import]] it with the new one. The database will be
 ## Syntax
 
 ```xml
-    export database <output-file>
+    export database <output-file> [-includeClass <class-name>*] [-excludeClass <class-name>*] [-excludeCluster <cluster-name>*] [-excludeCluster <cluster-name>*] [-includeInfo] [-includeClusterDefinitions] [-includeSchema] [-includeSecurity] [-includeRecords] [-includeIndexDefinitions] [-includeManualIndexes]
 ```
 
 Where:
