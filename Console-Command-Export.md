@@ -2,18 +2,19 @@
 
 # Export database
 
-Export the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [[Export-Format|Export-Format]]. By default the file is compressed using the GZIP algorithm. The Export/Import commands allow to migrate between engine releases without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
+Exports the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [[Export-Format|Export-Format]]. By default the file is compressed using the GZIP algorithm. The Export/[Import](Console-Command-Import) commands allow to migrate the database between different releases of OrientDB without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
 
 Then [[Import|Console-Command-Import]] it with the new one. The database will be imported and will be ready to be used.
 
 ## Syntax
+By default the export command exports the full database, but there are some flags to disable some parts.
 
 ```xml
     export database <output-file> [-includeClass <class-name>*] [-excludeClass <class-name>*]
-    [-includeCluster <cluster-name>*] [-excludeCluster <cluster-name>*]
-    [-includeInfo <true|false>] [-includeClusterDefinitions <true|false>] [-includeSchema <true|false>]
-    [-includeSecurity <true|false>] [-includeRecords <true|false>]
-    [-includeIndexDefinitions <true|false>] [-includeManualIndexes <true|false>]
+      [-includeCluster <cluster-name>*] [-excludeCluster <cluster-name>*]
+      [-includeInfo <true|false>] [-includeClusterDefinitions <true|false>] [-includeSchema <true|false>]
+      [-includeSecurity <true|false>] [-includeRecords <true|false>]
+      [-includeIndexDefinitions <true|false>] [-includeManualIndexes <true|false>]
 ```
 
 Where:
@@ -30,9 +31,10 @@ Where:
 - *-includeIndexDefinitions* includes or not database's index definition
 - *-includeManualIndexes* includes or not manual index contents
 
-## Example
+## Examples ##
 
-```java
+### Export the entire database ###
+```
 orientdb> export database C:\temp\petshop.export
 
 Exporting current database to: C:\temp\petshop.export...
@@ -55,6 +57,9 @@ Exporting clusters...
 - Exporting cluster 'city' (records=3) -> OK
 Export of database completed.
 ```
-
+### Export the database's functions only ###
+```
+orientdb> export database functions.gz -includeClass=OFunction -includeInfo=false -includeClusterDefinitions=false -includeSchema=false -includeIndexDefinitions=false -includeManualIndexes=false
+```
 
 This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
