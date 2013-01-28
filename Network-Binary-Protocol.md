@@ -1,6 +1,6 @@
 # Network BINARY protocol specification
 
-Current protocol version for 1.0-SNAPSHOT: **12**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.4.0-SNAPSHOT: **13**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 <wiki:toc max_depth="3" />
 
