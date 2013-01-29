@@ -1,9 +1,6 @@
 # Console command list
 
 # Introduction
-
-<wiki:toc max_depth="4" />
-
 The OrientDB Console is a Java Application made to work against OrientDB databases and Server instances.
 
 ## Interactive mode
@@ -11,7 +8,7 @@ The OrientDB Console is a Java Application made to work against OrientDB databas
 This is the default mode. Just launch the console by executing the script **bin/console.sh** (or **bin/console.bat** in MS Windows systems). Assure to have execution permission on it.
 
 Once started the console is ready to accepts commands.
-```java
+```
     OrientDB console v.1.1.0 (build 11200) www.orientechnologies.com
     Type 'help' to display all the commands supported.
     
@@ -24,13 +21,13 @@ To know all the supported commands look to [commands](#Console_Commands).
 
 To execute commands in batch mode run the **bin/console.sh** (or **bin/console.bat** in MS Windows systems) script passing all the commands separated with semicolon ";". Example:
 
-```java
+```
     > console.bat "connect remote:localhost/demo;select * from profile"
 ```
 
 Or call the console script passing the name of the file in text format containing the list of commands to execute. Commands must be separated with semicolon ";". Example:
 
-```java
+```
     > console.bat commands.txt
 ```
 
