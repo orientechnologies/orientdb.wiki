@@ -495,7 +495,7 @@ Where:
 - **mode** is:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
-- **payload-status** always returns 1.
+- **payload-status** returns 1 if the record has been deleted, otherwise 0. If the record didn't exist 0 is returned.
 ## COUNT
 
 ```java
