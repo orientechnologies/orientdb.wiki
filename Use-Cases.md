@@ -10,4 +10,4 @@ Since OrientDB has both features of Document and Graph models what to use? Look 
 
 # Use cases
 
-- [[Use Case Historical|Manage historical information]]
+- [[Time Series Use case]]
