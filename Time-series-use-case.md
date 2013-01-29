@@ -16,6 +16,17 @@ Now let's create a tree (that is a directed, non cyclic graph) to group the Log 
 
 Where Year, Month, Day and Hour are vertex classes. Each Vertex links the other Vertices of smaller type. The links should be handled using a Map to make easier the writing of queries.
 
+Create the classes:
+
+    create class Year
+    create property Year.month linkmap Month
+    create class Month
+    create property Month.day linkmap Day
+    create class Day
+    create property Day.hour linkmap Hour
+    create class Hour
+
+
 Example to retrieve the vertex relative to the date March 2012, 20th at 10am (2012/03/20 10:00:00):
 
     select month[3].day[20].hour[10].logs from Year where year = "2012"
