@@ -33,20 +33,20 @@ Where:
     - *linkset*, this is a container and needs the parameter *linked-type* or *linked-class*
     - *linkmap*, this is a container and needs the parameter *linked-type* or *linked-class*
     - *byte*
-    - *linked-type*, the contained type in containers (see above). See 3d11e4af2d6dd98c88aa01bf659bdb85. It can be:
-        - *boolean*
-        - *integer*
-        - *short*
-        - *long*
-        - *float*
-        - *double*
-        - *date*
-        - *string*
-        - *binary*
-        - *embedded*
-        - *link*
-        - *byte*
-    - *linked-class*, the contained class in containers (see above).
+- *linked-type*, the contained type in containers (see above). See 3d11e4af2d6dd98c88aa01bf659bdb85. It can be:
+    - *boolean*
+    - *integer*
+    - *short*
+    - *long*
+    - *float*
+    - *double*
+    - *date*
+    - *string*
+    - *binary*
+    - *embedded*
+    - *link*
+    - *byte*
+- *linked-class*, the contained class in containers (see above).
 
 ## Examples
 
