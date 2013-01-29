@@ -4,20 +4,22 @@ So when you've millions of record the best way to scale up linearly is avoid usi
 
 A typical log record has some information about the event and a date. Follows the Log record to use in our example. We're going to use the JSON format to simplify reading:
 
+```json
     {
-      'date' : 12293289328932,
-      'priority' : 'critical',
-      'note' : 'System reboot',
+      "date" : 12293289328932,
+      "priority" : "critical",
+      "note" : "System reboot"
     }
+```
 
 Now let's create a tree (that is a directed, non cyclic graph) to group the Log records based on the granularity we need. Example:
-
+```
     Year -> month (map) -> Month -> day (map) -> Day -> hour  (map) -> Hour
-
+```
 Where Year, Month, Day and Hour are vertex classes. Each Vertex links the other Vertices of smaller type. The links should be handled using a Map to make easier the writing of queries.
 
 Create the classes:
-
+```sql
     create class Year
     create property Year.month linkmap Month
     create class Month
@@ -25,12 +27,12 @@ Create the classes:
     create class Day
     create property Day.hour linkmap Hour
     create class Hour
-
+```
 
 Example to retrieve the vertex relative to the date March 2012, 20th at 10am (2012/03/20 10:00:00):
-
+```sql
     select month[3].day[20].hour[10].logs from Year where year = "2012"
-
+```
 If you need more granularity than the Hour you can go ahead until the Time unit you need:
 
     Hour -> minute (map) -> Minute -> second (map) -> Second
@@ -45,9 +47,9 @@ The "log" property connects the Time Unit to the Log records. So to retrieve all
 
 That could be used as starting point to retrieve only a sub-set of logs that satisfy certain rules. Example:
 
+```sql
     select from ( 
       select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
     ) where priority = 'critical'
-
+```
 Retrieve all the CRITICAL logs of March 2012, 20th at 10am.
-
