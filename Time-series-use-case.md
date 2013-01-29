@@ -21,12 +21,13 @@ Where Year, Month, Day and Hour are vertex classes. Each Vertex links the other 
 Create the classes:
 ```sql
     create class Year
-    create property Year.month linkmap Month
     create class Month
-    create property Month.day linkmap Day
     create class Day
-    create property Day.hour linkmap Hour
     create class Hour
+
+    create property Year.month linkmap Month
+    create property Month.day linkmap Day
+    create property Day.hour linkmap Hour
 ```
 
 Example to retrieve the vertex relative to the date March 2012, 20th at 10am (2012/03/20 10:00:00):
