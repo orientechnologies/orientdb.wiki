@@ -495,10 +495,9 @@ Where:
 - **mode** is:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
-- **payload-status** returns the number of records deleted: 1 if the record has been successfully deleted, otherwise 0.
+- **payload-status** always returns 1.
 ## COUNT
 
-Returns the number of records contained in the requested cluster.
 ```java
     Request:  (cluster-name:string)
     Response: (record-count:long)
