@@ -7,45 +7,46 @@ The **SQL Create Property** command creates a new property in the schema. You ne
 ## Syntax
 
 ```
-CREATE PROPERTY <class>.<property> <type>
+CREATE PROPERTY <class>.<property> <type> [<linked-type>|<linked-class>]
 ```
 
 Where:
+
 - *class* is the class of the schema
 - *property*, is the property created into the *class*
 - *type*, the type of the property. See 3d11e4af2d6dd98c88aa01bf659bdb85. It can be:
-- *boolean*
-- *integer*
-- *short*
-- *long*
-- *float*
-- *double*
-- *date*
-- *string*
-- *binary*
-- *embedded*
-- *embeddedlist*, this is a container and needs the parameter *linked-type* or *linked-class*
-- *embeddedset*, this is a container and needs the parameter *linked-type* or *linked-class*
-- *embeddedmap*, this is a container and needs the parameter *linked-type* or *linked-class*
-- *link*
-- *linklist*, this is a container and needs the parameter *linked-type* or *linked-class*
-- *linkset*, this is a container and needs the parameter *linked-type* or *linked-class*
-- *linkmap*, this is a container and needs the parameter *linked-type* or *linked-class*
-- *byte*
-- *linked-type*, the contained type in containers (see above). See 3d11e4af2d6dd98c88aa01bf659bdb85. It can be:
-- *boolean*
-- *integer*
-- *short*
-- *long*
-- *float*
-- *double*
-- *date*
-- *string*
-- *binary*
-- *embedded*
-- *link*
-- *byte*
-- *linked-class*, the contained class in containers (see above).
+    - *boolean*
+    - *integer*
+    - *short*
+    - *long*
+    - *float*
+    - *double*
+    - *date*
+    - *string*
+    - *binary*
+    - *embedded*
+    - *embeddedlist*, this is a container and needs the parameter *linked-type* or *linked-class*
+    - *embeddedset*, this is a container and needs the parameter *linked-type* or *linked-class*
+    - *embeddedmap*, this is a container and needs the parameter *linked-type* or *linked-class*
+    - *link*
+    - *linklist*, this is a container and needs the parameter *linked-type* or *linked-class*
+    - *linkset*, this is a container and needs the parameter *linked-type* or *linked-class*
+    - *linkmap*, this is a container and needs the parameter *linked-type* or *linked-class*
+    - *byte*
+    - *linked-type*, the contained type in containers (see above). See 3d11e4af2d6dd98c88aa01bf659bdb85. It can be:
+        - *boolean*
+        - *integer*
+        - *short*
+        - *long*
+        - *float*
+        - *double*
+        - *date*
+        - *string*
+        - *binary*
+        - *embedded*
+        - *link*
+        - *byte*
+    - *linked-class*, the contained class in containers (see above).
 
 ## Examples
 
