@@ -52,4 +52,35 @@ That could be used as starting point to retrieve only a sub-set of logs that sat
       select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
     ) where priority = 'critical'
 ```
-Retrieve all the CRITICAL logs of March 2012, 20th at 10am.
+That retrieves all the CRITICAL logs of March 2012, 20th at 10am.
+
+# Aggregate #
+
+Once you built up a Calendar in form of Graph you can use it to store aggregated values and link them to the right Time Unit. Example: store all the winning ticket of Online Games. The record structure in our example is:
+```json
+    {
+      "date" : 12293289328932,
+      "win" : 10.34,
+      "machine" : "AKDJKD7673JJSH",
+    }
+```
+
+You can link this records to the closest Time Unit like the example above, but you could sum all the records in the same Day and put link it to the Day vertex. Example:
+
+Create a new class to store the aggregated daily records:
+```sql
+    create class DailyLog
+```
+Create the new record from an aggregation of the hour:
+```sql
+    insert into DailyLog
+    set win = ( 
+      select sum(win) as win from Hour where date between '2012-03-20 10:00:00' and '2012-03-20 11:00:00'
+    )
+```
+Link it in the Calendar graph assuming the previous command returned #23:45 as the RecordId of the brand new DailyLog record:
+```sql
+    update ( 
+      select flatten( month[3].day[20] ) from Year where year = "2012"
+    ) add logs = #23:45
+```
