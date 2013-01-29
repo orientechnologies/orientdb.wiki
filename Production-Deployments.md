@@ -51,7 +51,7 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 The [ForgeRock](http://www.forgerock.com) open platform strategy sets the standard for a secure and integrated platform that lets you leverage your IT infrastructure to reach the next level.<br/>OrientDB is the default DBMS bundled with the distribution.
 
 ### [PicApport](http://www.picapport.de)
-<a href="http://www.picapport.de/index.php"><img src="http://www.picapport.de/images/deko_logo_impress.jpg" width="75" /></a>
+<a href="http://www.picapport.de/index.php"><img src="http://www.picapport.de/images/deko_logo_impress.jpg" width="250" /></a>
 PicApport is an easy-to-use, free of charge, photo server for your home network. Watch your photos on any device connected to your network, without having to transfer them first to an external ISP.
 
 ## Your Company
