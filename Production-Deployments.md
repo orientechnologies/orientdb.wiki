@@ -52,7 +52,7 @@ The [ForgeRock](http://www.forgerock.com) open platform strategy sets the standa
 
 ### [PicApport](http://www.picapport.de)
 <a href="http://www.picapport.de/index.php"><img src="http://www.picapport.de/images/deko_logo_impress.jpg" width="250" /></a>
-PicApport is an easy-to-use, free of charge, photo server for your home network. Watch your photos on any device connected to your network, without having to transfer them first to an external ISP.
+PicApport is an easy-to-use, free of charge, photo server for your home network. Watch your photos on any device connected to your network, without having to transfer them first to an external ISP. PicApport uses the OrientDB's Document API to store Meta-Data and Thumbnail-Images.
 
 ## Your Company
 
