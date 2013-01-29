@@ -5,7 +5,7 @@
 OrientDB supports several types natively. Below the complete table
 
 <table>
-  <tr><th>Type</th><th>Description</th><th>Java type</th><td>**Size in storage (in bytes)**</td><th>Minimum</th><th>Maximum</th><td>**Auto-conversion from/to**</td><th>JSON format</th><th>Binary descriptor</th></tr>
+  <tr><th>Type</th><th>Description</th><th>Java type</th><th>Size in storage (in bytes)</th><th>Minimum</th><th>Maximum</th><th>Auto-conversion from/to</th><th>JSON format</th><th>Binary descriptor</th></tr>
   <tr><td>String</td><td>Any string as alphanumeric sequence of chars</td><td>java.lang.String</td><td>variable 0-100,000</td><td>-</td><td>-</td><td>-</td><td>Test</td><td>Surrounded with double quotes. Example "Jay"</td></tr>
   <tr><td>Byte</td><td>Single byte. Useful to store small integers with range -128 to +127</td><td>java.lang.Byte or byte</td><td>variable 0-4</td><td>-128</td><td>+127</td><td>Any Number, String</td><td>0</td><td>Value ends with 'b'. Example: 23b</td></tr>
   <tr><td>Short</td><td>Small integers with range -32,768 to 32,767</td><td>java.lang.Short or short</td><td>variable 0-6 (it's transformed in String)</td><td>-32,768</td><td>32,767</td><td>Any Number, String</td><td>10000</td><td>Value ends with 's'. Example: 23s</td></tr>
