@@ -44,8 +44,9 @@ Now connect the record to the right Calendar vertex. If the usual way to retriev
 
 The "log" property connects the Time Unit to the Log records. So to retrieve all the log of March 2012, 20th at 10am:
 
+```sql
     select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
-
+```
 That could be used as starting point to retrieve only a sub-set of logs that satisfy certain rules. Example:
 
 ```sql
@@ -55,9 +56,38 @@ That could be used as starting point to retrieve only a sub-set of logs that sat
 ```
 That retrieves all the CRITICAL logs of March 2012, 20th at 10am.
 
+# Join multiple hours #
+
+If you need multiple hours/days/months as result set you can use the UNION function to create a unique result set:
+```sql
+    select flatten( records ) from (
+      select union( month[3].day[20].hour[10].logs, month[3].day[20].hour[11].logs ) as records
+      from Year where year = "2012"
+    )
+```
+In this example we create a union between the 10th and 11th hours. But what about extracting all the hours of a day without writing a huge query? The shortest way is using the Traverse. Below the Traverse to get all the hours of one day:
+
+```sql
+    traverse hour from (
+      select flatten( month[3].day[20] ) from Year where year = "2012"
+    )
+```
+
+So putting all together this query will extract all the logs of all the hours in a day:
+
+```sql
+    select flatten( logs ) from (
+      select union( logs ) as logs from (
+        traverse hour from (
+         select flatten( month[3].day[20] ) from Year where year = "2012"
+        )
+      )
+    )
+```
+
 # Aggregate #
 
-Once you built up a Calendar in form of Graph you can use it to store aggregated values and link them to the right Time Unit. Example: store all the winning ticket of Online Games. The record structure in our example is:
+Once you built up a Calendar in form of a Graph you can use it to store aggregated values and link them to the right Time Unit. Example: store all the winning ticket of Online Games. The record structure in our example is:
 ```json
     {
       "date" : 12293289328932,
