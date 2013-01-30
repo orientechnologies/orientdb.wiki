@@ -56,3 +56,8 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 Accessing orientDB using Slick
 <br/>
 <br/>
+
+<a href="https://github.com/eiswind/jackrabbit-orient"><img width="100" align="left" src="http://jackrabbit.apache.org/style/jlogo.gif" /></a>
+Jackrabbit module to use OrientDB as backend.
+<br/>
+<br/>
