@@ -346,6 +346,7 @@ HTTP response: `10`
 Executes a batch of operations in a single call. This is useful to reduce network latency issuing multiple commands as multiple requests. Batch command supports transactions as well.
 
 Syntax: `http://<server>:[<port>]/batch/<database>`
+
 content: { "transaction" : <true|false>, "operations" : [ { "type" : "<type>" }* ] }
 
 Where:
