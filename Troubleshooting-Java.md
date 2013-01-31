@@ -23,6 +23,25 @@ If you want to leave the MVCC and write code concurrency proof:
     }
 ```
 
+The same in transactions:
+```java
+    for( int retry = 0; retry < maxRetries; ++retry ) {
+      db.begin();
+      try{
+        // APPLY CHANGES
+        document.field( name, "Luca" );
+        document.save();
+
+        db.commit();
+        break;
+      } catch( OTransactionException e ) {
+        // RELOAD IT TO GET LAST VERSION
+        document.reload();
+      }
+    }
+```
+
+
 Where <code>maxRetries</code> is the maximum number of attempt of reloading.
 
 ## Run in OSGi context
