@@ -340,6 +340,43 @@ HTTP POST request: `http://localhost:2480/command/demo/sql/update Profile set on
 
 HTTP response: `10`
 
+## Batch ##
+### POST - Batch ###
+
+Executes a batch of operations in a single call. This is useful to reduce network latency issuing multiple commands as multiple requests. Batch command supports transactions as well.
+
+Syntax: `http://<server>:[<port>]/batch/<database>`
+content: { "transaction" : <true|false>, "operations" : [ { "type" : "<type>" }* ] }
+
+Where:
+*type* can be:
+- 'c' for create
+- 'u' for update
+- 'd' for delete. The '@rid' field only is needed.
+
+### Example ###
+```json
+    { "transaction" : true, 
+       "operations" : [ 
+            { "type" : "u",
+              "record" : {
+                "@rid" : "#14:122",
+                "name" : "Luca",
+                "vehicle" : "Car"
+              } 
+            }, { "type" : "d",
+              "record" : {
+                "@rid" : "#14:100"
+              }
+            }, { "type" : "c",
+              "record" : {
+                "@class" : "City",
+                "name" : "Venice"
+              }
+            }
+         ] 
+     }
+```
 
 ## Function ##
 
