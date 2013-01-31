@@ -28,15 +28,21 @@ The same in transactions:
     for( int retry = 0; retry < maxRetries; ++retry ) {
       db.begin();
       try{
-        // APPLY CHANGES
-        document.field( name, "Luca" );
-        document.save();
+        // CREATE A NEW ITEM
+        ODocument invoiceItem = new ODocument("InvoiceItem");
+        invoiceItem.field( price, 213231 );
+        invoiceItem.save();
+
+        // ADD IT TO THE INVOICE
+        Collection<ODocument> items = invoice.field( items );
+        items.add( invoiceItem );
+        invoice.save();
 
         db.commit();
         break;
       } catch( OTransactionException e ) {
         // RELOAD IT TO GET LAST VERSION
-        document.reload();
+        invoice.reload();
       }
     }
 ```
