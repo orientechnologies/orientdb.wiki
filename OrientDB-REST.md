@@ -347,7 +347,9 @@ Executes a batch of operations in a single call. This is useful to reduce networ
 
 Syntax: `http://<server>:[<port>]/batch/<database>`
 
-content: { "transaction" : <true|false>, "operations" : [ { "type" : "<type>" }* ] }
+Content: { "transaction" : <true|false>, "operations" : [ { "type" : "<type>" }* ] }
+
+Returns: Number of operation executed.
 
 Where:
 *type* can be:
