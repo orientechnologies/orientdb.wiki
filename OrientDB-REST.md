@@ -349,7 +349,7 @@ Syntax: `http://<server>:[<port>]/batch/<database>`
 
 Content: { "transaction" : <true|false>, "operations" : [ { "type" : "<type>" }* ] }
 
-Returns: Number of operation executed.
+Returns: Number of operations executed.
 
 Where:
 *type* can be:
