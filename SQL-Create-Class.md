@@ -11,7 +11,7 @@ The **SQL Create Class** command creates a new class in the schema. *NOTE: If a 
 ```
 
 Where:
-- *class* is the class to create
+- *class* is the class name to create. The first character must be alphabetic and others can be any alphanumeric characters plus underscore _ and dash -.
 - *super-class*, optional, is the super-class to extend
 - *clusterId* can be a list separated by comma (,)
 
