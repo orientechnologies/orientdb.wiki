@@ -24,12 +24,18 @@ Or you can build a snapshot by executing the following [Git](http://git-scm.com/
 
 Rexster is distributed as a zip file (also the building process creates a zip file) hence the installation consist of unzipping the archive in a directory of your choice. In the following sections, this directory is referred to as _$REXSTER_HOME_.
 
-After unzipping the archive, you should copy *orient-client.jar* and *orient-enterprise.jar* in _$REXSTER_HOME/ext_.  Make sure you use the same version of OrientDb as those used by Rexster.  For example Rexster 2.2.0 uses OrientDB 1.2.0.
+After unzipping the archive, you should copy *orient-client.jar* and *orient-enterprise.jar* in _$REXSTER_HOME/ext_.  Make sure you use the same version of OrientDB as those used by Rexster.  For example Rexster 2.2.0 uses OrientDB 1.2.0.
 
-You can find more details about Rexster installation at the [Getting Started page](Getting-Started.md).
+You can find more details about Rexster installation at the [Getting Started page](https://github.com/tinkerpop/rexster/wiki/Getting-Started).
 
 
 ## Configuration
+
+Refer to Rexster's [Configuration page](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration) and [graph-specific configuration page](https://github.com/tinkerpop/rexster/wiki/Specific-Graph-Configurations) for the latest details.
+
+**NOTE**: Rexster does **NOT** officially support remote connections to OrientDB and does not appear to be working in Rexster 2.2.0.
+
+### Synopsis
 
 The Rexster configuration file *rexster.xml* is used to configure parameters such as: TCP ports used by Rexster server modules to listen for incoming connections; character set supported by the Rexster REST requests and responses; connection parameters of graph instances.
 
@@ -55,19 +61,17 @@ In order to configure Rexster to connect to your OrientDB graph, locate the *rex
 ```
 In the configuration file, there could be a sample `graph` element for an OrientDB instance (`<graph-name>orientdbsample<graph-name>`): you might edit it according to your needs.
 
-The `<graph-name>` element must be unique within the list of configured graphs and reports the name used to identify your graph.<br/>
-The `<graph-enabled>` element states whether the graph should be loaded and managed by Rexster. Setting its contents to `false` will prevent that graph from loading to Rexster; setting explicitly to `true` the graph will be loaded.<br/>
+The `<graph-name>` element must be unique within the list of configured graphs and reports the name used to identify your graph.
+The `<graph-enabled>` element states whether the graph should be loaded and managed by Rexster. Setting its contents to `false` will prevent that graph from loading to Rexster; setting explicitly to `true` the graph will be loaded.
 The `<graph-type>` element reports the type of graph by using an identifier (`orientgraph` for an OrientDB Graph instance) or the full name of the class that implements the [GraphConfiguration interface](https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/config/GraphConfiguration.java)
 ([com.tinkerpop.rexster.config.OrientGraphConfiguration](https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/config/OrientGraphConfiguration.java) for an OrientDB Graph).
 
 The `<graph-file>` element reports the URL to the OrientDB database Rexster is expected to connect to:
 - `local:*path-to-db*`, if the graph can be accessed over the file system (e.g. `local:/tmp/graph/db`)
-- `remote:*url-to-db*`, if the graph can be accessed over the network and/or if you want to enable multiple accesses to the graph (e.g. `remote:db-host/db`)
+- `remote:*url-to-db*`, if the graph can be accessed over the network and/or if you want to enable multiple accesses to the graph (e.g. `remote:db-host/db`) **NOT OFFICIALLY SUPPORTED, NOT WORKING IN 2.2.0**
 - `memory:*db-name*`, if the graph resides in memory only. Updates to this kind of graph are never persistent and when the OrientDB server ends the graph is lost
  
 The `<username>` and `<password>` elements reports the credentials to access the graph (e.g. `admin` `admin`).
-
-You can find more details about Rexster configuration at the [Rexster Configuration page](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration).
 
 
 ## Run
