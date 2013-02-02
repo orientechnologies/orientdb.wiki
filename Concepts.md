@@ -1,5 +1,32 @@
-# x
-# Storage #
+# Concepts
+
+- [Storage](#Storage)
+- [Cluster](#Cluster)
+  - [Local Physical Cluster](#Local_Physical_Cluster)
+  - [In-Memory cluster](#In-Memory_cluster)
+- [Data Segment](#Data_Segment)
+- [Record](#Record)
+  - [Record types](#Record_types)
+      - [Document](#Document)
+      - [Flat](#Flat)
+  - [RecordID](#RecordID)
+  - [Record version](#Record_version)
+- [Class](#Class)
+  - [Abstract Class](#Abstract_Class)
+  - [When to use class or cluster in queries?](#When_to_use_class_or_cluster_in_queries)
+- [Relationships](#Relationships)
+  - [Referenced relationships](#Referenced_relationships)
+      - [1-1 and N-1 referenced relationships](#1-1_and_N-1_referenced_relationships)
+      - [1-N and N-M referenced relationships](#1-N_and_N-M_referenced_relationships)
+  - [Embedded relationships](#Embedded_relationships)
+      - [1-1 and N-1 embedded relationships](#1-1_and_N-1_embedded_relationships)
+      - [1-N and N-M embedded relationships](#1-N_and_N-M_embedded_relationships)
+  - [Inverse_relationships](#Inverse_relationships)
+- [Database](#Database)
+  - [Database_URL](#Database_URL)
+  - [Database_usage](#Database_usage)
+
+# <a name="wiki-Storage">Storage</a>
 
 It's the real physical database. It can be:
 - **local**, where the access is made in the same process
@@ -10,7 +37,7 @@ A Storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_
 
 ![](http://www.orientdb.org/images/orientdb-storage.png)
 
-# Cluster #
+# <a name="wiki-Cluster">Cluster</a>
 
 OrientDB uses **clusters** to store links to the data. A cluster is a very generic way to group records and it is a concept that does not exists in the Relational world. You can use a cluster to group all the record of a certain type, or by a specific value. Example:
 - Use the cluster "Person" to group all the records of type "Person". This approach is similar to the RDBMS where each table is a cluster.
@@ -24,7 +51,7 @@ A cluster can be local (physical) or in-memory.
 
 **Note: Logical Clusters are not supported anymore since 1.0.**
 
-## Local Physical Cluster ##
+## <a name="wiki-Local_Physical_Cluster">Local Physical Cluster</a>
 
 The cluster is mapped 1-by-2 to files in the underlying File System. The local physical cluster uses two or more files: One or more files with extension "ocl" (OrientDB Cluster) and only one file with extension "och" (OrientDB Cluster Holes).
 
@@ -38,11 +65,11 @@ The second file is the "Hole" file that stores the holes in the cluster that wer
 
 NOTE : You can move real files in your file system only by using the OrientDB APIs.
 
-## In-Memory cluster ##
+## <a name="wiki-In-Memory_cluster">In-Memory cluster</a>
 
 The information stored in this kind of cluster is volatile and is never stored on disk. Use this cluster only to work with temporary data. If you need an In-Memory database, create it as an In-memory Database. In-memory databases have only In-memory clusters.
 
-# Data Segment #
+# <a name="wiki-Data_Segment">Data Segment</a>
 
 OrientDB uses **data segments** to store the record content. The data segment behaves similar to the physical cluster files: it uses two or more files. One or multiple files with the extension "oda" (OrientDB DAta) and only one file with the extension "odh" (OrientDB Data Holes).
 
@@ -58,44 +85,44 @@ Interaction between components: load record use case:
 
 ![](http://www.orientdb.org/images/orientdb-loadrecord.png)
 
-# Record
+# <a name="wiki-Record">Record</a>
 
 A record is the smallest unit that can be loaded from - and stored into the database.
 
-## Record types ##
+## <a name="wiki-Record_types">Record types</a>
 
 There are several types of records.
 
-### Document ###
+### <a name="wiki-Document">Document</a>
 
 It's the most flexible record available in OrientDB. It's softly typed.  Types are the schema classes with the defined constraints, but can be  used also in schema-less mode. It handles fields in a flexible way. A  document can be easily imported and exported in JSON format. Example of a Document in JSON format:
 
 ```json
-    {
-      "name": "Jay",
-      "surname": "Miner",
-      "job": "Developer",
-      "creations": [
-        { "name": "Amiga 1000",
-          "company": "Commodore Inc."
-        },
-        { "name": "Amiga 500",
-          "company": "Commodore Inc."
-        }
-      ]
+{
+  "name": "Jay",
+  "surname": "Miner",
+  "job": "Developer",
+  "creations": [
+    { "name": "Amiga 1000",
+      "company": "Commodore Inc."
+    },
+    { "name": "Amiga 500",
+      "company": "Commodore Inc."
     }
+  ]
+}
 ```
 OrientDB Documents support complex [relationships](#Relationships). From a programmer's perspective this can be seen as a sort of persistent Map<String,Object>.
 
-### Flat ###
+### <a name="wiki-Flat">Flat</a>
 
 Records are strings. No fields are supported, no indexing, no schema.
-<a name="recordID"/>
-## RecordID ##
+
+## <a name="wiki-RecordID">RecordID</a>
 
 In OrientDB, each record has a unique ID. The RecordID (or RID) is composed in this way:
 ```
-    #[<cluster>:<position>]
+#[<cluster>:<position>]
 ```
 
 Where:
@@ -108,11 +135,11 @@ The record never looses its identity unless is deleted. Once deleted its identit
 
 You can access a record directly by its RecordID. For this reason you don't need to create a field as a primary key like in a Relational DBMS.
 
-## Record version ##
+## <a name="wiki-Record_version">Record version</a>
 
 Each record maintains its own version number that is incremented at every update. When a record is created, the version is zero. In optimistic transactions the version is checked in order to avoid conflicts at commit time.
 
-# Class #
+# <a name="wiki-Class">Class</a>
 
 A Class is a concept taken from the [Object Oriented paradigm](http://en.wikipedia.org/wiki/Object-oriented_programming). In OrientDB defines a type of record. It's the closest concept to a Relational DBMS Table. Class can be schema-less, schema-full or mixed.
 
@@ -122,43 +149,45 @@ Each class has its [clusters](#Cluster). A class must have at least one cluster 
 
 When you create a new class by default a new [physical cluster](#Physical_Cluster) is created with the same name of the class in lowercase.
 
-## Abstract Class ##
+## <a name="wiki-Abstract_Class">Abstract Class</a>
 
 If you know Object Orientation you already know what is an abstract class. For all the rest:
 - http://en.wikipedia.org/wiki/Abstract_type
 - http://docs.oracle.com/javase/tutorial/java/IandI/abstract.html
 In few words is a class can't have instances and it's used, usually, as base class to extend by concrete classes.
 
-To create a new abstract class look at [Abstract classes are useful to support Object Orientation at 100% without spamming the database with always empty auto-created clusters.
+To create a new abstract class look at [[SQL Create Class|SQL-Create-Class#wiki-Abstract_class]].
+
+Abstract classes are useful to support Object Orientation at 100% without spamming the database with always empty auto-created clusters.
 _NOTE: available since 1.2.0_
 
-## When to use class or cluster in queries?
+## <a name="wiki-When_to_use_class_or_cluster_in_queries">When to use class or cluster in queries?</a>
 
 Look at this example: you create the class "Invoice" and the 2 clusters "invoice2011" and "invoice2012". This allow to query all the invoices by using the class as target in SQL select:
-```java
-    SELECT FROM Invoice
+```
+SELECT FROM Invoice
 ```
 If you want to filter per year 2012 and you've create a "year" field in Invoice class do:
-```java
-    SELECT FROM Invoice where year = 2012
+```
+SELECT FROM Invoice where year = 2012
 ```
 But splitting the Class Invoice in multiple clusters and inserting the invoice in the right cluster, one per year, allows you to reach the same goal using:
-```java
-    SELECT FROM cluster:invoice2012
+```
+SELECT FROM cluster:invoice2012
 ```
 This is much faster because OrientDB doesn't need to browse all the cluster but only the right one-
 
 The combination Class/Cluster is very powerful and allows to resolve many use cases.
 
-# Relationships #
+# <a name="wiki-Relationships">Relationships</a>
 
 OrientDB supports two kind of relationships: *referenced* and *embedded*. OrientDB can manage relationships in a schema-full or in schema-less scenario.
 
-## Referenced relationships ##
+## <a name="wiki-Referenced_relationships">Referenced relationships</a>
 
 Relationships in OrientDB are managed natively without computing costly JOINs as in the Relational DBMSs. In fact OrientDB stores the direct link(s) to the target objects of the relationship. This boost up the load of entire graph of connected objects like in Graph and Object DBMSs.
 Example:
-```java
+```
                       customer
       Record A     ------------->    Record B
     CLASS=Invoice                 CLASS=Customer
@@ -167,11 +196,11 @@ Example:
   
 <b>Record A</b> will contain the *reference* to **Record B** in the property called "customer". Note that both records are reachable by other records since they have a [RecordID](#RecordID).
 
-### 1-1 and N-1 referenced relationships ###
+### <a name="wiki-1-1_and_N-1_referenced_relationships">1-1 and N-1 referenced relationships</a>
 
 This kind of relationships are expressed using the **LINK** type.
 
-### 1-N and N-M referenced relationships ###
+### <a name="wiki-1-N_and_N-M_referenced_relationships">1-N and N-M referenced relationships</a>
 
 This kind of relationships are expressed using the collection of links such as:
 
@@ -179,10 +208,10 @@ This kind of relationships are expressed using the collection of links such as:
 - **LINKSET**, as an unordered set of links. It doesn't accepts duplicates
 - **LINKMAP**, as an ordered map of links with key a **String**. It doesn't accepts duplicated keys
 
-## Embedded relationships ##
+## <a name="wiki-Embedded_relationships">Embedded relationships</a>
 
 Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). It can be represented like the [UML Composition relationship](http://en.wikipedia.org/wiki/Class_diagram#Composition). The embedded record will not have an own [RecordID](#RecordID), since it can't be directly referenced by other records. It's only accessible through the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
-```java
+```
                       address
       Record A     <>---------->   Record B
     CLASS=Account               CLASS=Address
@@ -191,15 +220,15 @@ Embedded records, instead, are contained inside the record that embeds them. It'
 <b>Record A</b> will contain the entire **Record B** in the property called "address". **Record B** can be reached only by traversing the container record.
 
 Example:
-```java
-    SELECT FROM account WHERE address.city = 'Rome'
+```
+SELECT FROM account WHERE address.city = 'Rome'
 ```
 
-### 1-1 and N-1 embedded relationships ###
+### <a name="wiki-1-1_and_N-1_embedded_relationships">1-1 and N-1 embedded relationships</a>
 
 This kind of relationships are expressed using the **EMBEDDED** type.
 
-### 1-N and N-M embedded relationships ###
+### <a name="wiki-1-N_and_N-M_embedded_relationships">1-N and N-M embedded relationships</a>
 
 This kind of relationships are expressed using the collection of links such as:
 
@@ -207,30 +236,32 @@ This kind of relationships are expressed using the collection of links such as:
 - <b>EMBEDDEDSET</b>, as an unordered set of records. It doesn't accepts duplicates
 - <b>EMBEDDEDMAP</b>, as an ordered map of records as value with key a **String**. It doesn't accepts duplicated keys
 
-## Inverse relationships ##
+## <a name="wiki-Inverse_relationships">Inverse relationships</a>
 
-Until support for Inverse Relationships is implemented natively, the application developer is responsible for maintinaing their integrity. (See issue [For this reason when a relationship is changed, the developer needs to update the referenced object by hand, removing the back relationship to the original.
+Until support for Inverse Relationships is implemented natively, the application developer is responsible for maintinaing their integrity (see issue http://code.google.com/p/orient/issues/detail?id=7).
 
-# Database #
+For this reason when a relationship is changed, the developer needs to update the referenced object by hand, removing the back relationship to the original.
 
-A database is an interface to access to the real [#Storage Storage](http://code.google.com/p/orient/issues/detail?id=7]).). The database knows all the high-level concepts such as Query, Schema, Metadata, Indexes, etc. OrientDB provides multiple database types. Take a look to the [[Database types|Java-API#database_types]] to know more about it.
+# <a name="wiki-Database">Database</a>
+
+A database is an interface to access to the real [Storage](#Storage). The database knows all the high-level concepts such as Query, Schema, Metadata, Indexes, etc. OrientDB provides multiple database types. Take a look to the [[Database types|Java-API#wiki-Database_types]] to know more about it.
 
 Each server or JVM can handle multiple database instance, but the database name must be UNIQUE. So you can't manage at the same time 2 databases named "customer" in 2 different paths. To handle this case use the $ (dollar) as separator instead of / (slash). OrientDB will bind the entire name, so it will be unique, but at the file system level it will convert $ with / allowing multiple databases with the same name in different paths. Example:
-```java
-    test$customers -> test/customers
-    production$customers = production/customers
+```
+test$customers -> test/customers
+production$customers = production/customers
 ```
 The database must be opened as:
-```java
-    test = new ODatabaseDocumentTx("remote:localhost/test$customers");
-    production =  ODatabaseDocumentTx("remote:localhost/production$customers");
 ```
-## Database URL ##
+test = new ODatabaseDocumentTx("remote:localhost/test$customers");
+production = new ODatabaseDocumentTx("remote:localhost/production$customers");
+```
+
+## <a name="wiki-Database_URL">Database URL</a>
 
 OrientDB has its own [URL](http://en.wikipedia.org/wiki/Uniform_Resource_Locator) format:
-
-```xml
-    <engine>:<db-name>
+```
+<engine>:<db-name>
 ```
 
 Where:
@@ -244,7 +275,7 @@ Where:
   <tr><td>memory</td><td>Open a database completely in memory</td><td>memory:petshop</td></tr>
 </table>
 
-## Database usage ##
+## <a name="wiki-Database_usage">Database usage</a>
 
 The database must always be closed once you've finished working with it.
 
