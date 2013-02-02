@@ -2,32 +2,81 @@
 
 Current protocol version for 1.4.0-SNAPSHOT: **13**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
-<wiki:toc max_depth="3" />
+- [Introduction](#Introduction)
+  - [Connection](#Connection)
+  - [Getting started](#Getting_started)
+  - [Session-Id](#Session-Id)
+- [Enable debug messages on protocol](#Enable_debug_messages_on_protocol)
+- [Exchange](#Exchange)
+- [Network message format](#Network_message_format)
+- [Supported types](#Supported_types)
+- [Record format](#Record_format)
+- [Request](#Request)
+  - [Operation types](#Operation_types)
+- [Response](#Response)
+  - [Statuses](#Statuses)
+  - [Errors](#Errors)
+- [Operations](#Operations)
+  - [SHUTDOWN](#SHUTDOWN)
+  - [CONNECT](#CONNECT)
+  - [DB_OPEN](#DB_OPEN)
+  - [DB_CREATE](#DB_CREATE)
+  - [DB_CLOSE](#DB_CLOSE)
+  - [DB_EXIST](#DB_EXIST)
+  - [DB_RELOAD](#DB_RELOAD)
+  - [DB_DELETE](#DB_DELETE)
+  - [DB_SIZE](#DB_SIZE)
+  - [DB_COUNTRECORDS](#DB_COUNTRECORDS)
+  - [DATACLUSTER_ADD](#DATACLUSTER_ADD)
+  - [DATACLUSTER_REMOVE](#DATACLUSTER_REMOVE)
+  - [DATACLUSTER_COUNT](#DATACLUSTER_COUNT)
+      - [Example](#DATACLUSTER_COUNT-Example)
+  - [DATACLUSTER_DATARANGE](#DATACLUSTER_DATARANGE)
+      - [Example](#DATACLUSTER_DATARANGE-Example)
+  - [DATASEGMENT_ADD](#DATASEGMENT_ADD)
+  - [DATASEGMENT_REMOVE](#DATASEGMENT_REMOVE)
+  - [RECORD_LOAD](#RECORD_LOAD)
+  - [RECORD_CREATE](#RECORD_CREATE)
+  - [RECORD_UPDATE](#RECORD_UPDATE)
+  - [RECORD_DELETE](#RECORD_DELETE)
+  - [COUNT](#COUNT)
+  - [COMMAND](#COMMAND)
+    - [SQL command payload](#SQL_command_payload)
+    - [SQL Script command payload](#SQL_Script_command_payload)
+  - [TX_COMMIT](#TX_COMMIT)
+- [Special use of LINKSET types](#Special_use_of_LINKSET_types)
+  - [Tree node binary structure](#Tree_node_binary_structure)
+- [History](#History)
+  - [Version 13](#Version_13)
+  - [Version 12](#Version_12)
+  - [Version 11](#Version_11)
+- [Compatibility](#Compatibility)
 
-# Introduction
+# <a name="wiki-Introduction">Introduction</a>
 
 The OrientDB binary protocol is the fastest way to interface a client application to an OrientDB Server instance. The aim of this page is to provide a starting point from which to build a language binding, maintaining high-performance.
 
 If you'd like to develop a new binding, please take a look to the available ones before starting a new project from scratch
 - **[C Language binding](https://github.com/tglman/orientdb-c)** compatible with C++ and other languages that support C calls,
 - **[OrientDB-PHP](https://github.com/AntonTerekhov/OrientDB-PHP)** binary protocol,
-- Ruby, publicly available soon
+- **[node-orientdb](https://github.com/gabipetrovay/node-orientdb)** binary protocol,
+- Ruby, publicly available soon.
 
-Also, check the available [REST implementations](OrientDB_REST).
+Also, check the available [[REST implementations|OrientDB_REST]].
 
 Before starting, please note that:
-- **[[Record|Concepts#record]]** is an abstraction of **[[Document|Concepts#document]]**. However, keep in mind that in OrientDB you can handle structures at a lower level than Documents. These include positional records, raw strings, raw bytes, etc. Look at [[Record|Concepts#record_types]] for more information.
+- **[[Record|Concepts#wiki-Record]]** is an abstraction of **[[Document|Concepts#wiki-Document]]**. However, keep in mind that in OrientDB you can handle structures at a lower level than Documents. These include positional records, raw strings, raw bytes, etc. Look at [[Record|Concepts#wiki-Record_types]] for more information.
 
 For more in-depth information please look at the Java classes:
-- Client side: [OStorageRemote.java](http://code.google.com/p/orient/source/browse/trunk/client/src/main/java/com/orientechnologies/orient/client/remote/OStorageRemote.java)
-- Server side: [ONetworkProtocolBinary.java](http://code.google.com/p/orient/source/browse/trunk/server/src/main/java/com/orientechnologies/orient/server/network/protocol/binary/ONetworkProtocolBinary.java)
-- Protocol constants: [OChannelBinaryProtocol.java](http://code.google.com/p/orient/source/browse/trunk/enterprise/src/main/java/com/orientechnologies/orient/enterprise/channel/binary/OChannelBinaryProtocol.java)
+- Client side: [OStorageRemote.java](https://github.com/nuvolabase/orientdb/tree/master/client/src/main/java/com/orientechnologies/orient/client/remote/OStorageRemote.java)
+- Server side: [ONetworkProtocolBinary.java](https://github.com/nuvolabase/orientdb/tree/master/server/src/main/java/com/orientechnologies/orient/server/network/protocol/binary/ONetworkProtocolBinary.java)
+- Protocol constants: [OChannelBinaryProtocol.java](https://github.com/nuvolabase/orientdb/tree/master/enterprise/src/main/java/com/orientechnologies/orient/enterprise/channel/binary/OChannelBinaryProtocol.java)
 
-## Connection
+## <a name="wiki-Connection">Connection</a>
 
 *(Since 0.9.24-SNAPSHOT Nov 25th 2010)* Once connected, the server sends a short number (2 byte) containing the binary protocol number. The client should check that it supports that version of the protocol. Every time the protocol changes the version is incremented.
 
-## Getting started
+## <a name="wiki-Getting_started">Getting started</a>
 
 After the connection has been established, a client can [Connect](#CONNECT) to the server or request the opening of a database [Database Open](#DB_OPEN). Currently, only TCP/IP raw sockets are supported. For this operation use socket APIs appropriate to the language you're using. After the [Connect](#CONNECT) and [Database Open](#DB_OPEN) all the client's requests are sent to the server until the client closes the socket. When the socket is closed, OrientDB Server instance frees resources the used for the connection.
 
@@ -36,18 +85,20 @@ The first operation following the socket-level connection must be one of:
 - [Database Open](#DB_OPEN) to open an existing database
 
 In both cases a [Session-Id](#Session-Id) is sent back to the client. The server assigns a unique Session-Id to the client. This value must be used for all further operations against the server. 
-## Session-Id
+
+## <a name="wiki-Session-Id">Session-Id</a>
 
 All the operations that follow the open/connect must contain, as the first parameter, the client **Session-Id** (as Integer, 4 bytes) and it will be sent back on completion of the request just after the result field.
 
 *NOTE: In order to create a new server-side connection, the client must send a negative number into the open/connect calls.*
 
 This **Session-Id** can be used into the client to keep track of the requests if it handles multiple session bound to the same connection. In this way the client can implement a sharing policy to save resources. This requires that the client implementation handle the response returned and dispatch it to the correct caller thread.
-# Enable debug messages on protocol
+
+# <a name="wiki-Enable_debug_messages_on_protocol">Enable debug messages on protocol</a>
 
 To make the development of a new client easier it's strongly suggested to activate debug mode on the binary channel. To activate this, edit the file orientdb-server-config.xml and configure the new parameter "network.binary.debug" on the "binary" or "distributed" listener. E.g.:
 
-```java
+```
       ...
       <listener protocol="distributed" port-range="2424-2430"
                 ip-address="127.0.0.1">
@@ -61,10 +112,10 @@ To make the development of a new client easier it's strongly suggested to activa
 In the log file (or the console if you have configured the orientdb-server-log.properties file)
 all the packets received will be printed.
 
-# Exchange
+# <a name="wiki-Exchange">Exchange</a>
 
 This is the typical exchange of messages between client and server sides:
-```java
+```
     +------+                    +------+
     |Client|                    |Server|
     +------+                    +------+
@@ -85,12 +136,12 @@ This is the typical exchange of messages between client and server sides:
        | TCP/IP Socket close       |
        +-------------------------->|
 ```
-# Network message format
+# <a name="wiki-Network_message_format">Network message format</a>
 
 In explaining the network messages these conventions will be used:
 - fields are bracketed by parenthesis and contain the name and the type separated by ':'. E.g. <code>(length:int)</code>
 
-# Supported types
+# <a name="wiki-Supported_types">Supported types</a>
 
 The network protocol supports different types of information:
 <table>
@@ -108,66 +159,69 @@ The network protocol supports different types of information:
  </tbody>
 </table>
 
-
-# Record format
-
+# <a name="wiki-Record_format">Record format</a>
 
 Documents are exchanged with the server component in a proprietary format (as a string) derived from JSON, but more compact. The string retrieved from the storage could be filled with spaces. This is due to the oversize feature if it is set. Just ignore the tailing spaces.
 
-To know more about types look at [http://code.google.com/p/orient/wiki/Types Supported types].
+To know more about types look at [[Supported types|Types]].
 
 These are the rules:
 - Any string content must escape some characters:
-- <code>" -&gt; \"</code>
-- <code>\ -&gt; \\</code>
+  - <code>" -&gt; \"</code>
+  - <code>\ -&gt; \\</code>
 - The **class**, if present, is at the begin and must end with <code>@</code>. E.g. <code>Customer@</code>
 - Each **Field** must be present with its name and value separated by <code>:</code>. E.g.<code>name:"Barack"</code>
 - **Fields** must be separated by <code>,</code>. E.g. <code>name:"Barack",surname:"Obama"</code>
 - All **Strings** must be enclosed by <code>"</code> character. E.g. <code>city:"Rome"</code>
 - All **Binary** content (like byte[must be encoded in Base64 and enclosed by underscore <code>_</code> character. E.g. <code>buffer:_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGx_</code>. Since v1.0rc7
 - *Numbers* (integer, long, short, byte, floats, double) are formatted as strings as ouput by the Java toString() method. No thousands separator must be used. The decimal separator is always <code>.</code> Starting from version 0.9.25, if the type is not integer, a suffix is used to distinguish the right type when unmarshalled: b=byte, s=short, l=long, f=float, d=double, c=BigDecimal (since 1.0rc8). E.g. <code>salary:120.3f</code> or <code>code:124b</code>.
-- Output of [http://docs.oracle.com/javase/6/docs/api/java/lang/Float.html#toString(float) Floats](]))
-- Output of [Doubles](http://docs.oracle.com/javase/6/docs/api/java/lang/Double.html#toString(double))
-- Output of [BigDecimal](http://docs.oracle.com/javase/6/docs/api/java/math/BigDecimal.html#toPlainString())
+  - Output of [Floats](http://docs.oracle.com/javase/6/docs/api/java/lang/Float.html#toString%28float%29)
+  - Output of [Doubles](http://docs.oracle.com/javase/6/docs/api/java/lang/Double.html#toString%28double%29)
+  - Output of [BigDecimal](http://docs.oracle.com/javase/6/docs/api/java/math/BigDecimal.html#toPlainString%28%29)
 
 - **Booleans** are expressed as <code>true</code> and <code>false</code> always in lower-case. They are recognized as boolean since the text has no double quote as is the case with strings
 - **Dates** must be in the POSIX format (also called UNIX format: http://en.wikipedia.org/wiki/Unix_time). Are always stored as longs but end with:
-- the 't' character when it's DATETIME type (default in schema-less mode when a Date object is used). Datetime handles the maximum precision up to milliseconds. E.g. <code>lastUpdate:1296279468000t</code> is read as 2011-01-29 05:37:48
-- the 'a' character when it's DATE type. Date handles up to day as precision. E.g. <code>lastUpdate:1306281600000a</code> is read as 2011-05-25 00:00:00 (Available since 1.0rc2)
-- **[[Record Id|Concepts#recordid]]** (link) must be prefixed by <code>#</code>. A Record Id always has the format <code>&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>. E.g. <code>location:#3:2</code>
+  - the 't' character when it's DATETIME type (default in schema-less mode when a Date object is used). Datetime handles the maximum precision up to milliseconds. E.g. <code>lastUpdate:1296279468000t</code> is read as 2011-01-29 05:37:48
+  - the 'a' character when it's DATE type. Date handles up to day as precision. E.g. <code>lastUpdate:1306281600000a</code> is read as 2011-05-25 00:00:00 (Available since 1.0rc2)
+- **[[RecordID|Concepts#wiki-RecordID]]** (link) must be prefixed by <code>#</code>. A Record Id always has the format <code>&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>. E.g. <code>location:#3:2</code>
 - **Embedded** documents are enclosed by parenthesis <code>(</code> and <code>)</code> characters. E.g. <code>(name:"rules")</code>. *Note: before SVN revision 2007 (0.9.24-snapshot) only <code>*</code> characters were used to begin and end the embedded document.*
-- **Collections** (array, list and sets) must be enclosed by <code>[and <code>](</code>)</code> characters. E.g.<code>[<code>[#10:3,#10:4](1,2,3]</code>,)</code> and <code>[There is a special case when use LINKSET type reported in detail in [#Special_use_of_LINKSET_types Special use of LINKSET types]((name:"Luca")]</code>.) section.
-- **Maps** (as a collection of entries with key/value) must be enclosed in <code>{</code> and <code></code>} characters. E.g. <code>rules:{"database":2,"database.cluster.internal":2</code>} (NB. to set a value part of a key/value pair, set it to the text "null", without quotation marks. Eg. <code>rules:{"database_name":"fred","database_alias":null</code>})
-- **Null** fields have an empty value part of the field. E.g. <code>salary_cloned:,salary:</code>
+- **Collections** (array, list and sets) must be enclosed by `[` and `]` characters. E.g. `[1,2,3]`, `[#10:3,#10:4]` and `[(name:"Luca")]`. There is a special case when use LINKSET type reported in detail in [Special use of LINKSET types](#Special_use_of_LINKSET_types) section.
+- **Maps** (as a collection of entries with key/value) must be enclosed in `{` and `}` characters. E.g. `rules:{"database":2,"database.cluster.internal":2</code>}` (NB. to set a value part of a key/value pair, set it to the text "null", without quotation marks. Eg. `rules:{"database_name":"fred","database_alias":null}`)
+- **Null** fields have an empty value part of the field. E.g. `salary_cloned:,salary:`
+
+```
+[<class>@][,][<field-name>:<field-value>]*
+```
 
 Simple example (line breaks introduced so it's visible on this page):
-```java
-    Profile@nick:"ThePresident",follows:[],followers:[#10:5,#10:6],name:"Barack",surname:"Obama",
-    location:#3:2,invitedBy:,salary_cloned:,salary:120.3f
+```
+Profile@nick:"ThePresident",follows:[],followers:[#10:5,#10:6],name:"Barack",surname:"Obama",
+location:#3:2,invitedBy:,salary_cloned:,salary:120.3f
 ```
 
 Complex example used in schema (line breaks introduced so it's visible on this page):
-```java
-    name:"ORole",id:0,defaultClusterId:3,clusterIds:[3],properties:[(name:"mode",type:17,offset:0,
-    mandatory:false,notNull:false,min:,max:,linkedClass:,
-    linkedType:,index:),(name:"rules",type:12,offset:1,mandatory:false,notNull:false,min:,
-    max:,linkedClass:,linkedType:17,index:)]
+```
+name:"ORole",id:0,defaultClusterId:3,clusterIds:[3],properties:[(name:"mode",type:17,offset:0,
+mandatory:false,notNull:false,min:,max:,linkedClass:,
+linkedType:,index:),(name:"rules",type:12,offset:1,mandatory:false,notNull:false,min:,
+max:,linkedClass:,linkedType:17,index:)]
 ```
 
 Other example of ORole that uses a map (line breaks introduced so it's visible on this page):
-```java
-    ORole@name:"reader",inheritedRole:,mode:0,rules:{"database":2,"database.cluster.internal":2,"database.cluster.orole":2,"database.cluster.ouser":2,
-    "database.class.*":2,"database.cluster.*":2,"database.query":2,"database.command":2,
-    "database.hook.record":2}
+```
+ORole@name:"reader",inheritedRole:,mode:0,rules:{"database":2,"database.cluster.internal":2,"database.cluster.orole":2,"database.cluster.ouser":2,
+"database.class.*":2,"database.cluster.*":2,"database.query":2,"database.command":2,
+"database.hook.record":2}
 ```
 
-# Request
+# <a name="wiki-Request">Request</a>
 
 Each request has own format depending of the operation requested. The operation requested is indicated in the first byte:
-- *1 byte* for the operation. See [#Operation_types Operation types](<class>@][,][<field-name>:<field-value>]*}}}) for the list
+- *1 byte* for the operation. See [Operation types](#Operation_types) for the list
 - **4 bytes** for the [Session-Id](#Session-Id) number as Integer
 - **N bytes** = message content based on the operation type
-## Operation types
+
+## <a name="wiki-Operation_types">Operation types</a>
 
 <table>
   <tr><th>Command</th><th>Value as byte</th><td>**Require authentication?**</td><th>Description</th><td>Can asynchronous? (no response)</td><td>Since</td></tr>
@@ -199,55 +253,59 @@ Each request has own format depending of the operation requested. The operation 
   <tr><td>DB_RELOAD</td><td>73</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
 </table>
 
-# Response
+# <a name="wiki-Response">Response</a>
 
 Every request has a response unless the command supports the asynchronous mode (look at the table above).
 - **1 byte**: Success status of the request if succeeded or failed (0=OK, 1=ERROR)
 - **4 bytes**: [Session-Id](#Session-Id) (Integer)
 - **N bytes**: Message content depending on the operation requested
 
-## Statuses
+## <a name="wiki-Statuses">Statuses</a>
 
 Every time the client sends a request, and the command is not in asynchronous mode (look at the table above), client must read the one-byte response status that indicates OK or ERROR. The rest of response bytes depends on this first byte.
-```java
-     * OK                     = 0;
-     * ERROR                  = 1;
+```
+ * OK                     = 0;
+ * ERROR                  = 1;
 ```
 
 
 **OK response bytes are depends for every request type. ERROR response bytes sequence described below.**
 
-## Errors
+## <a name="wiki-Errors">Errors</a>
 
-The format is: <code>[The pairs {{{exception-class</code> and <code>exception-message</code> continue while the following byte is 1. A 0 in this position indicates that no more data follows.
+The format is: `[(1)(exception-class:string)(exception-message:string)]*(0)`
+
+The pairs exception-class and exception-message continue while the following byte is 1. A 0 in this position indicates that no more data follows.
 
 E.g. (parentheses are used here just to separate fields to make this easier to read: they are not present in the server response):
-```java
-    (1)(com.orientechnologies.orient.core.exception.OStorageException)(Can't open the storage 'demo')(0)
+```
+(1)(com.orientechnologies.orient.core.exception.OStorageException)(Can't open the storage 'demo')(0)
+```
+Example of 2 depth-levels exception:
+```
+(1)(com.orientechnologies.orient.core.exception.OStorageException)(Can't open the storage 'demo')(1)(com.orientechnologies.orient.core.exception.OStorageException)(File not found)(0)
 ```
 
-Example of 2 depth-levels exception:
-d32d0e78292ee88fa0dfad13c5617836
-
-# Operations
+# <a name="wiki-Operations">Operations</a>
 
 This section explains the *request* and *response* messages of all suported operations.
-## SHUTDOWN
+
+## <a name="wiki-SHUTDOWN">SHUTDOWN</a>
 
 Shut down the server. Requires "shutdown" permission to be set in *orientdb-server-config.xml* file.
 
-```java
-    Request:  (user-name:string)(user-password:string)
-    Response: empty
+```
+Request:  (user-name:string)(user-password:string)
+Response: empty
 ```
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases.
-## CONNECT
+## <a name="wiki-CONNECT">CONNECT</a>
 
 This is the first operation requested by the client when it needs to work with the server instance. It returns the session id of the client.
 
-```java
-    Request:  (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(user-name:string)(user-password:string)
-    Response: (session-id:int)
+```
+Request:  (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(user-name:string)(user-password:string)
+Response: (session-id:int)
 ```
 Where:
 - client's *driver-name* as string. Example: "OrientDB Java client"
@@ -256,14 +314,15 @@ Where:
 - client's *client-id* as string. Can be null for clients. In clustered  configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
 - *user-name* as string. Example: "root"
 - *user-password* as string. Example: "kdsjkkasjad"
-Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [#Session-Id Session-Id]((1)(exception-class:string)(exception-message:string)]*(0)}}}) to being reused for all the next calls.
-## DB_OPEN
+Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
 
-This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [[clusters|Concepts#cluster]].
+## <a name="wiki-DB_OPEN">DB_OPEN</a>
 
-```java
-    Request:  (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
-    Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)](cluster-config:bytes)
+This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [[clusters|Concepts#wiki-Cluster]].
+
+```
+Request:  (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
+Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)](cluster-config:bytes)
 ```
 Where:
 - client's **driver-name** as string. Example: "OrientDB Java client"
@@ -275,30 +334,34 @@ Where:
 - **user-name** as string. Example: "admin"
 - **user-password** as string. Example: "admin"
 - **cluster-config** is always null unless you're running in a server clustered configuration.
-## DB_CREATE
+
+## <a name="wiki-DB_CREATE">DB_CREATE</a>
 
 Creates a database in the remote OrientDB server instance
 
-```java
-    Request:  (database-name:string)(database-type:string)(storage-type:string)
-    Response: empty
+```
+Request:  (database-name:string)(database-type:string)(storage-type:string)
+Response: empty
 ```
 Where:
 - **database-name** as string. Example: "demo"
 - **database-type** as string, can be 'document' or 'graph' (since version 8). Example: "document"
-- **storage-type** can be one of the [[supported types|Concepts#database_url]]:
-- local, as a persistent database
-- memory, as a volatile database
+- **storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
+  - local, as a persistent database
+  - memory, as a volatile database
+  
   NB. It doesn't make sense to use "remote" in this context
-## DB_CLOSE
+
+## <a name="wiki-DB_CLOSE">DB_CLOSE</a>
 
 Closes the database and the network connection to the OrientDB Server instance. No return is expected. The socket is also closed.
 
-```java
+```
     Request:  empty
     Response: no response, the socket is just closed at server side
 ```
-## DB_EXIST
+
+## <a name="wiki-DB_EXIST">DB_EXIST</a>
 
 Asks if a database exists in the OrientDB Server instance. It returns true (non-zero) or false (zero).
 
@@ -306,66 +369,69 @@ Asks if a database exists in the OrientDB Server instance. It returns true (non-
     Request:  (database-name:string) <-- before 1.0rc1 this was empty
     Response: (result:byte)
 ```
-## DB_RELOAD
+
+## <a name="wiki-DB_RELOAD">DB_RELOAD</a>
 
 Reloads database information. Available since 1.0rc4.
 
-```java
-    Request:  empty
-    Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)]
 ```
-## DB_DELETE
+Request:  empty
+Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)]
+```
+
+## <a name="wiki-DB_DELETE">DB_DELETE</a>
 
 Removes a database from the OrientDB Server instance. It returns nothing if the database has been deleted or throws a OStorageException if the database doesn't exists.
 
-```java
-    Request:  (database-name:string)
-    Response: empty
 ```
-## DB_SIZE
+Request:  (database-name:string)
+Response: empty
+```
+
+## <a name="wiki-DB_SIZE">DB_SIZE</a>
 
 Asks for the size of a database in the OrientDB Server instance.
 
-```java
-    Request:  empty
-    Response: (size:long)
 ```
-## DB_COUNTRECORDS
+Request:  empty
+Response: (size:long)
+```
+
+## <a name="wiki-DB_COUNTRECORDS">DB_COUNTRECORDS</a>
 
 Asks for the number of records in a database in the OrientDB Server instance.
 
-```java
-    Request:  empty
-    Response: (count:long)
 ```
-## DATACLUSTER_ADD
+Request:  empty
+Response: (count:long)
+```
+
+## <a name="wiki-DATACLUSTER_ADD">DATACLUSTER_ADD</a>
 
 Add a new data cluster.
-```java
-    Request:  (type:string)(name:string)(location:string)(datasegment-name:string)
 ```
-In all cases:
-```java
-    Response: (new-cluster:short)
+Request:  (type:string)(name:string)(location:string)(datasegment-name:string)
+Response: (new-cluster:short)
 ```
 Where: type is one of "PHYSICAL" or "MEMORY".
-## DATACLUSTER_REMOVE
+
+## <a name="wiki-DATACLUSTER_REMOVE">DATACLUSTER_REMOVE</a>
 
 Remove a cluster.
-```java
-    Request:  (cluster-number:short)
-    Response: (delete-on-clientside:byte)
+```
+Request:  (cluster-number:short)
+Response: (delete-on-clientside:byte)
 ```
 
 Where:
 - **delete-on-clientside** can be 1 if the cluster has been successfully removed and the client has to remove too, otherwise 0
 
-## DATACLUSTER_COUNT
+## <a name="wiki-DATACLUSTER_COUNT">DATACLUSTER_COUNT</a>
 
 Returns the number of records in one or more clusters.
-```java
-    Request:  (cluster-count:short)(cluster-number:short)*(count-tombstones:byte)
-    Response: (records-in-clusters:long)
+```
+Request:  (cluster-count:short)(cluster-number:short)*(count-tombstones:byte)
+Response: (records-in-clusters:long)
 ```
 Where:
 - **cluster-count** the number of requested clusters
@@ -373,99 +439,93 @@ Where:
 - **count-tombstones** the flag which indicates whether deleted records should be taken in account. It is applicable for autosharded storage only, otherwise it is ignored. 
 - **records-in-clusters** is the total number of records found in the requested clusters
 
-### Example
+### <a name="wiki-DATACLUSTER_COUNT-Example">Example</a>
 
 Request the record count for clusters 5, 6 and 7. Note the "03" at the beginning to tell you're passing 3 cluster ids (as short each). 1,000 as long (8 bytes) is the answer.
-```java
-    Request:  03050607
-    Response: 00001000
+```
+Request:  03050607
+Response: 00001000
 ```
 
-## DATACLUSTER_DATARANGE
+## <a name="wiki-DATACLUSTER_DATARANGE">DATACLUSTER_DATARANGE</a>
 
 Returns the range of record ids for a cluster.
-```java
-    Request:  (cluster-number:short)
-    Response: (begin:long)(end:long)
 ```
-### Example
+Request:  (cluster-number:short)
+Response: (begin:long)(end:long)
+```
+### <a name="wiki-DATACLUSTER_DATARANGE-Example">Example</a>
 
 Request the range for cluster 7. The range 0-1,000 is returned in the response as 2 longs (8 bytes each).
-```java
-    Request:  07
-    Response: 0000000000001000
+```
+Request:  07
+Response: 0000000000001000
 ```
 
-## DATASEGMENT_ADD
+## <a name="wiki-DATASEGMENT_ADD">DATASEGMENT_ADD</a>
 
 Add a new data segment.
-```java
-    Request:  (name:string)(location:string)
 ```
-In all cases:
-```java
-    Response: (new-datasegment-id:int)
+Request:  (name:string)(location:string)
+Response: (new-datasegment-id:int)
 ```
 
-## DATASEGMENT_REMOVE
+## <a name="wiki-DATASEGMENT_REMOVE">DATASEGMENT_REMOVE</a>
 
 Drop a data segment.
-```java
-    Request:  (name:string)
 ```
-In all cases:
-```java
-    Response: (succeeded:boolean)
+Request:  (name:string)
+Response: (succeeded:boolean)
 ```
 Where:
-- **succeeded**, is true if the data segment has been removed, otherwise false
+- **succeeded** is true if the data segment has been removed, otherwise false
 
-## RECORD_LOAD
+## <a name="wiki-RECORD_LOAD">RECORD_LOAD</a>
 
-Load a record by [[RecordID|Concepts#recordid]], according to a [[fetch plan|Fetching-Strategies]]
+Load a record by [[RecordID|Concepts#RecordID]], according to a [[fetch plan|Fetching-Strategies]]
 
-```java
-    Request:  (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)(load-tombstones:byte)
-    Response: [(payload-status:byte)[(record-content:bytes)(record-version:int)(record-type:byte)]*]+
+```
+Request:  (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)(load-tombstones:byte)
+Response: [(payload-status:byte)[(record-content:bytes)(record-version:int)(record-type:byte)]*]+
 ```
 Where:
 - **fetch-plan**, the [[fetch plan|Fetching-Strategies]] to use or an empty string
 - **ignore-cache**, tells if the cache must be ignored: 1 = ignore the cache, 0 = not ignore. since protocol v.9 (introduced in release 1.0rc9)
 - **load-tombstones**, the flag which indicates whether information about deleted record should be loaded. The flag is applied only to autosharded storage and ignored otherwise.
 - **payload-status** can be:
-- 0: no records remain to be fetched
-- 1: a record is returned as resultset
-- 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access. This value is not currently used.
+  - 0: no records remain to be fetched
+  - 1: a record is returned as resultset
+  - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access. This value is not currently used.
 - **record-type** is
-- 'b': raw bytes
-- 'f': flat data
-- 'd': document
+  - 'b': raw bytes
+  - 'f': flat data
+  - 'd': document
 
-## RECORD_CREATE
+## <a name="wiki-RECORD_CREATE">RECORD_CREATE</a>
 
 Create a new record. Returns the position in the cluster of the new record. New records can have version > 0 (since v1.0) in case the RID has been recycled.
 
-```java
-    Request:  (datasegment-id:int)(cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
-    Response: (cluster-position:long)(record-version:int)
+```
+Request:  (datasegment-id:int)(cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
+Response: (cluster-position:long)(record-version:int)
 ```
 Where:
 - **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one.
 - **record-type** is:
-- 'b': raw bytes
-- 'f': flat data
-- 'd': document
+  - 'b': raw bytes
+  - 'f': flat data
+  - 'd': document
 
 and **mode** is:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
 
-## RECORD_UPDATE
+## <a name="wiki-RECORD_UPDATE">RECORD_UPDATE</a>
 
 Update a record. Returns the new record's version.
-```java
-    Request:  (cluster-id:short)(cluster-position:long)(record-content:bytes)(record-version:int)(record-type:byte)(mode:byte)
-    Response: (record-version:int)
+```
+Request:  (cluster-id:short)(cluster-position:long)(record-content:bytes)(record-version:int)(record-type:byte)(mode:byte)
+Response: (record-version:int)
 ```
 Where **record-type** is:
 - 'b': raw bytes
@@ -482,57 +542,59 @@ and **mode** is:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
 
-## RECORD_DELETE
+## <a name="wiki-RECORD_DELETE">RECORD_DELETE</a>
 
-Delete a record by its [[RecordID|Concepts#recordid]]. During the optimistic transaction the record will be deleted only if the versions match. Returns true if has been deleted otherwise false.
+Delete a record by its [[RecordID|Concepts#RecordID]]. During the optimistic transaction the record will be deleted only if the versions match. Returns true if has been deleted otherwise false.
 
-```java
-    Request:  (cluster-id:short)(cluster-position:long)(record-version:int)(mode:byte)
-    Response: (payload-status:byte)
+```
+Request:  (cluster-id:short)(cluster-position:long)(record-version:int)(mode:byte)
+Response: (payload-status:byte)
 ```
 
 Where:
 - **mode** is:
-- 0 = synchronous (default mode waits for the answer)
-- 1 = asynchronous (don't need an answer)
+  - 0 = synchronous (default mode waits for the answer)
+  - 1 = asynchronous (don't need an answer)
 - **payload-status** returns 1 if the record has been deleted, otherwise 0. If the record didn't exist 0 is returned.
-## COUNT
 
-```java
-    Request:  (cluster-name:string)
-    Response: (record-count:long)
+## <a name="wiki-COUNT">COUNT</a>
+
 ```
-## COMMAND
+Request:  (cluster-name:string)
+Response: (record-count:long)
+```
+
+## <a name="wiki-COMMAND">COMMAND</a>
 
 Executes remote commands:
 
-```java
-    Request:  (mode:byte)(class-name:string)(command-payload)
-    Response: [(payload-status:byte)[(content:?)]*]+
+```
+Request:  (mode:byte)(class-name:string)(command-payload)
+Response: [(payload-status:byte)[(content:?)]*]+
 ```
 Where:
 - **mode** can be 'a' for asynchronous mode and 's' for synchronous mode
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
-- **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
-- **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
-- **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
-- **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
+  - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
+  - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
+  - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
+  - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
 - **command-payload** is the command's serialized payload (see below [SQL command payload](#SQL_command_payload))
 - **payload-status** will be:
-- 0: no records remain to be fetched
-- 1: a record is returned as a resultset
-- 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access.
-- 'n', means null result
-- 'r', means single record returned
-- 'a', serialized result
-- 'l', collection of records
+  - 0: no records remain to be fetched
+  - 1: a record is returned as a resultset
+  - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access.
+  - 'n', means null result
+  - 'r', means single record returned
+  - 'a', serialized result
+  - 'l', collection of records
 - **content**, depends on the payload-status.
 
-### SQL command payload
+### <a name="wiki-SQL_command_payload">SQL command payload</a>
 
 Payload is:
-```java
-    (text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes)
+```
+(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes)
 ```
 
 - **text**: text of the query
@@ -540,11 +602,11 @@ Payload is:
 - **fetchplan**: used only for select queries, otherwise empty
 - **serialized-params**: used to parametrise query. Send 0:int to disable
 
-### SQL Script command payload
+### <a name="wiki-SQL_Script_command_payload">SQL Script command payload</a>
 
 Payload is:
-```java
-    (language:string)(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes)
+```
+(language:string)(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes)
 ```
 
 - **language**: name of the language to use. The language must be recognized on the OrientDB Server. Usually is "Javascript" that it's bundled with the JVM
@@ -553,37 +615,37 @@ Payload is:
 - **fetchplan**: used only for select queries, otherwise empty
 - **serialized-params**: used to parametrise query. Send 0:int to disable
 
-
-## TX_COMMIT
+## <a name="wiki-TX_COMMIT">TX_COMMIT</a>
 
 Commits a transaction. This operation flushes all the pending changes to the server side.
-```xml
-    Request:  (tx-id:int)(using-tx-log:byte)[(operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)<record-content>]*(0-byte indicating end-of-records)
-    Response: (created-record-count:int)[(client-specified-cluster-id:short)(client-specified-cluster-position:long)(created-cluster-id:short)(created-cluster-position:long)]*(updated-record-count:int)[(updated-cluster-id:short)(updated-cluster-position:long)(new-record-version:int)]*
+```
+Request:  (tx-id:int)(using-tx-log:byte)[(operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)<record-content>]*(0-byte indicating end-of-records)
+Response: (created-record-count:int)[(client-specified-cluster-id:short)(client-specified-cluster-position:long)(created-cluster-id:short)(created-cluster-position:long)]*(updated-record-count:int)[(updated-cluster-id:short)(updated-cluster-position:long)(new-record-version:int)]*
 ```
 
 Where:
 - **tx-id** is the Transaction's Id
 - **use-tx-log** tells if the server must use the Transaction Log to recover the transaction. 1 = true, 0 = false
 - **operation-type** can be:
-- 1, for **UPDATES**
-- 2, for **DELETES**
-- 3, for **CREATIONS**
+  - 1, for **UPDATES**
+  - 2, for **DELETES**
+  - 3, for **CREATIONS**
 - **record-content** depends on the operation type:
-- For **UPDATED** (1): <code>(original-record-version:int)(record-content:bytes)</code>
-- For **DELETED** (2): <code>(original-record-version:int)</code>
-- For **CREATED** (3): <code>(record-content:bytes)</code>
+  - For **UPDATED** (1): <code>(original-record-version:int)(record-content:bytes)</code>
+  - For **DELETED** (2): <code>(original-record-version:int)</code>
+  - For **CREATED** (3): <code>(record-content:bytes)</code>
 
 This response contains two parts: a map of 'temporary' client-generated record ids to 'real' server-provided record ids for each CREATED record, and a  map of UPDATED record ids to update record-versions.
 
-Look at [[Optimistic Transaction|Transactions#optimistic_transaction]] to know how temporary [[RecordID|Concepts#recordid]]s are managed.
+Look at [[Optimistic Transaction|Transactions#wiki-Optimistic_Transaction]] to know how temporary [[RecordID|Concepts#RecordID]]s are managed.
 
-# Special use of LINKSET types
+# <a name="wiki-Special_use_of_LINKSET_types">Special use of LINKSET types</a>
 
 Starting from 1.0rc8-SNAPSHOT OrientDB can transform collections of links from the classic mode:
-
-{{{[to:
-
+```
+[#10:3,#10:4,#10:5]
+```
+to:
 ```
 (ORIDs@pageSize:16,root:#2:6)
 ```
@@ -598,39 +660,47 @@ You can disable this behaviour by setting
 
 Where *mvrbtree.ridBinaryThreshold* is the threshold where OrientDB will use the tree instead of plain collection (as before). -1 means "hey, never use the new mode but leave all as before".
 
-## Tree node binary structure
+## <a name="wiki-Tree_node_binary_structure">Tree node binary structure</a>
 
 To improve performance this structure is managed in binary form. Below how is made:
-b8c64fea51e84fc68a92c017a44f9f94
+```
++-----------+-----------+--------+------------+----------+-----------+---------------------+
+| TREE SIZE | NODE SIZE | COLOR .| PARENT RID | LEFT RID | RIGHT RID | RID LIST .......... |
++-----------+-----------+--------+------------+----------+-----------+---------------------+
+| 4 bytes . | 4 bytes . | 1 byte | 10 bytes ..| 10 bytes | 10 bytes .| 10 * MAX_SIZE bytes |
++-----------+-----------+--------+------------+----------+-----------+---------------------+
+= 39 bytes + 10 * PAGE-SIZE bytes
+```
 
 Where:
 - *TREE SIZE* as signed integer (4 bytes) containing the size of the tree. Only the root node has this value updated, so to know the size of the collection you need to load the root node and get this field. other nodes can contain not updated values because upon rotation of pieces of the tree (made during tree rebalancing) the root can change and the old root will have the "old" size as dirty.
 - *NODE SIZE* as signed integer (4 bytes) containing number of entries in this node. It's always <= to the page-size defined at the tree level and equals for all the nodes. By default page-size is 16 items
-- *COLOR* as 1 byte containing 1=Black, 0=Red. To know more about the meaning of this look at [http://en.wikipedia.org/wiki/Red%E2%80%93black_tree Red-Black Trees](#10:3,#10:4,#10:5]}}})
-- **PARENT RID** as [[RID|Concepts#recordid]] (10 bytes) of the parent node record
-- **LEFT RID** as [[RID|Concepts#recordid]] (10 bytes) of the left node record
-- **RIGHT RID** as [[RID|Concepts#recordid]] (10 bytes) of the right node record
-- **RID LIST** as the list of [[RIDs|Concepts#recordid]] containing the references to the records. This is pre-allocated to the configured page-size. Since each [[RID|Concepts#recordid]] takes 10 bytes, a page-size of 16 means 16 x 10bytes = 160bytes
+- *COLOR* as 1 byte containing 1=Black, 0=Red. To know more about the meaning of this look at [Red-Black Trees](http://en.wikipedia.org/wiki/Red%E2%80%93black_tree)
+- **PARENT RID** as [[RID|Concepts#RecordID]] (10 bytes) of the parent node record
+- **LEFT RID** as [[RID|Concepts#RecordID]] (10 bytes) of the left node record
+- **RIGHT RID** as [[RID|Concepts#RecordID]] (10 bytes) of the right node record
+- **RID LIST** as the list of [[RIDs|Concepts#RecordID]] containing the references to the records. This is pre-allocated to the configured page-size. Since each [[RID|Concepts#RecordID]] takes 10 bytes, a page-size of 16 means 16 x 10bytes = 160bytes
 
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
-# History
+# <a name="wiki-History">History</a>
 
-## Version 13
+## <a name="wiki-Version_13">Version 13</a>
+
 To support upcoming auto-sharding support feature following changes were done
 
 1. RECORD_LOAD flag to support ability to load tombstones was added.
 2. DATACLUSTER_COUNT flag to support ability to count tombstones in cluster was added.
 
-## Version 12
+## <a name="wiki-Version_12">Version 12</a>
 
 1. DB_OPEN returns the dataSegmentId foreach cluster
 
-## Version 11
+## <a name="wiki-Version_11">Version 11</a>
 
 1. RECORD_CREATE always returns the record version. This was necessary because new records could have version > 0 to avoid MVCC problems on RID recycle
 
-# Compatibility
+# <a name="wiki-Compatibility">Compatibility</a>
 
 Current release of OrientDB server supports older client versions.
 - version 12: 100% compatible. 1.3-SNAPSHOT
