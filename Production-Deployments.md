@@ -14,16 +14,16 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 <a href="http://www.spielo.com"><img src="http://www.spielo.com/sites/all/themes/spieloloon/logo.png" /></a>
 [Spielo](http://www.spielo.com) SPIELO International™ designs, manufactures, and distributes top-performing games, cabinets, central systems, and associated software to legal gaming markets around the world. SPIELO uses OrientDB to store millions of documents every day. Thanks to OrientDB SPIELO can analyze its huge amount of data in real time.
 
-### [NuvolaBase](http://www.nuvolabase.com)
-<a href="http://www.nuvolabase.com"><img src="http://www.nuvolabase.com/site/images/logo_hp.png" width="75" /></a>
-[NuvolaBase](http://www.nuvolabase.com) provides database as service in the Cloud. The entire infrastructure is based on OrientDB servers in clustered configuration with more than 500 online databases
-
 ### [UltraDNS](http://www.ultradns.com)
 <a href="http://www.ultradns.com/"><img src="http://farm9.staticflickr.com/8321/8065766710_64ac1514a4_o.jpg" width="75" /></a>
 [UltraDNS](http://www.ultradns.com) is one the top the DNS providers, serving many top-level domains (TLDs) as well as second-level domains (SLDs). This requires handling of several hundreds of thousands of zones with many containing millions of records each. Even with all of its success UltraDNS had fallen into a rut several years ago, its release schedule had become haphazard at best and the team was struggling to keep up with feature requests in a waterfall development style. As a result our DNS server was able to move to a model that keeps almost every zone in memory while serving the data out of a lock-free pipeline. This yielded significant performance improvement that resulted in a >7x QPS processing capacity on a per DNS server basis. Full story: [How UltraDNS Handles Hundreds Of Thousands Of Zones And Tens Of Millions Of Records](http://highscalability.com/blog/2012/10/8/how-ultradns-handles-hundreds-of-thousands-of-zones-and-tens.html).
 
+### [NuvolaBase](http://www.nuvolabase.com)
+<a href="http://www.nuvolabase.com"><img src="http://www.nuvolabase.com/site/images/logo_hp.png" width="120" /></a>
+[NuvolaBase](http://www.nuvolabase.com) provides database as service in the Cloud. The entire infrastructure is based on OrientDB servers in clustered configuration with more than 500 online databases
+
 ### [Skypaz](http://www.skypaz.com) 
-<a href="http://www.skypaz.com"><img src="http://www.skypaz.com/api?provider=Apps.Files&service=FileContent&id=73U2J9G1Q87XQKXB" width="75" /></a>
+<a href="http://www.skypaz.com"><img src="http://www.skypaz.com/api?provider=Apps.Files&service=FileContent&id=73U2J9G1Q87XQKXB" width="120" /></a>
 [Skypaz](http://www.skypaz.com) is an integration platform-as-a-service using OrientDB to transactions monitoring (1M trx/day) for analytics and billing purposes.
 
 ### [Presentz](http://presentz.org)
