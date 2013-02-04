@@ -7,7 +7,7 @@
 Are you using OrientDB in production? Please contribute to this list by writing an email to [info@orientechnologies.com](mailto:info@orientechnologies.com).
 
 ### [SKY](http://www.sky.com)
-<a href="http://www.sky.com"><img src="http://assets.sky.com/images/sky.jpg" /></a>
+<a href="http://www.sky.com"><img src="http://p1.s10i.com/skycom/static/assets/page-8a408a9533f834d1013413adfb5e0ac5/ModulePart-8ad5bdc33abb1a89013abbb7605a03b7/wIlR5_newskylogo230.jpg" /></a>
 [SKY](http://www.sky.com) uses OrientDB in production.
 
 ### [Spielo](http://www.spielo.com)
@@ -21,6 +21,10 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 ### [UltraDNS](http://www.ultradns.com)
 <a href="http://www.ultradns.com/"><img src="http://farm9.staticflickr.com/8321/8065766710_64ac1514a4_o.jpg" width="75" /></a>
 [UltraDNS](http://www.ultradns.com) is one the top the DNS providers, serving many top-level domains (TLDs) as well as second-level domains (SLDs). This requires handling of several hundreds of thousands of zones with many containing millions of records each. Even with all of its success UltraDNS had fallen into a rut several years ago, its release schedule had become haphazard at best and the team was struggling to keep up with feature requests in a waterfall development style. As a result our DNS server was able to move to a model that keeps almost every zone in memory while serving the data out of a lock-free pipeline. This yielded significant performance improvement that resulted in a >7x QPS processing capacity on a per DNS server basis. Full story: [How UltraDNS Handles Hundreds Of Thousands Of Zones And Tens Of Millions Of Records](http://highscalability.com/blog/2012/10/8/how-ultradns-handles-hundreds-of-thousands-of-zones-and-tens.html).
+
+### [Skypaz](http://www.skypaz.com) 
+<a href="http://www.skypaz.com"><img src="http://www.skypaz.com/api?provider=Apps.Files&service=FileContent&id=73U2J9G1Q87XQKXB" width="75" /></a>
+[Skypaz](http://www.skypaz.com) is an integration platform-as-a-service using OrientDB to transactions monitoring (1M trx/day) for analytics and billing purposes.
 
 ### [Presentz](http://presentz.org)
 <a href="http://presentz.org/"><img src="http://www.orientdb.org/images/presentz.png" width="75" /></a>
