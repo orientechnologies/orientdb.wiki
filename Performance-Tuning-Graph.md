@@ -1,12 +1,20 @@
 # Guide to improve performance of Graph Database
 
-<wiki:toc max_depth="4" />
-
 This guide is specific for the Graph Database. Please be sure to read the generic guide to the [[Performance-Tuning|Performance-Tuning]].
 
 # Massive Insertion
 
 See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]].
+
+## Disable validation
+
+Every time a graph element is modified, OrientDB executes a validation to assure the graph rules are all respected, that means:
+- put edge in out/in collections
+- put vertex in edges in/out
+
+Now if you use the Graph API without bypassing graph element manipulation this could be turned off with a huge gain in performance:
+
+    graph.setValidationEnabled(false);
 
 ## Reduce vertex objects
 
