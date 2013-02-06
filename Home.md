@@ -22,8 +22,13 @@
 - [[Main concepts|Concepts]]
   - [[URL|Concepts#database_url]], [[Record|Concepts#record]], [[Document|Concepts#document]], [[RecordID|Concepts#recordid]], [[Class|Concepts#class]], [[Relationships|Concepts#relationships]], [[Database|Concepts#database]], [[Storage|Concepts#storage]], [[Cluster|Concepts#cluster]], [[Data Segment|Concepts#data_segment]]
 - [[Common use cases resolved|Use-Cases]]
-- [[Drivers and Language Bindings (supported programming languages)|Programming-Language-Bindings]] - [[Plugins]]
-- [[Configuration and Performance tuning|Performance-Tuning]], [[Profiler]]
+- Languages
+ - [[Drivers and Language Bindings (supported programming languages)|Programming-Language-Bindings]]
+ - [[Plugins]]
+- Configuration and tuning
+ - [[Configuration]]
+ - [[Performance tuning]]
+ - [[Profiler]]
 - [[Import-From-RDBMS|Import-From-RDBMS]], how to import Relational exports
 - [[Troubleshooting]]:
   - [[Troubleshooting Java API|Troubleshooting-Java]]
