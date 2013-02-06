@@ -67,6 +67,7 @@
 - [[Scala API|Scala-Language]]
 - [[Javascript-API|Javascript-API]]
 - [[HTTP RESTful API|OrientDB-REST]]
+- [[Programming-Language-Bindings]]
 
 ### Query languages
 - [[SQL]]
