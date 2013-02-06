@@ -108,3 +108,24 @@ To know more look at the Java enum: [OGlobalConfiguration.java](http://code.goog
 </tbody></table>
 
 *NOTE: On 64-bit systems you have not the limitation of 32-bit systems with memory.*
+
+
+# Storage configuration #
+OrientDB allows to change the storage configuration. Even though this will be supported with high level commands now it's pretty "internal" using Java API.
+
+To get the storage configuration get it from the current database:
+
+    OStorageConfiguration cfg = db.getStorage().getConfiguration();
+
+Look at OStorageConfiguration to discover all the properties you can change. To change the configuration of a cluster get it by id;
+
+    OStoragePhysicalClusterConfigurationLocal clusterCfg = ( (OStoragePhysicalClusterConfigurationLocal) cfg.clusters.get(3) );
+
+To change the default settings for new clusters get the file template object. In this example we change the initial file size from 500Kb (the default one) to 10Kb:
+
+    OStorageSegmentConfiguration defaultCfg = ( (OStorageSegmentConfiguration) cfg. fileTemplate );
+    defaultCfg.fileStartSize = "10Kb";
+
+After changes call the .update() against the OStorageConfiguration object:
+
+    cfg.update();
