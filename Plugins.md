@@ -20,7 +20,7 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 
 [OrientDB session store](https://github.com/ffissore/connect-orientdb) for Connect
 
-<a href="http://forge.puppetlabs.com"><img width="100" align="left" src="http://puppetlabs.com/wp-content/themes/puppetlabs/images/puppet-labs.png" /></a>
+<a href="http://forge.puppetlabs.com"><img width="100" align="left" src="https://puppetlabs.com/wp-content/themes/puppetlabs/images/puppet-labs.png" /></a>
 [Puppet module](https://github.com/example42/puppet-orientdb)
 <br/>
 <br/>
@@ -59,5 +59,8 @@ Accessing orientDB using Slick
 <a href="https://github.com/eiswind/jackrabbit-orient"><img width="100" align="left" src="http://jackrabbit.apache.org/style/jlogo.gif" /></a>
 Jackrabbit module to use OrientDB as backend.
 <br/>
+<br/>
 
-<a href="https://github.com/sakuraiyuta/fuel-orientdb"><img width="100" align="left" src="http://fuelphp.com/addons/shared_addons/themes/fuel/img/logo.png" /></a> Plugin for <a href="http://fuelphp.com">FuelPHP framework</a>.
+<a href="https://github.com/sakuraiyuta/fuel-orientdb"><img width="100" align="left" src="http://fuelphp.com/addons/shared_addons/themes/fuel/img/logo.png" /></a>
+&nbsp;&nbsp;Plugin for <a href="http://fuelphp.com">FuelPHP framework</a>.
+<br/>
