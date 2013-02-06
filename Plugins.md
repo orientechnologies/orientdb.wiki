@@ -7,7 +7,6 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 [Play Framework 2.1 ORIGAMI plugin](https://github.com/sgougi/play2-origami-plugin)<br/>
 [Play Framework 1.x ORIENTDB plugin](http://www.playframework.org/modules/orientdb)<br/>
 <br/>
-<br/>
 
 <a href="https://gephi.org"><img width="100" align="left" src="https://gephi.org/wp-content/themes/gephi/images/logo.png" /></a>
 [[Gephi Visual tool|Gephi]] usage with OrientDB and the [Blueprints importer](https://github.com/datablend/gephi-blueprints-plugin/wiki)
@@ -60,4 +59,5 @@ Accessing orientDB using Slick
 <a href="https://github.com/eiswind/jackrabbit-orient"><img width="100" align="left" src="http://jackrabbit.apache.org/style/jlogo.gif" /></a>
 Jackrabbit module to use OrientDB as backend.
 <br/>
-<br/>
+
+<a href="https://github.com/sakuraiyuta/fuel-orientdb"><img width="100" align="left" src="http://fuelphp.com/addons/shared_addons/themes/fuel/img/logo.png" /></a> Plugin for <a href="http://fuelphp.com">FuelPHP framework</a>.
