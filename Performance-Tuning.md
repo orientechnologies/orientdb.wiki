@@ -3,12 +3,15 @@
 
 # Introduction
 
-This guide contains the general tips to optimize your application that use the OrientDB. Below you can find links for the specific guides different per database type used.
+This guide contains the general tips to optimize your application that use the OrientDB. Below you can find links for the specific guides different per database type used. Look at the specific guides based on the database type you're using:
 
 - [[Document Database performance tuning|Performance-Tuning-Document]]
 - [[Object Database performance tuning|Performance-Tuning-Object]]
 - [[Graph Database performance tuning|Performance-Tuning-Graph]]
 - [[TinkerPop Blueprints Graph Database performance tuning|Performance-Tuning-Blueprints]]
+
+# Configuration
+To tune OrientDB look at the [[Configuration]] settings.
 
 # General settings
 
