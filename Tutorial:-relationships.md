@@ -50,4 +50,7 @@ We've plenty of Indexing algorithms but most of the DBMSs (Relational and NoSQL)
 
 But what about having millions or billions of records? These hops would be much more. And this operation is executed at every JOIN per record! Think joining 4 tables with thousands of records: the JOINS could be millions!
 
+# Relations in OrientDB #
+Coming soon...
+
 Previous : [[Tutorial: SQL Select ]] - Next: [[Tutorial: Coming soon]]
