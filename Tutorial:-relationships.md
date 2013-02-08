@@ -26,16 +26,28 @@ Since the RDBMS has no the concept of collection, you cannot put multiple foreig
 
 To extract all the addresses of Customer 'Luca' the query in a RDBMS would be:
 
-    SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' WHERE B.customer = A.id
+    SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND B.customer = A.id
 
 ## Many to Many relationship ##
+
+The most complex case is the Many to Many relationship. To handle this type of association the RDBMS needs a separate table that connects both Customer and Addresses in any combination. This means that at run-time it's a double JOIN per record.
+
 ![RDBMS Many-to-Many](http://www.orientdb.org/images/rdbms-NtoM.jpg)
 
+To extract all the addresses of Customer 'Luca' the query in a RDBMS would be:
+
+    SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = 'Luca' AND B.id = A.id AND B.address = C.id
+
 ## What's the problem? ##
-![RDBMS JOIN](http://www.orientdb.org/images/rdbms-join.jpg)
+Looking for an ID at run-time, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. That's true, indexes speed up searches but slow down INSERT, UPDATE and DELETE operations.
+
+Furthermore they occupy huge space on disk and memory. And the the end are we sure the lookup into an index is so fast? Let's go to understand how indexes works.
 
 ## Use indexes ##
+We've plenty of Indexing algorithms but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree). However all the balanced trees work in similar ways. This is how works when you're looking for "Luca": After only 5 hops the record has been found.
+
 ![RDBMS Indexes](http://www.orientdb.org/images/index-lookup.jpg)
 
+But what about having millions or billions of records? These hops would be much more. And this operation is executed at every JOIN per record! Think joining 4 tables with thousands of records: the JOINS would be a lot.
 
 Previous : [[Tutorial: SQL Select ]] - Next: [[Tutorial: Coming soon]]
