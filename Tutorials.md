@@ -2,10 +2,10 @@
 
 This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
 
-- [Tutorial: Introduction]
-- [Java Tutorial: Introduction]
-- [PHP Tutorial: Introduction]
-- [Node.js Tutorial: Introduction]
+- [[Tutorial: Introduction]]
+- [[Java Tutorial: Introduction]]
+- [[PHP Tutorial: Introduction]]
+- [[Node.js Tutorial: Introduction]]
 
 ## External tutorials ##
 ### English ###
