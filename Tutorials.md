@@ -2,7 +2,7 @@
 
 This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
 
-- [[Tutorial: Introduction]]
+- [First tutorial: learn OrientDB from scratch](Tutorial: Installation)
 - [[Java Tutorial: Introduction]]
 - [[PHP Tutorial: Introduction]]
 - [[Node.js Tutorial: Introduction]]
