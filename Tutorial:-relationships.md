@@ -43,11 +43,11 @@ Looking for an ID at run-time, every time you execute a query and foreach record
 
 Furthermore they occupy huge space on disk and memory. And the the end are we sure the lookup into an index is so fast? Let's go to understand how indexes works.
 
-## Use indexes ##
+## Do indexes solve the problem with JOIN? ##
 We've plenty of Indexing algorithms but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree). However all the balanced trees work in similar ways. This is how works when you're looking for "Luca": After only 5 hops the record has been found.
 
 ![RDBMS Indexes](http://www.orientdb.org/images/index-lookup.jpg)
 
-But what about having millions or billions of records? These hops would be much more. And this operation is executed at every JOIN per record! Think joining 4 tables with thousands of records: the JOINS would be a lot.
+But what about having millions or billions of records? These hops would be much more. And this operation is executed at every JOIN per record! Think joining 4 tables with thousands of records: the JOINS could be millions!
 
 Previous : [[Tutorial: SQL Select ]] - Next: [[Tutorial: Coming soon]]
