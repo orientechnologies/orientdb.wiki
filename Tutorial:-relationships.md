@@ -7,6 +7,8 @@ The most important feature of a Graph Database is the management of Relationship
 ![RDBMS 1-to-N](http://www.orientdb.org/images/rdbms-1toN.jpg)
 
 ![RDBMS N-to-M](http://www.orientdb.org/images/rdbms-NtoM.jpg)
+![RDBMS N-to-M](http://www.orientdb.org/images/rdbms-join.jpg)
+![RDBMS N-to-M](http://www.orientdb.org/images/index-lookup.jpg)
 
 
 Previous : [[Tutorial: SQL Select ]] - Next: [[Tutorial: Coming soon]]
