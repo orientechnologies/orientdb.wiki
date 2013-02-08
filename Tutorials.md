@@ -2,7 +2,13 @@
 
 This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
 
-## English
+- Tutorial: Introduction
+- Java Tutorial: Introduction
+- PHP Tutorial: Introduction
+- Node.js Tutorial: Introduction
+
+## External tutorials ##
+### English ###
 
 OrientDB User's Guide on a step-by-step tutorial approach :
 - [Introduction to the NoSQL world](http://www.assembla.com/wiki/show/dXFHzgy-mr4jN5eJe5cbCb/Introduction_to_the_NoSQL_world)
@@ -12,14 +18,14 @@ OrientDB User's Guide on a step-by-step tutorial approach :
 - [SQL commands](http://www.assembla.com/spaces/orientdb/wiki/SQL_commands)
 - [The Java API](http://www.assembla.com/spaces/orientdb/wiki/The_Java_API_)
 
-## Miscellaneous:
+#### Miscellaneous ####
 - [[Graph-Ed-Tutorial|Graph-Ed-Tutorial]], a step-by-step tutorial to use OrientDB as pure GraphDB starting from the download till the execution of GREMLIN queries
 - [Getting oriented with OrientDB](http://airodig.com/2010/05/22/getting-oriented-with-orientdb)
 - [Graph databases OrientDB to the rescue](http://www.odino.org/327/graph-databases-orientdb-to-the-rescue)
 - [Graph in PHP through OrientDB](http://www.odino.org/328/graph-in-php-through-orientdb)
 - [GraphDB with flexible model](http://www.odino.org/346/orientdb-the-graph-db-for-the-web)
 
-## Italian
+### Italian ###
 
 Step-by-step tutorial about the usage of OrientDB:
 - [Guida all'uso di OrientDB: introduzione al mondo NoSQL](http://www.programmazione.it/index.php?entity=eitem&idItem=46035)
@@ -37,7 +43,7 @@ Tecnicume blog by Marco Berri:
 - [Metodi di scrittura: ODocument e Pojo (Embedding in java)](http://tecnicume.blogspot.com/2011/05/orientdb-metodi-di-scrittura-odocument.html)
 - [Import da csv relazionali, relazioni, archiviare file e query](http://tecnicume.blogspot.com/2011/05/orientdb-import-da-csv-relazionali.html)
 
-## Japanese
+### Japanese ###
 
 Try to manipulate the OrientDB from java (Part RawGraphDatabase):
 - http://d.hatena.ne.jp/tm8r/20120416/1334581009
