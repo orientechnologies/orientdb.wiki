@@ -8,9 +8,11 @@ Since everybody knows the Relational model (30+ years of dominance cover the dev
 
 # 1 to 1 relationship #
 The RDBMS stores in the Customer table the value of the target record to connect of Address table. This is a foreign key that points to the primary key of Address table: 
+
 ![RDBMS 1-to-1](http://www.orientdb.org/images/rdbms-1to1.jpg)
 
 To retrieve the address connected to the customer "Luca" the query in a RDBMS would be:
+
     SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' WHERE A.address = B.id
 
 This is a **JOIN**! The JOIN is executed at run-time every time you retrieve a relationship.
@@ -22,6 +24,7 @@ Since the RDBMS has no the concept of collection, you cannot put multiple foreig
 ![RDBMS 1-to-N](http://www.orientdb.org/images/rdbms-1toN.jpg)
 
 To extract all the addresses of Customer 'Luca' the query in a RDBMS would be:
+
     SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' WHERE B.customer = A.id
 
 # Many to Many relationship #
