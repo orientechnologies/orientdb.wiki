@@ -74,7 +74,7 @@ For more in-depth information please look at the Java classes:
 
 ## <a name="wiki-Connection">Connection</a>
 
-*(Since 0.9.24-SNAPSHOT Nov 25th 2010)* Once connected, the server sends a short number (2 byte) containing the binary protocol number and string containing current version of OrientDB distribution (Since 1.3.0 -SNAPSHOT Feb 09 2013). The client should check that it supports that version of the protocol. Every time the protocol changes the version is incremented.
+*(Since 0.9.24-SNAPSHOT Nov 25th 2010)* Once connected, the server sends a short number (2 byte) containing the binary protocol number. The client should check that it supports that version of the protocol. Every time the protocol changes the version is incremented.
 
 ## <a name="wiki-Getting_started">Getting started</a>
 
@@ -322,7 +322,7 @@ This is the first operation the client should call. It opens a database on the r
 
 ```
 Request:  (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
-Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)](cluster-config:bytes)
+Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)](cluster-config:bytes)(orientdb-release:string)
 ```
 Where:
 - client's **driver-name** as string. Example: "OrientDB Java client"
@@ -334,6 +334,7 @@ Where:
 - **user-name** as string. Example: "admin"
 - **user-password** as string. Example: "admin"
 - **cluster-config** is always null unless you're running in a server clustered configuration.
+- **orientdb-release** as string. Contains version of OrientDB release deployed on server and optionally build number. Example: "1.4.0-SNAPSHOT (build 13)"
 
 ## <a name="wiki-DB_CREATE">DB_CREATE</a>
 
@@ -687,7 +688,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 ## <a name="wiki-Version_14">Version 14</a>
 
-To provide more comprehensive support for third party binary drivers, current version of OrientDB distribution is sent along side with protocol version.
+ 1. DB_OPEN returns information about version of OrientDB deployed on server.
 
 ## <a name="wiki-Version_13">Version 13</a>
 
