@@ -5,7 +5,7 @@
 
 OrientDB has several caching mechanisms that act at different levels. Look at this picture:
 
-[[http://www.orientechnologies.com/images/caching.png]]
+[[http://www.orientdb.org/images/caching.png]]
 
 - **Level-1 cache** is one per database instance (and per thread in multi-thread environment)
 - **Level-2 cache** is one per storage. This means that is shared by all database instances
@@ -14,7 +14,7 @@ OrientDB has several caching mechanisms that act at different levels. Look at th
 
 # How cache works?
 
-[[http://www.orientechnologies.com/images/cache-flow.png]]
+[[http://www.orientdb.org/images/cache-flow.png]]
 
 When the client application asks for a record OrientDB checks:
 - if a **transaction** is begun searches it inside the transaction changed records and returns it if found
