@@ -685,6 +685,10 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 # <a name="wiki-History">History</a>
 
+## <a name="wiki-Version_14">Version 14</a>
+
+To provide more comprehensive support for third party binary drivers, current version of OrientDB distribution is sent along side with protocol version.
+
 ## <a name="wiki-Version_13">Version 13</a>
 
 To support upcoming auto-sharding support feature following changes were done
