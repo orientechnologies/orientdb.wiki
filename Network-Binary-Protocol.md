@@ -74,7 +74,7 @@ For more in-depth information please look at the Java classes:
 
 ## <a name="wiki-Connection">Connection</a>
 
-*(Since 0.9.24-SNAPSHOT Nov 25th 2010)* Once connected, the server sends a short number (2 byte) containing the binary protocol number. The client should check that it supports that version of the protocol. Every time the protocol changes the version is incremented.
+*(Since 0.9.24-SNAPSHOT Nov 25th 2010)* Once connected, the server sends a short number (2 byte) containing the binary protocol number and string containing current version of OrientDB distribution (Since 1.3.0 -SNAPSHOT Feb 09 2013). The client should check that it supports that version of the protocol. Every time the protocol changes the version is incremented.
 
 ## <a name="wiki-Getting_started">Getting started</a>
 
