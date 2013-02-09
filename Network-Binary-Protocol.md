@@ -707,6 +707,7 @@ To support upcoming auto-sharding support feature following changes were done
 # <a name="wiki-Compatibility">Compatibility</a>
 
 Current release of OrientDB server supports older client versions.
+- version 13: 100% compatible. 1.3-SNAPSHOT
 - version 12: 100% compatible. 1.3-SNAPSHOT
 - version 11: 100% compatible. 1.0-SNAPSHOT
 - version 10: 100% compatible. 1.0rc9-SNAPSHOT
