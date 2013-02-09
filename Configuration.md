@@ -36,7 +36,7 @@ Put in the <code>&lt;properties&gt;</code> section of the file **orientdb-server
 ```
 ## Parameters ##
 
-To know more look at the Java enum: [OGlobalConfiguration.java](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/config/OGlobalConfiguration.java).
+To know more look at the Java enum: [OGlobalConfiguration.java](https://github.com/nuvolabase/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/config/OGlobalConfiguration.java).
 <table><tbody>
   <tr><th>Area</th><th>Parameter</th><th>Default 32bit</th><th>Default 64bit</th><th>Default Server 32bit</th><th>Default Server 64bit</th><th>Allowed input</th><th>Description</th><th>Since</th></tr>
   <tr><td>Environment</td><td><code>environment.dumpCfgAtStartup</code></td><td>true</td><td>true</td><td>true</td><td>true</td><td>true or false</td><td>Dumps the configuration at application startup</td></tr>
