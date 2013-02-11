@@ -11,6 +11,8 @@ TODO
 
 ### Tinkerpop Blueprints APIs
 
+#### Connecting to a database
+
 The first object you need is a `Graph` or a `TransationalGraph` (which supports transaction demarcation):
 
 ```
@@ -49,6 +51,8 @@ odb.setUseCustomTypes(true);
 odb.createVertexType("Person");
 odb.createVertexType("Address");
 ```
+
+#### Inserting vertices and graph
 
 To add vertices into the database with the Blueprints API:
 
