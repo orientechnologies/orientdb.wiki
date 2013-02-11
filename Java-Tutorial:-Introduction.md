@@ -13,17 +13,17 @@ TODO
 
 #### Connecting to a database
 
-The first object you need is a `Graph` or a `TransationalGraph` (which supports transaction demarcation):
+The first object you need is a `Graph` or a `TransactionalGraph` (which supports transaction demarcation):
 
 ```
 import com.tinkerpop.blueprints.TransactionalGraph;
 import com.tinkerpop.blueprints.impls.orient.OrientGraph;
 
-TransationalGraph graph = new OrientGraph("local:test", "username", "password");
-// or TransationalGraph graph = new OrientGraph("remote:localhost/test", "username", "password");
+TransactionalGraph graph = new OrientGraph("local:test", "username", "password");
+// or TransactionalGraph graph = new OrientGraph("remote:localhost/test", "username", "password");
 ```
 
-In the following examples, until we introduce transactions, `TransationalGraph` and `Graph` are used in an interchangeable way.
+In the following examples, until we introduce transactions, `TransactionalGraph` and `Graph` are used in an interchangeable way.
 
 Another possibility is to create the database connection with the OrientDB APIs (this would make it possible to call tuning APIs, for instance), and then "wrap" it into an `OrientGraph`:
 
@@ -33,7 +33,7 @@ import com.tinkerpop.blueprints.TransactionalGraph;
 import com.tinkerpop.blueprints.impls.orient.OrientGraph;
 
 OGraphDatabase odb = new OGraphDatabase("local:test").create();
-TransationalGraph graph = new OrientGraph(odb);
+TransactionalGraph graph = new OrientGraph(odb);
 ```
 
 In any case, from a `TransactionalGraph` (or a `Graph`) it's always possible to get a reference to the OrientDB API:
