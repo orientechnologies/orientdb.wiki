@@ -21,6 +21,7 @@ TransationalGraph graph = new OrientGraph("local:test", "username", "password");
 // or TransationalGraph graph = new OrientGraph("remote:localhost/test", "username", "password");
 ```
 
+In the following examples, until we introduce transactions, `TransationalGraph` and `Graph` are used in an interchangeable way.
 
 Another possibility is to create the database connection with the OrientDB APIs (this would make it possible to call tuning APIs, for instance), and then "wrap" it into an `OrientGraph`:
 
@@ -33,7 +34,7 @@ OGraphDatabase odb = new OGraphDatabase("local:test").create();
 TransationalGraph graph = new OrientGraph(odb);
 ```
 
-In any case, from a TransactionalGraph (or a Graph) it's always possible to get a reference to the OrientDB API:
+In any case, from a `TransactionalGraph` (or a `Graph`) it's always possible to get a reference to the OrientDB API:
 
 ```
 import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
@@ -41,7 +42,7 @@ import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
 OGraphDatabase odb = ((OrientGraph)graph).getRawGraph();
 ```
 
-An example of use of OGraphDatabase is for operating in schema-ful mode, in which you can define your custom types that you'll later use:
+An example of use of `OGraphDatabase` is for operating in schema-ful mode, in which you can define your custom types that you'll later use:
 
 ```
 odb.setUseCustomTypes(true);
@@ -65,7 +66,7 @@ vAddress.setProperty("city", "San Francisco");
 vAddress.setProperty("state", "California");
 ```
 
-Note the specific Blueprints syntax "class:<class name>" that you must use in the creation of an object to specify its class. It is not mandatory: it is also possible to specify a null value, which means that a "typeless" vertex will be created:
+Note the specific Blueprints syntax `"class:<class name>"` that you must use in the creation of an object to specify its class. It is not mandatory: it is also possible to specify a null value, which means that a "typeless" vertex will be created:
 
 ```
 Vertex vPerson = graph.addVertex(null);
@@ -73,9 +74,9 @@ Vertex vPerson = graph.addVertex(null);
 
 BTW, in this example we have used a partially schema-ful mode, as we defined the vertex types, but not theis properties. OrientDB will dynamically accept everything.
 
-To add an edge a similar API is used:
-
 PENDING: example with definition of properties
+
+To add an edge a similar API is used:
 
 ```
 import com.tinkerpop.blueprints.Graph;
