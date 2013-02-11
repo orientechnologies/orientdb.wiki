@@ -85,7 +85,7 @@ import com.tinkerpop.blueprints.Edge;
 Edge eLives = graph.addEdge(null, vPerson, vAddress, "lives");
 
 ```
-For the edge, we passed `null` to `addEdge()`, so we created an anonymous vertex.
+For the edge, we passed `null` to `addEdge()`, so we created an anonymous edge.
 
 
 Now we have created
