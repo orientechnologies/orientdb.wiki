@@ -39,6 +39,7 @@ TransactionalGraph graph = new OrientGraph(odb);
 In any case, from a `TransactionalGraph` (or a `Graph`) it's always possible to get a reference to the OrientDB API:
 
 ```
+import com.tinkerpop.blueprints.impls.orient.OrientGraph;
 import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
 
 OGraphDatabase odb = ((OrientGraph)graph).getRawGraph();
