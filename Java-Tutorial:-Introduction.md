@@ -33,7 +33,7 @@ import com.tinkerpop.blueprints.impls.orient.OrientGraph;
 
 OGraphDatabase odb = new OGraphDatabase("local:test").create();
 TransationalGraph graph = new OrientGraph(odb);
-```        
+```
 
 In any case, from a TransactionalGraph (or a Graph) it's always possible to get a reference to the OrientDB API:
 
