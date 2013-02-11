@@ -1,7 +1,5 @@
 Previous: [[Tutorials]]   -   Next: [[Java Tutorial: Dunno]]
 
-Coming soon...
-
 If you're only used to traditional RDBMS databases, you'll find that OrientDB is a very different beast: being it able to support a document mode, a graph mode, and an object-oriented mode different Java APIs are required. But there are some similarities too: in a roughly similar way to JDBC, a [Blueprints](https://github.com/tinkerpop/blueprints/) API exists, made by Tinkerpop, which supports the basic operations on a graph database. There is an OrientDB "driver" (or, better, "adapter") which makes it possible to operate without having to deal with OrientDB classes, and the resulting code should be mainly portable (Blueprints offers more adapters for other graph database products).
 
 In any case, if you need to tweak with the database configuration you need to directly use the OrientDB APIs. Of course, a good idea is to use a mix: Blueprints when you can, and the OrientDB APIs when you are forced to.
@@ -40,8 +38,6 @@ In any case, from a TransactionalGraph (or a Graph) it's always possible to get 
 ```
 import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
 
-...
-
 OGraphDatabase odb = ((OrientGraph)graph).getRawGraph();
 ```
 
@@ -56,6 +52,9 @@ odb.createVertexType("Address");
 To add vertices into the database with the Blueprints API:
 
 ```
+import com.tinkerpop.blueprints.Graph;
+import com.tinkerpop.blueprints.Vertex;
+
 Vertex vPerson = graph.addVertex("class:Person");
 vPerson.setProperty("firstName", "John");
 vPerson.setProperty("lastName", "Smith");
@@ -69,11 +68,6 @@ vAddress.setProperty("state", "California");
 Note the specific Blueprints syntax "class:<class name>" that you must use in the creation of an object to specify its class. It is not mandatory: it is also possible to specify a null value, which means that a "typeless" vertex will be created:
 
 ```
-import com.tinkerpop.blueprints.Graph;
-import com.tinkerpop.blueprints.Vertex;
-
-...
-
 Vertex vPerson = graph.addVertex(null);
 ```
 
@@ -85,11 +79,9 @@ PENDING: example with definition of properties
 
 ```
 import com.tinkerpop.blueprints.Graph;
-import com.tinkerpop.blueprints.Vertex;
+import com.tinkerpop.blueprints.Edge;
 
-...
-
-graph.addEdge(null, vPerson, vAddress, "lives");
+Edge eLives = graph.addEdge(null, vPerson, vAddress, "lives");
 ```
 
 Now we have created
