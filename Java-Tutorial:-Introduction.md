@@ -53,7 +53,7 @@ odb.createVertexType("Person");
 odb.createVertexType("Address");
 ```
 
-The Blueprint adapter is _thread-safe_ and would automatically create a transaction when needed (e.g. at the first operation if a transaction hasn't been explicitly started). You have to specify where the transaction ends (commit or rollback) - see below for more details.
+The Blueprint adapter is **thread-safe** and will **automatically create a transaction when needed** (e.g. at the first operation if a transaction hasn't been explicitly started). You have to specify where the transaction ends (commit or rollback) - see below for more details.
 
 
 
@@ -94,7 +94,7 @@ Edge eLives = graph.addEdge(null, vPerson, vAddress, "lives");
 ```
 We passed `null` to `addEdge()`, so we created an edge with the `OGraphEdge` class, which is the superclass of all edges in OrientDB. A consequence is that in a query we won't be able to distinguish it from other edges (but for its label).
 
-The Blueprints adapter automatically saves changes to the database (in contrast to the native OrientDB API which requires an explicit call to `save()`). Please remember that saving is a different operation than committing.
+The Blueprints adapter **automatically saves changes to the database** (in contrast to the native OrientDB API which requires an explicit call to `save()`). Please remember that saving is a different operation than committing.
 
 
 Now we have created
