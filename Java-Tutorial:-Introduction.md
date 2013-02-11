@@ -15,7 +15,7 @@ TODO
 
 The first object you need is a `Graph` or a `TransactionalGraph` (which supports transaction demarcation):
 
-```
+```java
 import com.tinkerpop.blueprints.TransactionalGraph;
 import com.tinkerpop.blueprints.impls.orient.OrientGraph;
 
@@ -27,7 +27,7 @@ In the following examples, until we introduce transactions, `TransactionalGraph`
 
 Another possibility is to create the database connection with the OrientDB APIs (this would make it possible to call tuning APIs, for instance), and then "wrap" it into an `OrientGraph`:
 
-```
+```java
 import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
 import com.tinkerpop.blueprints.TransactionalGraph;
 import com.tinkerpop.blueprints.impls.orient.OrientGraph;
@@ -38,7 +38,7 @@ TransactionalGraph graph = new OrientGraph(odb);
 
 In any case, from a `TransactionalGraph` (or a `Graph`) it's always possible to get a reference to the OrientDB API:
 
-```
+```java
 import com.tinkerpop.blueprints.impls.orient.OrientGraph;
 import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
 
@@ -47,7 +47,7 @@ OGraphDatabase odb = ((OrientGraph)graph).getRawGraph();
 
 An example of use of `OGraphDatabase` is for operating in schema-ful mode, in which you can define your custom types that you'll later use:
 
-```
+```java
 odb.setUseCustomTypes(true);
 odb.createVertexType("Person");
 odb.createVertexType("Address");
@@ -61,7 +61,7 @@ The Blueprint adapter is _thread-safe_ and would automatically create a transact
 
 To add vertices into the database with the Blueprints API:
 
-```
+```java
 import com.tinkerpop.blueprints.Graph;
 import com.tinkerpop.blueprints.Vertex;
 
@@ -77,7 +77,7 @@ vAddress.setProperty("state", "California");
 
 Note the specific Blueprints syntax `"class:<class name>"` that you must use in the creation of an object to specify its class. It is not mandatory: it is also possible to specify a `null` value, which means that a vertex will be created with the class `OGraphVertex`, as it's the superclass of all vertices in OrientDB):
 
-```
+```java
 Vertex vPerson = graph.addVertex(null);
 ```
 
@@ -85,7 +85,7 @@ A consequence is that in a query we won't be able to distinguish it from other v
 
 To add an edge a similar API is used:
 
-```
+```java
 import com.tinkerpop.blueprints.Graph;
 import com.tinkerpop.blueprints.Edge;
 
