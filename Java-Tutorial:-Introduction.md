@@ -74,7 +74,7 @@ vAddress.setProperty("city", "San Francisco");
 vAddress.setProperty("state", "California");
 ```
 
-Note the specific Blueprints syntax `"class:<class name>"` that you must use in the creation of an object to specify its class. It is not mandatory: it is also possible to specify a null value, which means that a "typeless" vertex will be created:
+Note the specific Blueprints syntax `"class:<class name>"` that you must use in the creation of an object to specify its class. It is not mandatory: it is also possible to specify a `null` value, which means that a "typeless" vertex will be created (in practice, the class `OGraphVertex` is used, as it's the superclass of all vertices in OrientDB):
 
 ```
 Vertex vPerson = graph.addVertex(null);
@@ -89,7 +89,7 @@ import com.tinkerpop.blueprints.Edge;
 Edge eLives = graph.addEdge(null, vPerson, vAddress, "lives");
 
 ```
-For the edge, we passed `null` to `addEdge()`, so we created an anonymous edge.
+We passed `null` to `addEdge()`, so we created a typeless edge (in practice, it will have the `OGraphEdge` class, which is the superclass of all edges in OrientDB).
 
 
 Now we have created
