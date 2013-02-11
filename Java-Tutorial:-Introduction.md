@@ -52,6 +52,10 @@ odb.createVertexType("Person");
 odb.createVertexType("Address");
 ```
 
+The Blueprint adapter is _thread-safe_ and would automatically create a transaction when needed (e.g. at the first operation if a transaction hasn't been explicitly started). You have to specify where the transaction ends (commit or rollback) - see below for more details.
+
+
+
 #### Inserting vertices and edges
 
 To add vertices into the database with the Blueprints API:
