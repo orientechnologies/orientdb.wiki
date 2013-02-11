@@ -61,6 +61,13 @@ To create a new role use the SQL INSERT remembering to assign the status 'ACTIVE
     insert into orole set name = 'developer', mode = 0
 ```
 
+#### Inherited roles
+Roles can inherit permissions from other roles in a Object Oriented fashion. To let a role extend another one add the parent role in the "inheritedRole" attribute. Example to let "appuser" role to inherit the "writer" role settings:
+
+```sql
+    update orole set inheritedRole = (select from orole where name = 'writer') where name = 'appuser'
+```
+
 #### Working modes
 
 The supported "working modes" are:
@@ -99,7 +106,6 @@ For example, if you want to allow only the Read and Update permissions, you coul
     READ:               #0001 - 1
     UPDATE:             #1000 - 8
     Permission to use:  #1001 - 9
-
 
 ### Resources
 
