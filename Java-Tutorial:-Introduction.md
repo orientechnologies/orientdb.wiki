@@ -2,9 +2,10 @@ Previous: [[Tutorials]]   -   Next: [[Java Tutorial: Dunno]]
 
 Coming soon...
 
-If you're only used to traditional RDBMS databases, you'll find that OrientDB is a very different beast: being it able to support a document mode, a graph mode, and an object-oriented mode different Java APIs are required. But there are some similarities too: in a roughly similar way to JDBC, a Blueprints API exists, made by Tinkerpop, which supports the basic operations on a graph database. There is an OrientDB "driver" (or, better, "adapter") which makes it possible to operate without having to deal with OrientDB classes, and the resulting code should be mainly portable.
+If you're only used to traditional RDBMS databases, you'll find that OrientDB is a very different beast: being it able to support a document mode, a graph mode, and an object-oriented mode different Java APIs are required. But there are some similarities too: in a roughly similar way to JDBC, a [Blueprints](https://github.com/tinkerpop/blueprints/) API exists, made by Tinkerpop, which supports the basic operations on a graph database. There is an OrientDB "driver" (or, better, "adapter") which makes it possible to operate without having to deal with OrientDB classes, and the resulting code should be mainly portable (Blueprints offers more adapters for other graph database products).
 
-In any case, if you need to tweak with the database configuration you need to directly use the OrientDB APIs.
+In any case, if you need to tweak with the database configuration you need to directly use the OrientDB APIs. Of course, a good idea is to use a mix: Blueprints when you can, and the OrientDB APIs when you are forced to.
+
 
 ### OrientDB Java APIs
 
@@ -33,6 +34,71 @@ import com.tinkerpop.blueprints.impls.orient.OrientGraph;
 OGraphDatabase odb = new OGraphDatabase("local:test").create();
 TransationalGraph graph = new OrientGraph(odb);
 ```        
+
+In any case, from a TransactionalGraph (or a Graph) it's always possible to get a reference to the OrientDB API:
+
+```
+import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
+
+...
+
+OGraphDatabase odb = ((OrientGraph)graph).getRawGraph();
+```
+
+An example of use of OGraphDatabase is for operating in schema-ful mode, in which you can define your custom types that you'll later use:
+
+```
+odb.setUseCustomTypes(true);
+odb.createVertexType("Person");
+odb.createVertexType("Address");
+```
+
+To add vertices into the database with the Blueprints API:
+
+```
+Vertex vPerson = graph.addVertex("class:Person");
+vPerson.setProperty("firstName", "John");
+vPerson.setProperty("lastName", "Smith");
+
+Vertex vAddress = graph.addVertex("class:Address");
+vAddress.setProperty("street", "Van Ness Ave.");
+vAddress.setProperty("city", "San Francisco");
+vAddress.setProperty("state", "California");
+```
+
+Note the specific Blueprints syntax "class:<class name>" that you must use in the creation of an object to specify its class. It is not mandatory: it is also possible to specify a null value, which means that a "typeless" vertex will be created:
+
+```
+import com.tinkerpop.blueprints.Graph;
+import com.tinkerpop.blueprints.Vertex;
+
+...
+
+Vertex vPerson = graph.addVertex(null);
+```
+
+BTW, in this example we have used a partially schema-ful mode, as we defined the vertex types, but not theis properties. OrientDB will dynamically accept everything.
+
+To add an edge a similar API is used:
+
+PENDING: example with definition of properties
+
+```
+import com.tinkerpop.blueprints.Graph;
+import com.tinkerpop.blueprints.Vertex;
+
+...
+
+graph.addEdge(null, vPerson, vAddress, "lives");
+```
+
+Now we have created
+
+```
+[John Smith:Person] --[lives]--> [Van Ness Ave. …:Address]
+```
+
+For the edge, we passed null, so we created an anonymous vertex.
 
 
 Previous: [[Tutorials]]   -   Next: [[Java Tutorial: Dunno]]
