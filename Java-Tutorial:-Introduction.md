@@ -76,10 +76,6 @@ Note the specific Blueprints syntax `"class:<class name>"` that you must use in 
 Vertex vPerson = graph.addVertex(null);
 ```
 
-BTW, in this example we have used a partially schema-ful mode, as we defined the vertex types, but not theis properties. OrientDB will dynamically accept everything.
-
-PENDING: example with definition of properties
-
 To add an edge a similar API is used:
 
 ```
@@ -87,7 +83,10 @@ import com.tinkerpop.blueprints.Graph;
 import com.tinkerpop.blueprints.Edge;
 
 Edge eLives = graph.addEdge(null, vPerson, vAddress, "lives");
+
 ```
+For the edge, we passed `null` to `addEdge()`, so we created an anonymous vertex.
+
 
 Now we have created
 
@@ -95,7 +94,12 @@ Now we have created
 [John Smith:Person] --[lives]--> [Van Ness Ave. …:Address]
 ```
 
-For the edge, we passed null, so we created an anonymous vertex.
+
+
+BTW, in this example we have used a partially schema-ful mode, as we defined the vertex types, but not theirs properties. OrientDB will dynamically accept everything.
+
+PENDING: example with definition of properties
+
 
 
 Previous: [[Tutorials]]   -   Next: [[Java Tutorial: Dunno]]
