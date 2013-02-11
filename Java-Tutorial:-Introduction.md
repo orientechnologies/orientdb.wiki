@@ -52,7 +52,7 @@ odb.createVertexType("Person");
 odb.createVertexType("Address");
 ```
 
-#### Inserting vertices and graph
+#### Inserting vertices and edges
 
 To add vertices into the database with the Blueprints API:
 
