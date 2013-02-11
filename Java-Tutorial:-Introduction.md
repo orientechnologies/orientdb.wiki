@@ -94,6 +94,7 @@ Edge eLives = graph.addEdge(null, vPerson, vAddress, "lives");
 ```
 We passed `null` to `addEdge()`, so we created an edge with the `OGraphEdge` class, which is the superclass of all edges in OrientDB. A consequence is that in a query we won't be able to distinguish it from other edges (but for its label).
 
+The Blueprints adapter automatically saves changes to the database (in contrast to the native OrientDB API which requires an explicit call to `save()`). Please remember that saving is a different operation than committing.
 
 
 Now we have created
