@@ -14,7 +14,7 @@ The RDBMS stores in the Customer table the value of the target record to connect
 
 To retrieve the address connected to the customer "Luca" the query in a RDBMS would be:
 
-    SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' WHERE A.address = B.id
+    SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND A.address = B.id
 
 This is a **JOIN**! The JOIN is executed at run-time every time you retrieve a relationship.
 
