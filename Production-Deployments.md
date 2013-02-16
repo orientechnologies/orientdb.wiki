@@ -26,6 +26,10 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 <a href="http://www.skypaz.com"><img src="http://www.skypaz.com/api?provider=Apps.Files&service=FileContent&id=73U2J9G1Q87XQKXB" width="120" /></a>
 [Skypaz](http://www.skypaz.com) is an integration platform-as-a-service using OrientDB to transactions monitoring (1M trx/day) for analytics and billing purposes.
 
+### [BaasBox](http://www.baasbox.com)
+<a href="http://www.baasbox.com"><img src="http://www.baasbox.com/wp-content/uploads/2013/01/baasbox_logo.png" width="120" /></a>
+[BaasBox](http://www.baasbox.com) is the first Back-end as a Service Open Source, free to downaload, free to use, free to modify. BaasBox is a server that provides general backend services for your mobile Apps and RIAs (Rich Internet Applications). Baas stands for Backend as a Service, i.e. a set of middleware features exposed like services from a service provider. These features generally cover topics like user management, content management, mobile specific stuffs like geospatial functions, checkins, venues enumerations, and so on.
+
 ### [Presentz](http://presentz.org)
 <a href="http://presentz.org/"><img src="http://www.orientdb.org/images/presentz.png" width="75" /></a>
 [Presentz](http://presentz.org) is a mashup, as it merges things like Vimeo, Youtube, Slideshare and Speakerdeck. But you can use images and video files as well, unleashing the HTML5 video tag power. [Presentz](http://presentz.org) wants to be easy to use: watch a talk, comment it, make a brand new one and share it. If there is something that doesn't work for you, tell us by email or on twitter: we'll fix it. Take a look at the featured talks: the demos are just below, the others are in the talks section.
