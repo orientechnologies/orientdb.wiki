@@ -28,7 +28,7 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 
 ### [BaasBox](http://www.baasbox.com)
 <a href="http://www.baasbox.com"><img src="http://www.baasbox.com/wp-content/uploads/2013/01/baasbox_logo.png" width="120" /></a>
-[BaasBox](http://www.baasbox.com) is the first Back-end as a Service Open Source, free to downaload, free to use, free to modify. BaasBox is a server that provides general backend services for your mobile Apps and RIAs (Rich Internet Applications). Baas stands for Backend as a Service, i.e. a set of middleware features exposed like services from a service provider. These features generally cover topics like user management, content management, mobile specific stuffs like geospatial functions, checkins, venues enumerations, and so on.
+[BaasBox](http://www.baasbox.com) is the first Back-end as a Service Open Source, free to downaload, free to use, free to modify. BaasBox is a server that provides general backend services for your mobile Apps and RIAs (Rich Internet Applications). Baas stands for Backend as a Service: a set of middleware features exposed like services from a service provider. These features generally cover topics like user management, content management, mobile specific stuffs like geospatial functions, checkins, venues enumerations, and so on. BaasBox uses OrientDB as persistence engine.
 
 ### [Presentz](http://presentz.org)
 <a href="http://presentz.org/"><img src="http://www.orientdb.org/images/presentz.png" width="75" /></a>
