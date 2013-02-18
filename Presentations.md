@@ -3,8 +3,8 @@
 
 ## Videos and Presentations in English
 
-- Presentation *Switching from relational to the graph model* by Luca Garulli at [All Your Base conference](http://allyourbaseconf.com) on November, 23rd 2012
- - Video soon ![](http://www.orientdb.org/images/video-2012-ayb-oxford.jpg)
+- Video *Switching from relational to the graph model* by Luca Garulli at [All Your Base conference](http://allyourbaseconf.com) on November, 23rd 2012
+ - [![](http://www.orientdb.org/images/video-2012-ayb-oxford.jpg)](http://vimeo.com/56630862)
  - [Slides](http://www.slideshare.net/lvca/switching-from-relational-to-the-graph-model)
 - Video **Graph databases and PHP: time for serious stuff** by Alessandro Nadalin and David Funaro at [PHPcon Poland](http://www.phpcon.pl/2011/en/agenda) on October 21, 2011
   - [![](http://www.orientdb.org/images/video-2011-phpcon-poland.png)](http://vimeo.com/53451968)
