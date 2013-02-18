@@ -7,34 +7,34 @@ The relational model (and RDBMS - relational database management systems) has lo
 
 Since mostly everyone is familiar with the relational model (30+ years dominance spreading over generations of developers) let's look at how relationships are managed. We will use the relationships between the Customer and Address tables.
 
-## 1 to 1 relationship ##
-The RDBMS stores in the Customer table the value of the target record to connect of Address table. This is a foreign key that points to the primary key of Address table: 
+## 1-to-1 relationship ##
+RDBMS stores in the Customer table the value of the target record in the Address table. This is a **foreign key** that points to the **primary key** of the Address table: 
 
 ![RDBMS 1-to-1](http://www.orientdb.org/images/rdbms-1to1.jpg)
 
-To retrieve the address connected to the customer "Luca" the query in a RDBMS would be:
+To retrieve the address pointed to by customer "Luca" the query in RDBMS would be:
 
     SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND A.address = B.id
 
-This is a **JOIN**! The JOIN is executed at run-time every time you retrieve a relationship.
+This is a **JOIN**! A JOIN is executed at run-time every time you retrieve a relationship.
 
-## 1 to Many relationship ##
+## 1-to-Many relationship ##
 
-Since the RDBMS has no the concept of collection, you cannot put multiple foreign keys in the Customer table. So the way to manage a 1 to Many relationship is by moving the foreign key to the Address table. 
+Since RDBMS have no concept of collection, the Customer table cannot have multiple foreign keys. The way to manage a 1-to-Many relationship is by moving the foreign key to the Address table. 
 
 ![RDBMS 1-to-N](http://www.orientdb.org/images/rdbms-1toN.jpg)
 
-To extract all the addresses of Customer 'Luca' the query in a RDBMS would be:
+To extract all addresses of Customer 'Luca' the query in RDBMS reads:
 
     SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND B.customer = A.id
 
-## Many to Many relationship ##
+## Many-to-Many relationship ##
 
-The most complex case is the Many to Many relationship. To handle this type of association the RDBMS needs a separate table that connects both Customer and Addresses in any combination. This means that at run-time it's a double JOIN per record.
+The most complex case is the Many-to-Many relationship. To handle this type of association, RDBMS need a separate (intermediary) table that matches both Customer and Addresses in all required combinations. This results in a **double JOIN** per record at runtime;
 
 ![RDBMS Many-to-Many](http://www.orientdb.org/images/rdbms-NtoM.jpg)
 
-To extract all the addresses of Customer 'Luca' the query in a RDBMS would be:
+To extract all addresses of Customer 'Luca' the query in RDBMS becomes:
 
     SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = 'Luca' AND B.id = A.id AND B.address = C.id
 
