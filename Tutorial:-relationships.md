@@ -3,7 +3,7 @@ Previous : [[Tutorial: SQL Select]] - Next: [[Tutorial: Coming soon]]
 The most important feature of a **graph** database is the management of **relationships**. Many users comes to OrientDB from [MongoDB](http://www.mongodb.org) or other document databases because they lack an efficient support for relationships.
 
 # Relational Model #
-The relational model (and RDBMS) has long been thought to be the best way to handle relationships. This page suggests a fresh approach of the topic.
+The relational model (and RDBMS - relational database management systems) has long been thought to be the best way to handle relationships. This page suggests a fresh approach of the topic.
 
 Since mostly everyone is familiar with the relational model (30+ years dominance spreading over generations of developers) let's look at how relationships are managed. We will use the relationships between the Customer and Address tables.
 
