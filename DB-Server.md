@@ -8,13 +8,13 @@ OrientDB Server (DB-Server from now) is a multi-threaded Java application that l
 
 # Start the server
 
-To start the server execute the script bin/orient-db.sh (or bin/orient-db.bat in MS Windows systems). By default both interfaces are active: binary and http. If you want to disable one of these change the [Server configuration](#Configuration).
+To start the server, execute bin/orient-db.sh (or bin/orient-db.bat on Microsoft Windows systems). By default both the binary and http interfaces are active. If you want to disable one of these change the [Server configuration](#Configuration).
 
-When the server starts try to acquire the port 2424 for the binary protocol and 2480 for the HTTP one. If some port is busy the next one will be taken until the port it's free. By default the range for binary protocol is 2424-2430 and 2480-2490 for the http one, but you can always change these settings in [Server configuration](#Configuration).
+Upon startup, the server runs on port 2424 for the binary protocol and 2480 for the http one. If a port is busy the next free one will be used. The default range is 2424-2430 (binary) and 2480-2490 (http). These default ranges can be changed in in [Server configuration](#Configuration).
 
 # Stop the server
 
-To stop a running server just press CTRL+C in the open window that runs the Server instance or soft kill the process to be sure that the opened databases close softly. Soft kill in MS Windows systems can be done by closing the window. In Unix like systems a kill it's enought (Don't use kill -9 unless you want to force a hard shutdown).
+To stop a running server, press CTRL+C in the open shell that runs the Server instance or soft kill the process to be sure that the opened databases close softly. Soft killing on Windows can be done by closing the window. On Unix-like systems, a simple kill is enough (Do not use kill -9 unless you want to force a hard shutdown).
 
 # Connect to the server
 
@@ -28,7 +28,7 @@ Starting from the release 0.9.13 Orient comes with the [OrientDB Studio applicat
 
 ## Write your application
 
-To start writing your first application with Orient you need to consider the language to use. If you plan to use Java you can use the [[native APIs|Java-API]]. For all the other languages you can use the [HTTP RESTful protocol](OrientDB_REST).
+Consider the [[native APIs|Java-API]] if you use Java. For all the other languages you can use the [HTTP RESTful protocol](OrientDB_REST).
 
 # Cluster
 
