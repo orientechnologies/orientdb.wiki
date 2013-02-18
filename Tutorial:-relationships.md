@@ -38,10 +38,10 @@ To extract all addresses of Customer 'Luca' the query in RDBMS becomes:
 
     SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = 'Luca' AND B.id = A.id AND B.address = C.id
 
-## What's the problem? ##
-Looking for an ID at run-time, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. That's true, indexes speed up searches but slow down INSERT, UPDATE and DELETE operations.
+## The problem with JOINS ##
+Looking for an ID at runtime, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. That's true, indexes speed up searches but slow down INSERT, UPDATE and DELETE operations.
 
-Furthermore they occupy huge space on disk and memory. And the the end are we sure the lookup into an index is so fast? Let's go to understand how indexes works.
+Furthermore they occupy substantial space on disk and memory. And are we sure the lookup into an index is so fast? Let's try to understand how indexes work.
 
 ## Do indexes solve the problem with JOIN? ##
 We've plenty of Indexing algorithms but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree). However all the balanced trees work in similar ways. This is how works when you're looking for "Luca": After only 5 hops the record has been found.
