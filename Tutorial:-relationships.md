@@ -1,6 +1,6 @@
 Previous : [[Tutorial: SQL Select]] - Next: [[Tutorial: Coming soon]]
 
-The most important feature of a Graph Database is the management of Relationships. Many users comes to OrientDB from [MongoDB](http://www.mongodb.org) or other Document databases because the lack of an efficient support for relationships.
+The most important feature of a **graph** database is the management of **relationships**. Many users comes to OrientDB from [MongoDB](http://www.mongodb.org) or other document databases because they lack an efficient support for relationships.
 
 # Relational Model #
 If you believed that the Relational DBMS was the best way to manage "Relations" you could change idea after have read this page.
