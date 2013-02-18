@@ -3,9 +3,9 @@ Previous : [[Tutorial: SQL Select]] - Next: [[Tutorial: Coming soon]]
 The most important feature of a **graph** database is the management of **relationships**. Many users comes to OrientDB from [MongoDB](http://www.mongodb.org) or other document databases because they lack an efficient support for relationships.
 
 # Relational Model #
-If you believed that the Relational DBMS was the best way to manage "Relations" you could change idea after have read this page.
+The relational model (and RDBMS) has long been thought to be the best way to handle relationships. This page suggests a fresh approach of the topic.
 
-Since everybody knows the Relational model (30+ years of dominance cover the developers of all the ages) let's look at how it manages relationships. We're going to use the relationships between Customer and Address tables.
+Since mostly everyone is familiar with the relational model (30+ years dominance spreading over generations of developers) let's look at how relationships are managed. We will use the relationships between the Customer and Address tables.
 
 ## 1 to 1 relationship ##
 The RDBMS stores in the Customer table the value of the target record to connect of Address table. This is a foreign key that points to the primary key of Address table: 
