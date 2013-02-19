@@ -1,4 +1,4 @@
-Previous : [[Tutorial: Run the server]] - Next: [[Tutorial: Classes]]
+[Previous (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server) - [Next (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
 
 To use the database let's start from the command line console by executing **console.sh** (or **console.bat** on Windows) in bin directory:
 
@@ -120,4 +120,4 @@ Type the "help" command to know all the available console commands:
 
 For more information look at [Console](Console-Commands) page.
 
-Previous : [[Tutorial: Run the server]] - Next: [[Tutorial: Classes]]
+[Previous (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server) - [Next (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
