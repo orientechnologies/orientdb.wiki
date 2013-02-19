@@ -1,4 +1,4 @@
-Previous [[Tutorial: Introduction to the NoSQL world]] - Next: [[Tutorial: Run the server]]
+[Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server)
 
 After explaining the [meaning of NoSQL](Tutorial: Introduction to the NoSQL world) and motivations that have pushed developers and software companies to invest in these new products, we look forward to OrientDB: an open source project, released under the [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html), to ensure full freedom use, including commercial.
 
@@ -28,4 +28,4 @@ The Mac OS X, Linux and UNIX OS in general have to change the permissions to exe
 
     > chmod u+x bin/*.sh
 
-Previous [[Tutorial: Introduction to the NoSQL world]] - Next: [[Tutorial: Run the server]]
+[Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server)
