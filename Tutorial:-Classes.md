@@ -1,4 +1,4 @@
-Previous : [[Tutorial: Run the console]] - Next: [[Tutorial: Clusters]]
+[Previous (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console) - [Next (Clusters)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters)
 
 As with the relational DBMS, in OrientDB we have the concept of [records](Concepts#record) as an element of storage: there are different types of [records](Concepts#record), but over the next examples we always use the [document](Concepts#document). A [document](Concepts#document) is composed of attributes and can belong to one [class](Concepts#class). From now on we will refer to the attributes also with the term of fields and properties.
 
@@ -91,4 +91,4 @@ The first column is a number used as an identifier to display the record's detai
                    roles : [#4:0=#4:0]         
 
 
-Previous : [[Tutorial: Run the console]] - Next: [[Tutorial: Clusters]]
+[Previous (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console) - [Next (Clusters)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters)
