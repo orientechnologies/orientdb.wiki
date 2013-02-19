@@ -1,4 +1,4 @@
-Previous: [[Tutorial: Installation]]   -   Next: [[Tutorial: Run the console]]
+[Previous (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation) - [Next (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)
 
 Once we've got a binary distribution of OrientDB let's start the server by execution the **server.sh** (or **server.bat** on Windows) under the bin directory:
 
@@ -50,4 +50,4 @@ OrientDB Server listens, by default, on 2 different ports for binary and HTTP co
 - **binary** are used by console and clients that use drivers support the [Binary protocol](Network-Binary-Protocol)
 - **http** are used by [Studio web tool](OrientDB_Studio), all clients that use drivers support the [HTTP/REST protocol](OrientDB_REST) and [CURL tool](http://en.wikipedia.org/wiki/CURL)
 
-Previous: [[Tutorial: Installation]]   -    Next: [[Tutorial: Run the console]]
+[Previous (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation) - [Next (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)
