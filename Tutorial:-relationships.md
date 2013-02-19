@@ -1,4 +1,4 @@
-Previous : [[Tutorial: SQL Select]] - Next: [[Tutorial: Coming soon]]
+[Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select) - Coming soon
 
 The most important feature of a **graph** database is the management of **relationships**. Many users comes to OrientDB from [MongoDB](http://www.mongodb.org) or other document databases because they lack an efficient support for relationships.
 
@@ -53,4 +53,4 @@ But what about having millions or billions of records? These hops would be much 
 # Relations in OrientDB #
 Coming soon...
 
-Previous : [[Tutorial: SQL Select ]] - Next: [[Tutorial: Coming soon]]
+[Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select) - Coming soon
