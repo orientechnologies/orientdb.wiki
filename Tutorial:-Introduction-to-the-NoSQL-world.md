@@ -14,4 +14,4 @@ NoSQL based solutions provide in general powerful, scalable and flexible way to 
 
 Each of these categories has its own peculiarities and limitations. There is not a single solutions which is better than all the others, however certain types of databases are better at solving specific problems which leads to the motto of NoSQL: choose the best tool for your specific case. In the following parts of this turotial we will look closely at **OrientDB**, an open source NoSQL product of new generation.
 
-Next: [[Tutorial: Installation]]
+[Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
