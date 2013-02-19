@@ -1,4 +1,4 @@
-Previous : [[Tutorial: Classes]] - Next: [[Tutorial: RecordID]]
+[Previous (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes) - [Next (Record ID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID)
 
 Even though we talked about classes, this is a logical concept in OrientDB. The records are stored in [cluster](Concepts#cluster).
 
@@ -71,4 +71,4 @@ Since by default each class has own cluster we can query database's users by cla
 
 The result is identical to "browse class ouser" executed before.
 
-Previous : [[Tutorial: Classes]] - Next: [[Tutorial: RecordID]]
+[Previous (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes) - [Next (Record ID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID)
