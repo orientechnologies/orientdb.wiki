@@ -9,10 +9,10 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 - [Run the server](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server)
 - [Run the console](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)
 - [Classes](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
-- [Clusters](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-clusters)
-- [Record ID](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-recordid)
-- [SQL select](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-sql-select)
-- [Relationships](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-relationships)
+- [Clusters](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters)
+- [Record ID](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID)
+- [SQL select](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select)
+- [Relationships](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)
 
 ### Java tutorial ###
 
