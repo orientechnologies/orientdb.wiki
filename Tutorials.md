@@ -2,9 +2,28 @@
 
 This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
 
-- [First tutorial: learn OrientDB from scratch](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
-- [[Java Tutorial: Introduction]]
+### Basics ###
+
+- [Introduction to the NoSQL world](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world)
+- [Installation](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
+- [Run the server](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server)
+- [Run the console](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)
+- [Classes](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
+- [Clusters](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-clusters)
+- [Record ID](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-recordid)
+- [SQL select](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-sql-select)
+- [Relationships](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-relationships)
+
+### Java tutorial ###
+
+- [Introduction](https://github.com/nuvolabase/orientdb/wiki/Java-Tutorial:-Introduction)
+
+### PHP tutorial ###
+
 - [[PHP Tutorial: Introduction]]
+
+### Node.js tutorial ###
+
 - [[Node.js Tutorial: Introduction]]
 
 ## External tutorials ##
