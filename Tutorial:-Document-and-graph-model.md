@@ -6,7 +6,7 @@ OrientDB supports document and graph data models which provide extended set of f
 
 ### Document model
 
-Data in this model are stored inside documents. Document is a set of key/value pairs where key allows to access it's value. Value can hold for example primitive data type, embedded document or array of another values. Schema of document is not typicaly enforced therefore it's flexible to changes. Documents are stored into collections in order to group different kinds of data. OrientDB is using the concept of classes and clusters instead of collections for grouping documents which provide several benefits that will be discussed later on. Below is a table which compares document model with classic relational data model:
+Data in this model are stored inside documents. Document is a set of key/value pairs (also called fields or properties) where key allows to access it's value. Value can hold for example primitive data type, embedded document or array of another values. Schema of document is not typicaly enforced therefore it's flexible to changes. Documents are stored into collections in order to group different kinds of data. OrientDB is using the concept of classes and clusters instead of collections for grouping documents which provide several benefits that will be discussed later on. Below is a table which compares document model with classic relational data model:
 
 | Relational model | Document model   | OrientDB document model |
 |------------------|------------------|-------------------------|
@@ -16,6 +16,18 @@ Data in this model are stored inside documents. Document is a set of key/value p
 
 ### Graph model
 
-Graph represents a structure which consists of vertices that are interconnected by edges. 
+Graph represents a network like structure which consists of vertices (also known as nodes) interconnected by edges (also known as relationships). OrientDB's graph model is represented by a concept of property graph. This concept defines the following:
+
+ - **vertex** - entity which can be linked with other vertices and has the following mandatory properties:
+   - unique identifier
+   - set of incoming edges
+   - set of outgoing edges
+ - **edge** - entity which links two vertices and has the following mandatory properties:
+   - unique identifier
+   - link to incoming (also known as head) vertex
+   - link to outgoing (also known as tail) vertex
+   - label which defines the type of connection/relationship between head and tail vertex
+
+Apart from mandatory ones each vertex and edge can also hold a set of custom properties which can be assigned by us.
 
 [Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
