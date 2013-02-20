@@ -24,7 +24,7 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 
 ### Node.js tutorial ###
 
-- [[Node.js Tutorial: Introduction]]
+- [[Node.js Tutorial]](https://github.com/gabipetrovay/node-orientdb/wiki/Blog-Tutorial-with-ExpressJS-and-OrientDB)
 
 ## External tutorials ##
 ### English ###
