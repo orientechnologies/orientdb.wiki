@@ -18,16 +18,16 @@ Data in this model are stored inside documents. Document is a set of key/value p
 
 Graph represents a network like structure which consists of vertices (also known as nodes) interconnected by edges (also known as relationships). OrientDB's graph model is represented by a concept of property graph. This concept defines the following:
 
- - **vertex** - entity which can be linked with other vertices and has the following mandatory properties:
+ - **vertex** - is an entity which can be linked with other vertices and has the following mandatory properties:
    - unique identifier
    - set of incoming edges
    - set of outgoing edges
- - **edge** - entity which links two vertices and has the following mandatory properties:
+ - **edge** - is an entity which links two vertices and has the following mandatory properties:
    - unique identifier
    - link to incoming (also known as head) vertex
    - link to outgoing (also known as tail) vertex
    - label which defines the type of connection/relationship between head and tail vertex
 
-Apart from mandatory ones each vertex and edge can also hold a set of custom properties which can be assigned by us.
+Apart from mandatory ones, each vertex or edge can also hold a set of custom properties which can be defined by us which might look like vertices and edges being similar to documents.
 
 [Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
