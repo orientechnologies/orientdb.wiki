@@ -11,6 +11,7 @@ Data in this model are stored inside documents. Document is a set of key/value p
 | Tables           | Collections      | Classes and clusters    |
 | Rows             | Documents        | Documents               |         
 | Columns          | Key/value pairs  | Key/value pairs         |
+| Joins            | not available    | Links                   |
 
 ### Graph model
 
@@ -27,5 +28,13 @@ Graph represents a network like structure which consists of vertices (also known
    - label which defines the type of connection/relationship between head and tail vertex
 
 Apart from mandatory ones, each vertex or edge can also hold a set of custom properties which can be defined by us which might look like vertices and edges being similar to documents.
+
+| Relational model | Graph model            | OrientDB graph    model                  |
+|------------------|------------------------|------------------------------------------|
+| Tables           | Vertices and Edges set | Vertices and Edges set + sub-types sets  |
+| Rows             | Vertices               | Vertices                                 |         
+| Columns          | Key/value pairs        | Key/value pairs                          |
+| Joins            | Edges                  | Edges and Links                          |
+
 
 [Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
