@@ -3,8 +3,8 @@
 ## Language bindings
 
 We've 3 kinds of drivers:
-- **Native binary remote**, that talks directly against the TCP/IP socket using the binary protocol specified in http://code.google.com/p/orient/wiki/NetworkBinaryProtocol
-- **HTTP REST/JSON**, that talks directly against the TCP/IP socket using the HTTP protocol specified in http://code.google.com/p/orient/wiki/OrientDB_REST
+- **Native binary remote**, that talks directly against the TCP/IP socket using the [binary protocol](https://github.com/nuvolabase/orientdb/wiki/Network-Binary-Protocol)
+- **HTTP REST/JSON**, that talks directly against the TCP/IP socket using the [HTTP protocol](https://github.com/nuvolabase/orientdb/wiki/OrientDB-REST)
 - **Java wrapped**, as a layer that links in some way the native Java driver. This is pretty easy for languages that run into the JVM like Scala, Groovy and JRuby
 
 This is the list of the known drivers to use OrientDB through different languages:
