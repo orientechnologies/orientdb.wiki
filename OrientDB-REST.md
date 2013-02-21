@@ -280,7 +280,7 @@ HTTP response: `6`
 
 Where the primary usage is a document db, or where the developer wants to optimise retrieval using the clustering of the database, use the CLUSTER command to browse the records of the requested cluster.
 
-Syntax: `http://<server>:[
+Syntax: `http://<server>:[<port>]/cluster/<database>/<cluster-name>/`
 
 Where `<limit>` is optional and tells the maximum of records to load. Default is 20.
 
