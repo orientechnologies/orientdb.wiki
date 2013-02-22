@@ -21,16 +21,16 @@ OrientDB comes in 2 different distributions:
 The easiest and fastest way to start using OrientDB is to download binaries from the official web site [orientdb.org](http://www.orientdb.org/). Both distributions are platform independent and comes in a compressed file which can be unpacked and used on your target system such as Windows, Mac OS X, Linux, Solaris, etc.
 
 ### Compile your own
-Alternatively you can clone the project from [GitHub](https://github.com/nuvolabase/orientdb) and compile it if you want to use the most latest functionality. For this task you have to install the [Apache Ant tool](http://ant.apache.org/bindownload.cgi) following these steps:
+Alternatively you can clone the project from [GitHub](https://github.com/nuvolabase/orientdb) and compile it if you want to use the most latest functionality. For this task you have to install the [Apache Ant tool](http://ant.apache.org/bindownload.cgi) and follow these steps:
 
     > git clone git://github.com/nuvolabase/orientdb.git
     > cd orientdb
     > ant clean install
 
-And wait for the compilation. Binaries will be placed under ../releases directory.
+After the compilation binaries will be placed under ../releases directory.
 
 ### Change permissions
-The Mac OS X, Linux and UNIX OS in general have to change the permissions to execute scripts. All the scripts are in the "bin" directory. Type the following command:
+The Mac OS X, Linux and UNIX base operation systems in general have to change the permissions to execute scripts. Following command will apply the necessary permissions for these scripts in "bin" directory of OrientDB distribution:
 
     > chmod u+x bin/*.sh
 
