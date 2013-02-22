@@ -1,21 +1,27 @@
 [Previous (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model) - [Next (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server)
 
-After explaining the [meaning of NoSQL](Tutorial: Introduction to the NoSQL world) and motivations that have pushed developers and software companies to invest in these new products, we look forward to OrientDB: an open source project, released under the [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html), to ensure full freedom use, including commercial.
+OrientDB is an open source project with [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html) that allows free usage even for commercial purpose and runs on every operating system which has an implementation of Java Virtual Machine (JVM), for example:
 
-# Install #
-The only requirement for using this product is the installation of [Java 1.6 or higher](http://www.java.com/en/download/), regardless of operating system. 
+ - All Linux distributions, including ARM (Raspberry Pi, etc.)
+ - Mac OS X
+ - Microsoft Windows from 95/NT onward
+ - Solaris
+ - HP-UX
+ - IBM AIX
+
+Therefore the only requirement for using OrientDB is to have installed [Java 1.6 or higher](http://www.java.com/en/download/). 
+
+### OrientDB distributions
 
 OrientDB comes in 2 different distributions:
-- **Classic Edition**, containing the Standalone (Embedded) and the Client/Server libraries
-- **Graph Edition**, as above but with the [TinkerPop](http://www.tinkerpop.com) technologies bundled to work with [Blueprints](https://github.com/tinkerpop/blueprints/wiki) and [Gremlin](https://github.com/tinkerpop/gremlin/wiki) language.
+- **Standard edition** - containing the standalone (embedded) and the client/server libraries
+- **Graph edition** - standard edition + bundled [TinkerPop](http://www.tinkerpop.com) technologies to work with [Blueprints](https://github.com/tinkerpop/blueprints/wiki) and [Gremlin](https://github.com/tinkerpop/gremlin/wiki) language
 
-This tutorial works with both the editions, so just pick one.
+### Download binaries
+The easiest and fastest way to start using OrientDB is to download binaries from the official web site [orientdb.org](http://www.orientdb.org/). Both distributions are platform independent and comes in a compressed file which can be unpacked and used on your target system such as Windows, Mac OS X, Linux, Solaris, etc.
 
-## Download binaries ##
-The fastest way is to download binaries from the official Web Site <orientdb.org>. The distribution is a compressed file to unpack in a local directory. The distribution is independent of the platform and the same compressed .GZ file can be used on Windows, Mac OS X, Linux, Solaris, etc.
-
-## Compile your own ##
-Alternatively to the binaries you can clone the project from [GitHub](https://github.com/nuvolabase/orientdb) and compile it. For this task you have to install the [Apache Ant tool](http://ant.apache.org/bindownload.cgi). These are the steps:
+### Compile your own
+Alternatively you can clone the project from [GitHub](https://github.com/nuvolabase/orientdb) and compile it if you want to use the most latest functionality. For this task you have to install the [Apache Ant tool](http://ant.apache.org/bindownload.cgi) following these steps:
 
     > git clone git://github.com/nuvolabase/orientdb.git
     > cd orientdb
@@ -23,7 +29,7 @@ Alternatively to the binaries you can clone the project from [GitHub](https://gi
 
 And wait for the compilation. Binaries will be placed under ../releases directory.
 
-## Change permissions ##
+### Change permissions
 The Mac OS X, Linux and UNIX OS in general have to change the permissions to execute scripts. All the scripts are in the "bin" directory. Type the following command:
 
     > chmod u+x bin/*.sh
