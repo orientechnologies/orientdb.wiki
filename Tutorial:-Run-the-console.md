@@ -1,32 +1,18 @@
 [Previous (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server) - [Next (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
 
-To use the database let's start from the command line console by executing **console.sh** (or **console.bat** on Windows) in bin directory:
+Console with command line interface is used connect and work with the remote or local OrientDB servers and can be run by executing **console.sh** (or **console.bat** on Windows) which is located in "bin" directory:
 
     > cd bin
     > ./console.sh
 
-This is the welcome message:
+This is the welcome message with prompt which you should be able to see after executing previous script:
 
     OrientDB console v.1.3.0 www.orientechnologies.com
     Type 'help' to display all the commands supported.
     
     orientdb>
 
-## Connect to a database ##
-To connect to the server was launched before, you must run the *connect* command from the console by specifying the coordinates of the server, username and password. By default each database has the "admin" user with password "admin". To connect to the *demo* database of the local server use:
-
-    > connect remote:localhost/demo admin admin
-    Connecting to database [remote:localhost/demo] with user 'admin'...OK
-
-Let's analyze the URL used: remote:localhost/demo. The first part is the protocol, *remote* in this case, and means to contact the server using the TCP/IP protocol. *localhost* is the host name or the IP address where the server resides, in this case is on the same machine of the console (client). *demo* is the name of the database that we want to connect. 
-
-Both the distributions come with a database in bundle:
-- Classic Edition has the **demo** database as the result of all the test cases
-- Graph Edition has the **tinkerpop** database as the Graph of the Grateful Dead's concerts.
-
-If you've downloaded the Graph Edition replace "demo" with "tinkerpop". These two databases will be just fine as beginning to explore the characteristics of OrientDB till we will create a new one.
-
-Type the "help" command to know all the available console commands:
+Type the "help" or "?" command to see all available console commands:
 
     orientdb> help
     
@@ -118,6 +104,35 @@ Type the "help" command to know all the available console commands:
     * help                                                                  Print this help
     * exit                                                                  Close the console
 
-For more information look at [Console](Console-Commands) page.
+### Connecting to server instance
+
+Some console commands such as `list databases` or `create database` can be run only if we are connected to the server instance while others require you to be connected to specific database. Before we can connect to our fresh server instance and fully control it, we need to know root password which is located in "config/orientdb-server-config.xml" in users element. Now we can connect with the following command:
+
+    orientdb> connect remote:localhost root someUglyPassword
+    Connecting to remote Server instance [remote:localhost] with user 'root'...OK
+
+Now we can execute for example the list databases command:
+
+    orientdb> list databases
+
+    Found 2 databases:
+
+    * demo (local)
+    * temp (memory)
+
+To connect to specific database we can again use the `connect` command from the console and specify server URL, username and password. By default each database has "admin" user with password "admin". To connect to the *demo* database of the local server do the following:
+
+    > connect remote:localhost/demo admin admin
+    Connecting to database [remote:localhost/demo] with user 'admin'...OK
+
+Let's analyze the URL we have used: remote:localhost/demo. The first part is the protocol, *remote* in this case, which means to contact the server using the TCP/IP protocol. *localhost* is the host name or the IP address where the server resides, in this case it is on the same machine. *demo* is the name of the database with which we want to connect. 
+
+Both OrientDB distributions comes with a bundled databases:
+- Standard edition has the **demo** database which represents result of all test cases
+- Graph edition has the **tinkerpop** database which represents Graph of the Grateful Dead's concerts.
+
+These two databases can be used by anyone to start exploring the features and characteristics of OrientDB.
+
+For more detailed information about commands look at [console](Console-Commands) page.
 
 [Previous (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server) - [Next (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
