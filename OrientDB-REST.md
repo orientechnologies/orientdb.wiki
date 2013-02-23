@@ -88,14 +88,13 @@ The supported special types are:
 
 ### GET - Connect ###
 
-Syntax: http://<server>:[<port>]/connect/<database>
+Syntax: `http://<server>:[<port>]/connect/<database>`
 
 ### Example ###
 
 HTTP GET request: `http://localhost:2480/connect/demo`
 HTTP response:
 ```json
-    {
     {
         "server": {
             "version": "1.1.0-SNAPSHOT",
