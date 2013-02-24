@@ -17,7 +17,7 @@ The GraphDB has few but strong concepts:
 - **Edge** or Arc, as the link between Vertexes. Edges can have properties and can be unidirectional or bidirectional
 - **Property**, is a value to assign to Vertexes and Edges. A property has a name and a value
 
-[[http://www.orientechnologies.com/images/graph-schema.png]]
+[[http://www.orientdb.org/images/graph-schema.png]]
 
 In this diagram on the left we represent the simplified domain of a PetShop application using the UML class diagram notation following the Object Oriented paradigm. How to model it using the OrientDB's graph model?
 
@@ -25,7 +25,7 @@ OrientDB supports a superset of [TinkerPop Blueprints](http://blueprints.tinkerp
 
 To cross the graph you can use the powerful [[Gremlin|Gremlin]] language, the OrientDB's SQL (an extended version of SQL with new operators to work with Trees and Graphs or a mix of both.
 
-[[http://www.orientechnologies.com/images/graph-instance.png]]
+[[http://www.orientdb.org/images/graph-instance.png]]
 
 Extract, per each food, the list of animals that eat that food:
 ```java
@@ -107,7 +107,7 @@ Traverse all the retrieved nodes with name "Tom". The traversal cross the out ed
 
 To know more about crossing graph in SQL projections look at [SQL Projections](Document_Field_Part#Use_in_graphs).
 
-Or if you've installed the [Graph(Ed)](http://code.google.com/p/orient/wiki/GraphEdTutorial) you can mix [[Gremlin|Gremlin]] and SQL together:
+Or if you've installed the [Graph(Ed)](https://github.com/nuvolabase/orientdb/wiki/Graph-Ed-Tutorial) you can mix [[Gremlin|Gremlin]] and SQL together:
 
 Simple query against vertexes:
 ```java
@@ -128,4 +128,4 @@ Create a couple of vertices and connects them with an edge:
 
 For more information about TRAVERSE command look at [[Traverse operator|SQL-Traverse#using_traverse_with_graph_model_and_api]].
 
-Do you have doubts if the Graph Model fits at the best your needs? Look at [http://code.google.com/p/orient/wiki/UseCases#Document_or_Graph_model?]
+Do you have doubts if the Graph Model fits at the best your needs? Look at [use cases](https://github.com/nuvolabase/orientdb/wiki/Use-Cases).
