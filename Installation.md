@@ -33,6 +33,10 @@ You can check which version of Java SE you have installed by typing "java -versi
 
 Orient is distributed in a ZIP file. You can download the latest version at the [[Download Page|Download]]. To install, just extract the contents of ZIP archive into a folder on your PC.
 
+To know installation on specific environment please follow the guide below:
+- [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
+- [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
+
 ### Contents of the archive
 
 The Orient distribution contains the following folders:
