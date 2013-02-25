@@ -43,7 +43,9 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 <br/>
 <br/>
 
-[OrientDB JCA connector](https://github.com/kirpi4ik/orientdb-jca) to access to OrientDB database via JCA API + XA Transactions
+**JCA connector**
+- [OPS4J Orient](http://team.ops4j.org/wiki/display/ORIENT/JCA+Resource+Adapter) provides a JCA resource adapter for integrating OrientDB with Java EE 6 servers
+- [OrientDB JCA connector](https://github.com/kirpi4ik/orientdb-jca) to access to OrientDB database via JCA API + XA Transactions
 
 [Pacer plugin](https://github.com/pdlug/pacer-orient) by Paul Dlug. [Pacer](https://github.com/pangloss/pacer) is a [JRuby](http://jruby.org/)  graph traversal framework built on the Tinkerpop stack. This plugin enables full OrientDB graph support in Pacer
 
