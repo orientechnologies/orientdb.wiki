@@ -30,8 +30,6 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 [Apache Tomcat realm](http://wiki.apache.org/tomcat/OrientDBRealm) plugin by [Jonathan Tellier](mailto:jonathan.tellier@gmail.com)
 <br/>
 <br/>
-<br/>
-<br/>
 
 <a href="http://shibboleth.net"><img width="100" align="left" src="http://shibboleth.net/images/shibboleth_logo.png" /></a>
 [Shibboleth connector](https://wiki.shibboleth.net/confluence/display/SHIB2/OrientDB+Connector) by Jonathan Tellier. The [Shibboleth](http://shibboleth.net) System is a standards based, open source software package for web single sign-on across or within organizational boundaries. It allows sites to make informed authorization decisions for individual access of protected online resources in a privacy-preserving manner
@@ -43,9 +41,11 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 <br/>
 <br/>
 
-**JCA connector**
+**JCA connectors**
 - [OPS4J Orient](http://team.ops4j.org/wiki/display/ORIENT/JCA+Resource+Adapter) provides a JCA resource adapter for integrating OrientDB with Java EE 6 servers
 - [OrientDB JCA connector](https://github.com/kirpi4ik/orientdb-jca) to access to OrientDB database via JCA API + XA Transactions
+<br/>
+<br/>
 
 [Pacer plugin](https://github.com/pdlug/pacer-orient) by Paul Dlug. [Pacer](https://github.com/pangloss/pacer) is a [JRuby](http://jruby.org/)  graph traversal framework built on the Tinkerpop stack. This plugin enables full OrientDB graph support in Pacer
 
