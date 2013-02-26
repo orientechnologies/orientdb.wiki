@@ -2,7 +2,7 @@
 
 [![Build Status](https://secure.travis-ci.org/nuvolabase/orientdb.png?branch=master)](https://travis-ci.org/nuvolabase/orientdb)
 
-## Are you new in OrientDBcska?
+## Are you new in OrientDB?
 
 - What is OrientDB? Look at [[Presentations]] to know the main features
 - [[Download]] and [[Install|Installation]] OrientDB
