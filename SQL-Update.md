@@ -4,7 +4,7 @@ Update one or more records into the current database. Remember that Orient can w
 
 ## Syntax
 
-```xml
+```sql
     UPDATE <class>|cluster:<cluster>> SET|INCREMENT [= <field-value>](<field-name>)[<field-name> = <field-value>](,)* [<conditions>] (WHERE) [<max-records>](LIMIT)
 ```
 
@@ -14,13 +14,13 @@ Where:
 
 For COLLECTIONS:
 
-```xml
+```sql
     UPDATE <class>|cluster:<cluster>> [[<field-name> = <field-value>](ADD|REMOVE])[<field-name> = <field-value>](,)* [<conditions>](WHERE)
 ```
 
 For MAPS:
 
-```xml
+```sql
     UPDATE <class>|cluster:<cluster>> [[<field-name> = <map-key> [,<map-value>]](PUT|REMOVE])[<field-name> = <map-key> [,<map-value>]](,)* [<conditions>](WHERE)
 ```
 
@@ -32,47 +32,47 @@ To know more about conditions look at [[WHERE conditions|SQL-Where]].
 
 ### Example 1: change the value of a field
 
-```java
+```sql
     > update Profile set nick = 'Luca' where nick is null
     
     Updated 2 record(s) in 0,008000 sec(s).
 ```
 ### Example 2: remove a field from all the records
 
-```java
+```sql
     > update Profile remove nick
 ```
 ### Example 3: Add a value into a collection
 
-```java
+```sql
     > update Account add addresses = #12:0
 ```
 ### Example 4: Remove a value from a collection
 
-```java
+```sql
     > update Account remove addresses = #12:0
 ```
 ### Example 5: Put a map entry into a map
 
-```java
+```sql
     > update Account put addresses = 'Luca', #12:0
 ```
 ### Example 6: Remove a value from a map
 
-```java
+```sql
     > update Account remove addresses = 'Luca'
 ```
 ### Example 7: Update an embedded document
 
 Update command can take a JSON as value to update:
 
-```java
+```sql
     > update Account set address = { "street" : "Melrose Avenue", "city" : { "name" : "Beverly Hills" } }
 ```
 
 ### Example 8: update only the first 20 records that satisfy a condition
 
-```java
+```sql
     > update Profile set nick = 'Luca' where nick is null limit 20
 ```
 
