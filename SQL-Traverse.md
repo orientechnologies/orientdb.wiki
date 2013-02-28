@@ -162,6 +162,15 @@ This can be rewritten using the most power TRAVERSE command:
     )
     where $temp.size() > 0
 ```
+Examples Of Graph Query.
+
+Vertex    edge         Vertex
+User----->Friends----->User
+          Label='f'
+
+Query to Find the first level friends of User Whose record Id is #10:11
+#first level friends of a user
+select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E.in from #10:11 while $depth <=1) where @class='Friends'
 
 # Conclusion
 
