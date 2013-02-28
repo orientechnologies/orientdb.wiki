@@ -162,7 +162,7 @@ This can be rewritten using the most power TRAVERSE command:
     )
     where $temp.size() > 0
 ```
-Examples Of Graph Query.
+# Examples Of Graph Query.
 
 Vertex    edge         Vertex
 User----->Friends----->User
