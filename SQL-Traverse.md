@@ -172,6 +172,10 @@ Query to Find the first level friends of User Whose record Id is #10:11
 #first level friends of a user
 select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E.in from #10:11 while $depth <=1) where @class='Friends'
 
+# 2nd level friends of a user, to find that we have to just change the depth to 3
+
+select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E.in from #10:11 while $depth <=3) where @class='Friends'
+
 # Conclusion
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
