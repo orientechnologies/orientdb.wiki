@@ -570,7 +570,7 @@ Response: (record-count:long)
 Executes remote commands:
 
 ```
-Request:  (mode:byte)(class-name:string)(command-payload)
+Request:  (mode:byte)(class-name:string)(command-payload-length:int)(command-payload)
 Response: [(payload-status:byte)[(content:?)]*]+
 ```
 Where:
