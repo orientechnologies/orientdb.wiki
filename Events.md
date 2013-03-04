@@ -2,13 +2,6 @@
 
 ## Next events
 
-<a href="http://www.meetup.com/HTML5-Italy/events/98917382/"><img src="http://photos3.meetupstatic.com/photos/event/9/9/c/c/global_88479372.jpeg" width="150" align="right" /></a>
-- February 21st, 2013
-  - Rome, Italy
-  - "Internet Apps powered by NoSQL and Javascript" OrientDB is a NoSQL Document-Graph DBMS that supports server-side functions, something similar to the classic RDBMS stored procedures, but in the most used language of the Web: JavaScript. This integration opens up new possibilities for data and business logic where they live together. The new era of web development has just begun.
-  - Italian
-  - Luca Garulli
-
 <a href="http://jdc2013.egjug.org/session/scalable_language_scalable_db_accessing_orientdb_scala"><img src="http://jdc2013.egjug.org/files/JDC_Logo-01-150_1_0.png" width="150" align="right" /></a>
  - March 8th and 9th, 2013
   - Cairo, Egypt
@@ -16,8 +9,21 @@
   - English
   - <a href="http://jdc2013.egjug.org/speaker/maciek_pr%C3%B3chniak">Maciek Próchniak</a>
 
+<a href="http://www.cloudconf.it/#block2">Cloud Conference</a>
+ - April 18th, 2013
+  - Turin, Italy
+  - Per oltre 30 anni i database DBMS come MySQL hanno dettato le regole su come progettare e gestire la persistenza dei dati. Da pochi anni il movimento NoSQL ha iniziato ad offrire un approccio alternativo. Questa sessione analizzerà il modello a Grafi e come esso possa essere utilizzato con successo da sviluppatori pratici dei database relazionali.
+  - Italian
+  - Luca Garulli
 
 ## Past events
+
+<a href="http://www.meetup.com/HTML5-Italy/events/98917382/"><img src="http://photos3.meetupstatic.com/photos/event/9/9/c/c/global_88479372.jpeg" width="150" align="right" /></a>
+ - February 21st, 2013
+  - Rome, Italy
+  - "Internet Apps powered by NoSQL and Javascript" OrientDB is a NoSQL Document-Graph DBMS that supports server-side functions, something similar to the classic RDBMS stored procedures, but in the most used language of the Web: JavaScript. This integration opens up new possibilities for data and business logic where they live together. The new era of web development has just begun.
+  - Italian
+  - Luca Garulli
 
 <a href="http://javaday.lv/"><img src="http://javaday.lv/img/logo.png" width="150" align="right" /></a>
 - November 29th 2012
