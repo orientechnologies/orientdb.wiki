@@ -186,7 +186,7 @@ To execute [[Gremlin|Gremlin]] scripts you can use the gremlin console (gremlin.
 
 Want to know more about [[Gremlin]]? Follow this tutorial by [Marko Rodriguez](http://markorodriguez.com/):
 
-![](http://www.youtube.com/watch?v=5wpTtEBK4-E)
+![:youtube 600x400](5wpTtEBK4-E)
 
 # OrientDB Studio
 
