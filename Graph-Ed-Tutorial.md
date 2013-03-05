@@ -172,6 +172,7 @@ INDEXES:
 A lot of stuff! This database has been loaded with the input file taken from [TinkerPop](http://www.tinkerpop.com) project [graph-example-2.xml](https://raw.github.com/tinkerpop/blueprints/master/blueprints-test/src/main/resources/com/tinkerpop/blueprints/pgm/util/graphml/graph-example-2.xml).
 
 The more relevant things are that we've 809 Vertices and 8049 Edges so it's a good training to get acquainted with GraphDBs.
+
 ## Execute the first GREMLIN script
 
 To execute [[Gremlin|Gremlin]] scripts you can use the gremlin console (gremlin.sh/gremlin.bat) or OrientDB console by prefixing "gremlin" at the statement. Example to retrieve the first 10 vertices:
@@ -211,18 +212,18 @@ Now select the record #5:7 (the first column of the result set always contains t
 
 [## GREMLIN() SQL function
 
-Now go back again into the "*Query*" tab to try the power of the integration between 32734a8257b52fc14bef4c76f180888d and OrientDB SQL engine. Type this text as query text:
+Now go back again into the **Query** tab to try the power of the integration between **GREMLIN** and OrientDB SQL engine. Type this text as query text:
 ```sql
     SELECT GREMLIN( 'current.out[0..3]' ) from V limit 2
 ```
 
-"*V*" it's an implicit alias for *OGraphVertex* class and "*E*" for *OGraphEdge*. This simplify queries against graph elements. "*current*" variable in the 32734a8257b52fc14bef4c76f180888d script stands for the current record retrieved by the SQL query. This is the output:
+"*V*" it's an implicit alias for *OGraphVertex* class and "*E*" for *OGraphEdge*. This simplify queries against graph elements. "*current*" variable in the script stands for the current record retrieved by the SQL query. This is the output:
 
 ![](http://www.orientdb.org/images/graphed-tutorial-graph.png)
 
 ## Command
 
-If you want to use raw [[Gremlin|Gremlin]] click on the "**Command**" tab, select **GREMLIN** as language and type this text:
+If you want to use raw [[Gremlin|Gremlin]] click on the **Command** tab, select **GREMLIN** as language and type this text:
 ```
     g.V[0..9]
 ```
@@ -245,6 +246,7 @@ Example: retrieve the first 3 out edges of the first 2 vertexes:
     List<ODocument> resultset = db.query(new OSQLSynchQuery("SELECT GREMLIN( 'current.out[0..3]' ) as value from V limit 2"));
 ```
 The [[Gremlin|Gremlin]] result will be contained inside the "value" field of the document retrieved.
+
 ```java
     resultset.get(0).field( "value" );
 ```
