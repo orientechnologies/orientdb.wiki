@@ -184,9 +184,7 @@ To execute [[Gremlin|Gremlin]] scripts you can use the gremlin console (gremlin.
     Script executed in 0,049000 sec(s).
 ```
 
-Want to know more about [[Gremlin]]? Follow this tutorial by [Marko Rodriguez](http://markorodriguez.com/):
-
-![:youtube 600x400](5wpTtEBK4-E)
+Want to know more about [[Gremlin]]? Follow this tutorial by [Marko Rodriguez](http://markorodriguez.com/): http://www.youtube.com/watch?v=5wpTtEBK4-E.
 
 # OrientDB Studio
 
