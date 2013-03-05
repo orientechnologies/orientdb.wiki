@@ -1,14 +1,10 @@
-# Graph Database
-
-<wiki:toc max_depth="4" />
-
 # Introduction
 
 OrientDB is a Document-Graph DBMS because has the features of both Document DBMS and Graph DBMS. This section explores the Graph capabilities of OrientDB. To better understand how OrientDB compares to other GraphDB in features and performance look at this [[comparison|GraphDB-Comparison]]. To know more about Graph Databases look at the following presentations:
 - [GraphDB PHP](http://www.slideshare.net/ingdavidino/graph-db-inphp) contains an amazing introduction to what GraphDB can do for you
 - [A walk in Graph Databases](http://www.slideshare.net/pierredewilde/a-walk-in-graph-databases-v10)
 
-NOTE: _If you plan to use OrientDB as pure Graph Database look at the [[Graph Ed Tutorial|Graph(Ed) tutorial]].
+NOTE: If you plan to use OrientDB as pure Graph Database look at the [[Graph-Ed-Tutorial]].
 
 The principal feature of a GraphDB is the ability to handle relationships. A GraphDB can traverse thousands of edges at a fraction of the cost of the Relational JOINs because relationships are direct links between document/nodes.
 
@@ -17,7 +13,7 @@ The GraphDB has few but strong concepts:
 - **Edge** or Arc, as the link between Vertexes. Edges can have properties and can be unidirectional or bidirectional
 - **Property**, is a value to assign to Vertexes and Edges. A property has a name and a value
 
-[[http://www.orientdb.org/images/graph-schema.png]]
+![](http://www.orientdb.org/images/graph-schema.png)
 
 In this diagram on the left we represent the simplified domain of a PetShop application using the UML class diagram notation following the Object Oriented paradigm. How to model it using the OrientDB's graph model?
 
@@ -25,28 +21,28 @@ OrientDB supports a superset of [TinkerPop Blueprints](http://blueprints.tinkerp
 
 To cross the graph you can use the powerful [[Gremlin|Gremlin]] language, the OrientDB's SQL (an extended version of SQL with new operators to work with Trees and Graphs or a mix of both.
 
-[[http://www.orientdb.org/images/graph-instance.png]]
+![](http://www.orientdb.org/images/graph-instance.png)
 
 Extract, per each food, the list of animals that eat that food:
-```java
+```sql
     > SELECT name, in.out.in.name FROM Food
     
     Meat, [Gaudì,Kelly]
 ```
 Extract the name of the animals that eat less than 1Kg of meat per day:
-```xml
+```sql
     > SELECT name FROM Animal WHERE out.kgPerDay < 1 AND out[@class='Eat'].in.name = 'Meat'
     
     Gaudì
 ```
 Extract the name of the animals that eat at 10 AM:
-```java
+```sql
     > SELECT FROM Animal WHERE out[@class='Eat'].whenAsHours CONTAINS 10
     
     Kelly
 ```
 Usage of SQL + [[Gremlin|Gremlin]] to extract all the outgoing vertices connected to 'Gaudì' Animal:
-```java
+```sql
     > SELECT GREMLIN("current.out") FROM Animal where name = 'Gaudì'
     
     Kelly
@@ -61,7 +57,7 @@ You can work with graphs using three approaches:
 
 # How is it implemented?
 
-```java
+```
     +--------------+                                       +--------------+
     |              | out       * +------------+ in         |              |
     |              |------------>|            |----------->|              |
@@ -91,17 +87,17 @@ Since the graph model has been built on top of OrientDB, you can use all the Ori
 # SQL
 
 Simple query against vertexes:
-```java
+```sql
     SELECT FROM V WHERE out CONTAINS ( label = 'knows' )
 ```
 
 Retrieves all the vertices connected to the outgoing edges.
-```java
+```sql
     SELECT out.in AS labels FROM V WHERE out CONTAINS ( label IS NOT NULL )
 ```
 
 Traverse all the retrieved nodes with name "Tom". The traversal cross the out edges but only where the linked (in) Vertex has label "Ferrari" and then forward to the:
-```java
+```sql
     SELECT out[in.label = 'Ferrari'] FROM v WHERE name = 'Tom'
 ```
 
@@ -110,17 +106,17 @@ To know more about crossing graph in SQL projections look at [SQL Projections](D
 Or if you've installed the [Graph(Ed)](https://github.com/nuvolabase/orientdb/wiki/Graph-Ed-Tutorial) you can mix [[Gremlin|Gremlin]] and SQL together:
 
 Simple query against vertexes:
-```java
+```sql
     SELECT GREMLIN( 'current.outE.inV' ) AS labels FROM V WHERE out CONTAINS ( label IS NOT NULL )
 ```
 
 Get all the friends you know by traversing up 7th level the friends of your social network profile:
-```xml
+```sql
     TRAVERSE friends FROM ( SELECT FROM Profile WHERE name = 'Jay Miner' ) WHERE $depth <= 7
 ```
 
 Create a couple of vertices and connects them with an edge:
-```java
+```sql
     CREATE VERTEX driver SET name = 'Magnum PI'
     CREATE VERTEX car SET brand = 'Ferrari'
     CREATE EDGE drive FROM #10:2 TO #13:6 SET since = 1980
