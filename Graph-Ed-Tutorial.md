@@ -200,15 +200,17 @@ Open a Web Browser and point it to **<code>http://localhost:2480</code>**. At lo
 
 ## Query
 
-Click on the **OGraphVertex** class and then press the "**Query**" button.
+Click on the **OGraphVertex** class and then press the **Query** button.
 
-[These are all the vertices present in the current database in form of raw records. You can edit directly the fields of any records, press ENTER button, and the record/vertex/edge will be saved in a flash. 
+![](http://www.orientdb.org/images/graphed-tutorial-query.png)
+
+These are all the vertices present in the current database in form of raw records. You can edit directly the fields of any records, press ENTER button, and the record/vertex/edge will be saved in a flash. 
 
 ## Graph display
 
 Now select the record #5:7 (the first column of the result set always contains the [Record Id](Concepts#RecordID) and press the "**Graph**" button. This function displays the selected record as a graph. This is the output:
 
-![](http://www.orientdb.org/images/graphed-tutorial-query.png)
+![](http://www.orientdb.org/images/graphed-tutorial-graph.png)
 
 ## GREMLIN() SQL function
 
@@ -218,8 +220,6 @@ Now go back again into the **Query** tab to try the power of the integration bet
 ```
 
 "*V*" it's an implicit alias for *OGraphVertex* class and "*E*" for *OGraphEdge*. This simplify queries against graph elements. "*current*" variable in the script stands for the current record retrieved by the SQL query. This is the output:
-
-![](http://www.orientdb.org/images/graphed-tutorial-graph.png)
 
 ## Command
 
