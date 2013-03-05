@@ -184,9 +184,9 @@ To execute [[Gremlin|Gremlin]] scripts you can use the gremlin console (gremlin.
     Script executed in 0,049000 sec(s).
 ```
 
-Want to know more about [[Gremlin|Gremlin]]? Follow this tutorial by [Marko Rodriguez](http://markorodriguez.com/):
+Want to know more about [[Gremlin]]? Follow this tutorial by [Marko Rodriguez](http://markorodriguez.com/):
 
-<iframe width="560" height="315" src="http://www.youtube.com/embed/5wpTtEBK4-E" frameborder="0" allowfullscreen></iframe>
+![](http://www.youtube.com/watch?v=5wpTtEBK4-E)
 
 # OrientDB Studio
 
@@ -206,11 +206,11 @@ Click on the **OGraphVertex** class and then press the "**Query**" button.
 
 ## Graph display
 
-Now select the record #5:7 (the first column of the result set always contains the [Concepts#RecordID Record Id] and press the "**Graph**" button. This function displays the selected record as a graph. This is the output:
+Now select the record #5:7 (the first column of the result set always contains the [Record Id](Concepts#RecordID) and press the "**Graph**" button. This function displays the selected record as a graph. This is the output:
 
 ![](http://www.orientdb.org/images/graphed-tutorial-query.png)
 
-[## GREMLIN() SQL function
+## GREMLIN() SQL function
 
 Now go back again into the **Query** tab to try the power of the integration between **GREMLIN** and OrientDB SQL engine. Type this text as query text:
 ```sql
