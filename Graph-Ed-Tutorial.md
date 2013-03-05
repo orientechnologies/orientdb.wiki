@@ -208,7 +208,7 @@ These are all the vertices present in the current database in form of raw record
 
 ## Graph display
 
-Now select the record #5:7 (the first column of the result set always contains the [Record Id](Concepts#RecordID) and press the "**Graph**" button. This function displays the selected record as a graph. This is the output:
+Now select the record #5:7 (the first column of the result set always contains the [Record Id](Concepts#RecordID) and press the **Graph** button. This function displays the selected record as a graph. This is the output:
 
 ![](http://www.orientdb.org/images/graphed-tutorial-graph.png)
 
