@@ -1,10 +1,5 @@
 # OrientDB Graph Edition first tutorial
 
-
-<g:plusone size="medium"></g:plusone>
-
-<wiki:toc max_depth="4" />
-
 # Introduction
 
 The Graph Edition, also called "Graph(Ed)", contains [OrientDB](http://www.orientechnologies.com/orient-db.htm) server integrated with latest release of the [TinkerPop](http://www.tinkerpop.com) Open Source technology stack:
@@ -32,12 +27,13 @@ OrientDB runs on every operating system that has an implementation of Java Virtu
 - Sun Solaris
 - HP-UX
 - IBM AIX
+
 ### Java Runtime Environment
 
 OrientDB requires Java SE 6 to be installed in order to deploy the Server component. Client applications can be written using Java SE 5.
 
 You can check which version of Java SE you have installed by typing "java -version" in a command shell (or a command prompt for Windows users):
-```java
+```
     > java -version
     
     java version "1.6.0_20"
@@ -51,7 +47,7 @@ To know more follow the [[Installation]] of OrientDB server.
 ## Starting the server
 
 To start OrientDB server, go to the bin folder and run script **server.sh** for Unix-like operating system, or **server.bat** for Windows. You may have to set the execute permission on the script file before running it.
-```java
+```
               .
              .`        `
              ,      `:.
@@ -90,7 +86,7 @@ To start OrientDB server, go to the bin folder and run script **server.sh** for 
 ## Running the console
 
 Once OrientDB is installed on your system, you can open the console by double-clicking on **console** script or by executing it from a command shell. The output should be like this:
-```java
+```
     OrientDB console v.1.0rc3 www.orientechnologies.com
     Type 'help' to display all the commands supported.
     
@@ -99,7 +95,7 @@ Once OrientDB is installed on your system, you can open the console by double-cl
     >
 ```
 Type **?** to show all the commands supported by the console. For more information about them, go to [[Console Commands]]. By typing **?** command, output will be the following:
-```java
+```
     > ?
     AVAILABLE COMMANDS:
     
@@ -111,7 +107,7 @@ Type **?** to show all the commands supported by the console. For more informati
 ## Connect to the tinkerpop database
 
 You can now open the "tinkerpop" database shipped with the OrientDB Graph Edition by using the [[connect|Console-Command-Connect]] command:
-```java
+```
     connect remote:localhost/tinkerpop admin admin
 ```
 This will open the database located on the server just started using the administrator account. To know more about security look at [[Security]].
@@ -120,17 +116,17 @@ OrientDB can run also in embedded mode. In this case turn off the server and ope
 
 The "local" protocol is much faster because doesn't involve the network connection:
 
-```java
+```
     connect local:../databases/tinkerpop admin admin
 ```
 
 For more information about the databases and the proper formats of URLs go [[here|Concepts#database]]. The output of the previous command should be the following:
-```java
+```
     > connect remote:localhost/tinkerpop admin admin
     Connecting to database [ remote:localhost/tinkerpop] with user 'admin'...OK
 ```
 Once connected, you may view the information about the database by typing [[info|Console-Command-Info]] command:
-```java
+```
 > info
 Current database: tinkerpop (url=remote:localhost/tinkerpop)
 
@@ -179,7 +175,7 @@ The more relevant things are that we've 809 Vertices and 8049 Edges so it's a go
 ## Execute the first GREMLIN script
 
 To execute [[Gremlin|Gremlin]] scripts you can use the gremlin console (gremlin.sh/gremlin.bat) or OrientDB console by prefixing "gremlin" at the statement. Example to retrieve the first 10 vertices:
-```java
+```
     > gremlin g.V[0..9]
     
     [v[#5:0], v[#5:1], v[#5:2], v[#5:3], v[#5:4], v[#5:5], v[#5:6], v[#5:7], v[#5:8], v[#5:9]]
@@ -189,7 +185,7 @@ To execute [[Gremlin|Gremlin]] scripts you can use the gremlin console (gremlin.
 
 Want to know more about [[Gremlin|Gremlin]]? Follow this tutorial by [Marko Rodriguez](http://markorodriguez.com/):
 
-<wiki:video url="http://www.youtube.com/watch?v=5wpTtEBK4-E" />
+<iframe width="560" height="315" src="http://www.youtube.com/embed/5wpTtEBK4-E" frameborder="0" allowfullscreen></iframe>
 
 # OrientDB Studio
 
@@ -199,7 +195,7 @@ Open a Web Browser and point it to **<code>http://localhost:2480</code>**. At lo
 
 [Once logged in the first page is the database description. You'll find  809 records in *OGraphVertex* class and 8,049 records in *OGraphEdge* class.
 
-[http://www.orientechnologies.com/images/graphed-tutorial-db.png](http://www.orientechnologies.com/images/graphed-tutorial-login.png])
+![](http://www.orientdb.org/images/graphed-tutorial-login.png)
 
 ## Query
 
@@ -209,29 +205,31 @@ Click on the **OGraphVertex** class and then press the "**Query**" button.
 
 ## Graph display
 
-Now select the record #5:7 (the first column of the result set always contains the [http://code.google.com/p/orient/wiki/Concepts#RecordID Record Id](http://www.orientechnologies.com/images/graphed-tutorial-query.png])) and press the "**Graph**" button. This function displays the selected record as a graph. This is the output:
+Now select the record #5:7 (the first column of the result set always contains the [Concepts#RecordID Record Id] and press the "**Graph**" button. This function displays the selected record as a graph. This is the output:
+
+![](http://www.orientdb.org/images/graphed-tutorial-query.png)
 
 [## GREMLIN() SQL function
 
 Now go back again into the "*Query*" tab to try the power of the integration between 32734a8257b52fc14bef4c76f180888d and OrientDB SQL engine. Type this text as query text:
-```java
+```sql
     SELECT GREMLIN( 'current.out[0..3]' ) from V limit 2
 ```
 
 "*V*" it's an implicit alias for *OGraphVertex* class and "*E*" for *OGraphEdge*. This simplify queries against graph elements. "*current*" variable in the 32734a8257b52fc14bef4c76f180888d script stands for the current record retrieved by the SQL query. This is the output:
 
-[http://www.orientechnologies.com/images/graphed-tutorial-query2.png](http://www.orientechnologies.com/images/graphed-tutorial-graph.png])
+![](http://www.orientdb.org/images/graphed-tutorial-graph.png)
 
 ## Command
 
 If you want to use raw [[Gremlin|Gremlin]] click on the "**Command**" tab, select **GREMLIN** as language and type this text:
-```java
+```
     g.V[0..9]
 ```
 
 That means "From the current Graph (**g** variable), get all the vertices (**V**) but return only the first 10.
 
-[http://www.orientechnologies.com/images/graphed-tutorial-command.png]
+![](http://www.orientdb.org/images/graphed-tutorial-command.png)
 
 In this case raw [[Gremlin|Gremlin]] engine will be called.
 
@@ -243,7 +241,7 @@ This function enriches the OrientDB's SQL language to execute a [[Gremlin|Gremli
 
 Example: retrieve the first 3 out edges of the first 2 vertexes:
 
-```xml
+```java
     List<ODocument> resultset = db.query(new OSQLSynchQuery("SELECT GREMLIN( 'current.out[0..3]' ) as value from V limit 2"));
 ```
 The [[Gremlin|Gremlin]] result will be contained inside the "value" field of the document retrieved.
