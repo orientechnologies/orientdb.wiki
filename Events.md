@@ -16,6 +16,13 @@
   - Italian
   - Luca Garulli
 
+<a href="http://orientdb-torino-2013-es2.eventbrite.it/">OrientDB Academy - Java Course</a>
+ - April 19th, 2013
+  - Turin, Italy
+  - 7 hours full-immersion course with theory and practice and live examples. This is the foundation course for the developer that aim to design and build applications with OrientDB. The course covers the OrientDB philosophy and concepts, schema design, schema-less mode, CRUD operations, SQL and native queries, best practices, working at Document level and OO level
+  - Italian
+  - Luca Garulli
+
 ## Past events
 
 <a href="http://www.meetup.com/HTML5-Italy/events/98917382/"><img src="http://photos3.meetupstatic.com/photos/event/9/9/c/c/global_88479372.jpeg" width="150" align="right" /></a>
