@@ -67,10 +67,10 @@ You don't need to convert Java and Scala collections manually (even don't need t
     import com.orientechnologies.orient.core.sql.query.OSQLSynchQuery
     import scala.collection.JavaConverters._
     import scala.collection.JavaConversions._
-    import com.orientechnologies.orient.core.db.`object`.{ODatabaseObject, ODatabaseObjectPool, ODatabaseObjectTx}
+    import com.orientechnologies.orient.core.db.`object`.{ODatabaseObject, ODatabaseObjectPool, OObjectDatabaseTx}
     
     object Test {
-    	implicit def dbWrapper(db: ODatabaseObjectTx) = new {
+    	implicit def dbWrapper(db: OObjectDatabaseTx) = new {
     		def queryBySql[T](sql: String, params: AnyRef*): List[T] = {
     			val params4java = params.toArray
     			val results: java.util.List[T] = db.query(new OSQLSynchQuery[[T|SQL]], params4java: _*)
@@ -81,7 +81,7 @@ You don't need to convert Java and Scala collections manually (even don't need t
     	def main(args: Array[String]) = {
     		// ~~~~~~~~~~~~~ create db ~~~~~~~~~~~~~~~~~~~
     		var uri: String = "local:c:/orientdb2"
-    		var db: ODatabaseObjectTx = new ODatabaseObjectTx(uri)
+    		var db: OObjectDatabaseTx = new OObjectDatabaseTx(uri)
     		if (!db.exists) {
     			db.create()
     		} else {
@@ -152,7 +152,7 @@ You don't need to convert Java and Scala collections manually (even don't need t
     			println(" - question: " + q)
     		}
     
-    		db.delete()
+    		db.drop()
     		db.close()
     	}
     }
