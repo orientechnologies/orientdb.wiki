@@ -80,7 +80,7 @@ You don't need to convert Java and Scala collections manually (even don't need t
     
     	def main(args: Array[String]) = {
     		// ~~~~~~~~~~~~~ create db ~~~~~~~~~~~~~~~~~~~
-    		var uri: String = "local:c:/orientdb2"
+    		var uri: String = "local:test/orientdb"
     		var db: OObjectDatabaseTx = new OObjectDatabaseTx(uri)
     		if (!db.exists) {
     			db.create()
