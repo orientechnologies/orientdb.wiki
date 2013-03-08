@@ -131,27 +131,27 @@ OrientDB supports several types natively. Below is the complete table
   <tr>
     <td>Binary</td>
     <td>Can contain any value as byte array</td>
-    <td>{{{byte[surrounded with "`_`". Example: `_`2332322`_`</td>
+    <td>Bytes surrounded with `_` characters. Example: `_`2332322`_`</td>
   </tr>
   <tr>
     <td>Link</td>
-    <td>Link to another Record. It's a common [one-to-one relationship|Concepts#onetooneonetoonerelationship]</td>
+    <td>Link to another Record. It's a common [[one-to-one relationship|Concepts#wiki-1-1_and_N-1_embedded_relationships]]</td>
     <td>variable</td>
     <td>0</td>
     <td>2,147,483,647</td>
     <td>String</td>
     <td></td>
-    <td>[Value|Concepts#onetooneonetoonerelationship]. Only the [[RecordId|Concepts#recordid]] is stored</td>
+    <td>[[Value|Concepts#wiki-1-1_and_N-1_embedded_relationships]]. Only the [[RecordId|Concepts#wiki-RecordID]] is stored</td>
     <td><code>ORecord&lt;?&gt; instance</code></td><td>0-24 variable (it's transformed in String)</td>
     <td>-1:-1</td>
     <td>32767:9223372036854775807</td>
     <td>String</td>
     <td>#10:3</td>
-    <td>Just the [RID](Concepts_RID). Example: #10:232</td>
+    <td>Just the [[RecordId|Concepts#wiki-RecordID]]. Example: #10:232</td>
   </tr>
   <tr>
     <td>Link list</td>
-    <td>Links to other Records. It's a common [[one-to-many relationship|Concepts#onetomany]]. Only the [[RecordId|Concepts#recordid]]s are stored</td>
+    <td>Links to other Records. It's a common [[one-to-many relationship|Concepts#Concepts#wiki-1-N_and_N-M_referenced_relationships]]. Only the [[RecordId|Concepts#wiki-RecordID]]s are stored</td>
     <td><code>List&lt;? extends ORecord&lt;?&gt;&gt;</code></td>
     <td>variable</td>
     <td>0</td>
@@ -159,11 +159,11 @@ OrientDB supports several types natively. Below is the complete table
     <td>Collection<? extends ORecord<?>>, String</td>
     <td><code>[#10:4](#10:3,)</code></td>
     <td>Collections values separated by commas and surrounded by brackets "[ ]". Example: [<tr><td>Link set</td>
-    <td>Links to other Records. It's a common [Concepts#One-to-Many One-to-Many relationship]</td>
+    <td>Links to other Records. It's a common [[one-to-many relationship|Concepts#wiki-1-N_and_N-M_referenced_relationships]]</td>
   </tr>
   <tr>
     <td>Link map</td>
-    <td>Links to other Records as value of the entries, while keys can only be Strings. It's a common [[One-to-Many relationship|Concepts#onetomany]]. Only the [[RecordId|Concepts#recordid]]s are stored</td>
+    <td>Links to other Records as value of the entries, while keys can only be Strings. It's a common [[One-to-Many relationship|Concepts#onetomany]]. Only the [[RecordId|Concepts#wiki-RecordID]]s are stored</td>
     <td><code>Map&lt;String, ? extends ORecord&lt;?&gt;&gt;</code></td>
     <td>variable</td>
     <td>0</td>
@@ -185,7 +185,7 @@ OrientDB supports several types natively. Below is the complete table
   </tr>
   <tr>
     <td>Embedded list</td>
-    <td>The Records are contained inside the owner. The contained records have no [[RecordIds|Concepts#recordid]] and are reachable only by navigating the owner record</td>
+    <td>The Records are contained inside the owner. The contained records have no [[RecordIds|Concepts#wiki-RecordID]] and are reachable only by navigating the owner record</td>
     <td><code>List&lt;Object&gt;</code></td>
     <td>variable</td>
     <td>0</td>
@@ -196,16 +196,17 @@ OrientDB supports several types natively. Below is the complete table
   </tr>
   <tr>
     <td>Embedded set</td>
-    <td>The Records are contained inside the owner. The contained Records have no [Concepts#RecordID RecordId] and are reachable only by navigating the owner record</td>
+    <td>The Records are contained inside the owner. The contained Records have no [[RecordId|Concepts#wiki-RecordID]] and are reachable only by navigating the owner record</td>
     <td><code>Set&lt;Object&gt;</code></td>
     <td>variable</td>
     <td>0</td>
     <td>41,000,000 items</td>
     <td>Collection<? extends ORecord<?>>, String</td><td><code>['is', 'a', 'test']('this',)</code></td>
-    <td>Collections values separated by commas and surrounded by brackets "[ ]".
+    <td>Collections values separated by commas and surrounded by brackets "[ ]".</td>
+  </tr>
   <tr>
     <td>Embedded map</td>
-    <td>The Records are contained inside the owner as values of the entries, while the keys can only be Strings. The contained Records have no [Concepts#RecordID RecordId]s and are reachable only by navigating the owner Record</td><td><code>Map&lt;String, ?&gt;</code></td>
+    <td>The Records are contained inside the owner as values of the entries, while the keys can only be Strings. The contained Records have no [[RecordId|Concepts#wiki-RecordID]]s and are reachable only by navigating the owner Record</td><td><code>Map&lt;String, ?&gt;</code></td>
     <td>variable</td>
     <td>0</td>
     <td>41,000,000 items</td>
