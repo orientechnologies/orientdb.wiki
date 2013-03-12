@@ -38,8 +38,8 @@ Every single database has a default manual index of type "DICTIONARY" called "**
 Creates a new index. To create an automatic index bound to a schema property use section "ON" of create index command or use as name the <code>&lt;class.property&gt;</code> notation. But assure to have created the schema for it before the index. See the example below.
 
 Syntax:
-```xml
-    CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
+```sql
+CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
 ```
 Where:
 
@@ -50,30 +50,30 @@ Where:
 - **key-type**, is the type of key (Optional). On automatic indexes is auto-determined by reading the target schema property where the index is created. If not specified for manual indexes, at run-time during the first insertion the type will be auto determined by reading the type of the class.
 
 Examples of custom index:
-```java
-    CREATE INDEX mostRecentRecords unique date
+```sql
+CREATE INDEX mostRecentRecords unique date
 ```
 Examples of automatic index bound to the property "id" of class "User":
-```java
-    CREATE PROPERTY User.id BINARY
-    CREATE INDEX User.id UNIQUE
+```sql
+CREATE PROPERTY User.id BINARY
+CREATE INDEX User.id UNIQUE
 ```
 Another index for "id" property of class "User":
-```java
-    CREATE INDEX indexForId ON User (id) unique
+```sql
+CREATE INDEX indexForId ON User (id) unique
 ```
 Examples of index for "thumbs" property of class "Movie".   
-```java
-    CREATE INDEX thumbsAuthor ON Movie (thumbs) unique;
-    CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique; 
-    CREATE INDEX thumbsValue ON Movie (thumbs by value) unique; 
+```sql
+CREATE INDEX thumbsAuthor ON Movie (thumbs) unique;
+CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique; 
+CREATE INDEX thumbsValue ON Movie (thumbs by value) unique; 
 ```
 Example of composite index
-```java
-    CREATE PROPERTY Book.author STRING
-    CREATE PROPERTY Book.title STRING
-    CREATE PROPERTY Book.publicationYears EMBEDDEDLIST INTEGER
-    CREATE INDEX books ON Book (author, title, publicationYears) unique
+```sql
+CREATE PROPERTY Book.author STRING
+CREATE PROPERTY Book.title STRING
+CREATE PROPERTY Book.publicationYears EMBEDDEDLIST INTEGER
+CREATE INDEX books ON Book (author, title, publicationYears) unique
 ```
 
 For more information look at [[Create index command|SQL-Create-Index]].
@@ -82,8 +82,8 @@ For more information look at [[Create index command|SQL-Create-Index]].
 
 Drop definitely an index. Linked records will be not removed.
 Syntax:
-```xml
-    DROP INDEX <name>
+```sql
+DROP INDEX <name>
 ```
 Where:
 
@@ -94,103 +94,103 @@ For more information look at [Drop index command](SQLRemoveIndex).
 # Lookup
 
 Returns all the records with the requested *key*.
-```xml
-    select from index:<index-name> where key = <key>
+```sql
+select from index:<index-name> where key = <key>
 ```
 Example:
-```java
-    select from index:dictionary where key = 'Luke'
+```sql
+select from index:dictionary where key = 'Luke'
 ```
 # Put an entry
 
 Inserts a new entry in the index with *key* and *rid*.
-```xml
-    insert into index:<index-name> (key,rid) values (<key>,<rid>)
+```sql
+insert into index:<index-name> (key,rid) values (<key>,<rid>)
 ```
 Example:
-```java
-    insert into index:dictionary (key,rid) values ('Luke',#10:4)
+```sql
+insert into index:dictionary (key,rid) values ('Luke',#10:4)
 ```
 # Query range
 
 Retrieves the key ranges between *min* and *max*.
-```xml
-    select from index:<index-name> where key between <min> and <max>
+```sql
+select from index:<index-name> where key between <min> and <max>
 ```
 Example:
-```java
-    select from index:coordinates where key between 10.3 and 10.7
+```sql
+select from index:coordinates where key between 10.3 and 10.7
 ```
 # Remove entries by key
 
 Deletes all the entries with the requested *key*. 
-```xml
-    delete from index:<index-name> where key = <key>
+```sql
+delete from index:<index-name> where key = <key>
 ```
 Example:
-```java
-    delete from index:addressbook where key = 'Luke'
+```sql
+delete from index:addressbook where key = 'Luke'
 ```
 # Remove an entry
 
 Deletes an entry by passing *key* and *rid*. Returns true if removed, otherwise false if the entry wasn't found.
-```xml
-    delete from index:<index-name> where key = <key> and rid = <rid>
+```sql
+delete from index:<index-name> where key = <key> and rid = <rid>
 ```
 Example:
-```java
-    delete from index:dictionary where key = 'Luke' and rid = #10:4
+```sql
+delete from index:dictionary where key = 'Luke' and rid = #10:4
 ```
 # Remove all references to a record
 
 Removes all the entries with the *rid* passed.
-```xml
-    delete from index:<index-name> where rid = <rid>
+```sql
+delete from index:<index-name> where rid = <rid>
 ```
 Example:
-```java
-    delete from index:dictionary where rid = #10:4
+```sql
+delete from index:dictionary where rid = #10:4
 ```
 # Count all the entries
 
 Returns the size of the index as entries.
-```xml
-    select count(*) as size from index:<index-name>
+```sql
+select count(*) as size from index:<index-name>
 ```
 Example:
-```java
-    select count(*) as size from index:dictionary
+```sql
+select count(*) as size from index:dictionary
 ```
 # Retrieve all the keys
 
 Retrieves all the keys of the index.
-```xml
-    select key from index:<index-name>
+```sql
+select key from index:<index-name>
 ```
 Example:
-```java
-    select key from index:dictionary
+```sql
+select key from index:dictionary
 ```
 # Retrieve all the entries
 
 Retrieves all the entries of the index as pairs *key* and *rid*.
-```xml
-    select key, value from index:<index-name>
+```sql
+select key, value from index:<index-name>
 ```
 Example:
-```java
-    select key, value from index:dictionary
+```sql
+select key, value from index:dictionary
 ```
 # Clear the index
 
 Removes all the entries. The index will be empty after this call.
 This removes all the entries of an index.
-```xml
-    delete from index:<index-name>
+```sql
+delete from index:<index-name>
 ```
 Example:
-```java
-    delete from index:dictionary
+```sql
+delete from index:dictionary
 ```
 # Composite keys
 
@@ -198,28 +198,28 @@ You can do the same operations with composite indexes.
 
 Composite key is a collection of values by its nature, so syntactically  it is defined as collection.
 For example, if we have class book, and index by its three fields: *author*, *title* and *publication year*. So, we can use following query for lookup book:
-```java
-    select from index:books where key = ["Donald Knuth", "The Art of Computer Programming", 1968]
+```sql
+select from index:books where key = ["Donald Knuth", "The Art of Computer Programming", 1968]
 ```
 Or for lookup book with range of *publication year*:
-```java
-    select from index:books where key between ["Donald Knuth", "The Art of Computer Programming", 1960] and ["Donald Knuth", "The Art of Computer Programming", 2000]
+```sql
+select from index:books where key between ["Donald Knuth", "The Art of Computer Programming", 1960] and ["Donald Knuth", "The Art of Computer Programming", 2000]
 ```
 ## Partial match search
 
 This is mechanism that allows searching index record by several first fields of its composite key. In this case rest fields with undefined value can have any value in result.
 
 For example, if we don't when book has been published, we can throw away *publication year* field from query. So, result of following query will be all books with this *author* and *title* and any *publication year*
-```java
-    select from index:books where key = ["Author", "The Art of Computer Programming"]
+```sql
+select from index:books where key = ["Author", "The Art of Computer Programming"]
 ```
 If we also don't know *title*, we can keep only *author* field in query. Result of following query will be all books of this *author*.
-```java
-    select from index:books where key = ["Donald Knuth"]
+```sql
+select from index:books where key = ["Donald Knuth"]
 ```
 Or equivalent
-```java
-    select from index:books where key = "Donald Knuth"
+```sql
+select from index:books where key = "Donald Knuth"
 ```
 
 ## Direct insertion for composite indexes
@@ -234,7 +234,7 @@ Below an example to handle SHA-256 data as binary keys without using a STRING to
 
 ## Create your own type
 
-```xml
+```java
     public static class ComparableBinary implements Comparable<ComparableBinary> {
       private byte[]	value;
     
@@ -261,7 +261,7 @@ Below an example to handle SHA-256 data as binary keys without using a STRING to
 
 ## Create your own binary serializer
 
-```xml
+```java
     public static class OHash256Serializer implements OBinarySerializer<ComparableBinary> {
     
       public static final OBinaryTypeSerializer INSTANCE = new OBinaryTypeSerializer();
@@ -299,16 +299,16 @@ Below an example to handle SHA-256 data as binary keys without using a STRING to
 ### Register your serializer
 
 ```java
-    OBinarySerializerFactory.INSTANCE.registerSerializer(new OHash256Serializer(), null);
-    index = database.getMetadata().getIndexManager().createIndex("custom-hash", "UNIQUE", new ORuntimeKeyIndexDefinition(OHash256Serializer.ID), null, null);
+OBinarySerializerFactory.INSTANCE.registerSerializer(new OHash256Serializer(), null);
+index = database.getMetadata().getIndexManager().createIndex("custom-hash", "UNIQUE", new ORuntimeKeyIndexDefinition(OHash256Serializer.ID), null, null);
 ```
 
 ### Usage
 
 ```java
-    ComparableBinary key1 = new ComparableBinary(new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1 });
-    ODocument doc1 = new ODocument().field("k", "key1");
-    index.put(key1, doc1);
+ComparableBinary key1 = new ComparableBinary(new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1 });
+ODocument doc1 = new ODocument().field("k", "key1");
+index.put(key1, doc1);
 ```
 
 # Tips and Tricks
@@ -316,10 +316,10 @@ Below an example to handle SHA-256 data as binary keys without using a STRING to
 ## Retrieve the list of indexes
 
 Since OrientDB 1.0:
-```java
-    select flatten(indexes) from cluster:0
+```sql
+select flatten(indexes) from cluster:0
 ```
 Before OrientDB 1.0:
-```java
-    select flatten(indexes) from #0:2 
+```sql
+select flatten(indexes) from #0:2 
 ```
