@@ -1,4 +1,4 @@
-OrientDB can be used like a Key Value DBMS by using the unique MVRB-Tree index features.
+OrientDB can be used like a Key Value DBMS by using the super fast MVRB-Tree index. You can have as many indexes as you need.
 
 # HTTP
 OrientDB RESTful HTTP protocol allows to talk with a OrientDB Server instance using the [HTTP protocol](OrientDB-REST) and JSON. OrientDB supports also a highly optimized Binary protocol for superior performances.
@@ -66,7 +66,7 @@ To use OrientDB as a Key/Value store we need a brand new manual index, let's cal
 
 Create the new manual unique index "mainbucket":
 ```
-    > curl --basic -u admin:admin localhost:2480/command/demo/sql -d "create index mainbucket UNIQUE"
+> curl --basic -u admin:admin localhost:2480/command/demo/sql -d "create index mainbucket UNIQUE"
 ```
 Response:
 ```json   
@@ -110,5 +110,18 @@ Response:
   "@type" : "d" , "@rid" : "#3:477" , "@version" : 0,
   "name" : "Jay",
   "surname" : "Miner"
+}
+```
+
+## Drop an index
+Once finished drop the index "mainbucket" created for the example:
+```
+> curl --basic -u admin:admin localhost:2480/command/demo/sql -d "drop index mainbucket"
+```
+Response:
+```json   
+{ "result" : [ 
+    { "@type" : "d" , "@version" : 0, "value" : 0, "@fieldTypes" : "value=l" }
+  ]
 }
 ```
