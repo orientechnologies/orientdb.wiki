@@ -58,10 +58,56 @@ HTTP Response 200 is returned
 Before to start assure you've a OrientDB server up and running. In this example we'll use curl considering the connection to localhost to the default HTTP post 2480. The default "admin" user is used.
 
 ## Create a new index
+To use OrientDB as a Key/Value store we need a brand new manual index, let's call it "mainbucket". We're going to create it as UNIQUE because keys cannot be duplicated. If you can have multiple keys consider:
+- creating the index as NOTUNIQUE
+- leave it as UNIQUE but as value handle array of documents
+
+Create the new manual unique index "mainbucket":
 ```
     > curl --basic -u admin:admin localhost:2480/command/demo/sql -d "create index mainbucket UNIQUE"
 ```
 Response:
 ```json   
-    { "result" : [ {"@type":"d","@version":0,"value":0,"@fieldTypes":"value=l"} ] }
+{ "result" : [ 
+    { "@type" : "d" , "@version" : 0, "value" : 0, "@fieldTypes" : "value=l" }
+  ]
+}
 ```
+
+## Store the first entry
+Below we're going to insert the first entry by using the HTTP PUT method passing "jay" as key in the URL and as value the entire document in form of JSON:
+```
+> curl --basic -u admin:admin -X PUT localhost:2480/index/demo/mainbucket/jay -d "{'name':'Jay','surname':'Miner'}"
+```
+Response:
+```
+Key 'jay' correctly inserted into the index mainbucket.
+```
+
+## Retrieve the entry just inserted
+Below we're going to retrieve the entry we just entered by using the HTTP GET method passing "jay" as key in the URL:
+```
+> curl --basic -u admin:admin localhost:2480/index/demo/mainbucket/jay
+```
+Response:
+```
+[{
+  "@type" : "d" , "@rid" : "#3:477" , "@version" : 0,
+  "name" : "Jay",
+  "surname" : "Miner"
+}]
+```
+Note that an array is always returned in case multiple records are associated to the same key (if NOTUNIQUE index is used). Look also at the document has been created with [RID](Concepts#RID) #3:477. You can load it directly if you know the [RID](Concepts#RID). Remember to remove the # character. Example:
+
+```
+> curl --basic -u admin:admin localhost:2480/document/demo/3:477
+```
+Response:
+```
+{
+  "@type" : "d" , "@rid" : "#3:477" , "@version" : 0,
+  "name" : "Jay",
+  "surname" : "Miner"
+}
+```
+
