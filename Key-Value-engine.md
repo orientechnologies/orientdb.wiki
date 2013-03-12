@@ -1,0 +1,27 @@
+OrientDB can be used like a Key Value DBMS by using the unique MVRB-Tree index features.
+
+# HTTP
+OrientDB RESTful HTTP protocol allows to talk with a OrientDB Server instance using the [HTTP protocol](OrientDB-REST) and JSON. OrientDB supports also a highly optimized Binary protocol for superior performances.
+
+## Operations
+To interact against OrientDB indexes use the four methods of the HTTP protocol in REST fashion:
+
+- **PUT**, to create or modify an entry in the database
+- **GET**, to retrieve an entry from the database. It's idempotent that means no changes to the database happen. Remember that in IE6 the URL can be maximum of 2,083 characters. Other browsers supports major length, but if you want to stay compatible with all limit to 2,083 characters
+- **DELETE**, to delete an entry from the database
+
+## Create an entry ##
+To create a new entry in the database use the [Index-PUT API](OrientDB-REST#link-Index).
+HTTP PUT method
+Syntax:
+http://<server>:[<port>]/index/<index-name>/<key>
+
+Example:
+
+HTTP PUT: http://localhost:2480/index/customers/jay
+```json   
+    {
+      "name" : "Jay",
+      "surname" : "Miner"
+    }
+```
