@@ -12,22 +12,23 @@ This means fast insertion and update and super fast lookup.
 Indexes can be handled like classes (or tables for RDBMS users) using the SQL language and prefixing with "index:" the index name. The index is like a class (or table) with 2 properties:
 - **key**, as the index's key
 - **rid**, as the [[RecordId|Concepts#recordid]] that points to the record associated with the key
-## Index target
 
+# Key/Value store
+OrientDB can be used like a Key/Value store by using manual indexes and the HTTP protocol. Look at this use case: https://github.com/nuvolabase/orientdb/wiki/Key-Value-engine.
+
+## Index target
 Indexes can be **manual** or **automatic**. 
 Automatic indexes are automatically updated by OrientDB engine and are bound to schema properties, example "User.id". If you have a schema-less database and you want to create automatic index you need to create the class and the property before to use indexing.
 Manual indexes are handled by using SQL commands (see below) and can be used for arbitrary purposes.
 
 ## Index types
-
 Indexes can be of these types. The type can't be changed once created:
 - **UNIQUE**, doesn't allow duplicates. For composite index means uniqueness of composite keys.
 - **NOTUNIQUE**, allows duplicates
 - **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator CONTAINSTEXT
 - **DICTIONARY**, like UNIQUE but in case the key already exists replace the record with the new one
 
-## Dictionary
-
+### Dictionary
 Every single database has a default manual index of type "DICTIONARY" called "**dictionary**" with Strings as keys. This is very useful to:
 - handle root records of trees and graphs
 - handle singleton records used for configuration
