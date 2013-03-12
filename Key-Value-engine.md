@@ -12,9 +12,8 @@ To interact against OrientDB indexes use the four methods of the HTTP protocol i
 
 ## Create an entry ##
 To create a new entry in the database use the [Index-PUT API](OrientDB-REST#link-Index).
-HTTP PUT method
-Syntax:
-http://<server>:[<port>]/index/<index-name>/<key>
+
+Syntax: {{{http://<server>:[<port>]/index/<index-name>/<key>}}}
 
 Example:
 
@@ -25,3 +24,31 @@ HTTP PUT: http://localhost:2480/index/customers/jay
       "surname" : "Miner"
     }
 ```
+
+HTTP Response 204 is returned.
+
+## Retrieve an entry ##
+To retrieve an entry from the database use the [Index-GET API](OrientDB-REST#link-Index).
+
+Syntax: {{{http://<server>:[<port>]/index/<index-name>/<key>}}}
+
+Example:
+
+HTTP GET: http://localhost:2480/index/customers/jay
+HTTP Response 200 is returned with this JSON as payload:
+
+```json   
+    {
+      "name" : "Jay",
+      "surname" : "Miner"
+    }
+```
+## Remove an entry ##
+To remove an entry from the database use the [Index-DELETE API](OrientDB-REST#link-Index).
+
+Syntax: {{{http://<server>:[<port>]/index/<index-name>/<key>}}}
+
+Example:
+
+HTTP DELETE: http://localhost:2480/index/customers/jay
+HTTP Response 200 is returned
