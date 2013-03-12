@@ -1,4 +1,4 @@
-OrientDB can be used like a Key Value DBMS by using the super fast [MVRB-Tree index](Indexes). You can have as many [Indexes] as you need.
+OrientDB can be used like a Key Value DBMS by using the super fast [MVRB-Tree index](Indexes). You can have as many [[Indexes]] as you need.
 
 # HTTP
 OrientDB RESTful HTTP protocol allows to talk with a OrientDB Server instance using the [HTTP protocol](OrientDB-REST) and JSON. OrientDB supports also a highly optimized Binary protocol for superior performances.
