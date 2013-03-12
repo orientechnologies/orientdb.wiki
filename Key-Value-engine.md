@@ -1,4 +1,4 @@
-OrientDB can be used like a Key Value DBMS by using the super fast MVRB-Tree index. You can have as many indexes as you need.
+OrientDB can be used like a Key Value DBMS by using the super fast [MVRB-Tree index](Indexes). You can have as many [Indexes] as you need.
 
 # HTTP
 OrientDB RESTful HTTP protocol allows to talk with a OrientDB Server instance using the [HTTP protocol](OrientDB-REST) and JSON. OrientDB supports also a highly optimized Binary protocol for superior performances.
@@ -19,10 +19,10 @@ Example:
 
 HTTP PUT: http://localhost:2480/index/customers/jay
 ```json   
-    {
-      "name" : "Jay",
-      "surname" : "Miner"
-    }
+{
+  "name" : "Jay",
+  "surname" : "Miner"
+}
 ```
 
 HTTP Response 204 is returned.
@@ -39,10 +39,10 @@ HTTP GET: ```http://localhost:2480/index/customers/jay```
 HTTP Response 200 is returned with this JSON as payload:
 
 ```json   
-    {
-      "name" : "Jay",
-      "surname" : "Miner"
-    }
+{
+  "name" : "Jay",
+  "surname" : "Miner"
+}
 ```
 ## Remove an entry ##
 To remove an entry from the database use the [Index-DELETE API](OrientDB-REST#link-Index).
