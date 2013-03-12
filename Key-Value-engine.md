@@ -34,7 +34,8 @@ Syntax: ```http://<server>:[<port>]/index/<index-name>/<key>```
 
 Example:
 
-HTTP GET: {{{http://localhost:2480/index/customers/jay}}}
+HTTP GET: ```http://localhost:2480/index/customers/jay```
+
 HTTP Response 200 is returned with this JSON as payload:
 
 ```json   
@@ -51,6 +52,7 @@ Syntax: ```http://<server>:[<port>]/index/<index-name>/<key>```
 Example:
 
 HTTP DELETE: ```http://localhost:2480/index/customers/jay```
+
 HTTP Response 200 is returned
 
 # Step-by-Step tutorial
@@ -110,4 +112,3 @@ Response:
   "surname" : "Miner"
 }
 ```
-
