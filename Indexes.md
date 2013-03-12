@@ -14,7 +14,7 @@ Indexes can be handled like classes (or tables for RDBMS users) using the SQL la
 - **rid**, as the [[RecordId|Concepts#recordid]] that points to the record associated with the key
 
 # Key/Value store
-OrientDB can be used like a Key/Value store by using manual indexes and the HTTP protocol. Look at this use case: https://github.com/nuvolabase/orientdb/wiki/Key-Value-engine.
+OrientDB can be used like a Key/Value store by using manual indexes and the HTTP protocol. Look at the [Key-Value-engine] use case.
 
 ## Index target
 Indexes can be **manual** or **automatic**. 
