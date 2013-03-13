@@ -154,8 +154,9 @@ Return Example:
 
 Method that executes the query, it returns query results in JSON format.
 
-Syntax: {{{<databaseInstance>.query(<queryText>,[_Note: limit and fetchPlan are optional_<br/>
-See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](limit],[fetchPlan])}}}<br/>)
+Syntax: <code>&lt;databaseInstance&gt;.query(&lt;queryText&gt;, limit, fetchPlan)</code>
+
+Limit and [[fetchPlan | https://github.com/nuvolabase/orientdb/wiki/Fetching-Strategies]] are optional.
 
 Simple Example:
 ```javascript
