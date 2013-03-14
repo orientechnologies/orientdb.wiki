@@ -32,3 +32,19 @@ Deletes edges where in.price shows the condition on 'to vertex' for the edge
 ```xml
     DELETE EDGE Owns WHERE date < "2011-11" and in.price >= 202.43      
 ```
+
+Deleting Edge using Java Code:
+When User follow a company We create edge between User and company of type followCompany and CompanyFollowedBy class.
+
+To delete this edge
+
+node1 is User node,
+node2 is company node
+
+OGraphDatabase rawGraph = orientGraph.getRawGraph();
+String[] arg={"followCompany,"CompanyFollowedBy"};
+Set<OIdentifiable> edges=rawGraph.getEdgesBetweenVertexes(node1, node2,null,arg);
+for (OIdentifiable oIdentifiable : edges) {
+	rawGraph.removeEdge(oIdentifiable);
+}
+
