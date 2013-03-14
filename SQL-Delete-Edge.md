@@ -36,7 +36,7 @@ Deletes edges where in.price shows the condition on 'to vertex' for the edge
 Deleting Edge using Java Code:
 When User follow a company We create edge between User and company of type followCompany and CompanyFollowedBy class.
 
-To delete this edge
+**To delete this edge**
 
 node1 is User node,
 node2 is company node
