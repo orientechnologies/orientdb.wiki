@@ -250,7 +250,15 @@ You can enable this feature even on graphs. Follow this tutorial to look how to 
 
 A single OrientDB server can manage several databases per time, each one with its users. In HTTP protocol is handled by using different realms. This is the reason why OrientDB Server instance has its own users to handle the server instance itself.
 
-When the OrientDB Server starts check if there is configured the "root" user. If not creates it into the config/server-config.xml file with an automatic generated very long password. Feel free to change the password, but restart the server to get the changes. [**_This looks to be out of date as can't find this or serverResources referred below in orient-db-graphed-1.3.0_**]
+When the OrientDB Server starts check if there is configured the "root" user. If not creates it into the config/orientdb-server-config.xml file with an automatic generated very long password. Feel free to change the password, but restart the server to get the changes.
+
+It is in a section that should look like this:
+
+`<users>
+   <user name="root"
+         password="FAFF343DD54DKFJFKDA95F05A"
+         resources="*" />
+ </users>`
 
 Since the passwords are in clear, who is installing OrientDB have to protect the entire directory (not only config folder) to avoid any access to the not authorized users.
 <a name="serverResources"/>
