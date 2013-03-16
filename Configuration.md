@@ -94,7 +94,7 @@ Index
 
 |Parameter|Def.32bit|Def.64bit|Def.Server 32bit|Def.Server 64bit|Allowed input|Description|Since|
 |---------|-------------|-------------|--------------------|--------------------|-------------|-----------|------|
-|<code>index.auto.rebuildAfterNotSoftClose</code>|true|true|true|true|Auto rebuild all automatic indexes after upon database open when wasn't closed propertly|1.3.0|
+|<code>index.auto.rebuildAfterNotSoftClose</code>|true|true|true|true|true or false|Auto rebuild all automatic indexes after upon database open when wasn't closed propertly|1.3.0|
 
 MVRB Tree (index and dictionary)
 
