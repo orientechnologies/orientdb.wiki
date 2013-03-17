@@ -118,7 +118,7 @@ Lazy Collections
 
 File (I/O)
 
-|Parameter|Def.32bit|Def.64bit|Def.Server 32bit|Def.Server 64bit|Allowed input|Description|Since|
+|Parameter|Def. 32bit|Def. 64bit|Def. Server 32bit|Def. Server 64bit|Allowed input|Description|Since|
 |---------|-------------|-------------|--------------------|--------------------|-------------|-----------|------|
 |<code>file.lock</code>|false|false|false|false|true or false|Locks the used files so other process can't modify them|
 |<code>file.defrag.strategy</code>|0|0|0|0|0,1|Strategy to recycle free space. 0=recycles the first hole with enough size (default): fast, 1=recycles the best hole: better usage of space but slower|
@@ -128,7 +128,7 @@ File (I/O)
 |<code>file.mmap.strategy</code>|0|0|0|0|0-4|Strategy to use with memory mapped files. 0 = USE MMAP ALWAYS, 1 = USE MMAP ON WRITES OR ON READ JUST WHEN THE BLOCK POOL IS FREE, 2 = USE MMAP ON WRITES OR ON READ JUST WHEN THE BLOCK IS ALREADY AVAILABLE, 3 = USE MMAP ONLY IF BLOCK IS ALREADY AVAILABLE, 4=NEVER USE MMAP|
 |<code>file.mmap.blockSize</code>|1048576 (1Mb)|1048576 (1Mb)|1048576 (1Mb)|1048576 (1Mb)|10k-N|Size of the memory mapped block(this property takes effect only if file.mmap.useOldManager is set up to true)|
 |<code>file.mmap.bufferSize</code>|8192 (8Kb)|8192 (8Kb)|8192 (8Kb)|8192 (8Kb)|1K-N|Size of the buffer for direct access to the file through the channel(this property takes effect only if file.mmap.useOldManager is set up to true)|
-|<code>file.mmap.maxMemory</code>|134217728 (134Mb)|(maxOsMemory - maxProcessHeapMemory) / 2|134217728 (134Mb)|(maxOsMemory - maxProcessHeapMemory) / 2|100000-the maximum allowed by OS|Max memory allocable by memory mapping manager. Note that on 32bit OS the limit is to 2Gb but can change to OS by OS(this property takes effect only if file.mmap.useOldManager is set up to true)|
+|<code>file.mmap.maxMemory</code>|134Mb|(maxOsMem - maxProcessHeapMem) / 2|like Def. 32 bit|like Def. 64 bit|100000-the maximum allowed by OS|Max memory allocable by memory mapping manager. Note that on 32bit OS the limit is to 2Gb but can change to OS by OS(this property takes effect only if file.mmap.useOldManager is set up to true)|
 |<code>file.mmap.overlapStrategy</code>|2|2|2|2|0-2|Strategy when a request overlap in-memory buffers: 0 = Use the channel access, 1 = force the in memory buffer and use the channel access, 2 = always create an overlapped in-memory buffer (default) (this property takes effect only if file.mmap.useOldManager is set up to true)|
 |<code>file.mmap.forceDelay</code>|500 (0.5sec)|500 (0.5sec)|500 (0.5sec)|500 (0.5sec)|100-5000|Delay time in ms to wait for another force flush of the memory mapped block to the disk|
 |<code>file.mmap.forceRetry</code>|20|20|20|20|0-N|Number of times the memory mapped block will try to flush to the disk|
