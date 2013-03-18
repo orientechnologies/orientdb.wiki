@@ -16,7 +16,7 @@ And `item` can be:
 |**What**|**Description**|**Example**|**Available since**|
 |--------|---------------|-----------|-------------------|
 |field|Document field|where *price* > 1000000|0.9.1|
-|field[&lt;indexes&gt;](&lt;item&gt;])|Document field part. To know more about field part look at the full syntax: [[Document_Field_Part|Document-Field-Part]]|where **tags[= 'Hi' or *tags[0-3](1]*)** IN ('Hello') and employees IS NOT NULL|1.0rc5|
+|field[&lt;indexes&gt;](&lt;item&gt;])|Document field part. To know more about field part look at the full syntax: [[Document_Field_Part|Document-Field-Part]]|where tags[name='Hi'] or tags[0-3] IN ('Hello') and employees IS NOT NULL|1.0rc5|
 |record attribute|Record attribute name with @ as prefix|where *@class* = 'Profile'|0.9.21|
 |column|The number of the column. Useful in Column Database|where *column(1)* > 300|0.9.1|
 |any()|Represents any field of the Document. The condition is true if ANY of the fields matches the condition|where *any()* like 'L%'|0.9.10|
@@ -37,11 +37,9 @@ And `item` can be:
 |@size|returns the record size in bytes|**@size** > 1024|0.9.21|
 |@type|returns the record type between: 'document', 'column', 'flat', 'bytes'|**@type** = 'flat'|0.9.21|
 
-
 # Operators
 
 ## Conditional Operators
-
 
 |Apply to|Operator|Description|Example|Available since|
 |--------|---------------|-----------|-------------------|----|
@@ -134,7 +132,9 @@ Since v.1.3.0 any [[database function|Functions]] can be called in SQL Select an
 |first(&lt;field&gt;)|Retrieves only the first item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value|select first( addresses ) from Account|1.2.0|
 |count(&lt;field&gt;|**)|Counts the records that match the query condition. If ** is not used as a field, then the record will be counted only if the field content is not null|select count(*) from Account|0.9.25|
 |min(&lt;field&gt;)|Returns the minimum value|select min(salary) from Account|0.9.25|
+|min(&lt;field&gt; [, &lt;field&gt;]*)|Returns the minimum value between all the values taken as argument|select min(salary1, salary2, salary3) from Account|0.9.25|
 |max(&lt;field&gt;)|Returns the maximum value|select max(salary) from Account|0.9.25|
+|max(&lt;field&gt; [, &lt;field&gt;]*)|Returns the maximum value between all the values taken as argument|select max(salary1, salary2, salary3) from Account|0.9.25|
 |avg(&lt;field&gt;)|Returns the average value|select avg(salary) from Account|0.9.25|
 |sum(&lt;field&gt;)|Returns the sum of all the values returned|select average(salary) from Account|0.9.25|
 |date([&lt;format&gt;](&lt;date-as-string&gt;,))|Returns a date formatting a string. &lt;date-as-string&gt; is the date in string format, and &lt;format&gt; is the date format following these [rules](http://download.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html). If no format is specified, then the default database format is used|select from Account where created <= date('2012-07-02', 'yyyy-MM-dd')|0.9.25|
