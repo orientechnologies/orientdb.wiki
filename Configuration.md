@@ -159,7 +159,7 @@ Networking (I/O)
 
 |Parameter|Def.32bit|Def.64bit|Def.Server 32bit|Def.Server 64bit|Allowed input|Description|Since|
 |---------|-------------|-------------|--------------------|--------------------|-------------|-----------|------|
-|<code>profiler.enabled</code>|false|false|false|false|true or false|Enable the recording of statistics and counters|
+|<code>profiler.enabled</code>|false|false|true|true|true or false|Enable the recording of statistics and counters|
 |<code>profiler.autoDump.interval</code>|0|0|0|0|0=inactive >0=time in seconds|Dumps the profiler values at regular intervals. Time is expressed in seconds|1.0rc8|
 |<code>profiler.autoDump.reset</code>|true|true|true|true|true or false|Resets the profiler at every auto dump|1.0rc8|
 |<code>profiler.config</code>|null|null|null|null|String with 3 values separated by comma with the format: &lt;seconds-for-snapshot&gt;,&lt;archive-snapshot-size&gt;,&lt;summary-size&gt;|Configure the profiler|1.2.0|
