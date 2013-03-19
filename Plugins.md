@@ -4,7 +4,7 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 
 <a href="http://www.playframework.org"><img width="100" align="left" src="http://www.playframework.org/assets/images/logos/normal.png" /></a>
 [Play Framework 2.1 PLAY-WITH-ORIENTDB plugin](https://github.com/ratcashdev/play-with-orientdb)<br/>
-[Play Framework 2.1 ORIGAMI plugin](https://github.com/sgougi/play2-origami-plugin)<br/>
+[Play Framework 2.1 ORIGAMI plugin](https://github.com/sgougi/play21-origami-plugin)<br/>
 [Play Framework 1.x ORIENTDB plugin](http://www.playframework.org/modules/orientdb)<br/>
 [Frames-OrientDB Plugin Play Framework 2.x](https://github.com/sgougi/play21-frames-orientdb-plugin) Frames-OrientDB plugin is a Java O/G mapper for the OrientDB with the Play! framework 2. It is used with the TinkerPop Frames for O/G mapping.<br/>
 <br/>
