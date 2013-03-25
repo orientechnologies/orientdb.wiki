@@ -8,10 +8,10 @@ Orient supports the SQL language to execute queries against the engine. Look at 
     SELECT [FROM <Target> [LET <Assignment>*](<Projections>]) [<Condition>*](WHERE) [BY <Field>](GROUP) [BY <Fields>* [ASC|DESC](ORDER)*] [<SkipRecords>](SKIP) [<MaxRecords>](LIMIT)
 ```
 
-- **[Projections](#projections)**, optionals, are what you want to extract from the query as result set. Look at [Projections](#Projections). Available since 0.9.25.
+- **[[Projections|SQL-Query#projections]]**, optionals, are what you want to extract from the query as result set. Look at [[Projections|SQL-Query#projections]]. Available since 0.9.25.
 - **Target** can be a class, a cluster, a single [[RID|Concepts#recordid]] or a set of [[RID|Concepts#recordid]]s. **Class** is the class name where to execute the query, while specyfing **cluster** with the 'cluster:' prefix is the cluster name where to execute the query. Use one or more [[RID|Concepts#recordid]]s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
 - **[[WHERE|SQL-Where]]** condition is common to the other SQL commands and it's described apart.
-- **[LET](#let-block)** is the part that bind context variables to be used in projections, conditions or sub-queries
+- **[[LET|SQL-Query#let-block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
 - **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending)
 - **SKIP** skips <code>&lt;SkipRecords&gt;</code> records from the result set. This is useful in [[Pagination|Pagination]] together with LIMIT.
