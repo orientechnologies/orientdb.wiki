@@ -71,7 +71,7 @@
 
 ### Query languages
 - [[SQL]]
-  - [[SQL expression syntax|SQL-Where]] - [[Operators|SQL-Where#operators]] - [[SQL-Where#functions|Functions]]
+  - [[SQL expression syntax|SQL-Where]] - [[Operators|SQL-Where#operators]] - [[Functions|SQL-Where#functions]]
   - [[Select|SQL-Query]] used as command and for queries
   - [[Traverse|SQL-Traverse]] to cross records by relationships
   - [[Insert|SQL-Insert]] to insert new records
