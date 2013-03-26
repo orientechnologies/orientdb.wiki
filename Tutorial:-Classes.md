@@ -29,7 +29,7 @@ To create a new class use the [create class](SQL-Create-Class) command:
     
     Class created successfully. Total classes in database now: 92
 
-OrientDB allows to work in schema-less mode without defining properties. But properties are mandatory id you define indexes or constraints. To create a new property use the [create property](SQL-Create-Property) command. Example of creating three properties against the Student class:
+OrientDB allows to work in schema-less mode without defining properties. But properties are mandatory if you define indexes or constraints. To create a new property use the [create property](SQL-Create-Property) command. Example of creating three properties against the Student class:
 
     orientdb> create property Student.name string
     
