@@ -23,7 +23,7 @@ The JVM settings suggested when you run your application that uses OrientDB are:
 ```
 ## Memory optimization
 
-What can makes the difference is the right balancing between the heap and the virtual memory used by Memory Mapping, specially on large datasets (GBs, TBs and more) where the in memory cache structures count less than raw IO.
+What can make the difference is the right balancing between the heap and the virtual memory used by Memory Mapping, specially on large datasets (GBs, TBs and more) where the in memory cache structures count less than raw IO.
 
 For example if you can assign 4GB to the Java process, it could be better assigning small heap and large Virtual Memory. Rather than:
 
