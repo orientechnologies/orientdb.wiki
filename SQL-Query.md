@@ -21,12 +21,12 @@ Orient supports the SQL language to execute queries against the engine. Look at 
 
 ## Projections
 
-In the standard SQL projections are mandatory, but in OrientDB if omitted the entire record is returned, namely the equivalent of "<code>**</code>" keyword, but the record's identity and version are preserved. Example:
+In the standard SQL projections are mandatory, but in OrientDB if omitted the entire record is returned, namely the equivalent of <code>*</code> keyword, but the record's identity and version are preserved. Example:
 ```java
     SELECT FROM Account
 ```
 
-By using the wildcard <code>**</code> the fields retrieved will be the same but the RID and version will be lost:
+By using the wildcard <code>*</code> the fields retrieved will be the same but the RID and version will be lost:
 ```java
     SELECT * FROM Account
 ```
