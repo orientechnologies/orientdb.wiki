@@ -1,6 +1,6 @@
 # Network BINARY protocol specification
 
-Current protocol version for 1.4.0-SNAPSHOT: **14**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.4.0-SNAPSHOT: **15**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 - [Introduction](#Introduction)
   - [Connection](#Connection)
@@ -178,14 +178,14 @@ These are the rules:
   - Output of [Floats](http://docs.oracle.com/javase/6/docs/api/java/lang/Float.html#toString%28float%29)
   - Output of [Doubles](http://docs.oracle.com/javase/6/docs/api/java/lang/Double.html#toString%28double%29)
   - Output of [BigDecimal](http://docs.oracle.com/javase/6/docs/api/java/math/BigDecimal.html#toPlainString%28%29)
-
 - **Booleans** are expressed as <code>true</code> and <code>false</code> always in lower-case. They are recognized as boolean since the text has no double quote as is the case with strings
 - **Dates** must be in the POSIX format (also called UNIX format: http://en.wikipedia.org/wiki/Unix_time). Are always stored as longs but end with:
   - the 't' character when it's DATETIME type (default in schema-less mode when a Date object is used). Datetime handles the maximum precision up to milliseconds. E.g. <code>lastUpdate:1296279468000t</code> is read as 2011-01-29 05:37:48
   - the 'a' character when it's DATE type. Date handles up to day as precision. E.g. <code>lastUpdate:1306281600000a</code> is read as 2011-05-25 00:00:00 (Available since 1.0rc2)
 - **[[RecordID|Concepts#wiki-RecordID]]** (link) must be prefixed by <code>#</code>. A Record Id always has the format <code>&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>. E.g. <code>location:#3:2</code>
 - **Embedded** documents are enclosed by parenthesis <code>(</code> and <code>)</code> characters. E.g. <code>(name:"rules")</code>. *Note: before SVN revision 2007 (0.9.24-snapshot) only <code>*</code> characters were used to begin and end the embedded document.*
-- **Collections** (array, list and sets) must be enclosed by `[` and `]` characters. E.g. `[1,2,3]`, `[#10:3,#10:4]` and `[(name:"Luca")]`. There is a special case when use LINKSET type reported in detail in [Special use of LINKSET types](#Special_use_of_LINKSET_types) section.
+- **Lists** (array and list) must be enclosed by `[` and `]` characters. E.g. `[1,2,3]`, `[#10:3,#10:4]` and `[(name:"Luca")]`. Before rel.15 SET type was stored as a list, but now it uses own format (see below)
+- **Sets** (collections without duplicates) must be enclosed by `<` and `>` characters. E.g. `<1,2,3>`, `<#10:3,#10:4>` and `<(name:"Luca")>`. There is a special case when use LINKSET type reported in detail in [Special use of LINKSET types](#Special_use_of_LINKSET_types) section. Before rel.15 SET type was stored as a list (see upon).
 - **Maps** (as a collection of entries with key/value) must be enclosed in `{` and `}` characters. E.g. `rules:{"database":2,"database.cluster.internal":2</code>}` (NB. to set a value part of a key/value pair, set it to the text "null", without quotation marks. Eg. `rules:{"database_name":"fred","database_alias":null}`)
 - **Null** fields have an empty value part of the field. E.g. `salary_cloned:,salary:`
 
@@ -707,6 +707,10 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 # <a name="wiki-History">History</a>
 
+## <a name="wiki-Version_15">Version 15</a>
+
+ 1. SET types are stored in different way then LIST. Before rel. 15 both were stored between squared braces [] while now SET are stored between <>
+
 ## <a name="wiki-Version_14">Version 14</a>
 
  1. DB_OPEN returns information about version of OrientDB deployed on server.
@@ -729,6 +733,8 @@ To support upcoming auto-sharding support feature following changes were done
 # <a name="wiki-Compatibility">Compatibility</a>
 
 Current release of OrientDB server supports older client versions.
+- version 15: 100% compatible. 1.4-SNAPSHOT
+- version 14: 100% compatible. 1.4-SNAPSHOT
 - version 13: 100% compatible. 1.3-SNAPSHOT
 - version 12: 100% compatible. 1.3-SNAPSHOT
 - version 11: 100% compatible. 1.0-SNAPSHOT
