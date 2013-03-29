@@ -33,9 +33,6 @@ By using the wildcard <code>*</code> the fields retrieved will be the same but t
 
 So remember that when use projections a new temporary document is created and the @rid and @version of the original record are lost.
 
-OrientDB has extended projections to allow special operators like {{{[example: 
-a343bce104a2f4af5783f9adf61a93e4
-
 The convention naming for the returned document's fields are:
 - the field name for plain fields <code>invoice -&gt; invoice</code>
 - the first field name for chained fields, like <code>invoice.customer.name -&gt; invoice</code>
@@ -49,9 +46,11 @@ If the target field already exists, a progressive number is used as prefix. Exam
 Will return a document with the field <code>max</code> and <code>max2</code>.
 
 To override the field name use <code>AS</code>. Example:
-3959a556e2b85ee21a4a5e17664dfa18
+```java
+    SELECT max(incoming) AS max_incoming, max(cost) AS max_cost FROM Balance
+```
 
-By using the dollar (<code>$</code>) as prefix you can access to the context variables. Every time you run a command it accesses to the context to read and write variables. Example to display the path and depth level of the [SQLTraverse traversal](]}}},) on all the movies, up to the 5th level of depth:
+By using the dollar (<code>$</code>) as prefix you can access to the context variables. Every time you run a command it accesses to the context to read and write variables. Example to display the path and depth level of the [[traversal | SQL-Traverse]] on all the movies, up to the 5th level of depth:
 ```xml
     SELECT $path, $depth FROM ( TRAVERSE * FROM Movie WHERE $depth <= 5 )
 ```
