@@ -227,7 +227,7 @@ A OrientDB cluster is composed by two or multiple servers that are the **nodes**
 
 ## Load balancing
 
-The simpler and most powerful way to achieve load balancing seems to use some hidden properties (hidden to someone) of DNS. The trick is to create a TXT record telling the list of servers.
+The simplest and most powerful way to achieve load balancing seems to use some hidden properties (hidden to someone) of DNS. The trick is to create a TXT record telling the list of servers.
 
 The format is:
 ```
