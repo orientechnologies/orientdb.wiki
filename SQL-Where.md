@@ -53,7 +53,7 @@ And `item` can be:
 |any|BETWEEN|The value is between a range. It's equivalent to &lt;field&gt; &gt;= &lt;from-value&gt; AND &lt;field&gt; &lt;= &lt;to-value&gt;|price BETWEEN 10 and 30|1.0rc2|
 |any|IS|Used to test if a value is NULL|children **is** null|0.9.6|
 |record, string (as class name)|INSTANCEOF|Used to check if the record extends a class|@this **instanceof** 'Customer' or @class **instanceof** 'Provider'|1.0rc8|
-|collection|IN|contains any of the elements listed|values **in** `[|collection|CONTAINS|true if the collection contains at least one element that satisfy the next condition. Condition can be a single item: in this case the behaviour is like the IN operator|children *contains* (name = 'Luke') - map.values() *contains* (name = 'Luke')|0.9.7|
+|collection|IN|contains any of the elements listed|name in ['European','Asiatic']|collection|CONTAINS|true if the collection contains at least one element that satisfy the next condition. Condition can be a single item: in this case the behaviour is like the IN operator|children *contains* (name = 'Luke') - map.values() *contains* (name = 'Luke')|0.9.7|
 |collection|CONTAINSALL|true if all the elements of the collection satisfy the next condition|children *containsAll* (name = 'Luke')|0.9.7|
 |map|CONTAINSKEY|true if the map contains at least one key equals to the requested. You can also use map.keys() CONTAINS in place of it|connections *containsKey* 'Luke'|0.9.22|
 |map|CONTAINSVALUE|true if the map contains at least one value equals to the requested. You can also use map.values() CONTAINS in place of it|connections *containsValue* 10:3|0.9.22|
