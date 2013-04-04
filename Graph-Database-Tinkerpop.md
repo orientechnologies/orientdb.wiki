@@ -36,7 +36,7 @@ Even if OrientDB already provides [[own APIs|Graph-Database-Raw]] to handle grap
 
 # Get started
 
-Download the [[Graph Ed Tutorial|Graph(Ed) and follow this tutorial]].
+Download the [[Graph Ed Tutorial]].
 
 The kind of database used depends by the [[Database URL|Concepts#database_url]] used.
 - **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **local** as prefix. Example "local:/tmp/graph/db"
