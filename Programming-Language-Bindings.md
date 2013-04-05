@@ -39,7 +39,8 @@ This is the list of the known drivers to use OrientDB through different language
 
 <a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" /></a>
 ### .Net
-- [C# binary driver](https://github.com/yojimbo87/Eastern) and [.NET HTTP protocol](http://netorientdb.codeplex.com/)
+- [C# binary driver](https://github.com/yojimbo87/OrientDB-NET.binary)
+- [.NET HTTP driver](http://netorientdb.codeplex.com/)
 
 <a href="http://www.python.org"><img src="http://www.python.org/images/python-logo.gif" /></a>
 ### Python
