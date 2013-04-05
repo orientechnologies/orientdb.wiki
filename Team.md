@@ -85,8 +85,7 @@ Contributors (in alphabetic order):
 **Since** 2012
 
 ## Tomas Bosak
-**Description** Tomas is developing and maintaining [C# binary protocol driver for OrientDB](https://github.com/yojimbo87/Eastern).<br/>
+**Description** Tomas is developing and maintaining [C# binary protocol driver for OrientDB](https://github.com/yojimbo87/OrientDB-NET.binary).<br/>
 **Company** [ONXPO](http://www.onxpo.com/)<br/>
 **Links** [Home Page](http://yojimbo87.github.com/) [GitHub](https://github.com/yojimbo87) [Twitter](https://twitter.com/yojimbo87) [LinkedId](http://www.linkedin.com/in/tomasbosak)<br/>
 **Since** 2012
-
