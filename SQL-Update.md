@@ -1,6 +1,6 @@
 # SQL Update
 
-Update one or more records into the current database. Remember that Orient can work also in schema-less mode, so you can create any field at-the-fly. Furthermore OrientDB works on collection. This is the reason why the SQL has some extension to handle collections.
+Update one or more records into the current database. Remember that Orient can work also in schema-less mode, so you can create any field on-the-fly. Furthermore OrientDB works on collection. This is the reason why the SQL has some extension to handle collections.
 
 ## Syntax
 
