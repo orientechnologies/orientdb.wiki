@@ -62,9 +62,7 @@ Since v1.2 Orient provides an interface to manage custom database management in 
 
 ```java
     public interface ODatabaseThreadLocalFactory {
-    
       public ODatabaseRecord getThreadDatabase();
-    
     }
 ```
 
@@ -75,17 +73,13 @@ Examples:
       public ODatabaseRecord getDb(){
        return ODatabaseDocumentPool.global().acquire(url, "admin", "admin");
       }
-    
     }
     
     
-    public class MyCustomObjectFactory implements ODatabaseThreadLocalFactory {
-    
-      
+    public class MyCustomObjectFactory implements ODatabaseThreadLocalFactory {     
       public ODatabaseRecord getThreadDatabase(){
        return OObjectDatabasePool.global().acquire(url, "admin", "admin").getUnderlying().getUnderlying();
-      }
-    
+      }    
     }
 ```
 
@@ -103,7 +97,6 @@ When a database is not found in current thread it will be called the factory get
 What happens if you are working with two databases and close one? The Thread Local isn't a stack, so you loose the previous database in use. Example:
 ```java
     ODatabaseDocumentTx db1 = new ODatabaseDocumentTx("local:/temo/db1").create();
-    
     ODatabaseDocumentTx db2 = new ODatabaseDocumentTx("local:/temo/db2").create();
     ...
     
@@ -111,9 +104,62 @@ What happens if you are working with two databases and close one? The Thread Loc
     
     // NOW NO DATABASE IS SET IN THREAD LOCAL. TO WORK WITH DB1 SET IT IN THE THREAD LOCAL
     ODatabaseRecordThreadLocal.INSTANCE.set( db1 );
-    
     ...
 ```
+
+# Multi Version Concurrency Control 
+
+If two threads update the same record, then the last one receive the following exception:
+"OConcurrentModificationException: Cannot update record #X:Y in storage 'Z' because the version is not the latest. Probably you are updating an old record or it has been modified by another user (db=vA your=vB)"
+
+This is because every time you update a record, the version is incremented by 1. So the second update fails checking the current record version in database is higher than the version contained in the record to update.
+
+To fix this problem you can:
+- if your JVM is the only client is writing to the database then disabling the Level1 cache could be enough: http://code.google.com/p/orient/wiki/Caching#Level_1
+- disable MVCC by setting the {db.mvcc} parameter to false: <code>java -Ddb.mvcc=false</code>
+- If you're using the GraphDB api look at: [concurrency](http://code.google.com/p/orient/wiki/GraphDatabaseRaw#ConcurrencyGraphDB)
+
+If you want to leave the MVCC and write code concurrency proof:
+```java
+    for( int retry = 0; retry < maxRetries; ++retry ) {
+      try{
+        // APPLY CHANGES
+        document.field( name, "Luca" );
+    
+        document.save();
+        break;
+      } catch( ONeedRetryException e ) {
+        // RELOAD IT TO GET LAST VERSION
+        document.reload();
+      }
+    }
+```
+
+The same in transactions:
+```java
+    for( int retry = 0; retry < maxRetries; ++retry ) {
+      db.begin();
+      try{
+        // CREATE A NEW ITEM
+        ODocument invoiceItem = new ODocument("InvoiceItem");
+        invoiceItem.field( price, 213231 );
+        invoiceItem.save();
+
+        // ADD IT TO THE INVOICE
+        Collection<ODocument> items = invoice.field( items );
+        items.add( invoiceItem );
+        invoice.save();
+
+        db.commit();
+        break;
+      } catch( OTransactionException e ) {
+        // RELOAD IT TO GET LAST VERSION
+        invoice.reload();
+      }
+    }
+```
+
+Where <code>maxRetries</code> is the maximum number of attempt of reloading.
 
 # What about running transaction?
 
