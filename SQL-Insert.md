@@ -26,6 +26,10 @@ The **SQL Insert** command creates a new record into the database. Records can b
     insert into Profile cluster profile_recent (name, surname) values ('Jay', 'Miner' )
 ```
 
+```java
+    insert into Profile cluster profile_recent set name = 'Jay', surname = 'Miner'
+```
+
 ### Insert several records at the same time
 
 ```java
