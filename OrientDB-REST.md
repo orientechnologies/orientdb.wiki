@@ -119,7 +119,7 @@ HTTP response:
 
 Gets informations about requested class.
 
-Syntax: `http://<server>:[<port>](<port>]/connect/<database>/class/<database>/<class-name>`
+Syntax: `http://<server>:[<port>](<port>]/class/<database>/<class-name>`
 
 HTTP response:
 ```json
