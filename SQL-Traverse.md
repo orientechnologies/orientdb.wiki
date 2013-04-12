@@ -43,7 +43,7 @@ Traverse command uses the following variables in the context:
  - **OTraverseRecordProcess**, represent a traversed record
  - **OTraverseFieldProcess**, represent a traversal through a record's field
  - **OTraverseMultiValueProcess**, use on fields that are multivalue: arrays, collections and maps
- - **$history**, as the set of all the records traversed as a <code>Set&lt;ORID&gt;</code>.
+- **$history**, as the set of all the records traversed as a <code>Set&lt;ORID&gt;</code>.
 
 # Examples
 
@@ -131,11 +131,11 @@ The syntax of the old TRAVERSE operator was:
 Where:
 - **target** can be one of [listed above](#Query_target)
 - **field** can be:
-- **out**, as the outgoing edges
-- **in**, as the incoming edges
-- **any attribute of the vertex**
-- **any()**, means any of the field considering also **in** and **out**
-- **all()**, means all the fields considering also **in** and **out**
+ - **out**, as the outgoing edges
+ - **in**, as the incoming edges
+ - **any attribute of the vertex**
+ - **any()**, means any of the field considering also **in** and **out**
+ - **all()**, means all the fields considering also **in** and **out**
 - **minDeep** is the minimum deep level to start to apply the conditions. Usually is 0 for the root vertex or 1 for the just-outgoing vertexes
 - **maxDeep**, optionally limits the maximum deep level to reach. -1 means infinite. Default is -1
 - **fields**, optionally tells the field list to traverse. Default is any()
