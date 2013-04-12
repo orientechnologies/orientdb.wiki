@@ -62,7 +62,7 @@ If you'd like to develop a new binding, please take a look to the available ones
 - **[node-orientdb](https://github.com/gabipetrovay/node-orientdb)** binary protocol,
 - Ruby, publicly available soon.
 
-Also, check the available [[REST implementations|OrientDB_REST]].
+Also, check the available [[REST implementations|OrientDB-REST]].
 
 Before starting, please note that:
 - **[[Record|Concepts#wiki-Record]]** is an abstraction of **[[Document|Concepts#wiki-Document]]**. However, keep in mind that in OrientDB you can handle structures at a lower level than Documents. These include positional records, raw strings, raw bytes, etc. Look at [[Record|Concepts#wiki-Record_types]] for more information.
