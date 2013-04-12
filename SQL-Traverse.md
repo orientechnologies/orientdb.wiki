@@ -1,7 +1,5 @@
 # Traverse command
 
-<wiki:toc max_depth="2" />
-
 Traverse is a special command that retrieves the connected records crossing the relationships. This command works not only with graph API but at document level. This means you can traverse relationships between invoice and customers without the need to model the domain using the Graph API.
 
 To know more look at [[Java-Traverse|Java-Traverse]] page.
@@ -52,7 +50,7 @@ Traverse command uses the following variables in the context:
 ## Traverse all the fields of a root record
 
 Assuming #10:1234 is the [[RID|Concepts#rid]] of the record to start traversing:
-```java
+```sql
     traverse * from #10:1234
 ```
 
@@ -62,12 +60,12 @@ In a social-network-like domain a profile is linked to all the friends. Below so
 ### Specify fields and depth level
 
 Assuming #10:1234 is the [[RID|Concepts#rid]] of the record to start traversing get all the friends up to the third level of depth:
-```xml
+```sql
     traverse friends from #10:1234 while $depth <= 3
 ```
 
 In case you want to filter per minimum depth create a predicate in the select. Example like before but excluding the first target vertex (#10:1234):
-```xml
+```sql
     select from ( traverse friends from #10:1234 while $depth <= 3 ) where $depth >= 1
 ```
 
@@ -76,12 +74,12 @@ In case you want to filter per minimum depth create a predicate in the select. E
 ### Mix with select to have more power
 
 Traverse command can be combined with [[SQL SELECT|SQL-Query]] statement to filter the result set. Below the same example above but filtering by Rome as city:
-```xml
+```sql
     select from ( traverse friends from #10:1234 while $depth <= 3 ) where city = 'Rome'
 ```
 
 Another example to extract all the movies of actors that have worked, at least once, in any movie produced by J.J. Abrams:
-```java
+```sql
     select from (
       traverse Movie.actors, Actor.movies from (
         select from Movie where producer = "J.J. Abrams"
@@ -92,7 +90,7 @@ Another example to extract all the movies of actors that have worked, at least o
 ## Display the current path
 
 To return or use the current path in traversal refer to the **$path** variable:
-```xml
+```sql
     select $path from ( traverse out from V while $depth <= 10 )
 ```
 
@@ -105,13 +103,13 @@ Following this model all is based on the concepts of the Vertex (or Node) as the
 - **INCOMING**, use <code>V.in, E.out</code> because vertices are connected with the "in" field but the edge enters as "out" field.
 
 Example of traversing all the outgoing vertices found starting from the vertex with id #10:3434:
-```java
+```sql
     traverse V.out, E.in from #10:3434
 ```
 
 So in a mailing-like domain to find all the messages sent in 1/1/2012 from the user 'Luca' assuming it's stored in the 'User' Vertex class and that messages are contained in the 'Message' Vertex class. Sent messages are stored as "out" connections of Edge class 'SentMessage':
 
-```java
+```sql
     select from (
       traverse V.out, E.in from (
         select from User where name = 'Luca'
@@ -126,7 +124,7 @@ Before the introducing of TRAVERSE command OrientDB has the TRAVERSE operator bu
 TRAVERSE operator is deprecated. Please use the TRAVERSE command together with SELECT command to have much more power!
 
 The syntax of the old TRAVERSE operator was:
-```xml
+```sql
     SELECT FROM <target> WHERE <field> TRAVERSE[(<minDeep> [,<maxDeep> [,<fields>]])] (<conditions>)
 ```
 
@@ -147,12 +145,12 @@ Where:
 
 Example of a query that returns all the vertices that have at least one friend (connected with out), up to the 3rd degree, that lives in Rome:
 
-```java
+```sql
     select from Profile where any() traverse(0,3) (city = 'Rome')
 ```
 
 This can be rewritten using the most power TRAVERSE command:
-```java
+```sql
     select from Profile
     let $temp = (
       select from ( 
