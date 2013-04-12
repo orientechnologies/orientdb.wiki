@@ -40,12 +40,12 @@ Traverse command uses the following variables in the context:
 - **$depth**, as the current depth of nesting
 - **$depth**, as the current depth of nesting
 - **$path**, as the string representation of the current path. Example <code>#6:0.in.#5:0#.out</code>. You can also display it with -> <code>select $path from (traverse ** from V)</code>
-- **$stack*, as the List of operation in the stack. Use it to access to the history of the traversal. It's a List<OTraverseAbstractProcess<?>> where process implementations are:
-- **OTraverseRecordSetProcess**, usually the first one it's the base target of traverse
-- **OTraverseRecordProcess**, represent a traversed record
-- **OTraverseFieldProcess**, represent a traversal through a record's field
-- **OTraverseMultiValueProcess**, use on fields that are multivalue: arrays, collections and maps
-- **$history**, as the set of all the records traversed as a <code>Set&lt;ORID&gt;</code>.
+- **$stack**, as the List of operation in the stack. Use it to access to the history of the traversal. It's a List<OTraverseAbstractProcess<?>> where process implementations are:
+ - **OTraverseRecordSetProcess**, usually the first one it's the base target of traverse
+ - **OTraverseRecordProcess**, represent a traversed record
+ - **OTraverseFieldProcess**, represent a traversal through a record's field
+ - **OTraverseMultiValueProcess**, use on fields that are multivalue: arrays, collections and maps
+ - **$history**, as the set of all the records traversed as a <code>Set&lt;ORID&gt;</code>.
 
 # Examples
 
