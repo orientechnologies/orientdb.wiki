@@ -14,7 +14,9 @@ This is the list of the known drivers to use OrientDB through different language
 - [JDBC driver](https://github.com/robfrank/orientdb-jdbc) for legacy and reporting/Business Intelligence applications and [JCA integration](https://github.com/kirpi4ik/orientdb-jca) for J2EE containers
 
 <a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" /></a>
+
 ### Javascript
+
 - [[Javascript Driver|Javascript-API]] HTTP protocol
 
 ### Scala
@@ -23,7 +25,7 @@ This is the list of the known drivers to use OrientDB through different language
 - [Scala utilities and tests](https://github.com/eptx/OrientDBScala) to help Scala developers using OrientDB
 
 ### C Language
-- [C language](http://en.wikipedia.org/wiki/C_(programming_language))
+- [C language](http://en.wikipedia.org/wiki/C_(programming_language\))
 - [OrientDB-C](http://github.com/tglman/orientdb-c) Binary protocol compatibles with C++ and other languages that supports C calls
 - [LibOrient](https://github.com/dam2k/liborient) as another Binary protocol driver
 
