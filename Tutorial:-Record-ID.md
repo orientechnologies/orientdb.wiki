@@ -7,7 +7,7 @@ Each record in OrientDB has its own self-assigned unique ID within the database,
 - **cluster-id** is the id of the cluster. Each database can have a maximum of 32,767 clusters (2^15)
 - **cluster-position** is the position of the record inside the cluster. Each cluster can handle up to 9,223,372,035,000,000,000 (2^63) records.
 
-So the maximum size of a database is 2^78 records = 302,231,454,903,657,000,000 records. We never tested such numbers because the lack of hw resources, but we know for sure there are OrientDB users that have databases with Billions of records.
+So the maximum size of a database is 2^78 records = 302,231,454,903,657,000,000,000 records. We never tested such numbers because the lack of hw resources, but we know for sure there are OrientDB users that have databases with Billions of records.
 
 A RID (RecordID) is the physical position of the record inside the database. This means that loading a record by its RID it's blazing fast with response time close to be constant O(1) even if the database grows. This is huge in the BigData age!
 
