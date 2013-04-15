@@ -38,13 +38,13 @@ OrientDB supports several types natively. Below is the complete table
 |Boolean|true|'true' or 'false'. Example: true|
 |Date|1002020303|Value in milliseconds ends with 'a'. Example: 1002020303a|
 |Datetime|1002020303|Value in milliseconds ends with 't'. Example: 1002020303t|
-|Binary|-|Bytes surrounded with `_` characters. Example: `_`2332322`_`|
+|Binary|base64 encoded binary, like: "A3ERjRFdc0023Kc"|Bytes surrounded with `_` characters. Example: `_`2332322`_`|
 |Link|#10:3|Just the RID. Example: #10:232|
 |Link list|<code>[#10:3, #10:4]</code>|Collections values separated by commas and surrounded by brackets "[ ]". Example: [#10:3, #10:6]|
 |Link set|Collections ues separated by command and surrounded by brackets "[ ]". Example: [#10:3, #10:6]|<code>[#10:3, #10:4]</code>|
-|Link map|{ 'name' : '#10:3' }|Map entries separated by commas and surrounded by curly braces "{ }". Example: {'Jay':#10:3,'Mike':#10:6}
-|Embedded|{"Jay":"#10:3","Mike":"#10:6"}|Embedded document serialized surrounded by parenthesis "( )". Example: ({'Jay':#10:3,'Mike':#10:6})
-|Embedded list|<code>[20, 30](10,)</code>|Collections values separated by commas and surrounded by brackets "[ ]".|
-|Embedded set|<code>['is', 'a', 'test']('this',)</code>|Collections values separated by commas and surrounded by brackets "[ ]".|
-|Embedded map|{ 'name' : 'Luca' }|Collections values separated by commas and surrounded by curly braces "{ }". Example: {'key1':23,'key2':2332}|
-|Custom|base64 encoded binary|-|
+|Link map|<code>{ 'name' : '#10:3' }</code>|Map entries separated by commas and surrounded by curly braces "{ }". Example: {'Jay':#10:3,'Mike':#10:6}
+|Embedded|<code>{"Jay":"#10:3","Mike":"#10:6"}</code>|Embedded document serialized surrounded by parenthesis "( )". Example: ({'Jay':#10:3,'Mike':#10:6})
+|Embedded list|<code>[20, 30]</code>|Collections values separated by commas and surrounded by brackets "[ ]".|
+|Embedded set|<code>['is', 'a', 'test']</code>|Collections values separated by commas and surrounded by brackets "[ ]".|
+|Embedded map|<code>{ 'name' : 'Luca' }</code>|Collections values separated by commas and surrounded by curly braces "{ }". Example: {'key1':23,'key2':2332}|
+|Custom|base64 encoded binary, like: "A3ERjRFdc0023Kc"|-|
