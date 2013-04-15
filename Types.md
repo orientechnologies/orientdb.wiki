@@ -1,4 +1,4 @@
-OrientDB supports several types natively. Below is the complete table
+OrientDB supports several types natively. Below is the complete table.
 
 |Type|Description|Java type|Size in storage (in bytes)|Minimum|Maximum|Auto-conversion from/to|
 |----|-----------|---------|--------------------------|-------|-------|-----------------------|
@@ -26,6 +26,8 @@ OrientDB supports several types natively. Below is the complete table
 
 # Serialization
 
+Below the serialization of types in JSON and Binary format (always refers to latest version of the protocol).
+
 |Type|JSON format|Binary descriptor |
 |----|-----------|------------------|
 |String|0|Value ends with 'b'. Example: 23b|
@@ -41,10 +43,10 @@ OrientDB supports several types natively. Below is the complete table
 |Binary|base64 encoded binary, like: "A3ERjRFdc0023Kc"|Bytes surrounded with `_` characters. Example: `_`2332322`_`|
 |Link|#10:3|Just the RID. Example: #10:232|
 |Link list|<code>[#10:3, #10:4]</code>|Collections values separated by commas and surrounded by brackets "[ ]". Example: [#10:3, #10:6]|
-|Link set|Collections ues separated by command and surrounded by brackets "[ ]". Example: [#10:3, #10:6]|<code>[#10:3, #10:4]</code>|
-|Link map|<code>{ 'name' : '#10:3' }</code>|Map entries separated by commas and surrounded by curly braces "{ }". Example: {'Jay':#10:3,'Mike':#10:6}
+|Link set|Example: <code>[#10:3, #10:6]</code>|Example: <code><#10:3, #10:4></code>|
+|Link map|Example: <code>{ "name" : "#10:3" }</code>|Map entries separated by commas and surrounded by curly braces "{ }". Example: <code>{'Jay':#10:3,'Mike':#10:6}</code>|
 |Embedded|<code>{"Jay":"#10:3","Mike":"#10:6"}</code>|Embedded document serialized surrounded by parenthesis "( )". Example: ({'Jay':#10:3,'Mike':#10:6})
-|Embedded list|<code>[20, 30]</code>|Collections values separated by commas and surrounded by brackets "[ ]".|
-|Embedded set|<code>['is', 'a', 'test']</code>|Collections values separated by commas and surrounded by brackets "[ ]".|
-|Embedded map|<code>{ 'name' : 'Luca' }</code>|Collections values separated by commas and surrounded by curly braces "{ }". Example: {'key1':23,'key2':2332}|
+|Embedded list|Example: <code>[20, 30]</code>|Collections of values separated by commas and surrounded by brackets "[ ]". Example: <code>[20, 30]</code>|
+|Embedded set|<code>['is', 'a', 'test']</code>|Collections of values separated by commas and surrounded by minor and major "<>". Example: <code><20, 30></code>|
+|Embedded map|<code>{ 'name' : 'Luca' }</code>|Map of values separated by commas and surrounded by curly braces "{ }". Example: <code>{"key1":23,"key2":2332}</code>|
 |Custom|base64 encoded binary, like: "A3ERjRFdc0023Kc"|-|
