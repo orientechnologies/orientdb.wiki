@@ -14,7 +14,7 @@ OrientDB supports several types natively. Below is the complete table.
 |Date|Any date as year, month and day|java.util.Date|variable|-|-|Date, Long, String|
 |Datetime|Any date with the precision up to milliseconds|java.util.Date|variable|-|1002020303|Date, Long, String|
 |Binary|Can contain any value as byte array|byte[]|variable|0|2,147,483,647|String|
-|Link|Link to another Record. It's a common [[one-to-one relationship|Concepts#wiki-1-1_and_N-1_embedded_relationships]]|<code>cord&lt;?&gt;</code>|variable|-1:-1|32767:9223372036854775807|String|
+|Link|Link to another Record. It's a common [[one-to-one relationship|Concepts#wiki-1-1_and_N-1_embedded_relationships]]|<code>ORID, &lt;? extends ORecord&gt;</code>|variable|-1:-1|32767:9223372036854775807|String|
 |Link list|Links to other Records. It's a common [[one-to-many relationship|Concepts#Concepts#wiki-1-N_and_N-M_referenced_relationships]] where only the [[RecordId|Concepts#wiki-RecordID]]s are stored|List&lt;? extends ORecord|variable|0|41,000,000 items|String|
 |Link set|Links to other Records. It's a common [[one-to-many relationship|Concepts#wiki-1-N_and_N-M_referenced_relationships]]|Set&lt;? extends ORecord&gt;|variable|0|41,000,000 items|Collection&lt;? extends ORecord&gt;, String|
 |Link map|Links to other Records as value of the entries, while keys can only be Strings. It's a common [[One-to-Many ationship|Concepts#onetomany]]. Only the [[RecordId|Concepts#wiki-RecordID]]s are stored|Map&lt;String, ? extends cord&gt;|variable|0|41,000,000 items|String|
