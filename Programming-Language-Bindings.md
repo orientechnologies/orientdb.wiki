@@ -9,60 +9,178 @@ We've 3 kinds of drivers:
 
 This is the list of the known drivers to use OrientDB through different languages:
 
-### JAVA
-- [[Java (native) API|Java-API]]
-- [JDBC driver](https://github.com/robfrank/orientdb-jdbc) for legacy and reporting/Business Intelligence applications and [JCA integration](https://github.com/kirpi4ik/orientdb-jca) for J2EE containers
+<table>
+<tr>
+    <th>Language</th>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Description</th>
+</tr>
 
-<a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" /></a>
+<tr>
+    <td rowspan="2" >
+        <center><a href="https://en.wikipedia.org/wiki/Java_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/en/3/39/Java_logo.svg" alt="JAVA" height="50px"/></a></center>
+    </td>
+    <td>[[Java&nbsp;(native)&nbsp;API|Java-API]]</td>
+    <td>Native</td>
+    <td></td>
+</tr>
+<tr>
+    <td> <a href="https://github.com/robfrank/orientdb-jdbc">JDBC driver</a> </td>
+    <td></td>
+    <td>for legacy and reporting/Business Intelligence applications and <a href="https://github.com/kirpi4ik/orientdb-jca">JCA&nbsp;integration</a> for J2EE containers</td>
+</tr>
 
-### Javascript
+<tr>
+    <td rowspan="1">
+        <center><a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" alt="JavaScript" height="50px"/></a></center>
+    </td>
+    <td>[[Javascript&nbsp;Driver|Javascript-API]]</td>
+    <td></td>
+    <td>HTTP protocol</td>
+</tr>
 
-- [[Javascript Driver|Javascript-API]] HTTP protocol
+<tr>
+    <td rowspan="3">
+        <center><a href="https://en.wikipedia.org/wiki/Scala_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/en/8/85/Scala_logo.png" alt="Scala" height="50px"/></a></center>
+    </td>
+    <td>Any&nbsp;Java&nbsp;driver</td>
+    <td></td>
+    <td>Scala runs on top of JVM and it's fully compatible with Java applications like OrientDB</td>
+</tr>
+<tr>
+    <td>[[Scala page|Scala-Language]]</td>
+    <td></td>
+    <td>offers suggestions and examples to use it without pains</td>
+</tr>
+<tr>
+    <td><a href="https://github.com/eptx/OrientDBScala">Scala&nbsp;utilities&nbsp;and&nbsp;tests</a></td>
+    <td></td>
+    <td>to help Scala developers using OrientDB</td>
+</tr>
 
-### Scala
-- Scala runs on top of JVM and it's fully compatible with Java applications like OrientDB.
-- [[Scala page|Scala-Language]] offers suggestions and examples to use it without pains.
-- [Scala utilities and tests](https://github.com/eptx/OrientDBScala) to help Scala developers using OrientDB
+<tr>
+    <td rowspan="2">
+        <center><a href="https://en.wikipedia.org/wiki/C_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/commons/9/95/The_C_Programming_Language%2C_First_Edition_Cover_%282%29.svg" alt="C" height="50px"/></a></center>
+    </td>
+    <td><a href="http://github.com/tglman/orientdb-c">OrientDB-C</a></td>
+    <td>Native</td>
+    <td>Binary protocol compatibles with C++ and other languages that supports C calls</td>
+</tr>
+<tr>
+    <td><a href="https://github.com/dam2k/liborient">LibOrient</a></td>
+    <td></td>
+    <td>as another Binary protocol driver</td>
+</tr>
 
-### C Language
-- [C language](http://en.wikipedia.org/wiki/C_(programming_language\))
-- [OrientDB-C](http://github.com/tglman/orientdb-c) Binary protocol compatibles with C++ and other languages that supports C calls
-- [LibOrient](https://github.com/dam2k/liborient) as another Binary protocol driver
+<tr>
+    <td rowspan="2">
+        <center><a href="http://www.php.net/"><img src="http://static.php.net/www.php.net/images/php.gif" alt="PHP" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/AntonTerekhov/OrientDB-PHP">OrientDB-PHP</a></td>
+    <td>Native</td>
+    <td></td>
+</tr>
+<tr>
+    <td><a href="https://github.com/doctrine/orientdb-odm">Doctrine ODM</a></td>
+    <td></td>
+    <td>High level framework to use OrientDB from PHP</td>
+</tr>
 
-<a href="http://www.php.net/"><img src="http://static.php.net/www.php.net/images/php.gif" /></a>
-### PHP
-- [OrientDB-PHP](https://github.com/AntonTerekhov/OrientDB-PHP) binary protocol and [Doctrine ODM](https://github.com/doctrine/orientdb-odm) High level framework to use OrientDB from PHP
+<tr>
+    <td rowspan="3">
+        <center><a href="http://www.ruby-lang.org"><img src="http://www.ruby-lang.org/images/logo.gif" alt="Ruby" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/aemadrid/orientdb-jruby">OrientDB-JRuby</a></td>
+    <td></td>
+    <td>through Java driver</td>
+</tr>
+<tr>
+    <td><a href="https://github.com/ryanfields/orient_db_client">OrientDB Client</a></td>
+    <td>Binary</td>
+    <td></td>
+</tr>
+<tr>
+    <td><a href="https://github.com/veny/orientdb4r">OrientDB4R</a></td>
+    <td>HTTP</td>
+    <td></td>
+</tr>
 
-<a href="http://www.ruby-lang.org"><img src="http://www.ruby-lang.org/images/logo.gif" /></a>
-### Ruby
-- [OrientDB-JRuby](https://github.com/aemadrid/orientdb-jruby) through Java driver
-- [OrientDB Client](https://github.com/ryanfields/orient_db_client)
-- Ruby binary driver and [OrientDB4R](https://github.com/veny/orientdb4r) Ruby HTTP driver
+<tr>
+    <td rowspan="2">
+        <center><a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" alt=".Net" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/yojimbo87/OrientDB-NET.binary">C# binary driver</a></td>
+    <td>Native</td>
+    <td></td>
+</tr>
+<tr>
+    <td><a href="http://netorientdb.codeplex.com/">.NET HTTP driver</a></td>
+    <td>HTTP</td>
+    <td></td>
+</tr>
 
-<a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" /></a>
-### .Net
-- [C# binary driver](https://github.com/yojimbo87/OrientDB-NET.binary)
-- [.NET HTTP driver](http://netorientdb.codeplex.com/)
+<tr>
+    <td rowspan="3">
+        <center><a href="http://www.python.org"><img src="http://www.python.org/images/python-logo.gif" alt="Python" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/mogui/pyorient">PyOrient</a></td>
+    <td>Native</td>
+    <td>is a wrapper over the c library liborient which is a client for the Binary Protocol of the NoSQL Graph-Document DBMS OrientDB (at version 1.0.1)</td>
+</tr>
+<tr>
+    <td><a href="http://bulbflow.com">Bulbflow project</a></td>
+    <td>HTTP</td>
+    <td>uses <a href="https://github.com/tinkerpop/rexster/wiki">Rexter</a> Graph HTTP Server to access to OrientDB database <br/> <a href="https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration">Configure Rexster for OrientDB</a></td>
+</tr>
+<tr>
+    <td><a href="https://github.com/emehrkay/Compass">Python</a></td>
+    <td>HTTP</td>
+    <td></td>
+</tr>
 
-<a href="http://www.python.org"><img src="http://www.python.org/images/python-logo.gif" /></a>
-### Python
-- [PyOrient](https://github.com/mogui/pyorient) is a wrapper over the c library liborient which is a client for the Binary Protocol of the NoSQL Graph-Document DBMS OrientDB (at version 1.0.1).
-- [Bulbflow project](http://bulbflow.com) uses [Rexter](https://github.com/tinkerpop/rexster/wiki) Graph HTTP Server to access to OrientDB database. [Configure Rexster for OrientDB](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration).
-- [Python](https://github.com/emehrkay/Compass) HTTP protocol.
+<tr>
+    <td rowspan="3">
+        <center><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/gabipetrovay/node-orientdb">orientdb</a></td>
+    <td>Native</td>
+    <td>Binary protocol, in development yet. Branched from <a href="https://github.com/yojimbo87/east">east</a> </td>
+</tr>
+<tr>
+    <td><a href="https://github.com/maggiolo00/node-orientdb">Node-OrientDB</a></td>
+    <td>HTTP</td>
+    <td>HTTP protocol based on JS driver</td>
+</tr>
+<tr>
+    <td><a href="https://github.com/entrendipity/gremlin-node">Gremlin-Node</a></td>
+    <td></td>
+    <td>to execute Gremlin queries against a remote OrientDB server</td>
+</tr>
 
-<a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" /></a>
-### Node.js
-- [orientdb](https://github.com/gabipetrovay/node-orientdb) Binary protocol, in development yet. Branched from [east](https://github.com/yojimbo87/east) 
-- [Node-OrientDB](https://github.com/maggiolo00/node-orientdb) HTTP protocol based on JS driver.
-- [Gremlin-Node](https://github.com/entrendipity/gremlin-node) to execute Gremlin queries against a remote OrientDB server
+<tr>
+    <td rowspan="2">
+        <center><a href="http://clojure.org"><img src="http://clojure.org/space/showimage/clojure-icon.gif" alt="Clojure" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/eduardoejp/clj-orient">Clojure binding</a></td>
+    <td></td>
+    <td>through Java driver</td>
+</tr>
+<tr>
+    <td><a href="https://github.com/eduardoejp/clj-blueprints">Clojure binding of Blueprints API</a></td>
+    <td></td>
+    <td></td>
+</tr>
 
-<a href="http://clojure.org"><img src="http://clojure.org/space/showimage/clojure-icon.gif" /></a>
-### Clojure
-- [Clojure binding](https://github.com/eduardoejp/clj-orient) through Java driver and [Clojure binding of Blueprints API](https://github.com/eduardoejp/clj-blueprints)
-
-<a href="http://wuman.github.com/orientdb-android"><img src="https://github.com/wuman/orientdb-android/raw/master/doc/images/orientdb-android-logo.png" /></a>
-### Android
-- OrientDB-Android is a port/fork of OrientDB for the Android platform by [David Wu](http://blog.wu-man.com/)
+<tr>
+    <td rowspan="1">
+        <center><a href="http://wuman.github.com/orientdb-android"><img src="https://github.com/wuman/orientdb-android/raw/master/doc/images/orientdb-android-logo.png" alt="Android" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/eduardoejp/clj-orient">Clojure binding</a></td>
+    <td></td>
+    <td>OrientDB-Android is a port/fork of OrientDB for the Android platform by <a href="http://blog.wu-man.com/">David Wu</a> </td>
+</tr>
+</table>
 
 
 ## Supported standards
