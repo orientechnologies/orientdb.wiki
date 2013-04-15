@@ -2,14 +2,14 @@ OrientDB supports several types natively. Below is the complete table
 
 |Type|Description|Java type|Size in storage (in bytes)|Minimum|Maximum|Auto-conversion from/to|JSON format|Binary descriptor |
 |----|-----------|---------|--------------------------|-------|-------|-----------------------|-----------|------------------|
-|String|Any string as alphanumeric sequence of chars|java.lang.String|variable 0-100,000|-|-|-|Test|Surrounded with double quotes. Example "Jay"
-|Byte|Single byte. Useful to store small integers with range -128 to +127|java.lang.Byte or byte|variable 0-4|-128|+127|Any Number, String|0|Value ends with 'b'. Example: 23b
-|Short|Small integers with range -32,768 to 32,767|java.lang.Short or short|variable 0-6 (it's transformed in String)|-32,768|32,767|Any Number, String|10000|Value ends with 's'. Example: 23s
-|Integer|Integers with range -2,147,483,648 to +2,147,483,647|java.lang.Integer or int|variable 0-11 (it's transformed in String)|-2,147,483,648|+2,147,483,647|Any Number, String|1000000|Just the value. Example: 234392
-|Long|Big integers with range -9,223,372,036,854,775,808 to +9,223,372,036,854,775,807|java.lang.Long or long|variable 0-20 (it's transformed in ing)|-9,223,372,036,854,775,808|+9,223,372,036,854,775,807|Any Number, String|1000000000|Value ends with 'l'. Example: 23439223l
-|Float|Decimal numbers|java.lang.Float or float|variable 0-? (it's transformed in String)|1.4e-45f|3.4028235e+38f|Any Number, String|100000.33333|Value ends with 'f'. Example: 234392.23f
+|String|Any string as alphanumeric sequence of chars|java.lang.String|variable 0-100,000|-|-|-|Test|Surrounded with double quotes. Example "Jay"|
+|Byte|Single byte. Useful to store small integers with range -128 to +127|java.lang.Byte or byte|variable 0-4|-128|+127|Any Number, String|0|Value ends with 'b'. Example: 23b|
+|Short|Small integers with range -32,768 to 32,767|java.lang.Short or short|variable 0-6 (it's transformed in String)|-32,768|32,767|Any Number, String|10000|Value ends with 's'. Example: 23s|
+|Integer|Integers with range -2,147,483,648 to +2,147,483,647|java.lang.Integer or int|variable 0-11 (it's transformed in String)|-2,147,483,648|+2,147,483,647|Any Number, String|1000000|Just the value. Example: 234392|
+|Long|Big integers with range -9,223,372,036,854,775,808 to +9,223,372,036,854,775,807|java.lang.Long or long|variable 0-20 (it's transformed in String)|-2^31|+2^31|Any Number, String|1000000000|Value ends with 'l'. Example: 23439223l|
+|Float|Decimal numbers|java.lang.Float or float|variable 0-? (it's transformed in String)|2^-149|(2-2^-23)*2^127|Any Number, String|100000.33333|Value ends with 'f'. Example: 234392.23f
 |Decimal|Decimal numbers without rounding as for FLOAT and DOUBLE types. Perfect to handle money values|java.math.BigDecimal|variable 0-it's transformed in String)|4.9e-324|1.7976931348623157e+308|Any Number, String|100000000000.33333333|Value ends with 'c'. Example: 2343.9223c
-|Double|Decimal numbers with high precision|java.lang.Double or double|variable 0-? (it's transformed in String)|4.9e-324|1.6931348623157e+308|Any Number, String|10000000000.33333333|Value ends with 'd'. Example: 1002020.2302d
+|Double|Decimal numbers with high precision|java.lang.Double or double|variable 0-? (it's transformed in String)|2^-1074|(2-2^-52)*2^1023|Any Number, String|10000000000.33333333|Value ends with 'd'. Example: 1002020.2302d
 |Boolean|Handles only the values *True* or *False*|java.lang.Boolean or boolean|1|0|1|String|true|'true' or 'false'. Example: true
 |Date|Any date as year, month and day|java.util.Date|variable|-|-|Date, Long, String|1002020303|Value in milliseconds ends with 'a'. Example: 1002020303a
 |Datetime|Any date with the precision up to milliseconds|java.util.Date|variable|-|1002020303|Date, Long, String|1002020303|Value in milliseconds ends with 't'. Example: 1002020303t
