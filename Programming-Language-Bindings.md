@@ -69,7 +69,7 @@ This is the list of the known drivers to use OrientDB through different language
 </tr>
 <tr>
     <td><a href="https://github.com/dam2k/liborient">LibOrient</a></td>
-    <td></td>
+    <td>Native</td>
     <td>as another Binary protocol driver</td>
 </tr>
 
@@ -97,7 +97,7 @@ This is the list of the known drivers to use OrientDB through different language
 </tr>
 <tr>
     <td><a href="https://github.com/ryanfields/orient_db_client">OrientDB Client</a></td>
-    <td>Binary</td>
+    <td>Native</td>
     <td></td>
 </tr>
 <tr>
@@ -163,7 +163,7 @@ This is the list of the known drivers to use OrientDB through different language
         <center><a href="http://clojure.org"><img src="http://clojure.org/space/showimage/clojure-icon.gif" alt="Clojure" height="50px"/></a></center>
     </td>
     <td><a href="https://github.com/eduardoejp/clj-orient">Clojure binding</a></td>
-    <td></td>
+    <td>Java&nbsp;wrapped</td>
     <td>through Java driver</td>
 </tr>
 <tr>
