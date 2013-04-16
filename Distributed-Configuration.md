@@ -49,8 +49,7 @@ Where:
 - **<code>&lt;enabled&gt;</code>** to enable or disable the plugin. Can be **<code>true</code>** or **<code>false</code>**
 - **<code>&lt;alias&gt;</code>** the node's alias. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**. Use this to assign a name that makes sense like "europe1" to the first european node.
 - **<code>&lt;configuration&gt;</code>** specifies the Hazelcast's file name
-
-**<code>&lt;db.**&gt;</code>** is the configuration for the default database. To define ad-hoc configuration specify **<code>db.&lt;db-name&gt;</code>** where **<code>db-name</code>** is the database's name to configure in clustering.
+- **<code>&lt;db.*&gt;</code>** is the configuration for the default database. To define ad-hoc configuration specify **<code>db.&lt;db-name&gt;</code>** where **<code>db-name</code>** is the database's name to configure in clustering.
 
 ## Node configuration
 
@@ -86,19 +85,19 @@ The record cluster configuration specifies how to replicate a record cluster. Sy
 Where:
 - **<code>&lt;cluster-name&gt;</code>** is the cluster's name as string
 - **<code>&lt;op-name</code>** can be:
-- **<code>create</code>** for creation
-- **<code>read</code>** for read by other nodes
-- **<code>update</code>** for update
-- **<code>delete</code>** for deletion
+   - **<code>create</code>** for creation
+   - **<code>read</code>** for read by other nodes
+   - **<code>update</code>** for update
+   - **<code>delete</code>** for deletion
 - **<code>&lt;direction&gt;</code>** can be:
-- '**in**': if the operation can be executed on incoming requests from other nodes
-- '**out**': if the operation can be executed on outgoing requests against other nodes
-- '**in-out**': for both above
+   - <code>**'in'**</code>: if the operation can be executed on incoming requests from other nodes
+   - <code>**'out'**</code>: if the operation can be executed on outgoing requests against other nodes
+   - <code>**'in-out'**</code>: for both above
 - **<code>&lt;mode&gt;</code>** is the execution mode and can be:
-- **<code>synchronous</code>** when the requester (the client) waits until the execution is completed. This assure the data is physically persisted in multiple places when the client receives the ACK. In case of error a conflict will be created.
-- **<code>asynchronous</code>** to don't wait for the replication because will be executed in background. In case of error a conflict will be created.
-- **<code>fire_and_forget</code>** to don't wait for the replication because will be executed in background forgetting the result. In case of error a conflict will NOT be created.
-- **<code>&lt;offline-max-buffer&gt;</code>** is the maximum size of log file before to mark the cluster as unaligned and therefore requiring a manual synchronization
+   - **<code>synchronous</code>** when the requester (the client) waits until the execution is completed. This assure the data is physically persisted in multiple places when the client receives the ACK. In case of error a conflict will be created.
+   - **<code>asynchronous</code>** to don't wait for the replication because will be executed in background. In case of error a conflict will be created.
+   - **<code>fire_and_forget</code>** to don't wait for the replication because will be executed in background forgetting the result. In case of error a conflict will NOT be created.
+- **<code>&lt;offline-max-buffer&gt;</code>** is the maximum size of log file before marking the cluster as unaligned and therefore requiring a manual synchronization
 
 The default cluster configuration is:
 ```java
@@ -207,7 +206,7 @@ Example in **orientdb-cserver-config.xml** file:
 ```java
     ...
     <properties>
-      <!-- Uses the Hazelcast's distributed cache as 2nd level cache -->
+      <!-- Uses the Hazelcast distributed cache as 2nd level cache -->
       <entry name="cache.level2.impl" value="com.orientechnologies.orient.server.hazelcast.OHazelcastCache" />
     </properties>
 ```
@@ -221,13 +220,13 @@ A OrientDB cluster is composed by two or multiple servers that are the **nodes**
       <password>orientdb</password>
     </group>
 ```
-*NOTE: Change the name and password of the group to avoid external nodes can join it!*
+*NOTE: Change the name and password of the group to prevent external nodes from joining it!*
 
 # Misc
 
 ## Load balancing
 
-The simplest and most powerful way to achieve load balancing seems to use some hidden properties (hidden to someone) of DNS. The trick is to create a TXT record telling the list of servers.
+The simplest and most powerful way to achieve load balancing seems to use some hidden (to some) properties of DNS. The trick is to create a TXT record listing the servers.
 
 The format is:
 ```
