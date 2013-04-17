@@ -3,15 +3,15 @@
 # Introduction
 
 Embedding an OrientDB Server inside a Java application has several advantages and interesting features:
-- Java application that runs embedded with the server can bypass the remote connection and use the database directly with [local mode](http://code.google.com/p/orient/wiki/Concepts#Database_URL). local and remote connections against the same database can work in concurrency: OrientDB will synchronize the access.
-- You can use the [Console](http://code.google.com/p/orient/wiki/ConsoleCommands) to control it
-- You can use the [OrientDB Studio](http://code.google.com/p/orient/wiki/OrientDB_Studio)
+- Java application that runs embedded with the server can bypass the remote connection and use the database directly with [local mode](https://github.com/nuvolabase/orientdb/wiki/Concepts#wiki-Database_URL). local and remote connections against the same database can work in concurrency: OrientDB will synchronize the access.
+- You can use the [Console](https://github.com/nuvolabase/orientdb/wiki/Console-Commands) to control it
+- You can use the [OrientDB Studio](https://github.com/nuvolabase/orientdb/wiki/OrientDB-Studio)
 
-To embed an OrientDB Server inside a Java application you have to create the OServer object and use a valid configuration for it.
+To embed an OrientDB Server inside a Java application you have to create the <code>OServer</code> object and use a valid configuration for it.
 
 ## Requirements
 
-In order to embed the server you need to include the following JARs in the classpath:
+In order to embed the server you need to include the following jar files in the classpath:
 - <code>orientdb-enterprise-**.jar</code>
 - <code>orientdb-server-**.jar</code>
 
@@ -67,7 +67,7 @@ Even if most of the HTTP commands are auto registered assure to have all the com
 
 ## Use custom file for configuration
 
-Use a regular File:
+Use a regular <code>File</code>:
 ```java
     public class OrientDBEmbeddable {
     
@@ -79,7 +79,7 @@ Use a regular File:
     }
 ```
 
-Or an InputStream from the classloader:
+Or an <code>InputStream</code> from the class loader:
 ```java
     public class OrientDBEmbeddable {
     
@@ -93,7 +93,7 @@ Or an InputStream from the classloader:
 
 ## Shutdown
 
-OrientDB Server creates some threads internally as non-daemon threads, so they runs even if the main application exists. Use the OServer.shutdown() method to shutdown the server in soft way:
+OrientDB Server creates some threads internally as non-daemon threads, so they runs even if the main application exists. Use the <code>OServer.shutdown()</code> method to shutdown the server in soft way:
 ```java
     import com.orientechnologies.orient.server.OServerMain;
     
