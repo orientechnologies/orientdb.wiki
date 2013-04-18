@@ -219,16 +219,25 @@ Execute polymorphic queries against custom types:
 # Concurrency
 
 Since release 1.2.0 concurrent accesses to the same graph are managed using different locking strategies:
-cb215cdf5dcad5ef23b05a9b716ffcac
+```java
+OGraphDatabase.LOCK_MODE {
+    NO_LOCKING, DATABASE_LEVEL_LOCKING, RECORD_LEVEL_LOCKING
+}
+```
 
 By default <code>DATABASE_LEVEL_LOCKING</code> is used. In case of single-thread massive insertion you can disable it:
-79fb9ffb68fc5c6b8cb3a0c98833e9d5
+```java
+OGraphDatabase db = new OGraphDatabase("local:/tmp/db");
+db.open("admin", "admin");
+
+OGraphDatabase.setLockMode( LOCK_MODE.NO_LOCKING );
+```
 
 NOTE: _Set the locking mode after the database has been open or created._
 
 Using the <code>LOCK_MODE.RECORD_LEVEL_LOCKING</code> you have more fine-grained access to the graph locking only the portions you access, but this could raise dead-locks (the timeout expires, so no stall for the application) because multiple resources need to be locked, for example, when you remove an edge.
 
-To avoid to incur into the dire [http://code.google.com/p/orient/wiki/TroubleshootingJava#OConcurrentModificationException:_Cannot_update_record_#X:Y_in_s OConcurrentModificationException](11:0,11:1,11:2]) you have to:
+To avoid to incur into the dire [[OConcurrentModificationException|https://github.com/nuvolabase/orientdb/wiki/Troubleshooting-Java#oconcurrentmodificationexception-cannot-update-record-xy-in-storage-z-because-the-version-is-not-the-latest-probably-you-are-updating-an-old-record-or-it-has-been-modified-by-another-user-dbva-yourvb]] you have to:
 - use the default <code>DATABASE_LEVEL_LOCKING</code> locking mode
 - disable caches. Level1 should be enough if you don't have multiple clients accessing to the remote protocol against the same server, otherwise disable the 2nd level cache as well
 - always refer to the vertices and edges by their RID, never as document instances. The document instances you've in the current thread could be old because another client/thread could have updated them
