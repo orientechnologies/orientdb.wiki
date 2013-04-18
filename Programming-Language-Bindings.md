@@ -110,7 +110,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="2">
         <center><a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" alt=".Net" height="50px"/></a></center>
     </td>
-    <td><a href="https://github.com/yojimbo87/OrientDB-NET.binary">C# binary driver</a></td>
+    <td><a href="https://github.com/yojimbo87/OrientDB-NET.binary">OrientDB-NET.binary</a></td>
     <td>Native</td>
     <td></td>
 </tr>
