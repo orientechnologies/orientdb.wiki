@@ -1,10 +1,10 @@
 [Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
 
-OrientDB supports document and graph data models which provide extended set of features which can be used to solve various scenarios.
+OrientDB supports document and graph data models that provide extended set of features that can be used to solve several different scenarios.
 
 ### Document model
 
-Data in this model are stored inside documents. Document is a set of key/value pairs (also called fields or properties) where key allows to access its value. Values can hold, for instance, primitive data types, embedded documents or arrays of other values. Documents are not typically forced to have a schema and therefore they are flexible to changes. Documents are stored into collections in order to group different kinds of data. OrientDB uses the concept of classes and clusters instead of collections for grouping documents that provide several benefits that will be discussed later on. In the table below you can find a comparison between the document model, the classic relational model and the OrientDB document model:
+The data in this model is stored inside documents. A document is a set of key/value pairs (also called fields or properties) where the key allows to access its value. Values can hold, for instance, primitive data types, embedded documents or arrays of other values. Documents are not typically forced to have a schema and therefore they are flexible and easy to change. Also, documents are stored into collections in order to group different kinds of data. OrientDB uses the concept of classes and clusters instead of the one of collections for grouping documents providing several benefits that will be discussed later on. In the table below you can find a comparison between the document model, the classic relational model and the OrientDB document model:
 
 | Relational model | Document model   | OrientDB document model |
 |------------------|------------------|-------------------------|
