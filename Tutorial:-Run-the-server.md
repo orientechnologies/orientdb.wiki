@@ -1,11 +1,11 @@
 [Previous (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation) - [Next (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)
 
-Once the binary distribution of OrientDB is downloaded and unpacked we can the server by executing the **server.sh** (or **server.bat** on Windows) which is located in "bin" directory:
+Once the binary distribution of OrientDB is downloaded and unpacked we can run the server by executing the **server.sh** (or **server.bat** on Windows) which is located in "bin" directory:
 
     > cd bin
     > ./server.sh
 
-This is the output of the which you should be able to see after executing previous script:
+This is the output you should see after executing the script:
 
                .                                              
               .`        `                                     
@@ -41,10 +41,10 @@ This is the output of the which you should be able to see after executing previo
 
 These log messages explain what happens when the server starts:
 
-1. The server configuration is loaded from **config/orientdb-server-config.xml** file. To know more about this step look into [[DB server]]
-2. By default a "temp" database is always loaded into memory. This is a volatile database which can be used to store temporary data
-3. Binary connections are listened on port 2424 for all configured networks (0.0.0.0). If you want to change this configuration edit the **config/orientdb-server-config.xml** file and change port/ip settings
-4. HTTP connections are listened on port 2480 for all configured networks (0.0.0.0). If you want to change this configuration edit the **config/orientdb-server-config.xml** file and change port/ip settings
+1. The server configuration is loaded from **config/orientdb-server-config.xml** file. To know more about this step, look into [[DB server]]
+2. By default, a "temp" database is always loaded into memory. This is a volatile database that can be used to store temporary data
+3. Binary connections are listening on port 2424 for all configured networks (0.0.0.0). If you want to change this configuration edit the **config/orientdb-server-config.xml** file and change port/ip settings
+4. HTTP connections are listening on port 2480 for all configured networks (0.0.0.0). If you want to change this configuration edit the **config/orientdb-server-config.xml** file and change port/ip settings
 
 OrientDB server listens, by default, on 2 different ports that are dedicated to binary and HTTP connections respectively:
 - **binary** port is used by the console and clients/drivers which support the [network binary protocol](Network-Binary-Protocol)
