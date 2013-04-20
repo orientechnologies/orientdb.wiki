@@ -4,7 +4,7 @@ OrientDB supports document and graph data models which provide extended set of f
 
 ### Document model
 
-Data in this model are stored inside documents. Document is a set of key/value pairs (also called fields or properties) where key allows to access it's value. Value can hold for example primitive data type, embedded document or array of another values. Schema of document is not typicaly enforced therefore it's flexible to changes. Documents are stored into collections in order to group different kinds of data. OrientDB is using the concept of classes and clusters instead of collections for grouping documents which provide several benefits that will be discussed later on. Below is a table which compares document model with classic relational data model:
+Data in this model are stored inside documents. Document is a set of key/value pairs (also called fields or properties) where key allows to access its value. Values can hold, for instance, primitive data types, embedded documents or arrays of other values. Documents are not typically forced to have a schema and therefore they are flexible to changes. Documents are stored into collections in order to group different kinds of data. OrientDB uses the concept of classes and clusters instead of collections for grouping documents that provide several benefits that will be discussed later on. In the table below you can find a comparison between the document model, the classic relational model and the OrientDB document model:
 
 | Relational model | Document model   | OrientDB document model |
 |------------------|------------------|-------------------------|
@@ -15,19 +15,19 @@ Data in this model are stored inside documents. Document is a set of key/value p
 
 ### Graph model
 
-Graph represents a network like structure which consists of vertices (also known as nodes) interconnected by edges (also known as relationships). OrientDB's graph model is represented by a concept of property graph. This concept defines the following:
+A graph represents a network-like structure consisting in vertices (also known as nodes) interconnected by edges (also known as relationships). OrientDB's graph model is represented by the concept of property graph, which defines the following:
 
- - **vertex** - is an entity which can be linked with other vertices and has the following mandatory properties:
+ - **vertex** - an entity that can be linked with other vertices and has the following mandatory properties:
    - unique identifier
    - set of incoming edges
    - set of outgoing edges
- - **edge** - is an entity which links two vertices and has the following mandatory properties:
+ - **edge** - an entity that links two vertices and has the following mandatory properties:
    - unique identifier
-   - link to incoming (also known as head) vertex
-   - link to outgoing (also known as tail) vertex
-   - label which defines the type of connection/relationship between head and tail vertex
+   - link to incoming vertex (also known as head)
+   - link to outgoing vertex (also known as tail)
+   - label that defines the type of connection/relationship between head and tail vertex
 
-Apart from mandatory ones, each vertex or edge can also hold a set of custom properties which can be defined by us which might look like vertices and edges being similar to documents. Below is a table which compares graph model with classic relational data model:
+Mandatory properties aside, each vertex or edge can also hold a set of custom properties that can be defined by us, which might look like vertices and edges being similar to documents. In the table below you can find a comparison between the graph model, the classic relational data model and  the OrientDB document model:
 
 | Relational model | Graph model            | OrientDB graph    model                  |
 |------------------|------------------------|------------------------------------------|
