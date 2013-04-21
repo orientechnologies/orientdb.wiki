@@ -4,8 +4,6 @@
 
 Download an **[Official release](http://www.orientdb.org)** or get single binaries as jars form the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
 
-<wiki:toc max_depth="4" />
-
 # Badges
 
 Below the badges you can use in your web site, application and presentation to say to the world "Hey, I'm using OrientDB!". The best would be linking that button to the web site: <http://www.orientdb.org>
@@ -61,7 +59,7 @@ Download the [last snapshot](https://oss.sonatype.org/content/repositories/snaps
 
 ## From continuous integration
 
-This is the place where you can always find the last version automatically compiled from the SVN trunk:  http://datastorm.com.ua/jenkins/job/orient-svn-maven/
+This is the place where you can always find the last version automatically compiled from the SVN trunk:  http://datastorm.com.ua
 
 # Via MAVEN repository
 
