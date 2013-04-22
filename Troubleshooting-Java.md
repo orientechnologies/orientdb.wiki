@@ -4,7 +4,7 @@
 
 This exception happens because you're running in a Multi Version Control Check (MVCC) system and another thread/user has updated the record you're saving. To fix this problem you can:
 - if you're running in a multi-thread application and your JVM is the only client is writing to the database then disabling the Level1 cache could be enough: http://code.google.com/p/orient/wiki/Caching#Level_1
-- disable MVCC by setting the {db.mvcc} parameter to false: <code>java -Ddb.mvcc=false</code>
+- disable MVCC by setting the *db.mvcc* parameter to false: <code>java -Ddb.mvcc=false</code>
 - If you're using the GraphDB api look at: [concurrency](http://code.google.com/p/orient/wiki/GraphDatabaseRaw#ConcurrencyGraphDB)
 
 If you want to leave the MVCC and write code concurrency proof:
