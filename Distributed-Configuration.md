@@ -100,7 +100,7 @@ Where:
 - **<code>&lt;offline-max-buffer&gt;</code>** is the maximum size of log file before marking the cluster as unaligned and therefore requiring a manual synchronization
 
 The default cluster configuration is:
-```java
+```json
     '*' : {
       'operations' : {
         'create' : { 'direction' : 'in-out', 'mode' : 'synchronous' },
@@ -116,7 +116,7 @@ The default cluster configuration is:
 ## Record class configuration
 
 The record class configuration specifies how to replicate a class. Syntax:
-```xml
+```json
     <node-id> : {
       'classes' : {
         <class-name> : {
@@ -131,7 +131,7 @@ Where:
 
 ## Real world example
 
-```java
+```json
     {
       'servers' : {
     
@@ -203,7 +203,7 @@ To enable the 2nd level cache using the distributed intra-JVM cache, set the <co
 Note that this will slow down massive insertion but will improve query and lookup operations.
 
 Example in **orientdb-cserver-config.xml** file:
-```java
+```xml
     ...
     <properties>
       <!-- Uses the Hazelcast distributed cache as 2nd level cache -->
