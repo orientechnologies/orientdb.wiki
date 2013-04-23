@@ -1,6 +1,4 @@
-# Distributed Configuration
-
-# orientdb-cserver-config.xml
+# orientdb-dserver-config.xml
 
 ## Database configuration
 
@@ -10,46 +8,27 @@ Example in **orientdb-cserver-config.xml** file:
 ```xml
     <orient-server>
       <handlers>
-        <!-- CLUSTER PLUGIN, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
-        <handler class="com.orientechnologies.orient.server.cluster.hazelcast.OHazelcastPlugin">
-          <parameters>
-            <parameter name="enabled" value="true" />
-            <parameter name="alias" value="europe2012" />
-            <parameter name="configuration" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
-            <parameter name="db.*"
-                       value="
-    {
-      'servers' : {
-        '*' : {
-          'synchronization' : true,
-          'clusters' : {
-            '*' : { 
-              'synchronization' : true,
-              'operations' : {
-                'create' : { 'direction' : 'in-out', 'mode' : 'synchronous' },
-                'read'   : { 'direction' : 'in',     'mode' : 'synchronous' },
-                'update' : { 'direction' : 'in-out', 'mode' : 'synchronous' },
-                'delete' : { 'direction' : 'in-out', 'mode' : 'synchronous' }
-              },
-              'offlineMaxBuffer' : 1000000
-             },
-            'internal' : { 'synchronization' : false },
-            'index' : { 'synchronization' : false }
-          },
-          'classes': {}
-        }
-      }
-    }" />
-          </parameters>
-        </handler>
+	<handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
+	  <parameters>
+	    <!-- <parameter name="alias" value="europe1" /> -->
+	    <parameter name="enabled" value="true" />
+	    <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
+	    <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
+	    <parameter name="alignment.startup" value="true" />
+	    <parameter name="alignment.timer" value="120000" />
+	    <parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
+	  </parameters>
+	</handler>
       </handlers>
     </orient-server>
 ```
 Where:
 - **<code>&lt;enabled&gt;</code>** to enable or disable the plugin. Can be **<code>true</code>** or **<code>false</code>**
-- **<code>&lt;alias&gt;</code>** the node's alias. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**. Use this to assign a name that makes sense like "europe1" to the first european node.
-- **<code>&lt;configuration&gt;</code>** specifies the Hazelcast's file name
-- **<code>&lt;db.*&gt;</code>** is the configuration for the default database. To define ad-hoc configuration specify **<code>db.&lt;db-name&gt;</code>** where **<code>db-name</code>** is the database's name to configure in clustering.
+- **<code>&lt;alias&gt;</code>**, optionsl, is the node's alias. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**. Use this to assign a name that makes sense like "europe1" to the first european node.
+- **<code>&lt;configuration.db.default&gt;</code>** specifies the Hazelcast's default configuration file
+- **<code>&lt;alignment.startup&gt;</code>** Tells if the server must start to align on startup
+- **<code>&lt;alignment.timer&gt;</code>** Timer in ms to check the alignment status of cluster nodes
+- **<code>&lt;conflict.resolver.impl&gt;</code>** Java class responsible to resolve conflicts against records updates on different clusters at the same time. Default is "com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" but you can plug your own
 
 ## Node configuration
 
