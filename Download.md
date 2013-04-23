@@ -1,29 +1,11 @@
-# Download
-
 # Instructions for the impatient people
 
 Download an **[Official release](http://www.orientdb.org)** or get single binaries as jars form the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
-
-# Badges
-
-Below the badges you can use in your web site, application and presentation to say to the world "Hey, I'm using OrientDB!". The best would be linking that button to the web site: <http://www.orientdb.org>
-
-Once used you can tell us your story to be published between the [Production deployments page](Production-Deployments).
-
-<table>
-  <tr><td>Description</td><td>Image normal size</td><td>Image small size</td></tr>
-  <tr><td>Classic button</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_white.png]]</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_white_small.png]]</td></tr>
-  <tr><td>Reflex button</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_reflex.png]]</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_reflex_small.png]]</td></tr>
-  <tr><td>Blue button</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_blue.png]]</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_blue_small.png]]</td></tr>
-  <tr><td>Green button</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_green.png]]</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_green_small.png]]</td></tr>
-</table>
-
 ------------
-
 # What distribution should I use ?
 
 OrientDB comes with 2 distributions:
-- OrientDB, the main distribution
+- OrientDB, the default distribution
 - OrientDB **[[Graph Edition|Graph-Ed-Tutorial]]**
 
 The **[[Graph Edition|Graph-Ed-Tutorial]]** is the same of OrientDB main package with something more:
@@ -41,7 +23,7 @@ Consider a version format of **X.Y.Z** (Major.Minor.Patch). Bug fixes not affect
 
 This system is called "Semantic Versioning." Under this scheme, version numbers and the way they change convey meaning about the underlying code and what has been modified from one version to the next.
 
-# Full distribution
+# Full distributions
 
 ## Official distribution
 
@@ -61,7 +43,7 @@ Download the [last snapshot](https://oss.sonatype.org/content/repositories/snaps
 
 This is the place where you can always find the last version automatically compiled from the SVN trunk:  http://datastorm.com.ua
 
-# Via MAVEN repository
+## Via MAVEN repository
 
 If you want to use OrientDB through Java the best and easy way is through Apache Maven. If you want to use the client/server version you need the [Full distribution](#Full_distribution).
 
@@ -82,11 +64,11 @@ Add this snippet in your pom.xml file:
     </build>
 ```
 
-## Maven repository for stables
+## Maven repository for stables#
 
 Starting from 1.0rc9 the repository is the official Sonatype Maven repository, so you don't have to configure it in your pom.xml file.
 
-# Last stable
+### Last stable
 
 ```xml
     <dependency>
@@ -122,7 +104,7 @@ Starting from 1.0rc9 the repository is the official Sonatype Maven repository, s
       </snapshots>
     </repository>
 ```
-# Last snapshot (compiles and pass all the test cases)
+### Last snapshot (compiles and pass all the test cases)
 
 Snapshots are hosted on official Maven Sonatype.org repository.
 ```xml
@@ -163,3 +145,25 @@ Snapshots are hosted on official Maven Sonatype.org repository.
       <url>https://oss.sonatype.org/content/repositories/snapshots</url>
     </repository>
 ```
+# Compile by your own
+To have always last version follow these steps
+
+> git clone https://github.com/nuvolabase/orientdb.git
+> cd orientdb
+> ant clean install
+
+At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-1.4.0-SNAPSHOT.
+
+# Badges
+
+Below the badges you can use in your web site, application and presentation to say to the world "Hey, I'm using OrientDB!". The best would be linking that button to the web site: <http://www.orientdb.org>
+
+Once used you can tell us your story to be published between the [Production deployments page](Production-Deployments).
+
+<table>
+  <tr><td>Description</td><td>Image normal size</td><td>Image small size</td></tr>
+  <tr><td>Classic button</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_white.png]]</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_white_small.png]]</td></tr>
+  <tr><td>Reflex button</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_reflex.png]]</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_reflex_small.png]]</td></tr>
+  <tr><td>Blue button</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_blue.png]]</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_blue_small.png]]</td></tr>
+  <tr><td>Green button</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_green.png]]</td><td>[[http://www.orientdb.org/images/powered_by_orientdb_green_small.png]]</td></tr>
+</table>
