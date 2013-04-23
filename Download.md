@@ -1,8 +1,8 @@
-# Instructions for the impatient people
+# Instructions for the impatient people #
 
 Download an **[Official release](http://www.orientdb.org)** or get single binaries as jars form the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
 ------------
-# What distribution should I use ?
+# What distribution should I use ? #
 
 OrientDB comes with 2 distributions:
 - OrientDB, the default distribution
@@ -15,7 +15,7 @@ The **[[Graph Edition|Graph-Ed-Tutorial]]** is the same of OrientDB main package
 
 If you have planned to use the [TinkerPop stack](http://www.tinkerpop.com) download the **[[Graph Edition|Graph-Ed-Tutorial]]**, otherwise the base distribution is enough. Consider that you can start with the base distribution and then switch to the **[[Graph Edition|Graph-Ed-Tutorial]]**.
 
-# Version numbers
+# Version numbers #
 
 Starting from release 1.0.0 OrientDB uses the [Semantic Versioning](http://semver.org/) approach.
 
@@ -23,27 +23,25 @@ Consider a version format of **X.Y.Z** (Major.Minor.Patch). Bug fixes not affect
 
 This system is called "Semantic Versioning." Under this scheme, version numbers and the way they change convey meaning about the underlying code and what has been modified from one version to the next.
 
-# Full distributions
-
-## Official distribution
+# Distributions #
 
 Download **latest official release** at  [this page](http://www.orientdb.org).
 
-## Download binaries from Maven repository
+## Download binaries from Maven repository ##
 
 Get single binaries as jars form the Sonatype's Official [Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/).
 
-## Latest Snapshot
+## Latest Snapshot ##
 
 This is the suggested download if want to have and use the last version with all the new features and bugs fixed. Snapshot builds always compile and pass all the test cases. These packages don't contain the "demo" database. To create it just run the test suite with "ant test".
 
 Download the [last snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/).
 
-## From continuous integration
+## From continuous integration ##
 
 This is the place where you can always find the last version automatically compiled from the SVN trunk:  http://datastorm.com.ua
 
-## Via MAVEN repository
+## Via MAVEN repository ##
 
 If you want to use OrientDB through Java the best and easy way is through Apache Maven. If you want to use the client/server version you need the [Full distribution](#Full_distribution).
 
@@ -64,11 +62,11 @@ Add this snippet in your pom.xml file:
     </build>
 ```
 
-## Maven repository for stables#
+## Maven repository for stables ##
 
 Starting from 1.0rc9 the repository is the official Sonatype Maven repository, so you don't have to configure it in your pom.xml file.
 
-### Last stable
+### Last stable ##
 
 ```xml
     <dependency>
@@ -104,7 +102,7 @@ Starting from 1.0rc9 the repository is the official Sonatype Maven repository, s
       </snapshots>
     </repository>
 ```
-### Last snapshot (compiles and pass all the test cases)
+## Last snapshot (compiles and pass all the test cases) ##
 
 Snapshots are hosted on official Maven Sonatype.org repository.
 ```xml
@@ -145,12 +143,14 @@ Snapshots are hosted on official Maven Sonatype.org repository.
       <url>https://oss.sonatype.org/content/repositories/snapshots</url>
     </repository>
 ```
-# Compile by your own
+## Compile it by your own ##
 To have always last version follow these steps
 
+```
 > git clone https://github.com/nuvolabase/orientdb.git
 > cd orientdb
 > ant clean install
+```
 
 At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-1.4.0-SNAPSHOT.
 
