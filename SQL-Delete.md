@@ -4,8 +4,11 @@ The **SQL Delete** command deletes one or more records from the database. The se
 
 ## Syntax
 
-```xml
-    DELETE FROM <Class>|cluster:<cluster>|index:<index> [<Condition>*](WHERE) [BY <Fields>* [ASC|DESC](ORDER)*] [<MaxRecords>](LIMIT)
+```sql
+DELETE FROM <Class>|cluster:<cluster>|index:<index> 
+[<Condition>*](WHERE) 
+[BY <Fields>* [ASC|DESC](ORDER)*] 
+[<MaxRecords>](LIMIT)
 ```
 
 
