@@ -1,4 +1,4 @@
-This page is referring to OrientDB distributed configuration available since 1.2.
+This page is referring to OrientDB distributed configuration available since 1.2. Look also at [[Replication]] and pages.
 
 # orientdb-dserver-config.xml
 
@@ -55,8 +55,8 @@ Where:
 - **clusters**, if the object containing the clusters' configuration as map cluster-name : cluster-configuration. '*' means all the clusters and is the cluster's default configuration.
  - **synchronization**, tells if synchronization is active for current cluster: true or false.
  - **master**, defines the master server's specifying the server's node alias (custom alias or <ip-address>:<ip-port>). By default is '$auto' that means the server is selected automatically. Use $auto to have a dynamic configuration where server nodes can change at run-time
- - **synch-replicas** is the number of synchronous replicas. Synchronous replicas slows down the replication because the client waits all the synchronous replicas are updated before to send back the ACK to the client. By default is 1 that means one copy.
- - **asynch-replicas** is the number of asynchronous replicas. Asynchronous replicas are very fast because are sent in background from the server that acts as master. Default il 100% that means all the active servers less the synchronous replicated ones are updated.
+ - **synch-replicas** is the number of [synchronous replicas](Replication#synchronous-mode). Synchronous replicas slows down the replication because the client waits all the synchronous replicas are updated before to send back the ACK to the client. By default is 1 that means one copy.
+ - **asynch-replicas** is the number of [asynchronous replicas](Replication#asynchronous-mode). Asynchronous replicas are very fast because are sent in background from the server that acts as master. Default il 100% that means all the active servers less the synchronous replicated ones are updated.
 
 In the default configuration all the clusters are replicated but 'internal', 'index' and 'ODistributedConflict' (the cluster used to store conflicts). Furthermore the synchronous copy is 1 that means when the client receives the ACK the record has been successfully updated in at least 2 different servers. The remaining nodes are updated asynchronously. So if we've 5 server nodes at runtime (namely: server1, server2, server3, server4 and server5) and an update against the records #44:22 is handled by server4 as master, then the server2 (automatically selected) is updated synchronously and the other 3 servers are updated in asynchronous way.
 
