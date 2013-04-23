@@ -6,21 +6,21 @@ To enable the clustering between nodes, add and enable the **OHazelcastPlugin**.
 
 Example in **orientdb-dserver-config.xml** file:
 ```xml
-    <orient-server>
-      <handlers>
-	<handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
-	  <parameters>
-	    <!-- <parameter name="alias" value="europe1" /> -->
-	    <parameter name="enabled" value="true" />
-	    <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
-	    <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
-	    <parameter name="alignment.startup" value="true" />
-	    <parameter name="alignment.timer" value="120000" />
-	    <parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
-	  </parameters>
-	</handler>
-      </handlers>
-    </orient-server>
+<orient-server>
+  <handlers>
+    <handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
+      <parameters>
+        <!-- <parameter name="alias" value="europe1" /> -->
+        <parameter name="enabled" value="true" />
+        <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
+        <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
+        <parameter name="alignment.startup" value="true" />
+        <parameter name="alignment.timer" value="120000" />
+        <parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
+      </parameters>
+    </handler>
+  </handlers>
+</orient-server>
 ```
 Where:
 - **<code>&lt;enabled&gt;</code>** to enable or disable the plugin. Can be **<code>true</code>** or **<code>false</code>**
