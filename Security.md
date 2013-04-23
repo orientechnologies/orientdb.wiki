@@ -109,7 +109,7 @@ For example, if you want to allow only the Read and Update permissions, you coul
 
 ### Resources
 
-Resources are strings bound to OrientDB concepts:
+Resources are strings bound to OrientDB concepts. _Note: resources are case sensitive_:
 - <code>database</code>
 - <code>database.class</code>
 - <code>database.class.&lt;class-name&gt;</code>
@@ -128,6 +128,7 @@ Enable to the role "motorcyclist" the access to all the classes but the "Car" cl
     update orole put rules = "database.class.*", 15 where name = "motorcyclist"
     update orole put rules = "database.class.Car", 0 where name = "motorcyclist"
 ```
+_Note: resources are case sensitive_
 
 ## Grant and revoke permissions
 
