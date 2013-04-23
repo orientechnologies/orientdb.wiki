@@ -5,7 +5,10 @@ Update one or more records into the current database. Remember that Orient can w
 ## Syntax
 
 ```sql
-    UPDATE <class>|cluster:<cluster>> SET|INCREMENT [= <field-value>](<field-name>)[<field-name> = <field-value>](,)* [<conditions>] (WHERE) [<max-records>](LIMIT)
+UPDATE <class>|cluster:<cluster>>|<recordID> 
+SET|INCREMENT [= <field-value>](<field-name>)[<field-name> = <field-value>](,)* 
+[<conditions>] (WHERE) 
+[<max-records>](LIMIT)
 ```
 
 Where:
