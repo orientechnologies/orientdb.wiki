@@ -1,10 +1,10 @@
-# orientdb-dserver-config.xml
+This page is referring to OrientDB distributed configuration available since 1.2.
 
-## Database configuration
+# orientdb-dserver-config.xml
 
 To enable the clustering between nodes, add and enable the **OHazelcastPlugin**. Below an example of configuration.
 
-Example in **orientdb-cserver-config.xml** file:
+Example in **orientdb-dserver-config.xml** file:
 ```xml
     <orient-server>
       <handlers>
@@ -30,150 +30,36 @@ Where:
 - **<code>&lt;alignment.timer&gt;</code>** Timer in ms to check the alignment status of cluster nodes
 - **<code>&lt;conflict.resolver.impl&gt;</code>** Java class responsible to resolve conflicts against records updates on different clusters at the same time. Default is "com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" but you can plug your own
 
-## Node configuration
+# default-distributed-db-config.json
 
-The configuration can be set per single node. Use '<code>**</code>' to specify default configuration. Each server node can configure the behavior for clusters and classes. Syntax:
-```xml
-    <node-id> : {
-      'defaultCluster' : <default-cluster-id>|<default-cluster-name>,
-      'clusters' : { },
-      'classes' : { }
-    }
-```
-Where:
-- **<code>&lt;node-id&gt;</code>** is the node's id. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**
-- **<code>&lt;default-cluster-id&gt;</code>** is the cluster's id
-- **<code>&lt;default-cluster-name&gt;</code>** is the cluster's name as string
+This is the JSON file containing the default configuration for distributed databases. OrientDB copies this file in the database's directory the first time the database goes distributed.
 
-## Record cluster configuration
-
-The record cluster configuration specifies how to replicate a record cluster. Syntax:
-```xml
-    <node-id> : {
-      'clusters' : {
-        <cluster-name> : { 
-          'synchronization' : true|false,
-          'operations' : {
-            <op-name> : { 'direction' : <direction>, 'mode' : <mode> },
-          },
-          'offlineMaxBuffer' : <offline-max-buffer>
-        }
-      }
-    }
-```
-Where:
-- **<code>&lt;cluster-name&gt;</code>** is the cluster's name as string
-- **<code>&lt;op-name</code>** can be:
-   - **<code>create</code>** for creation
-   - **<code>read</code>** for read by other nodes
-   - **<code>update</code>** for update
-   - **<code>delete</code>** for deletion
-- **<code>&lt;direction&gt;</code>** can be:
-   - <code>**'in'**</code>: if the operation can be executed on incoming requests from other nodes
-   - <code>**'out'**</code>: if the operation can be executed on outgoing requests against other nodes
-   - <code>**'in-out'**</code>: for both above
-- **<code>&lt;mode&gt;</code>** is the execution mode and can be:
-   - **<code>synchronous</code>** when the requester (the client) waits until the execution is completed. This assure the data is physically persisted in multiple places when the client receives the ACK. In case of error a conflict will be created.
-   - **<code>asynchronous</code>** to don't wait for the replication because will be executed in background. In case of error a conflict will be created.
-   - **<code>fire_and_forget</code>** to don't wait for the replication because will be executed in background forgetting the result. In case of error a conflict will NOT be created.
-- **<code>&lt;offline-max-buffer&gt;</code>** is the maximum size of log file before marking the cluster as unaligned and therefore requiring a manual synchronization
-
-The default cluster configuration is:
 ```json
+{
+  'synchronization' : true,
+  'clusters' : {
+    'internal' : { 'synchronization' : false },
+    'index' : { 'synchronization' : false },
+    'ODistributedConflict' : { 'synchronization' : false },
     '*' : {
-      'operations' : {
-        'create' : { 'direction' : 'in-out', 'mode' : 'synchronous' },
-        'read'   : { 'direction' : 'in' },
-        'update' : { 'direction' : 'in-out', 'mode' : 'synchronous' },
-        'delete' : { 'direction' : 'in-out', 'mode' : 'synchronous' }
-      },
-      'synchronization' : true, 
-      'offlineMaxBuffer' : 1000000
+      'synchronization' : true,
+      'master' : '$auto',
+      'synch-replicas' : 1,
+      'asynch-replicas' : "100%"
     }
+}
 ```
 
-## Record class configuration
-
-The record class configuration specifies how to replicate a class. Syntax:
-```json
-    <node-id> : {
-      'classes' : {
-        <class-name> : {
-          'defaultCluster' : <default-cluster> }
-        }
-      }
-    }
-```
 Where:
-- **<code>&lt;class-name&gt;</code>** is the class's name as string
-- **<code>&lt;default-cluster&gt;</code>** is the default cluster for the class.
+- **synchronization**, tells if synchronization is active for current database: true or false.
+- **clusters**, if the object containing the clusters' configuration as map cluster-name : cluster-configuration. '*' means all the clusters and is the cluster's default configuration.
+ - **synchronization**, tells if synchronization is active for current cluster: true or false.
+ - **master**, defines the master server's specifying the server's node alias (custom alias or <ip-address>:<ip-port>). By default is '$auto' that means the server is selected automatically. Use $auto to have a dynamic configuration where server nodes can change at run-time
+ - **synch-replicas** is the number of synchronous replicas. Synchronous replicas slows down the replication because the client waits all the synchronous replicas are updated before to send back the ACK to the client. By default is 1 that means one copy.
+ - **asynch-replicas** is the number of asynchronous replicas. Asynchronous replicas are very fast because are sent in background from the server that acts as master. Default il 100% that means all the active servers less the synchronous replicated ones are updated.
 
-## Real world example
+In the default configuration all the clusters are replicated but 'internal', 'index' and 'ODistributedConflict' (the cluster used to store conflicts). Furthermore the synchronous copy is 1 that means when the client receives the ACK the record has been successfully updated in at least 2 different servers. The remaining nodes are updated asynchronously. So if we've 5 server nodes at runtime (namely: server1, server2, server3, server4 and server5) and an update against the records #44:22 is handled by server4 as master, then the server2 (automatically selected) is updated synchronously and the other 3 servers are updated in asynchronous way.
 
-```json
-    {
-      'servers' : {
-    
-        '*' : {
-          'clusters' : {
-            '*' : { 
-              'synchronization' : true,
-              'operations' : {
-                'create' : { 'direction' : 'in-out', 'mode' : 'synchronous' },
-                'read'   : { 'direction' : 'in',     'mode' : 'synchronous' },
-                'update' : { 'direction' : 'in-out', 'mode' : 'synchronous' },
-                'delete' : { 'direction' : 'in-out', 'mode' : 'synchronous' }
-              }
-            },
-            'mode' : 'synch', 'offlineMaxBuffer' : 1000000 },
-            'internal' : { 'synchronization' : false },
-            'index' : { 'synchronization' : false }
-          },
-          'classes': {}
-        },
-    
-        'china' : {
-          'defaultCluster' : 2,
-          'clusters' : {
-            'customer-china' : {
-              'operations' : {
-                'create' : { 'direction' : 'out', 'mode' : 'asynchronous' }
-              }
-            },
-            'invoice-china' : {
-              'operations' : {
-                'create' : { 'direction' : 'out', 'mode' : 'asynchronous' }
-              }
-            },
-          },
-          'classes' : {
-            'customer' : { 'defaultCluster' : 'customer-china' },
-            'invoice' : { 'defaultCluster' : 'invoice-china' }
-          },
-        },
-    
-        'europe' : {
-          'defaultCluster' : 'default-2',
-          'clusters' : {
-            'customer-europe' : {
-              'operations' : {
-                'create' : { 'direction' : 'out', 'mode' : 'asynchronous' }
-              }
-            },
-            'invoice-europe' : {
-              'operations' : {
-                'create' : { 'direction' : 'out', 'mode' : 'asynchronous' }
-              }
-            },
-          },
-          'classes' : {
-            'customer' : { 'defaultCluster' : 'customer-europe' },
-            'invoice' : { 'defaultCluster' : 'invoice-europe' }
-          }
-        }
-      }
-    }
-```
 
 ## Distributed 2nd Level cache
 
@@ -181,7 +67,7 @@ To enable the 2nd level cache using the distributed intra-JVM cache, set the <co
 
 Note that this will slow down massive insertion but will improve query and lookup operations.
 
-Example in **orientdb-cserver-config.xml** file:
+Example in **orientdb-dserver-config.xml** file:
 ```xml
     ...
     <properties>
