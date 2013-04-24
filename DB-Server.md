@@ -319,10 +319,8 @@ Changing the ORIENTDB_HOME according to your path.
 
 # Roadmap
 
-[Roadmap](http://code.google.com/p/orient/issues/list?can=2&q=db&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles).
-
-[Roadmap wiki page](http://code.google.com/p/orient/wiki/Roadmap)
+[[Roadmap]]
 
 # History
 
-[Change history](http://code.google.com/p/orient/source/browse/trunk/history-db.txt).
+[[Change history|https://github.com/nuvolabase/orientdb/blob/master/history.txt]].
