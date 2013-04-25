@@ -2,7 +2,7 @@
 
 # Committers
 
-Committers have reached the <a href="orientechnologies.com/certification.htm"><b>Joda Level</b> OrientDB certification</a>. They coordinates updates, patches, new tasks and answer actively to the [Google Group](http://groups.google.com/group/orient-database). They talk in a private Mailing List to take decision all together.
+Committers have reached the <a href="http://orientechnologies.com/certification.htm"><b>Joda Level</b> OrientDB certification</a>. They coordinates updates, patches, new tasks and answer actively to the [Google Group](http://groups.google.com/group/orient-database). They talk in a private Mailing List to take decision all together.
 
 ## Luca Garulli
 <img src="http://www.orientdb.org/team/LucaGarulli.jpg" width="150" align="right" style="padding: 0 0 20px 20px;" />
