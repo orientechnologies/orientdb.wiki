@@ -10,8 +10,8 @@
 - Have question, troubles, problems? Jump to the [OrientDB User Group](http://groups.google.com/group/orient-database)
 - [[Who is using OrientDB in production?|Production-Deployments]]
 - Interested about the future of OrientDB ? Look at the [[Roadmap]]
-- Need [NuvolaBase Professional Support](http://www.nuvolabase.com/site/professional.html)?
-- Need a [course](http://www.nuvolabase.com/site/training.html)?
+- Need [Professional Support](http://www.orientechnologies.com/support.htm)?
+- Need a [course](http://orientechnologies.com/training.htm)?
 - Follow OrientDB at the next [[Events]]!
 - Meet the [[Team]] behind OrientDB
 
