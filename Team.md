@@ -30,6 +30,12 @@ Committers have reached the <b>Guru Level</b> OrientDB certification. They coord
 **Links** [Twitter](https://twitter.com/#!/Dr_EniSh) [LinkedIn](http://ua.linkedin.com/in/artemorobets)<br/>
 **Since** 2012
 
+## Johann Sorel
+**Description** Java Developer specialized in Geographic Information Systems (GIS). Core developer on Geotoolkit project (http://www.geotoolkit.org) and related projects : GeoAPI, Mapfaces, Constellation, MDWeb, Puzzle-GIS. Member at the Open Geospatial Consortium (OGC) for elaboration of geographic specifications. Contributions on OrientDB are related to modularisation and performances.<br/>
+**Company** [Geomatys](http://www.geomatys.com)<br/>
+**Links** [Web Site](http://jsorel.developpez.com) [Ohloh](http://www.ohloh.net/accounts/Eclesia)<br/>
+**Since** 2013, contributors since 2012
+
 <br/>
 <br/>
 # Contributors
@@ -69,12 +75,6 @@ Contributors (in alphabetic order):
 <img src="http://www.gravatar.com/avatar/e7ba5e4295a1e23b7e91caf6c13eb79d.png" width="150" align="right" style="padding: 0 0 10px 10px;" />
 **Description** Gabriel has been started the node.js OrientDB driver that implements the binary protocol. This helped discovering some problems in the binary protocol. Also helped a little with the corresponding documentation pages.<br/>
 **Links** [Twitter](http://twitter.com/gabipetrovay) [LinkedIn](http://ch.linkedin.com/in/gabrielpetrovay)<br/>
-**Since** 2012
-
-## Johann Sorel
-**Description** Java Developer specialized in Geographic Information Systems (GIS). Core developer on Geotoolkit project (http://www.geotoolkit.org) and related projects : GeoAPI, Mapfaces, Constellation, MDWeb, Puzzle-GIS. Member at the Open Geospatial Consortium (OGC) for elaboration of geographic specifications. Contributions on OrientDB are related to modularisation and performances.<br/>
-**Company** [Geomatys](http://www.geomatys.com)<br/>
-**Links** [Web Site](http://jsorel.developpez.com) [Ohloh](http://www.ohloh.net/accounts/Eclesia)<br/>
 **Since** 2012
 
 ## Rus V. Brushkoff
