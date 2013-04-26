@@ -14,13 +14,28 @@ OrientDB has several caching mechanisms that act at different levels. Look at th
 
 # How cache works?
 
+## Local Mode (embedded database) 
+
 [[http://www.orientdb.org/images/cache-flow.png]]
 
 When the client application asks for a record OrientDB checks:
 - if a **transaction** is begun searches it inside the transaction changed records and returns it if found
 - if the **Level-1** cache is enabled and contains the requested record then return it
 - if the **Level-2** cache is enabled and contains the requested record then move the record inside the Level-1 cache (if enabled) and return it. In this case the record will be inside Level-1 cache until the database is closed when all the not dirty records will be re-moved to the Level-2 cache to be used by other database instances
-- at this point the record is not in cache, then ask it to the **Storage** (disk, memory or remote)
+- at this point the record is not in cache, then ask it to the **Storage** (disk, memory)
+
+## Client-Server Mode (remote database) 
+
+[[http://www.orientdb.org/images/cache_flow_client_server.png]]
+
+When the client application asks for a record OrientDB checks:
+- if a **transaction** is begun searches it inside the transaction changed records and returns it if found
+- if the **Level-1** cache is enabled and contains the requested record then return it
+- if the **Level-2** cache is enabled and contains the requested record then move the record inside the Level-1 cache (if enabled) and return it. In this case the record will be inside Level-1 cache until the database is closed when all the not dirty records will be re-moved to the Level-2 cache to be used by other database instances
+- at this point the record is not in cache, then ask it to the **Server** through a TCP/IP call
+- in the server if the **Level-1** cache is enabled and contains the requested record then return it
+- in the server if the **Level-2** cache is enabled and contains the requested record then move the record inside the Level-1 cache (if enabled) and return it. In this case the record will be inside Level-1 cache until the database is closed when all the not dirty records will be re-moved to the Level-2 cache to be used by other database instances
+- at this point the record is not in cache in the server too, then ask it to the **Storage** (disk, memory)
 
 # Concurrency
 
