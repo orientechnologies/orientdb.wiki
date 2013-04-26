@@ -51,6 +51,14 @@ By default the strategy 1 is used, but feel free to test the others to know what
 
 There are many ways to improve performance when you access to the database using the remote connection.
 
+## Fetching strategy
+
+When you work with a remote database you've to pay attention to the [fetching strategy](Fetching-Strategies) used. By default OrientDB Client loads only the record contained in the result set. For example if a query returns 100 elements, but then you cross these elements from the client, then OrientDB client lazily loads the elements with one more network call to the server foreach missed record.
+
+By specifying a fetch plan when you execute a command you're telling to OrientDB to prefetch the elements you know the client application will access. By specifying a complete fetch plan you could receive the entire result in _just one network call_.
+
+For more information look at: [[Fetching-Strategies]].
+
 ## Network Connection Pool
 
 Each client, by default, uses only one network connection to talk with the server. Multiple threads on the same client share the same network connection pool.
