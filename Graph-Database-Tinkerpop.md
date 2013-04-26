@@ -119,7 +119,7 @@ Example:
 
 ## Create an edge
 
-An edge links two vertexes previously created. To create a new Edge in the current Graph call the <code>Edge OrientGraph.addEdge(Object id, Vertex outVertex, Vertex inVertex, String label )</code> method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the vertex is created. To return it use <code>Edge.getId()</code>. <code>outVertex</code> is the vertex instance where the edge starts and <code>inVertex</code> is the vertex instance where the edge ends. <code>label</code> is the edge's label. Null to not assign it.
+An edge links two vertexes previously created. To create a new Edge in the current Graph call the <code>Edge OrientGraph.addEdge(Object id, Vertex outVertex, Vertex inVertex, String label )</code> method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the edge is created. To return it use <code>Edge.getId()</code>. <code>outVertex</code> is the vertex instance where the edge starts and <code>inVertex</code> is the vertex instance where the edge ends. <code>label</code> is the edge's label. Null to not assign it.
 Example:
 ```java
     Vertex luca = graph.addVertex(null);
