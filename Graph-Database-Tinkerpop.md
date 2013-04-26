@@ -129,7 +129,7 @@ Example:
     marko.setProperty( "name", "Marko" );
     
     Edge lucaKnowsMarko = graph.addEdge(null, luca, marko, "knows");
-    System.out.println( "Created edge: " + e.getId() );
+    System.out.println( "Created edge: " + lucaKnowsMarko.getId() );
 ```
 
 ## Remove a vertex
