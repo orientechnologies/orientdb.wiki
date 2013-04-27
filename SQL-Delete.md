@@ -7,9 +7,8 @@ _NOTE: Don't use SQL DELETE to remove Vertices or Edges but use the DELETE VERTE
 ## Syntax
 
 ```sql
-DELETE FROM <Class>|cluster:<cluster>|index:<index> [<Condition>*](WHERE) [LIMIT <MaxRecords>](LIMIT)
+DELETE FROM <Class>|cluster:<cluster>|index:<index> [WHERE <Condition>*] [LIMIT <MaxRecords>]
 ```
-
 
 The [[WHERE|SQL-Where]] clause is common to the other SQL commands.
 
