@@ -1,7 +1,3 @@
-# Guide to improve performance based on the use case
-
-# Introduction
-
 This guide contains the general tips to optimize your application that use the OrientDB. Below you can find links for the specific guides different per database type used. Look at the specific guides based on the database type you're using:
 
 - [[Document Database performance tuning|Performance-Tuning-Document]]
@@ -207,5 +203,5 @@ or via API:
 
 The smaller the database you have, the bigger are the number of records you can cache in memory. Furthermore small database means faster seek in filesystem and minor loading time from disk/network. In order to keep your database small follow the following suggestions:
 
-# Keep field names short
+## Keep field names short
 OrientDB is schema-less that means field names are stored with the values too. So if you call a field "outVertices" instead of just "out" you saves 8 characters, namely 8 bytes per record. Applying this to millions of records allows you to save several Megabytes.
