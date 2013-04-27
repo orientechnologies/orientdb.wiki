@@ -2,6 +2,8 @@
 
 The **SQL Delete** command deletes one or more records from the database. The set of records involved are taken by the [[WHERE|SQL-Where]] clause.
 
+_NOTE: Don't use SQL DELETE to remove Vertices or Edges but use the DELETE VERTEX and DELETE EDGE commands that assure the integrity of the graph._
+
 ## Syntax
 
 ```sql
