@@ -107,8 +107,11 @@ In this way if you open a database against the URL <code>remote:test.nuvolabase.
 
 To enable this feature in Java Client driver set network.binary.loadBalancing.enabled=true:
 
-```java ... -Dnetwork.binary.loadBalancing.enabled=true
-
+```
+java ... -Dnetwork.binary.loadBalancing.enabled=true
+```
 or via Java code:
 
-```OGlobalConfiguration.NETWORK_BINARY_DNS_LOADBALANCING_ENABLED.setValue(true);
+```
+OGlobalConfiguration.NETWORK_BINARY_DNS_LOADBALANCING_ENABLED.setValue(true);
+```
