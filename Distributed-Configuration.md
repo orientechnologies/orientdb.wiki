@@ -104,3 +104,12 @@ v=opf1 s=s1.nuvolabase.com s=s2.nuvolabase.com:3434
 ```
 
 In this way if you open a database against the URL <code>remote:test.nuvolabase.com/demo</code> the OrientDB client library will try to connect to the address **s1.nuvolabase.com** port 2424. If the connection fails, then the next address **s2.nuvolabase.com** port 3434 is tried.
+
+To enable this feature in Java Client driver set network.binary.loadBalancing.enabled=true:
+
+   java ... -Dnetwork.binary.loadBalancing.enabled=true
+
+or via Java code:
+
+   OGlobalConfiguration.NETWORK_BINARY_DNS_LOADBALANCING_ENABLED.setValue(true);
+
