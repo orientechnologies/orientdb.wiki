@@ -176,7 +176,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="1">
         <center><a href="http://wuman.github.com/orientdb-android"><img src="https://github.com/wuman/orientdb-android/raw/master/doc/images/orientdb-android-logo.png" alt="Android" height="50px"/></a></center>
     </td>
-    <td><a href="https://github.com/eduardoejp/clj-orient">Clojure binding</a></td>
+    <td><a href="http://wuman.github.com/orientdb-android">OrientDB Android</a></td>
     <td></td>
     <td>OrientDB-Android is a port/fork of OrientDB for the Android platform by <a href="http://blog.wu-man.com/">David Wu</a> </td>
 </tr>
