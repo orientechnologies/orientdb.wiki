@@ -2,9 +2,13 @@
 
 SQL command to search all records that contains a link to a given record id in the entire database or a subset of specified class and cluster. Returns a set of record ids.
 
-# Syntax =
+# Syntax
 
-{{{FIND REFERENCES <rid|(<sub-query>)> [- *rid* as the record id to search. If a sub-query is passed, then all the RIDs returned by the sub-query will be searched. Sub-query is available since 1.0rc9
+```sql
+FIND REFERENCES <rid|(<sub-query>)> [class-list]
+```
+Where:
+- *rid* is the record id to search. If a sub-query is passed, then all the RIDs returned by the sub-query will be searched. Sub-query is available since 1.0rc9
 - *class-list* list of specific class or cluster, separated by commas, you want to execute the search in.
 
 Returns a list of document containing 2 fields:
@@ -15,27 +19,36 @@ Returns a list of document containing 2 fields:
 
 Get all the records that contains a link to 5:0
 
-```java
+```sql
     find references 5:0
 ```
 
 Result example:
 
-e11b22bc97654bd9250605e6299ef075
+```
+RESULT:
++------+-----------------+
+| rid  | referredBy      |
++------+-----------------+
+| #5:0 | [#10:23, #30:4] |
++------+-----------------+
+```
 
 Get all the references to the record of the default cluster (available since 1.0rc9):
 
-86b4966dd760d0cb7d13ba2684ded8e5
-
-
+```sql
+find references (select from cluster:default)
+```
 Get all the records in Profile and !AnimalType classes that contains a link to 5:0 :
 
-9119a50321865bacafbfedc34531a81a
+```sql
+find references 5:0 [Profile,AnimalType]
+```
 
 Get all the records in Profile cluster and !AnimalType class that contains a link to 5:0 
 
-```java
-    find references 5:0 [cluster:Profile,AnimalType]
+```sql
+find references 5:0 [cluster:Profile,AnimalType]
 ```
 
 To know more about other SQL commands look at [SQL SQL commands](class-list]}}}).
