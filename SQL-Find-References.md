@@ -25,7 +25,7 @@ Get all the records that contains a link to 5:0
 
 Result example:
 
-```
+```sql
 RESULT:
 +------+-----------------+
 | rid  | referredBy      |
