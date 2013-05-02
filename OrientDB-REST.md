@@ -81,6 +81,7 @@ The supported special types are:
 - 'a' for date
 - 't' for datetime
 - 's' for short
+- 'e' for Set, because arrays and List are serialized as arrays like [3,4,5]
 
 # HTTP commands #
 
