@@ -1,7 +1,3 @@
-# Main WIKI page
-
-[![Build Status](https://secure.travis-ci.org/nuvolabase/orientdb.png?branch=master)](https://travis-ci.org/nuvolabase/orientdb)
-
 ## Are you new in OrientDB?
 
 - What is OrientDB? Look at [[Presentations]] to know the main features
@@ -124,3 +120,5 @@
 - [Continuous integration](http://datastorm.com.ua/jenkins/) kindly hosted and managed by Andrey Lomakin
 
 So many Open Source projects lack documentation. Please help us to improve it by writing to the [Group](http://groups.google.com/group/orient-database)!
+
+[![Build Status](https://secure.travis-ci.org/nuvolabase/orientdb.png?branch=master)](https://travis-ci.org/nuvolabase/orientdb)
