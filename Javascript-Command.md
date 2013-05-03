@@ -1,41 +1,43 @@
-# Execute server side scripting in javascript
+# Execute server side scripting in JavaScript
 
 
 # Introduction
 
-Starting from version 1.0, OrientDB supports server side scripting. All the [JVM languages](http://en.wikipedia.org/wiki/List_of_JVM_languages) are supported. By default [Javascript](http://en.wikipedia.org/wiki/JavaScript) is installed.
+Starting from version 1.0, OrientDB supports server side scripting. All the [JVM languages](http://en.wikipedia.org/wiki/List_of_JVM_languages) are supported. By default [JavaScript](http://en.wikipedia.org/wiki/JavaScript) is installed.
 
-Scripts can be executed client and server side. For the client side the user must have the privilege of READ against "database.command" resource. For the server side the server must [enable the scripting interpreter](#Enable_Server_side_scripting) that are disabled by default for security reason.
+Scripts can be executed client and server side. For the client side the user must have the privilege of READ against <code>database.command</code> resource. For the server side the server must [enable the scripting interpreter](#Enable_Server_side_scripting) that are disabled by default for security reason.
 
 # Usage
 
 # Via Java API
 
-Execute a command like SQL but using the class OCommandScript passing the language to use. Javascript is installed by default. Example:
+Execute a command like SQL but using the class <code>OCommandScript</code> passing the language to use. JavaScript is installed by default. Example:
 ```java
     db.command( new OCommandScript("Javascript", "print('hello world')") ).execute();
 ```
 ## Via console
 
-Javascript code can be executed at client-side, the console, or server-side:
-- Use **js** to execute the script at the **client-side** running it in the console
-- use **jss** to execute the script at the **server-side**. This feature is disabled by default. To enable it look at [Enable Server side scripting](#Enable_Server_side_scripting).
+JavaScript code can be executed at client-side, the console, or server-side:
+- Use <code>js</code> to execute the script at the **client-side** running it in the console
+- use <code>jss</code> to execute the script at the **server-side**. This feature is disabled by default. To enable it look at [Enable Server side scripting](#Enable_Server_side_scripting).
 
-Since the semicolon (;) character is used in both console and Javascript language to separate statements, how to execute multiple commands in the console and Javascript?
+Since the semicolon <code>;</code> character is used in both console and JavaScript language to separate statements, how can we execute multiple commands in the console and JavaScript?
 
-OrientDB console uses a reserved keywork "end" to switch from the Javascript mode to the console mode.
+OrientDB console uses a reserved keyword <code>end</code> to switch from the JavaScript mode to the console mode.
 
 Example:
 ```xml
     orientdb> connect remote:localhost/demo admin admin; js for( i = 0; i < 10; i++ ){ db.query('select from MapPoint') };end; exit
 ```
 
-This line connects to the remote server and execute on the console 10 queries. The 'end' switch the mode back to the OrientDB console and then executes the console 'exit' command.
+This line connects to the remote server and executes 10 queries on the console. The <code>end</code> command switches the mode back to the OrientDB console and then executes the console <code>exit</code> command.
 
 Below an example to display the result of a query server and client side.
-1. connects to the remote server as 'admin'
-1. Execute a query and assign the result to the variable 'r', then display it server side and return it to being displayed client side too
-1. Exit the console
+<ol>
+  <li>connects to the remote server as <code>admin</code></li>
+  <li>Execute a query and assign the result to the variable <code>r</code>, then display it server side and return it to be displayed client side too</li>
+  <li>Exit the console</li>
+</ol>
 
 ### Interactive mode
 
@@ -98,7 +100,7 @@ Script executed in 0,099000 sec(s). Returned 3 records
 
 # Enable Server side scripting
 
-For security reason server-side scripting is disabled by default on server. To enable it change the enable field to "true" in **orientdb-server-config.xml** file:
+For security reason server-side scripting is disabled by default on server. To enable it change the enable field to <code>true</code> in **orientdb-server-config.xml** file:
 ```xml
     <!-- SERVER SIDE SCRIPT INTERPRETER. WARNING! THIS CAN BE A SECURITY HOLE: ENABLE IT ONLY IF CLIENTS ARE TRUSTED, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
     <handler class="com.orientechnologies.orient.server.handler.OServerSideScriptInterpreter">
