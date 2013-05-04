@@ -9,7 +9,7 @@
 - Need [Professional Support](http://orientechnologies.com/support.htm)?
 - Need a [course](http://orientechnologies.com/training.htm)?
 - Follow OrientDB at the next [[Events]]!
-- Meet the [[Team]] behind OrientDB
+- Meet the [[Team]] behind OrientDB and [Contribute](Contribute-to-OrientDB) to the project.
 
 ## Reference documentation
 
