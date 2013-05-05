@@ -1,6 +1,3 @@
-# Import database from RDBMS
-
-
 # Introduction
 
 OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward.
@@ -13,7 +10,7 @@ For the sake of simplicity consider your Relational database having just these t
 
 Where the relationship is between Post and comment as One-2-Many.
 
-```java
+```
     TABLE POST:
     +----+----------------+
     | id | title          |
@@ -36,11 +33,11 @@ Where the relationship is between Post and comment as One-2-Many.
 
 Since the Relational Model hasn't Object Oriented concepts you can create a class per table in OrientDB. Furthermore in the RDBMS references One-2-Many are inverted from the target table to the source one. In OrientDB the Object Oriented model is respected and you've a collection of links from POST to COMMENT instances.
 In a RDBMS you have:
-```xml
+```
     Table POST    <- (foreign key) Table COMMENT
 ```
 In OrientDB:
-```java
+```
     Class POST ->* (collection of links) Class COMMENT
 ```
 
@@ -52,7 +49,7 @@ Most of Relational DBMSs provide a way to export a database in SQL format. What 
 - MS SqlServer: http://msdn.microsoft.com/en-us/library/ms140052.aspx
 
 At this point you should have a <code>.sql</code> file containing the Relational database exported in SQL format like this:
-```java
+```sql
     DROP TABLE IF EXISTS post;
     CREATE TABLE post (
     id int(11) NOT NULL auto_increment,
@@ -93,18 +90,18 @@ For persistent databases you can choose to create it in a remote server or local
 
 ### Create a new database
 
-### = Use the embedded mode =
+### Use the embedded mode
 
-```java
+```sql
     create database local:/tmp/db/blog admin admin local document
 ```
 
 This [[will create a new database|Console-Command-Create-Db]] under the directory "/tmp/db/blog".
 
-### = Use the remote mode =
+### Use the remote mode
 
 Or start a OrientDB server and create a database using the "remote" protocol in the connection URL. Example:
-```java
+```sql
     create database remote:localhost/blog root dkdf383dhdsj local document
 ```
 
@@ -112,15 +109,15 @@ Or start a OrientDB server and create a database using the "remote" protocol in 
 
 ### Use an existent database
 
-### = Use the embedded mode =
+### Use the embedded mode
 
 If you already have a database where to import, just open it:
-```java
+```sql
     connect local:/tmp/db/blog admin admin
 ```
-### = Use the remote mode =
+### Use the remote mode
 
-```java
+```sql
     connect remote:localhost/blog admin admin
 ```
 ## Declare the 'massive insert' intent
@@ -128,13 +125,13 @@ If you already have a database where to import, just open it:
 In order to obtain the maximum of performance you can tell to OrientDB what you're going to do. These are called "Intents". The "Massive Insert" intent will auto tune the OrientDB engine for fast insertion.
 
 Add the following line:
-```java
+```sql
     DECLARE INTENT massiveinsert
 ```
 ## Create the classes, one for tables
 
 Since the Relational Model hasn't Object Oriented concepts you can create a class per table. Change the <code>CREATE TABLE ...</code> statements with <code>CREATE CLASS</code>:
-```java
+```sql
     CREATE CLASS POST
     CREATE CLASS COMMENT
 ```
@@ -156,21 +153,21 @@ At this point you need to create links as relationships in OrientDB. The  [[Crea
 Using OrientDB, instead, you have direct relationship as in your object model. So the navigation is from *Post* to *Comment* and not viceversa as for Relational model. For this reason you need to create a link as **INVERSE**.
 
 Execute:
-```java
+```sql
     CREATE LINK comments TYPE linkset FROM comment.postId To post.id INVERSE
 ```
 
 ## Remove old constraints
 
 This is an optional step. Now you've direct links the field 'postId' has no more sense, so remove it:
-```java
+```sql
     UPDATE comment REMOVE postId
 ```
 
 ## Expected output
 
 After these steps the expected output should be similar to that below:
-```java
+```sql
     CONNECT local:/tmp/db/blog admin admin
     
     DECLARE INTENT massiveinsert
@@ -194,7 +191,7 @@ After these steps the expected output should be similar to that below:
 # Import the records
 
 Now you have modified the SQL script execute it by invoking the console tool in batch mode (text file just created as first argument). Example of importing the file called "database.sql":
-```java
+```
     $ console.sh database.sql
 ```
 
@@ -205,17 +202,17 @@ That's all. Now you've a OrientDB database where relationships are direct withou
 Now enjoy with your new document-graph database and the following queries:
 
 Select all the post with comments:
-```java
+```sql
     orientdb> select * from post where comments.size() > 0
 ```
 
 Select all the posts where comments contain the word 'flame' in the text property (before as column):
-```java
+```sql
     orientdb> select * from post where comments contains ( text like '%flame%' )
 ```
 
 Select all the posts commented today. In this case we're assuming a property "date" is present in Comment class:
-```java
+```sql
     orientdb> select * from post where comments contains ( date > '2011-04-14 00:00:00' )
 ```
 
