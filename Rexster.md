@@ -8,7 +8,7 @@
 
 ### OrientDB GraphEd
 
-The OrientDB Graph Edition, aka "Graph(Ed)", contains [OrientDB](http://www.orientdb.org/) server integrated with latest release of the [TinkerPop](http://www.tinkerpop.com) Open Source technology stack as explained in [GraphEd Tutorial](Graph-Ed-Tutorial.md). A graph database hosted in the GraphEd OrientDB server can be configured in Rexster and then accessed using the standard RESTful interface powered by the Rexster web server.
+The OrientDB Graph Edition, aka "Graph(Ed)", contains [OrientDB](http://www.orientdb.org/) server integrated with latest release of the [TinkerPop](http://www.tinkerpop.com) Open Source technology stack as explained in [GraphEd Tutorial](Graph-Ed-Tutorial). A graph database hosted in the GraphEd OrientDB server can be configured in Rexster and then accessed using the standard RESTful interface powered by the Rexster web server.
 
 
 ## Installation
