@@ -27,10 +27,10 @@ Where:
 
 ### Use GraphDB created with releases before 1.4
 ```sql
-alter database custom useLightweightEdges false
-alter database custom useClassForEdgeLabel false
-alter database custom useClassForVertexLabel false
-alter database custom useVertexFieldsForEdgeLabels false
+alter database custom useLightweightEdges=false
+alter database custom useClassForEdgeLabel=false
+alter database custom useClassForVertexLabel=false
+alter database custom useVertexFieldsForEdgeLabels=false
 ```
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
