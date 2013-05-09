@@ -75,13 +75,13 @@ And `item` can be:
 ## Mathematics Operators
 
 
-|Apply to|Operator|Description|Example|Available since|
-|--------|---------------|-----------|-------------------|----|
-|Numbers|+|Plus|age **+** 34|1.0rc7|
-|Numbers|-|Minus|salary **-** 34|1.0rc7|
-|Numbers|**|Multiply|factor ****** 1.3|1.0rc7|
-|Numbers|/|Divide|total **/** 12|1.0rc7|
-|Numbers|%|Mod|total **%** 3|1.0rc7|
+|Apply to|Operator       |Description|Example            |Available since|
+|--------|---------------|-----------|-------------------|---------------|
+|Numbers|+|Plus|age *+* 34|1.0rc7|
+|Numbers|-|Minus|salary *-* 34|1.0rc7|
+|Numbers|%2A|Multiply|factor *%2A* 1.3|1.0rc7|
+|Numbers|/|Divide|total */* 12|1.0rc7|
+|Numbers|%|Mod|total *%25* 3|1.0rc7|
 
 
 ## Field Operators
@@ -151,7 +151,7 @@ Since v.1.3.0 any [[database function|Functions]] can be called in SQL Select an
 |difference(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the DIFFERENCE between the collections received as parameters|select difference(tags) from book %7C select difference(inEdges, outEdges) from OGraphVertex|1.0rc2|
 |set(&lt;field&gt;)|Add a value to a set. The first time the set is created. If &lt;value&gt; is a collection, then is merged with the set, otherwise &lt;value&gt; is added to the set|SELECT name, set(roles.name) as roles FROM OUser|1.2.0|
 |list(&lt;field&gt;)|Add a value to a list. The first time the list is created. If &lt;value&gt; is a collection, then is merged with the list, otherwise &lt;value&gt; is added to the list|SELECT name, list(roles.name) as roles FROM OUser|1.2.0|
-|map(&lt;field&gt;|&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry|SELECT map(name, roles.name) FROM OUser|1.2.0|
+|map(&lt;field&gt;%7C&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry|SELECT map(name, roles.name) FROM OUser|1.2.0|
 
 
 ## Custom functions
