@@ -9,10 +9,10 @@
 - Need [Professional Support](http://orientechnologies.com/support.htm)?
 - Need a [course](http://orientechnologies.com/training.htm)?
 - Follow OrientDB at the next [[Events]]!
-- Meet the [[Team]] behind OrientDB and [Contribute](Contribute-to-OrientDB) to the project.
+- Meet the [[Team]] behind OrientDB and [[Contribute|Contribute-to-OrientDB]] to the project.
 
 ## Migrations
-- [Migration from version 1.3.x to version 1.4.x](Migration-from-1.3.x-to-1.4.x)
+- [Migration from version 1.3.x to version 1.4.x](wiki/Migration-from-1.3.x-to-1.4.x)
 
 ## Reference documentation
 
