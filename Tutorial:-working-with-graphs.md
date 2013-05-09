@@ -6,12 +6,13 @@ We already met the [[Graph Model|Tutorial:-Document-and-graph-model#graph-model]
 
 OrientDB comes with a generic Vertex persistent class called "V" (OGraphVertex in the previous releases) and "E" (OGraphEdge in the past) for Edge. You can create a new Vertex with:
 
-    insert into V set name = 'Jay'
+    orientdb> insert into V set name = 'Jay'
+    create record with RID #9:0
 
 In effects the GraphDB model works on top of the underlying Document model, so all the stuff learned until now (Records, Relationships, etc.) remains valid. But in order to simplify the management of the graph we've created special commands, so don't use anymore the SQL Insert command to create a new vertex but use the ad-hoc "create vertex" command:
 
     orientdb> create vertex V set name = 'Jay'  
-    create record with RID #9:0
+    create vertex with RID #9:1
 
 By using graph commands OrientDB takes care to maintain the graph always consistent. All the Graph commands are:
 - [[create vertex|SQL-Create-Vertex]]
@@ -39,13 +40,16 @@ Now that the schema has been created let's populate the graph with some vertices
     orientdb> create vertex Person set name = 'Luca'
     create record with RID #11:0
 
-    orientdb> create vertex Person set name = 'Jay'
+    orientdb> create vertex Person set name = 'Bill'
     create record with RID #11:1
 
-    orientdb> create vertex Person set name = 'Bill'
+    orientdb> create vertex Person set name = 'Jay'
     create record with RID #11:2
 
-    orientdb> create vertex Restaurant set name = 'Dante'
+    orientdb> create vertex Restaurant set name = 'Dante', type = 'Pizza'
+    create record with RID #12:0
+
+    orientdb> create vertex Restaurant set name = 'Charlie', type = 'French'
     create record with RID #12:0
 
 Before to connect them using edges let's go create a new Edge type:
@@ -54,7 +58,13 @@ Before to connect them using edges let's go create a new Edge type:
 
 This will represents the relationship from Person to Restaurant. The orientation is important when you create an edge because it gives the meaning of the relationship. If we want to model the edge at the opposite orientation, from Restaurant to Person, we would call the Edge class as "Attendeed" or something like that.
 
+Now let's create a connection between "Luca" person and "Dante" restaurant:
+
     orientdb> create edge Eat from (select from Person where name = 'Luca') to (select from Restaurant where name = 'Dante')
 
+If you know the [[RID|Concepts#recordid]] of vertices you can connect them with a shorter and faster command. Below we will connect "Bill" with the same "Dante" Restaurant and 'Jay' to 'Charlie' Restaurant:
+
+    orientdb> create edge Eat from #11:1 to #12:0
+    orientdb> create edge Eat from #11:2 to #12:1
 
 [Previous (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)     -      [[Next (Coming Soon)]]
