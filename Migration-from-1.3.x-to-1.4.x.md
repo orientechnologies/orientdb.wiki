@@ -39,3 +39,138 @@ gremlin> g.loadGraphML("/temp/export.xml");
 ==>null
 gremlin>
 ```
+
+Your new database will be created under "/temp/newdb" directory.
+
+## General Migration
+
+If you want to migrate from release 1.3.x to 1.4.x you've to export the database using the 1.3.x and re-import it using 1.4.x. Example:
+
+### Export the database using 1.3.x
+```
+$ cd $ORIENTDB_HOME/bin
+$ ./console.sh
+OrientDB console v.1.3.0 - www.orientechnologies.com
+Type 'help' to display all the commands supported.
+
+orientdb> connect local:../databases/mydb admin admin
+Connecting to database [local:../databases/mydb] with user 'admin'...
+OK
+
+orientdb> export database /temp/export.json.gz
+Exporting current database to: database /temp/export.json.gz...
+
+Started export of database 'mydb' to /temp/export.json.gz...
+Exporting database info...OK
+Exporting clusters...OK (24 clusters)
+Exporting schema...OK (23 classes)
+Exporting records...
+- Cluster 'internal' (id=0)...OK (records=3/3)
+- Cluster 'index' (id=1)...OK (records=0/0)
+- Cluster 'manindex' (id=2)...OK (records=1/1)
+- Cluster 'default' (id=3)...OK (records=0/0)
+- Cluster 'orole' (id=4)...OK (records=3/3)
+- Cluster 'ouser' (id=5)...OK (records=3/3)
+- Cluster 'ofunction' (id=6)...OK (records=1/1)
+- Cluster 'oschedule' (id=7)...OK (records=0/0)
+- Cluster 'orids' (id=8).............OK (records=428/428)
+- Cluster 'v' (id=9).............OK (records=809/809)
+- Cluster 'e' (id=10)...OK (records=0/0)
+- Cluster 'followed_by' (id=11).............OK (records=7047/7047)
+- Cluster 'sung_by' (id=12)...OK (records=2/2)
+- Cluster 'written_by' (id=13)...OK (records=1/1)
+- Cluster 'testmodel' (id=14)...OK (records=2/2)
+- Cluster 'vertexwithmandatoryfields' (id=15)...OK (records=1/1)
+- Cluster 'artist' (id=16)...OK (records=0/0)
+- Cluster 'album' (id=17)...OK (records=0/0)
+- Cluster 'track' (id=18)...OK (records=0/0)
+- Cluster 'sing' (id=19)...OK (records=0/0)
+- Cluster 'has' (id=20)...OK (records=0/0)
+- Cluster 'person' (id=21)...OK (records=2/2)
+- Cluster 'restaurant' (id=22)...OK (records=1/1)
+- Cluster 'eat' (id=23)...OK (records=0/0)
+
+Done. Exported 8304 of total 8304 records
+
+Exporting index info...
+- Index dictionary...OK
+OK (1 indexes)
+Exporting manual indexes content...
+- Exporting index dictionary ...OK (entries=0)
+OK (1 manual indexes)
+
+Database export completed in 1913ms
+```
+
+### Re-import the exported database using OrientDB 1.4.x:
+```
+$ cd $ORIENTDB_HOME/bin
+$ ./console.sh
+OrientDB console v.1.3.0 - www.orientechnologies.com
+Type 'help' to display all the commands supported.
+
+orientdb> create database local:../database/newmydb admin admin local
+
+Creating database [local:../database/newmydb] using the storage type [local]...
+Database created successfully.
+
+Current database is: local:../database/newmydb
+
+orientdb> import database /temp/export.json.gz
+Importing database database /temp/export.json.gz...
+
+Started import of database 'local:../database/newmydb' from /temp/export.json.gz...
+Importing database info...OK
+Importing clusters...
+- Creating cluster 'internal'...OK, assigned id=0
+- Creating cluster 'default'...OK, assigned id=3
+- Creating cluster 'orole'...OK, assigned id=4
+- Creating cluster 'ouser'...OK, assigned id=5
+- Creating cluster 'ofunction'...OK, assigned id=6
+- Creating cluster 'oschedule'...OK, assigned id=7
+- Creating cluster 'orids'...OK, assigned id=8
+- Creating cluster 'v'...OK, assigned id=9
+- Creating cluster 'e'...OK, assigned id=10
+- Creating cluster 'followed_by'...OK, assigned id=11
+- Creating cluster 'sung_by'...OK, assigned id=12
+- Creating cluster 'written_by'...OK, assigned id=13
+- Creating cluster 'testmodel'...OK, assigned id=14
+- Creating cluster 'vertexwithmandatoryfields'...OK, assigned id=15
+- Creating cluster 'artist'...OK, assigned id=16
+- Creating cluster 'album'...OK, assigned id=17
+- Creating cluster 'track'...OK, assigned id=18
+- Creating cluster 'sing'...OK, assigned id=19
+- Creating cluster 'has'...OK, assigned id=20
+- Creating cluster 'person'...OK, assigned id=21
+- Creating cluster 'restaurant'...OK, assigned id=22
+- Creating cluster 'eat'...OK, assigned id=23
+Done. Imported 22 clusters
+Importing database schema...OK (23 classes)
+Importing records...
+- Imported records into cluster 'internal' (id=0): 3 records
+- Imported records into cluster 'orole' (id=4): 3 records
+- Imported records into cluster 'ouser' (id=5): 3 records
+- Imported records into cluster 'internal' (id=0): 1 records
+- Imported records into cluster 'v' (id=9): 809 records
+- Imported records into cluster 'followed_by' (id=11): 7047 records
+- Imported records into cluster 'sung_by' (id=12): 2 records
+- Imported records into cluster 'written_by' (id=13): 1 records
+- Imported records into cluster 'testmodel' (id=14): 2 records
+- Imported records into cluster 'vertexwithmandatoryfields' (id=15): 1 records
+- Imported records into cluster 'person' (id=21): 2 records
+
+Done. Imported 7874 records
+
+Importing indexes ...
+- Index 'dictionary'...OK
+Done. Created 1 indexes.
+Importing manual index entries...
+- Index 'dictionary'...OK (0 entries)
+Done. Imported 1 indexes.
+Delete temporary records...OK (0 records)
+
+Database import completed in 2383 ms
+orientdb>
+```
+
+Your new database will be created under "../databases/newmydb" directory.
