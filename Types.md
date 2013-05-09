@@ -6,7 +6,7 @@ OrientDB supports several types natively. Below is the complete table.
 |Byte|Single byte. Useful to store small integers with range -128 to +127|java.lang.Byte or byte|variable 0-4|-128|+127|Any Number, String|
 |Short|Small integers with range -32,768 to 32,767|java.lang.Short or short|variable 0-6 (it's transformed in String)|-32,768|32,767|Any Number, String|
 |Integer|Integers with range -2,147,483,648 to +2,147,483,647|java.lang.Integer or int|variable 0-11 (it's transformed in String)|-2,147,483,648|+2,147,483,647|Any Number, String|
-|Long|Big integers with range -2^31 to +2^31|java.lang.Long or long|variable 0-20 (it's transformed in String)|-2^31|+2^31|Any Number, String|
+|Long|Big integers with range -2^63 to +2^63|java.lang.Long or long|variable 0-20 (it's transformed in String)|-2^63|+2^63|Any Number, String|
 |Float|Decimal numbers|java.lang.Float or float|variable 0-? (it's transformed in String)|2^-149|(2-2^-23)*2^127|Any Number, String|
 |Double|Decimal numbers with high precision|java.lang.Double or double|variable 0-? (it's transformed in String)|2^-1074|(2-2^-52)*2^1023|Any Number, String|
 |Decimal|Decimal numbers without rounding|java.math.BigDecimal|variable 0- (it's transformed in String)|?|?|Any Number, String|
