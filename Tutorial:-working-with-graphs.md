@@ -14,8 +14,10 @@ In effects the GraphDB model works on top of the underlying Document model, so a
 
 By using graph commands OrientDB takes care to maintain the graph always consistent. All the Graph commands are:
 - [[create vertex|SQL-Create-Vertex]]
+- [[update vertex|SQL-Update-Vertex]]
 - [[delete vertex|SQL-Delete-Vertex]]
 - [[create edge|SQL-Create-Edge]]
+- [[update edge|SQL-Update-Edge]]
 - [[delete edge|SQL-Delete-Edge]]
 
 ### Create custom Vertices and Edges classes
