@@ -51,6 +51,7 @@ We've plenty of Indexing algorithms but most of the DBMSs (Relational and NoSQL)
 But what about having millions or billions of records? These hops would be much more. And this operation is executed at every JOIN per record! Think joining 4 tables with thousands of records: the JOINS could be millions!
 
 # Relations in OrientDB #
-Coming soon...
+OrientDB don't use JOINs but rather uses the LINKs. A LINK is a relationship managed by storing the target [[RID|Tutorial:-Record-ID]] into the source record. It's like storing a pointer between 2 objects in memory. When you've Invoice -> Customer, then you've a pointer to Customer inside Invoice as attribute. It's exactly the same. In this way it's like your database was in memory, a memory of several exabytes.
+
 
 [Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select) - Coming soon
