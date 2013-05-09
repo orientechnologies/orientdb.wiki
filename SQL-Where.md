@@ -79,9 +79,9 @@ And `item` can be:
 |--------|---------------|-----------|-------------------|---------------|
 |Numbers|+|Plus|age *+* 34|1.0rc7|
 |Numbers|-|Minus|salary *-* 34|1.0rc7|
-|Numbers|%2A|Multiply|factor *%2A* 1.3|1.0rc7|
+|Numbers|\*|Multiply|factor *\** 1.3|1.0rc7|
 |Numbers|/|Divide|total */* 12|1.0rc7|
-|Numbers|%|Mod|total *%25* 3|1.0rc7|
+|Numbers|%|Mod|total *\%* 3|1.0rc7|
 
 
 ## Field Operators
@@ -127,12 +127,12 @@ Since v.1.3.0 any [[database function|Functions]] can be called in SQL Select an
 
 |Name    |Description    |Example    |Available since    |
 |--------|---------------|-----------|-------------------|
-|coalesce(<field%7Cvalue>)|the first field/value not null parameter. if no field/value is not null, returns null|SELECT coalesce(amount, amount2, amount3) from Account|1.3.0|
-|ifnull(&lt;field%7Cvalue&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field%7Cvalue&gt;]*)|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null|SELECT ifnull(salary, 0) from Account|1.3.0|
+|coalesce(<field\|value>)|the first field/value not null parameter. if no field/value is not null, returns null|SELECT coalesce(amount, amount2, amount3) from Account|1.3.0|
+|ifnull(&lt;field\|value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field\|value&gt;]*)|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null|SELECT ifnull(salary, 0) from Account|1.3.0|
 |expand(&lt;field&gt;)|Expands the collection in the field &lt;field&gt; and use it as result|select expand( addresses ) from Account. This replaces the flatten() now deprecated|1.4.0|
 |flatten(&lt;field&gt;)|_Deprecated, use the EXPAND() instead_ Extracts the collection in the field &lt;field&gt; and use it as result|select flatten( addresses ) from Account|1.0rc1|
 |first(&lt;field&gt;)|Retrieves only the first item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value|select first( addresses ) from Account|1.2.0|
-|count(&lt;field&gt;%7C**)|Counts the records that match the query condition. If ** is not used as a field, then the record will be counted only if the field content is not null|select count(*) from Account|0.9.25|
+|count(&lt;field&gt;\|**)|Counts the records that match the query condition. If ** is not used as a field, then the record will be counted only if the field content is not null|select count(*) from Account|0.9.25|
 |min(&lt;field&gt;)|Returns the minimum value|select min(salary) from Account|0.9.25|
 |min(&lt;field&gt; [, &lt;field&gt;]*)|Returns the minimum value between all the values taken as argument|select min(salary1, salary2, salary3) from Account|0.9.25|
 |max(&lt;field&gt;)|Returns the maximum value|select max(salary) from Account|0.9.25|
@@ -146,12 +146,12 @@ Since v.1.3.0 any [[database function|Functions]] can be called in SQL Select an
 |shortestPath(<sourceVertex>, <destinationVertex>)|the shortest path between two vertices. Direction can be OUT (default), IN or BOTH|select shortestPath(#8:32, #8:10, 'BOTH')|1.3.0|
 |distance()|Computes the distance between two points in the globe using the Haversine algorithm. Coordinates must be as degrees|where distance(x, y,52.20472, 0.14056 ) <= 30|0.9.25|
 |distinct(&lt;field&gt;)|Retrieves only unique data entries depending on the field you have specified as argument. The main differences with standard SQL DISTINCT are that in OrientDB is a function with parenthesis and only one field can be specified|select distinct(name) from City|1.0rc2|
-|union(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, a UNION of the collections received as parameters. Works also with no collection values|select union(friends) from profile %7C select union(inEdges, outEdges) from OGraphVertex where label = 'test'|1.0rc2|
-|intersect(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the INTERSECTION of the collections received as parameters|select intersect(friends) from profile where jobTitle = 'programmer' %7C select intersect(inEdges, outEdges) from OGraphVertex|1.0rc2|
-|difference(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the DIFFERENCE between the collections received as parameters|select difference(tags) from book %7C select difference(inEdges, outEdges) from OGraphVertex|1.0rc2|
+|union(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, a UNION of the collections received as parameters. Works also with no collection values|select union(friends) from profile \| select union(inEdges, outEdges) from OGraphVertex where label = 'test'|1.0rc2|
+|intersect(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the INTERSECTION of the collections received as parameters|select intersect(friends) from profile where jobTitle = 'programmer' \| select intersect(inEdges, outEdges) from OGraphVertex|1.0rc2|
+|difference(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the DIFFERENCE between the collections received as parameters|select difference(tags) from book \| select difference(inEdges, outEdges) from OGraphVertex|1.0rc2|
 |set(&lt;field&gt;)|Add a value to a set. The first time the set is created. If &lt;value&gt; is a collection, then is merged with the set, otherwise &lt;value&gt; is added to the set|SELECT name, set(roles.name) as roles FROM OUser|1.2.0|
 |list(&lt;field&gt;)|Add a value to a list. The first time the list is created. If &lt;value&gt; is a collection, then is merged with the list, otherwise &lt;value&gt; is added to the list|SELECT name, list(roles.name) as roles FROM OUser|1.2.0|
-|map(&lt;field&gt;%7C&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry|SELECT map(name, roles.name) FROM OUser|1.2.0|
+|map(&lt;field&gt;\|&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry|SELECT map(name, roles.name) FROM OUser|1.2.0|
 
 
 ## Custom functions
