@@ -77,11 +77,11 @@ And `item` can be:
 
 |Apply to|Operator       |Description|Example            |Available since|
 |--------|---------------|-----------|-------------------|---------------|
-|Numbers|+|Plus|age *+* 34|1.0rc7|
-|Numbers|-|Minus|salary *-* 34|1.0rc7|
-|Numbers|\*|Multiply|factor *\** 1.3|1.0rc7|
-|Numbers|/|Divide|total */* 12|1.0rc7|
-|Numbers|%|Mod|total *\%* 3|1.0rc7|
+|Numbers|+|Plus|age + 34|1.0rc7|
+|Numbers|-|Minus|salary - 34|1.0rc7|
+|Numbers|\*|Multiply|factor \* 1.3|1.0rc7|
+|Numbers|/|Divide|total / 12|1.0rc7|
+|Numbers|%|Mod|total \% 3|1.0rc7|
 
 
 ## Field Operators
