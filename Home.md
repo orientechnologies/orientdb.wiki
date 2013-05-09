@@ -12,7 +12,7 @@
 - Meet the [[Team]] behind OrientDB and [Contribute](Contribute-to-OrientDB) to the project.
 
 ## Migrations
-- [Migration-from-1.3.x-to-1.4.x]]
+- [[Migration-from-1.3.x-to-1.4.x]]
 
 ## Reference documentation
 
