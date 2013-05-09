@@ -125,10 +125,10 @@ Since v.1.3.0 any [[database function|Functions]] can be called in SQL Select an
 ## Bundled functions
 
 
-|Name|Description|Example|Available since|
+|Name    |Description    |Example    |Available since    |
 |--------|---------------|-----------|-------------------|
-|coalesce(<field|value>)|the first field/value not null parameter. if no field/value is not null, returns null|SELECT coalesce(amount, amount2, amount3) from Account|1.3.0|
-|ifnull(&lt;field|value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field|value&gt;]*)|Returns))}}}|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null|SELECT ifnull(salary, 0) from Account|1.3.0|
+|coalesce(<field%7Cvalue>)|the first field/value not null parameter. if no field/value is not null, returns null|SELECT coalesce(amount, amount2, amount3) from Account|1.3.0|
+|ifnull(&lt;field%7Cvalue&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field%7Cvalue&gt;]*)|Returns))}}}|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null|SELECT ifnull(salary, 0) from Account|1.3.0|
 |expand(&lt;field&gt;)|Expands the collection in the field &lt;field&gt; and use it as result|select expand( addresses ) from Account. This replaces the flatten() now deprecated|1.4.0|
 |flatten(&lt;field&gt;)|_Deprecated, use the EXPAND() instead_ Extracts the collection in the field &lt;field&gt; and use it as result|select flatten( addresses ) from Account|1.0rc1|
 |first(&lt;field&gt;)|Retrieves only the first item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value|select first( addresses ) from Account|1.2.0|
