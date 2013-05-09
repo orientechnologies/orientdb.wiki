@@ -1,13 +1,11 @@
 # SQL command: CREATE CLUSTER
 
-# Create Cluster
-
 The **SQL Create Cluster** command creates a new cluster.
 
 ## Syntax
 
-```xml
-    CREATE CLUSTER <name> <type> [DATASEGMENT <data-segment>|default] [LOCATION <path>|default] [POSITION <position>|append]
+```sql
+CREATE CLUSTER <name> <type> [DATASEGMENT <data-segment>|default] [LOCATION <path>|default] [POSITION <position>|append]
 ```
 
 Where:
