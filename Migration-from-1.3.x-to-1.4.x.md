@@ -109,17 +109,17 @@ $ ./console.sh
 OrientDB console v.1.3.0 - www.orientechnologies.com
 Type 'help' to display all the commands supported.
 
-orientdb> create database local:../database/newmydb admin admin local
+orientdb> create database local:../databases/newmydb admin admin local
 
-Creating database [local:../database/newmydb] using the storage type [local]...
+Creating database [local:../databases/newmydb] using the storage type [local]...
 Database created successfully.
 
-Current database is: local:../database/newmydb
+Current database is: local:../databases/newmydb
 
 orientdb> import database /temp/export.json.gz
 Importing database database /temp/export.json.gz...
 
-Started import of database 'local:../database/newmydb' from /temp/export.json.gz...
+Started import of database 'local:../databases/newmydb' from /temp/export.json.gz...
 Importing database info...OK
 Importing clusters...
 - Creating cluster 'internal'...OK, assigned id=0
