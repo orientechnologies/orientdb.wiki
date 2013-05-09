@@ -590,9 +590,9 @@ HTTP GET request: `http://localhost:2480/document/demo/9:0/*:-1`
 
 ### POST - Document ###
 
-Create a new document. Returns the [[RecordID|Concepts#wiki-recordID]] assigned.
+Create a new document. Returns the document with the new @rid assigned. Before 1.4.x the return was the @rid content only.
 
-Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
+Syntax: `http://<server>:[<port>]/document/<database>`
 
 ### Example ###
 
@@ -612,7 +612,21 @@ HTTP POST request: `http://localhost:2480/document/demo`
       "online": true
     }
 ```
-HTTP response: `9:11`
+HTTP response, as the document created with the assigned [[RecordID|Concepts#wiki-recordID]] as @rid:
+```
+{
+  "@rid": "#11:4456", 
+  "@class": "Profile", 
+  "nick": "GGaribaldi", 
+  "followings": [], 
+  "followers": [], 
+  "name": "Giuseppe", 
+  "surname": "Garibaldi", 
+  "location": "11:0", 
+  "invitedBy": null, 
+  "sex": "male", 
+  "online": true
+}
 
 ### PUT - Document ###
 
