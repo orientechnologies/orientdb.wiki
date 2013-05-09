@@ -34,7 +34,7 @@ Mandatory properties aside, each vertex or edge can also hold a set of custom pr
 | Tables           | Vertices and Edges set | Vertices and Edges set + sub-types sets  |
 | Rows             | Vertices               | Vertices                                 |         
 | Columns          | Key/value pairs        | Key/value pairs                          |
-| Joins            | Edges                  | Edges and Links                          |
+| Joins            | Edges                  | Edges                                    |
 
 
 [Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
