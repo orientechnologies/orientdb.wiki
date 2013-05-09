@@ -1,4 +1,4 @@
-[Previous (Clusters)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters) - [Next (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)
+[Previous (RecordID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID) - [Next (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)
 
 Most of NoSQL products have custom query language. OrientDB, instead of inventing "Yet Another Query Language", started from plain SQL and extended it to support more complex concepts like Trees and Graphs. Why SQL? Because every single developer in the world already knows SQL. Furthermore SQL is much more readable and concise than Map Reduce scripts.
 
@@ -41,4 +41,4 @@ Thanks to the SKIP keyword you can easily manage pagination. SKIP really skips r
 
 Now we've the basic skill to execute queries let's go to see how to manage relationships.
 
-[Previous (Clusters)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters) - [Next (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)
+[Previous (RecordID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID) - [Next (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)
