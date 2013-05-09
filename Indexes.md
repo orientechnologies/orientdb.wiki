@@ -196,20 +196,20 @@ delete from index:dictionary
 
 You can do the same operations with composite indexes. 
 
-Composite key is a collection of values by its nature, so syntactically  it is defined as collection.
-For example, if we have class book, and index by its three fields: *author*, *title* and *publication year*. So, we can use following query for lookup book:
+A composite key is a collection of values by its nature, so syntactically it is defined as a collection.
+For example, if we have class book, indexed by its three fields: *author*, *title* and *publication year*, we can use following query to look up a book:
 ```sql
 select from index:books where key = ["Donald Knuth", "The Art of Computer Programming", 1968]
 ```
-Or for lookup book with range of *publication year*:
+Or to look up a book within a *publication year* range:
 ```sql
 select from index:books where key between ["Donald Knuth", "The Art of Computer Programming", 1960] and ["Donald Knuth", "The Art of Computer Programming", 2000]
 ```
 ## Partial match search
 
-This is mechanism that allows searching index record by several first fields of its composite key. In this case rest fields with undefined value can have any value in result.
+This is a mechanism that allows searching index record by several first fields of its composite key. In this case the remaining fields with undefined value can match any value in result.
 
-For example, if we don't when book has been published, we can throw away *publication year* field from query. So, result of following query will be all books with this *author* and *title* and any *publication year*
+For example, if we don't care when books have been published, we can throw away the *publication year* field from the query. So, the result of the following query will be all books with this *author* and *title* and any *publication year*
 ```sql
 select from index:books where key = ["Author", "The Art of Computer Programming"]
 ```
