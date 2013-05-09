@@ -11,6 +11,9 @@
 - Follow OrientDB at the next [[Events]]!
 - Meet the [[Team]] behind OrientDB and [Contribute](Contribute-to-OrientDB) to the project.
 
+## Migrations
+- [from 1.3.0 to 1.4.*]
+
 ## Reference documentation
 
 ### General
