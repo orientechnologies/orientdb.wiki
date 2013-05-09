@@ -54,9 +54,9 @@ But what about having millions or billions of records? These hops would be much 
 OrientDB don't use JOINs but rather uses the LINKs. A LINK is a relationship managed by storing the target [[RID|Tutorial:-Record-ID]] into the source record. It's like storing a pointer between 2 objects in memory. When you've Invoice -> Customer, then you've a pointer to Customer inside Invoice as attribute. It's exactly the same. In this way it's like your database was in memory, a memory of several exabytes.
 
 What about 1-N relationships? Well, it's handled as a collection of [[RIDs|Tutorial:-Record-ID]], like you would manage with objects in memory. OrientDB supports different kinds of relationships:
-- LINK, to point to one record only
-- LINKSET, to point to several records. Like Java Sets the same RID cannot be contained more than once. Furthermore pointers have no order
-- LINKLIST, to point to several records. Like Java List are ordered and can contain duplicates
-- LINKMAP, to point to several records with a key stored in the source record. The Map values are the RIDs. Works like the Java Map&lt;?,Record&gt;.
+- *LINK*, to point to one record only
+- *LINKSET*, to point to several records. Like Java Sets the same RID cannot be contained more than once. Furthermore pointers have no order
+- *LINKLIST*, to point to several records. Like Java List are ordered and can contain duplicates
+- *LINKMAP*, to point to several records with a key stored in the source record. The Map values are the RIDs. Works like the Java Map&lt;?,Record&gt;.
 
 [Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select) - Coming soon
