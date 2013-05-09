@@ -12,10 +12,10 @@ alter database custom useClassForVertexLabel=false
 alter database custom useVertexFieldsForEdgeLabels=false
 ```
 
-## Export and Re-Import the database
+## Export and re-import the database
 Use GREMLIN and GraphML format.
 
-If you're exporting the database using the version 1.4.x you've to set few configurations at database level. See above [[#Working with database created with 1.3.x]].
+If you're exporting the database using the version 1.4.x you've to set few configurations at database level. See above [[#working-with-database-created-with-13x]].
 
 ### Export the database
 ```
