@@ -4,7 +4,7 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 
 ### Basics ###
 
-- [[Introduction to the NoSQL world](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world]]
+- [[Introduction to the NoSQL world|Tutorial:-Introduction-to-the-NoSQL-world]]
 - [[Document and graph model|Tutorial:-Document-and-graph-model]]
 - [[Installation|Tutorial:-Installation]]
 - [[Run the server|Tutorial:-Run-the-server]]
