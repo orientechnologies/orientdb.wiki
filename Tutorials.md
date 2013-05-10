@@ -15,6 +15,7 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 - [[SQL select|Tutorial:-SQL-select]]
 - [[Relationships|Tutorial:-Relationships]]
 - [[Working with graphs|Tutorial:-Working-with-graphs]]
+- [[Setup a distributed database|Tutorial:-Setup-a-distributed-database]]
 
 ### Java tutorial ###
 
