@@ -17,20 +17,20 @@ Start a distributed server by launching the **dserver.sh** (or dserver.bat) inst
 
 Note the configuration file isn't orientdb-server-config.xml but the distributed version of it: **orientdb-dserver-config.xml**. This file contains the *OHazelcastPlugin* plugin with the default configuration:
 
-		<!-- CLUSTER PLUGIN, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
-		<handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
-			<parameters>
-				<!-- <parameter name="alias" value="europe1" /> -->
-				<parameter name="enabled" value="true" />
-				<parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
-				<parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
-				<parameter name="alignment.startup" value="true" />
-				<parameter name="alignment.timer" value="120000" />
-				<parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
-			</parameters>
-		</handler>
+    <!-- CLUSTER PLUGIN, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
+    <handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
+    <parameters>
+        <!-- <parameter name="alias" value="europe1" /> -->
+        <parameter name="enabled" value="true" />
+        <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
+        <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
+        <parameter name="alignment.startup" value="true" />
+        <parameter name="alignment.timer" value="120000" />
+        <parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
+      </parameters>
+    </handler>
 
-
+The rest of the server startup log is below:
 
     2013-05-11 00:34:50:211 INFO Configuring Hazelcast from 'config/hazelcast.xml'. [FileSystemXmlConfig]
     2013-05-11 00:34:50:390 INFO [10.37.129.2]:2434 [orientdb] Hazelcast Community Edition 2.1.2 (20120530) starting at Address[10.37.129.2]:2434 [system]
