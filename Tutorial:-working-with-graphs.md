@@ -67,4 +67,23 @@ If you know the [[RID|Concepts#recordid]] of vertices you can connect them with 
     orientdb> create edge Eat from #11:1 to #12:0
     orientdb> create edge Eat from #11:2 to #12:1
 
+Now our small graph has been created let's play with queries. To cross edges we can use special graph functions like:
+- out(), to retrieve the adjacent outgoing vertices
+- in(), to retrieve the adjacent incoming vertices
+- both(), to retrieve the adjacent incoming and outgoing vertices
+
+To know all the people that eat in Dante restaurant we can get Dante's record and then cross back traversing the incoming edges to discover the Person records connected:
+
+    orientdb> select expand( in() ) from Restaurant where name = 'Dante'
+
+The **expand()** special function transforms the collection of vertices in the resultset by expanding it:
+
+    +-------+-------------+-------------+---------+---------+
+    | @RID  | @Class      | Name        | out_    | in_     |
+    +-------+-------------+-------------+---------+---------+
+    | #11:0 | Person      | Luca        | #12:0   |         |
+    | #11:1 | Person      | Jay         | #12:0   |         |
+    +-------+-------------+-------------+---------+---------+
+
+
 [Previous (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)     -      [[Next (Coming Soon)]]
