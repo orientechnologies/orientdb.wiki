@@ -1,4 +1,5 @@
-[Previous (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)     -      [[Next (Coming Soon)]]
+[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Setup a distributed database)|Tutorial:-Setup-a-distributed-database]]
+
 
 We already met the [[Graph Model|Tutorial:-Document-and-graph-model#graph-model]] few pages ago. Now we've all the basic knowledge with work with OrientDB like a GraphDB!
 
@@ -125,4 +126,4 @@ Now let's make things more complicates. Get all the restaurants where go Luca's 
 
 Cool, isn't?
 
-[Previous (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)     -      [[Next (Coming Soon)]]
+[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Setup a distributed database)|Tutorial:-Setup-a-distributed-database]]
