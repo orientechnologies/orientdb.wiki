@@ -7,31 +7,6 @@ Start a distributed server by launching the **dserver.sh** (or dserver.bat) inst
     > cd bin
     > ./dserver.sh
     
-               .
-              .`        `
-              ,      `:.
-             `,`    ,:`
-             .,.   :,,
-             .,,  ,,,
-        .    .,.:::::  ````
-        ,`   .::,,,,::.,,,,,,`;;                      .:
-        `,.  ::,,,,,,,:.,,.`  `                       .:
-         ,,:,:,,,,,,,,::.   `        `         ``     .:
-          ,,:.,,,,,,,,,: `::, ,,   ::,::`   : :,::`  ::::
-           ,:,,,,,,,,,,::,:   ,,  :.    :   ::    :   .:
-            :,,,,,,,,,,:,::   ,,  :      :  :     :   .:
-      `     :,,,,,,,,,,:,::,  ,, .::::::::  :     :   .:
-      `,...,,:,,,,,,,,,: .:,. ,, ,,         :     :   .:
-        .,,,,::,,,,,,,:  `: , ,,  :     `   :     :   .:
-          ...,::,,,,::.. `:  .,,  :,    :   :     :   .:
-               ,::::,,,. `:   ,,   :::::    :     :   .:
-               ,,:` `,,.
-              ,,,    .,`
-             ,,.     `,                      S E R V E R
-           ``        `.
-                     ``
-                     `
-
     2013-05-11 00:34:49:381 INFO Loading configuration from: config/orientdb-dserver-config.xml...
     2013-05-11 00:34:49:554 INFO Profiler is recording metrics with configuration: 0,0,0 [OJVMProfiler]
     2013-05-11 00:34:49:555 INFO OrientDB Server v1.4.0-SNAPSHOT (build 142) is starting up... [OServer]
@@ -39,6 +14,24 @@ Start a distributed server by launching the **dserver.sh** (or dserver.bat) inst
     2013-05-11 00:34:50:181 INFO Listening binary connections on 0.0.0.0:2424 [OServerNetworkListener]
     2013-05-11 00:34:50:182 INFO Listening http connections on 0.0.0.0:2480 [OServerNetworkListener]
     2013-05-11 00:34:50:187 INFO Installing GREMLIN language v.2.4.0-SNAPSHOT [OGraphServerHandler]
+
+Note the configuration file isn't orientdb-server-config.xml but the distributed version of it: **orientdb-dserver-config.xml**. This file contains the *OHazelcastPlugin* plugin with the default configuration:
+
+		<!-- CLUSTER PLUGIN, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
+		<handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
+			<parameters>
+				<!-- <parameter name="alias" value="europe1" /> -->
+				<parameter name="enabled" value="true" />
+				<parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
+				<parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
+				<parameter name="alignment.startup" value="true" />
+				<parameter name="alignment.timer" value="120000" />
+				<parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
+			</parameters>
+		</handler>
+
+
+
     2013-05-11 00:34:50:211 INFO Configuring Hazelcast from 'config/hazelcast.xml'. [FileSystemXmlConfig]
     2013-05-11 00:34:50:390 INFO [10.37.129.2]:2434 [orientdb] Hazelcast Community Edition 2.1.2 (20120530) starting at Address[10.37.129.2]:2434 [system]
     2013-05-11 00:34:50:390 INFO [10.37.129.2]:2434 [orientdb] Copyright (C) 2008-2012 Hazelcast.com [system]
