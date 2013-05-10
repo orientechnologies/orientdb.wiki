@@ -4,16 +4,17 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 
 ### Basics ###
 
-- [Introduction to the NoSQL world](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world)
-- [Document and graph model](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model) 
-- [Installation](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
-- [Run the server](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server)
-- [Run the console](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)
-- [Classes](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
-- [Clusters](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters)
-- [Record ID](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID)
-- [SQL select](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select)
-- [Relationships](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)
+- [[Introduction to the NoSQL world](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world]]
+- [[Document and graph model|Tutorial:-Document-and-graph-model]]
+- [[Installation|Tutorial:-Installation]]
+- [[Run the server|Tutorial:-Run-the-server]]
+- [[Run the console|Tutorial:-Run-the-console]]
+- [[Classes|Tutorial:-Classes]]
+- [[Clusters|Tutorial:-Clusters]]
+- [[Record ID|Tutorial:-Record-ID]]
+- [[SQL select|Tutorial:-SQL-select]]
+- [[Relationships|Tutorial:-Relationships]]
+- [[Working with graphs|Tutorial:-Working-with-graphs]]
 
 ### Java tutorial ###
 
