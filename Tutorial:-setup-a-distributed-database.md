@@ -15,20 +15,7 @@ Start a distributed server by launching the **dserver.sh** (or dserver.bat) inst
     2013-05-11 00:34:50:182 INFO Listening http connections on 0.0.0.0:2480 [OServerNetworkListener]
     2013-05-11 00:34:50:187 INFO Installing GREMLIN language v.2.4.0-SNAPSHOT [OGraphServerHandler]
 
-Note the configuration file isn't orientdb-server-config.xml but the distributed version of it: **orientdb-dserver-config.xml**. This file contains the *OHazelcastPlugin* plugin with the default configuration:
-
-    <!-- CLUSTER PLUGIN, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
-    <handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
-    <parameters>
-        <!-- <parameter name="alias" value="europe1" /> -->
-        <parameter name="enabled" value="true" />
-        <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
-        <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
-        <parameter name="alignment.startup" value="true" />
-        <parameter name="alignment.timer" value="120000" />
-        <parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
-      </parameters>
-    </handler>
+Note the configuration file isn't orientdb-server-config.xml but the distributed version of it: **orientdb-dserver-config.xml**. For more information look at [[Distributed Configuration|Distributed-Configuration]].
 
 The rest of the server startup log is below:
 
