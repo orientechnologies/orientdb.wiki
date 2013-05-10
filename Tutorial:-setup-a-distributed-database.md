@@ -1,1 +1,4 @@
-[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Setup a distributed database)|Tutorial:-Setup-a-distributed-database]]
+[[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Coming soon)|Tutorial:-Booo]]
+
+
+[[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Coming soon)|Tutorial:-Booo]]
