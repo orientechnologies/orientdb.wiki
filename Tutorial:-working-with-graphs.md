@@ -72,11 +72,19 @@ Now our small graph has been created let's play with queries. To cross edges we 
 - in(), to retrieve the adjacent incoming vertices
 - both(), to retrieve the adjacent incoming and outgoing vertices
 
-To know all the people that eat in Dante restaurant we can get Dante's record and then cross back traversing the incoming edges to discover the Person records connected:
+To know all the people that eat in Dante restaurant (RID = #12:0) we can get Dante's record and then cross back traversing the incoming edges to discover the Person records connected:
+
+    orientdb> select in() from Restaurant where name = 'Dante'
+
+    +-------+----------------+
+    | @RID  | in             |
+    +-------+----------------+
+    | #-2:1 | [#11:0, #11:1] |
+    +-------+----------------+
+
+Those are the RID of the Person instances connected. In these cases the **expand()** special function becomes very useful to  transforms the collection of vertices in the resultset by expanding it:
 
     orientdb> select expand( in() ) from Restaurant where name = 'Dante'
-
-The **expand()** special function transforms the collection of vertices in the resultset by expanding it:
 
     +-------+-------------+-------------+---------+---------+
     | @RID  | @Class      | Name        | out_    | in_     |
@@ -85,5 +93,6 @@ The **expand()** special function transforms the collection of vertices in the r
     | #11:1 | Person      | Jay         | #12:0   |         |
     +-------+-------------+-------------+---------+---------+
 
+Much better!
 
 [Previous (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)     -      [[Next (Coming Soon)]]
