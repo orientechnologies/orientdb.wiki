@@ -87,12 +87,42 @@ Those are the RID of the Person instances connected. In these cases the **expand
     orientdb> select expand( in() ) from Restaurant where name = 'Dante'
 
     +-------+-------------+-------------+---------+---------+
-    | @RID  | @Class      | Name        | out_    | in_     |
+    | @RID  | @CLASS      | Name        | out_    | in_     |
     +-------+-------------+-------------+---------+---------+
     | #11:0 | Person      | Luca        | #12:0   |         |
     | #11:1 | Person      | Jay         | #12:0   |         |
     +-------+-------------+-------------+---------+---------+
 
-Much better!
+Much better! Now let's create the new relationship "Friend" to connect people:
+
+    orientdb> create class Friend extends E
+
+And connect "Luca" with "Bill":
+
+    orientdb> create edge Friend from #11:0 to #11:2
+
+"Friend" relationship is one of these edge types where the orientation is not important: if "Luca" is friend of "Bill" is usually true the opposite, so the orientation looses importance. So to discover the Luca's friends we should use the **both()** function:
+
+    orientdb> select expand( both('Friend') ) from Person where name = 'Luca'
+
+    +-------+-------------+-------------+---------+---------+
+    | @RID  | @CLASS      | Name        | out_    | in_     |
+    +-------+-------------+-------------+---------+---------+
+    | #11:2 | Person      | Bill        | #12:1   | #11:0   |
+    +-------+-------------+-------------+---------+---------+
+
+In this case I've passed the Edge's class "Friend" as argument of the **both()** function to cross only the relationships of kind "Friend" (so skip the "Eat" this time). Note also in the result set the relationship with "Luca" (RID = #11:0) is in the "in_" field.
+
+Now let's make things more complicates. Get all the restaurants where go Luca's friends.
+
+    orientdb> select expand( both('Friend').out('Eat') ) from Person where name = 'Luca'
+
+    +-------+-------------+-------------+-------------+---------+---------+
+    | @RID  | @CLASS      | Name        | Type        | out_    | in_     |
+    +-------+-------------+-------------+-------------+---------+---------+
+    | #12:1 | Restaurant  | Charlie     | French      |         | #11:2   |
+    +-------+-------------+-------------+-------------+---------+---------+
+
+Cool, isn't?
 
 [Previous (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)     -      [[Next (Coming Soon)]]
