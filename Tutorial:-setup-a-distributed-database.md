@@ -52,6 +52,34 @@ Once the other node is online both nodes see each other and dump a message like 
 
 In this case 2 server nodes were started on the same machine (ip=10.37.129.2) but with 2 different ports (2434 and 2435 where the current is "this").
 
+Let's create a new vertex by connecting with the console against node1:
+
+    orientdb> create vertex V set node = 1
+    Created vertex 'V#9:815{node:1} v1' in 0,013000 sec(s).
+
+Now connect to the node2 and execute this command:
+
+    orientdb> select from v where node = 1
+    ----+------+----
+    #   |@RID  |node
+    ----+------+----
+    0   |#9:815|1
+    ----+------+----
+    1 item(s) found. Query executed in 0.19 sec(s).
+
+The vertex has been correctly replicated on node2. Well. Now kill the node1 process. You will see these messages in the console of node2:
+
+    2013-05-11 00:57:28:357 INFO [10.37.129.2]:2435 [orientdb] Removing Address Address[10.37.129.2]:2434 [ClusterManager]
+    2013-05-11 00:57:28:359 INFO [10.37.129.2]:2435 [orientdb] Starting to send partition replica diffs...true [PartitionManager]
+    2013-05-11 00:57:28:360 INFO [10.37.129.2]:2435 [orientdb] Total 0 partition replica diffs have been processed. [PartitionManager]
+    2013-05-11 00:57:28:361 INFO [10.37.129.2]:2435 [orientdb] 
+    Members [1] {
+	Member [10.37.129.2]:2435 this
+    }
+    2013-05-11 00:57:28:362 WARN DISTRIBUTED -> disconnected cluster node 10.37.129.2:2434 [OHazelcastPlugin]
+    2013-05-11 00:57:28:363 INFO Sent updated cluster configuration to the remote client 127.0.0.1:58556 [OClientConnectionManager]
+    2013-05-11 00:57:30:022 INFO [10.37.129.2]:2435 [orientdb] Remaining migration tasks in queue => Immediate-Tasks: 1, Scheduled-Tasks: 0 [PartitionManager]
+    2013-05-11 00:57:31:378 INFO [10.37.129.2]:2435 [orientdb] Re-partitioning cluster data... Immediate-Tasks: 0, Scheduled-Tasks: 0 [PartitionManager]
 
 
 [[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Coming soon)|Tutorial:-Booo]]
