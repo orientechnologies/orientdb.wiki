@@ -1,8 +1,8 @@
 [[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Coming soon)|Tutorial:-Booo]]
 
-OrientDB can run in a [[Distributed Architecture|Distributed-Architecture]] by sharing a database across multiple server instances.
+OrientDB can run in a [[Distributed Architecture|Distributed-Architecture]] by sharing a database across multiple server instances. Before to start working in distributed mode you've to copy the database to all the servers before to start the server instances. Copy & Paste the database directory under "databases" folder is enough.
 
-Start a distributed server by launching the **dserver.sh** (or dserver.bat) instead of server.sh:
+Once all the servers have the same database let's start the first one by launching the **dserver.sh** (or dserver.bat) script instead of the classic server.sh:
 
     > cd bin
     > ./dserver.sh
@@ -40,6 +40,18 @@ The rest of the server startup log is below:
     2013-05-11 00:34:53:053 WARN DISTRIBUTED <> updated node status to 'online' for 10.37.129.2:2434 [OHazelcastPlugin]
     2013-05-11 00:34:53:063 INFO Mail plugin installed and active. Loaded 1 profile(s): [default] [OMailPlugin]
     2013-05-11 00:34:53:063 INFO OrientDB Server v1.4.0-SNAPSHOT is active. [OServer]
+
+Now do the same in the other server instance. If you run multiple server instances in the same host (makes sense only for testing purpose) remember to change the port in hazelcast.xml file.
+
+Once the other node is online both nodes see each other and dump a message like this:
+
+    Members [2] {
+      Member [10.37.129.2]:2434
+      Member [10.37.129.2]:2435 this
+    }
+
+In this case 2 server nodes were started on the same machine (ip=10.37.129.2) but with 2 different ports (2434 and 2435 where the current is "this").
+
 
 
 [[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Coming soon)|Tutorial:-Booo]]
