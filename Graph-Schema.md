@@ -6,7 +6,7 @@ Although OrientDB can work in schema-less mode, sometimes you need to enforce yo
 
 NOTE: _Changes to the schema are not transactional, so execute them outside a transaction._
 
-# Class
+## Class
 A Class, or type, is a concept taken from the Object Oriented paradigm. In OrientDB defines a type of record. It's the closest concept to a Relational DBMS Table. Class can be schema-less, schema-full or mixed. A class can inherit from another shaping a tree of classes. [[#Inheritance]] means that the sub-class extends the parent one inheriting all the attributes as they was own. 
 
 A class must have at least one cluster defined (as its default cluster), but can support multiple ones. In this case By default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters. When you create a new class by default a new physical cluster is created with the same name of the class in lower-case.
@@ -15,7 +15,7 @@ The Graph structure is based on two classes: "V" for Vertices and "E" for Edges.
 
 You can build a graph using V and E instances but it's strongly suggested to use custom types for vertices and edges.
 
-## Working with custom vertex and edge types
+### Working with custom vertex and edge types
 
 To create a custom Vertex class (or type) use the ``createVertexType(<name>)``:
 
@@ -40,25 +40,24 @@ In the same way create Edge custom type by using the similar method ``createEdge
     // CREATE THE EDGE
     Edge e = account.addEdge("Lives", address);
 
-## Get a persistent class
+### Get custom types
 
 To retrieve such custom classes use the methods ``graph.getVertexType(<name>)`` and ``graph.getEdgeType(<name>)``. Example:
 
     OClass accountVertex = graph.getVertexType("Account");
     OClass livesEdge = graph.getEdgeType("Lives");
 
-## Drop a persistent class
+### Drop persistent types
 
 To drop a persistent class use the ``dropVertexType(<name>)`` and  ``dropVertexType(<name>)``  methods.
 
     graph.dropVertexType("Address");
     graph.dropEdgeType("Lives");
 
-## Constraints
-# Property
+## Property
 Properties are the fields of the class. In this guide Property is synonym of Field.
 
-## Create the Class property
+### Create a property
 Once the class has been created, you can define fields (properties). Below an example:
 
     OClass accountVertex = graph.getVertexType("Account");
@@ -67,7 +66,7 @@ Once the class has been created, you can define fields (properties). Below an ex
 
 Please note that each field must belong to one of [Types supported types].
 
-## Drop the Class property
+### Drop the Class property
 To drop a persistent class property use the ``OClass.dropProperty(String)`` method.
 
     accountVertex.dropProperty("name");
@@ -77,7 +76,7 @@ The dropped property will not be removed from records unless you explicitly dele
     accountVertex.dropProperty("name");
     database.command(new OCommandSQL("UPDATE Account REMOVE name")).execute();
 
-# Constraints
+### Constraints
 OrientDB supports a number of constrains for each field:
 - **Minimum value**, accepts a string because works also for date ranges ``setMin()``
 - **Maximum value**, accepts a string because works also for date ranges ``setMax()``
@@ -98,7 +97,7 @@ Example:
     profile.createProperty("lastAccessOn", OType.DATE).setMin("2010-01-01 00:00:00");
 
 
-### Indexes as constrains
+#### Indexes as constrains
 To let to a property value to be UNIQUE use the UNIQUE index as constraint:
 
     profile.createIndex("EmployeeId", OClass.INDEX_TYPE.UNIQUE, "id");
