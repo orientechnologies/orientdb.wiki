@@ -77,7 +77,8 @@ The dropped property will not be removed from records unless you explicitly dele
 OrientDB supports two types of relationships: *referenced* and *embedded*.
 
 ### Referenced relationships
-OrientDB uses a direct *link* to the referenced record(s) without the need of costly JOINs of the Relational world. Example:
+OrientDB uses a direct **link** to the referenced record(s) without the need of costly JOINs of the Relational world. Example:
+
                       customer
       Record A     ------------->    Record B
     CLASS=Invoice                 CLASS=Customer
@@ -98,7 +99,9 @@ OrientDB uses a direct *link* to the referenced record(s) without the need of co
     invoice.createProperty("customer", OType.LINK, customer);
 
 In this case records of class "Invoice" will link to a record of class "Customer" using the field "customer".
+
 #### 1-N and N-M referenced relationships
+
 1-N and N-M referenced relationships are expressed using the collection of links such as:
 - **LINKLIST** as an ordered list of links
 - **LINKSET** as an unordered set of links. It doesn't accept duplicates
@@ -169,6 +172,7 @@ OrientDB supports a number of constrains for each field:
 - **Not Null**, can't be NULL {{{setNotNull()}}}
 - **Unique**, doesn't allow duplicates and speedup searches.
 - **Regexp**, it must satisfy the [http://en.wikipedia.org/wiki/Regular_expression Regular expression].
+
 
     profile.createProperty("nick", OType.STRING).setMin("3").setMax("30").setMandatory(true).setNotNull(true);
     profile.createIndex("nickIdx", OClass.INDEX_TYPE.UNIQUE, "nick"); // Creates unique constraint
