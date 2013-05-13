@@ -1,5 +1,3 @@
-# Introduction
-
 Although OrientDB can work in schema-less mode, sometimes you need to enforce your data model using a schema. OrientDB supports schema-full or schema-hybrid solutions where the second one means to set such constraints only for certain fields and leave the user to add custom fields to the records. This mode is at class level, so you can have the "Employee" class as schema-full and "EmployeeInformation" class as schema-less.
 
 - **Schema-Full**: enable the strict-mode at class level and set all the fields as mandatory
@@ -28,6 +26,13 @@ Each class contains one or more properties. This mode is similar to the classic 
 Example of creation of Account class. By default a new [Concepts#Physical_Cluster Physical Cluster] will be created to keep the class instances:
 
     OClass account = database.getMetadata().getSchema().createClass("Account");
+
+To create a new Vertex or Edge type you've to extend respectively the "V" and "E" classes. Example:
+
+    OClass person = database.getMetadata().getSchema().createClass("Account", 
+           database.getMetadata().getSchema().getClass("V"));
+
+Look at [[Graph Schema]] for more information.
 
 ## Get a persistent class
 
