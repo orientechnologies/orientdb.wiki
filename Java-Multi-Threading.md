@@ -33,6 +33,14 @@ Example of using two database in the same thread:
     database2.save(rec2); // force saving in database2 no matter where the record came from
 ```
 
+# Get current database
+
+To get the current database from the [ThreadLocal](http://download.oracle.com/javase/6/docs/api/java/lang/ThreadLocal.html) use:
+
+```java
+    ODatabaseDocument database = (ODatabaseDocument) ODatabaseRecordThreadLocal.INSTANCE.get();
+```
+
 # Manual control
 
 Beware when you reuse database instances from different threads or then a thread handle multiple databases. In this case you can override the current database by calling this manually:
