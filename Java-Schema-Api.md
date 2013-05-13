@@ -73,9 +73,10 @@ The dropped property will not be removed from records unless you explicitly dele
     database.getMetadata().getSchema().getClass("Account").dropProperty("name");
     database.command(new OCommandSQL("UPDATE Account REMOVE name")).execute();
 
-== Define relationships ==
+## Define relationships
 OrientDB supports two types of relationships: *referenced* and *embedded*.
-=== Referenced relationships ===
+
+### Referenced relationships
 OrientDB uses a direct *link* to the referenced record(s) without the need of costly JOINs of the Relational world. Example:
                       customer
       Record A     ------------->    Record B
