@@ -42,7 +42,7 @@ Environment
 
 |Parameter|Def.32bit|Def.64bit|Def.Server 32bit|Def.Server 64bit|Allowed input|Description|Since|
 |---------|-------------|-------------|--------------------|--------------------|-------------|-----------|------|
-|<code>environment.dumpCfgAtStartup</code>|true|true|true|true|true or false|Dumps the configuration at application startup|
+|<code>environment.dumpCfgAtStartup</code>|true|false|true|false|true or false|Dumps the configuration at application startup|
 |<code>environment.concurrent</code>|true|true|true|true|true or false|Specifies if running in multi-thread environment. Setting this to false turns off the internal lock management|
 
 Memory
