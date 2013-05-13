@@ -48,7 +48,7 @@ The records of the removed class will be not deleted unless you explicitly delet
     database.getMetadata().getSchema().dropClass("Account");
 
 ## Constraints
-To work in schema-full mode set the strict mode at class level by calling the {{{setStrictMode(true)}}} method. In this case record of that class can't have not-defined properties.
+To work in schema-full mode set the strict mode at class level by calling the ``setStrictMode(true)`` method. In this case record of that class can't have not-defined properties.
 
 # Property
 Properties are the fields of the class. In this guide Property is synonym of Field.
@@ -63,7 +63,7 @@ Once the class has been created, you can define fields (properties). Below an ex
 Please note that each field must belong to one of [Types supported types].
 
 ## Drop the Class property
-To drop a persistent class property use the {{{OClass.dropProperty(String)}}} method.
+To drop a persistent class property use the ``OClass.dropProperty(String)`` method.
 
     database.getMetadata().getSchema().getClass("Account").dropProperty("name");
 
@@ -165,14 +165,15 @@ Example of a 1-N relationship between the class Order and OrderItem:
 
 # Constraints
 OrientDB supports a number of constrains for each field:
-- **Minimum value**, accepts a string because works also for date ranges {{{setMin()}}}
-- **Maximum value**, accepts a string because works also for date ranges {{{setMax()}}}
-- **Mandatory**, it must be specified {{{setMandatory()}}}
-- **Readonly**, it may not be updated after record is created {{{setReadonly()}}}
-- **Not Null**, can't be NULL {{{setNotNull()}}}
+- **Minimum value**, accepts a string because works also for date ranges ``setMin()``
+- **Maximum value**, accepts a string because works also for date ranges ``setMax()``
+- **Mandatory**, it must be specified ``setMandatory()``
+- **Readonly**, it may not be updated after record is created ``setReadonly()``
+- **Not Null**, can't be NULL ``setNotNull()``
 - **Unique**, doesn't allow duplicates and speedup searches.
-- **Regexp**, it must satisfy the [http://en.wikipedia.org/wiki/Regular_expression Regular expression].
+- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression).
 
+Example:
 
     profile.createProperty("nick", OType.STRING).setMin("3").setMax("30").setMandatory(true).setNotNull(true);
     profile.createIndex("nickIdx", OClass.INDEX_TYPE.UNIQUE, "nick"); // Creates unique constraint
