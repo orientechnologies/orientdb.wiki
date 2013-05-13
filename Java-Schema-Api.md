@@ -22,17 +22,18 @@ Each class has its clusters that can be logical (by default) or physical. A clas
 When you create a new class by default a new physical cluster is created with the same name of the class in lower-case.
 
 ## Create a persistent class
+
 Each class contains one or more properties. This mode is similar to the classic Relational DBMS approach where you define tables before storing records.
 
 Example of creation of Account class. By default a new [Concepts#Physical_Cluster Physical Cluster] will be created to keep the class instances:
 
     OClass account = database.getMetadata().getSchema().createClass("Account");
 
-== Get a persistent class ==
+## Get a persistent class
+
 To retrieve a persistent class use the getClass(String) method. If the class not exists NULL is returned.
 
     OClass account = database.getMetadata().getSchema().getClass("Account");
-
 
 ## Drop a persistent class
 
