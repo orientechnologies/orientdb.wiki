@@ -98,14 +98,28 @@ Example:
 
 
 #### Indexes as constrains
-To let to a property value to be UNIQUE use the UNIQUE index as constraint:
 
-    profile.createIndex("EmployeeId", OClass.INDEX_TYPE.UNIQUE, "id");
+To let to a property value to be UNIQUE use the UNIQUE index as constraint by passing a Paramater object with key "type":
 
-To let to a group of properties to be UNIQUE create a composite index made of multiple fields:
-Creation of composite index:
+    graph.createKeyIndex("id", Vertex.class, new Parameter("type", "UNIQUE"));
 
-    profile.createIndex("compositeIdx", OClass.INDEX_TYPE.NOTUNIQUE, "name", "surname");
+This constraint will be applied to all the Vertex and sub-types instances. To specify an index against a custom type use the additional parameter "class":
 
+    graph.createKeyIndex("name", Vertex.class, new Parameter("class", "Member"));
 
-For more information about indexes look at [Indexes Index guide].
+You can also have both UNIQUE index against custom types:
+
+    graph.createKeyIndex("id", Vertex.class, new Parameter("type", "UNIQUE"), new Parameter("class", "Member"));
+
+To get a vertex or an edge by key prefix the class name to the field. For the example above use "Member.name" in place of only "name" to use the index created against the field "name" of class "Member":
+
+    for( Vertex v : graph.getVertices("Member.name", "Jay") ) {
+      System.out.println("Found vertex: " + v );
+    }
+
+If the class name is not passed, then "V" is taken for vertices and "E" for edges:
+
+    graph.getVertices("name", "Jay");
+    graph.getEdges("age", 20);
+
+For more information about indexes look at [[Index guide|Indexes]].
