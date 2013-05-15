@@ -1,17 +1,13 @@
-# Document Database usage through Java APIs
-
-<wiki:toc max_depth="4" />
-
 # Requirements
 
 To use the Document Database interface you must include these jars in your classpath:
-```java
+```
     orient-commons-*.jar
     orientdb-core-*.jar
 ```
 
 If you're using the Document Database interface connected to a remote server (not local/embedded mode) include also:
-```java
+```
     orientdb-client-*.jar
     orientdb-enterprise-*.jar
 ```
@@ -200,7 +196,34 @@ Example of a SQL query:
     List<ODocument> result = db.query(
       new OSQLSynchQuery<ODocument>("select * from Animal where ID = 10 and name like 'G%'"));
 ```
-### = Prepared query =
+
+#### Asynchronous query
+
+OrientDB supports asynchronous queries. The result is not collected and returned like synchronous ones (see above) but a callback is called every time a record satisfy the predicates:
+
+```java
+database.command(
+  new OSQLAsynchQuery<ODocument>("select * from animal where name = 'Gipsy'",
+    new OCommandResultListener() {
+      resultCount = 0;
+      @Override
+      public boolean result(Object iRecord) {
+        resultCount++;
+        ODocument doc = (ODocument) iRecord;
+        // DO SOMETHING WITH THE DOCUMENT
+
+        return resultCount > 20 ? false : true;
+      }
+
+      @Override
+      public void end() {
+      }
+    })).execute());
+```
+
+Asynchronous queries are useful to manage big result sets because don't allocate memory to collect results.
+
+#### Prepared query 
 
 Prepared query are quite similar to the Prepared Statement of JDBC. Prepared queries are pre-parsed so on multiple execution of the same query are faster than classic SQL queries. Furthermore the pre-parsing doesn't allow SQL Injection.
 
@@ -225,11 +248,11 @@ Example of named parameters:
     
     List<ODocument> result = database.command(query).execute(params);
 ```
-### == Right usage of the graph ==
+#### Right usage of the graph
 
 OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [[Pivoting|Pivoting-With-Query]].
 
-### = SQL Commands =
+### SQL Commands
 
 To execute SQL commands use the <code>command()</code> method passing a OCommandSQL object:
 ```java
