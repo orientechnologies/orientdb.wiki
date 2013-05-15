@@ -7,7 +7,7 @@ Although OrientDB can work in schema-less mode, sometimes you need to enforce yo
 NOTE: _Changes to the schema are not transactional, so execute them outside a transaction._
 
 ## Class
-A Class, or type, is a concept taken from the Object Oriented paradigm. In OrientDB defines a type of record. It's the closest concept to a Relational DBMS Table. Class can be schema-less, schema-full or mixed. A class can inherit from another shaping a tree of classes. [[#Inheritance]] means that the sub-class extends the parent one inheriting all the attributes as they was own. 
+A Class, or type, is a concept taken from the Object Oriented paradigm. In OrientDB defines a type of record. It's the closest concept to a Relational DBMS Table. Class can be schema-less, schema-full or mixed. A class can inherit from another shaping a tree of classes. Inheritance means that the sub-class extends the parent one inheriting all the attributes as they was own. 
 
 A class must have at least one cluster defined (as its default cluster), but can support multiple ones. In this case By default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters. When you create a new class by default a new physical cluster is created with the same name of the class in lower-case.
 
@@ -22,11 +22,11 @@ To create a custom Vertex class (or type) use the ``createVertexType(<name>)``:
     OrientGraph graph = new OrientGraph("local:/temp/db");
     OClass account = graph.createVertexType("Account");
 
-To create a vertex of type "Account" use:
+To create a vertex of type "Account" pass a string with the format ``"class:<name>"`` as vertex id:
 
     Vertex v = graph.addVertex("class:Account");
 
-In the same way create Edge custom type by using the similar method ``createEdgeType(<name>)``:
+In Blueprints Edges has the concept of "label" to distinguish between edge types. In OrientDB we binds the concept of Edge label to Edge class. To create an Edge custom type use the similar method ``createEdgeType(<name>)``:
 
     OrientGraph graph = new OrientGraph("local:/temp/db");
     OClass accountVertex = graph.createVertexType("Account");
