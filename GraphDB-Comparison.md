@@ -65,7 +65,7 @@ Lower means faster. In **bold** the fastest implementation for each module.
 | Product Web Site | http://www.orientdb.org | http://www.neo4j.org | http://www.sparsity-technologies.com/dex | http://objectivity.com/INFINITEGRAPH | 
 | VertexTestSuite | **1,524.06** | 1,595.27 | 4,488.28 | ? | 
 | EdgeTestSuite | **1,252.21** | 1,253.73 | 3,865.85 | ? | 
-| GraphTestSuite | 1,664.75 | 2,400.34 | 4,680.80 | ? | 
+| GraphTestSuite | **1,664.75** | 2,400.34 | 4,680.80 | ? | 
 | QueryTestSuite | 306.58 | **188.52** | 612.73 | ? | 
 | IndexableGraphTestSuite | 4,620.61 | 11,299.02 | **1070.75** | ? | 
 | IndexTestSuite | **2,072.23** | 5,239.92 | not supported | ? | 
