@@ -61,18 +61,21 @@ Lower means faster. In **bold** the fastest implementation for each module.
 
 | Module|OrientDB | Neo4j | DEX | InfiniteGraph |
 |---------|----------|---------|---------|---------------|
-| Release | 1.0-SNAPSHOT | 1.7M03 | 4.5.1 | 2.1 | 
+| Release | 1.4 | 1.9.M05 | 4.8.0 | 2.1 | 
 | Product Web Site | http://www.orientdb.org | http://www.neo4j.org | http://www.sparsity-technologies.com/dex | http://objectivity.com/INFINITEGRAPH | 
-| VertexTestSuite | 11,628.98 | 30,535.02 | **4,686.65** | ? | 
-| EdgeTestSuite | **7,712.06** | 41,206.89 | 58,671.90 | ? | 
-| GraphTestSuite | 9,073.09 | 55,102.35 | **7,428.25** | ? | 
+| VertexTestSuite | **1,524.06** | 1,595.27 | 4,488.28 | ? | 
+| EdgeTestSuite | **1,252.21** | 1,253.73 | 3,865.85 | ? | 
+| GraphTestSuite | 1,664.75 | 2,400.34 | 4,680.80 | ? | 
+| QueryTestSuite | 306.58 | **188.52** | 612.73 | ? | 
 | IndexableGraphTestSuite | 4,620.61 | 11,299.02 | **1070.75** | ? | 
 | IndexTestSuite | **2,072.23** | 5,239.92 | not supported | ? | 
-| AutomaticIndexTestSuite | **3,252.48** | 9,402.59 | not supported | ? | 
-| TransactionGraphTestSuite | **7,659.67** | 22,787.29 | not supported | ? | 
-| GraphMLReaderTestSuite | **4,064.23** | 5,440.67 | not supported | ? | 
+| TransactionalGraphTestSuite | **1,573.93** | 3,579.50 | not supported | ? | 
+| KeyIndexableGraphTestSuite | **571.42** | 845.84 | not supported | ? | 
+| GMLReaderTestSuite | 778.08 | **682.83** | not supported | ? | 
+| GraphMLReaderTestSuite | **814.38** | 864.70 | 2,316.79 | ? | 
+| GraphSONReaderTestSuite | **424.77** | 480.81 | 1223.24 | ? |
 
-*All the tests are executed against the same HW/SW configuration: Intel i7 - 4cpu 8vcpu - 4 GB Ram - Windows 7 64bit - HD SATA 7200rpm. Similar results executed on Linux CentOS.*
+*All the tests are executed against the same HW/SW configuration: MacBook Pro (Retina) 2013 - 16 GB Ram - MacOSX 12.3.0 - SDD 7200rpm. Similar results executed on Linux CentOS.*
 
 ## Run the tests
 
