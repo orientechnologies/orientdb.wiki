@@ -1,5 +1,12 @@
 This guide is specific for the [[TinkerPop Blueprints Graph Database|Graph-Database-Tinkerpop]]. Please be sure to read the generic guide to the [[Performance-Tuning|Performance-Tuning]].
 
+## Connect to the database as "local"
+
+Local connection is much faster than remote. If you need to connect to the database from the network you can use the [["Embed the server technique"|Embedded-Server]].
+
+## Avoid putting properties on edges
+Even though supports properties on edges, this is much expensive because it creates a new record per edge. So if you need them you've to know that the database will be bigger and insertion time will be much longer.
+
 ## Massive Insertion
 
 See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]]. To access to the underlying database use:
