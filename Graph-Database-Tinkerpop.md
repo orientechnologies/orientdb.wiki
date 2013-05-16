@@ -224,16 +224,6 @@ try {
 
 OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. Look at the [[Graph Schema]] page.
 
-## Work with custom types
-
-To create custom types you need to access to the raw graph database instance:
-```java
-    // CREATE THE NEW CUSTOM TYPES: 'Customer' AS VERTEX and 'Sell' AS EDGE
-    graph.getRawGraph().createVertexType("Product");
-    graph.getRawGraph().createVertexType("Customer");
-    graph.getRawGraph().createEdgeType("Sell");
-```
-
 ## Security
 
 If you want to use the OrientDB security use the constructor that get the [[URL|Concepts#database_url]], user and password. To know more about OrientDB security visit [[Security]].
