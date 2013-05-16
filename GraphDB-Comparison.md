@@ -17,7 +17,7 @@ We want to keep it always updated with the new products and more features in the
 |  Transaction support | ![](http://www.orientdb.org/images/ok.png)  [ACID](http://en.wikipedia.org/wiki/ACID) | ![](http://www.orientdb.org/images/ok.png)  [ACID](http://en.wikipedia.org/wiki/ACID) | ![](http://www.orientdb.org/images/no.png) | ![](http://www.orientdb.org/images/ok.png)  [ACID](http://en.wikipedia.org/wiki/ACID) | 
 |  Protocols | Embedded via Java API, remote as [[Binary|Network-Binary-Protocol]] and [REST](OrientDB_REST) | Embedded via Java API and remote via REST | ? | Embedded via Java API, Remote database access via TCP | 
 |  Replication | Multi-Master | Master-Slave | No | ![](http://www.orientdb.org/images/no.png) | 
-|  Custom types | ![](http://www.orientdb.org/images/ok.png) [[Supports custom types and polymorphism|Graph-Database-Raw#polymorphism_and_custom_types]] | ![](http://www.orientdb.org/images/no.png) | ![](http://www.orientdb.org/images/no.png) | ![](http://www.orientdb.org/images/ok.png) Supports custom types and polymorphism | 
+|  Custom types | ![](http://www.orientdb.org/images/ok.png) [[Supports custom types and polymorphism|Graph-Schema]] | ![](http://www.orientdb.org/images/no.png) | ![](http://www.orientdb.org/images/no.png) | ![](http://www.orientdb.org/images/ok.png) Supports custom types and polymorphism | 
 |  Self loops | ![](http://www.orientdb.org/images/ok.png) | ![](http://www.orientdb.org/images/ok.png) | ![](http://www.orientdb.org/images/ok.png) | ![](http://www.orientdb.org/images/ok.png) | 
 
 
