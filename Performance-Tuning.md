@@ -3,7 +3,7 @@ This guide contains the general tips to optimize your application that use the O
 - [[TinkerPop Blueprints Graph Database performance tuning|Performance-Tuning-Blueprints]]
 - [[Document Database performance tuning|Performance-Tuning-Document]]
 - [[Object Database performance tuning|Performance-Tuning-Object]]
-- [[Graph Database performance tuning|Performance-Tuning-Graph]]
+- [[Native Graph Database performance tuning|Performance-Tuning-Graph]] (Deprecated)
 
 ## Configuration
 To tune OrientDB look at the [[Configuration]] settings.
