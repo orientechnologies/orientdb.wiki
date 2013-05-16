@@ -1,4 +1,5 @@
-# Starting from v 1.4.x this API has been deprecated in favor of [[Graph Database Tinkerpop]].
+
+Starting from v 1.4.x this API has been deprecated in favor of [[Graph Database Tinkerpop]].
 
 # Requirements
 
