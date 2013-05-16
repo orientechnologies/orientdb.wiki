@@ -1,22 +1,39 @@
-# Guide to improve performance of TinkerPop Blueprints Graph Database
-
-<wiki:toc max_depth="4" />
-
 This guide is specific for the [[TinkerPop Blueprints Graph Database|Graph-Database-Tinkerpop]]. Please be sure to read the generic guide to the [[Performance-Tuning|Performance-Tuning]].
 
 # Massive Insertion
 
 See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]].
 
-# Transaction mode
+below some suggestions to go faster:
 
-By default Blueprints API works with the Transaction mode setted to AUTOMATIC that means every single operation begins and commits a transaction. This could be VERY expensive and unnecessary. By setting the property **blueprints.graph.txMode** to 1 the default Transaction mode is MANUAL: every single operation will be stored immediately to the disk avoiding the more expensive Transaction context. Example:
-```java
-    java ... -Dblueprints.graph.txMode=1 ...
-```
+# Avoid transactions if you can
 
-or
+Use the OrientGraphNoTx implementation that doesn't use transaction at all. OrientGraphNoTx is not compatible with OrientBatchGraph so use it plain:
 
-```java
-    OGlobalConfiguration.BLUEPRINTS_TX_MODE.setValue(1);
-```
+OrientGraphNoTx graph = new OrientGraphNoTx("local:/tmp/mydb");
+
+# Use the schema
+
+Even if you can model your graph with only the entities (V)ertex and (E)dge it's much better to use schema for your types extending Vertex and Edge classes. In this way traversing will be faster and vertices and edges will be split on different files. For more information look at: https://github.com/nuvolabase/orientdb/wiki/Graph-Schema.
+
+Example:
+
+OClass account = graph.createVertexType("Account");
+Vertex v = graph.addVertex("class:Account");
+
+# Use indexes to lookup vertices by an ID
+
+If you've your own ID on vertices and you need to lookup them to create edges then create an index against it:
+graph.createKeyIndex("id", Vertex.class, new Parameter("class", "Account"));
+
+If the ID is unique then create an UNIQUE index that is much faster and lighter:
+
+graph.createKeyIndex("id", Vertex.class, new Parameter("type", "UNIQUE"), new Parameter("class", "Account"));
+
+To lookup vertices by ID:
+
+for( Vertex v : graph.getVertices("Account.id", "23876JS2") ) {
+  System.out.println("Found vertex: " + v );
+}
+
+For more information look at: https://github.com/tinkerpop/blueprints/wiki/OrientDB-Implementation
