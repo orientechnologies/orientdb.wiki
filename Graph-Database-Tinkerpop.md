@@ -167,6 +167,43 @@ Example:
     vertex1.removeProperty( "y" );
 ```
 
+# Blueprints extensions
+
+## Execute commands 
+OrientDB Blueprints implementation allows to execute commands using SQL, Javascript and all the other supported languages.
+
+### SQL queries
+```
+for (Vertex v : (Iterable<Vertex>) graph.command(
+            new OCommandSQL("select expand( out('bough') ) from Customer where name = 'Jay'")).execute()) {
+  System.out.println("- Bought: " + v );
+}
+```
+
+### SQL commands
+
+As log as queries you can execute any SQL command like CREATE VERTEX, UPDATE and DELETE VERTEX. In the example below it sets a new property called "local" to true to all the Customers lives in Rome:
+```
+int modified = graph.command(
+          new OCommandSQL("update Customer set local = true where out('lives').name = 'Rome'")).execute());
+```
+### Database functions
+
+To execute a database function, written in Javascript or any other supported languages. In the example below we imagine to have written the function ```updateAllTheCustomersInCity(cityName)``` that execute the same update like above. Note the 'Rome' attribute passed in execute() method:
+```
+graph.command(
+          new OCommandFunction("updateAllTheCustomersInCity")).execute('Rome'));
+```
+### Code
+
+To execute code at the server side you can select between the supported language (by default Javascript):
+```
+graph.command(
+          new OCommandScript("javascript", "for(var i=0;i<10;++i){ print('\nHello World!'); }")).execute());
+```
+
+This prints 10 times the line "Hello World!" in the server console, or in the local console if the database has been open in "local" mode.
+
 # Access to the underlying Graph
 
 Since TinkerPop Blueprints API is quite raw and doesn't provide ad-hoc methods for very common use cases you could need to access to the underlying ODatabaseGraphTx object to better use the graph-engine under the hood. Commons operations are:
@@ -194,15 +231,7 @@ Example:
 
 # Custom types
 
-OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. First of all 
-
-Before start using custom types you have to declare this intent via API just after you creates a OrientGraph instance:
-```java
-    OrientGraph graph = new OrientGraph("local:/temp/db/graph");
-    graph.getRawGraph().setUseCustomTypes(true);
-```
-
-Since all the custom vertex types extend the OGraphVertex class and all the custom edge types extend the OGraphEdge class, the entire Blueprints stack works like a charm with custom types. When you will access to a vertex doesn't matter if it's a OGraphVertex or any sub-class of it. The same for edges.
+OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. Look at the [[Graph Schema]] page.
 
 ## Work with custom types
 
@@ -214,38 +243,6 @@ To create custom types you need to access to the raw graph database instance:
     graph.getRawGraph().createEdgeType("Sell");
 ```
 
-Now to create a vertex and an edge of a custom class you have to pass a special string as ID with this format: <code>"class:&lt;class-name&gt;"</code>. Pass this as first argument of addVertex() and addEdge() methods. Example:
-```java
-    Vertex product = graph.addVertex("class:Product");
-    product.setProperty( "brand", "Commodore" );
-    product.setProperty( "model", "Amiga" );
-    
-    Vertex customer = graph.addVertex("class:Customer");
-    customer.setProperty( "name", "Luca" );
-    
-    Edge e = graph.addEdge("class:Sell", customer, product );
-    e.setProperty("price", 400);
-```
-
-
 # Tuning
 
-As reported in [Access to the underlying Graph](#Access_to_the_underlying_Graph) you could use the native API to speed up some operations.
-
-Furthermore since TinkerPop Blueprints API doesn't provide a connection pool mechanism you can avoid to close and reopen the underlying database by setting this property.
-
-```java
-    OGlobalConfiguration.STORAGE_KEEP_OPEN.setValue(Boolean.TRUE);
-```
-or by launching your application with this parameter:
-```java
-    java -Dorientdb.storage.keepOpen=true ...
-```
-
-This avoids to close and reopen the storage every time. It will be closed automatically when the JVM exits.
-# Benchmarks
-
-- [Micro-benchmark on sorting using Erlang](http://zion-city.blogspot.com/2010/09/erlang-interface-for-orientdb-and-micro.html)
-- [Micro benchmark in comparison with Neo4J](http://zion-city.blogspot.com/2010/09/orientdb-fastest-graphdb-available.html)
-
-If you've more information about new benchmarks or you've done your own please share it on the [OrientDB Group](http://groups.google.com/group/orient-database)
+Look at the [[Performance Tuning Blueprints]] page.
