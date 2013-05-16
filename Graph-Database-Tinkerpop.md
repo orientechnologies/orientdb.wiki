@@ -36,20 +36,11 @@ To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin) la
 - **[Gremlin](http://wiki.github.com/tinkerpop/gremlin)** is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
 - **[Rexster](http://rexster.tinkerpop.com)** is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [[configuration|Rexster]].
 
-# Get started
-
-Download the [[Graph Ed Tutorial]].
-
-The kind of database used depends by the [[Database URL|Concepts#database_url]] used.
+# Get started with Blueprints
+OrientDB supports different kind of storages and depends by the [[Database URL|Concepts#database_url]] used:
 - **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **local** as prefix. Example "local:/tmp/graph/db"
 - **Persistent remote** GraphDB. Uses a binary protocol to send and receive data from a remote OrientDB server. Use **remote** as prefix. Example "remote:localhost/db". It requires a OrientDB Server instance is up and running at the specified address (localhost in this case). Remote database can be persistent or in-memory as well.
 - **In-Memory embedded** GraphDB. Keeps all the data only in memory. Use **memory** as prefix. Example "memory:test"
-
-OrientDB provides 2 implementations of Graph interface:
-- **Transactional** GraphDB, the default. The class is **[OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java)**. Every single operation is always executed inside a transaction. If it's not yet started a new transaction is begun. To explicit commit or rollback a transaction use the  <code>stopTransaction()</code>. During a transaction all the changes will be kept in memory until the transaction ends (see below for the usage). When the method <code> stopTransaction(Conclusion.SUCCESS)</code> returns, all the transaction changes are stored to the disk.
-- **Non-transactional** GraphDB (default). The class is **[OrientGraphNoTx](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraphNoTx.java)**. In this case each operation is *atomic* and data is updated to the disk at each operation. When the method returns the underlying storage is updated. Use this for bulk insert ans massive operations.
-
-Both classes extends **[OrientBaseGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.java)**.
 
 # Work with GraphDB
 
@@ -67,17 +58,6 @@ Example:
       graph.shutdown();
     }
 ```
-## Gremlin usage
-
-If you use GREMLIN language with OrientDB remember to initialize it with:
-```java
-    OGremlinHelper.global().create()
-```
-
-## Security
-
-If you want to use the OrientDB security use the constructor that get the [[URL|Concepts#database_url]], user and password. To know more about OrientDB security visit [[Security]].
-
 # Transactions
 
 Every time the graph is modified an implicit transaction is started automatically if no previous transaction was running. Transactions are committed automatically when the graph is closed by calling the shutdown() method or by explicit commit(). To rollback changes call the rollback() method.
@@ -166,6 +146,22 @@ Example:
     
     vertex1.removeProperty( "y" );
 ```
+# Use Non Transactional Graph
+
+To speed up operation like on massive insertion you could avoid transactions at all by using a different class then OrientGraph: **OrientGraphNoTx**. In this case each operation is *atomic* and data is updated at each operation. When the method returns the underlying storage is updated. Use this for bulk insert ans massive operations.
+
+## Gremlin usage
+
+If you use GREMLIN language with OrientDB remember to initialize it with:
+```java
+OGremlinHelper.global().create()
+```
+
+Look at these pages about GREMLIN usage:
+- [[How to use the Gremlin language with OrientDB|Gremlin]]
+- [Getting started with Gremlin](http://github.com/tinkerpop/gremlin/wiki/Getting-Started)
+- [Usage of Gremlin through HTTP/RESTful API using the Rexter project](https://github.com/tinkerpop/rexster/wiki/Using-Gremlin).
+
 
 # Blueprints extensions
 
@@ -211,23 +207,18 @@ Since TinkerPop Blueprints API is quite raw and doesn't provide ad-hoc methods f
 - Get incoming and outgoing vertexes without browsing the edges
 - Execute a query using SQL-like language integrated in the engine
 
-The [OrientGraph](http://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/pgm/impls/orientdb/OrientGraph.java) class provides the method <code>.getRawGraph()</code> to return the underlying native root Graph class: [ODatabaseGraphTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/ODatabaseGraphTx.java). Follow the [[Graph Database Native APIs|Graph-Database-Native]] to know its usage.
+The [OrientGraph](http://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/pgm/impls/orientdb/OrientGraph.java) class provides the method <code>.getRawGraph()</code> to return the underlying database: [Document Database].
 
 Example:
 ```java
-      final OrientGraph graph = new OrientGraph("local:C:/temp/graph/db");
-      try{
-        List<OGraphVertex> result = graph.getRawGraph().query( new OSQLSynchQuery("select from ographvertex where outEdges contains ( in.label = 'knows' )"));
-      } finally {
-        graph.shutdown();
-      }
+final OrientGraph graph = new OrientGraph("local:C:/temp/graph/db");
+try {
+  List<ODocument> result = graph.getRawGraph().query( 
+                                   new OSQLSynchQuery("select from V where color = 'red'"));
+} finally {
+  graph.shutdown();
+}
 ```
-
-# Use the Gremlin language
-
-- [[How to use the Gremlin language with OrientDB|Gremlin]]
-- [Getting started with Gremlin](http://github.com/tinkerpop/gremlin/wiki/Getting-Started)
-- [Usage of Gremlin through HTTP/RESTful API using the Rexter project](https://github.com/tinkerpop/rexster/wiki/Using-Gremlin).
 
 # Custom types
 
@@ -243,6 +234,9 @@ To create custom types you need to access to the raw graph database instance:
     graph.getRawGraph().createEdgeType("Sell");
 ```
 
-# Tuning
+## Security
 
+If you want to use the OrientDB security use the constructor that get the [[URL|Concepts#database_url]], user and password. To know more about OrientDB security visit [[Security]].
+
+# Tuning
 Look at the [[Performance Tuning Blueprints]] page.
