@@ -21,7 +21,7 @@ Use the OrientGraphNoTx implementation that doesn't use transaction at all. Orie
 
 ## Use the schema
 
-Even if you can model your graph with only the entities (V)ertex and (E)dge it's much better to use schema for your types extending Vertex and Edge classes. In this way traversing will be faster and vertices and edges will be split on different files. For more information look at: https://github.com/nuvolabase/orientdb/wiki/Graph-Schema.
+Even if you can model your graph with only the entities (V)ertex and (E)dge it's much better to use schema for your types extending Vertex and Edge classes. In this way traversing will be faster and vertices and edges will be split on different files. For more information look at: [[Graph Schema]].
 
 Example:
 
