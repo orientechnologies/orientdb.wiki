@@ -47,12 +47,10 @@
 ### API
 - [[Java APIs|Java-API]]
   - [JavaDoc (latest version)](http://www.orientdb.org/releases/latest/javadoc/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
+  - [[Tinkerpop Graph Database|Graph-Database-Tinkerpop]]
   - [[Document-Database|Document-Database]]
-  - [[Object-Database|Object-Database]]
-    - [[Object to record Java binding|Object-2-Record-Java-Binding]]
-  - [[Graph Database]]
-    - [[Native raw implementation|Graph-Database-Raw]]
-    - [[Tinkerpop implementation|Graph-Database-Tinkerpop]] with the usage of Gremlin language
+  - [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
+  - [[Native raw implementation|Graph-Database-Raw]] (Deprecated)
   - [[Traverse records|Java-Traverse]]
   - [[JDBC]]
   - [[Use it from Java Web Applications|Java-Web-Apps]]
