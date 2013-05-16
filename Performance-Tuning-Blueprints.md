@@ -1,16 +1,18 @@
 This guide is specific for the [[TinkerPop Blueprints Graph Database|Graph-Database-Tinkerpop]]. Please be sure to read the generic guide to the [[Performance-Tuning|Performance-Tuning]].
 
-# Massive Insertion
+## Massive Insertion
 
-See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]].
+See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]]. To access to the underlying database use:
 
-# Avoid transactions if you can
+    ODatabaseDocumentTx db = database.getRawGraph();
+
+## Avoid transactions if you can
 
 Use the OrientGraphNoTx implementation that doesn't use transaction at all. OrientGraphNoTx is not compatible with OrientBatchGraph so use it plain:
 
     OrientGraphNoTx graph = new OrientGraphNoTx("local:/tmp/mydb");
 
-# Use the schema
+## Use the schema
 
 Even if you can model your graph with only the entities (V)ertex and (E)dge it's much better to use schema for your types extending Vertex and Edge classes. In this way traversing will be faster and vertices and edges will be split on different files. For more information look at: https://github.com/nuvolabase/orientdb/wiki/Graph-Schema.
 
@@ -19,7 +21,7 @@ Example:
     OClass account = graph.createVertexType("Account");
     Vertex v = graph.addVertex("class:Account");
 
-# Use indexes to lookup vertices by an ID
+## Use indexes to lookup vertices by an ID
 
 If you've your own ID on vertices and you need to lookup them to create edges then create an index against it:
 
