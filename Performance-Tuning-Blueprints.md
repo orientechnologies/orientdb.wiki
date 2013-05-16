@@ -4,13 +4,11 @@ This guide is specific for the [[TinkerPop Blueprints Graph Database|Graph-Datab
 
 See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]].
 
-below some suggestions to go faster:
-
 # Avoid transactions if you can
 
 Use the OrientGraphNoTx implementation that doesn't use transaction at all. OrientGraphNoTx is not compatible with OrientBatchGraph so use it plain:
 
-OrientGraphNoTx graph = new OrientGraphNoTx("local:/tmp/mydb");
+    OrientGraphNoTx graph = new OrientGraphNoTx("local:/tmp/mydb");
 
 # Use the schema
 
@@ -18,22 +16,23 @@ Even if you can model your graph with only the entities (V)ertex and (E)dge it's
 
 Example:
 
-OClass account = graph.createVertexType("Account");
-Vertex v = graph.addVertex("class:Account");
+    OClass account = graph.createVertexType("Account");
+    Vertex v = graph.addVertex("class:Account");
 
 # Use indexes to lookup vertices by an ID
 
 If you've your own ID on vertices and you need to lookup them to create edges then create an index against it:
-graph.createKeyIndex("id", Vertex.class, new Parameter("class", "Account"));
+
+    graph.createKeyIndex("id", Vertex.class, new Parameter("class", "Account"));
 
 If the ID is unique then create an UNIQUE index that is much faster and lighter:
 
-graph.createKeyIndex("id", Vertex.class, new Parameter("type", "UNIQUE"), new Parameter("class", "Account"));
+    graph.createKeyIndex("id", Vertex.class, new Parameter("type", "UNIQUE"), new Parameter("class", "Account"));
 
 To lookup vertices by ID:
 
-for( Vertex v : graph.getVertices("Account.id", "23876JS2") ) {
-  System.out.println("Found vertex: " + v );
-}
+    for( Vertex v : graph.getVertices("Account.id", "23876JS2") ) {
+      System.out.println("Found vertex: " + v );
+    }
 
 For more information look at: https://github.com/tinkerpop/blueprints/wiki/OrientDB-Implementation
