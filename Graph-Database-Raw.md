@@ -1,6 +1,4 @@
-# Native Raw Graph Database API
-
-<wiki:toc max_depth="4" />
+# Starting from v 1.4.x this API has been deprecated in favor of [[Graph Database Tinkerpop]].
 
 # Requirements
 
