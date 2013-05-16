@@ -1,22 +1,23 @@
-# Graph Database and Tinkerpop
-
-<wiki:toc max_depth="4" />
 
 # Requirements
 
 To use the TinkerPop Graph Database interface you must include these jars in your classpath:
-```java
+```
     orient-commons-*.jar
     orientdb-core-*.jar
     blueprints-core-*.jar
     blueprints-orient-graph-*.jar
-    pipes-*.jar
 ```
 
 If you're using the TinkerPop Graph Database interface connected to a remote server (not local/embedded mode) include also:
-```java
+```
     orientdb-client-*.jar
     orientdb-enterprise-*.jar
+```
+
+To also use the [TinkerPop Pipes](http://wiki.github.com/tinkerpop/pipes) tool include also:
+```
+    pipes-*.jar
 ```
 
 To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin) language include also:
@@ -28,11 +29,11 @@ To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin) la
 
 # Introduction
 
-Even if OrientDB already provides [[own APIs|Graph-Database-Raw]] to handle graphs in easy way, starting from release 0.9.22 OrientDB provides an implementation of the [Tinkerpop Blueprints](http://wiki.github.com/tinkerpop/blueprints) APIs. [Tinkerpop](http://www.tinkerpop.com) is a complete stack of projects to handle Graphs:
-- [Blueprints](http://wiki.github.com/tinkerpop/blueprints) provides a collection of interfaces and implementations to common, complex data structures. In short, Blueprints provides a one stop shop for implemented interfaces to help developers create software without being tied to particular underlying data management systems.
-- [Gremlin](http://wiki.github.com/tinkerpop/gremlin) is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
-- [Rexster](http://rexster.tinkerpop.com) is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [[configuration|Rexster]].
-- [Pipes](http://pipes.tinkerpop.com) is a graph-based data flow framework for Java 1.6+. A process graph is composed of a set of process vertices connected to one another by a set of communication edges. Pipes supports the splitting, merging, and transformation of data from input to output.
+[Tinkerpop](http://www.tinkerpop.com) is a complete stack of projects to handle Graphs:
+- **[Blueprints](http://wiki.github.com/tinkerpop/blueprints)** provides a collection of interfaces and implementations to common, complex data structures. In short, Blueprints provides a one stop shop for implemented interfaces to help developers create software without being tied to particular underlying data management systems.
+- **[Pipes](http://pipes.tinkerpop.com)** is a graph-based data flow framework for Java 1.6+. A process graph is composed of a set of process vertices connected to one another by a set of communication edges. Pipes supports the splitting, merging, and transformation of data from input to output.
+- **[Gremlin](http://wiki.github.com/tinkerpop/gremlin)** is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
+- **[Rexster](http://rexster.tinkerpop.com)** is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [[configuration|Rexster]].
 
 # Get started
 
@@ -45,7 +46,7 @@ The kind of database used depends by the [[Database URL|Concepts#database_url]] 
 
 OrientDB provides 2 implementations of Graph interface:
 - **Transactional** GraphDB, the default. The class is **[OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java)**. Every single operation is always executed inside a transaction. If it's not yet started a new transaction is begun. To explicit commit or rollback a transaction use the  <code>stopTransaction()</code>. During a transaction all the changes will be kept in memory until the transaction ends (see below for the usage). When the method <code> stopTransaction(Conclusion.SUCCESS)</code> returns, all the transaction changes are stored to the disk.
-- **Non-transactional** GraphDB (default). The class is **[OrientBatchGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientBatchGraph.java)**. In this case each operation is *atomic* and data is updated to the disk at each operation. When the method returns the underlying storage is updated. Use this for bulk insert ans massive operations.
+- **Non-transactional** GraphDB (default). The class is **[OrientGraphNoTx](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraphNoTx.java)**. In this case each operation is *atomic* and data is updated to the disk at each operation. When the method returns the underlying storage is updated. Use this for bulk insert ans massive operations.
 
 Both classes extends **[OrientBaseGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.java)**.
 
@@ -57,14 +58,12 @@ Remember always to close the graph once done using the <code>.shutdown()</code> 
 
 Example:
 ```java
-    OrientGraph graph = null;
+    OrientGraph graph = new OrientGraph("local:C:/temp/graph/db");
     try {
-      graph = new OrientGraph("local:C:/temp/graph/db");
       ...
     
     }finally{
-      if( graph != null )
-        graph.shutdown();
+      graph.shutdown();
     }
 ```
 ## Gremlin usage
@@ -80,28 +79,26 @@ If you want to use the OrientDB security use the constructor that get the [[URL|
 
 # Transactions
 
-Starting from Blueprints 2.0 the transaction management can't be manual anymore. But you can commit or rollback a running transaction by calling the <code>stopTransaction( Conclusion )</code> with the following conclusions:
-- SUCCESS, the transaction is committed. Example:  <code>graph.stopTransaction(Conclusion.SUCCESS)</code>
-- FAILURE, the transaction is rollbacked. Example:  <code>graph.stopTransaction(Conclusion.FAILURE)</code>
+Every time the graph is modified an implicit transaction is started automatically if no previous transaction was running. Transactions are committed automatically when the graph is closed by calling the shutdown() method or by explicit commit(). To rollback changes call the rollback() method.
 
-Changes inside a transaction will be volatile till the commit, stopTransaction(Conclusion.SUCCESS), or the close of the graph instance.
+Changes inside a transaction will be temporary till the commit or the close of the graph instance. Concurrent threads or external clients can see the changes only when the transaction has been fully committed.
 
 Full example:
 ```java
-    try{
-      Vertex luca = graph.addVertex(null); // 1st OPERATION: IMPLICITLY BEGIN A TRANSACTION
-      luca.setProperty( "name", "Luca" );
+try{
+  Vertex luca = graph.addVertex(null); // 1st OPERATION: IMPLICITLY BEGIN A TRANSACTION
+  luca.setProperty( "name", "Luca" );
     
-      Vertex marko = graph.addVertex(null);
-      marko.setProperty( "name", "Marko" );
+  Vertex marko = graph.addVertex(null);
+  marko.setProperty( "name", "Marko" );
     
-      Edge lucaKnowsMarko = graph.addEdge(null, luca, marko, "knows");
+  Edge lucaKnowsMarko = graph.addEdge(null, luca, marko, "knows");
     
-      graph.stopTransaction(Conclusion.SUCCESS);
-    } catch( Exception e ) {
-    
-      graph.stopTransaction(Conclusion.FAILURE);
-    }
+  graph.commit();
+
+} catch( Exception e ) {    
+  graph.rollback();
+}
 ```
 
 Surrounding the transaction between a try/catch assure that any errors will rollback the transaction to the previous status for all the involved elements.
