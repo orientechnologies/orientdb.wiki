@@ -1,6 +1,6 @@
 # Instructions for the impatient people #
 
-Download an **[Official release](http://www.orientdb.org)** or get single binaries as jars form the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
+Download an **[Official release](http://www.orientdb.org)** or get single binaries as jars from the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
 ------------
 # What distribution should I use ? #
 
