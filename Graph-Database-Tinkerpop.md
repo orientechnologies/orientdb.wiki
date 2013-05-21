@@ -183,6 +183,23 @@ As log as queries you can execute any SQL command like CREATE VERTEX, UPDATE and
 int modified = graph.command(
           new OCommandSQL("update Customer set local = true where out('lives').name = 'Rome'")).execute());
 ```
+
+To execute asynchronous query:
+```
+graph.command(
+          new OSQLAsynchQuery<Vertex>("select from Member",
+            new OCommandResultListener() {
+              int resultCount =0; 
+              @Override
+              public boolean result(Object iRecord) {
+                resultCount++; 
+                Vertex doc = graph.getVertex( iRecord );
+               return resultCount < 100;
+              }
+            } ).execute();
+```
+
+
 ### Database functions
 
 To execute a database function, written in Javascript or any other supported languages. In the example below we imagine to have written the function ```updateAllTheCustomersInCity(cityName)``` that execute the same update like above. Note the 'Rome' attribute passed in execute() method:
