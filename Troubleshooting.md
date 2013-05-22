@@ -7,7 +7,7 @@ This page aims to link all the guides to Problems and Troubleshooting.
 
 ## Topics
 
-### [Error occurred while locking memory: Unable to lock JVM memory. This can result in part of the JVM being swapped out, especially if mmapping of files enabled. Increase RLIMIT_MEMLOCK or run OrientDB server as root(ENOMEM)
+### Error occurred while locking memory: Unable to lock JVM memory. This can result in part of the JVM being swapped out, especially if mmapping of files enabled. Increase RLIMIT_MEMLOCK or run OrientDB server as root(ENOMEM)
 
 Don't be scared about it: your OrientDB installation will work perfectly, just it could be slower with database larger than memory.
 
@@ -59,3 +59,6 @@ This is because the database is locked by another process is using it. To fix:
 ### 012-04-20 11:29:56:132 SEVE Received unread response from /10.0.0.2:2434 for session=0, probably corrupted data from the network connection. Cleared dirty data in the buffer (330 bytes): [----7-c-o-m-.-o-r-i-e-n-t-e-c-h-n-o-l-o-g-i-e-s-.-c-o-m-m-o-n-.-c-o-n-c-u-r-.-l-o-c-k-.-O-L-o-c-k...] [OChannelBinaryClient
 
 This is a message of an old version of OrientDB: upgrade it.
+
+### Caused by: java.lang.NumberFormatException: For input string: "500Mb"
+You're using different version of libraries. For example the client is using 1.3 and the server 1.4. Align the libraries to the same version (last is suggested).
