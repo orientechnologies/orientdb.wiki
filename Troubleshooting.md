@@ -61,4 +61,4 @@ This is because the database is locked by another process is using it. To fix:
 This is a message of an old version of OrientDB: upgrade it.
 
 ### Caused by: java.lang.NumberFormatException: For input string: "500Mb"
-You're using different version of libraries. For example the client is using 1.3 and the server 1.4. Align the libraries to the same version (last is suggested).
+You're using different version of libraries. For example the client is using 1.3 and the server 1.4. Align the libraries to the same version (last is suggested). Or probably you've different versions of the same jars in the classpath.
