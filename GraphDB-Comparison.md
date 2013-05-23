@@ -80,5 +80,6 @@ Lower means faster. In **bold** the fastest implementation for each module.
 ## Run the tests
 
 To run the [Blueprints Test Suite](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model-Test-Suite) you need java6+, Apache Maven and Git. Follow these simple steps:
+
 1. <code>&gt; git clone git://github.com/tinkerpop/blueprints.git</code>
 1. <code>&gt; mvn clean install</code>
