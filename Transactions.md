@@ -1,9 +1,3 @@
-# Transactions
-
-<wiki:toc max_depth="4" />
-
-# Introduction
-
 OrientDB is an [ACID](http://en.wikipedia.org/wiki/ACID) compliant DBMS. By default no transaction is opened when you use Orient. 
 
 In some situations transactions can improve performance, typically in the client/server scenario. If you use an Optimistic Transaction, the OrientDB engine optimizes the network transfer between the client and server, saving both CPU and bandwidth.
@@ -65,6 +59,10 @@ At commit time these record temporary [[RecordID|Concepts#recordid]]s will be co
 ## Pessimistic Transaction
 
 This mode is not supported yet by the engine. Track [issue](http://code.google.com/p/orient/issues/detail?id=12) for more information.
+
+# Isolation
+
+transaction-remote.png
 
 # Improve reliability in case of hw/sw crash
 
