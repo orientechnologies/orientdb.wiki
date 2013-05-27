@@ -62,7 +62,10 @@ This mode is not supported yet by the engine. Track [issue](http://code.google.c
 
 # Isolation
 
-transaction-remote.png
+Transactions are client-side only until the commit. This means that if you're using the "remote" protocol the server can't see local changes
+![Transaction in Remote context](http://www.orientdb.org/images/transaction-remote.png)
+
+In this scenario you can have different isolation levels with commands.
 
 # Improve reliability in case of hw/sw crash
 
