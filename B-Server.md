@@ -39,150 +39,154 @@ To know more about the usage of a configuration of multiple servers in cluster l
 ## Default configuration
 
 This is the content of the default <b>config/orientdb-server.config</b> file contained in the distribution:
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <orient-server>
-      <handlers>
-        <handler class="com.orientechnologies.orient.server.handler.distributed.ODistributedServerManager">
-          <parameters>
-            <parameter name="name" value="default" />
-            <parameter name="security.algorithm" value="Blowfish" />
-            <parameter name="network.multicast.address" value="235.1.1.1" />
-            <parameter name="network.multicast.port" value="2424" />
-            <parameter name="network.multicast.heartbeat" value="10" />
-            <parameter name="replication.conflictResolver.strategy" value="com.orientechnologies.orient.server.replication.conflict.ODefaultReplicationConflictResolver" />
-            <parameter name="replication.conflictResolver.ignoreIfSameContent" value="true" />
-            <parameter name="replication.conflictResolver.ignoreIfMergeOk" value="false" />
-            <parameter name="replication.conflictResolver.latestAlwaysWin" value="false" />
-          </parameters>
-        </handler>
-        <!-- AUTOMATIC BACKUP, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
-        <handler class="com.orientechnologies.orient.server.handler.OAutomaticBackup">
-          <parameters>
-            <parameter name="enabled" value="false" />
-            <parameter name="delay" value="4h" />
-            <parameter name="target.directory" value="backup" />
-            <parameter name="target.fileName" value="${DBNAME}-${DATE:yyyyMMddHHmmss}.json" /><!-- ${DBNAME} AND ${DATE:} VARIABLES ARE SUPPORTED -->
-            <parameter name="db.include" value="" /><!-- DEFAULT: NO ONE, THAT MEANS ALL DATABASES. USE COMMA TO SEPARATE MULTIPLE DATABASE NAMES -->
-            <parameter name="db.exclude" value="" /><!-- USE COMMA TO SEPARATE MULTIPLE DATABASE NAMES -->
-          </parameters>
-        </handler>
-      </handlers>
-      <network>
-        <protocols>
-          <!-- Default registered protocol. It reads commands using the HTTP protocol and write data locally -->
-          <protocol implementation="com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary" name="binary" />
-          <protocol implementation="com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb" name="http" />
-          <protocol implementation="com.orientechnologies.orient.server.network.protocol.distributed.ONetworkProtocolDistributed" name="distributed" />
-        </protocols>
-        <listeners>
-          <listener protocol="distributed" port-range="2424-2430" ip-address="0.0.0.0" />
-          <listener protocol="http" port-range="2480-2490" ip-address="127.0.0.1">
-            <parameters>
-              <!-- Connection's custom parameters. If not specified the global configuration will be taken -->
-              <parameter name="network.http.charset" value="utf-8" />
-            </parameters>
-            <commands>
-              <command
-                pattern="GET|www GET|studio/ GET| GET|*.htm GET|*.html GET|*.xml GET|*.jpeg GET|*.jpg GET|*.png GET|*.gif GET|*.js GET|*.css GET|*.swf GET|*.ico GET|*.txt"
-                implementation="com.orientechnologies.orient.server.network.protocol.http.command.get.OServerCommandGetStaticContent">
-                <parameters>
-                  <!-- Don't cache html resources in development mode -->
-                  <entry name="http.cache:*.htm *.html" value="Cache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache" />
-                  <!-- Default caching -->
-                  <entry name="http.cache:default" value="Cache-Control: max-age=120" />
-                </parameters>
-              </command>
-            </commands>
-          </listener>
-        </listeners>
-        <cluster>
-        </cluster>
-      </network>
-      <storages>
-        <!-- Default in-memory storage. Data are not saved permanently. -->
-        <storage path="memory:temp" name="temp" userName="admin" userPassword="admin" loaded-at-startup="true" />
-      </storages>
-      <users>
-      </users>
-      <properties>
-        <!-- Caches static contents. If enabled the files will be kept in memory the first time are loaded. Changes to the files will be taken on the next restart -->
-        <entry name="server.cache.file.static" value="false" />
-    
-        <!-- Enable/Disable logging. Levels are: finer, fine, finest, info, warning -->
-        <entry name="log.console.level" value="info" />
-        <entry name="log.file.level" value="fine" />
-      </properties>
-    </orient-server>
-## Disable distributed configuration
-
-If you don't want to run multiple OrientDB server instances in cluster you can disable it by removing the [[Distributed Server Manager]] handler and change the default listen protocol from "distributed" in "binary".
-
-Example of single server configuration:
-    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-    <orient-server>
-     <handlers>
-      <!-- AUTOMATIC BACKUP, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
-      <handler class="com.orientechnologies.orient.server.handler.OAutomaticBackup">
-       <parameters>
+````
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<orient-server>
+  <handlers>
+    <handler class="com.orientechnologies.orient.server.handler.distributed.ODistributedServerManager">
+      <parameters>
+        <parameter name="name" value="default" />
+        <parameter name="security.algorithm" value="Blowfish" />
+        <parameter name="network.multicast.address" value="235.1.1.1" />
+        <parameter name="network.multicast.port" value="2424" />
+        <parameter name="network.multicast.heartbeat" value="10" />
+        <parameter name="replication.conflictResolver.strategy" value="com.orientechnologies.orient.server.replication.conflict.ODefaultReplicationConflictResolver" />
+        <parameter name="replication.conflictResolver.ignoreIfSameContent" value="true" />
+        <parameter name="replication.conflictResolver.ignoreIfMergeOk" value="false" />
+        <parameter name="replication.conflictResolver.latestAlwaysWin" value="false" />
+      </parameters>
+    </handler>
+    <!-- AUTOMATIC BACKUP, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
+    <handler class="com.orientechnologies.orient.server.handler.OAutomaticBackup">
+      <parameters>
         <parameter name="enabled" value="false" />
         <parameter name="delay" value="4h" />
         <parameter name="target.directory" value="backup" />
         <parameter name="target.fileName" value="${DBNAME}-${DATE:yyyyMMddHHmmss}.json" /><!-- ${DBNAME} AND ${DATE:} VARIABLES ARE SUPPORTED -->
         <parameter name="db.include" value="" /><!-- DEFAULT: NO ONE, THAT MEANS ALL DATABASES. USE COMMA TO SEPARATE MULTIPLE DATABASE NAMES -->
         <parameter name="db.exclude" value="" /><!-- USE COMMA TO SEPARATE MULTIPLE DATABASE NAMES -->
-       </parameters>
-      </handler>
-     </handlers>
-     <network>
-      <protocols>
-       <!-- Default registered protocol. It reads commands using the HTTP protocol and write data locally -->
-       <protocol implementation="com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary" name="binary" />
-       <protocol implementation="com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb" name="http" />
-       <protocol implementation="com.orientechnologies.orient.server.network.protocol.distributed.ONetworkProtocolDistributed" name="distributed" />
-      </protocols>
-      <listeners>
-       <listener protocol="binary" port-range="2424-2430" ip-address="0.0.0.0" />
-       <listener protocol="http" port-range="2480-2490" ip-address="127.0.0.1">
+      </parameters>
+    </handler>
+  </handlers>
+  <network>
+    <protocols>
+      <!-- Default registered protocol. It reads commands using the HTTP protocol and write data locally -->
+      <protocol implementation="com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary" name="binary" />
+      <protocol implementation="com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb" name="http" />
+      <protocol implementation="com.orientechnologies.orient.server.network.protocol.distributed.ONetworkProtocolDistributed" name="distributed" />
+    </protocols>
+    <listeners>
+      <listener protocol="distributed" port-range="2424-2430" ip-address="0.0.0.0" />
+      <listener protocol="http" port-range="2480-2490" ip-address="127.0.0.1">
         <parameters>
-         <!-- Connection's custom parameters. If not specified the global configuration will be taken -->
-         <parameter name="network.http.charset" value="utf-8" />
+          <!-- Connection's custom parameters. If not specified the global configuration will be taken -->
+          <parameter name="network.http.charset" value="utf-8" />
         </parameters>
         <commands>
-         <command
-          pattern="GET|www GET|studio/ GET| GET|*.htm GET|*.html GET|*.xml GET|*.jpeg GET|*.jpg GET|*.png GET|*.gif GET|*.js GET|*.css GET|*.swf GET|*.ico GET|*.txt"
-          implementation="com.orientechnologies.orient.server.network.protocol.http.command.get.OServerCommandGetStaticContent">
-          <parameters>
-           <!-- Don't cache html resources in development mode -->
-           <entry name="http.cache:*.htm *.html" value="Cache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache" />
-           <!-- Default caching -->
-           <entry name="http.cache:default" value="Cache-Control: max-age=120" />
-          </parameters>
-         </command>
+          <command
+            pattern="GET|www GET|studio/ GET| GET|*.htm GET|*.html GET|*.xml GET|*.jpeg GET|*.jpg GET|*.png GET|*.gif GET|*.js GET|*.css GET|*.swf GET|*.ico GET|*.txt"
+            implementation="com.orientechnologies.orient.server.network.protocol.http.command.get.OServerCommandGetStaticContent">
+            <parameters>
+              <!-- Don't cache html resources in development mode -->
+              <entry name="http.cache:*.htm *.html" value="Cache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache" />
+              <!-- Default caching -->
+              <entry name="http.cache:default" value="Cache-Control: max-age=120" />
+            </parameters>
+          </command>
         </commands>
-       </listener>
-      </listeners>
-      <cluster>
-      </cluster>
-     </network>
-     <storages>
-      <!-- Default in-memory storage. Data are not saved permanently. -->
-      <storage path="memory:temp" name="temp" userName="admin" userPassword="admin" loaded-at-startup="true" />
-     </storages>
-     <users>
-     </users>
-     <properties>
-      <!-- Caches static contents. If enabled the files will be kept in memory the first time are loaded. Changes to the files will be taken on the next restart -->
-      <entry name="server.cache.file.static" value="false" />
-    
-      <!-- Enable/Disable logging. Levels are: finer, fine, finest, info, warning -->
-      <entry name="log.console.level" value="info" />
-      <entry name="log.file.level" value="fine" />
-     </properties>
-    </orient-server>
+      </listener>
+    </listeners>
+    <cluster>
+    </cluster>
+  </network>
+  <storages>
+    <!-- Default in-memory storage. Data are not saved permanently. -->
+    <storage path="memory:temp" name="temp" userName="admin" userPassword="admin" loaded-at-startup="true" />
+  </storages>
+  <users>
+  </users>
+  <properties>
+    <!-- Caches static contents. If enabled the files will be kept in memory the first time are loaded. Changes to the files will be taken on the next restart -->
+    <entry name="server.cache.file.static" value="false" />
 
+    <!-- Enable/Disable logging. Levels are: finer, fine, finest, info, warning -->
+    <entry name="log.console.level" value="info" />
+    <entry name="log.file.level" value="fine" />
+  </properties>
+</orient-server>
+````
+## Disable distributed configuration
+
+If you don't want to run multiple OrientDB server instances in cluster you can disable it by removing the [[Distributed Server Manager]] handler and change the default listen protocol from "distributed" in "binary".
+
+Example of single server configuration:
+````
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<orient-server>
+ <handlers>
+  <!-- AUTOMATIC BACKUP, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
+  <handler class="com.orientechnologies.orient.server.handler.OAutomaticBackup">
+   <parameters>
+    <parameter name="enabled" value="false" />
+    <parameter name="delay" value="4h" />
+    <parameter name="target.directory" value="backup" />
+    <parameter name="target.fileName" value="${DBNAME}-${DATE:yyyyMMddHHmmss}.json" /><!-- ${DBNAME} AND ${DATE:} VARIABLES ARE SUPPORTED -->
+    <parameter name="db.include" value="" /><!-- DEFAULT: NO ONE, THAT MEANS ALL DATABASES. USE COMMA TO SEPARATE MULTIPLE DATABASE NAMES -->
+    <parameter name="db.exclude" value="" /><!-- USE COMMA TO SEPARATE MULTIPLE DATABASE NAMES -->
+   </parameters>
+  </handler>
+ </handlers>
+ <network>
+  <protocols>
+   <!-- Default registered protocol. It reads commands using the HTTP protocol and write data locally -->
+   <protocol implementation="com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary" name="binary" />
+   <protocol implementation="com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb" name="http" />
+   <protocol implementation="com.orientechnologies.orient.server.network.protocol.distributed.ONetworkProtocolDistributed" name="distributed" />
+  </protocols>
+  <listeners>
+   <listener protocol="binary" port-range="2424-2430" ip-address="0.0.0.0" />
+   <listener protocol="http" port-range="2480-2490" ip-address="127.0.0.1">
+    <parameters>
+     <!-- Connection's custom parameters. If not specified the global configuration will be taken -->
+     <parameter name="network.http.charset" value="utf-8" />
+    </parameters>
+    <commands>
+     <command
+      pattern="GET|www GET|studio/ GET| GET|*.htm GET|*.html GET|*.xml GET|*.jpeg GET|*.jpg GET|*.png GET|*.gif GET|*.js GET|*.css GET|*.swf GET|*.ico GET|*.txt"
+      implementation="com.orientechnologies.orient.server.network.protocol.http.command.get.OServerCommandGetStaticContent">
+      <parameters>
+       <!-- Don't cache html resources in development mode -->
+       <entry name="http.cache:*.htm *.html" value="Cache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache" />
+       <!-- Default caching -->
+       <entry name="http.cache:default" value="Cache-Control: max-age=120" />
+      </parameters>
+     </command>
+    </commands>
+   </listener>
+  </listeners>
+  <cluster>
+  </cluster>
+ </network>
+ <storages>
+  <!-- Default in-memory storage. Data are not saved permanently. -->
+  <storage path="memory:temp" name="temp" userName="admin" userPassword="admin" loaded-at-startup="true" />
+ </storages>
+ <users>
+ </users>
+ <properties>
+  <!-- Caches static contents. If enabled the files will be kept in memory the first time are loaded. Changes to the files will be taken on the next restart -->
+  <entry name="server.cache.file.static" value="false" />
+
+  <!-- Enable/Disable logging. Levels are: finer, fine, finest, info, warning -->
+  <entry name="log.console.level" value="info" />
+  <entry name="log.file.level" value="fine" />
+ </properties>
+</orient-server>
+````
 ## Change the Server's database directory
 
 By default OrientDB server manages the database under the directory "$ORIENTDB_HOME/databases" where $ORIENTDB_HOME is the OrientDB installation directory. By setting the configuration parameter {{{"server.database.path"}}} in server orientdb-server-config.xml you can specify a custom path. Example:
+
     <orient-server>
        ...
     	<properties>
@@ -231,9 +235,11 @@ By convention all the storages contained in the $ORIENT_HOME/databases are visib
 By default the **"temp"** database is always configured as in-memory storage useful to store volatile information.
 
 Example of configuration:
+
       <storage name="mydb" path="local:C:/temp/databases/mydb"
                userName="admin" userPassword="admin"
                loaded-at-startup="true" />
+
 
 To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb) or create it dinamically using the [Java API](JavaAPI).
 
