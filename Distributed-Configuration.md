@@ -24,11 +24,11 @@ Example in **orientdb-dserver-config.xml** file:
 ```
 Where:
 - **<code>&lt;enabled&gt;</code>** to enable or disable the plugin. Can be **<code>true</code>** or **<code>false</code>**
-- **<code>&lt;alias&gt;</code>**, optionsl, is the node's alias. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**. Use this to assign a name that makes sense like "europe1" to the first european node.
+- **<code>&lt;alias&gt;</code>**, optionsl, is the node's alias. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**. Use this to assign a name that makes sense like <code>"europe1"</code> to the first european node.
 - **<code>&lt;configuration.db.default&gt;</code>** specifies the Hazelcast's default configuration file
 - **<code>&lt;alignment.startup&gt;</code>** Tells if the server must start to align on startup
 - **<code>&lt;alignment.timer&gt;</code>** Timer in ms to check the alignment status of cluster nodes
-- **<code>&lt;conflict.resolver.impl&gt;</code>** Java class responsible to resolve conflicts against records updates on different clusters at the same time. Default is "com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" but you can plug your own
+- **<code>&lt;conflict.resolver.impl&gt;</code>** Java class responsible to resolve conflicts against records updates on different clusters at the same time. Default is <code>com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver</code> but you can plug your own.
 
 # default-distributed-db-config.json
 
@@ -52,13 +52,13 @@ This is the JSON file containing the default configuration for distributed datab
 
 Where:
 - **synchronization**, tells if synchronization is active for current database: true or false.
-- **clusters**, if the object containing the clusters' configuration as map cluster-name : cluster-configuration. '*' means all the clusters and is the cluster's default configuration.
+- **clusters**, if the object containing the clusters' configuration as map cluster-name : cluster-configuration. <code>*</code> means all the clusters and is the cluster's default configuration.
  - **synchronization**, tells if synchronization is active for current cluster: true or false.
- - **master**, defines the master server's specifying the server's node alias (custom alias or <ip-address>:<ip-port>). By default is '$auto' that means the server is selected automatically. Use $auto to have a dynamic configuration where server nodes can change at run-time
+ - **master**, defines the master server's specifying the server's node alias (custom alias or <code><i>ip-address</i>:<i>ip-port</i></code>). The default is <code>$auto</code> which means the server is selected automatically. Use <code>$auto</code> to have a dynamic configuration where server nodes can change at run-time
  - **synch-replicas** is the number of [synchronous replicas](Replication#synchronous-mode). Synchronous replicas slows down the replication because the client waits all the synchronous replicas are updated before to send back the ACK to the client. By default is 1 that means one copy.
- - **asynch-replicas** is the number of [asynchronous replicas](Replication#asynchronous-mode). Asynchronous replicas are very fast because are sent in background from the server that acts as master. Default il 100% that means all the active servers less the synchronous replicated ones are updated.
+ - **asynch-replicas** is the number of [asynchronous replicas](Replication#asynchronous-mode). Asynchronous replicas are very fast because are sent in background from the server that acts as master. Default is 100%, meaning all the active servers minus the synchronous replicated ones are updated.
 
-In the default configuration all the clusters are replicated but 'internal', 'index' and 'ODistributedConflict' (the cluster used to store conflicts). Furthermore the synchronous copy is 1 that means when the client receives the ACK the record has been successfully updated in at least 2 different servers. The remaining nodes are updated asynchronously. So if we've 5 server nodes at runtime (namely: server1, server2, server3, server4 and server5) and an update against the records #44:22 is handled by server4 as master, then the server2 (automatically selected) is updated synchronously and the other 3 servers are updated in asynchronous way.
+In the default configuration all the clusters are replicated but <code>internal</code>, <code>index</code> and <code>ODistributedConflict</code> (the cluster used to store conflicts). Furthermore the synchronous copy is 1 that means when the client receives the ACK the record has been successfully updated in at least 2 different servers. The remaining nodes are updated asynchronously. So if we have 5 server nodes at runtime (namely: server1, server2, server3, server4 and server5) and an update against the records #44:22 is handled by server4 as master, then the server2 (automatically selected) is updated synchronously and the other 3 servers are updated in asynchronous way.
 
 
 ## Distributed 2nd Level cache
