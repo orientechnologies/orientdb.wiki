@@ -51,7 +51,7 @@ create edge E1 from #10:3 to #11:4 set brand = 'fiat', name = 'wow'
 create edge Watched from (select from account where name = 'Luca') to (select from movies where type.name = 'action')
 ```
 
-### Create edge with JSON content
+### Create an edge with JSON content
 ```sql
 create edge E from #22:33 to #22:55 content { "name" : "Jay", "surname" : "Miner" }
 ```
