@@ -1,11 +1,11 @@
 # SQL Create Vertex
 
-This command creates a new Vertex into the database. Vertices, together with Edges, are the main components of a [[Graph-Database|Graph-Database]]. A Vertex is a document of class OGraphVertex or a sub-class. Look also how to [[Create Edges|SQL-Create-Edge]].
+This command creates a new Vertex into the database. Vertices, together with Edges, are the main components of a Graph. OrientDB supports polymorphism on vertices. The base class is "V" (before 1.4 was called "OGraphVertex"). Look also how to [[Create Edges|SQL-Create-Edge]].
 
 ## Syntax
 
-```xml
-    CREATE VERTEX [<class>] [CLUSTER <cluster>] [SET <field> = <expression>[,]*]
+```sql
+CREATE VERTEX [<class>] [CLUSTER <cluster>] [SET <field> = <expression>[,]*]
 ```
 
 ## Available Since
@@ -16,33 +16,38 @@ This command creates a new Vertex into the database. Vertices, together with Edg
 
 ### Create a new vertex of the base class 'V', namely OGraphVertex
 
-```java
-    > create vertex
+```sql
+create vertex
 ```
 
 ### Create a new vertex type and a new vertex of the new type
 
-```java
-    > create class V1 extends V
-    > create vertex V1
+```sql
+create class V1 extends V
+create vertex V1
 ```
 
 ### Create a new vertex in a particular cluster
 
-```java
-    > create vertex V1 cluster recent
+```sql
+create vertex V1 cluster recent
 ```
 
 ### Create a new vertex setting properties
 
-```java
-    > create vertex set brand = 'fiat'
+```sql
+create vertex set brand = 'fiat'
 ```
 
 ### Create a new vertex of type V1 setting properties
 
-```java
-    > create vertex V1 set brand = 'fiat', name = 'wow'
+```sql
+create vertex V1 set brand = 'fiat', name = 'wow'
+```
+
+### Create a vertex with JSON content
+```sql
+create vertex Employee content { "name" : "Jay", "surname" : "Miner" }
 ```
 
 
