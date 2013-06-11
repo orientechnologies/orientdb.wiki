@@ -12,6 +12,11 @@ Even though supports properties on edges, this is much expensive because it crea
 See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]]. To access to the underlying database use:
 
     ODatabaseDocumentTx db = database.getRawGraph();
+    db.declareIntent( new OIntentMassiveInsert() );
+  
+    // YOUR MASSIVE INSERTION
+ 
+    db.declareIntent( null );
 
 ## Avoid transactions if you can
 
