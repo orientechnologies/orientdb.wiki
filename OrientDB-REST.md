@@ -627,6 +627,7 @@ HTTP response, as the document created with the assigned [[RecordID|Concepts#wik
   "sex": "male", 
   "online": true
 }
+```
 
 ### PUT - Document ###
 
