@@ -30,7 +30,7 @@ Consider the [[native APIs|Java-API]] if you use Java. For all the other languag
 
 # Distributed servers
 
-To setup a distributed configuration look at: .
+To setup a distributed configuration look at: [[Distributed-Architecture]].
 
 ## Change the Server's database directory
 
