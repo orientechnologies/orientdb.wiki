@@ -1,6 +1,6 @@
 # Manage distributed clustered architecture
 
-Java class: <code>com.orientechnologies.orient.server.handler.distributed.ODistributedServerManager</code>
+Java class: <code>com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin</code>
 
 # Introduction
 
@@ -18,7 +18,7 @@ Configure a distributed clustered architecture. This task is configured as a [[S
 Default configuration in <code>orientdb-server-config.xml</code>
 
 ```xml
-    <handler class="com.orientechnologies.orient.server.handler.distributed.ODistributedServerManager">
+    <handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
       <parameters>
         <parameter name="enabled" value="true"/>
         <parameter name="replication.conflictResolver.strategy" value="com.orientechnologies.orient.server.replication.conflict.ODefaultReplicationConflictResolver"/>
