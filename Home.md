@@ -96,7 +96,7 @@
     - [[Automatic-Backup|Automatic-Backup]]
     - [[EMail Plugin|Mail-Plugin]]
     - [[JMX-Plugin|JMX-Plugin]]
-    - [[Distributed-Server-Manager|Distributed-Server-Manager]]
+    - [[Distributed Server|Distributed-Configuration]]
     - [[Server-side script interpreter|Javascript-Command#enable_server_side_scripting]]
   - [[HTTP RESTful Protocol|OrientDB-REST]]
   - [[Network-Binary-Protocol|Network-Binary-Protocol]]
