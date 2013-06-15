@@ -2,7 +2,7 @@ This page is referring to OrientDB distributed configuration available since 1.2
 
 # orientdb-dserver-config.xml
 
-To enable the clustering between nodes, add and enable the **OHazelcastPlugin**. Below an example of configuration.
+To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [[Server handler|DB-Server#handlers]]. A sample configuration follows.
 
 Example in **orientdb-dserver-config.xml** file:
 ```xml
@@ -23,12 +23,15 @@ Example in **orientdb-dserver-config.xml** file:
 </orient-server>
 ```
 Where:
-- **<code>&lt;enabled&gt;</code>** to enable or disable the plugin. Can be **<code>true</code>** or **<code>false</code>**
-- **<code>&lt;alias&gt;</code>**, optionsl, is the node's alias. If the alias is not specified, then <code>&lt;ip-address&gt;:&lt;port&gt;</code> will be taken, i.e. **<code>192.168.0.100:2424</code>**. Use this to assign a name that makes sense like <code>"europe1"</code> to the first european node.
-- **<code>&lt;configuration.db.default&gt;</code>** specifies the Hazelcast's default configuration file
-- **<code>&lt;alignment.startup&gt;</code>** Tells if the server must start to align on startup
-- **<code>&lt;alignment.timer&gt;</code>** Timer in ms to check the alignment status of cluster nodes
-- **<code>&lt;conflict.resolver.impl&gt;</code>** Java class responsible to resolve conflicts against records updates on different clusters at the same time. Default is <code>com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver</code> but you can plug your own.
+<table>
+<tr><td><b>enabled</b></td><td>To enable or disable the plugin: <code>true</code> to enable it, <code>false</code> to disable it.</td></tr>
+<tr><td><b>alias</b></td><td>An optional alias identifying the current node within the cluster.  When omitted, a default value is generated using the IP address and port for OrientDB on this node, in the format <code>&lt;ip-address&gt;:&lt;port&gt;</code>, i.e. <code>192.168.0.100:2424</code>. Use this to assign a name that makes sense like <code>"europe1"</code> to the first european node.</td></tr>
+<tr><td><b>configuration.db.default</b></td><td>The location of a file that describes, using JSON syntax, the synchronization <a href="#default-distributed-db-configjson">configuration</a> of the various clusters in the database.</td></tr>
+<tr><td><b>configuration.hazelcast</b></td><td>The location of the <a href="#hazelcast-configuration">Hazelcast configuration file</a> (<code>hazelcast.xml</code>).</td></tr>
+<tr><td><b>alignment.startup</b></td><td>Specifies whether to enable periodic database alignment check on start-up.  <code>true</code> or <code>false</code>.</td></tr>
+<tr><td><b>alignment.timer</b></td><td>The delay (in milliseconds) between successive database alignment checks.</td></tr>
+<tr><td><b>conflict.resolver.impl</b></td><td>The fully-qualified name of a Java class responsible for resolving conflicts caused by simultaneous record updates on different cluster nodes.  The default implementation is <code>com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver</code>, but you can provide your own implementation of <code>OReplicationConflictResolver</code>.</td></tr>
+</table>
 
 # default-distributed-db-config.json
 
