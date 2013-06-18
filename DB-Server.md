@@ -51,7 +51,7 @@ Lvc@
 
 Plug-ins (old name "Handler") are the way the OrientDB Server can be extended.
 
-To write your own plug-in read below [Extend the server](Extend_the_server).
+To write your own plug-in read below [Extend the server](Extend-Server).
 
 Available plugins:
 - [[Automatic-Backup|Automatic-Backup]]
