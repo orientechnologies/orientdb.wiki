@@ -80,6 +80,24 @@ ORecordBytes record = doc.field("binary");
 byte[] content = record.toStream();
 ```
 
+You can manipulate directly the buffer and save it back again by calling the setDirty() against the object:
+```java
+byte[] content = record.toStream();
+content[0] = 0;
+record.setDirty();
+record.save();
+```
+
+Or you can work against another byte[]:
+```java
+byte[] content = record.toStream();
+byte[] newContent = new byte[content*2];
+System.arrayCopy(content, 0, newContent, 0, content.length);
+record.fromStream(newContent);
+record.setDirty();
+record.save();
+```
+
 ORecordBytes class can work with Java Streams:
 ```java
 ORecordBytes record = new ORecordBytes(db).fromInputStream(in);
