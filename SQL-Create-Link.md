@@ -37,7 +37,9 @@ Using OrientDB, instead, you have direct relationship as in your object model. S
 
 ## Syntax
 
-{{{CREATE LINK <link-name> [<link-type>](TYPE) FROM <source-class>.<source-property> TO <destination-class>.<destination-property> [Where:
+`CREATE LINK <link-name> [<link-type>](TYPE) FROM <source-class>.<source-property> TO <destination-class>.<destination-property>`
+
+Where:
 - *link-name* is the name of the property for the link. If not expressed will be overwritten the *destination-property* field
 - *link-type*, optional, is the type to use for the link. In case of inverse relationships (the most commons) you can specify LINKSET or LINKLIST for 1-N relationships
 - *source-class*, is the source class
