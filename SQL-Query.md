@@ -4,8 +4,14 @@ Orient supports the SQL language to execute queries against the engine. Look at 
 
 # Syntax =
 
-```xml
-    SELECT [FROM <Target> [LET <Assignment>*](<Projections>]) [<Condition>*](WHERE) [BY <Field>](GROUP) [BY <Fields>* [ASC|DESC](ORDER)*] [<SkipRecords>](SKIP) [<MaxRecords>](LIMIT)
+```sql
+    SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
+      [WHERE <Condition>*]
+      [GROUP BY <Field>*]
+      [ORDER BY <Fields>* [ASC|DESC] *]
+      [SKIP <SkipRecords>]
+      [LIMIT <MaxRecords>]
+      [FETCHPLAN <FetchPlan>]
 ```
 
 - **[[Projections|SQL-Query#projections]]**, optionals, are what you want to extract from the query as result set. Look at [[Projections|SQL-Query#projections]]. Available since 0.9.25.
@@ -16,6 +22,7 @@ Orient supports the SQL language to execute queries against the engine. Look at 
 - **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending)
 - **SKIP** skips <code>&lt;SkipRecords&gt;</code> records from the result set. This is useful in [[Pagination|Pagination]] together with LIMIT.
 - **LIMIT** sets the maximum record the query can return to <code>&lt;MaxRecords&gt;</code>. This is useful in [[Pagination|Pagination]] together with SKIP.
+- **FETCHPLAN** sets the [fetchplan](Fetching-Strategies). Example: FETCHPLAN 'out:3' to pre-fetch up to 3rd level under "out" field. Since v1.5.
 
 *NOTE: Starting from 1.0rc7 the **RANGE** keyword has been removed. To execute range queries use the BETWEEN operator against @rid as explained  in [[Pagination]].*
 
