@@ -144,15 +144,15 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     </repository>
 ```
 ## Compile it by your own ##
-To have always last version follow these steps
+To have always last version follow these steps:
 
 ```
 > git clone https://github.com/nuvolabase/orientdb.git
 > cd orientdb
-> ant clean install
+> ant clean installg
 ```
 
-At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-1.4.0-SNAPSHOT.
+At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-graphed-1.5.0-SNAPSHOT.
 
 # Badges
 
