@@ -8,7 +8,7 @@ The [cluster](Concepts#cluster) is a place where are stored a group of records. 
 
 Understanding the concepts of class and clusters at the very beginning allows you to use the power of clusters at first stage while you're designing your new database.
 
-Even though by default one class = one cluster, a class can relies on multiple clusters. Why? This is because you can spawn records physically in multiple places. Example:
+Even though by default one class = one cluster, a class can rely on multiple clusters. Why? This is because you can spawn records physically in multiple places. Example:
 
 ![Class-Custer](http://www.orientdb.org/images/class-clusters.png)
 
