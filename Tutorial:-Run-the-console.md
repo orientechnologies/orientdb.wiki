@@ -1,6 +1,6 @@
 [Previous (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server) - [Next (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
 
-Console with command line interface is used connect and work with the remote or local OrientDB servers and can be run by executing **console.sh** (or **console.bat** on Windows) which is located in "bin" directory:
+Console with command line interface is used to connect and work with the remote or local OrientDB servers and can be run by executing **console.sh** (or **console.bat** on Windows) which is located in "bin" directory:
 
     > cd bin
     > ./console.sh
