@@ -43,7 +43,11 @@ The syntax is:
 
 Where:
 - **fieldPath**, is the field name path, expected in dot dotation, starting from the root record or the wildcard <code>*</code> for "any" field
-- **depth-level**, is the deep level requested. 0 = Load only current record, 1-N = load only the first-Nth connected record. -1 = unlimited, -2 = exclude it
+- **depth-level**, is the deep level requested:
+ - 0 = Load only current record,
+ - 1-N = load only the first-Nth connected record,
+ - -1 = unlimited,
+ - -2 = exclude it
 
 To express multiple rules separate them by spaces.
 
