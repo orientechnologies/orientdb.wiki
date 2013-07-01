@@ -43,13 +43,13 @@ The syntax is:
 
 Where:
 - **fieldPath**, is the field name path, expected in dot dotation, starting from the root record or the wildcard <code>*</code> for "any" field
-- **depth-level**, is the deep level requested. 0 = Load only current record, 1-N = load only the first-Nth connected record. -1 = unlimited
+- **depth-level**, is the deep level requested. 0 = Load only current record, 1-N = load only the first-Nth connected record. -1 = unlimited, -2 = exclude it
 
 To express multiple rules separate them by spaces.
 
 Examples with the record tree above:
-- <code>"**:-1"</code>: fetches the entire tree recursively
-- <code>"**:-1 orders:0"</code>: fetches all the records recursevly but the "orders" field in root class. Note that in "orders" field will be loaded only its direct content (only records 8:12,8:19,8:23, none of other records inside them will be loaded).
+- <code>"*:-1"</code>: fetches the entire tree recursively
+- <code>"*:-1 orders:0"</code>: fetches all the records recursevly but the "orders" field in root class. Note that in "orders" field will be loaded only its direct content (only records 8:12,8:19,8:23, none of other records inside them will be loaded).
 - <code>"*:0 address.city.country:0"</code>: fetches only not-document fields in the root class and address.city.country field  (records 10:1,11:2,12:3).
 
 ## Circular dependencies
@@ -60,7 +60,7 @@ OrientDB handles circular dependencies avoid any loop while fetches linked recor
 
 ### Execute a query with a custom fetch plan
 
-```xml
+```java
     List<ODocument> resultset = database.query(new OSQLSynchQuery<ODocument>("select * from Profile").setFetchPlan("*:-1"));
 ```
 
