@@ -44,7 +44,7 @@ OrientDB supports different kind of storages and depends by the [[Database URL|C
 
 # Work with GraphDB
 
-Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [[URL|Concepts#database_url]] that is the location of database. If the database already exists, it will be opened, otherwise will be created.
+Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [[URL|Concepts#database_url]] that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one OrientGraph instance per thread.
 
 Remember always to close the graph once done using the <code>.shutdown()</code> method.
 
@@ -162,6 +162,35 @@ Look at these pages about GREMLIN usage:
 - [Getting started with Gremlin](http://github.com/tinkerpop/gremlin/wiki/Getting-Started)
 - [Usage of Gremlin through HTTP/RESTful API using the Rexter project](https://github.com/tinkerpop/rexster/wiki/Using-Gremlin).
 
+# Multi thread applications
+
+Multi-threads application must use one OrientGraph instance per thread. 
+
+## Transactions
+OrientDB supports optimistic transactions, so no lock is kept when a transaction is running, but at commit time each graph element version is checked to see if have been updated by other clients. This is the reason why you should write your code to be concurrency-proof by handling the concurrent updating case:
+
+```java
+for( int retry = 0; retry < maxRetries; ++retry ) {
+    try{
+      // LOOKUP FOR THE INVOICE VERTEX
+      Vertex invoice = graph.getVertices("invoiceId", 2323);
+
+      // CREATE A NEW ITEM
+      Vertex invoiceItem = graph.addVertex("class:InvoiceItem");
+      invoiceItem.field( "price", 1000 );
+
+      // ADD IT TO THE INVOICE
+      invoice.addEdge( invoiceItem );
+
+      graph.commit();
+      break;
+    } catch( OTransactionException e ) {
+      // SOMEONE HAVE UPDATE THE INVOICE VERTEX AT THE SAME TIME, RETRY IT
+    }
+  }
+```
+
+For more information about multi-threading look at [[Java Multi Threading]].
 
 # Blueprints extensions
 
@@ -169,7 +198,7 @@ Look at these pages about GREMLIN usage:
 OrientDB Blueprints implementation allows to execute commands using SQL, Javascript and all the other supported languages.
 
 ### SQL queries
-```
+```java
 for (Vertex v : (Iterable<Vertex>) graph.command(
             new OCommandSQL("select expand( out('bough') ) from Customer where name = 'Jay'")).execute()) {
   System.out.println("- Bought: " + v );
