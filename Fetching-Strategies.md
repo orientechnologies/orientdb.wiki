@@ -94,6 +94,6 @@ Where:
 To express multiple rules separate them by spaces.
 
 Examples with the record tree above:
-- <code>"**:-1"</code>: fetches the entire tree recursively
-- <code>"**:-1 orders:0"</code>: fetches all the records but the "orders". Note that "orders" has no the prefix of the class, so any field named "orders" will be not loaded
+- <code>"*:-1"</code>: fetches the entire tree recursively
+- <code>"*:-1 orders:0"</code>: fetches all the records but the "orders". Note that "orders" has no the prefix of the class, so any field named "orders" will be not loaded
 - <code>"*:-1 City.country:0"</code>: fetches all the records but the country field of City class
