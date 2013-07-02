@@ -1,4 +1,4 @@
-This page is referring to OrientDB distributed configuration available since 1.2. Look also at [[Replication]] and pages.
+This page is referring to OrientDB distributed configuration available since 1.2. Look also at [[Replication]] and pages. Remember in current version you can't hot share the database, but you've to copy the database directory on all the servers before to start replication.
 
 # orientdb-dserver-config.xml
 
