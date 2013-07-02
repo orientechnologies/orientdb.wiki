@@ -88,6 +88,9 @@ A OrientDB cluster is composed by two or multiple servers that are the **nodes**
       <password>orientdb</password>
     </group>
 ```
+
+To setup the Orient server cluster across a WAN, in Amazon cloud or as point-to-point refer to the [Hazelcast documentation](http://www.hazelcast.com/docs/2.1/manual/multi_html/ch12s02.html).
+
 *NOTE: Change the name and password of the group to prevent external nodes from joining it!*
 
 # Misc
