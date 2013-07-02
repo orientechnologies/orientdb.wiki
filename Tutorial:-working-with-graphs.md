@@ -51,7 +51,7 @@ Now that the schema has been created let's populate the graph with some vertices
     create record with RID #12:0
 
     orientdb> create vertex Restaurant set name = 'Charlie', type = 'French'
-    create record with RID #12:0
+    create record with RID #12:1
 
 Before to connect them using edges let's go create a new Edge type:
 
@@ -91,14 +91,14 @@ Those are the RID of the Person instances connected. In these cases the **expand
     | @RID  | @CLASS      | Name        | out_    | in_     |
     +-------+-------------+-------------+---------+---------+
     | #11:0 | Person      | Luca        | #12:0   |         |
-    | #11:1 | Person      | Jay         | #12:0   |         |
+    | #11:1 | Person      | Bill        | #12:0   |         |
     +-------+-------------+-------------+---------+---------+
 
 Much better! Now let's create the new relationship "Friend" to connect people:
 
     orientdb> create class Friend extends E
 
-And connect "Luca" with "Bill":
+And connect "Luca" with "Jay":
 
     orientdb> create edge Friend from #11:0 to #11:2
 
