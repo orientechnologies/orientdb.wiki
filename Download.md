@@ -2,9 +2,9 @@ The OrientDB development team is very active so if you've started learning Orien
 
 
 |Release |Status|Binary|Maven Repository|GIT branch|
-|--------|---------------|-----------|-------------------|
+|--------|-----|-------|------|----------|
 |1.5.0-SNAPSHOT|SNAPSHOT| - | [Maven Repository](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.5.0-SNAPSHOT/) |[develop](https://github.com/orientechnologies/orientdb/tree/develop)
-|1.4.2|SNAPSHOT|-|[Maven Repository](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.4.2-SNAPSHOT/)|SNAPSHOT for Hot Fixes|[hotfix-1.4.2](https://github.com/orientechnologies/orientdb/tree/hotfix-1.4.2)|
+|1.4.2|SNAPSHOT for Hot Fixes|-|[Maven Repository](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.4.2-SNAPSHOT/)|[hotfix-1.4.2](https://github.com/orientechnologies/orientdb/tree/hotfix-1.4.2)|
 |1.4.1|Stable|[Graph Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-graphed-1.4.1.zip) - [Standard Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-1.4.1.zip)|[master](https://github.com/orientechnologies/orientdb/tree/master)|
 
 ------------
