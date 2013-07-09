@@ -1,11 +1,11 @@
 The OrientDB development team is very active so if you've started learning OrientDB right now we suggest to clone the source repository and use the "develop" branch (latest SNAPSHOT). Follow these [instructions](https://github.com/orientechnologies/orientdb/wiki/Download#compile-it-by-your-own). Is a snapshot stable enough? All the SNAPSHOTs pass the thousands of test cases, so the answer is YES. However don't worry, we usually create a new stable release from the SNAPSHOT about every 3 months. If however you're afraid using a SNAPSHOT yet, it's ok: use a [stable one](http://www.orientdb.org/download.htm) and follow the **[[Installation instructions|Installation]]**.
 
 
-|Release |Status|Binary|Maven Repository|GIT branch|
+|Release |Status|Suggested for|Binary|Maven Repository|GIT branch|
 |--------|-----|-------|------|----------|
-|1.5.0-SNAPSHOT|SNAPSHOT| - | [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.5.0-SNAPSHOT/) |[develop](https://github.com/orientechnologies/orientdb/tree/develop)
-|1.4.2|SNAPSHOT Hot Fixes|-|[Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.4.2-SNAPSHOT/)|[hotfix-1.4.2](https://github.com/orientechnologies/orientdb/tree/hotfix-1.4.2)|
-|1.4.1|Stable|[Graph Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-graphed-1.4.1.zip) - [Standard Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-1.4.1.zip)|[Regular](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/orientdb/1.4.1/)|[master](https://github.com/orientechnologies/orientdb/tree/master)|
+|1.5.0-SNAPSHOT|SNAPSHOT|Development| - | [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.5.0-SNAPSHOT/) |[develop](https://github.com/orientechnologies/orientdb/tree/develop)
+|1.4.2|Hot Fixes|Production|-|[Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.4.2-SNAPSHOT/)|[hotfix-1.4.2](https://github.com/orientechnologies/orientdb/tree/hotfix-1.4.2)|
+|1.4.1|Stable|Production|[Graph Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-graphed-1.4.1.zip) - [Standard Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-1.4.1.zip)|[Regular](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/orientdb/1.4.1/)|[master](https://github.com/orientechnologies/orientdb/tree/master)|
 
 ------------
 ## What distribution should I use ? ##
