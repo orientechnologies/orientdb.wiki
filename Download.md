@@ -1,7 +1,7 @@
-# Instructions for the impatient people #
+The OrientDB development team is very active so if you've started learning OrientDB we suggest to clone the source repository and use the "develop" branch (latest SNAPSHOT). Follow these [instructions](#Compile_it_by_your_own). Is a snapshot stable enough? All the SNAPSHOTs pass the thousands of test cases, so the answer is YES. However don't worry, we usually create a new stable release from the SNAPSHOT each 3 months. If however you're afraid using a SNAPSHOT yet, then use a [stable one](http://www.orientdb.org/download.htm) and follow the **[[Installation instructions|Installation]]**.
 
-Download an **[Official release](http://www.orientdb.org)** or get single binaries as jars from the Sonatype's **[Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/)**. Want latest fresh **[SNAPSHOT](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/)**? Once you've download OrientDB follow the **[[Installation instructions|Installation]]**.
 ------------
+
 # What distribution should I use ? #
 
 OrientDB comes with 2 distributions:
