@@ -160,6 +160,14 @@ Then follow these simple steps:
 
 At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-graphed-1.5.0-SNAPSHOT. Use it as a normal OrientDB distribution directory.
 
+Every time you want to update your distribution with last changes do:
+
+```
+> git pull origin develop
+> ant clean installg
+```
+At the end of the build your distribution (../releases/orientdb-graphed-1.5.0-SNAPSHOT) will be updated with last OrientDB libraries.
+
 # Badges
 
 Below the badges you can use in your web site, application and presentation to say to the world "Hey, I'm using OrientDB!". The best would be linking that button to the web site: <http://www.orientdb.org>
