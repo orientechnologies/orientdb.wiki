@@ -144,8 +144,12 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     </repository>
 ```
 ## Compile it by your own ##
-To have always last version follow these steps:
+The OrientDB development team is very active, so if your in the middle of the development of your application we suggest to use last SNAPSHOT from the git source repository. All you need is:
+- [JDK (Java Development Kit) 6+](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+- [git](http://git-scm.com/) SCM tool
+- [Apache Ant v1.8.2+](http://ant.apache.org/manual/install.html)
 
+Then follow these simple steps:
 ```
 > git clone https://github.com/nuvolabase/orientdb.git
 > cd orientdb
@@ -154,7 +158,7 @@ To have always last version follow these steps:
 > ant clean installg
 ```
 
-At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-graphed-1.5.0-SNAPSHOT.
+At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-graphed-1.5.0-SNAPSHOT. Use it as a normal OrientDB distribution directory.
 
 # Badges
 
