@@ -109,13 +109,13 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.4.0-SNAPSHOT</version>
+      <version>1.5.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.4.0-SNAPSHOT</version>
+      <version>1.5.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     
@@ -123,7 +123,7 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.4.0-SNAPSHOT</version>
+      <version>1.5.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
@@ -132,7 +132,7 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.tinkerpop.blueprints</groupId>
       <artifactId>blueprints-orient-graph</artifactId>
-      <version>2.2.0</version>
+      <version>2.4.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <!-- END BLUEPRINTS DEPENDENCY -->
