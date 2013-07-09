@@ -1,4 +1,4 @@
-The OrientDB development team is very active so if you've started learning OrientDB right now we suggest to clone the source repository and use the "develop" branch (latest SNAPSHOT). Follow these [instructions](#Compile-it-by-your-own). Is a snapshot stable enough? All the SNAPSHOTs pass the thousands of test cases, so the answer is YES. However don't worry, we usually create a new stable release from the SNAPSHOT each 3 months. If however you're afraid using a SNAPSHOT yet, then use a [stable one](http://www.orientdb.org/download.htm) and follow the **[[Installation instructions|Installation]]**.
+The OrientDB development team is very active so if you've started learning OrientDB right now we suggest to clone the source repository and use the "develop" branch (latest SNAPSHOT). Follow these [instructions](https://github.com/orientechnologies/orientdb/wiki/Download#compile-it-by-your-own). Is a snapshot stable enough? All the SNAPSHOTs pass the thousands of test cases, so the answer is YES. However don't worry, we usually create a new stable release from the SNAPSHOT each 3 months. If however you're afraid using a SNAPSHOT yet, then use a [stable one](http://www.orientdb.org/download.htm) and follow the **[[Installation instructions|Installation]]**.
 
 ------------
 
@@ -149,6 +149,8 @@ To have always last version follow these steps:
 ```
 > git clone https://github.com/nuvolabase/orientdb.git
 > cd orientdb
+> git checkout -b develop
+> git pull origin develop
 > ant clean installg
 ```
 
