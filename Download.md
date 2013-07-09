@@ -1,10 +1,10 @@
 The OrientDB development team is very active so if you've started learning OrientDB right now we suggest to clone the source repository and use the "develop" branch (latest SNAPSHOT). Follow these [instructions](https://github.com/orientechnologies/orientdb/wiki/Download#compile-it-by-your-own). Is a snapshot stable enough? All the SNAPSHOTs pass the thousands of test cases, so the answer is YES. However don't worry, we usually create a new stable release from the SNAPSHOT about every 3 months. If however you're afraid using a SNAPSHOT yet, it's ok: use a [stable one](http://www.orientdb.org/download.htm) and follow the **[[Installation instructions|Installation]]**.
 
 
-|Release |Standard Edition|Graph Edition|
+|Release |Standard Edition|Graph Edition|GIT branch|
 |--------|---------------|-----------|-------------------|
-|1.5.0-SNAPSHOT| - | - |
-|1.4.1         |https://s3.amazonaws.com/orientdb/releases/orientdb-1.4.1.zip|https://s3.amazonaws.com/orientdb/releases/orientdb-graphed-1.4.1.zip|
+|1.5.0-SNAPSHOT| - | - |[develop](https://github.com/orientechnologies/orientdb/tree/develop)
+|1.4.1         |https://s3.amazonaws.com/orientdb/releases/orientdb-1.4.1.zip|https://s3.amazonaws.com/orientdb/releases/orientdb-graphed-1.4.1.zip|[master](https://github.com/orientechnologies/orientdb/tree/master)|
 
 ------------
 ## What distribution should I use ? ##
