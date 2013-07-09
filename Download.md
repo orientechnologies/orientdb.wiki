@@ -1,10 +1,11 @@
 The OrientDB development team is very active so if you've started learning OrientDB right now we suggest to clone the source repository and use the "develop" branch (latest SNAPSHOT). Follow these [instructions](https://github.com/orientechnologies/orientdb/wiki/Download#compile-it-by-your-own). Is a snapshot stable enough? All the SNAPSHOTs pass the thousands of test cases, so the answer is YES. However don't worry, we usually create a new stable release from the SNAPSHOT about every 3 months. If however you're afraid using a SNAPSHOT yet, it's ok: use a [stable one](http://www.orientdb.org/download.htm) and follow the **[[Installation instructions|Installation]]**.
 
 
-|Release |Binary|Maven Sonatype|GIT branch|
+|Release |Binary|Maven Repository|GIT branch|
 |--------|---------------|-----------|-------------------|
-|1.5.0-SNAPSHOT| - | - |[develop](https://github.com/orientechnologies/orientdb/tree/develop)
-|1.4.1         |[Graph Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-graphed-1.4.1.zip) [Standard Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-1.4.1.zip)|[master](https://github.com/orientechnologies/orientdb/tree/master)|
+|1.5.0-SNAPSHOT| - | [Maven Repository](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.5.0-SNAPSHOT/) |[develop](https://github.com/orientechnologies/orientdb/tree/develop)
+|1.4.2|-|[Maven Repository](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.4.2-SNAPSHOT/)|[hotfix-1.4.2](https://github.com/orientechnologies/orientdb/tree/hotfix-1.4.2)|
+|1.4.1|[Graph Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-graphed-1.4.1.zip) [Standard Edition](https://s3.amazonaws.com/orientdb/releases/orientdb-1.4.1.zip)|[master](https://github.com/orientechnologies/orientdb/tree/master)|
 
 ------------
 ## What distribution should I use ? ##
@@ -77,20 +78,20 @@ Starting from 1.0rc9 the repository is the official Sonatype Maven repository, s
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.3.0</version>
+      <version>1.4.1</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.3.0</version>
+      <version>1.4.1</version>
       <type>bundle</type>
     </dependency>
     <!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.3.0</version>
+      <version>1.4.1</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
