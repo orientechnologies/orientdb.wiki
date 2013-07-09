@@ -1,7 +1,3 @@
-# SQL Where conditions
-
-# Introduction
-
 The Where condition is shared among many SQL commands.
 
 # Syntax
