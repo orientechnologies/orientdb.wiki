@@ -120,7 +120,7 @@ Records are strings. No fields are supported, no indexing, no schema.
 
 ## <a name="wiki-RecordID">RecordID</a>
 
-In OrientDB, each record has a unique ID. The RecordID (or RID) is composed in this way:
+In OrientDB, each record has an auto assigned Unique ID. The RecordID (or RID) is composed in this way:
 ```
 #[<cluster>:<position>]
 ```
