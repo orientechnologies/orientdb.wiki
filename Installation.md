@@ -16,9 +16,8 @@ OrientDB runs on every operating system that has an implementation of Java Virtu
 
 ## Java Runtime Environment
 
-OrientDB requires Java SE 6 to be installed in order to deploy the Server component. Client applications can be written using Java SE 5.
+OrientDB requires Java SE 6 to be installed in order to deploy the Server component. You can check which version of Java SE you have installed by typing "java -version" in a command shell (or a command prompt for Windows users):
 
-You can check which version of Java SE you have installed by typing "java -version" in a command shell (or a command prompt for Windows users):
 ```java
     > java -version
     
@@ -37,6 +36,15 @@ To know installation on specific environment please follow the guide below:
 - [Install on UBUNTU](http://famvdploeg.com/blog/2013/01/setting-up-an-orientdb-server-on-ubuntu/)
 - [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
 - [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
+
+If you've a Linux/Unix/MacOSX system assure you have the rights to execute the commands located in the "bin" directory. Just follow these simple steps:
+
+```
+> cd bin
+> chmod u+x *.sh
+```
+
+Now all the files with extension *.sh, like the server.sh and console.sh can be executed.
 
 ### Contents of the archive
 
