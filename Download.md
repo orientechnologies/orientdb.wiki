@@ -172,7 +172,13 @@ Every time you want to update your distribution with last changes do:
 > git pull origin develop
 > ant clean installg
 ```
-At the end of the build your distribution (../releases/orientdb-graphed-1.5.0-SNAPSHOT) will be updated with last OrientDB libraries.
+At the end of the build your distribution (../releases/orientdb-graphed-1.5.0-SNAPSHOT) will be updated with last OrientDB libraries. Assure the permissions to the .sh files are ok:
+
+```
+> cd ../releases/orientdb-graphed-1.5.0-SNAPSHOT/bin
+> chmod u+x *.sh
+```
+
 
 # Badges
 
