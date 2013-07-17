@@ -146,6 +146,42 @@ Example:
     
     vertex1.removeProperty( "y" );
 ```
+
+## Use indices
+
+The first rule to speed up queries is to setup indexes on the key properties you use in query. For example if you have a query that is looking for all the vertices with the name 'OrientDB' you do:
+
+    graph.getVertices("name", "OrientDB");
+
+Without an index against the property "name" this execution could takes a lot of time. So let's create a new index against the "name" property:
+
+    graph.createKeyIndex("name", Vertex.class);
+
+If the name MUST be unique you can enforce this constraint by setting the index as "UNIQUE" (this is an OrientDB only feature):
+
+    graph.createKeyIndex("name", Vertex.class, new Parameter("type", "UNIQUE"));
+
+This constraint will be applied to all the Vertex and sub-types instances. To specify an index against a custom type like the "Customer" vertices use the additional parameter "class":
+
+    graph.createKeyIndex("name", Vertex.class, new Parameter("class", "Customer"));
+
+You can also have both UNIQUE index against custom types:
+
+    graph.createKeyIndex("name", Vertex.class, new Parameter("type", "UNIQUE"), new Parameter("class", "Customer"));
+
+To get a vertex or an edge by key prefix the class name to the field. For the example above use "Customer.name" in place of only "name" to use the index created against the field "name" of class "Customer":
+
+    for( Vertex v : graph.getVertices("Customer.name", "Jay") ) {
+      System.out.println("Found vertex: " + v );
+    }
+
+If the class name is not passed, then "V" is taken for vertices and "E" for edges:
+
+    graph.getVertices("name", "Jay");
+    graph.getEdges("age", 20);
+
+For more information about indexes look at [[Index guide|Indexes]].
+
 # Use Non Transactional Graph
 
 To speed up operation like on massive insertion you could avoid transactions at all by using a different class then OrientGraph: **OrientGraphNoTx**. In this case each operation is *atomic* and data is updated at each operation. When the method returns the underlying storage is updated. Use this for bulk insert ans massive operations.
