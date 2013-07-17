@@ -26,6 +26,14 @@ To create a vertex of type "Account" pass a string with the format ``"class:<nam
 
     Vertex v = graph.addVertex("class:Account");
 
+Since classes are polymorphic if you look for generic Vertices also "Account" instances are returned:
+
+    Iterable<Vertex> allVertices = graph.getVertices();
+
+To retrieve only the vertices of "Account" class:
+
+    Iterable<Vertex> accountVertices = graph.getVerticesOfClass("Account");
+
 In Blueprints Edges has the concept of "label" to distinguish between edge types. In OrientDB we binds the concept of Edge label to Edge class. To create an Edge custom type use the similar method ``createEdgeType(<name>)``:
 
     OrientGraph graph = new OrientGraph("local:/temp/db");
