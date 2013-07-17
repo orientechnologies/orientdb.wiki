@@ -26,7 +26,7 @@ The OrientDB **Object Interface** works on top of the [[Document-Database|Docume
 
 Future implementation could use also the byte-code enhancement techniques in addition.
 
-The proxied objects has a ODocument bounded to it and trasparently replicate object modifications. It also allows lazy loading of the fields: they won't be loaded from the document until the first access. To do so the object MUST implement [getters and setters](http://en.wikipedia.org/wiki/Mutator_method) since the [Javassist Proxy](http://www.jboss.org/javassist) is bounded to them.
+The proxied objects have a ODocument bounded to them and transparently replicate object modifications. It also allows lazy loading of the fields: they won't be loaded from the document until the first access. To do so the object MUST implement [getters and setters](http://en.wikipedia.org/wiki/Mutator_method) since the [Javassist Proxy](http://www.jboss.org/javassist) is bounded to them.
 In case of object load, edit an update all non loaded fields won't be lost.
 
 The database instance has an API to generate new objects already proxied, in case a non-proxied instance is passed it will be serialized, wrapped around a proxied instance and returned.
