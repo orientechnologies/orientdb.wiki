@@ -17,20 +17,23 @@ http://<server>[<:port>]/profiler/<command>/[<config>]|[<from>/<to>]
 ```
 
 Where:
-- *server* is the server where OrientDB is running
-- *port* is the http port, OrientDB listens at 2480 by default
-- *command*, is the command between:
- - *realtime* to retrieve realtime information
- - *last* to retrieve realtime information
- - *archive* to retrieve archived profiling
- - *summary* to retrieve summary of past profiling
- - *start* to start profiling
- - *stop* to stop profiling
- - *reset* to reset the profiler (equals to stop+start)
- - *status* to know the status of profiler
- - *configure* to configure profiling
- - *metadata* to retrieve metadata
+- **server** is the server where OrientDB is running
+- **port** is the http port, OrientDB listens at 2480 by default
+- **command**, is the command between:
+ - **realtime** to retrieve realtime information
+ - **last** to retrieve realtime information
+ - **archive** to retrieve archived profiling
+ - **summary** to retrieve summary of past profiling
+ - **start** to start profiling
+ - **stop** to stop profiling
+ - **reset** to reset the profiler (equals to stop+start)
+ - **status** to know the status of profiler
+ - **configure** to configure profiling
+ - **metadata** to retrieve metadata
 
+Example:
+
+    http://localhost:2480/profiler/realtime
 
 # Metric type
 
