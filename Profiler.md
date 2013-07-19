@@ -1,7 +1,3 @@
-# Profiler
-
-# Introduction
-
 OrientDB has en embedded profiler that collects all the metrics about the engine and the system where is running.
 
 # Automatic dump
@@ -13,6 +9,28 @@ When you incur in problems, the best way to produce information about OrientDB i
 ```
 
 This will dump the profiler in the console every 60 seconds and resets the metrics after the dump. For more information about settings look at [[Parameters|Performance-Tuning#parameters]].
+
+# Retrieve profiler metrics via HTTP
+
+```java
+http://<server>[<:port>]/profiler/<command>/[<config>]|[<from>/<to>]
+```
+
+Where:
+- *server* is the server where OrientDB is running
+- *port* is the http port, OrientDB listens at 2480 by default
+- *command*, is the command between:
+ - *realtime* to retrieve realtime information
+ - *last* to retrieve realtime information
+ - *archive* to retrieve archived profiling
+ - *summary* to retrieve summary of past profiling
+ - *start* to start profiling
+ - *stop* to stop profiling
+ - *reset* to reset the profiler (equals to stop+start)
+ - *status* to know the status of profiler
+ - *configure* to configure profiling
+ - *metadata* to retrieve metadata
+
 
 # Metric type
 
