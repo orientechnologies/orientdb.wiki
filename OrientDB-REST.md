@@ -88,6 +88,7 @@ The supported special types are:
 ## Connect ##
 
 ### GET - Connect ###
+Connect to a remote server using basic authentication.
 
 Syntax: `http://<server>:[<port>]/connect/<database>`
 
