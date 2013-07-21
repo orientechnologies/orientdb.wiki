@@ -94,6 +94,12 @@ Syntax: `http://<server>:[<port>]/connect/<database>`
 ### Example ###
 
 HTTP GET request: `http://localhost:2480/connect/demo`
+HTTP response: 200 if ok, otherwise 401.
+
+## Database ##
+
+### GET - Database ###
+HTTP GET request: `http://localhost:2480/database/demo`
 HTTP response:
 ```json
     {
@@ -112,7 +118,6 @@ HTTP response:
           "defaultCluster": 3, "records": 0}, 
     ...
 ```
-<a name="class" href="#class"></a>
 
 ## Class ##
 
