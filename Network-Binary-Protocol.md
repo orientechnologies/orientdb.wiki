@@ -717,7 +717,9 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # <a name="wiki-History">History</a>
-
+## <a name="wiki-Version_16">Version 16</a>
+Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, DB_DROP, DB_EXIST commands.
+This is required to support both local and plocal storages.
 ## <a name="wiki-Version_15">Version 15</a>
 
  1. SET types are stored in different way then LIST. Before rel. 15 both were stored between squared braces [] while now SET are stored between <>
@@ -744,6 +746,7 @@ To support upcoming auto-sharding support feature following changes were done
 # <a name="wiki-Compatibility">Compatibility</a>
 
 Current release of OrientDB server supports older client versions.
+- version 16: 100% compatible. 1.5-SNAPSHOT
 - version 15: 100% compatible. 1.4-SNAPSHOT
 - version 14: 100% compatible. 1.4-SNAPSHOT
 - version 13: 100% compatible. 1.3-SNAPSHOT
