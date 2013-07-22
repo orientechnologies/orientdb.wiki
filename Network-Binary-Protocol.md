@@ -388,9 +388,15 @@ Closes the database and the network connection to the OrientDB Server instance. 
 Asks if a database exists in the OrientDB Server instance. It returns true (non-zero) or false (zero).
 
 ```xml
-    Request:  (database-name:string) <-- before 1.0rc1 this was empty
+    Request:  (database-name:string) <-- before 1.0rc1 this was empty (server-storage-type:string - since 1.5-snapshot)
     Response: (result:byte)
 ```
+
+Where:
+- **server-storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
+  - local or plocal as a persistent database
+  - memory, as a volatile database
+
 
 ## <a name="wiki-DB_RELOAD">DB_RELOAD</a>
 
@@ -406,9 +412,14 @@ Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster
 Removes a database from the OrientDB Server instance. It returns nothing if the database has been deleted or throws a OStorageException if the database doesn't exists.
 
 ```
-Request:  (database-name:string)
+Request:  (database-name:string)(server-storage-type:string - since 1.5-snapshot)
 Response: empty
 ```
+
+Where:
+- **server-storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
+  - local or plocal as a persistent database
+  - memory, as a volatile database
 
 ## <a name="wiki-DB_SIZE">DB_SIZE</a>
 
