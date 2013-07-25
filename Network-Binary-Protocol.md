@@ -529,13 +529,13 @@ Where:
 - **ignore-cache**, tells if the cache must be ignored: 1 = ignore the cache, 0 = not ignore. since protocol v.9 (introduced in release 1.0rc9)
 - **load-tombstones**, the flag which indicates whether information about deleted record should be loaded. The flag is applied only to autosharded storage and ignored otherwise.
 - **payload-status** can be:
-  - 0: no records remain to be fetched
-  - 1: a record is returned as resultset
-  - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access. This value is not currently used.
+ - 0: no records remain to be fetched
+ - 1: a record is returned as resultset
+ - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access. This value is not currently used.
 - **record-type** is
-  - 'b': raw bytes
-  - 'f': flat data
-  - 'd': document
+ - 'b': raw bytes
+ - 'f': flat data
+ - 'd': document
 
 ## <a name="wiki-RECORD_CREATE">RECORD_CREATE</a>
 
@@ -548,9 +548,9 @@ Response: (cluster-position:long)(record-version:int)
 Where:
 - **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one.
 - **record-type** is:
-  - 'b': raw bytes
-  - 'f': flat data
-  - 'd': document
+ - 'b': raw bytes
+ - 'f': flat data
+ - 'd': document
 
 and **mode** is:
 - 0 = synchronous (default mode waits for the answer)
@@ -614,30 +614,30 @@ Response:
 Where the request:
 - **mode** can be 'a' for asynchronous mode and 's' for synchronous mode
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
-  - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
-  - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
-  - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
-  - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
+ - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
+ - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
+ - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
+ - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
 - **command-payload** is the command's serialized payload (see below [SQL command payload](#SQL_command_payload))
 
 Response is different for synchronous and asynchronous request:
 - **synchronous**:
-  - **synch-result-type** can be:
-    - 'n', means null result
-    - 'r', means single record returned
-    - 'l', collection of records. The format is:
-      -  an integer to indicate the collection size
-      -  all the records one by one
-    - 'a', serialized result, a byte[] is sent
-  - **synch-result-content**, can only be a record
-  - **pre-fetched-record-size**, as the number of pre-fetched records not directly part of the result set but joined to it by fetching
-  - **pre-fetched-record** as the pre-fetched record content
+ - **synch-result-type** can be:
+  - 'n', means null result
+  - 'r', means single record returned
+  - 'l', collection of records. The format is:
+   -  an integer to indicate the collection size
+   -  all the records one by one
+  - 'a', serialized result, a byte[] is sent
+ - **synch-result-content**, can only be a record
+ - **pre-fetched-record-size**, as the number of pre-fetched records not directly part of the result set but joined to it by fetching
+ - **pre-fetched-record** as the pre-fetched record content
 - **asynchronous**:
-  - **asynch-result-type** can be:
-    - 0: no records remain to be fetched
-    - 1: a record is returned as a resultset
-    - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
-  - **asynch-result-content**, can only be a record
+ - **asynch-result-type** can be:
+  - 0: no records remain to be fetched
+  - 1: a record is returned as a resultset
+  - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
+ - **asynch-result-content**, can only be a record
 
 ### <a name="wiki-SQL_command_payload">SQL command payload</a>
 
