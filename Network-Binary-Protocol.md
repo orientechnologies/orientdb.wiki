@@ -1,6 +1,6 @@
 # Network BINARY protocol specification
 
-Current protocol version for 1.4.0-SNAPSHOT: **15**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.5.0-SNAPSHOT: **17**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 - [Introduction](#Introduction)
   - [Connection](#Connection)
@@ -606,9 +606,12 @@ Executes remote commands:
 
 ```
 Request:  (mode:byte)(class-name:string)(command-payload-length:int)(command-payload)
-Response: [(payload-status:byte)[(content:?)]*]+
+Response:
+- synchronous commands: [(synch-result-type:byte)[(synch-result-content:?)]]+
+- asynchronous commands: [(asynch-result-type:byte)[(asynch-result-content:?)]*](pre-fetched-record-size)[(pre-fetched-record)]*+
 ```
-Where:
+
+Where the request:
 - **mode** can be 'a' for asynchronous mode and 's' for synchronous mode
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
   - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
@@ -616,15 +619,25 @@ Where:
   - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
   - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
 - **command-payload** is the command's serialized payload (see below [SQL command payload](#SQL_command_payload))
-- **payload-status** will be:
-  - 0: no records remain to be fetched
-  - 1: a record is returned as a resultset
-  - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access.
-  - 'n', means null result
-  - 'r', means single record returned
-  - 'a', serialized result
-  - 'l', collection of records
-- **content**, depends on the payload-status.
+
+Response is different for synchronous and asynchronous request:
+- **synchronous**:
+  - **synch-result-type** can be:
+    - 'n', means null result
+    - 'r', means single record returned
+    - 'l', collection of records. The format is:
+      -  an integer to indicate the collection size
+      -  all the records one by one
+    - 'a', serialized result, a byte[] is sent
+  - **synch-result-content**, can only be a record
+  - **pre-fetched-record-size**, as the number of pre-fetched records not directly part of the result set but joined to it by fetching
+  - **pre-fetched-record** as the pre-fetched record content
+- **asynchronous**:
+  - **asynch-result-type** can be:
+    - 0: no records remain to be fetched
+    - 1: a record is returned as a resultset
+    - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
+  - **asynch-result-content**, can only be a record
 
 ### <a name="wiki-SQL_command_payload">SQL command payload</a>
 
@@ -720,6 +733,9 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # <a name="wiki-History">History</a>
+## <a name="wiki-Version_17">Version 17</a>
+Synchronous commands can send fetched records like asynchronous one.
+
 ## <a name="wiki-Version_16">Version 16</a>
 Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, DB_DROP, DB_EXIST commands.
 This is required to support both local and plocal storages.
@@ -749,6 +765,7 @@ To support upcoming auto-sharding support feature following changes were done
 # <a name="wiki-Compatibility">Compatibility</a>
 
 Current release of OrientDB server supports older client versions.
+- version 17: 100% compatible. 1.5
 - version 16: 100% compatible. 1.5-SNAPSHOT
 - version 15: 100% compatible. 1.4-SNAPSHOT
 - version 14: 100% compatible. 1.4-SNAPSHOT
