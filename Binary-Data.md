@@ -35,7 +35,7 @@ Pros:
 Cons:
 - Binary data can't be automatically distributed using the OrientDB cluster
 
-## Store it as Document's field
+## Store it as a Document field
 
 ODocument class is able to manage binary data in form of {{{byte[(byte array). Example:
 ```java
@@ -46,16 +46,19 @@ ODocument class is able to manage binary data in form of {{{byte[(byte array). E
 
 This is the easiest way to keep the binary data inside the database, but it's not really efficient on large BLOB because the binary content is serialized in Base64. This means a waste of space (33% more) and a run-time cost in marshalling/unmarshalling.
 
+Also be aware that once the binary data reaches a certain size (10 MB in some recent testing), the database's performance can decrease significantly. If this occurs, the solution is to use the ORecordBytes solution described below.
+
 Pros:
 - Easy to write
 
 Cons:
 - Waste of space +33%
 - Run-time cost of marshalling/unmarshalling
+- Significant performance decrease once the binary reaches a certain large size
 
 ## Store it with ORecordBytes
 
-The ORecordBytes class is a record implementation able to store binary content without conversions (see above). This is the faster way to handle binary data with OrientDB but needs a separate record to handle it.
+The ORecordBytes class is a record implementation able to store binary content without conversions (see above). This is the faster way to handle binary data with OrientDB but needs a separate record to handle it. This technique also offers the highest performance when storing and retrieving large binary data records.
 
 Example:
 ```java
