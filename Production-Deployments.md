@@ -23,7 +23,7 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 [Skypaz](http://www.skypaz.com) is an integration platform-as-a-service using OrientDB to transactions monitoring (1M trx/day) for analytics and billing purposes.
 
 ### [Floify](https://floify.com)
-<a href="https://floify.com"><img src="http://www.orientdb.org/floify.png"/></a>
+<a href="https://floify.com"><img src="http://www.orientdb.org/images/floify.png"/></a>
 [Floify](https://floify.com): your personal file clerk, getting you to loan approval faster, with fewer surprises, and with less hassle. [Floify](https://floify.com) uses OrientDB's Document database to store all its data, including binary files up to 10 MB in size. OrientDB's speed, ease-of-use during development, and ability to embed in a Java application made it a clear choice for Floify's persistence mechanism.
 
 ### [BaasBox](http://www.baasbox.com)
