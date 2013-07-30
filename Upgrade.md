@@ -57,7 +57,7 @@ To migrate your LOCAL storage to the new PLOCAL you've to export and reimport th
     orientdb> import database /temp/db.json.gzip
     orientdb> quit
 
-5) If you access to the database in the same JVM remember to change the URL from "local:<path>" to "plocal:<path>"
+5) If you access to the database in the same JVM remember to change the URL from "local:" to "plocal:"
 
 # API history
  - 1.4.x Blueprints becomes the new standard API for the Graph Database. All the GraphDB APIs are deprecated
