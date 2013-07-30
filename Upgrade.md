@@ -33,7 +33,7 @@ Starting from version 1.5.x OrientDB comes with a brand new storage engine: PLOC
 
 To migrate your LOCAL storage to the new PLOCAL you've to export and reimport the database using PLOCAL as storage engine. Follow the steps below:
 
-1) Open a new shell (Linux/Mac) or a Command Prompt (Windows)
+1) open a new shell (Linux/Mac) or a Command Prompt (Windows)
 
 2) export the database using the console. Example by exporting the database under /temp/db:
 
