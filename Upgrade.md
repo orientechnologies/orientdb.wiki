@@ -14,15 +14,9 @@ So between PATCH versions the compatibility is assured (example 1.4.0 -> 1.4.1).
 
 | FROM   | TO    | Blueprints | Document | Object | Nat.Graph | DATABASE  | PROTOCOL | PROTOCOL |
 |--------|-------|------------|----------|--------|-----------|-----------|----------|----------|
-| 1.4.x  | 1.5.x | Changed    |   OK     |   OK   |    OK     | Automatic | 16, 17   | 10       |
-|        |       | v. 2.4.x   |          |        |           |           |          |          |
-|--------|-------|------------|----------|--------|-----------|-----------|----------|----------|
-| 1.3.x  | 1.4.x | Changed    |   OK     |   OK   |    OK     | Automatic | 14, 15   | n.a.     |
-|        |       | v. 2.3.x   |          |        |           |           |          |          |
-|--------|-------|------------|----------|--------|-----------|-----------|----------|----------|
-| 1.2.x  | 1.3.x | Changed    |   OK     |   OK   |    OK     | Export &  | 12, 13   | n.a.     |
-|        |       | v. 2.2.x   |          |        |           | Re-import |          |          |
-|--------|-------|------------|----------|--------|-----------|-----------|----------|----------|
+| 1.4.x  | 1.5.x | Changed  v. 2.4.x   |   OK     |   OK   |    OK     | Automatic | 16, 17   | 10       |
+| 1.3.x  | 1.4.x | Changed   v. 2.3.x  |   OK     |   OK   |    OK     | Automatic | 14, 15   | n.a.     |
+| 1.2.x  | 1.3.x | Changed v2.2.x | OK |   OK   |    OK     | Export & Re-import | 12, 13   | n.a.     |
 
 References:
 
@@ -59,5 +53,4 @@ References:
 
 # API history
  - 1.4.x Blueprints becomes the new standard API for the Graph Database. All the GraphDB APIs are deprecated
-
 
