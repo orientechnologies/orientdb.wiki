@@ -1,6 +1,6 @@
 # Installation guide
 
-Installation needs you have downloaded OrientDB before. If you haven't an OrientDB distribution goto [[Download]].
+Installation needs you have downloaded OrientDB before. If you haven't an OrientDB distribution goto [[Download]]. If you already have a database created with OrientDB read the [[Upgrade]] page.
 
 # Installation requirements
 
