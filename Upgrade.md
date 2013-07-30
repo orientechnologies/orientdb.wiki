@@ -12,9 +12,7 @@ So between PATCH versions the compatibility is assured (example 1.4.0 -> 1.4.1).
 
 ## Compatibility Matrix
 
-|        |       |                   API                      |           | BINARY   | HTTP     |
-|  FROM  |  TO   |--------------------------------------------| DATABASE  | NETWORK  | NETWORK  |
-|        |       | Blueprints | Document | Object | Nat.Graph |           | PROTOCOL | PROTOCOL |
+| FROM   | TO    | Blueprints | Document | Object | Nat.Graph | DATABASE  | PROTOCOL | PROTOCOL |
 |--------|-------|------------|----------|--------|-----------|-----------|----------|----------|
 | 1.4.x  | 1.5.x | Changed    |   OK     |   OK   |    OK     | Automatic | 16, 17   | 10       |
 |        |       | v. 2.4.x   |          |        |           |           |          |          |
