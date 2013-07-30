@@ -1,4 +1,4 @@
-# Semantic Versioning System
+## Semantic Versioning System
 
 OrientDB uses the Semantic Versioning System (http://semver.org) where given a version number MAJOR.MINOR.PATCH,
 increment the:
@@ -23,9 +23,15 @@ References:
  - Binary Network Protocol: [[Network Binary Protocol]]
  - HTTP Network Protocol: [[OrientDB REST]]
  
-
 # Migrate from LOCAL storage engine to PLOCAL
+Starting from version 1.5.x OrientDB comes with a brand new storage engine: PLOCAL (Paginated LOCAL). It's persistent like the LOCAL, but stores information in different way. Below the main differences with LOCAL:
+ - records are stored in cluster files, while with LOCAL was split between cluster and data-segments
+ - more durable than LOCAL because the append-on-write mode
+ - minor contention locks on writes: this means more concurrency
+ - it doesn't use Memory Mapping techniques (MMap) so the behavior is more "predictable"
 
+
+To migrate your LOCAL storage to the new PLOCAL you've to export and reimport the database using PLOCAL as storage engine. Follow the steps below:
 1) Open a new shell (Linux/Mac) or a Command Prompt (Windows)
 
 2) export the database using the console. Example by exporting the database under /temp/db:
@@ -53,4 +59,3 @@ References:
 
 # API history
  - 1.4.x Blueprints becomes the new standard API for the Graph Database. All the GraphDB APIs are deprecated
-
