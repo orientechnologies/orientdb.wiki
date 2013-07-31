@@ -17,22 +17,22 @@ The [[WHERE|SQL-Where]] clause is common to the other SQL commands.
 # Examples
 
 Delete edges where date is a property which might exist in one of more edges between the two vertices:
-```java
+```sql
     DELETE EDGE from #11:101 TO #11:117 Where date >= "2012-01-15"
 ```
 
 Deletes edges filtering also by Edge's class:
-```java
+```sql
     DELETE EDGE FROM #11:101 TO #11:117 WHERE @class = 'owns' and comment like "regex of forbidden words"
 ```
 
 This is the faster alternative to <code>DELETE EDGE WHERE @class = 'owns' and date < "2011-11"</code>:
-```xml
+```sql
     DELETE EDGE Owns WHERE date < "2011-11"
 ```
 
 Deletes edges where in.price shows the condition on 'to vertex' for the edge
-```xml
+```sql
     DELETE EDGE Owns WHERE date < "2011-11" and in.price >= 202.43      
 ```
 
@@ -40,7 +40,7 @@ Deletes edges where in.price shows the condition on 'to vertex' for the edge
 
 When User follow a company We create edge between User and company of type followCompany and CompanyFollowedBy class
 
-```xml
+```java
 node1 is User node,
 node2 is company node
 
