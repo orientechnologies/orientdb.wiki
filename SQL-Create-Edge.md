@@ -12,7 +12,7 @@ Where:
 - *class*, is the Edge's class name, or "E" if you don't use sub-types
 - *cluster*, is the cluster name where to physically store the edge
 
-## Available Since
+## History and compatibility
 
 - 1.1: the command
 - 1.2: the support for query and collection of RIDs in FROM/TO
