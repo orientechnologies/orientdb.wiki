@@ -1,1 +1,1 @@
-[[Home]], [[Download]], [[Install|Installation]], [[Upgrade]], [Professional Support](http://orientechnologies.com/support.htm), [Courses](http://orientechnologies.com/training.htm), [[Team]]
+[[Home]] - [[Download]] - [[Install|Installation]] - [[Upgrade]] - [Professional Support](http://orientechnologies.com/support.htm) - [Courses](http://orientechnologies.com/training.htm) - [[Team]]
