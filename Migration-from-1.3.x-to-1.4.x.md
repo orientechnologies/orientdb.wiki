@@ -12,6 +12,8 @@ alter database custom useClassForVertexLabel=false
 alter database custom useVertexFieldsForEdgeLabels=false
 ```
 
+If you was using Blueprints look also to the [Blueprints changes 1.x and 2.x](https://github.com/tinkerpop/blueprints/wiki/The-Major-Differences-Between-Blueprints-1.x-and-2.x).
+
 ### Export and re-import the database
 Use GREMLIN and GraphML format.
 
