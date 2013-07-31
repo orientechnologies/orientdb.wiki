@@ -10,9 +10,9 @@ Indexes can be handled like classes (or tables for RDBMS users) using the SQL la
 OrientDB can be used like a Key/Value store by using manual indexes and the HTTP protocol. Look at the [Key-Value-engine] use case.
 
 ## Index target
-Indexes can be **manual** or **automatic**. 
-Automatic indexes are automatically updated by OrientDB engine and are bound to schema properties, example "User.id". If you have a schema-less database and you want to create automatic index you need to create the class and the property before to use indexing.
-Manual indexes are handled by using SQL commands (see below) and can be used for arbitrary purposes.
+Indexes can be updated:
+- **Automatically** when are bound to schema properties, example "User.id". If you have a schema-less database and you want to create automatic index you need to create the class and the property before to use indexing.
+- **Manually**, handled by the developer using Java API and SQL commands (see below). You can use them as Persistent Maps.
 
 ## Index types
 Indexes can be of these types. The type can't be changed once created:
@@ -28,7 +28,7 @@ Indexes can be of these types. The type can't be changed once created:
  - **DICTIONARY_HASH_INDEX**, like UNIQUE but in case the key already exists replace the record with the new one
 
 ### Dictionary
-Every single database has a default manual index of type "DICTIONARY" called "**dictionary**" with Strings as keys. This is very useful to:
+Every single database has a default manual index of type "DICTIONARY" called **dictionary** with Strings as keys. This is very useful to:
 - handle root records of trees and graphs
 - handle singleton records used for configuration
 
