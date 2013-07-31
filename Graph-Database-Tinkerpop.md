@@ -151,6 +151,24 @@ Example:
     vertex1.removeProperty( "y" );
 ```
 
+### Setting multiple properties
+
+OrientDB Blueprints implementation supports setting of multiple properties in one shot against Vertices and Edges. This improve performance avoiding to save the graph element at every property set:
+
+```java
+vertex.setProperties( "name", "Jill", "age", 33, "city", "Rome", "born", "Victoria, TX" );
+```
+You can also pass a Map of values as first argument. In this case all the map entries will be set as element properties:
+
+```java
+Map<String,Object> props = new HashMap<String,Object>();
+props.put("name", "Jill");
+props.put("age", 33);
+props.put("city", "Rome");
+props.put("born", "Victoria, TX");
+vertex.setProperties( props );
+```
+
 ## Use indices
 
 The first rule to speed up queries is to setup indexes on the key properties you use in query. For example if you have a query that is looking for all the vertices with the name 'OrientDB' you do:
