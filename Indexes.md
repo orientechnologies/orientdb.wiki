@@ -1,13 +1,6 @@
-# Working with indexes
-
-
-# Introduction
-
-OrientDB supports indexes by using an innovative algorithm: the MVRB-Tree. It has the best of:
-- **B+Tree** (the most used by RDBMS and NoSQL products) and
-- **Red-Black Tree**
-
-This means fast insertion and update and super fast lookup.
+OrientDB supports 2 kind of indexes:
+- **MVRB-Tree**, the default one, as a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and super fast lookup
+- **HashIndex**, since v1.5.x, works like a HashMap so it's faster then MVRB-Tree and consumes less resources but you can use it for range queries, like: select from xxx where salary between 1000 and 2000
 
 Indexes can be handled like classes (or tables for RDBMS users) using the SQL language and prefixing with "index:" the index name. The index is like a class (or table) with 2 properties:
 - **key**, as the index's key
@@ -46,7 +39,15 @@ Where:
 - **name** logical name of index. Can be **<code>&lt;class&gt;.&lt;property&gt;</code>** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
 - **class-name** name of class that automatic index created for. Class with such name must already exist in database
 - **prop-names** comma-separated list of properties for which automatic index is created for. Property with such name must already exist in schema. If property belongs to one of the Map types (LINKMAP, EMBEDDEDMAP) you can specify will be keys or values used for index generation. Use "by key" or "by value" expressions for that, if nothing will be specified keys will be used during index creation.
-- **type**, between 'unique', 'notunique' and 'fulltext'
+- **type**, can be any index among the supported ones:
+ - **unique**, uses the MVRB-Tree algorithm. Supports range queries.
+ - **notunique**, uses the MVRB-Tree algorithm. Supports range queries.
+ - **fulltext**, uses the MVRB-Tree algorithm. Supports range queries.
+ - **dictionary**, uses the MVRB-Tree algorithm. Supports range queries.
+ - **unique_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries.
+ - **notunique_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries.
+ - **fulltext_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries.
+ - **dictionary_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries.
 - **key-type**, is the type of key (Optional). On automatic indexes is auto-determined by reading the target schema property where the index is created. If not specified for manual indexes, at run-time during the first insertion the type will be auto determined by reading the type of the class.
 
 Examples of custom index:
