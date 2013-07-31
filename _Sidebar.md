@@ -13,7 +13,7 @@
 - [[Java APIs|Java-API]]
  - [[Tinkerpop Graph Database|Graph-Database-Tinkerpop]]
  - [[Document-Database|Document-Database]]
- - [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
+ - [[Object-Database|Object-Database]]
 - [[Drivers and Language Bindings|Programming-Language-Bindings]]
 - [[SQL]]
  - [[SQL expression syntax|SQL-Where]]
