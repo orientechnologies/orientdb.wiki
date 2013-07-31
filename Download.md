@@ -79,20 +79,20 @@ Starting from 1.0rc9 the repository is the official Sonatype Maven repository, s
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.4.1</version>
+      <version>1.5.0</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.4.1</version>
+      <version>1.5.0</version>
       <type>bundle</type>
     </dependency>
     <!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.4.1</version>
+      <version>1.5.0</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
@@ -116,13 +116,13 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.5.0-SNAPSHOT</version>
+      <version>1.6.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.5.0-SNAPSHOT</version>
+      <version>1.6.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     
@@ -130,7 +130,7 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.5.0-SNAPSHOT</version>
+      <version>1.6.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
@@ -165,7 +165,7 @@ Then follow these simple steps:
 > ant clean installg
 ```
 
-At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-graphed-1.5.0-SNAPSHOT. Use it as a normal OrientDB distribution directory.
+At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-graphed-1.6.0-SNAPSHOT. Use it as a normal OrientDB distribution directory.
 
 Every time you want to update your distribution with last changes do:
 
@@ -173,12 +173,12 @@ Every time you want to update your distribution with last changes do:
 > git pull origin develop
 > ant clean installg
 ```
-At the end of the build your distribution (../releases/orientdb-graphed-1.5.0-SNAPSHOT) will be updated with last OrientDB libraries.
+At the end of the build your distribution (../releases/orientdb-graphed-1.6.0-SNAPSHOT) will be updated with last OrientDB libraries.
 
 Every time you compile a new version, assure to have the permissions to execute the .sh files under the "bin" directory:
 
 ```
-> cd ../releases/orientdb-graphed-1.5.0-SNAPSHOT/bin
+> cd ../releases/orientdb-graphed-1.6.0-SNAPSHOT/bin
 > chmod u+x *.sh
 ```
 
