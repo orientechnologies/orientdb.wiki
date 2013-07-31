@@ -1,10 +1,11 @@
 - [[Home]]
+- [[Download]], [[Install|Installation]], [[Upgrade]]
 - [[Tutorials]]
 - [[Main concepts|Concepts]]
 - [[Security]] architecture
 - [[Indexes]] to speed up searches
 - [[Caching]] levels
-- [[Distributed Architecture]], [[Distributed Routing]], [[Replication]]
+- [[Distributed Architecture]]
 - [[Transactions]]
 - [[Configuration]]
 - [[Performance tuning]]
@@ -13,6 +14,7 @@
  - [[Tinkerpop Graph Database|Graph-Database-Tinkerpop]]
  - [[Document-Database|Document-Database]]
  - [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
+- [[Drivers and Language Bindings (supported programming languages)|Programming-Language-Bindings]]
 - [[SQL]]
  - [[SQL expression syntax|SQL-Where]]
  - [[Operators|SQL-Where#operators]]
