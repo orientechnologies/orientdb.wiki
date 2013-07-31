@@ -12,11 +12,11 @@ So between PATCH versions the compatibility is assured (example 1.4.0 -> 1.4.1).
 
 ## Compatibility Matrix
 
-| FROM | TO | Instructions | Blueprints | Document | Object | Nat.Graph | DATABASE |PROTOCOL|PROTOCOL|
-|------|----|------------|----------|--------|-----------|-----------|----------|----------|
-| 1.4.x  | 1.5.x | Changed v2.4.x | [[Migration-from-1.4.x-to-1.5.x]] | OK|OK|OK| Automatic | 16, 17|10|
-| 1.3.x  | 1.4.x | Changed v2.3.x | [[Migration-from-1.3.x-to-1.4.x]] | OK|OK|OK| Automatic | 14, 15|n.a.|
-| 1.2.x  | 1.3.x | Changed v2.2.x | n.a. |OK | OK|OK| Export & Re-import | 12, 13| n.a. |
+| FROM - TO | Guide | Blueprints | Document | Object | Nat.Graph | DATABASE |PROTOCOL|PROTOCOL|
+|-----------|------------|----------|--------|-----------|-----------|----------|----------|---|
+| 1.4.x -> 1.5.x | [[Migration-from-1.4.x-to-1.5.x]] | Changed v2.4.x |  OK|OK|OK| Automatic | 16, 17|10|
+| 1.3.x -> 1.4.x | [[Migration-from-1.3.x-to-1.4.x]] | Changed v2.3.x | OK|OK|OK| Automatic | 14, 15|n.a.|
+| 1.2.x -> 1.3.x |n.a. | Changed v2.2.x | OK | OK|OK| Export & Re-import | 12, 13| n.a. |
 
 References:
 
