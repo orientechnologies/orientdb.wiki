@@ -185,6 +185,8 @@ person1.addEdge( "Friend", person2, null, null, "since", "2013-07-30" );
 
 This creates a new Edge of class "Friend" between vertices person1 and person2 with the property "since".
 
+Both methods accepts a Map<String,Object> as parameter to set one property per map entry (see above for the example).
+
 These methods are specially useful if you've declared constraints in the schema, for example a property cannot be null, and only using this methods the validation checks succeed.
 
 ## Use indices
