@@ -61,6 +61,7 @@ Every time the graph is modified an implicit transaction is started automaticall
 Changes inside a transaction will be temporary till the commit or the close of the graph instance. Concurrent threads or external clients can see the changes only when the transaction has been fully committed.
 
 Full example:
+
 ```java
 try{
   Vertex luca = graph.addVertex(null); // 1st OPERATION: IMPLICITLY BEGIN A TRANSACTION
@@ -79,6 +80,13 @@ try{
 ```
 
 Surrounding the transaction between a try/catch assure that any errors will rollback the transaction to the previous status for all the involved elements.
+
+## Auto-retry
+Starting from v.1.5 transactions auto retry if a timeout exception occurs. This happens in case of deadlocks or network latency. By default the AutoRetry setting is 10 but you can adjust, or disable with 0, by calling:
+
+```java
+((OTransactionOptimistic) graph.getRawGraph().getTransaction()).setAutoRetries( 0 );
+```
 
 # Work with vertexes and edges
 
