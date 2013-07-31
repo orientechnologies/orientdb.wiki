@@ -1,7 +1,3 @@
-
-
-# Requirements
-
 To use the TinkerPop Graph Database interface you must include these jars in your classpath:
 ```
     orient-commons-*.jar
