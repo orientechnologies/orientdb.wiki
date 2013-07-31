@@ -16,10 +16,16 @@ Manual indexes are handled by using SQL commands (see below) and can be used for
 
 ## Index types
 Indexes can be of these types. The type can't be changed once created:
-- **UNIQUE**, doesn't allow duplicates. For composite index means uniqueness of composite keys.
-- **NOTUNIQUE**, allows duplicates
-- **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator CONTAINSTEXT
-- **DICTIONARY**, like UNIQUE but in case the key already exists replace the record with the new one
+- MVRB-Tree algorithm:
+ - **UNIQUE**, doesn't allow duplicates. For composite index means uniqueness of composite keys.
+ - **NOTUNIQUE**, allows duplicates
+ - **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator CONTAINSTEXT
+ - **DICTIONARY**, like UNIQUE but in case the key already exists replace the record with the new one
+- HashIndex algorithm, only since v1.5.x:
+ - **UNIQUE_HASH_INDEX**, doesn't allow duplicates. For composite index means uniqueness of composite keys.
+ - **NOTUNIQUE_HASH_INDEX**, allows duplicates
+ - **FULLTEXT_HASH_INDEX**, by indexing any single word of the text. It's used in query with the operator CONTAINSTEXT
+ - **DICTIONARY_HASH_INDEX**, like UNIQUE but in case the key already exists replace the record with the new one
 
 ### Dictionary
 Every single database has a default manual index of type "DICTIONARY" called "**dictionary**" with Strings as keys. This is very useful to:
@@ -44,10 +50,10 @@ Where:
  - **notunique**, uses the MVRB-Tree algorithm. Supports range queries.
  - **fulltext**, uses the MVRB-Tree algorithm. Supports range queries.
  - **dictionary**, uses the MVRB-Tree algorithm. Supports range queries.
- - **unique_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries.
- - **notunique_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries.
- - **fulltext_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries.
- - **dictionary_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries.
+ - **unique_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
+ - **notunique_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
+ - **fulltext_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
+ - **dictionary_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
 - **key-type**, is the type of key (Optional). On automatic indexes is auto-determined by reading the target schema property where the index is created. If not specified for manual indexes, at run-time during the first insertion the type will be auto determined by reading the type of the class.
 
 Examples of custom index:
