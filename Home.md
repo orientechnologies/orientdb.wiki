@@ -12,6 +12,8 @@
 - Meet the [[Team]] behind OrientDB and [[Contribute|Contribute-to-OrientDB]] to the project.
 
 ## Migrations
+Look at the [[Upgrade]] page to see the difference between versions and how to upgrade. Below the quick link to the upgrade of last 2 versions:
+- [Migration from version 1.4.x to version 1.5.x](wiki/Migration-from-1.4.x-to-1.5.x)
 - [Migration from version 1.3.x to version 1.4.x](wiki/Migration-from-1.3.x-to-1.4.x)
 
 ## Reference documentation
