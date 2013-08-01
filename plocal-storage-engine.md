@@ -1,0 +1,5 @@
+- how it works
+- difference with local
+- settings: how affects the behavior
+- current limitation
+- roadmap
