@@ -40,7 +40,7 @@ When fuzzy check points will be implemented we will cut unneeded part of WAL dur
 We plan to finish fuzzy checkpoints during a month.
 
 But whether we use fuzzy checkpoints or not we can not append to the WAL forever.
-Each WAL is split by segments, when WAL size is exceed maximum allowed size the oldest WAL segment will be deleted and new empty one will be created. 
+WAL is split by segments, when WAL size is exceed maximum allowed size the oldest WAL segment will be deleted and new empty one will be created. 
 The segments size are controlled by storage.wal.maxSegmentSize in MB.
 The maximum WAL size is set by property storage.wal.maxSize in MB.
 
