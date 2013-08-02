@@ -1,4 +1,11 @@
-OrientDB supports SQL as query language with some differences with the standard one.
+OrientDB supports SQL as query language with some differences with the standard one. We decided to avoid creating Yet-Another-Query-Language, but rather start from the famous SQL and apply some extensions to work with graphs. This is because all the developers already knows SQL.
+
+If you want learn SQL use the many online courses like:
+- http://www.w3schools.com/sql/sql_intro.asp
+- http://www.sqlcourse2.com/intro2.html
+- http://www.youtube.com/playlist?list=PLD20298E653A970F8
+
+Or order any book like those: http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql
 
 ## JOINs
 The most important difference between a Graph Database and a Relational Database is the missing of JOINs to cross a relationship in favor of direct LINK.
