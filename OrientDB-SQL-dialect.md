@@ -26,6 +26,15 @@ In OrientDB becomes:
 
     select * from Employee where city.country.name = 'Italy'
 
+## Projections
+In SQL projections are mandatory and you can use the star character (*) to include all the fields. OrientDB supports also the absence of any projections. This means you want the entire record. Example:
+
+    select * from Customer
+
+In OrientDB works also as:
+
+    select from Customer
+
 ## DISTINCT
 OrientDB supports DISTINCT not as keyword but as function, so if your query is:
 
@@ -35,3 +44,19 @@ You've to change in:
 
     select DISTINCT( name ) from City
 
+## HAVING
+
+OrientDB has not HAVING keyword, but with a nested query it's easy to get the same result. Example in standard SQL:
+
+    select city, sum(salary) as salary
+    from Employee
+    group by city
+    having salary > 0
+
+This group all the salaries by city extracting the result of aggregates with the total salary bigger than 1,000 dollars. In OrientDB the HAVING conditions go in the containing select:
+
+    select (
+      select city, sum(salary) as salary
+      from Employee
+      group by city
+   ) where salary > 0
