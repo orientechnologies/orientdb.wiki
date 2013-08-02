@@ -67,3 +67,13 @@ This group all the salaries by city extracting the result of aggregates with the
       from Employee
       group by city
    ) where salary > 0
+
+## Select from multiple target
+
+OrientDB allows only one class (like table) as target, so if you want to select from 2 classes you've to execute 2 sub queries and join them with the UNION function:
+
+select from E, V
+
+In OrientDB is:
+
+select expand( $c ) let $a = ( select from E ), $b = ( select from V ), $c = union( $a, $b )
