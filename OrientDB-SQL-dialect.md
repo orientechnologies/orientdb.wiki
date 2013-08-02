@@ -72,8 +72,8 @@ This group all the salaries by city extracting the result of aggregates with the
 
 OrientDB allows only one class (like table) as target, so if you want to select from 2 classes you've to execute 2 sub queries and join them with the UNION function:
 
-select from E, V
+    select from E, V
 
 In OrientDB is:
 
-select expand( $c ) let $a = ( select from E ), $b = ( select from V ), $c = union( $a, $b )
+    select expand( $c ) let $a = ( select from E ), $b = ( select from V ), $c = union( $a, $b )
