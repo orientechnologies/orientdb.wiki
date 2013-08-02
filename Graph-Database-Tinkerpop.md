@@ -24,6 +24,15 @@ To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin) la
     groovy-*.jar
 ```
 
+If you use OrientDB v1.4.x or major with the Deprecated Native API, set this configuration to make the new graphs compatible with the deprecated API:
+
+```sql
+alter database custom useLightweightEdges=false
+alter database custom useClassForEdgeLabel=false
+alter database custom useClassForVertexLabel=false
+alter database custom useVertexFieldsForEdgeLabels=false
+```
+
 # Introduction
 
 [Tinkerpop](http://www.tinkerpop.com) is a complete stack of projects to handle Graphs:
