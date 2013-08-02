@@ -15,7 +15,7 @@ Local storage uses MMAP implementation and it means that caching of read and wri
 
 The decision to split responsibilities between 2 caches is based on the fact that characters of distribution of "read" and "write" data are different and they should be processed separately.
 
-We replaced MMAP by our own cache solution because we needed low level integration with cache life cycle  to provide fast and durable integration between WAL and disk cache. Also we expect that when cache implementation will be finished issues like https://github.com/orientechnologies/orientdb/issues/1339 and https://github.com/orientechnologies/orientdb/issues/1339 will be fixed automatically.
+We replaced MMAP by our own cache solution because we needed low level integration with cache life cycle  to provide fast and durable integration between WAL and disk cache. Also we expect that when cache implementation will be finished issues like https://github.com/orientechnologies/orientdb/issues/1202 and https://github.com/orientechnologies/orientdb/issues/1339 will be fixed automatically.
 
 Despite of the fact that write cache is still not finished it does not mean that plocal storage is not fully functional. You can use plocal storage and can notice that after server crash it will restore itself.
 
