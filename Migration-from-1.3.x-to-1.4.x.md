@@ -2,6 +2,10 @@
 
 OrientDB 1.4.x uses a new optimized structure to manage graphs. You can use the new OrientDB 1.4.x API against graph databases created with OrientDB 1.3.x setting few properties at database level. In this way you can continue to work with your database but remember that this doesn't use the new structure so it's strongly suggested to export and import the database.
 
+### Blueprints changes
+
+If you was using Blueprints look also to the [Blueprints changes 1.x and 2.x](https://github.com/tinkerpop/blueprints/wiki/The-Major-Differences-Between-Blueprints-1.x-and-2.x).
+
 ### Working with database created with 1.3.x
 
 Execute these commands against the open database:
@@ -12,7 +16,17 @@ alter database custom useClassForVertexLabel=false
 alter database custom useVertexFieldsForEdgeLabels=false
 ```
 
-If you was using Blueprints look also to the [Blueprints changes 1.x and 2.x](https://github.com/tinkerpop/blueprints/wiki/The-Major-Differences-Between-Blueprints-1.x-and-2.x).
+### Base class changed for Graph elements
+Before 1.4.x the base classes for Vertices was "OGraphVertex" with alias "V" and for Edges was "OGraphEdge" with alias "E". Starting from v1.4 the base class for Vertices is "V" and "E" for Edges. So if in your code you referred "V" and "E" for inheritance nothing is changed (because "V" and "E" was the aliases of OGraphVertex and "OGraphEdge"), but if you used directly "OGraphVertex" and "OGraphEdge" you need to replace them into "V" and "E".
+
+If you don't export and import the database you can rename the classes by hand typing these commands:
+
+```sql
+alter class OGraphVertex shortname null
+alter class OGraphVertex name V
+alter class OGraphEdge shortname=null
+alter class OGraphEdge name E
+```
 
 ### Export and re-import the database
 Use GREMLIN and GraphML format.
