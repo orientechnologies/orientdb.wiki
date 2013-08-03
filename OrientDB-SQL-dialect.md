@@ -55,18 +55,22 @@ You've to change in:
 
 OrientDB has not HAVING keyword, but with a nested query it's easy to get the same result. Example in standard SQL:
 
+```SQL
     select city, sum(salary) as salary
     from Employee
     group by city
     having salary > 0
+```
 
 This group all the salaries by city extracting the result of aggregates with the total salary bigger than 1,000 dollars. In OrientDB the HAVING conditions go in the containing select:
 
+```SQL
     select (
       select city, sum(salary) as salary
       from Employee
       group by city
-   ) where salary > 0
+    ) where salary > 0
+```
 
 ## Select from multiple target
 
