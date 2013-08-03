@@ -54,6 +54,6 @@ Placing of part of the record on new page requires to log in WAL not only new bu
 1. RECORD_GROW_FACTOR the factor which shows how many space record will consume during initial creation. If record size is 100 bytes and RECORD_GROW_FACTOR  is 2 record will consume 200 bytes. Additional 100 bytes will be reused when record will grow.
 2. RECORD_OVERFLOW_GROW_FACTOR the factor shows how many additional space will be added to the record when record size will exceed initial record size. If record consumed 200 bytes and additional 20 bytes will be needed and RECORD_OVERFLOW_GROW_FACTOR is 1.5 then record will consume 300 bytes after update. Additional 80 bytes will be used during next record updates.
 
-Default value for both parameters is 1.2.
+Default value for both parameters are 1.2.
 
 - roadmap
