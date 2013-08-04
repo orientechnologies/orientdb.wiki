@@ -58,4 +58,4 @@ Placing of part of the record on new page requires to log in WAL not only new bu
 
 Default value for both parameters are 1.2.
 
-3. USE_WAL if you prefer that some clusters will be faster but not durable you can set this parameter to false.
+3. USE_WAL if you prefer that some clusters will be faster but not durable you can set this parameter to false. 
