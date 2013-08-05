@@ -1,6 +1,6 @@
 OrientDB supports 2 kind of indexes:
 - **MVRB-Tree**, the default one, as a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and super fast lookup
-- **HashIndex**, since v1.5.x, works like a HashMap so it's faster then MVRB-Tree and consumes less resources but you can use it for range queries, like: select from xxx where salary between 1000 and 2000
+- **HashIndex**, since v1.5.x, works like a HashMap so it's faster then MVRB-Tree and consumes less resources but you cannot use it for range queries, like: select from xxx where salary between 1000 and 2000
 
 Indexes can be handled like classes (or tables for RDBMS users) using the SQL language and prefixing with "index:" the index name. The index is like a class (or table) with 2 properties:
 - **key**, as the index's key
