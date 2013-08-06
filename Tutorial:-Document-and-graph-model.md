@@ -27,7 +27,7 @@ A graph represents a network-like structure consisting in vertices (also known a
    - link to outgoing vertex (also known as tail)
    - label that defines the type of connection/relationship between head and tail vertex
 
-Mandatory properties aside, each vertex or edge can also hold a set of custom properties that can be defined by us, which might look like vertices and edges being similar to documents. In the table below you can find a comparison between the graph model, the classic relational data model and  the OrientDB document model:
+Mandatory properties aside, each vertex or edge can also hold a set of custom properties that can be defined by us, which might look like vertices and edges being similar to documents. In the table below you can find a comparison between the graph model, the classic relational data model and  the OrientDB graph model:
 
 | Relational model | Graph model            | OrientDB graph    model                  |
 |------------------|------------------------|------------------------------------------|
