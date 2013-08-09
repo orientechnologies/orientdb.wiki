@@ -99,6 +99,12 @@ In the example below 2 vertices are created and assigned to a variable (Gremlin 
     ==>e[#6:0][#5:0-friend->#5:1]
 ```
 
+# Save changes
+OrientDB assigns a temporary identifier to each vertex and edge that is created. For saving them to the database stopTransaction(SUCCESS) should be called
+```groovy
+    gremlin> g.stopTransaction(SUCCESS) 
+```
+
 # Retrieve a vertex
 
 To retrieve a vertex by its ID, use the **v(id)** method passing the [[RecordId|Concepts#recordid]] as argument (with or without the prefix '#'). This example retrieves the first vertex created in the upon example.
