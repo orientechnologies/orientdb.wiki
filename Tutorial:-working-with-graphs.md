@@ -1,7 +1,7 @@
 [[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Setup a distributed database)|Tutorial:-Setup-a-distributed-database]]
 
 
-We already met the [[Graph Model|Tutorial:-Document-and-graph-model#graph-model]] few pages ago. Now we've all the basic knowledge with work with OrientDB like a GraphDB!
+We already met the [[Graph Model|Tutorial:-Document-and-graph-model#graph-model]] a few pages ago. Now we've all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `tinkerpop` database for experimentation.
 
 ### Create custom Vertex and Edge classes
 
@@ -57,7 +57,7 @@ Before to connect them using edges let's go create a new Edge type:
 
     orientdb> create class Eat extends E
 
-This will represents the relationship from Person to Restaurant. The orientation is important when you create an edge because it gives the meaning of the relationship. If we want to model the edge at the opposite orientation, from Restaurant to Person, we would call the Edge class as "Attendeed" or something like that.
+This will represent the relationship from Person to Restaurant. The orientation is important when you create an edge because it gives the meaning of the relationship. If we want to model the edge at the opposite orientation, from Restaurant to Person, we would call the Edge class as "Attendeed" or something like that.
 
 Now let's create a connection between "Luca" person and "Dante" restaurant:
 
@@ -68,12 +68,12 @@ If you know the [[RID|Concepts#recordid]] of vertices you can connect them with 
     orientdb> create edge Eat from #11:1 to #12:0
     orientdb> create edge Eat from #11:2 to #12:1
 
-Now our small graph has been created let's play with queries. To cross edges we can use special graph functions like:
+Now that our small graph has been created let's play with queries. To cross edges we can use special graph functions like:
 - out(), to retrieve the adjacent outgoing vertices
 - in(), to retrieve the adjacent incoming vertices
 - both(), to retrieve the adjacent incoming and outgoing vertices
 
-To know all the people that eat in Dante restaurant (RID = #12:0) we can get Dante's record and then cross back traversing the incoming edges to discover the Person records connected:
+To know all the people who eat in Dante restaurant (RID = #12:0) we can get Dante's record and then cross back traversing the incoming edges to discover the Person records connected:
 
     orientdb> select in() from Restaurant where name = 'Dante'
 
@@ -83,7 +83,7 @@ To know all the people that eat in Dante restaurant (RID = #12:0) we can get Dan
     | #-2:1 | [#11:0, #11:1] |
     +-------+----------------+
 
-Those are the RID of the Person instances connected. In these cases the **expand()** special function becomes very useful to  transforms the collection of vertices in the resultset by expanding it:
+Those are the RIDs of the Person instances connected. In these cases the **expand()** special function becomes very useful to transform the collection of vertices in the resultset by expanding it:
 
     orientdb> select expand( in() ) from Restaurant where name = 'Dante'
 
@@ -102,19 +102,19 @@ And connect "Luca" with "Jay":
 
     orientdb> create edge Friend from #11:0 to #11:2
 
-"Friend" relationship is one of these edge types where the orientation is not important: if "Luca" is friend of "Bill" is usually true the opposite, so the orientation looses importance. So to discover the Luca's friends we should use the **both()** function:
+"Friend" relationship is one of these edge types where the orientation is not important: if "Luca" is a friend of "Jay" the opposite is usually true, so the orientation looses importance. To discover the Luca's friends we should use the **both()** function:
 
     orientdb> select expand( both('Friend') ) from Person where name = 'Luca'
 
     +-------+-------------+-------------+---------+---------+
     | @RID  | @CLASS      | Name        | out_    | in_     |
     +-------+-------------+-------------+---------+---------+
-    | #11:2 | Person      | Bill        | #12:1   | #11:0   |
+    | #11:2 | Person      | Jay        | #12:1   | #11:0   |
     +-------+-------------+-------------+---------+---------+
 
 In this case I've passed the Edge's class "Friend" as argument of the **both()** function to cross only the relationships of kind "Friend" (so skip the "Eat" this time). Note also in the result set the relationship with "Luca" (RID = #11:0) is in the "in_" field.
 
-Now let's make things more complicates. Get all the restaurants where go Luca's friends.
+Now let's make things more complicated. Get all the restaurants where Luca's friends go.
 
     orientdb> select expand( both('Friend').out('Eat') ) from Person where name = 'Luca'
 
