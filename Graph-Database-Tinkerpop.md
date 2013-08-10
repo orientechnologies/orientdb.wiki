@@ -43,9 +43,9 @@ alter database custom useVertexFieldsForEdgeLabels=false
 
 # Get started with Blueprints
 OrientDB supports different kind of storages and depends by the [[Database URL|Concepts#database_url]] used:
-- **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **local** as prefix. Example "local:/tmp/graph/db"
-- **Persistent remote** GraphDB. Uses a binary protocol to send and receive data from a remote OrientDB server. Use **remote** as prefix. Example "remote:localhost/db". It requires a OrientDB Server instance is up and running at the specified address (localhost in this case). Remote database can be persistent or in-memory as well.
+- **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **local** as prefix. Example "local:/tmp/graph/test"
 - **In-Memory embedded** GraphDB. Keeps all the data only in memory. Use **memory** as prefix. Example "memory:test"
+- **Persistent remote** GraphDB. Uses a binary protocol to send and receive data from a remote OrientDB server. Use **remote** as prefix. Example "remote:localhost/test". It requires a OrientDB Server instance is up and running at the specified address (localhost in this case). Remote database can be persistent or in-memory as well.
 
 # Work with GraphDB
 
@@ -55,13 +55,13 @@ Remember always to close the graph once done using the <code>.shutdown()</code> 
 
 Example:
 ```java
-    OrientGraph graph = new OrientGraph("local:C:/temp/graph/db");
-    try {
-      ...
+OrientGraph graph = new OrientGraph("local:C:/temp/graph/db");
+try {
+  ...
     
-    }finally{
-      graph.shutdown();
-    }
+}finally{
+  graph.shutdown();
+}
 ```
 # Transactions
 
@@ -104,8 +104,8 @@ Starting from v.1.5 transactions auto retry if a timeout exception occurs. This 
 To create a new Vertex in the current Graph call the <code>Vertex OrientGraph.addVertex(Object id)</code> method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the vertex is created. To return it use <code>Vertex.getId()</code>.
 Example:
 ```java
-    Vertex v = graph.addVertex(null);
-    System.out.println( "Created vertex: " + v.getId() );
+Vertex v = graph.addVertex(null);
+System.out.println( "Created vertex: " + v.getId() );
 ```
 
 ## Create an edge
@@ -113,22 +113,42 @@ Example:
 An edge links two vertexes previously created. To create a new Edge in the current Graph call the <code>Edge OrientGraph.addEdge(Object id, Vertex outVertex, Vertex inVertex, String label )</code> method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the edge is created. To return it use <code>Edge.getId()</code>. <code>outVertex</code> is the vertex instance where the edge starts and <code>inVertex</code> is the vertex instance where the edge ends. <code>label</code> is the edge's label. Null to not assign it.
 Example:
 ```java
-    Vertex luca = graph.addVertex(null);
-    luca.setProperty( "name", "Luca" );
+Vertex luca = graph.addVertex(null);
+luca.setProperty( "name", "Luca" );
     
-    Vertex marko = graph.addVertex(null);
-    marko.setProperty( "name", "Marko" );
+Vertex marko = graph.addVertex(null);
+marko.setProperty( "name", "Marko" );
     
-    Edge lucaKnowsMarko = graph.addEdge(null, luca, marko, "knows");
-    System.out.println( "Created edge: " + lucaKnowsMarko.getId() );
+Edge lucaKnowsMarko = graph.addEdge(null, luca, marko, "knows");
+System.out.println( "Created edge: " + lucaKnowsMarko.getId() );
 ```
+
+## Retrieve all the vertices
+
+To retrieve all the vertices use the ```getVertices()``` method:
+```java
+for( Vertex v : graph.getVertices() ) {
+  System.out.println(v.getProperty("name"));
+}
+```
+
+## Retrieve all the edges
+
+To retrieve all the vertices use the ```getEdges()``` method:
+```java
+for( Edge e : graph.getEdges() ) {
+  System.out.println(e.getProperty("age"));
+}
+```
+
+_NOTE: Starting from OrientDB v1.4.x edges could be not physically created on database in form of records. This is to improve performance. In this case retrieving of edges will get only physical edges. If you're really interested on browsing all the edges (really?) disable the Lightweight-Edge feature by executing this command once: ```alter database custom useLightweightEdges=false``` _
 
 ## Remove a vertex
 
 To remove a vertex from the current Graph call the <code>void OrientGraph.removeVertex(Vertex vertex)</code> method. The vertex will be disconnected from the graph and then removed. Disconnection means that all the vertex's edges will be deleted as well.
 Example:
 ```java
-    graph.removeVertex(luca);
+graph.removeVertex(luca);
 ```
 
 ## Remove an edge
@@ -281,6 +301,30 @@ For more information about multi-threading look at [[Java Multi Threading]].
 
 # Blueprints extensions
 
+OrientDB is a Graph Database with steroids because merges the graph, document and object-oriented worlds all together. Look below some exclusive OrientDB's features.
+
+## Custom types
+
+OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. Look at the [[Graph Schema]] page to know how to create a schema and work against types.
+
+OrientDB added few variants to the Blueprints methods to work with types.
+
+### Retrieve vertices of classes
+
+To retrieve all the vertices of "Person" class use the special ```getVerticesOfClass(String)```  method:
+```java
+for( Vertex v : graph.getVerticesOfClass("Person") ) {
+  System.out.println(v.getProperty("name"));
+}
+```
+
+All the vertices of class Person and all subclasses will be retrieved. This is because by default the polymorphism is used. If you're interested ONLY into "Person" vertices excluding any sub-types use the ```getVerticesOfClass(String, boolean)``` method specifying "false" in the second argument "polymorphic":
+```java
+for( Vertex v : graph.getVerticesOfClass("Person", false) ) {
+  System.out.println(v.getProperty("name"));
+}
+```
+
 ## Execute commands 
 OrientDB Blueprints implementation allows to execute commands using SQL, Javascript and all the other supported languages.
 
@@ -352,10 +396,6 @@ try {
   graph.shutdown();
 }
 ```
-
-# Custom types
-
-OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. Look at the [[Graph Schema]] page.
 
 ## Security
 
