@@ -3,7 +3,7 @@ The OrientDB development team is very active so if you've started learning Orien
 
 |Release |Status|Suggested for|Maven Repository|GIT branch|
 |--------|-----|-------|------|----------|----|----|
-|1.6.0-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.5.0-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/develop)
+|1.6.0-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6.0-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/develop)
 |[1.5.0](https://github.com/orientechnologies/orientdb/releases/tag/1.5)|[Stable](https://github.com/orientechnologies/orientdb/issues?milestone=5&page=1&state=closed)|Development & Production| [Official](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.5.0/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|Tag 1.5|
 |1.4.2|[Hot Fixes](https://github.com/orientechnologies/orientdb/issues?milestone=7&page=1&state=closed)|Production|[Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.4.2-SNAPSHOT/)|[hotfix-1.4.2](https://github.com/orientechnologies/orientdb/tree/hotfix-1.4.2)|
 |[1.4.1](https://github.com/orientechnologies/orientdb/releases/tag/1.4.1)|Stable|Production|[Regular](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/orientdb/1.4.1/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-stable)|[master](https://github.com/orientechnologies/orientdb/tree/master)|
@@ -24,7 +24,7 @@ If you have planned to use the [TinkerPop stack](http://www.tinkerpop.com) downl
 
 # Version numbers #
 
-Starting from release 1.0.0 OrientDB uses the [Semantic Versioning](http://semver.org/) approach.
+Starting from release 1.0 OrientDB uses the [Semantic Versioning](http://semver.org/) approach.
 
 Consider a version format of **X.Y.Z** (Major.Minor.Patch). Bug fixes not affecting the API increment the patch version, backwards compatible API additions/changes increment the minor version, and backwards incompatible API changes increment the major version.
 
@@ -139,7 +139,7 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.tinkerpop.blueprints</groupId>
       <artifactId>blueprints-orient-graph</artifactId>
-      <version>2.4.0-SNAPSHOT</version>
+      <version>2.5.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <!-- END BLUEPRINTS DEPENDENCY -->
