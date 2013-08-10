@@ -90,13 +90,6 @@ try{
 
 Surrounding the transaction between a try/catch assure that any errors will rollback the transaction to the previous status for all the involved elements.
 
-## Auto-retry
-Starting from v.1.5 transactions auto retry if a timeout exception occurs. This happens in case of deadlocks or network latency. By default the AutoRetry setting is 10 but you can adjust, or disable with 0, by calling:
-
-```java
-((OTransactionOptimistic) graph.getRawGraph().getTransaction()).setAutoRetries( 0 );
-```
-
 # Work with vertexes and edges
 
 ## Create a vertex
@@ -141,7 +134,7 @@ for( Edge e : graph.getEdges() ) {
 }
 ```
 
-_NOTE: Starting from OrientDB v1.4.x edges could be not physically created on database in form of records. This is to improve performance. In this case retrieving of edges will get only physical edges. If you're really interested on browsing all the edges (really?) disable the Lightweight-Edge feature by executing this command once: ```alter database custom useLightweightEdges=false``` _
+*NOTE: Starting from OrientDB v1.4.x edges could be not physically created on database in form of records. This is to improve performance. In this case retrieving of edges will get only physical edges. If you're really interested on browsing all the edges (really?) disable the Lightweight-Edge feature by executing this command once: ```alter database custom useLightweightEdges=false```*
 
 ## Remove a vertex
 
@@ -182,6 +175,7 @@ Example:
 
 ### Setting multiple properties
 
+*Blueprints extension*
 OrientDB Blueprints implementation supports setting of multiple properties in one shot against Vertices and Edges. This improve performance avoiding to save the graph element at every property set:
 
 ```java
@@ -271,33 +265,7 @@ Look at these pages about GREMLIN usage:
 
 # Multi thread applications
 
-Multi-threads application must use one OrientGraph instance per thread. 
-
-## Transactions
-OrientDB supports optimistic transactions, so no lock is kept when a transaction is running, but at commit time each graph element version is checked to see if have been updated by other clients. This is the reason why you should write your code to be concurrency-proof by handling the concurrent updating case:
-
-```java
-for( int retry = 0; retry < maxRetries; ++retry ) {
-    try{
-      // LOOKUP FOR THE INVOICE VERTEX
-      Vertex invoice = graph.getVertices("invoiceId", 2323);
-
-      // CREATE A NEW ITEM
-      Vertex invoiceItem = graph.addVertex("class:InvoiceItem");
-      invoiceItem.field( "price", 1000 );
-
-      // ADD IT TO THE INVOICE
-      invoice.addEdge( invoiceItem );
-
-      graph.commit();
-      break;
-    } catch( OTransactionException e ) {
-      // SOMEONE HAVE UPDATE THE INVOICE VERTEX AT THE SAME TIME, RETRY IT
-    }
-  }
-```
-
-For more information about multi-threading look at [[Java Multi Threading]].
+Multi-threads application must use one OrientGraph instance per thread. For more information about multi-threading look at [[Java Multi Threading]].
 
 # Blueprints extensions
 
@@ -323,6 +291,37 @@ All the vertices of class Person and all subclasses will be retrieved. This is b
 for( Vertex v : graph.getVerticesOfClass("Person", false) ) {
   System.out.println(v.getProperty("name"));
 }
+```
+
+## Transactions
+OrientDB supports optimistic transactions, so no lock is kept when a transaction is running, but at commit time each graph element version is checked to see if have been updated by other clients. This is the reason why you should write your code to be concurrency-proof by handling the concurrent updating case:
+
+```java
+for( int retry = 0; retry < maxRetries; ++retry ) {
+    try{
+      // LOOKUP FOR THE INVOICE VERTEX
+      Vertex invoice = graph.getVertices("invoiceId", 2323);
+
+      // CREATE A NEW ITEM
+      Vertex invoiceItem = graph.addVertex("class:InvoiceItem");
+      invoiceItem.field( "price", 1000 );
+
+      // ADD IT TO THE INVOICE
+      invoice.addEdge( invoiceItem );
+
+      graph.commit();
+      break;
+    } catch( OTransactionException e ) {
+      // SOMEONE HAVE UPDATE THE INVOICE VERTEX AT THE SAME TIME, RETRY IT
+    }
+  }
+```
+
+### Auto-retry
+Starting from v.1.5 transactions auto retry if a timeout exception occurs. This happens in case of deadlocks or network latency. By default the AutoRetry setting is 10 but you can adjust, or disable with 0, by calling:
+
+```java
+((OTransactionOptimistic) graph.getRawGraph().getTransaction()).setAutoRetries( 0 );
 ```
 
 ## Execute commands 
