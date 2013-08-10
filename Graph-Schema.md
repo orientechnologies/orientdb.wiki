@@ -6,6 +6,10 @@ Although OrientDB can work in schema-less mode, sometimes you need to enforce yo
 
 NOTE: _Changes to the schema are not transactional, so execute them outside a transaction._
 
+For a tutorial look at the following links:
+- Orient Technologies's Blog post about [Using Schema with Graphs](http://orientechnologies.blogspot.it/2013/08/orientdb-using-schema-with-graphs.html)
+
+
 ## Class
 A Class, or type, is a concept taken from the Object Oriented paradigm. In OrientDB defines a type of record. It's the closest concept to a Relational DBMS Table. Class can be schema-less, schema-full or mixed. A class can inherit from another shaping a tree of classes. Inheritance means that the sub-class extends the parent one inheriting all the attributes as they was own. 
 
