@@ -192,7 +192,7 @@ props.put("born", "Victoria, TX");
 vertex.setProperties( props );
 ```
 
-### Create Element and properties
+### Create Element and properties all together
 
 If you want to create a vertex or an edge setting also the initial properties, OrientDB Blueprints implementation offers new methods to do it:
 
@@ -277,21 +277,25 @@ OrientDB supports custom types for vertices and edges in an Object Oriented mann
 
 OrientDB added few variants to the Blueprints methods to work with types.
 
-### Retrieve vertices of classes
+### Retrieve vertices and edges by type
 
-To retrieve all the vertices of "Person" class use the special ```getVerticesOfClass(String)```  method:
+To retrieve all the vertices of "Person" class use the special ```getVerticesOfClass(String className)```  method:
 ```java
 for( Vertex v : graph.getVerticesOfClass("Person") ) {
   System.out.println(v.getProperty("name"));
 }
 ```
 
-All the vertices of class Person and all subclasses will be retrieved. This is because by default the polymorphism is used. If you're interested ONLY into "Person" vertices excluding any sub-types use the ```getVerticesOfClass(String, boolean)``` method specifying "false" in the second argument "polymorphic":
+All the vertices of class Person and all subclasses will be retrieved. This is because by default the polymorphism is used. If you're interested ONLY into "Person" vertices excluding any sub-types use the ```getVerticesOfClass(String className, boolean polymorphic)``` method specifying "false" in the second argument "polymorphic":
 ```java
 for( Vertex v : graph.getVerticesOfClass("Person", false) ) {
   System.out.println(v.getProperty("name"));
 }
 ```
+
+The same variants apply also to the ```getEdges()``` method as:
+- ```getEdgesOfClass(String className)``` and
+- ```getEdgesOfClass(String className, boolean polymorphic)```
 
 ## Transactions
 OrientDB supports optimistic transactions, so no lock is kept when a transaction is running, but at commit time each graph element version is checked to see if have been updated by other clients. This is the reason why you should write your code to be concurrency-proof by handling the concurrent updating case:
