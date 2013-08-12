@@ -49,7 +49,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 ### API
 - [[Java APIs|Java-API]]
   - [JavaDoc (latest version)](http://www.orientdb.org/releases/latest/javadoc/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
-  - [[Tinkerpop Graph Database|Graph-Database-Tinkerpop]]
+  - [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
   - [[Document-Database|Document-Database]]
   - [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
   - [[Native raw implementation|Graph-Database-Raw]] (Deprecated)
