@@ -1,7 +1,3 @@
-# command: FREEZE DATABASE
-
-# Freeze database
-
 Flushes all cached content to the disk storage and allows to perform only read commmands.
 Database will be "frozen" till release database command will not been executed.
 
@@ -13,7 +9,7 @@ You can "freeze" database, do file system snapshot, "release" database, copy sna
 
 ## Syntax
 
-```java
+```sql
     FREEZE DATABASE
 ```
 
@@ -22,10 +18,9 @@ You can "freeze" database, do file system snapshot, "release" database, copy sna
 
 Freezes the current database:
 
-```java
+```sql
     FREEZE DATABASE
 ```
-
 
 To release database use the [[Release Database|Console-Command-Release-Db]] command.
 
