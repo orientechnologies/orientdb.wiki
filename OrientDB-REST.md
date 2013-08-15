@@ -688,7 +688,7 @@ Where:
 
 ### Example ###
 
-HTTP GET request: `http://localhost:2480/document/demo/Profile/0`
+HTTP GET request: `http://localhost:2480/documentbyclass/demo/Profile/0`
 
 HTTP response:
 ```json
