@@ -27,6 +27,7 @@ Committers have reached the <a href="http://orientechnologies.com/certification.
 ## Artem Orobets
 <img src="http://www.orientdb.org/team/ArtemOrobets.png" width="150" align="right" style="padding: 0 0 10px 10px;" />
 **Description** Committer since 2012 and contributor since 2011. He started diving into indexes, composite indexes and many other was introduced.<br/> He have deep knowledge about the MVRB-Tree algorithm, the optimization of the indexes on queries, Transactions and Binary storage.<br/>
+**Company** [Orient Technologies Ltd](http://orientechnologies.com)<br/>
 **Links** [Twitter](https://twitter.com/#!/Dr_EniSh) [LinkedIn](http://ua.linkedin.com/in/artemorobets)<br/>
 **Since** 2012
 
