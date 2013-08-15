@@ -52,7 +52,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
   - [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
   - [[Document-Database|Document-Database]]
   - [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
-  - [[Native raw implementation|Graph-Database-Raw]] (Deprecated)
+  - [[Graph native implementation|Graph-Database-Raw]] (Deprecated)
   - [[Traverse records|Java-Traverse]]
   - [[JDBC]]
   - [[Use it from Java Web Applications|Java-Web-Apps]]
