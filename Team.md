@@ -11,11 +11,11 @@ Committers have reached the <a href="http://orientechnologies.com/certification.
 **Links** [Twitter](http://twitter.com/lgarulli) - [Google+](https://plus.google.com/u/0/111607061083712272202/posts) - [VisualizeMe](http://vizualize.me/luca.garulli) - [LinkedIn](http://www.linkedin.com/in/garulli) - [Blog](http://zion-city.blogspot.it) - [Ohloh](http://www.ohloh.net/accounts/lvca)<br/>
 **Since** 2009
 
-## Luca Molino</h1>
-<img src="http://www.orientdb.org/team/LucaMolino.jpg" width="150" align="right" style="padding: 0 0 10px 10px;" />
-**Description** Contributor since 2010 and committer since 2012 Luca is author of various Http commands and the network protocol multipart management; author of the v1.0 ObjectDatabase implementation; author of the centralized Fetching strategy; author of the FIND REFERENCES SQL command; author of the ttl bash orient console; worked on SQL commands, Storage creation\deleting and more.<br/>
-**Company** [Asset Data](http://www.assetdata.it)<br/>
-**Links** [Twitter](http://twitter.com/MaDaPHaKa) [GitHub](http://github.com/MaDaPHaKa)<br/>
+## Artem Orobets
+<img src="http://www.orientdb.org/team/ArtemOrobets.png" width="150" align="right" style="padding: 0 0 10px 10px;" />
+**Description** Committer since 2012 and contributor since 2011. He started diving into indexes, composite indexes and many other was introduced.<br/> He have deep knowledge about the MVRB-Tree algorithm, the optimization of the indexes on queries, Transactions and Binary storage.<br/>
+**Company** [Orient Technologies Ltd](http://orientechnologies.com)<br/>
+**Links** [Twitter](https://twitter.com/#!/Dr_EniSh) [LinkedIn](http://ua.linkedin.com/in/artemorobets)<br/>
 **Since** 2012
 
 ## Andrey Lomakin
@@ -24,11 +24,11 @@ Committers have reached the <a href="http://orientechnologies.com/certification.
 **Links** [Twitter](https://twitter.com/#!/Andrey_Lomakin) [LinkedIn](http://ua.linkedin.com/in/andreylomakin)<br/>
 **Since** 2012
 
-## Artem Orobets
-<img src="http://www.orientdb.org/team/ArtemOrobets.png" width="150" align="right" style="padding: 0 0 10px 10px;" />
-**Description** Committer since 2012 and contributor since 2011. He started diving into indexes, composite indexes and many other was introduced.<br/> He have deep knowledge about the MVRB-Tree algorithm, the optimization of the indexes on queries, Transactions and Binary storage.<br/>
-**Company** [Orient Technologies Ltd](http://orientechnologies.com)<br/>
-**Links** [Twitter](https://twitter.com/#!/Dr_EniSh) [LinkedIn](http://ua.linkedin.com/in/artemorobets)<br/>
+## Luca Molino</h1>
+<img src="http://www.orientdb.org/team/LucaMolino.jpg" width="150" align="right" style="padding: 0 0 10px 10px;" />
+**Description** Contributor since 2010 and committer since 2012 Luca is author of various Http commands and the network protocol multipart management; author of the v1.0 ObjectDatabase implementation; author of the centralized Fetching strategy; author of the FIND REFERENCES SQL command; author of the ttl bash orient console; worked on SQL commands, Storage creation\deleting and more.<br/>
+**Company** [Asset Data](http://www.assetdata.it)<br/>
+**Links** [Twitter](http://twitter.com/MaDaPHaKa) [GitHub](http://github.com/MaDaPHaKa)<br/>
 **Since** 2012
 
 ## Johann Sorel
