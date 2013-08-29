@@ -454,6 +454,75 @@ The Object Database can also create an Object from a record.
 ```java
     Object pojo = db.getUserObjectByRecord(record);
 ```
+## Schema Generation
+
+Since version 1.5 the Object Database manages **automatic [Schema](Schema) generation** based on registered entities.
+This operation can be
+* manual
+* automatic
+
+The ObjectDatabase will generate class properties based on fields declaration if not created yet.
+
+**Changes in class fields (as for type changing or renaming) types won't be updated, this operation has to be done manually**
+
+### Manual Schema Generation
+
+Schema can be generated manually for single classes or entire packages:
+
+*Version 1.6*
+```java
+    db.getMetadata().getSchema().generateSchema(Foo.class); // Generates the schema for Foo class
+    db.getMetadata().getSchema().generateSchema("com.mycompany.myapp.mydomainpackage");  // Generates the schema for all classes contained in the given package
+```
+
+*Version 1.5*
+```java
+    db.generateSchema(Foo.class); // Generates the schema for Foo class
+    db.generateSchema("com.mycompany.myapp.mydomainpackage"); // Generates the schema for all classes contained in the given package
+```
+
+### Automatic Schema Generation
+
+By setting the "automaticSchemaGeneration" property to true the schema will be generated automatically on every class [declaration](Object-2-Record-Java-Binding#declare-persistent-classes).
+
+```java
+    db.setAutomaticSchemaGeneration(true);
+    db.getEntityManager().registerClass(Foo.class); // Generates the schema for Foo class after registering.
+    db.getEntityManager().registerEntityClasses("com.mycompany.myapp.mydomainpackage"); // Generates the schema for all classes contained in the given package after registering.
+```
+
+### Standard schema management equivalent
+
+Having the Foo class defined as following
+
+```java
+public class Foo{
+private String text;
+private Child reference;
+private int number;
+//getters and setters
+}
+```
+schema generation will create "text", "reference" and "number" properties as respectively STRING, LINK and INTEGER types.
+
+The default schema management API equivalent would be
+```java
+    OClass foo = db.getMetadata().getSchema().getClass(Foo.class);
+    OClass child = db.getMetadata().getSchema().getClass(Child.class)
+    foo.createProperty("text",OType.STRING);
+    foo.createProperty("number",OType.INTEGER);
+    foo.createProperty("text",OType.LINK, child);
+    db.getMetadata().getSchema().save();
+```
+
+### Schema synchronizing
+
+Since 1.6 there's an API to synchronize schema of all registered entities.
+
+```java
+    db.getMetadata().getSchema().synchronizeSchema();
+```
+By calling this API the ObjectDatabase will check all registered entities and generate the schema if not generated yet. This management is useful on multi-database enviroments
 
 ------------------------------------------------------------------------------------
 # Old Implementation ODatabaseObjectTx
