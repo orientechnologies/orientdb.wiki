@@ -517,7 +517,7 @@ The default schema management API equivalent would be
 
 ### Schema synchronizing
 
-Since 1.6 there's an API to synchronize schema of all registered entities.
+Since version 1.6 there's an API to synchronize schema of all registered entities.
 
 ```java
     db.getMetadata().getSchema().synchronizeSchema();
