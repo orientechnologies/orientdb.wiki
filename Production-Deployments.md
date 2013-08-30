@@ -43,8 +43,7 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 [Scenari](http://scenari-platform.org) is a French suite to design and manage xml structured documents. SCENARIserver 4 uses OrientDB's transactional storage layer. Orient & Scenari are currently deployed with several customers, notably:<br/>[http://total.com/FRONT_SITE/CORPORATE/client/img/common/lg_total.png](http://www.total.com), [http://group.quick.fr/sites/default/files/logo.png](http://groupe.quick.fr), [http://www.essilor.com/Style%20Library/en-US/images/head_logo.jpg](http://www.essilor.com), [http://www.resp-fr.org/templates/resp/images/logo.gif](http://www.resp-fr.org/index.php?option=com_content&task=view&id=115&Itemid=161)
 
 ### [The Grant Lab, School of Pharmacy, University of Connecticut](http://metabolomics.pharm.uconn.edu)
-<a href="http://metabolomics.pharm.uconn.edu"><img src="http://uconn.edu/images/banner-uconn-font.png"width="75" /></a>
-They used OrientDB for the project "In Vivo / In Silico Metabolites Database (IIMDB)" More information about the solution can be found at: http://pubs.acs.org/doi/abs/10.1021/ci400368v
+<a href="http://metabolomics.pharm.uconn.edu"><b>Grant Lab</b></a> used OrientDB for the project "In Vivo / In Silico Metabolites Database (IIMDB)" available <a href="http://metabolomics.pharm.uconn.edu/iimdb/dbUI.htm">online</a>. More information about the solution can be found at: http://pubs.acs.org/doi/abs/10.1021/ci400368v.
 
 ### [AssetData](http://www.assetdata.it)
 [AssetData](http://www.assetdata.it) uses OrientDB in production for many solutions. The main are:<br/>
