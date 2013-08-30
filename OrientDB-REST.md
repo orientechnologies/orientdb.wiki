@@ -1,7 +1,3 @@
-# OrientDB RESTful HTTP Protocol #
-
-# Introduction #
-
 OrientDB RESTful HTTP protocol allows to talk with a [[OrientDB Server instance|DB-Server]] using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) and [JSON](http://en.wikipedia.org/wiki/JSON). OrientDB supports also a highly optimized [[Binary protocol|Network-Binary-Protocol]] for superior performances.
 
 ## HTTP Methods ##
