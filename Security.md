@@ -1,19 +1,17 @@
-# Introduction
-
 The security model of OrientDB is based on well known concepts built on users and roles. A database has **"users"**. Each [User](#User) has one or more **"roles"**. [Role](#Role) is compound by the mode of working (more later) and the set of permission rules.
 
 # Database security
 
 ![Security overview](http://www.orientdb.org/images/orientdb-dbsecurity.png)
 
-## User
+## Users
 
 A User is an actor of the database. When you open a database you need to specify the user name and password used. Each user has own credentials and permissions.
 
 By convention 3 users are always created by default every time you create a new database. Passwords are the same as the user name. Default users are:
-- **Admin**, all access to all the functions without limitation
-- **Reader**, classic read-only user. Can read any records but can't modify or delete them. Can't access to internal information such as user and role themselves.
-- **Writer**, like the "reader" but can also create, update and delete records.
+- **admin**, with default password "admin", has access to all the functions without limitation
+- **reader**, with default password "reader", is the classic read-only user. Can read any records but can't modify or delete them. Can't access to internal information such as user and role themselves.
+- **writer**, with the default password "writer", is like the "reader" but can also create, update and delete records.
 
 Users are themselves records stored inside the cluster "OUser". The passwords are stored in hash format using the strong algorithm [SHA-256](http://en.wikipedia.org/wiki/SHA-2).
 
@@ -48,7 +46,7 @@ To disable a user change the status from 'ACTIVE' to 'SUSPENDED'. In this exampl
     update ouser set status= 'SUSPENDED' where name <> 'admin'
 ```
 
-## Role
+## Roles
 
 A role decides if it's allowed to execute an operation against a resource. Mainly this decision depends by the "working mode" and by the "rules". Rules work differently based on the "working mode".
 
