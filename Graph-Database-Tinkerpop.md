@@ -402,7 +402,7 @@ try {
 
 ## Security
 
-If you want to use the OrientDB security use the constructor that get the [[URL|Concepts#database_url]], user and password. To know more about OrientDB security visit [[Security]].
+If you want to use the OrientDB security use the constructor that get the [[URL|Concepts#database_url]], user and password. To know more about OrientDB security visit [[Security]]. By default the "admin" user is used.
 
 # Tuning
 Look at the [[Performance Tuning Blueprints]] page.
