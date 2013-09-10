@@ -127,7 +127,7 @@ http://code.google.com/p/orient/source/browse/trunk/tests/src/test/java/com/orie
 
 OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [[Pivoting|Pivoting-With-Query]].
 
-### Avoid use of @rid in WHERE conditions
+### Avoid use of @rid in WHERE conditions (not actual from 1.3 version)
 
 Using **@rid** in where conditions slow down queries. Much better to use the [[RecordID|Concepts#recordid]] as target. Example:
 
