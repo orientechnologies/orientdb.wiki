@@ -251,7 +251,23 @@ For more information about indexes look at [[Index guide|Indexes]].
 
 To speed up operation like on massive insertion you could avoid transactions at all by using a different class then OrientGraph: **OrientGraphNoTx**. In this case each operation is *atomic* and data is updated at each operation. When the method returns the underlying storage is updated. Use this for bulk insert ans massive operations.
 
-## Gremlin usage
+# Configure the Graph
+Starting from v1.6 OrientDB supports configuration of the graph by setting all the properties on construction:
+
+|Name|Description|Default value|
+|----|-----------|-------------|
+|blueprints.orientdb.url	|Database URL	|-|
+|blueprints.orientdb.username	|User name	|admin|
+|blueprints.orientdb.password	|User password	|admin|
+|blueprints.orientdb.saveOriginalIds	|Saves the original element IDs by using the property _id. This could be useful on import of graph to preserve original ids	|false|
+|blueprints.orientdb.keepInMemoryReferences	|Avoid to keep records in memory but only RIDs|	false|
+|blueprints.orientdb.useCustomClassesForEdges	|Use Edge's label as OrientDB class. If doesn't exist create it |under the hood	|true|
+|blueprints.orientdb.useCustomClassesForVertex	|Use Vertex's label as OrientDB class. If doesn't exist create it under the hood|	true|
+|blueprints.orientdb.useVertexFieldsForEdgeLabels	|Store the edge relationships in vertex by using the Edge's class. This allow to use multiple fields and make faster traversal by edge's label (class)|	true|
+|blueprints.orientdb.lightweightEdges	|Uses lightweight edges. This avoid to create a physical document per edge. Documents are created only when they have properties	|true|
+|blueprints.orientdb.autoStartTx	|Auto start a transaction as soon the graph is changed by adding/remote vertices and edges and properties|	true|
+
+# Gremlin usage
 
 If you use GREMLIN language with OrientDB remember to initialize it with:
 ```java
