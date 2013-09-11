@@ -261,7 +261,7 @@ Starting from v1.6 OrientDB supports configuration of the graph by setting all t
 |blueprints.orientdb.password	|User password	|admin|
 |blueprints.orientdb.saveOriginalIds	|Saves the original element IDs by using the property _id. This could be useful on import of graph to preserve original ids	|false|
 |blueprints.orientdb.keepInMemoryReferences	|Avoid to keep records in memory but only RIDs|	false|
-|blueprints.orientdb.useCustomClassesForEdges	|Use Edge's label as OrientDB class. If doesn't exist create it |under the hood	|true|
+|blueprints.orientdb.useCustomClassesForEdges	|Use Edge's label as OrientDB class. If doesn't exist create it under the hood	|true|
 |blueprints.orientdb.useCustomClassesForVertex	|Use Vertex's label as OrientDB class. If doesn't exist create it under the hood|	true|
 |blueprints.orientdb.useVertexFieldsForEdgeLabels	|Store the edge relationships in vertex by using the Edge's class. This allow to use multiple fields and make faster traversal by edge's label (class)|	true|
 |blueprints.orientdb.lightweightEdges	|Uses lightweight edges. This avoid to create a physical document per edge. Documents are created only when they have properties	|true|
