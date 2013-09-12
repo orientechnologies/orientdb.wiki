@@ -101,9 +101,9 @@ So the above permissions are:
 Of course you could make a combination of them.
 For example, if you want to allow only the Read and Update permissions, you could use
 
-    READ:               #0001 - 1
-    UPDATE:             #1000 - 8
-    Permission to use:  #1001 - 9
+    READ:               #0010 - 1
+    UPDATE:             #0100 - 4
+    Permission to use:  #0110 - 5
 
 ### Resources
 
