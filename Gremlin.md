@@ -1,9 +1,3 @@
-# Using Gremlin with OrientDB
-
-<wiki:toc max_depth="4" />
-
-# Introduction
-
 [Gremlin](http://gremlindocs.com) is a language specialized to work with [Property Graphs](https://github.com/tinkerpop/gremlin/wiki/Defining-a-Property-Graph). [Gremlin](http://gremlindocs.com) is part of [TinkerPop](http://www.tinkerpop.com) Open Source products. For more information:
 - [Gremlin Documentation](http://gremlindocs.com)
 - [Gremlin WiKi](https://github.com/tinkerpop/gremlin/wiki)
@@ -73,7 +67,6 @@ OrientDB supports the security by creating multiple users and roles to associate
     gremlin> g = new OrientGraph("memory:demo", "reader", "reader");
     ==>orientgraph[memory:demo]
 ```
-
 
 # Create a new Vertex
 
@@ -208,7 +201,7 @@ in [JSR223 Gremlin Script Engine](https://github.com/tinkerpop/gremlin/wiki/Usin
 pass variables to a [Gremlin](http://gremlindocs.com) pipeline declared in a command as
 described below:
 
-```xml
+```java
     Map<String, Object> params = new HashMap<String, Object>();
     params.put("map1", new HashMap());
     params.put("map2", new HashMap());
@@ -216,6 +209,19 @@ described below:
     current.as('id').outE.label.groupCount(map1).optional('id').sideEffect{map2=it.map();map2+=map1;}
     ')")).execute(params);
 ```
+## GremlinPipeline
+
+You can also use native Java GremlinPipeline like:
+
+```java
+new GremlinPipeline(g.getVertex(1)).out("knows").property("name").filter(new PipeFunction<String,Boolean>() {
+  public Boolean compute(String argument) {
+    return argument.startsWith("j");
+  }
+}).back(2).out("created");
+```
+
+For more information: [Using Gremlin through Java](https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Java)
 
 # Declaring output
 
