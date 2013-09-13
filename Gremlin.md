@@ -230,7 +230,7 @@ corresponds to the output of the overall Gremlin expression. However,
 it is possible to instruct the Gremlin engine to consider any of the
 input variables as output. This can be declared as:
 
-```xml
+```java
     Map<String, Object> params = new HashMap<String, Object>();
     params.put("map1", new HashMap());
     params.put("map2", new HashMap());
