@@ -1,6 +1,4 @@
-# OrientDB Studio web application
-
-<wiki:toc max_depth="4" />
+This is the old version of Studio. Starting from OrientDB v1.6 we've created a separated Studio project. This Studio is deprecated. Look at the [New Studio](https://github.com/orientechnologies/orientdb-studio).
 
 # Introduction
 
