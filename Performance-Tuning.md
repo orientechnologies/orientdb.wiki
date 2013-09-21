@@ -36,6 +36,40 @@ On 64 bit systems the default value is <code>(maxOsMemory - maxProcessHeapMemory
 
 *NOTE: If you use too much memory your system will goes in swap and the entire machine will slow down. Play with this parameter in order to find the best value for your configuration.*
 
+### High concurrency
+
+OrientDB has an optimistic concurrency control system, but on very high concurrency on the same records it could be more efficient locking records to avoid retries. You could synchronize the access by your self or by using the storage API. Note that this works only with non-remote databases.
+
+```
+((OStorageEmbedded)db.getStorage()).acquireWriteLock(final ORID iRid)
+((OStorageEmbedded)db.getStorage()).acquireSharedLock(final ORID iRid)
+((OStorageEmbedded)db.getStorage()).releaseWriteLock(final ORID iRid)
+((OStorageEmbedded)db.getStorage()).releaseSharedLock(final ORID iRid)
+```
+
+Example of usage. Writer threads:
+```
+try{
+  ((OStorageEmbedded)db.getStorage()).acquireWriteLock(record.getIdentity());
+
+  // DO SOMETHING
+} finally {
+  ((OStorageEmbedded)db.getStorage()).releaseWriteLock(record.getIdentity());
+}
+```
+
+Reader threads:
+
+```
+try{
+  ((OStorageEmbedded)db.getStorage()).acquireSharedLock(record.getIdentity());
+  // DO SOMETHING
+
+} finally {
+  ((OStorageEmbedded)db.getStorage()).releaseSharedLock(record.getIdentity());
+}
+```
+
 ### File System access strategy
 
 This is more technical. It tells to the storage engine the strategy to use when access to the file system. Previous versions always used the 0 strategy, namely uses Memory Mapping techniques for all. Mode 1 tells to use Memory Mapping but on reads only if there is room in memory, otherwise regular Java NIO file channel read will be used. The strategy 2 is more conservative since reads will use Memory Mapping only if the requested data has already been loaded in memory. The strategy 3 means use Memory Mapping until there is space in the pool, then use regular Java NIO file channel read/write. Strategy 4 means don't use Memory Mapping at all.
