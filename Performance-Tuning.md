@@ -36,9 +36,9 @@ On 64 bit systems the default value is <code>(maxOsMemory - maxProcessHeapMemory
 
 *NOTE: If you use too much memory your system will goes in swap and the entire machine will slow down. Play with this parameter in order to find the best value for your configuration.*
 
-### High concurrency
+### High concurrent updates
 
-OrientDB has an optimistic concurrency control system, but on very high concurrency on the same records it could be more efficient locking records to avoid retries. You could synchronize the access by your self or by using the storage API. Note that this works only with non-remote databases.
+OrientDB has an optimistic concurrency control system, but on very high concurrent updates on the few records it could be more efficient locking records to avoid retries. You could synchronize the access by yourself or by using the storage API. Note that this works only with non-remote databases.
 
 ```
 ((OStorageEmbedded)db.getStorage()).acquireWriteLock(final ORID iRid)
