@@ -158,10 +158,8 @@ The OrientDB development team is very active, so if your in the middle of the de
 
 Then follow these simple steps:
 ```
-> git clone https://github.com/nuvolabase/orientdb.git
+> git clone --branch develop https://github.com/orientechnologies/orientdb.git
 > cd orientdb
-> git checkout -b develop
-> git pull origin develop
 > ant clean installg
 ```
 
