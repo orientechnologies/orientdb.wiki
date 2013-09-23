@@ -3,7 +3,7 @@ A transaction comprises a unit of work performed within a database management sy
  - to provide isolation between programs accessing a database concurrently. If this isolation is not provided, the program's outcome are possibly erroneous.
 
 A database transaction, by definition, must be [atomic](#Atomicity), [consistent](#Consistency), [isolated](#Isolation) and [durable](#Durability). Database practitioners often refer to these properties of database transactions using the acronym [ACID](#ACID).
-- [Wikipedia](http://en.wikipedia.org/wiki/Database_transaction)
+--- [Wikipedia](http://en.wikipedia.org/wiki/Database_transaction)
 
 OrientDB is an [ACID](#ACID) compliant DBMS. 
 
