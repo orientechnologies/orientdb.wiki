@@ -14,7 +14,9 @@ OrientDB is an [ACID](/Transactions#acid-properties) compliant DBMS.
 ### Consistency
 "The consistency property ensures that any transaction will bring the database from one valid state to another. Any data written to the database must be valid according to all defined rules, including but not limited to constraints, cascades, triggers, and any combination thereof. This does not guarantee correctness of the transaction in all ways the application programmer might have wanted (that is the responsibility of application-level code) but merely that any programming errors do not violate any defined rules." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
-OrientDB uses the MVCC to assure consistency.
+OrientDB uses the MVCC to assure consistency. The difference between the management of MVCC on transactional and not-transactional cases is that with transactional the exception rollbacks the entire transaction before to be caught by the application.
+
+Look at this example:
 
 |Sequence| Client/Thread 1 | Client/Thread 2 | Version of record X |
 |-----|-----|-------|------|
@@ -25,7 +27,7 @@ OrientDB uses the MVCC to assure consistency.
 |5|  |  write(x) | 10 |
 |6|  |  commit | 10 -> 11 |
 |7| write(x)  |  | 10 |
-|8| commit |  | 10 -> 11 = throws OTransactionException because in database is already 11|
+|8| commit |  | 10 -> 11 = Error, in database x already is at 11|
 
 ### Isolation
 "The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed serially, i.e. one after the other. Providing isolation is the main goal of concurrency control. Depending on concurrency control method, the effects of an incomplete transaction might not even be visible to another transaction." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
@@ -70,6 +72,36 @@ In this scenario you can have different isolation levels with commands.
 ### Durability
 "Durability means that once a transaction has been committed, it will remain so, even in the event of power loss, crashes, or errors. In a relational database, for instance, once a group of SQL statements execute, the results need to be stored permanently (even if the database crashes immediately thereafter). To defend against power loss, transactions (or their effects) must be recorded in a non-volatile memory." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
+OrientDB has different level of durability base on storage type, configuration and settings.
+
+#### Using Local storage
+
+By default **Local** uses the Operating System's Memory Mapping capabilities to speed up access to the underlying file system.
+
+If you have a reliable IO system such as RAID hardware device this is not a problem. But if you run OrientDB on top of non-reliable HW (no RAID controller) or you want to reduce at the minimum database integrity problems on improvise crash of the Server machine then enable a synch for each transaction log operation.
+
+Via JVM configuration:
+```java
+    java ... -Dtx.log.synch=true ...
+```
+
+or via API:
+```java
+    OGlobalConfiguration.TX_LOG_SYNCH.setValue(true);
+```
+
+You can also execute a synch against every single database file once transaction commit is completed.
+
+Via JVM configuration:
+```java
+    java ... -Dtx.commit.synch=true ...
+```
+or via API:
+```java
+    OGlobalConfiguration.TX_COMMIT_SYNCH.setValue(true);
+```
+#### Using PLocal storage
+**PLocal** (Paginated-Local) is durable by definition because use a Write Ahead Log (WAL) to recover operations in case of failure. Any change is appended into the WAL before to be applied to the underlying clusters.
 
 ## Transaction types
 ### No Transaction
@@ -127,32 +159,6 @@ If you're using an OrientDB Server connected remotely, if your application crash
 ### Auto-recovery
 
 At start-up the OrientDB Engine checks to if it is restarting from a crash. In this case, the auto-recovery phase starts which rolls back all pending transactions.
-## Improve reliability in case of hw/sw crash
-
-By default OrientDB, uses the Operating System's capabilities to speed up access to the underlying file system.
-
-If you have a reliable IO system such as RAID hardware device this is not a problem. But if you run OrientDB on top of non-reliable HW (no RAID controller) or you want to reduce at the minimum database integrity problems on improvise crash of the Server machine then enable a synch for each transaction log operation.
-
-Via JVM configuration:
-```java
-    java ... -Dtx.log.synch=true ...
-```
-
-or via API:
-```java
-    OGlobalConfiguration.TX_LOG_SYNCH.setValue(true);
-```
-
-You can also execute a synch against every single database file once transaction commit is completed.
-
-Via JVM configuration:
-```java
-    java ... -Dtx.commit.synch=true ...
-```
-or via API:
-```java
-    OGlobalConfiguration.TX_COMMIT_SYNCH.setValue(true);
-```
 
 ## Tuning
 
