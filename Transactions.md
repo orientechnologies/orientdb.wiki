@@ -64,20 +64,33 @@ This mode is not supported yet by the engine. Track [issue](http://code.google.c
 
 OrientDB has different level of isolation based on the configuration. By using local, plocal and memory access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**.
 
-Look at this example:
+Look at this examples:
 
 |Sequence| Client/Thread 1 | Client/Thread 2 | Result |
 |-----|-----|-------|------|
 |1| Begin of Transaction |  | 
-|2| read(x) |  | 
-|3|  | Begin of Transaction | 
-|4|  | read(y) | 
-|5|  |  write(y) | 
-|6|  |  commit | 
-|7| read(y)  |  | 
+|2| read(x) |  | |
+|3|  | Begin of Transaction | |
+|4|  | read(x) | |
+|5|  |  write(x) |  | 
+|6|  |  commit |  | 
+|7| read(x)  |  |  
 |8| commit |  | 
 
-At operation 7 the client 1 reads the version of y which was written at operation 6 by client 2.
+At operation 7 the client 1 continues to read the same version of x read in operation 2.
+
+|Sequence| Client/Thread 1 | Client/Thread 2 | Result |
+|-----|-----|-------|------|
+|1| Begin of Transaction |  | 
+|2| read(x) |  | |
+|3|  | Begin of Transaction | |
+|4|  | read(y) | |
+|5|  |  write(y) |  | 
+|6|  |  commit |  | 
+|7| read(y)  |  |  
+|8| commit |  | 
+
+At operation 7 the client 1 reads the version of y which was written at operation 6 by client 2. This is because it never reads y before.
 
 
 ## Breaking of ACID properties when using remote protocol and Commands (SQL, Gremlin, JS, etc)
