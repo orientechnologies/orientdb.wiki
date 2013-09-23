@@ -2,7 +2,7 @@ A transaction comprises a unit of work performed within a database management sy
  - to provide reliable units of work that allow correct recovery from failures and keep a database consistent even in cases of system failure, when execution stops (completely or partially) and many operations upon a database remain uncompleted, with unclear status
  - to provide isolation between programs accessing a database concurrently. If this isolation is not provided, the program's outcome are possibly erroneous.
 
-A database transaction, by definition, must be [atomic](#Atomicity), [consistent](#Consistency), [isolated](#Isolation) and [durable](#Durability). Database practitioners often refer to these properties of database transactions using the acronym [ACID](Transactions#acid-properties).
+A database transaction, by definition, must be [atomic](Transactions#wiki_Atomicity), [consistent](Transactions#wiki_Consistency), [isolated](Transactions#wiki_Isolation) and [durable](Transactions#wiki_Durability). Database practitioners often refer to these properties of database transactions using the acronym [ACID](Transactions#acid-properties).
 --- [Wikipedia](http://en.wikipedia.org/wiki/Database_transaction)
 
 OrientDB is an [ACID](/Transactions#acid-properties) compliant DBMS. 
