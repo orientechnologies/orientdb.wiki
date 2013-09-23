@@ -62,6 +62,25 @@ This mode is not supported yet by the engine. Track [issue](http://code.google.c
 
 # Isolation
 
+OrientDB has different level of isolation based on the configuration. By using local, plocal and memory access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**.
+
+Look at this example:
+
+|Sequence| Client/Thread 1 | Client/Thread 2 | Result |
+|-----|-----|-------|------|
+|1| Begin of Transaction |  | 
+|2| read(x) |  | 
+|3|  | Begin of Transaction | 
+|4|  | read(y) | 
+|5|  |  write(y) | 
+|6|  |  commit | 
+|7| read(y)  |  | 
+|8| commit |  | 
+
+At operation 7 the client 1 reads the version of y which was written at operation 6 by client 2.
+
+
+## Breaking of ACID properties when using remote protocol and Commands (SQL, Gremlin, JS, etc)
 Transactions are client-side only until the commit. This means that if you're using the "remote" protocol the server can't see local changes
 ![Transaction in Remote context](http://www.orientdb.org/images/transaction-remote.png)
 
