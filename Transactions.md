@@ -66,27 +66,27 @@ OrientDB has different level of isolation based on the configuration. By using l
 
 Look at this examples:
 
-|Sequence| Client/Thread 1 | Client/Thread 2 | Result |
+|Sequence| Client/Thread 1 | Client/Thread 2 | 
 |-----|-----|-------|------|
-|1| Begin of Transaction |  | 
-|2| read(x) |  | |
-|3|  | Begin of Transaction | |
-|4|  | read(x) | |
-|5|  |  write(x) |  | 
-|6|  |  commit |  | 
+|1| Begin of Transaction |  |
+|2| read(x) |  | 
+|3|  | Begin of Transaction | 
+|4|  | read(x) | 
+|5|  |  write(x) |  
+|6|  |  commit |  
 |7| read(x)  |  |  
 |8| commit |  | 
 
 At operation 7 the client 1 continues to read the same version of x read in operation 2.
 
-|Sequence| Client/Thread 1 | Client/Thread 2 | Result |
+|Sequence| Client/Thread 1 | Client/Thread 2 | 
 |-----|-----|-------|------|
 |1| Begin of Transaction |  | 
-|2| read(x) |  | |
-|3|  | Begin of Transaction | |
-|4|  | read(y) | |
-|5|  |  write(y) |  | 
-|6|  |  commit |  | 
+|2| read(x) |  | 
+|3|  | Begin of Transaction | 
+|4|  | read(y) | 
+|5|  |  write(y) | 
+|6|  |  commit |  
 |7| read(y)  |  |  
 |8| commit |  | 
 
