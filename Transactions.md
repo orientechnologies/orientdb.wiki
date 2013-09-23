@@ -60,7 +60,15 @@ At commit time these record temporary [[RecordID|Concepts#recordid]]s will be co
 
 This mode is not supported yet by the engine. Track [issue](http://code.google.com/p/orient/issues/detail?id=12) for more information.
 
-# Isolation
+# ACID properties
+## Atomicity
+"Atomicity requires that each transaction is "all or nothing": if one part of the transaction fails, the entire transaction fails, and the database state is left unchanged. An atomic system must guarantee atomicity in each and every situation, including power failures, errors, and crashes. To the outside world, a committed transaction appears (by its effects on the database) to be indivisible ("atomic"), and an aborted transaction does not happen." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
+
+## Consistency
+"The consistency property ensures that any transaction will bring the database from one valid state to another. Any data written to the database must be valid according to all defined rules, including but not limited to constraints, cascades, triggers, and any combination thereof. This does not guarantee correctness of the transaction in all ways the application programmer might have wanted (that is the responsibility of application-level code) but merely that any programming errors do not violate any defined rules." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
+
+## Isolation
+"The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed serially, i.e. one after the other. Providing isolation is the main goal of concurrency control. Depending on concurrency control method, the effects of an incomplete transaction might not even be visible to another transaction." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
 OrientDB has different level of isolation based on the configuration. By using local, plocal and memory access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**.
 
@@ -92,12 +100,14 @@ At operation 7 the client 1 continues to read the same version of x read in oper
 
 At operation 7 the client 1 reads the version of y which was written at operation 6 by client 2. This is because it never reads y before.
 
-
-## Breaking of ACID properties when using remote protocol and Commands (SQL, Gremlin, JS, etc)
+### Breaking of ACID properties when using remote protocol and Commands (SQL, Gremlin, JS, etc)
 Transactions are client-side only until the commit. This means that if you're using the "remote" protocol the server can't see local changes
 ![Transaction in Remote context](http://www.orientdb.org/images/transaction-remote.png)
 
 In this scenario you can have different isolation levels with commands.
+
+## Durability
+"Durability means that once a transaction has been committed, it will remain so, even in the event of power loss, crashes, or errors. In a relational database, for instance, once a group of SQL statements execute, the results need to be stored permanently (even if the database crashes immediately thereafter). To defend against power loss, transactions (or their effects) must be recorded in a non-volatile memory." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
 # Improve reliability in case of hw/sw crash
 
