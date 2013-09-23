@@ -1,64 +1,4 @@
-OrientDB is an [ACID](http://en.wikipedia.org/wiki/ACID) compliant DBMS. By default no transaction is opened when you use Orient. 
-
-In some situations transactions can improve performance, typically in the client/server scenario. If you use an Optimistic Transaction, the OrientDB engine optimizes the network transfer between the client and server, saving both CPU and bandwidth.
-
-# Record IDs
-
-OrientDB uses temporary [[RecordID|Concepts#recordid]]s with transaction as scope that will be transformed to finals once the transactions is successfully committed to the database. This avoid to ask for a free slot every time a client creates a record.
-
-# Fail-over
-
-An Orient instance can fail for several reasons:
-- HW problems, such as loss of power or disk error
-- SW problems, such as a Operating System crash
-- Application problem, such as a bug that crashes your application that is  connected to the Orient engine.
-
-You can use the OrientDB engine directly in the same process of your application. This gives superior performance due to the lac of inter-process communication. In this case, should your application crash (for any reason), the OrientDB Engine also crashes.
-
-If you're using an OrientDB Server connected remotely, if your application crashes the engine continue to work, but any pending transaction owned by the client will be rolled back.
-
-# Auto-recovery
-
-At start-up the OrientDB Engine checks to if it is restarting from a crash. In this case, the auto-recovery phase starts which rolls back all pending transactions.
-
-# Transaction types
-
-## No Transaction
-
-Default mode. Each operation is executed instantly.
-
-Calls to <code>begin()</code>,  <code>commit()</code> and  <code>rollback()</code> have no effect.
-
-## Optimistic Transaction
-
-This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it.
-
-```java
-    db.open("remote:localhost:7777/petshop");
-    
-    try{
-      db.begin(TXTYPE.OPTIMISTIC);
-      ...
-      // WRITE HERE YOUR TRANSACTION LOGIC
-      ...
-      db.commit();
-    }catch( Exception e ){
-      db.rollback();
-    } finally{
-      db.close();
-    }
-```
-
-In Optimistic transaction new records take temporary [[RecordID|Concepts#recordid]]s to avoid to ask to the server a new [[RecordID|Concepts#recordid]] every time. Temporary [[RecordID|Concepts#recordid]]s have Cluster Id -1 and Cluster Position < -1. When a new transaction begun the counter is reset to -1:-2. So if you create 3 new records you'll have:
-- -1:-2
-- -1:-3
-- -1:-4
-
-At commit time these record temporary [[RecordID|Concepts#recordid]]s will be converted in the final ones.
-
-## Pessimistic Transaction
-
-This mode is not supported yet by the engine. Track [issue](http://code.google.com/p/orient/issues/detail?id=12) for more information.
+OrientDB is an [ACID](#ACID) compliant DBMS. By default no transaction is opened when you use Orient. 
 
 # ACID properties
 ## Atomicity
@@ -101,6 +41,7 @@ At operation 7 the client 1 continues to read the same version of x read in oper
 At operation 7 the client 1 reads the version of y which was written at operation 6 by client 2. This is because it never reads y before.
 
 ### Breaking of ACID properties when using remote protocol and Commands (SQL, Gremlin, JS, etc)
+
 Transactions are client-side only until the commit. This means that if you're using the "remote" protocol the server can't see local changes
 ![Transaction in Remote context](http://www.orientdb.org/images/transaction-remote.png)
 
@@ -109,7 +50,64 @@ In this scenario you can have different isolation levels with commands.
 ## Durability
 "Durability means that once a transaction has been committed, it will remain so, even in the event of power loss, crashes, or errors. In a relational database, for instance, once a group of SQL statements execute, the results need to be stored permanently (even if the database crashes immediately thereafter). To defend against power loss, transactions (or their effects) must be recorded in a non-volatile memory." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
-# Improve reliability in case of hw/sw crash
+
+# Transaction types
+## No Transaction
+
+Default mode. Each operation is executed instantly.
+
+Calls to <code>begin()</code>,  <code>commit()</code> and  <code>rollback()</code> have no effect.
+
+## Optimistic Transaction
+
+This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it.
+
+```java
+    db.open("remote:localhost:7777/petshop");
+    
+    try{
+      db.begin(TXTYPE.OPTIMISTIC);
+      ...
+      // WRITE HERE YOUR TRANSACTION LOGIC
+      ...
+      db.commit();
+    }catch( Exception e ){
+      db.rollback();
+    } finally{
+      db.close();
+    }
+```
+
+In Optimistic transaction new records take temporary [[RecordID|Concepts#recordid]]s to avoid to ask to the server a new [[RecordID|Concepts#recordid]] every time. Temporary [[RecordID|Concepts#recordid]]s have Cluster Id -1 and Cluster Position < -1. When a new transaction begun the counter is reset to -1:-2. So if you create 3 new records you'll have:
+- -1:-2
+- -1:-3
+- -1:-4
+
+At commit time these record temporary [[RecordID|Concepts#recordid]]s will be converted in the final ones.
+
+## Pessimistic Transaction
+
+This mode is not supported yet by the engine. Track [issue](http://code.google.com/p/orient/issues/detail?id=12) for more information.
+
+# Record IDs
+
+OrientDB uses temporary [[RecordID|Concepts#recordid]]s with transaction as scope that will be transformed to finals once the transactions is successfully committed to the database. This avoid to ask for a free slot every time a client creates a record.
+
+# Fail-over
+
+An Orient instance can fail for several reasons:
+- HW problems, such as loss of power or disk error
+- SW problems, such as a Operating System crash
+- Application problem, such as a bug that crashes your application that is  connected to the Orient engine.
+
+You can use the OrientDB engine directly in the same process of your application. This gives superior performance due to the lac of inter-process communication. In this case, should your application crash (for any reason), the OrientDB Engine also crashes.
+
+If you're using an OrientDB Server connected remotely, if your application crashes the engine continue to work, but any pending transaction owned by the client will be rolled back.
+
+## Auto-recovery
+
+At start-up the OrientDB Engine checks to if it is restarting from a crash. In this case, the auto-recovery phase starts which rolls back all pending transactions.
+## Improve reliability in case of hw/sw crash
 
 By default OrientDB, uses the Operating System's capabilities to speed up access to the underlying file system.
 
@@ -137,6 +135,8 @@ or via API:
 ```
 
 # Tuning
+
+In some situations transactions can improve performance, typically in the client/server scenario. If you use an Optimistic Transaction, the OrientDB engine optimizes the network transfer between the client and server, saving both CPU and bandwidth.
 
 For further information look at [[Transaction tuning|Performance-Tuning#wise_use_of_transactions]] to know more.
 
