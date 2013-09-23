@@ -2,7 +2,7 @@ A transaction comprises a unit of work performed within a database management sy
  - to provide reliable units of work that allow correct recovery from failures and keep a database consistent even in cases of system failure, when execution stops (completely or partially) and many operations upon a database remain uncompleted, with unclear status
  - to provide isolation between programs accessing a database concurrently. If this isolation is not provided, the program's outcome are possibly erroneous.
 
-A database transaction, by definition, must be [atomic](Transactions#wiki_Atomicity), [consistent](Transactions#wiki_Consistency), [isolated](Transactions#wiki_Isolation) and [durable](Transactions#wiki_Durability). Database practitioners often refer to these properties of database transactions using the acronym [ACID](Transactions#acid-properties).
+A database transaction, by definition, must be [atomic](Transactions#Atomicity), [consistent](Transactions#Consistency), [isolated](Transactions#Isolation) and [durable](Transactions#Durability). Database practitioners often refer to these properties of database transactions using the acronym [ACID](Transactions#acid-properties).
 --- [Wikipedia](http://en.wikipedia.org/wiki/Database_transaction)
 
 OrientDB is an [ACID](/Transactions#acid-properties) compliant DBMS. 
@@ -13,6 +13,19 @@ OrientDB is an [ACID](/Transactions#acid-properties) compliant DBMS.
 
 ### Consistency
 "The consistency property ensures that any transaction will bring the database from one valid state to another. Any data written to the database must be valid according to all defined rules, including but not limited to constraints, cascades, triggers, and any combination thereof. This does not guarantee correctness of the transaction in all ways the application programmer might have wanted (that is the responsibility of application-level code) but merely that any programming errors do not violate any defined rules." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
+
+OrientDB uses the MVCC to assure consistency.
+
+|Sequence| Client/Thread 1 | Client/Thread 2 | Version of record X |
+|-----|-----|-------|------|
+|1| Begin of Transaction |  | |
+|2| read(x)  |  | 10 |
+|3|  | Begin of Transaction | |
+|4|  | read(x) | 10 |
+|5|  |  write(x) | 10 |
+|6|  |  commit | 10 -> 11 |
+|7| write(x)  |  | 10 |
+|8| commit |  | 10 -> 11 = throws OTransactionException because in database is already 11|
 
 ### Isolation
 "The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed serially, i.e. one after the other. Providing isolation is the main goal of concurrency control. Depending on concurrency control method, the effects of an incomplete transaction might not even be visible to another transaction." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
