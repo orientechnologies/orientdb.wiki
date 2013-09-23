@@ -72,6 +72,20 @@ In this scenario you can have different isolation levels with commands.
 ### Durability
 "Durability means that once a transaction has been committed, it will remain so, even in the event of power loss, crashes, or errors. In a relational database, for instance, once a group of SQL statements execute, the results need to be stored permanently (even if the database crashes immediately thereafter). To defend against power loss, transactions (or their effects) must be recorded in a non-volatile memory." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
+#### Fail-over
+
+An OrientDB instance can fail for several reasons:
+- HW problems, such as loss of power or disk error
+- SW problems, such as a Operating System crash
+- Application problem, such as a bug that crashes your application that is  connected to the Orient engine.
+
+You can use the OrientDB engine directly in the same process of your application. This gives superior performance due to the lac of inter-process communication. In this case, should your application crash (for any reason), the OrientDB Engine also crashes.
+
+If you're using an OrientDB Server connected remotely, if your application crashes the engine continue to work, but any pending transaction owned by the client will be rolled back.
+
+#### Auto-recovery
+At start-up the OrientDB Engine checks to if it is restarting from a crash. In this case, the auto-recovery phase starts which rolls back all pending transactions.
+
 OrientDB has different level of durability base on storage type, configuration and settings.
 
 #### Using Local storage
@@ -144,21 +158,6 @@ This mode is not supported yet by the engine. Track [issue](http://code.google.c
 ## Record IDs
 
 OrientDB uses temporary [[RecordID|Concepts#recordid]]s with transaction as scope that will be transformed to finals once the transactions is successfully committed to the database. This avoid to ask for a free slot every time a client creates a record.
-
-## Fail-over
-
-An Orient instance can fail for several reasons:
-- HW problems, such as loss of power or disk error
-- SW problems, such as a Operating System crash
-- Application problem, such as a bug that crashes your application that is  connected to the Orient engine.
-
-You can use the OrientDB engine directly in the same process of your application. This gives superior performance due to the lac of inter-process communication. In this case, should your application crash (for any reason), the OrientDB Engine also crashes.
-
-If you're using an OrientDB Server connected remotely, if your application crashes the engine continue to work, but any pending transaction owned by the client will be rolled back.
-
-### Auto-recovery
-
-At start-up the OrientDB Engine checks to if it is restarting from a crash. In this case, the auto-recovery phase starts which rolls back all pending transactions.
 
 ## Tuning
 
