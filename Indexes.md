@@ -322,6 +322,11 @@ index.put(key1, doc1);
 
 ## Retrieve the list of indexes
 
+Since OrientDB 1.6:
+```sql
+select flatten(indexes) from metadata:indexemanager
+```
+
 Since OrientDB 1.0:
 ```sql
 select flatten(indexes) from cluster:0
