@@ -2,7 +2,7 @@ This is the old version of Studio. Starting from OrientDB v1.6 we've created a s
 
 # Introduction
 
-OrientDB Studio is a client-side web application built using HTML, CSS and jQuery. It executes commands against a OrientDB Server using the [OrientDB HTTP REST protocol](OrientDB_REST) and Ajax calls. If you want to try it out, connect to the [Online OrientDB Studio](http://www.moobilis.com:2480/) with a demo database.
+OrientDB Studio is a client-side web application built using HTML, CSS and jQuery. It executes commands against a OrientDB Server using the [OrientDB HTTP REST protocol](OrientDB-REST) and Ajax calls. If you want to try it out, connect to the [Online OrientDB Studio](http://www.moobilis.com:2480/) with a demo database.
 
 # Getting Started
 
