@@ -8,7 +8,7 @@ Use the [[Export|Console-Command-Export]] command to generate the JSON file to i
 ## Syntax
 
 ```xml
-    import database <input-file> [-preserveClusterIDs=<true|false>]
+    import database <input-file> [-preserveClusterIDs = <true|false>]
 ```
 
 Where:
