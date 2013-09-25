@@ -8,16 +8,16 @@ Use the [[Export|Console-Command-Export]] command to generate the JSON file to i
 ## Syntax
 
 ```xml
-    import database <input-file>
+    import database <input-file> [-preserveClusterIDs=<true|false>]
 ```
 
 Where:
-- input-file    Input file path
-
+- input-file           Input file path
+- -preserveClusterIDs Allows to keep the same cluster ids during import. Valid only for plocal storage. Import tool usually creates temporary clusters to keep cluster ids the same, but this approach fails some times so if you use plocal storage it is recommended to set this parameter during DB import. 
 ## Example
 
 ```java
-> import database C:/temp/petshop.export
+> import database C:/temp/petshop.export -preserveClusterIDs=true
 Importing records...
 - Imported records into the cluster 'internal': 5 records
 - Imported records into the cluster 'index': 4 records
