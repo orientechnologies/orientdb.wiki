@@ -236,4 +236,4 @@ or via API:
 The smaller the database you have, the bigger are the number of records you can cache in memory. Furthermore small database means faster seek in filesystem and minor loading time from disk/network. In order to keep your database small follow the following suggestions:
 
 ### Keep field names short
-OrientDB is schema-less that means field names are stored with the values too. So if you call a field "outVertices" instead of just "out" you saves 8 characters, namely 8 bytes per record. Applying this to millions of records allows you to save several Megabytes.
+OrientDB is schema-less that means field names are stored with the values too. So if you call a field "out" instead of "outVertices" you saves 8 characters, namely 8 bytes per record. Applying this to millions of records allows you to save several Megabytes.
