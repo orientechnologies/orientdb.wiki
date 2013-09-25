@@ -47,6 +47,8 @@ Current protocol version for 1.5.0-SNAPSHOT: **17**. Look at [compatibility](#Co
 - [Special use of LINKSET types](#Special_use_of_LINKSET_types)
   - [Tree node binary structure](#Tree_node_binary_structure)
 - [History](#History)
+  - [Version 18](#Version_18) 
+  - [Version 17](#Version_17)
   - [Version 16](#Version_16)
   - [Version 15](#Version_15)
   - [Version 14](#Version_14)
@@ -446,10 +448,11 @@ Response: (count:long)
 
 Add a new data cluster.
 ```
-Request:  (type:string)(name:string)(location:string)(datasegment-name:string)
+Request:  (type:string)(name:string)(location:string)(datasegment-name:string)(cluster-id:short - since 1.6 snapshot)
 Response: (new-cluster:short)
 ```
 Where: type is one of "PHYSICAL" or "MEMORY".
+If cluster-id is -1 (recommended value) new cluster id will be generated.
 
 ## <a name="wiki-DATACLUSTER_REMOVE">DATACLUSTER_REMOVE</a>
 
@@ -733,6 +736,9 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # <a name="wiki-History">History</a>
+## <a name="wiki-Version_18">Version 18</a>
+Ability to set cluster id during cluster creation was added. 
+
 ## <a name="wiki-Version_17">Version 17</a>
 Synchronous commands can send fetched records like asynchronous one.
 
@@ -765,6 +771,7 @@ To support upcoming auto-sharding support feature following changes were done
 # <a name="wiki-Compatibility">Compatibility</a>
 
 Current release of OrientDB server supports older client versions.
+- version 18: 100% compatible  1.6-SNAPSHOT
 - version 17: 100% compatible. 1.5
 - version 16: 100% compatible. 1.5-SNAPSHOT
 - version 15: 100% compatible. 1.4-SNAPSHOT
