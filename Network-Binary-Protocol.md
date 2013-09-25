@@ -1,6 +1,6 @@
 # Network BINARY protocol specification
 
-Current protocol version for 1.5.0-SNAPSHOT: **17**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.6.0-SNAPSHOT: **18**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 - [Introduction](#Introduction)
   - [Connection](#Connection)
