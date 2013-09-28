@@ -15,7 +15,7 @@ Example:
 	xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
 	<persistence-unit name="appJpaUnit">
-		<provider>com.orientechnologies.orient.object.jpa.parsing.OJPAPersistenceProvider</provider>
+		<provider>com.orientechnologies.orient.object.jpa.OJPAPersistenceProvider</provider>
 
 		<!-- JPA entities must be registered here -->
 		<class>com.example.domain.MyPOJO</class>
