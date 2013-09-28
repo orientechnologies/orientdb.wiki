@@ -86,4 +86,5 @@ DB properties, that were passed programmatically, will overwrite parsed from XML
 
 # Note
 Config parser checks persistence.xml with validation schemes (XSD), so configuration file must be valid.
-1.0, 2.0 and 2.1 schemes are supported.
+
+[1.0](https://github.com/orientechnologies/orientdb/blob/develop/object/src/main/resources/META-INF/persistence/persistence_1_0.xsd), [2.0](https://github.com/orientechnologies/orientdb/blob/develop/object/src/main/resources/META-INF/persistence/persistence_2_0.xsd) and [2.1](https://github.com/orientechnologies/orientdb/blob/develop/object/src/main/resources/META-INF/persistence/persistence_2_1.xsd) XSD schemes are supported.
