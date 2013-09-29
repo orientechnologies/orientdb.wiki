@@ -121,7 +121,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
   - [[Freeze Database|Console-Command-Freeze-Db]], [[Release Database|Console-Command-Release-Db]]
 
 ### **Misc**
-- [Continuous integration] http://helios.orientechnologies.com/)
+- [Continuous integration] (http://helios.orientechnologies.com/)
 
 So many Open Source projects lack documentation. Please help us to improve it by writing to the [Group](http://groups.google.com/group/orient-database)!
 
