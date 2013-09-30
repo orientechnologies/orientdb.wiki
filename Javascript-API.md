@@ -1,7 +1,3 @@
-# Javascript APIs
-
-<wiki:toc max_depth="3" />
-
 # Introduction
 
 This API wraps the most common use cases in database usage. All parameters required by methods or constructor are Strings. This library works on top of [HTTP RESTful protocol](OrientDB_REST). Available since release 0.9.25.<br/>
