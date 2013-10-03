@@ -11,6 +11,9 @@
 - Follow OrientDB at the next [[Events]]!
 - Meet the [[Team]] behind OrientDB and [[Contribute|Contribute-to-OrientDB]] to the project.
 
+### Books
+<a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
+
 ## Migrations
 Look at the [[Upgrade]] page to see the difference between versions and how to upgrade. Below the quick link to the upgrade of last 2 versions:
 - [Migration from version 1.4.x to version 1.5.x](wiki/Migration-from-1.4.x-to-1.5.x)
