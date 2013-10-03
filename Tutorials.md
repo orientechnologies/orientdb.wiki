@@ -1,5 +1,8 @@
-# Tutorials
 
+## Books
+<a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
+
+## Tutorials
 This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
 
 ### Basics ###
@@ -46,7 +49,6 @@ OrientDB User's Guide on a step-by-step tutorial approach :
 
 #### Miscellaneous ####
 - [[Graph-Ed-Tutorial|Graph-Ed-Tutorial]], a step-by-step tutorial to use OrientDB as pure GraphDB starting from the download till the execution of GREMLIN queries
-- [Getting oriented with OrientDB](http://airodig.com/2010/05/22/getting-oriented-with-orientdb)
 - [Graph databases OrientDB to the rescue](http://www.odino.org/327/graph-databases-orientdb-to-the-rescue)
 - [Graph in PHP through OrientDB](http://www.odino.org/328/graph-in-php-through-orientdb)
 - [GraphDB with flexible model](http://www.odino.org/346/orientdb-the-graph-db-for-the-web)
