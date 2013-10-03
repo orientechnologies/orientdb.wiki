@@ -54,7 +54,7 @@ To migrate your LOCAL storage to the new PLOCAL you've to export and reimport th
 
 4) now always in the console import the old database in the new one:
 
-    orientdb> import database /temp/db.json.gzip
+    orientdb> import database /temp/db.json.gzip -preserveClusterIDs=true
     orientdb> quit
 
 5) If you access to the database in the same JVM remember to change the URL from "local:" to "plocal:"
