@@ -79,7 +79,7 @@ An OrientDB instance can fail for several reasons:
 - SW problems, such as a Operating System crash
 - Application problem, such as a bug that crashes your application that is  connected to the Orient engine.
 
-You can use the OrientDB engine directly in the same process of your application. This gives superior performance due to the lac of inter-process communication. In this case, should your application crash (for any reason), the OrientDB Engine also crashes.
+You can use the OrientDB engine directly in the same process of your application. This gives superior performance due to the lack of inter-process communication. In this case, should your application crash (for any reason), the OrientDB Engine also crashes.
 
 If you're using an OrientDB Server connected remotely, if your application crashes the engine continue to work, but any pending transaction owned by the client will be rolled back.
 
