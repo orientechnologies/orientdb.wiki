@@ -117,7 +117,27 @@ These operators apply directly to the fields. They are beyond the SQL standard b
 
 # Functions
 
-Since v.1.3.0 any [[database function|Functions]] can be called in SQL Select and Traverse statements.
+Since v.1.3.0 any [[database function|Functions]] can be called in SQL Select and Traverse statements. Many functions can work in 2 ways based on the fact that receive 1 or more parameters:
+
+## Aggregated mode
+
+When only one parameter is passed. They aggregate the result in only one record. The classic example is the sum():
+
+    select sum(salary) from employee
+
+This will always return 1 record with the sum of salary field.
+
+## Inline mode
+
+When two or more parameters are passed:
+
+    select sum(salary, extra, benefits) as total from employee
+
+This will return the sum of the field "salary", "extra" and "benefits" as "total". In case you need to use a function as inline when you've only one parameter, then add a second one like "null":
+
+    SELECT first( out('friends').name, null ) as firstFriend FROM Profiles
+
+In this case first() function doesn't aggregate everything in only one record, but returns one record per "Profile" where the "firstFriend" is the first item of the collection received as parameter.
 
 ## Bundled functions
 
