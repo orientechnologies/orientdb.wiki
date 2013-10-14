@@ -11,8 +11,8 @@ These the features of OrientDB Functions:
 
 # Create your first function
 
-To start using Functions the simplest way is using the [[Studio]]. Open the database and go to the "Functions" panel. Then write as name "sum", add 2 parameters named "a" and "b" and now write the following code in the text area:
-```java
+To start using Functions the simplest way is using the [Studio](https://github.com/orientechnologies/orientdb-studio/wiki). Open the database and go to the "Functions" panel. Then write as name "sum", add 2 parameters named "a" and "b" and now write the following code in the text area:
+```javascript
     return a + b;
 ```
 
@@ -45,7 +45,7 @@ Using OrientDB's functions from Java is straightforward. First get the reference
 ```
 
 You can execute functions passing parameters by name:
-```xml
+```java
     Map<String,Object> params = new HashMap<String,Object>();
     params.put("a", 3);
     params.put("b", 5);
@@ -57,12 +57,12 @@ You can execute functions passing parameters by name:
 Each function is exposed as a REST service allowing the receiving of parameters. parameters are passed by position.
 
 Below how to execute the "sum" function created before:
-```java
+```
     http://localhost:2480/function/demo/sum/3/5
 ```
 
 This will return a HTTP 202 OK with text:
-```java
+```
     8.0
 ```
 
@@ -80,14 +80,14 @@ You can call methods against those objects to interact with the database.
 
 ## Execute a query
 
-```java
+```javascript
     return db.query("select name from ouser");
 ```
 
 ## Execute a query with external parameters
 
 Create the new function with name "getyUserRoles" with the parameter "user". Then write this code:
-```java
+```javascript
     return db.query("select roles from ouser where name = ?", name );
 ```
 
@@ -104,25 +104,25 @@ This mechanism it's very powerful allowing to avoid re-deploying an application 
 Below an example of functions to build a repository for OUser records.
 
 **function user_getAll(){**
-```java
+```javascript
     return db.query("select from ouser" );
 ```
 **}**
 
 **function user_getByName( name ){**
-```java
+```javascript
     return db.query("select from ouser where name = ?", name );
 ```
 **}**
 
 **function user_getAdmin(){**
-```java
+```javascript
     return user_getByName("admin");
 ```
 **}**
 
 **function user_create( name, role ){**
-```java
+```javascript
     var role = db.query("select from ORole where name = ?", roleName); 
     if( role == null ){
       response.send(404, "Role name not found", "text/plain", "Error: role name not found" );
@@ -146,11 +146,11 @@ Below an example of functions to build a repository for OUser records.
 # Recursive calls
 
 Create the new function with name "factorial" with the parameter "n". Then write this code:
-```java
-    if (num === 0)
-      return 1;
-    else
-      return num * factorial( num - 1 );
+```javascript
+if (num === 0)
+  return 1;
+else
+  return num * factorial( num - 1 );
 ```
 
 [[http://www.orientdb.org/images/orientdb-studio-function-factorial.png]]
@@ -167,8 +167,8 @@ Server-Side functions can be used as Servlet replacement. To know how to call a 
 ## Request object
 
 Refer to this object as "request". Example:
-```java
-      var params = request.getParameters();
+```javascript
+var params = request.getParameters();
 ```
 
 <table>
