@@ -255,7 +255,7 @@ Refer to this object as "util". Example:
 
 
 ## Compatibility
-### <= 1.5.0
+### 1.5.0 and before
 
 OrientDB binds the following variables:
 - **db**, that is the current document database instance
