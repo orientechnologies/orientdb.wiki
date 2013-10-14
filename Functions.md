@@ -71,24 +71,22 @@ You can call with HTTP GET method only functions declared as "idempotent". Use H
 For more information look at [HTTP REST protocol](OrientDB_REST#Function). To know how to write server-side function for web applications look at [Server-Side functions](#Server-Side_functions).
 
 # Access to the databases from Functions
-
-OrientDB always binds special variable to use OrientDB services from inside the functions. The most important are:
-- **db**, that is the current document database instance
-- **gdb**, that is the current graph database instance
-
-You can call methods against those objects to interact with the database.
+OrientDB always binds the special variable "orient" to use OrientDB services from inside the functions. The most important methods are:
+- **orient.getGraph()**, that is the current transactional graph database instance
+- **orient.getGraphNoTx()**, that is the current non-transactional graph database instance
+- **orient.getDatabase()**, that is the current document database instance
 
 ## Execute a query
 
 ```javascript
-    return db.query("select name from ouser");
+    return orient.getDatabase().query("select name from ouser");
 ```
 
 ## Execute a query with external parameters
 
 Create the new function with name "getyUserRoles" with the parameter "user". Then write this code:
 ```javascript
-    return db.query("select roles from ouser where name = ?", name );
+    return orient.getDatabase().query("select roles from ouser where name = ?", name );
 ```
 
 The name parameter is bound as variable in Javascript! You can use to build your query.
@@ -105,13 +103,13 @@ Below an example of functions to build a repository for OUser records.
 
 **function user_getAll(){**
 ```javascript
-    return db.query("select from ouser" );
+    return orient.getDatabase().query("select from ouser" );
 ```
 **}**
 
 **function user_getByName( name ){**
 ```javascript
-    return db.query("select from ouser where name = ?", name );
+    return orient.getDatabase().query("select from ouser where name = ?", name );
 ```
 **}**
 
@@ -123,6 +121,7 @@ Below an example of functions to build a repository for OUser records.
 
 **function user_create( name, role ){**
 ```javascript
+    var db = orient.getDatabase();
     var role = db.query("select from ORole where name = ?", roleName); 
     if( role == null ){
       response.send(404, "Role name not found", "text/plain", "Error: role name not found" );
@@ -192,7 +191,8 @@ var params = request.getParameters();
 ## Response object
 
 Refer to this object as "response". Example:
-```java
+```javascript
+    var db = orient.getDatabase();
     var roles = db.query("select from ORole where name = ?", roleName); 
     if( roles == null || roles.length == 0 ){
       response.send(404, "Role name not found", "text/plain", "Error: role name not found" );
@@ -252,3 +252,11 @@ Refer to this object as "util". Example:
   <tr><th>Method signature</th><th>Description</th><th>Return type</th></tr>
   <tr><td>exists(<code>&lt;variable&gt;*</code>)</td><td>Returns trues if any of the passed variables are defined. In JS, fr example, a variable is defined if it's not null and not equals to "undefined"</td><td>Boolean</td></tr>
 </table>
+
+
+## Compatibility
+### <= 1.5.0
+
+OrientDB binds the following variables:
+- **db**, that is the current document database instance
+- **gdb**, that is the current graph database instance
