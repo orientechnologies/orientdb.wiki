@@ -36,6 +36,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [[Import-From-RDBMS|Import-From-RDBMS]], how to import Relational exports
 - [[Troubleshooting]]:
   - [[Troubleshooting Java API|Troubleshooting-Java]]
+- [[Project development cycle|Project-development-cycle]]
 
 ### **Hot Topics**
 - All the [[Supported types|Types]]
