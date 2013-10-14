@@ -238,9 +238,7 @@ This kind of relationships are expressed using the collection of links such as:
 
 ## <a name="wiki-Inverse_relationships">Inverse relationships</a>
 
-Until support for Inverse Relationships is implemented natively, the application developer is responsible for maintinaing their integrity (see issue http://code.google.com/p/orient/issues/detail?id=7).
-
-For this reason when a relationship is changed, the developer needs to update the referenced object by hand, removing the back relationship to the original.
+Using the Graph Model all the edges (connections between vertices) are always bi-directional, so OrientDB keeps the consistency of relationships out of the box. Using the Document Model, instead, relationships are always mono-directional, so the developer is responsible of maintaining integrity.
 
 # <a name="wiki-Database">Database</a>
 
