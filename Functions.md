@@ -72,9 +72,9 @@ For more information look at [HTTP REST protocol](OrientDB_REST#Function). To kn
 
 # Access to the databases from Functions
 OrientDB always binds the special variable "orient" to use OrientDB services from inside the functions. The most important methods are:
-- **orient.getGraph()**, that is the current transactional graph database instance
-- **orient.getGraphNoTx()**, that is the current non-transactional graph database instance
-- **orient.getDatabase()**, that is the current document database instance
+- **orient.getGraph()**, returns the current transactional graph database instance
+- **orient.getGraphNoTx()**, returns the current non-transactional graph database instance
+- **orient.getDatabase()**, returns the current document database instance
 
 ## Execute a query
 
