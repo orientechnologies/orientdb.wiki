@@ -127,5 +127,3 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [Continuous integration] (http://helios.orientechnologies.com/)
 
 So many Open Source projects lack documentation. Please help us to improve it by writing to the [Group](http://groups.google.com/group/orient-database)!
-
-[![Build Status](https://secure.travis-ci.org/nuvolabase/orientdb.png?branch=master)](https://travis-ci.org/nuvolabase/orientdb)
