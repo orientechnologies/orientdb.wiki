@@ -1,4 +1,5 @@
 To provide stable product release and predictable release cycle OrientDB project follows following development cycle:
+
 1. Release new major version each 3 months after last bugfix release.
 2. After each major release we provide one or two bugfix only releases with 2-3 weeks interval.
 
@@ -7,9 +8,9 @@ So release cycle is following, for example we release 1.7 version of of OrientDB
 Each **new feature** will have following development cycle:
 
 1. Creation of documentation.
-1. Implementation.
-1. Testing.
-1. Documentation update (if needed).
+2. Implementation.
+3. Testing.
+4. Documentation update (if needed).
 
 All these rules will be applied starting from 1.7 release and so on.
  
