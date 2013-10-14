@@ -3,7 +3,7 @@ Since 1.2.0 OrientDB supports **Functions**. A **Function** is an executable uni
 These the features of OrientDB Functions:
 - are persistent
 - can be written in Javascript, but Ruby, Scala, Java and other languages are coming
-- can be executed via [Java](#Usage_via_Java_API), [REST](#Usage_via_HTTP_REST) and [[Studio]]
+- can be executed via [Java](#Usage_via_Java_API), [REST](#Usage_via_HTTP_REST) and [Studio](https://github.com/orientechnologies/orientdb-studio/wiki)
 - can call each other
 - supports recursion
 - have automatic mapping of parameters by position and name
