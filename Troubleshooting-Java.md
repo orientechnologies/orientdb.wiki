@@ -3,19 +3,19 @@
 ## OConcurrentModificationException: Cannot update record #X:Y in storage 'Z' because the version is not the latest. Probably you are updating an old record or it has been modified by another user (db=vA your=vB)
 
 This exception happens because you're running in a Multi Version Control Check (MVCC) system and another thread/user has updated the record you're saving. To fix this problem you can:
-- if you're running in a multi-thread application and your JVM is the only client is writing to the database then disabling the Level1 cache could be enough: http://code.google.com/p/orient/wiki/Caching#Level_1
-- If you're using the GraphDB api look at: [concurrency](http://code.google.com/p/orient/wiki/GraphDatabaseRaw#ConcurrencyGraphDB)
+- if you're running in a multi-thread application and your JVM is the only client is writing to the database then disabling the [Level1 cache](https://github.com/orientechnologies/orientdb/wiki/Caching#Level_1) could be enough.
+- If you're using the GraphDB API look at: [concurrency](https://github.com/orientechnologies/orientdb/wiki/GraphDatabaseRaw#ConcurrencyGraphDB)
 
 If you want to leave the MVCC and write code concurrency proof:
 ```java
-    for( int retry = 0; retry < maxRetries; ++retry ) {
-      try{
+    for (int retry = 0; retry < maxRetries; ++retry) {
+      try {
         // APPLY CHANGES
-        document.field( name, "Luca" );
+        document.field(name, "Luca");
     
         document.save();
         break;
-      } catch( ONeedRetryException e ) {
+      } catch(ONeedRetryException e) {
         // RELOAD IT TO GET LAST VERSION
         document.reload();
       }
@@ -24,22 +24,22 @@ If you want to leave the MVCC and write code concurrency proof:
 
 The same in transactions:
 ```java
-    for( int retry = 0; retry < maxRetries; ++retry ) {
+    for (int retry = 0; retry < maxRetries; ++retry) {
       db.begin();
-      try{
+      try {
         // CREATE A NEW ITEM
         ODocument invoiceItem = new ODocument("InvoiceItem");
-        invoiceItem.field( price, 213231 );
+        invoiceItem.field(price, 213231);
         invoiceItem.save();
 
         // ADD IT TO THE INVOICE
-        Collection<ODocument> items = invoice.field( items );
-        items.add( invoiceItem );
+        Collection<ODocument> items = invoice.field(items);
+        items.add(invoiceItem);
         invoice.save();
 
         db.commit();
         break;
-      } catch( OTransactionException e ) {
+      } catch (OTransactionException e) {
         // RELOAD IT TO GET LAST VERSION
         invoice.reload();
       }
