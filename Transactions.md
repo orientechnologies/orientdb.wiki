@@ -167,4 +167,4 @@ For further information look at [[Transaction tuning|Performance-Tuning#wise_use
 
 ## Distributed environment
 
-Today transactions can't be distributed across multiple servers. The transaction semantic is not guarantee if the involved records come from different server nodes.
+Starting from release 1.6, transactions can be committed across a distributed architecture.
