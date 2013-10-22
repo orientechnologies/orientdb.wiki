@@ -95,7 +95,7 @@ These operators apply directly to the fields. They are beyond the SQL standard b
 |string, long|.asDateTime()|Transforms the field into a Date type but parsing also the time information|time.**toDateTime()** < '01-01-2010 00:00:00' -> time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010|0.9.14|
 |any|.asFloat()|Transforms the field into a float type|ray.**toFloat()** > 3.14|0.9.14|
 |any|.asInteger()|Transforms the field into an integer type|value.left(3).**toInteger()** -> Converts the first 3 chars of 'value' field in an integer|0.9.14|
-|any|.asString()|Transforms the field into a string type|salary.**toString()**.indexof('.') > -1 -> True if the salary has decimal|0.9.14|
+|any|.asString()|Transforms the field into a string type|salary.**asString()**.indexof('.') > -1 -> True if the salary has decimal|0.9.14|
 |string|.charAt(&lt;pos&gt;)|returns the character of the original string contained in the position 'pos'. 'pos' starts from 0 to string length -1|name.**charAt( 0 )** = 'L'|0.9.7|
 |any|.format('&lt;frmt&gt;')|returns the value formatted using the common "printf" syntax. For the complete reference goto [Java Formatter JavaDoc](http://java.sun.com/j2se/1.5.0/docs/api/java/util/Formatter.html#syntax). (Available since v0.9.5)|salary.**format("%04d")** -> formats a number with 4 digits filling with 0|0.9.8|
 |string|.indexOf('&lt;string&gt;' [&lt;begin&gt; ](,)) |returns the position of the &lt;string&gt; inside the item. It returns -1 if no occurrences are found|name.**indexOf( 'street' )** > -1|0.9.10|
