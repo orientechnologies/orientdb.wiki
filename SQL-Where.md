@@ -91,10 +91,10 @@ These operators apply directly to the fields. They are beyond the SQL standard b
 |document, map, list, array|[an item from a multi-value object like a map, a list, an array or a document. For document and maps the item must be a string, for lists and arrays the index as number|select from Profile where contacts[phone](&lt;string&gt;]|Get).left(3) = '+39'|1.0rc5|
 |string|.append('&lt;string&gt;')|Appends a string to another one|select name.**append(' ')**.**append(surname)** from Profile|1.0rc1|
 |string, short, int, long|.asBoolean()|Transforms the field into a Boolean type. If the origin type is a string, then "true" and "false" is checked. If it's a number then 1 means TRUE while 0 means FALSE|online.**toBoolean()** = true|0.9.15|
-|string, long|.asDate()|Transforms the field into a Date type|time.**toDate()** -> time is stored as long type measuring milliseconds since a particular day|0.9.14|
-|string, long|.asDateTime()|Transforms the field into a Date type but parsing also the time information|time.**toDateTime()** < '01-01-2010 00:00:00' -> time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010|0.9.14|
-|any|.asFloat()|Transforms the field into a float type|ray.**toFloat()** > 3.14|0.9.14|
-|any|.asInteger()|Transforms the field into an integer type|value.left(3).**toInteger()** -> Converts the first 3 chars of 'value' field in an integer|0.9.14|
+|string, long|.asDate()|Transforms the field into a Date type|time.**asDate()** -> time is stored as long type measuring milliseconds since a particular day|0.9.14|
+|string, long|.asDateTime()|Transforms the field into a Date type but parsing also the time information|time.**asDateTime()** < '01-01-2010 00:00:00' -> time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010|0.9.14|
+|any|.asFloat()|Transforms the field into a float type|ray.**asFloat()** > 3.14|0.9.14|
+|any|.asInteger()|Transforms the field into an integer type|value.left(3).**asInteger()** -> Converts the first 3 chars of 'value' field in an integer|0.9.14|
 |any|.asString()|Transforms the field into a string type|salary.**asString()**.indexof('.') > -1 -> True if the salary has decimal|0.9.14|
 |string|.charAt(&lt;pos&gt;)|returns the character of the original string contained in the position 'pos'. 'pos' starts from 0 to string length -1|name.**charAt( 0 )** = 'L'|0.9.7|
 |any|.format('&lt;frmt&gt;')|returns the value formatted using the common "printf" syntax. For the complete reference goto [Java Formatter JavaDoc](http://java.sun.com/j2se/1.5.0/docs/api/java/util/Formatter.html#syntax). (Available since v0.9.5)|salary.**format("%04d")** -> formats a number with 4 digits filling with 0|0.9.8|
