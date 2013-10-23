@@ -66,7 +66,7 @@ Supported message's properties:
 The Email plugin install a new variable in the server-side function's context: "mail". "profile" attribute is the profile name in [configuration](#Configuration).
 
 Example to send an email writing a function in JS:
-```java
+```javascript
     mail.send({
       profile : "default",
       to: "orientdb@ruletheworld.com",
