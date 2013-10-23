@@ -1,5 +1,3 @@
-# E-Mail plugin
-
 Java class implementation:
 ```java
     com.orientechnologies.orient.server.plugin.mail.OMailPlugin
@@ -77,7 +75,7 @@ Example to send an email writing a function in JS:
     });
 ```
 
-# = From Java
+# From Java
 
 ```java
     OMailPlugin plugin = OServerMain.server().getPlugin("mail");
