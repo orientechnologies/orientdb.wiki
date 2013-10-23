@@ -197,13 +197,13 @@ vertex.setProperties( props );
 If you want to create a vertex or an edge setting also the initial properties, OrientDB Blueprints implementation offers new methods to do it:
 
 ```java
-graph.addVertex( "Customer", "name", "Jill", "age", 33, "city", "Rome", "born", "Victoria, TX" );
+graph.addVertex( "class:Customer", "name", "Jill", "age", 33, "city", "Rome", "born", "Victoria, TX" );
 ```
 
 This creates a new Vertex of class "Customer" with the properties: "name", "age", "city", and "born". The same is for Edges:
 
 ```java
-person1.addEdge( "Friend", person2, null, null, "since", "2013-07-30" );
+person1.addEdge( "class:Friend", person2, null, null, "since", "2013-07-30" );
 ```
 
 This creates a new Edge of class "Friend" between vertices person1 and person2 with the property "since".
