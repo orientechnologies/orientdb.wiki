@@ -45,7 +45,7 @@ Default configuration in orientdb-server-config.xml. Example:
     </handler>
 ```
 
-# Usage =
+# Usage
 
 The message is managed as a map of properties containing all the fields those are part of the message.
 
@@ -61,13 +61,14 @@ Supported message's properties:
   <tr><td>attachments</td><td>The files to attach</td><td>No</td><td>attachments : ["tmp/2.eml"]("tmp/1.pdf",)</td><td>1.2.0</td></tr>
 </tbody></table>
 
-# = From Server-Side Functions
+# From Server-Side Functions
 
-The Email plugin install a new variable in the server-side function's context: "mail".
+The Email plugin install a new variable in the server-side function's context: "mail". "profile" attribute is the profile name in [configuration](#Configuration).
 
 Example to send an email writing a function in JS:
 ```java
     mail.send({
+      profile : "default",
       to: "orientdb@ruletheworld.com",
       cc: "yoda@starwars.com",
       bcc: "darthvader@starwars.com",
@@ -82,6 +83,7 @@ Example to send an email writing a function in JS:
     OMailPlugin plugin = OServerMain.server().getPlugin("mail");
     
     Map<String, Object> message = new HashMap<String, Object>();
+    message.put("profile", "default");
     message.put("to",      "orientdb@ruletheworld.com");
     message.put("cc",      "yoda@starts.com");
     message.put("bcc",     "darthvader@starwars.com");
