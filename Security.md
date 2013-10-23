@@ -162,6 +162,11 @@ Example to assign its role instead of user to the new Post instances created:
     orientdb> alter class Post custom onCreate.identityType=role
 ```
 
+### Bypass security constraints
+Sometimes is useful creating some role that can bypass such restrictions, such as backup or administrative operations. For such reason we've created the special permission "database.bypassRestricted" to READ. By default "admin" role has such permission.
+
+This permission is not inheritable, so if you need to give such high privilege to other roles set it to each role.
+
 ### Use case
 
 You want to enable this security in a BLOG like application. First create the document class, like "Post" that extends "ORestricted". Then if the user "Luke" creates a new post and the user "Steve" make the same each user can't access the Post instances created by each other.
