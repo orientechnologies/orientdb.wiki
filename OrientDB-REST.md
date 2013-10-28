@@ -358,9 +358,12 @@ Where:
 - 'c' for create, 'record' field is expected.
 - 'u' for update, 'record' field is expected.
 - 'd' for delete. The '@rid' field only is needed.
-- 'cmd' for commands. The expected fields are:
+- 'cmd' for commands (Since v1.6). The expected fields are:
  - 'language', between those supported (sql, gremlin, script, etc.)
- - 'command' as the text of the command
+ - 'command' as the text of the command to execute
+- 'script' for scripts (Since v1.6). The expected fields are:
+ - 'language', between the language installed in the JVM. Javascript is the default one.
+ - 'script' as the text of the script to execute
 
 ### Example ###
 ```json
@@ -372,15 +375,25 @@ Where:
         "name" : "Luca",
         "vehicle" : "Car"
       } 
-    }, { "type" : "d",
+    }, { 
+      "type" : "d",
       "record" : {
         "@rid" : "#14:100"
       }
-    }, { "type" : "c",
+    }, {
+      "type" : "c",
       "record" : {
         "@class" : "City",
         "name" : "Venice"
       }
+    }, {
+      "type" : "cmd",
+      "language" : "sql",
+      "command" : "create edge Friend from #10:33 to #11:33"
+    }, {
+      "type" : "script",
+      "language" : "javascript",
+      "script" : "orient.getGraph().createVertex('class:Account')"
     }
   ]
 }
