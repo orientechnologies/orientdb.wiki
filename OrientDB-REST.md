@@ -355,32 +355,35 @@ Returns: Number of operations executed.
 
 Where:
 *type* can be:
-- 'c' for create
-- 'u' for update
+- 'c' for create, 'record' field is expected.
+- 'u' for update, 'record' field is expected.
 - 'd' for delete. The '@rid' field only is needed.
+- 'cmd' for commands. The expected fields are:
+ - 'language', between those supported (sql, gremlin, script, etc.)
+ - 'command' as the text of the command
 
 ### Example ###
 ```json
-    { "transaction" : true, 
-       "operations" : [ 
-            { "type" : "u",
-              "record" : {
-                "@rid" : "#14:122",
-                "name" : "Luca",
-                "vehicle" : "Car"
-              } 
-            }, { "type" : "d",
-              "record" : {
-                "@rid" : "#14:100"
-              }
-            }, { "type" : "c",
-              "record" : {
-                "@class" : "City",
-                "name" : "Venice"
-              }
-            }
-         ] 
-     }
+{ "transaction" : true, 
+  "operations" : [ 
+    { "type" : "u",
+      "record" : {
+        "@rid" : "#14:122",
+        "name" : "Luca",
+        "vehicle" : "Car"
+      } 
+    }, { "type" : "d",
+      "record" : {
+        "@rid" : "#14:100"
+      }
+    }, { "type" : "c",
+      "record" : {
+        "@class" : "City",
+        "name" : "Venice"
+      }
+    }
+  ]
+}
 ```
 
 ## Function ##
