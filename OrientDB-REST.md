@@ -665,15 +665,22 @@ HTTP PUT request: `http://localhost:2480/document/demo/9:0`
       "followings": [], 
       "followers": [], 
       "name": "Giuseppe", 
-      "surname": "Garibaldi", 
-      "location": "11:0", 
-      "invitedBy": null, 
-      "sex": "male", 
       "online": true
     }
 ```
-HTTP response: empty
-
+HTTP response, as the updated document with the updated @version field (Since v1.6):
+```json
+    content: 
+    {
+      "@class": "Profile", 
+      "@version": 4, 
+      "nick": "GGaribaldi", 
+      "followings": [], 
+      "followers": [], 
+      "name": "Giuseppe", 
+      "online": true
+    }
+```
 ### DELETE - Document ###
 
 Delete a document.
