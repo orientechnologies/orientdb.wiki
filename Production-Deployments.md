@@ -23,7 +23,7 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 [Skypaz](http://www.skypaz.com) is an integration platform-as-a-service using OrientDB to transactions monitoring (1M trx/day) for analytics and billing purposes.
 
 ### [Floify](https://floify.com)
-<a href="https://floify.com"><img src="http://www.orientdb.org/images/floify_logo.png"/></a>
+<a href="https://floify.com"><img src="https://floify.com/public/images/floify-logo-248x96.png"/></a>
 [Floify](https://floify.com): your personal file clerk, getting you to loan approval faster, with fewer surprises, and with less hassle. [Floify](https://floify.com) uses OrientDB's Document database to store all its data, including binary files up to 10 MB in size. OrientDB's speed, ease-of-use during development, and ability to embed in a Java application made it a clear choice for Floify's persistence mechanism.
 
 ### [BaasBox](http://www.baasbox.com)
@@ -35,7 +35,6 @@ Are you using OrientDB in production? Please contribute to this list by writing 
 [Presentz](http://presentz.org) is a mashup, as it merges things like Vimeo, Youtube, Slideshare and Speakerdeck. But you can use images and video files as well, unleashing the HTML5 video tag power. [Presentz](http://presentz.org) wants to be easy to use: watch a talk, comment it, make a brand new one and share it. If there is something that doesn't work for you, tell us by email or on twitter: we'll fix it. Take a look at the featured talks: the demos are just below, the others are in the talks section.
 
 ### [GRANDSLA](http://www.grandsla.com)
-<a href="http://www.grandsla.com">GRANDSLA</a>
 [GRANDSLA](http://www.grandsla.com) is a startup company that has invented a new Cloud Governance SaaS, aiming to revolutionize the way cloud services are sold in the market. Our platform is built on a high performance distributed architecture to support intensive SLA data processing in a scalable fashion. The GRANDSLA multi-tenant SaaS architecture stores customers' data in separate databases to ensure data isolation. Each database relies on OrientDB to store and process Contracts, SLAs and KPIs data for our customers allowing full governance and orchestration over Cloud Services. After many researches and benchmarks on modern relational databases and NOSQL databases we've selected OrientDB technology for performance, reliability and high flexibility on the data format. Using schema-less and schema-mixed modes we are able to load data from different data sources without applying complex data trasformations with a huge reduction of integration time.
 
 ### [Scenari](http://scenari-platform.org)
