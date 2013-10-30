@@ -1,4 +1,4 @@
-OrientDB 1.5.x automatic upgrade any databases created with version 1.4.x, so export and import is not needed.
+OrientDB 1.5.x automatic upgrades any databases created with version 1.4.x, so export and import is not needed.
 
 ## Engine
 
