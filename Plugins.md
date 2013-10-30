@@ -14,7 +14,7 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 <a href="http://vertx.io/"><img src="http://vertx.io/logo-white-big.png" width="200"></a><br>
 
 Vert.x is a lightweight, high performance application platform for the JVM that's designed for modern mobile, web, and enterprise applications.
-[Plugin](https://github.com/aschrijver/mod-tinkerpop-persistor)
+[Vert.x Persistor Module](https://github.com/aschrijver/mod-tinkerpop-persistor) for Tinkerpop-compatible Graph Databases like OrientDB.
 
 <a href="https://gephi.org"><img width="100" align="left" src="https://gephi.org/wp-content/themes/gephi/images/logo.png" /></a><br>
 
