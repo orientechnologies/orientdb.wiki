@@ -30,7 +30,7 @@ Vert.x is a lightweight, high performance application platform for the JVM that'
 
 [OrientDB session store](https://github.com/ffissore/connect-orientdb) for Connect
 
-<a href="http://forge.puppetlabs.com"><img width="100" align="left" src="https://puppetlabs.com/wp-content/themes/puppetlabs/images/puppet-labs.png" /></a><br>
+<a href="http://forge.puppetlabs.com"><img width="100" align="left" src="http://puppetlabs.com/sites/default/files/PL_logo_horizontal_RGB_0.svg" /></a><br>
 
 [Puppet module](https://github.com/example42/puppet-orientdb)
 <br/>
@@ -68,10 +68,9 @@ Vert.x is a lightweight, high performance application platform for the JVM that'
 <br/>
 <br/>
 
-<a href="https://github.com/mproch/slick-orientdb#readme"><img width="100" align="left" src="http://slick.typesafe.com/resources/images/slick-logo.png" /></a><br>
+<a href="https://github.com/mproch/slick-orientdb#readme"><img width="100" align="left" src="http://slick.typesafe.com/resources/images/slick-logo.png"></a><br>
 
-Accessing orientDB using Slick
-<br/>
+Accessing OrientDB using Slick
 <br/>
 
 <a href="https://github.com/eiswind/jackrabbit-orient"><img width="100" align="left" src="http://jackrabbit.apache.org/style/jlogo.gif" /></a><br>
