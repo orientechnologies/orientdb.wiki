@@ -23,6 +23,7 @@ Vert.x is a lightweight, high performance application platform for the JVM that'
 <br/>
 
 <a href="http://www.springsource.org"><img width="100" align="left" src="http://www.springsource.org/files/imagefield_default_images/placeholder_video_spring_projects.png" /></a><br>
+
 [spring-orientdb](https://github.com/megadix/orientdb-spring) is an attempt to provide a PlatformTransactionManager for OrientDB usable with the Spring Framework, in particular with @Transactional annotation. Apache 2 license
 <br/>
 <br/>
@@ -30,21 +31,25 @@ Vert.x is a lightweight, high performance application platform for the JVM that'
 [OrientDB session store](https://github.com/ffissore/connect-orientdb) for Connect
 
 <a href="http://forge.puppetlabs.com"><img width="100" align="left" src="https://puppetlabs.com/wp-content/themes/puppetlabs/images/puppet-labs.png" /></a><br>
+
 [Puppet module](https://github.com/example42/puppet-orientdb)
 <br/>
 <br/>
 
 <a href="http://tomcat.apache.org"><img width="100" align="left" src="http://tomcat.apache.org/images/tomcat.gif" /></a><br>
+
 [Apache Tomcat realm](http://wiki.apache.org/tomcat/OrientDBRealm) plugin by [Jonathan Tellier](mailto:jonathan.tellier@gmail.com)
 <br/>
 <br/>
 
 <a href="http://shibboleth.net"><img width="100" align="left" src="http://shibboleth.net/images/shibboleth_logo.png" /></a><br>
+
 [Shibboleth connector](https://wiki.shibboleth.net/confluence/display/SHIB2/OrientDB+Connector) by Jonathan Tellier. The [Shibboleth](http://shibboleth.net) System is a standards based, open source software package for web single sign-on across or within organizational boundaries. It allows sites to make informed authorization decisions for individual access of protected online resources in a privacy-preserving manner
 <br/>
 <br/>
 
 <a href="http://media.xircles.codehaus.org"><img width="100" align="left" src="http://media.xircles.codehaus.org/_projects/griffon/_logos/medium.png" /></a><br>
+
 [Griffon plugin](https://github.com/griffon/griffon-orientdb-plugin), Apache 2 license
 <br/>
 <br/>
@@ -57,21 +62,25 @@ Vert.x is a lightweight, high performance application platform for the JVM that'
 
 [Pacer plugin](https://github.com/pdlug/pacer-orient) by Paul Dlug. [Pacer](https://github.com/pangloss/pacer) is a [JRuby](http://jruby.org/)  graph traversal framework built on the Tinkerpop stack. This plugin enables full OrientDB graph support in Pacer
 
-<a href="http://www.axonframework.org"><img width="100" align="left" src="http://www.axonframework.org/wp-content/uploads/AxonFramework_logoTxt.png" /></a>
+<a href="http://www.axonframework.org"><img width="100" align="left" src="http://www.axonframework.org/wp-content/uploads/AxonFramework_logoTxt.png" /></a><br>
+
 [EventStore for Axonframework](http://code.google.com/p/data-storm/), which uses fully transactional (full ACID support) NoSQL database OrientDB. [Axon Framework](http://code.google.com/p/axonframework/) helps build scalable, extensible and maintainable applications by supporting developers apply the Command Query Responsibility Segregation (CQRS) architectural pattern
 <br/>
 <br/>
 
-<a href="https://github.com/mproch/slick-orientdb#readme"><img width="100" align="left" src="http://slick.typesafe.com/resources/images/slick-logo.png" /></a>
+<a href="https://github.com/mproch/slick-orientdb#readme"><img width="100" align="left" src="http://slick.typesafe.com/resources/images/slick-logo.png" /></a><br>
+
 Accessing orientDB using Slick
 <br/>
 <br/>
 
-<a href="https://github.com/eiswind/jackrabbit-orient"><img width="100" align="left" src="http://jackrabbit.apache.org/style/jlogo.gif" /></a>
+<a href="https://github.com/eiswind/jackrabbit-orient"><img width="100" align="left" src="http://jackrabbit.apache.org/style/jlogo.gif" /></a><br>
+
 Jackrabbit module to use OrientDB as backend.
 <br/>
 <br/>
 
-<a href="https://github.com/sakuraiyuta/fuel-orientdb"><img width="100" align="left" src="http://fuelphp.com/addons/shared_addons/themes/fuel/img/logo.png" /></a>
+<a href="https://github.com/sakuraiyuta/fuel-orientdb"><img width="100" align="left" src="http://fuelphp.com/addons/shared_addons/themes/fuel/img/logo.png" /></a><br>
+
 &nbsp;&nbsp;Plugin for <a href="http://fuelphp.com">FuelPHP framework</a>.
 <br/>
