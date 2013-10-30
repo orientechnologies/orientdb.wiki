@@ -2,41 +2,46 @@
 
 If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bindings|Programming-Language-Bindings]].
 
-<a href="http://www.playframework.org"><img width="100" align="left" src="http://www.playframework.org/assets/images/logos/normal.png" /></a>
+
+<a href="http://www.playframework.org"><img width="100" align="left" src="http://www.playframework.org/assets/images/logos/normal.png" /></a><br>
 [Play Framework 2.1 PLAY-WITH-ORIENTDB plugin](https://github.com/ratcashdev/play-with-orientdb)<br/>
 [Play Framework 2.1 ORIGAMI plugin](https://github.com/sgougi/play21-origami-plugin)<br/>
 [Play Framework 1.x ORIENTDB plugin](http://www.playframework.org/modules/orientdb)<br/>
 [Frames-OrientDB Plugin Play Framework 2.x](https://github.com/sgougi/play21-frames-orientdb-plugin) Frames-OrientDB plugin is a Java O/G mapper for the OrientDB with the Play! framework 2. It is used with the TinkerPop Frames for O/G mapping.<br/>
 <br/>
 
-<a href="https://gephi.org"><img width="100" align="left" src="https://gephi.org/wp-content/themes/gephi/images/logo.png" /></a>
+<a href="http://vertx.io/"><img src="http://vertx.io/logo-white-big.png" width="200"></a><br>
+Vert.x is a lightweight, high performance application platform for the JVM that's designed for modern mobile, web, and enterprise applications.
+[Plugin](https://github.com/aschrijver/mod-tinkerpop-persistor)
+
+<a href="https://gephi.org"><img width="100" align="left" src="https://gephi.org/wp-content/themes/gephi/images/logo.png" /></a><br>
 [[Gephi Visual tool|Gephi]] usage with OrientDB and the [Blueprints importer](https://github.com/datablend/gephi-blueprints-plugin/wiki)
 <br/>
 <br/>
 
-<a href="http://www.springsource.org"><img width="100" align="left" src="http://www.springsource.org/files/imagefield_default_images/placeholder_video_spring_projects.png" /></a>
+<a href="http://www.springsource.org"><img width="100" align="left" src="http://www.springsource.org/files/imagefield_default_images/placeholder_video_spring_projects.png" /></a><br>
 [spring-orientdb](https://github.com/megadix/orientdb-spring) is an attempt to provide a PlatformTransactionManager for OrientDB usable with the Spring Framework, in particular with @Transactional annotation. Apache 2 license
 <br/>
 <br/>
 
 [OrientDB session store](https://github.com/ffissore/connect-orientdb) for Connect
 
-<a href="http://forge.puppetlabs.com"><img width="100" align="left" src="https://puppetlabs.com/wp-content/themes/puppetlabs/images/puppet-labs.png" /></a>
+<a href="http://forge.puppetlabs.com"><img width="100" align="left" src="https://puppetlabs.com/wp-content/themes/puppetlabs/images/puppet-labs.png" /></a><br>
 [Puppet module](https://github.com/example42/puppet-orientdb)
 <br/>
 <br/>
 
-<a href="http://tomcat.apache.org"><img width="100" align="left" src="http://tomcat.apache.org/images/tomcat.gif" /></a>
+<a href="http://tomcat.apache.org"><img width="100" align="left" src="http://tomcat.apache.org/images/tomcat.gif" /></a><br>
 [Apache Tomcat realm](http://wiki.apache.org/tomcat/OrientDBRealm) plugin by [Jonathan Tellier](mailto:jonathan.tellier@gmail.com)
 <br/>
 <br/>
 
-<a href="http://shibboleth.net"><img width="100" align="left" src="http://shibboleth.net/images/shibboleth_logo.png" /></a>
+<a href="http://shibboleth.net"><img width="100" align="left" src="http://shibboleth.net/images/shibboleth_logo.png" /></a><br>
 [Shibboleth connector](https://wiki.shibboleth.net/confluence/display/SHIB2/OrientDB+Connector) by Jonathan Tellier. The [Shibboleth](http://shibboleth.net) System is a standards based, open source software package for web single sign-on across or within organizational boundaries. It allows sites to make informed authorization decisions for individual access of protected online resources in a privacy-preserving manner
 <br/>
 <br/>
 
-<a href="http://media.xircles.codehaus.org"><img width="100" align="left" src="http://media.xircles.codehaus.org/_projects/griffon/_logos/medium.png" /></a>
+<a href="http://media.xircles.codehaus.org"><img width="100" align="left" src="http://media.xircles.codehaus.org/_projects/griffon/_logos/medium.png" /></a><br>
 [Griffon plugin](https://github.com/griffon/griffon-orientdb-plugin), Apache 2 license
 <br/>
 <br/>
