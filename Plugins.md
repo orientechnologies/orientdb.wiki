@@ -4,6 +4,7 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 
 
 <a href="http://www.playframework.org"><img width="100" align="left" src="http://www.playframework.org/assets/images/logos/normal.png" /></a><br>
+
 [Play Framework 2.1 PLAY-WITH-ORIENTDB plugin](https://github.com/ratcashdev/play-with-orientdb)<br/>
 [Play Framework 2.1 ORIGAMI plugin](https://github.com/sgougi/play21-origami-plugin)<br/>
 [Play Framework 1.x ORIENTDB plugin](http://www.playframework.org/modules/orientdb)<br/>
@@ -11,10 +12,12 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 <br/>
 
 <a href="http://vertx.io/"><img src="http://vertx.io/logo-white-big.png" width="200"></a><br>
+
 Vert.x is a lightweight, high performance application platform for the JVM that's designed for modern mobile, web, and enterprise applications.
 [Plugin](https://github.com/aschrijver/mod-tinkerpop-persistor)
 
 <a href="https://gephi.org"><img width="100" align="left" src="https://gephi.org/wp-content/themes/gephi/images/logo.png" /></a><br>
+
 [[Gephi Visual tool|Gephi]] usage with OrientDB and the [Blueprints importer](https://github.com/datablend/gephi-blueprints-plugin/wiki)
 <br/>
 <br/>
