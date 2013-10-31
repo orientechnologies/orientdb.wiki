@@ -3,7 +3,7 @@
 
 We already met the [[Graph Model|Tutorial:-Document-and-graph-model#graph-model]] a few pages ago. Now we've all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `tinkerpop` database for experimentation.
 
-### Create custom Vertex and Edge classes
+### Create Vertexes and Edges
 
 OrientDB comes with a generic Vertex persistent class called "V" (OGraphVertex in the previous releases) and "E" (OGraphEdge in the past) for Edge. You can create a new Vertex with:
 
