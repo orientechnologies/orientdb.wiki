@@ -1,9 +1,3 @@
-# Console command: create database
-
-# Create database
-
-Create a new database.
-
 ## Syntax
 
 `create database <database-url> <user> <password> <storage-type> [<db-type>]`
@@ -31,7 +25,7 @@ Current database is: local:/usr/local/orient/databases/demo/demo
 
 ## Example: create a remote database
 
-```
+```sql
 > create database remote:localhost/trick root E30DD873203AAA245952278B4306D94E423CF91D569881B7CAD7D0B6D1A20CE9 local
 
 Creating database [remote:localhost/trick ]...
