@@ -1,9 +1,4 @@
-# Gephi Graph manipulation visual tool
-
-
 [[https://gephi.org/wp-content/themes/gephi/images/illustrations/home_screenshot.jpg]]
-
-<wiki:toc max_depth="4" />
 
 # Introduction
 
@@ -49,7 +44,7 @@ Before to import a graph assure a OrientDB server instance is running somewhere.
 
 The OrientDB's "/gephi" HTTP command allow to execute any query. The format is:
 
-```xml
+```
     http://<host>:<port>/gephi/<database>/<language>/<query>[/<limit>]
 ```
 
@@ -66,12 +61,12 @@ Where:
 To use the OrientDB's SQL language use **<code>sql</code>** as language. For more information look at the [[SQL-Syntax|SQL-Query]].
 
 For example, to return the first 1,000 vertices (class V) with outgoing connections the query would be:
-```java
+```sql
     select from V where out.size() > 0
 ```
 
 Executed on "localhost" against the "demo" database + encoding becomes:
-```java
+```
     http://localhost:2480/gephi/demo/sql/select%20from%20V%20where%20out.size()%20%3E%200/1000
 ```
 
@@ -83,12 +78,12 @@ This is the output:
 To use the powerful GREMLIN language to retrieve the graph or a portion of it use **<code>gremlin</code>** as language. For more information look at the [[GREMLIN syntax|Gremlin]].
 
 For example, to return the first 100 vertices:
-```java
+```
     g.V[0..99]
 ```
 
 Executed on "localhost" against the "demo" database + encoding becomes:
-```java
+```
     http://localhost:2480/gephi/demo/gremlin/g.V%5B0..99%5D/-1
 ```
 
