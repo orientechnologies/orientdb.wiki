@@ -1,7 +1,3 @@
-# Distributed Servers and High Availability
-
-# Introduction
-
 OrientDB can be distributed across different servers and used in different ways to achieve the maximum of performance, scalability and robustness.
 
 OrientDB uses the [Hazelcast Open Source project](http://www.hazelcast.com) to manage the clustering. Many of the references in this page are linked to the Hazelcast official documentation to get more information about such topic.
@@ -18,16 +14,13 @@ OrientDB uses the [Hazelcast Open Source project](http://www.hazelcast.com) to m
 
 ### Auto discovering
 
-At startup each Server Node sends an IP Multicast message in broadcast
-to discover if an existent cluster is available to join it. If available
-the Server Node will connect to it, otherwise create a new cluster
+At startup each Server Node sends an IP Multicast message in broadcast to discover if an existent cluster is available to join it. If available the Server Node will connect to it, otherwise creates a new cluster.
 
 [[http://www.orientdb.org/images/cluster-autodiscovering.png]]
 
 ### Security
 
-To join a cluster the Server Node has to configure the cluster name and
-password. Broadcast messages are encrypted using the password. Password doesn't cross the network: it's stored in the configuration file.
+To join a cluster the Server Node has to configure the cluster name and password. Broadcast messages are encrypted using the password. Password doesn't cross the network: it's stored in the configuration file.
 
 [[http://www.orientdb.org/images/cluster-security.png]]
 
