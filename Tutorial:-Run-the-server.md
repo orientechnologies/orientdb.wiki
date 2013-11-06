@@ -33,11 +33,11 @@ This is the output you should see after executing the script:
                      `                                        
     
     2012-12-28 01:25:46:319 INFO Loading configuration from: config/orientdb-server-config.xml... [OServerConfigurationLoaderXml]
-    2012-12-28 01:25:46:625 INFO OrientDB Server v1.3.0 (build 43) is starting up... [OServer]
+    2012-12-28 01:25:46:625 INFO OrientDB Server v1.6 is starting up... [OServer]
     2012-12-28 01:25:47:142 INFO -> Loaded memory database 'temp' [OServer]
     2012-12-28 01:25:47:289 INFO Listening binary connections on 0.0.0.0:2424 [OServerNetworkListener]
     2012-12-28 01:25:47:290 INFO Listening http connections on 0.0.0.0:2480 [OServerNetworkListener]
-    2012-12-28 01:25:47:317 INFO OrientDB Server v1.3.0 is active. [OServer]
+    2012-12-28 01:25:47:317 INFO OrientDB Server v1.6 is active. [OServer]
 
 These log messages explain what happens when the server starts:
 
