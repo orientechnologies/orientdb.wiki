@@ -1,5 +1,7 @@
 [Previous (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console) - [Next (Clusters)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters)
 
+We prefer to introduce OrientDB from the basic concepts by analyzing the Document Database API because is closer to the Relational DBMS concepts. These basic concepts are shared between all the OrientDB's APIs: Document, Object and Graph.
+
 As with the relational DBMS, in OrientDB we have the concept of [records](Concepts#record) as an element of storage: there are different types of [records](Concepts#record), but over the next examples we always use the [document](Concepts#document). A [document](Concepts#document) is composed of attributes and can belong to one [class](Concepts#class). From now on we will refer to the attributes also with the term of fields and properties.
 
 The concept of [class](Concepts#class) is well known to those who program using object-oriented languages ​​and also in OrientDB is a type of data modeled according to certain rules. To know more about Classes look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming).
