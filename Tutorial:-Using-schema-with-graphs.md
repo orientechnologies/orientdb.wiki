@@ -69,7 +69,7 @@ So far so good.  Our graph has been extended. Now, try to search the country whe
     0   |#-2:1|UK
     ----+-----+----
 
-==Setting constraints on Edges==
+## Setting constraints on Edges
 
 Now we've modeled our graph using a schema without any constraints. But it would be useful to require an Owns relationship to exist only between the Person and Car vertices. So, let's create these constraints:
 
