@@ -1,4 +1,4 @@
-[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Setup a distributed database)|Tutorial:-Setup-a-distributed-database]]
+[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]
 
 
 We already met the [[Graph Model|Tutorial:-Document-and-graph-model#graph-model]] a few pages ago. Now we've all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation that contains the concerts made by "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead)" band.
@@ -126,4 +126,4 @@ Now let's make things more complicated. Get all the restaurants where Luca's fri
 
 Cool, isn't?
 
-[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Setup a distributed database)|Tutorial:-Setup-a-distributed-database]]
+[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]
