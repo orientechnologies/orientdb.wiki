@@ -2,7 +2,7 @@
 
 OrientDB is available in 2 editions:
 - **Community Edition**, the foundation, as open source project released with [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html) that allows free usage even for commercial purpose
-- **Enterprise Edition**, released with a commercial license, is built on Community Edition providing Enterprise class features like Query Profiling, Server Monitor, Metric Analyzer, Configurable Alerts and much more. To know more look at [Enterprise Edition](http://www.orientechnologies.com/enterprise.htm).
+- **[Enterprise Edition](http://www.orientechnologies.com/enterprise.htm)**, released with a commercial license, is built on Community Edition providing Enterprise class features like Query Profiling, Server Monitor, Metric Analyzer, Configurable Alerts and much more. To know more look at [Enterprise Edition](http://www.orientechnologies.com/enterprise.htm).
 
 This tutorial refers to the last version of both editions: 1.6.
 
