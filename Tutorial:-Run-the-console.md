@@ -7,7 +7,7 @@ Console with command line interface is used to connect and work with the remote 
 
 This is the welcome message with prompt which you should be able to see after executing previous script:
 
-    OrientDB console v.1.3.0 www.orientechnologies.com
+    OrientDB console v.1.6 www.orientechnologies.com
     Type 'help' to display all the commands supported.
     
     orientdb>
