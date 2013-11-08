@@ -57,7 +57,7 @@ Your personal file clerk, getting you to loan approval faster, with fewer surpri
 The [ForgeRock](http://www.forgerock.com) open platform strategy sets the standard for a secure and integrated platform that lets you leverage your IT infrastructure to reach the next level.<br/>OrientDB is the default DBMS bundled with the distribution.
 
 ### [OpenChrom](http://www.openchrom.net)
-<a href="http://www.openchrom.net"><img src="http://www.openchrom.net/main/images/openchrom.png" width="75" /></a>
+<a href="http://www.openchrom.net"><img src="https://www.openchrom.net/img/LogoTrans.png" width="75" /></a>
 [OpenChrom](http://www.openchrom.net) is used by chemists / forensic scientists to identify unknown substances in the field of chromatography / mass spectrometry. "We're using OrientDB to store chromatogram and peak information locally. This information is used to identify and/or quantitate unknown substances. I really appreciate to use OrientDB, due to the point, that it can be integrated very easily and that it is written in Java. Moreover, user defined databases can be created on-the-fly. Great. A big benefit is, that the configuration can be hidden from the user. Which user wants to setup a MySQL or MongoDB previously? Furthermore, my users most commonly don't have the capabilities to do that." - Dr. Philip Wenig, Founder of OpenChrom
 
 ### [PicApport](http://www.picapport.de)
