@@ -5,7 +5,7 @@ OrientDB supports 2 kind of indexes:
 
 |Index type|Durable|Transactional|Range queries|Best features|
 |----------|-------|-------------|-------------|-------------|
-|SBTree|**YES**|**YES**|**YES**|Performance on |Good mix of all|
+|SBTree|**YES**|**YES**|**YES**|Good mix of all|
 |HashIndex|not yet|not yet|no|Super fast lookup, very light on disk|
 |MVRB-Tree|no|**YES**|**YES**|In some use cases could be faster than SBTree|
 
