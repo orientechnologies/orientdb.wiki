@@ -89,9 +89,6 @@ INFO updated distributed configuration for database: GratefulDeadConcerts:
     "index":{
   "replication":false
 },
-    "ODistributedConflict":{
-  "replication":false
-},
     "*":{
   "replication":true,
   "readQuorum":1,
