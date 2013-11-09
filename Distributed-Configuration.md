@@ -21,9 +21,15 @@ File **orientdb-dserver-config.xml**:
 </handler>
 ```
 Where:
-<table>
-<tr><td><b>enabled</b></td><td>To enable or disable the plugin: <code>true</code> to enable it, <code>false</code> to disable it.</td></tr>
-<tr><td><b>alias</b></td><td>An optional alias identifying the current node within the cluster.  When omitted, a default value is generated using the IP address and port for OrientDB on this node, in the format <code>&lt;ip-address&gt;:&lt;port&gt;</code>, i.e. <code>192.168.0.100:2424</code>. Use this to assign a name that makes sense like <code>"europe1"</code> to the first european node.</td></tr>
+| Parameter | Description | Default value |
+|-----------|-----------|-----------|
+|enabled|To enable or disable the plugin: <code>true</code> to enable it, <code>false</code> to disable it.|true|
+|nodeName|An optional alias identifying the current node within the cluster. When omitted, a default value is generated as node<random-long-number>, example: "node239233932932"|automatic generated|
+|configuration.db.default||${ORIENTDB_HOME}/config/default-distributed-db-config.json|
+|configuration.hazelcast||${ORIENTDB_HOME}/config/hazelcast.xml|
+|conflict.resolver.impl||com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver|
+|sharding.strategy.round-robin|Partition sharding strategy. By default [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) is provided. [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) means that in case of multiple partitions all the partitions are assigned in circular order|com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy|
+
 <tr><td><b>configuration.db.default</b></td><td>The location of a file that describes, using JSON syntax, the synchronization <a href="#default-distributed-db-configjson">configuration</a> of the various clusters in the database.</td></tr>
 <tr><td><b>configuration.hazelcast</b></td><td>The location of the <a href="#hazelcast-configuration">Hazelcast configuration file</a> (<code>hazelcast.xml</code>).</td></tr>
 <tr><td><b>alignment.startup</b></td><td>Specifies whether to enable periodic database alignment check on start-up.  <code>true</code> or <code>false</code>.</td></tr>
