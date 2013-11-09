@@ -1,4 +1,4 @@
-[[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Working with distributed Graph Database)|Tutorial:-Working-With-Distributed-Graph-Database]]
+[[Previous - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]      -      [[Next - (Working with distributed Graph Database)|Tutorial:-Working-With-Distributed-Graph-Database]]
 
 OrientDB can run in a [[Distributed Architecture|Distributed-Architecture]] by sharing a database across multiple server instances. 
 
@@ -126,4 +126,4 @@ INFO OrientDB Server v1.6.1-SNAPSHOT is active. [OServer]
 This means that the database "GratefulDeadConcerts" has been correctly installed from the first node (node1383734730415) through the network.
 
 
-[[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Working with distributed Graph Database)|Tutorial:-Working-With-Distributed-Graph-Database]]
+[[Previous - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]      -      [[Next - (Working with distributed Graph Database)|Tutorial:-Working-With-Distributed-Graph-Database]]
