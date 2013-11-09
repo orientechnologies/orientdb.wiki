@@ -1,4 +1,4 @@
-[[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Coming soon)|Tutorial:-Booo]]
+[[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Working with distributed Graph Database)|Tutorial:-Working-With-Distributed-Graph-Database]]
 
 OrientDB can run in a [[Distributed Architecture|Distributed-Architecture]] by sharing a database across multiple server instances. 
 
