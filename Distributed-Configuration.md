@@ -21,21 +21,15 @@ File **orientdb-dserver-config.xml**:
 </handler>
 ```
 Where:
-| Parameter | Description | Default value |
-|-----------|-----------|-----------|
-|enabled|To enable or disable the plugin: <code>true</code> to enable it, <code>false</code> to disable it.|true|
-|nodeName|An optional alias identifying the current node within the cluster. When omitted, a default value is generated as node<random-long-number>, example: "node239233932932"|automatic generated|
-|configuration.db.default||${ORIENTDB_HOME}/config/default-distributed-db-config.json|
-|configuration.hazelcast||${ORIENTDB_HOME}/config/hazelcast.xml|
-|conflict.resolver.impl||com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver|
-|sharding.strategy.round-robin|Partition sharding strategy. By default [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) is provided. [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) means that in case of multiple partitions all the partitions are assigned in circular order|com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy|
 
-<tr><td><b>configuration.db.default</b></td><td>The location of a file that describes, using JSON syntax, the synchronization <a href="#default-distributed-db-configjson">configuration</a> of the various clusters in the database.</td></tr>
-<tr><td><b>configuration.hazelcast</b></td><td>The location of the <a href="#hazelcast-configuration">Hazelcast configuration file</a> (<code>hazelcast.xml</code>).</td></tr>
-<tr><td><b>alignment.startup</b></td><td>Specifies whether to enable periodic database alignment check on start-up.  <code>true</code> or <code>false</code>.</td></tr>
-<tr><td><b>alignment.timer</b></td><td>The delay (in milliseconds) between successive database alignment checks.</td></tr>
-<tr><td><b>conflict.resolver.impl</b></td><td>The fully-qualified name of a Java class responsible for resolving conflicts caused by simultaneous record updates on different cluster nodes.  The default implementation is <code>com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver</code>, but you can provide your own implementation of <code>OReplicationConflictResolver</code>.</td></tr>
-</table>
+| Parameter | Description |
+|-----------|-----------|
+|enabled|To enable or disable the plugin: <code>true</code> to enable it, <code>false</code> to disable it. By default is <code>true</code>|
+|nodeName|An optional alias identifying the current node within the cluster. When omitted, a default value is generated as node<random-long-number>, example: "node239233932932". By default is commented, so it's automatic generated|
+|configuration.db.default||By default is <code>${ORIENTDB_HOME}/config/default-distributed-db-config.json</code>|
+|configuration.hazelcast||<code>${ORIENTDB_HOME}/config/hazelcast.xml</code>|
+|conflict.resolver.impl||com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver|
+|sharding.strategy.round-robin|Partition sharding strategy. By default [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) is provided. [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) means that in case of multiple partitions all the partitions are assigned in circular order. Round robin implementation is: <code>com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy</code>|
 
 # default-distributed-db-config.json
 
