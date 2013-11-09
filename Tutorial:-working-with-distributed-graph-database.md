@@ -1,6 +1,6 @@
 [[Previous (Setup a distributed database)|Tutorial:-setup-a-distributed-database]]
 
-Now that a server joined the distributed cluster all the clients are constantly notified about it, so in case of failure they switch transparently to the next available server. Check this by using the console. When OrientDB runs in distributed configuration the current cluster shape is visible with "info" command.
+Now that a server joined the distributed cluster all the clients are constantly notified about it, so in case of failure they switch transparently to the next available server. Check this by using the console. When OrientDB runs in distributed configuration the current cluster shape is visible with "[info](Console-Command-Info)" command.
 
 ```
 $ cd bin
@@ -16,7 +16,11 @@ orientdb> info
 
 Current database: GratefulDeadConcerts (url=remote:localhost/GratefulDeadConcerts)
 
-Cluster configuration: {
+Cluster configuration: 
+```
+
+```json
+{
   "members":[{
     "name":"node1384015873680",
     "listeners":[{"protocol":"ONetworkProtocolBinary","listen":"192.168.1.179:2425"},{"protocol":"ONetworkProtocolHttpDb","listen":"192.168.1.179:2481"}],
@@ -33,22 +37,14 @@ Cluster configuration: {
   "localName":"_hzInstance_1_orientdb",
   "localId":"5cb7972e-ccb1-4ede-bfda-c835b0c2e5da"
 }
-...
 ```
 
-Now execute a query to see all the Vertices.
-
-```
-orientdb> select from V
-```
-
-
-Let's create a new vertex by connecting with the console against Node1:
+Now let's create a new vertex by connecting with the console against Node1:
 
     orientdb> create vertex V set node = 1
     Created vertex 'V#9:815{node:1} v1' in 0,013000 sec(s).
 
-Now connect to the node2 and execute this command:
+Now from another shell (Command Prompt on Windows) connect to the node2 and execute this command:
 
     orientdb> select from v where node = 1
     ----+------+----
@@ -61,49 +57,39 @@ Now connect to the node2 and execute this command:
 The vertex has been correctly replicated on Node2. Well. Now kill the node1 process. You will see these messages in the console of node2:
 
 ```
-INFO [10.37.129.2]:2435 [orientdb] Removing Address Address[10.37.129.2]:2434
-INFO [10.37.129.2]:2435 [orientdb] Starting to send partition replica diffs...true
-INFO [10.37.129.2]:2435 [orientdb] Total 0 partition replica diffs have been processed.
-INFO [10.37.129.2]:2435 [orientdb] 
-    Members [1] {
-        Member [10.37.129.2]:2435 this
-    }
-WARN DISTRIBUTED -> disconnected cluster node 10.37.129.2:2434
-INFO Sent updated cluster configuration to the remote client 127.0.0.1:58556
-INFO [10.37.129.2]:2435 [orientdb] Remaining migration tasks in queue => Immediate-Tasks: 1, Scheduled-Tasks: 0
-INFO [10.37.129.2]:2435 [orientdb] Re-partitioning cluster data... Immediate-Tasks: 0, Scheduled-Tasks: 0
+INFO [192.168.1.179]:2435 [orientdb] Removing Member [192.168.1.179]:2434 [ClusterService]
+INFO [192.168.1.179]:2435 [orientdb]
+Members [1] {
+	Member [192.168.1.179]:2435 this
+}
+ [ClusterService]
+WARN [node1384015873680] node removed id=Member [192.168.1.179]:2434 name=node1384014656983 [OHazelcastPlugin]
+INFO [192.168.1.179]:2435 [orientdb] Partition balance is ok, no need to re-partition cluster data...  [PartitionService]
 ```
 
-Node2 recognizes the Node1 is unreachable. Now remain connected to the Node2 with the console and create a new vertex:
+Node2 recognizes that the Node1 is unreachable. Let's see if the console connected to the node1 reports the failure. Test it by executing a query:
+
+```
+orientdb> select from V limit 2
+
+WARN Caught I/O errors from /192.168.1.179:2425 (local socket=0.0.0.0/0.0.0.0:51512), trying to reconnect (error: java.io.IOException: Stream closed) [OStorageRemote]
+WARN Connection re-acquired transparently after 30ms and 1 retries: no errors will be thrown at application level [OStorageRemote]
+----+----+--------------+---------+------------+----+---------------+--------------+-----------+--------------
+#   |@RID|name          |song_type|performances|type|out_followed_by|out_written_by|out_sung_by|in_followed_by
+----+----+--------------+---------+------------+----+---------------+--------------+-----------+--------------
+1   |#9:1|HEY BO DIDDLEY|cover    |5           |song|[5]            |#9:7          |#9:8       |[4]
+2   |#9:2|IM A MAN      |cover    |1           |song|[2]            |#9:9          |#9:9       |[2]
+----+----+--------------+---------+------------+----+---------------+--------------+-----------+--------------
+```
+
+Wow! The console auto switched to the next available node2. The warning reports that everything happens in transparent way, so the application must not manage this.
+
+Now from the console connected to the Node2 create a new vertex:
 
     orientdb> create vertex V set node = 2
     Created vertex 'V#9:816{node:2} v1' in 0,014000 sec(s).
 
-The Node2 will log these messages (if logging level is at least to "WARNing"):
-
-```
-WARN Journaled operation RECORD_CREATE #9:-1 as #1368226255724.24
-WARN DISTRIBUTED <-[10.37.129.2:2435/tinkerpop] CREATE RECORD #9:-1 v.0
-WARN Updating status operation #1368226255724.24 rid #9:816
-```
-
-The operation has been journaled to be synchronized to the Node1 once it will become online again. Now restart Node1 and see what happens:
-
-```
-WARN DISTRIBUTED -> detected running nodes [10.37.129.2:2435]
-WARN DISTRIBUTED <> updated node status to 'aligning' for 10.37.129.2:2434
-WARN DISTRIBUTED --> send align request in broadcast for database demo from -1:-1
-INFO DISTRIBUTED ->[10.37.129.2:2435/demo] setting node in alignment state
-WARN DISTRIBUTED --> send align request in broadcast for database tinkerpop from 1368226255724:14
-INFO DISTRIBUTED ->[10.37.129.2:2435/tinkerpop] setting node in alignment state 
-    2013-05-11 01:02:12:141 INFO OrientDB Server v1.4.0-SNAPSHOT is active.
-    2013-05-11 01:02:12:147 WARN DISTRIBUTED <-[10.37.129.2:2435/tinkerpop] executing group of 1 command(s)
-    2013-05-11 01:02:12:147 WARN Journaled operation RECORD_CREATE #9:816 as #1368226255724.24
-    2013-05-11 01:02:12:148 WARN DISTRIBUTED <-[10.37.129.2:2435/tinkerpop] CREATE RECORD #9:816 v.1
-    2013-05-11 01:02:12:160 WARN Updating status operation #1368226255724.24 rid #9:816
-    2013-05-11 01:02:12:166 WARN DISTRIBUTED <-[10.37.129.2:2435/tinkerpop] alignment ended: 1 operation(s)
-
-Node1 joined the Node2 again and was aligned by creating the new record #9:816 created on Node2 just before. Let's connect with the console against Node1 to check if the node has been aligned after the restart:
+The operation has been journaled to be synchronized to the Node1 once it will become online again. Now restart Node1 and see if auto re-alignment succeed. Let's connect with the console against Node1 to check if the node has been aligned after the restart:
 
     orientdb> select from v where node = 2
     ----+------+----
@@ -113,6 +99,8 @@ Node1 joined the Node2 again and was aligned by creating the new record #9:816 c
     ----+------+----
     1 item(s) found. Query executed in 0.209 sec(s).
 
-Aligned! You can do the same with N servers where every server is a Master. For more information look at [[Distributed Architecture|Distributed-Architecture#how-does-it-work]].
+Aligned! You can do the same with N servers where every server is a Master. There are no limits on the number of running servers. With many servers across not fast network you could tune the network timeouts to be more permissive and let to a big distributed cluster of server to work properly.
+
+For more information look at [[Distributed Architecture|Distributed-Architecture#how-does-it-work]].
 
 [[Previous (Setup a distributed database)|Tutorial:-setup-a-distributed-database]]
