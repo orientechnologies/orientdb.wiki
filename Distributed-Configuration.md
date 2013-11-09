@@ -1,26 +1,24 @@
-This page is referring to OrientDB distributed configuration available since 1.2. Look also at [[Replication]] and pages. Remember in current version you can't hot share the database, but you've to copy the database directory on all the servers before to start replication.
+This page is referring to OrientDB v1.6 distributed configuration. Look also at [[Replication]] and pages.
 
 # orientdb-dserver-config.xml
 
-To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [[Server handler|DB-Server#handlers]]. A sample configuration follows.
+To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [[Server handler|DB-Server#handlers]]. The default configuration is reported below.
 
-Example in **orientdb-dserver-config.xml** file:
+File **orientdb-dserver-config.xml**:
 ```xml
-<orient-server>
-  <handlers>
-    <handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
-      <parameters>
-        <!-- <parameter name="alias" value="europe1" /> -->
-        <parameter name="enabled" value="true" />
-        <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
-        <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
-        <parameter name="alignment.startup" value="true" />
-        <parameter name="alignment.timer" value="120000" />
-        <parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
-      </parameters>
-    </handler>
-  </handlers>
-</orient-server>
+<handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
+  <parameters>
+    <!-- NODE-NAME. IF NOT SET IS AUTO GENERATED THE FIRST TIME THE SERVER RUN -->
+    <!-- <parameter name="nodeName" value="europe1" /> -->
+    <parameter name="enabled" value="true" />
+    <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
+    <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
+    <parameter name="conflict.resolver.impl" value="com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver" />
+				
+    <!-- PARTITIONING STRATEGIES -->
+    <parameter name="sharding.strategy.round-robin" value="com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy" />
+  </parameters>
+</handler>
 ```
 Where:
 <table>
