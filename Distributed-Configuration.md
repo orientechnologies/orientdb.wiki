@@ -90,7 +90,7 @@ The **partitioning** configuration is:
 
 |Parameter|Description|Default value|
 |---------|-----------|-------------|
-|**strategy**|Strategy used on selecting partition|[round-robin](#orientdb-dserver-config.xml)|
+|**strategy**|Strategy used on selecting partition|[round-robin](#orientdb-dserver-configxml)|
 |**partitions**|Partition array containing the node names that are part of the partition (see below)|One partition shared between any node that joins the cluster: <code>[ [ "<NEW_NODE>" ] ]</code>
 
 ## Default configuration
