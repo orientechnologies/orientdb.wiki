@@ -25,40 +25,77 @@ Where:
 |-----------|-----------|
 |enabled|To enable or disable the plugin: <code>true</code> to enable it, <code>false</code> to disable it. By default is <code>true</code>|
 |nodeName|An optional alias identifying the current node within the cluster. When omitted, a default value is generated as node<random-long-number>, example: "node239233932932". By default is commented, so it's automatic generated|
-|configuration.db.default|Path of default distributed database configuration. The first time a database run in distributed version this file is copied in the database's folder, then every time the cluster shape changes the database specific file is changed. By default is <code>${ORIENTDB_HOME}/config/default-distributed-db-config.json</code>|
+|configuration.db.default|Path of default [distributed database configuration](#default-distributed-db-configjson). By default is <code>${ORIENTDB_HOME}/config/default-distributed-db-config.json</code>|
 |configuration.hazelcast|Path of [Hazelcast](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html) configuration file|<code>${ORIENTDB_HOME}/config/hazelcast.xml</code>|
 |sharding.strategy.<algorithm>|Partition sharding strategies where <code>algorithm</code> is the name of the algorithm to use. By default [round-robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) is provided. [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) means that in case of multiple partitions all the partitions are assigned in circular order. Round robin implementation is: <code>com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy</code>. You can provide your own strategy by implementing interface com.orientechnologies.orient.server.distributed.ODistributedPartitioningStrategy and registering it with your name. Multiple strategies can be configured.|
 
 # default-distributed-db-config.json
 
-This is the JSON file containing the default configuration for distributed databases. OrientDB copies this file in the database's directory the first time the database goes distributed.
+This is the JSON file containing the default configuration for distributed databases. The first time a database run in distributed version this file is copied in the database's folder, then every time the cluster shape changes the database specific file is changed.
 
+Default **default-distributed-db-config.json** file content:
 ```json
 {
-  "synchronization" : true,
-  "clusters" : {
-    "internal" : { "synchronization" : false },
-    "index" : { "synchronization" : false },
-    "ODistributedConflict" : { "synchronization" : false },
-    "*" : {
-      "synchronization" : true,
-      "master" : "$auto",
-      "synch-replicas" : 1,
-      "asynch-replicas" : "100%"
+    "replication": true,
+    "autoDeploy": true,
+    "hotAlignment": true,
+    "resyncEvery": 15,
+    "clusters": {
+        "internal": {
+            "replication": false
+        },
+        "index": {
+            "replication": false
+        },
+        "*": {
+            "replication": true,
+            "readQuorum": 1,
+            "writeQuorum": 2,
+            "failureAvailableNodesLessQuorum": false,
+            "readYourWrites": true,
+            "partitioning": {
+                "strategy": "round-robin",
+                "default": 0,
+                "partitions": [
+                    [ "<NEW_NODE>" ]
+                ]
+            }
+        }
     }
 }
 ```
 
 Where:
-- **synchronization**, tells if synchronization is active for current database: true or false.
-- **clusters**, if the object containing the clusters' configuration as map cluster-name : cluster-configuration. <code>*</code> means all the clusters and is the cluster's default configuration.
- - **synchronization**, tells if synchronization is active for current cluster: true or false.
- - **master**, defines the master server's specifying the server's node alias (custom alias or <code><i>ip-address</i>:<i>ip-port</i></code>). The default is <code>$auto</code> which means the server is selected automatically. Use <code>$auto</code> to have a dynamic configuration where server nodes can change at run-time
- - **synch-replicas** is the number of [synchronous replicas](Replication#synchronous-mode). Synchronous replicas slows down the replication because the client waits all the synchronous replicas are updated before to send back the ACK to the client. By default is 1 that means one copy.
- - **asynch-replicas** is the number of [asynchronous replicas](Replication#asynchronous-mode). Asynchronous replicas are very fast because are sent in background from the server that acts as master. Default is 100%, meaning all the active servers minus the synchronous replicated ones are updated.
 
-In the default configuration all the clusters are replicated but <code>internal</code>, <code>index</code> and <code>ODistributedConflict</code> (the cluster used to store conflicts). Furthermore the synchronous copy is 1 that means when the client receives the ACK the record has been successfully updated in at least 2 different servers. The remaining nodes are updated asynchronously. So if we have 5 server nodes at runtime (namely: server1, server2, server3, server4 and server5) and an update against the records #44:22 is handled by server4 as master, then the server2 (automatically selected) is updated synchronously and the other 3 servers are updated in asynchronous way.
+|Parameter|Description|Default value|
+|---------|-----------|-------------|
+|**replication**|Replication is active for current database. It can be <code>true</code> or <code>false</code>|<code>true</code>|
+|**autoDeploy**|Auto deploy the database in case the joining node hasn't it. It can be <code>true</code> or <code>false</code>|<code>true</code>|
+|**hotAlignment**|In case a node left the cluster <code>hotAlignment</code> the synchronization queue is left or not for hot alignment when the node will join the cluster again. It can be <code>true</code> or <code>false</code>|<code>true</code>|
+|**resyncEvery**|Time in seconds to send a resynchronization message. This avoid that under massive operations the slowest nodes remain with a growing queue generating timeouts|15|
+|**clusters**|if the object containing the clusters' configuration as map <code>cluster-name</code> : <code>cluster-configuration</code>. <code>*</code> means all the clusters and is the cluster's default configuration|-|
 
+The **cluster** configuration is:
+
+|Parameter|Description|Default value|
+|---------|-----------|-------------|
+|**replication**|Replication is active for current cluster. It can be <code>true</code> or <code>false</code>|<code>true</code>|
+|**readQuorum**|Minimum number of nodes to report a distributed read operation as valid. Leave 1 if you don't want to check the database is aligned on reads. Local node is always preferred if own the requested record|1|
+|**writeQuorum**|Minimum number of nodes to report a distributed write operation as valid. To assure consistency set it to the <code>N/2+1</code> where N is the number of nodes|2|
+|**failureAvailableNodesLessQuorum**|Raise the exception of Not-reached-quorum even is the available running nodes are less then quorum settings|false|
+|**readYourWrites**|When is enabled it assures that a node can read own writes on further operations. Disable it to improve replication performance if such consistency is not important|true|
+|**partitioning**|the partitioning settings|-|
+
+The **partitioning** configuration is:
+
+|Parameter|Description|Default value|
+|---------|-----------|-------------|
+|**strategy**|Strategy used on selecting partition|[round-robin](#orientdb-dserver-config.xml)|
+|**partitions**|Partition array containing the node names that are part of the partition (see below)|One partition shared between any node that joins the cluster: <code>[ [ "<NEW_NODE>" ] ]</code>
+
+## Default configuration
+
+In the default configuration all the record clusters are replicated but <code>internal</code>, <code>index</code> because all the changes remain locally to each node (indexing is per node). Every node that joins the cluster shares all the rest of the clusters ("*" settings). Since "readQuorum" is 1 all the reads are executed on the first available node where the local node is preferred if own the requested record. "writeQuorum" to 2 means that all the changes are in at least 2 nodes.
 
 ## Distributed 2nd Level cache
 
@@ -77,7 +114,7 @@ Example in **orientdb-dserver-config.xml** file:
 
 # Hazelcast configuration
 
-A OrientDB cluster is composed by two or multiple servers that are the **nodes** of the cluster. All the server nodes that want to be part of the same cluster must to define the same group. By default "orientdb" is the group name. Look at the <code>hazelcast.xml</code> file below:
+A OrientDB cluster is composed by two or more servers that are the **nodes** of the cluster. All the server nodes that want to be part of the same cluster must to define the same group. By default "orientdb" is the group name. Look at the default [hazelcast.xml](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html) file reported below:
 ```xml
     <group>
       <name>orientdb</name>
@@ -85,7 +122,7 @@ A OrientDB cluster is composed by two or multiple servers that are the **nodes**
     </group>
 ```
 
-To setup the Orient server cluster across a WAN, in Amazon cloud or as point-to-point refer to the [Hazelcast documentation](http://www.hazelcast.com/docs/2.1/manual/multi_html/ch12s02.html).
+To setup the Orient server cluster across a WAN, in Amazon cloud or as point-to-point refer to the [Hazelcast documentation](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch12.html).
 
 *NOTE: Change the name and password of the group to prevent external nodes from joining it!*
 
