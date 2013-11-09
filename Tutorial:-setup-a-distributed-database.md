@@ -6,6 +6,7 @@ For the purpose of this tutorial we're going to run 2 servers. There are 2 ways 
 - before to start the very same database directory must be copied to all the servers before to start the server instances. Copy & Paste the database directory under "databases" folder is enough.
 - or keep the database on the first node running, the default configuration shares automatically the database with the new servers that join
 
+## Start the first server node
 To start OrientDB in distributed mode don't use **bin/server.sh** (or .bat on Windows), but rather the **bin/dserver.sh** (or bin/dserver.bat) script:
 
 ```
@@ -64,89 +65,65 @@ On starting OrientDB loads all the databases in "databases" directory and config
 
 To know more about the meaning of the configuration contained in **config/default-distributed-db-config.json** file look at [Distributed Configuration](Distributed-Configuration).
 
-Now do the same in the other server instance(s). Assure both servers has the same Hazelcast's credentials to join the same cluster in **config/hazelcast.xml** file. The fastest way is to copy & paste the OrientDB directory from the first node to the other ones. If you run multiple server instances in the same host (makes sense only for testing purpose) remember to change the port in **config/hazelcast.xml** file.
+## Start the second server node
+Now start the second server like the first one. Assure both servers has the same Hazelcast's credentials to join the same cluster in **config/hazelcast.xml** file. The fastest way is to copy & paste the OrientDB directory from the first node to the other ones. If you run multiple server instances in the same host (makes sense only for testing purpose) remember to change the port in **config/hazelcast.xml** file.
 
 Once the other node is online both nodes see each other and dump a message like this:
 
 ```
-Members [2] {
-  Member [10.37.129.2]:2434
-  Member [10.37.129.2]:2435 this
+WARN [node1384014656983] added new node id=Member [192.168.1.179]:2435 name=null [OHazelcastPlugin]
+INFO [192.168.1.179]:2434 [orientdb] Re-partitioning cluster data... Migration queue size: 135 [PartitionService]
+INFO [192.168.1.179]:2434 [orientdb] All migration tasks has been completed, queues are empty. [PartitionService]
+INFO [node1384014656983] added node configuration id=Member [192.168.1.179]:2435 name=node1384015873680, now 2 nodes are configured [OHazelcastPlugin]
+INFO [node1384014656983] update configuration db=GratefulDeadConcerts from=node1384015873680 [OHazelcastPlugin]
+INFO updated distributed configuration for database: GratefulDeadConcerts:
+----------
+{
+  "replication":true,
+  "autoDeploy":true,
+  "hotAlignment":true,
+  "resyncEvery":15,"clusters":{
+    "internal":{
+  "replication":false
+},
+    "index":{
+  "replication":false
+},
+    "ODistributedConflict":{
+  "replication":false
+},
+    "*":{
+  "replication":true,
+  "readQuorum":1,
+  "writeQuorum":2,
+  "failureAvailableNodesLessQuorum":false,
+  "readYourWrites":true,"partitioning":{
+    "strategy":"round-robin",
+    "default":0,
+    "partitions":[["<NEW_NODE>","node1383734730415","node1384015873680"]]
+    }
 }
+    },
+  "version":1
+}
+---------- [OHazelcastPlugin]
+WARN [node1383734730415]->[node1384015873680] deploying database GratefulDeadConcerts... [ODeployDatabaseTask]
+WARN [node1383734730415]->[node1384015873680] sending the compressed database GratefulDeadConcerts over the network, total 339,66Kb [ODeployDatabaseTask]
 ```
 
 In this case 2 server nodes were started on the same machine (ip=10.37.129.2), but with 2 different ports (2434 and 2435 where the current is "this"). The rest of the log is relative to the distribution of the database to the second server.
 
-Let's create a new vertex by connecting with the console against Node1:
-
-    orientdb> create vertex V set node = 1
-    Created vertex 'V#9:815{node:1} v1' in 0,013000 sec(s).
-
-Now connect to the node2 and execute this command:
-
-    orientdb> select from v where node = 1
-    ----+------+----
-    #   |@RID  |node
-    ----+------+----
-    0   |#9:815|1
-    ----+------+----
-    1 item(s) found. Query executed in 0.19 sec(s).
-
-The vertex has been correctly replicated on Node2. Well. Now kill the node1 process. You will see these messages in the console of node2:
+On the second server node output you'll see these messages:
 
 ```
-INFO [10.37.129.2]:2435 [orientdb] Removing Address Address[10.37.129.2]:2434
-INFO [10.37.129.2]:2435 [orientdb] Starting to send partition replica diffs...true
-INFO [10.37.129.2]:2435 [orientdb] Total 0 partition replica diffs have been processed.
-INFO [10.37.129.2]:2435 [orientdb] 
-    Members [1] {
-        Member [10.37.129.2]:2435 this
-    }
-WARN DISTRIBUTED -> disconnected cluster node 10.37.129.2:2434
-INFO Sent updated cluster configuration to the remote client 127.0.0.1:58556
-INFO [10.37.129.2]:2435 [orientdb] Remaining migration tasks in queue => Immediate-Tasks: 1, Scheduled-Tasks: 0
-INFO [10.37.129.2]:2435 [orientdb] Re-partitioning cluster data... Immediate-Tasks: 0, Scheduled-Tasks: 0
+WARN [node1384015873680]<-[node1383734730415] installing database GratefulDeadConcerts in databases/GratefulDeadConcerts... [OHazelcastPlugin]
+WARN [node1384015873680] installed database GratefulDeadConcerts in databases/GratefulDeadConcerts, setting it online... [OHazelcastPlugin]
+WARN [node1384015873680] database GratefulDeadConcerts is online [OHazelcastPlugin]
+WARN [node1384015873680] updated node status to 'ONLINE' [OHazelcastPlugin]
+INFO OrientDB Server v1.6.1-SNAPSHOT is active. [OServer]
 ```
 
-Node2 recognizes the Node1 is unreachable. Now remain connected to the Node2 with the console and create a new vertex:
+This means that the database "GratefulDeadConcerts" has been correctly installed from the first node (node1383734730415) through the network.
 
-    orientdb> create vertex V set node = 2
-    Created vertex 'V#9:816{node:2} v1' in 0,014000 sec(s).
 
-The Node2 will log these messages (if logging level is at least to "WARNing"):
-
-```
-WARN Journaled operation RECORD_CREATE #9:-1 as #1368226255724.24
-WARN DISTRIBUTED <-[10.37.129.2:2435/tinkerpop] CREATE RECORD #9:-1 v.0
-WARN Updating status operation #1368226255724.24 rid #9:816
-```
-
-The operation has been journaled to be synchronized to the Node1 once it will become online again. Now restart Node1 and see what happens:
-
-```
-WARN DISTRIBUTED -> detected running nodes [10.37.129.2:2435]
-WARN DISTRIBUTED <> updated node status to 'aligning' for 10.37.129.2:2434
-WARN DISTRIBUTED --> send align request in broadcast for database demo from -1:-1
-INFO DISTRIBUTED ->[10.37.129.2:2435/demo] setting node in alignment state
-WARN DISTRIBUTED --> send align request in broadcast for database tinkerpop from 1368226255724:14
-INFO DISTRIBUTED ->[10.37.129.2:2435/tinkerpop] setting node in alignment state 
-    2013-05-11 01:02:12:141 INFO OrientDB Server v1.4.0-SNAPSHOT is active.
-    2013-05-11 01:02:12:147 WARN DISTRIBUTED <-[10.37.129.2:2435/tinkerpop] executing group of 1 command(s)
-    2013-05-11 01:02:12:147 WARN Journaled operation RECORD_CREATE #9:816 as #1368226255724.24
-    2013-05-11 01:02:12:148 WARN DISTRIBUTED <-[10.37.129.2:2435/tinkerpop] CREATE RECORD #9:816 v.1
-    2013-05-11 01:02:12:160 WARN Updating status operation #1368226255724.24 rid #9:816
-    2013-05-11 01:02:12:166 WARN DISTRIBUTED <-[10.37.129.2:2435/tinkerpop] alignment ended: 1 operation(s)
-
-Node1 joined the Node2 again and was aligned by creating the new record #9:816 created on Node2 just before. Let's connect with the console against Node1 to check if the node has been aligned after the restart:
-
-    orientdb> select from v where node = 2
-    ----+------+----
-    #   |@RID  |node
-    ----+------+----
-    0   |#9:816|2
-    ----+------+----
-    1 item(s) found. Query executed in 0.209 sec(s).
-
-Aligned! You can do the same with N servers where every server is a Master. For more information look at [[Distributed Architecture|Distributed-Architecture#how-does-it-work]].
-
-[[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Coming soon)|Tutorial:-Booo]]
+[[Previous (Working with graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Working with distributed Graph Database)|Tutorial:-Working-With-Distributed-Graph-Database]]
