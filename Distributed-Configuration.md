@@ -26,10 +26,10 @@ Where:
 |-----------|-----------|
 |enabled|To enable or disable the plugin: <code>true</code> to enable it, <code>false</code> to disable it. By default is <code>true</code>|
 |nodeName|An optional alias identifying the current node within the cluster. When omitted, a default value is generated as node<random-long-number>, example: "node239233932932". By default is commented, so it's automatic generated|
-|configuration.db.default||By default is <code>${ORIENTDB_HOME}/config/default-distributed-db-config.json</code>|
-|configuration.hazelcast||<code>${ORIENTDB_HOME}/config/hazelcast.xml</code>|
+|configuration.db.default|Path of default distributed database configuration. The first time a database run in distributed version this file is copied in the database's folder, then every time the cluster shape changes the database specific file is changed. By default is <code>${ORIENTDB_HOME}/config/default-distributed-db-config.json</code>|
+|configuration.hazelcast|Path of [Hazelcast](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html) configuration file|<code>${ORIENTDB_HOME}/config/hazelcast.xml</code>|
 |conflict.resolver.impl||com.orientechnologies.orient.server.distributed.conflict.ODefaultReplicationConflictResolver|
-|sharding.strategy.round-robin|Partition sharding strategy. By default [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) is provided. [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) means that in case of multiple partitions all the partitions are assigned in circular order. Round robin implementation is: <code>com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy</code>|
+|sharding.strategy.<algorithm>|Partition sharding strategies where <code>algorithm</code> is the name of the algorithm to use. By default [round-robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) is provided. [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) means that in case of multiple partitions all the partitions are assigned in circular order. Round robin implementation is: <code>com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy</code>. You can provide your own strategy by implementing interface com.orientechnologies.orient.server.distributed.ODistributedPartitioningStrategy and registering it with your name. Multiple strategies can be configured.|
 
 # default-distributed-db-config.json
 
