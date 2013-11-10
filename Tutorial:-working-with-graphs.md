@@ -87,12 +87,12 @@ Those are the RIDs of the Person instances connected. In these cases the **expan
 
     orientdb> select expand( in() ) from Restaurant where name = 'Dante'
 
-    +-------+-------------+-------------+---------+---------+
-    | @RID  | @CLASS      | Name        | out_    | in_     |
-    +-------+-------------+-------------+---------+---------+
-    | #11:0 | Person      | Luca        | #12:0   |         |
-    | #11:1 | Person      | Bill        | #12:0   |         |
-    +-------+-------------+-------------+---------+---------+
+    +-------+-------------+-------------+---------+
+    | @RID  | @CLASS      | Name        | out_Eat |
+    +-------+-------------+-------------+---------+
+    | #11:0 | Person      | Luca        | #12:0   |
+    | #11:1 | Person      | Bill        | #12:0   |
+    +-------+-------------+-------------+---------+
 
 Much better! Now let's create the new relationship "Friend" to connect people:
 
@@ -106,11 +106,11 @@ And connect "Luca" with "Jay":
 
     orientdb> select expand( both('Friend') ) from Person where name = 'Luca'
 
-    +-------+-------------+-------------+---------+---------+
-    | @RID  | @CLASS      | Name        | out_    | in_     |
-    +-------+-------------+-------------+---------+---------+
-    | #11:2 | Person      | Jay        | #12:1   | #11:0   |
-    +-------+-------------+-------------+---------+---------+
+    +-------+-------------+-------------+---------+-----------+
+    | @RID  | @CLASS      | Name        | out_Eat | in_Friend |
+    +-------+-------------+-------------+---------+-----------+
+    | #11:2 | Person      | Jay         | #12:1   | #11:0     |
+    +-------+-------------+-------------+---------+-----------+
 
 In this case I've passed the Edge's class "Friend" as argument of the **both()** function to cross only the relationships of kind "Friend" (so skip the "Eat" this time). Note also in the result set the relationship with "Luca" (RID = #11:0) is in the "in_" field.
 
@@ -118,11 +118,11 @@ Now let's make things more complicated. Get all the restaurants where Luca's fri
 
     orientdb> select expand( both('Friend').out('Eat') ) from Person where name = 'Luca'
 
-    +-------+-------------+-------------+-------------+---------+---------+
-    | @RID  | @CLASS      | Name        | Type        | out_    | in_     |
-    +-------+-------------+-------------+-------------+---------+---------+
-    | #12:1 | Restaurant  | Charlie     | French      |         | #11:2   |
-    +-------+-------------+-------------+-------------+---------+---------+
+    +-------+-------------+-------------+-------------+---------+
+    | @RID  | @CLASS      | Name        | Type        | in_Eat  |
+    +-------+-------------+-------------+-------------+---------+
+    | #12:1 | Restaurant  | Charlie     | French      | #11:2   |
+    +-------+-------------+-------------+-------------+---------+
 
 Cool, isn't?
 
