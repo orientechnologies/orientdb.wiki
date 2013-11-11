@@ -105,57 +105,91 @@ Type **?** to show all the commands supported by the console. FOr ore informatio
     * exit                Close the console
 ```
 
-You can now open the demo database shipped with the OrientDB distribution by using the [[connect|Console-Command-Connect]] command:
+You can now open the "GratefulDeadConcerts" database shipped with the OrientDB distribution by using the [[connect|Console-Command-Connect]] command:
+
 ```
-connect local:../databases/demo/demo admin admin
+orientdb> connect plocal:../databases/GratefulDeadConcerts admin admin
 ```
+
 This will open the database located "locally" in your file system using the administrator account. For more information about the databases and the proper formats of URLs go [[here|Concepts#database]]. The output of the previous command should be the following:
-```java
-> connect local:../databases/demo/demo admin admin
-Connecting to database [local:../databases/demo/demo]...OK
+
 ```
+orientdb> connect plocal:../databases/GratefulDeadConcerts admin admin
+Connecting to database [plocal:../databases/GratefulDeadConcerts]...OK
+```
+
 Once connected, you may view the information about the database by typing [[info|Console-Command-Info]] command:
-```java
-> info
-Current database: ../databases/demo/demo
+
+```
+Current database: GratefulDeadConcerts (url=plocal:../databases/GratefulDeadConcerts)
+
+DATABASE PROPERTIES:
+--------------------------------+----------------------------------------------------+
+ NAME                           | VALUE                                              |
+--------------------------------+----------------------------------------------------+
+ Name                           | null                                               |
+ Version                        | 6                                                  |
+ Date format                    | yyyy-MM-dd                                         |
+ Datetime format                | yyyy-MM-dd HH:mm:ss                                |
+ Schema RID                     | #0:1                                               |
+ Index Manager RID              | #0:2                                               |
+ Dictionary RID                 | null                                               |
+--------------------------------+----------------------------------------------------+
+
 CLUSTERS:
---------------------+------+--------------------+-----------+
-NAME                |  ID  | TYPE               | ELEMENTS  |
---------------------+------+--------------------+-----------+
-metadata            |     0|Physical            |        11 |
-index               |     1|Physical            |         0 |
-default             |     2|Physical            |       779 |
-csv                 |     3|Physical            |      1000 |
-binary              |     4|Physical            |      1001 |
-person              |     5|Physical            |         7 |
-animal              |     6|Physical            |         5 |
-animalrace          |    -2|Logical             |         0 |
-animaltype          |    -3|Logical             |         1 |
-orderitem           |    -4|Logical             |         0 |
-order               |    -5|Logical             |         0 |
-city                |    -6|Logical             |         3 |
---------------------+------+--------------------+-----------+
-TOTAL                                                  2807 |
-------------------------------------------------------------+
+----------------------------------------------+-------+---------------------+---------+-----------------+
+ NAME                                         |   ID  | TYPE                | DATASEG | RECORDS         |
+----------------------------------------------+-------+---------------------+---------+-----------------+
+ default                                      |     3 | PHYSICAL            |      -1 |               0 |
+ e                                            |    10 | PHYSICAL            |      -1 |               0 |
+ followed_by                                  |    11 | PHYSICAL            |      -1 |            7047 |
+ index                                        |     1 | PHYSICAL            |      -1 |               2 |
+ internal                                     |     0 | PHYSICAL            |      -1 |               3 |
+ manindex                                     |     2 | PHYSICAL            |      -1 |               1 |
+ ofunction                                    |     7 | PHYSICAL            |      -1 |               0 |
+ orids                                        |     6 | PHYSICAL            |      -1 |             428 |
+ orole                                        |     4 | PHYSICAL            |      -1 |               3 |
+ oschedule                                    |     8 | PHYSICAL            |      -1 |               0 |
+ ouser                                        |     5 | PHYSICAL            |      -1 |               3 |
+ sung_by                                      |    12 | PHYSICAL            |      -1 |               4 |
+ v                                            |     9 | PHYSICAL            |      -1 |             809 |
+ written_by                                   |    13 | PHYSICAL            |      -1 |               2 |
+----------------------------------------------+-------+---------------------+---------+-----------------+
+ TOTAL = 14                                                                 |         |            8302 |
+----------------------------------------------------------------------------+---------+-----------------+
 
 CLASSES:
---------------------+------+------------------------------------------+-----------+
-NAME                |  ID  | CLUSTERS                                 | ELEMENTS  |
---------------------+------+------------------------------------------+-----------+
-Person              |     0| person                                   |         7 |
-Animal              |     1| animal                                   |         5 |
-AnimalRace          |     2| AnimalRace                               |         0 |
-AnimalType          |     3| AnimalType                               |         1 |
-OrderItem           |     4| OrderItem                                |         0 |
-Order               |     5| Order                                    |         0 |
-City                |     6| City                                     |         3 |
---------------------+------+------------------------------------------+-----------+
-TOTAL                                                                          16 |
-----------------------------------------------------------------------------------+
+----------------------------------------------+------------------------------------+------------+----------------+
+ NAME                                         | SUPERCLASS                         | CLUSTERS   | RECORDS        |
+----------------------------------------------+------------------------------------+------------+----------------+
+ E                                            |                                    | 10         |           7053 |
+ followed_by                                  | E                                  | 11         |           7047 |
+ OFunction                                    |                                    | 7          |              0 |
+ OIdentity                                    |                                    | -          |              6 |
+ ORestricted                                  |                                    | -          |              0 |
+ ORIDs                                        |                                    | 6          |            428 |
+ ORole                                        | OIdentity                          | 4          |              3 |
+ OSchedule                                    |                                    | 8          |              0 |
+ OTriggered                                   |                                    | -          |              0 |
+ OUser                                        | OIdentity                          | 5          |              3 |
+ sung_by                                      | E                                  | 12         |              4 |
+ V                                            |                                    | 9          |            809 |
+ written_by                                   | E                                  | 13         |              2 |
+----------------------------------------------+------------------------------------+------------+----------------+
+ TOTAL = 13                                                                                                15355 |
+----------------------------------------------+------------------------------------+------------+----------------+
 
->
+INDEXES:
+----------------------------------------------+------------+-----------------------+----------------+------------+
+ NAME                                         | TYPE       |         CLASS         |     FIELDS     | RECORDS    |
+----------------------------------------------+------------+-----------------------+----------------+------------+
+ dictionary                                   | DICTIONARY |                       |                |          0 |
+ ORole.name                                   | UNIQUE     | ORole                 | name           |          3 |
+ OUser.name                                   | UNIQUE     | OUser                 | name           |          3 |
+----------------------------------------------+------------+-----------------------+----------------+------------+
+ TOTAL = 3                                                                                                     6 |
+-----------------------------------------------------------------------------------------------------------------+
 ```
-
 
 Now you have OrientDB installed at your machine and we suggest you to study the following pages of the manual to start integrating it with your applications:
 
