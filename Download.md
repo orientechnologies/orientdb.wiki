@@ -4,7 +4,7 @@ The OrientDB development team is very active so if you've started learning Orien
 |Release |Status|Suggested for|Maven Repository|GIT branch|
 |--------|-----|-------|------|----------|----|----|
 |1.6.1-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=10&state=open)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6.1-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[hotfix-1.6.1](https://github.com/orientechnologies/orientdb/tree/hotfix-1.6.1)
-|1.6.0|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Production| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[master](https://github.com/orientechnologies/orientdb)
+|1.6.0|[Production](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Production| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-stable)|[master](https://github.com/orientechnologies/orientdb)
 
 
 For older release or more information go to the official [download page](http://www.orientdb.org/download.htm).
@@ -67,7 +67,7 @@ Add this snippet in your pom.xml file:
 
 Starting from 1.0rc9 the repository is the official Sonatype Maven repository, so you don't have to configure it in your pom.xml file.
 
-### Last stable ##
+### Last stable
 
 ```xml
     <dependency>
