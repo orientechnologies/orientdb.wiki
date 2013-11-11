@@ -1,7 +1,3 @@
-# Console command: connect
-
-# Connect
-
 Open a database using a URL.
 
 ## Syntax
