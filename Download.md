@@ -18,7 +18,6 @@ OrientDB comes with 2 distributions:
 The **[[Graph Edition|Graph-Ed-Tutorial]]** is the same of OrientDB main package with something more:
 - [[TinkerPop Blueprints|Graph-Database-Tinkerpop]] API/Driver
 - [[TinkerPop GREMLIN|Gremlin]] language
-- 'tinkerpop' example database instead of 'demo' database of default distribution
 
 If you have planned to use the [TinkerPop stack](http://www.tinkerpop.com) download the **[[Graph Edition|Graph-Ed-Tutorial]]**, otherwise the base distribution is enough. Consider that you can start with the base distribution and then switch to the **[[Graph Edition|Graph-Ed-Tutorial]]**.
 
@@ -40,7 +39,7 @@ Get single binaries as jars form the Sonatype's Official [Maven Repository](http
 
 ## Latest Snapshot ##
 
-This is the suggested download if want to have and use the last version with all the new features and bugs fixed. Snapshot builds always compile and pass all the test cases. These packages don't contain the "demo" database. To create it just run the test suite with "ant test".
+This is the suggested download if want to have and use the last version with all the new features and bugs fixed. Snapshot builds always compile and pass all the test cases. These packages don't contain the "GratefulDeadConcerts" database. To create it just run the test suite with "ant test".
 
 Download the [last snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/).
 
