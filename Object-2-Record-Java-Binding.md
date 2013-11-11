@@ -192,25 +192,59 @@ Starting from release 0.9.20, OrientDB supports [[Fetching-Strategies|Fetching-S
 To let OrientDB use not supported types use the custom types. They MUST BE registered before domain classes registration, if not all custom type fields will be treated as domain classes.
 In case of registering a custom type that is already register as a domain class said class will be removed.
 
-Example to manage a BigInteger (that it's not natively supported):
+Example to manage an enumeration as custom type:
 
+**Enum declaration**
 ```java
-    OObjectSerializerContext serializerContext = new OObjectSerializerContext();
-    serializerContext.bind(new OObjectSerializer<BigInteger, Integer>() {
-    
-      public Integer serializeFieldValue(Class<?> itype,  BigInteger iFieldValue) {
-        return iFieldValue.intValue();
-      }
-    
-      public  BigInteger unserializeFieldValue(Class<?> itype,  Integer iFieldValue) {
-        return new  BigInteger(iFieldValue);
-      }
-    
-    });
-    OObjectSerializerHelper.bindSerializerContext(null, serializerContext);
+    public enum SecurityRole {
+	ADMIN("administrador"), LOGIN("login");
+	private String	id;
+
+	private SecurityRole(String id) {
+		this.id = id;
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	@Override
+	public String toString() {
+		return id;
+	}
+
+	public static SecurityRole getByName(String name) {
+		if (ADMIN.name().equals(name)) {
+			return ADMIN;
+		} else if (LOGIN.name().equals(name)) {
+			return LOGIN;
+		}
+		return null;
+	}
+
+	public static SecurityRole[] toArray() {
+		return new SecurityRole[] { ADMIN, LOGIN };
+	}
+    }
+```
+**Custom type management**
+```java
+      OObjectSerializerContext serializerContext = new OObjectSerializerContext();
+      serializerContext.bind(new OObjectSerializer<SecurityRole, String>() {
+
+        public Object serializeFieldValue(Class<?> type, SecurityRole role) {
+          return role.name();
+        }
+
+        public Object unserializeFieldValue(Class<?> type, String str) {
+          return SecurityRole.getByName(str);
+        }
+      });
+
+      OObjectSerializerHelper.bindSerializerContext(null, serializerContext);
     
     // NOW YOU CAN REGISTER YOUR DOMAIN CLASSES
-    database.getEntityManager().registerEntityClass(Customer.class);
+    database.getEntityManager().registerEntityClass(User.class);
 ```
 
 OrientDB will use that custom serializer to marshall and unmarshall special types.
