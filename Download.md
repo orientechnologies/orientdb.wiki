@@ -3,7 +3,8 @@ The OrientDB development team is very active so if you've started learning Orien
 
 |Release |Status|Suggested for|Maven Repository|GIT branch|
 |--------|-----|-------|------|----------|----|----|
-|1.6.0-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6.0-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/develop)
+|1.6.1-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=10&state=open)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6.1-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/develop)
+|1.6.0|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Production| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/1.6)
 |[1.5.0](https://github.com/orientechnologies/orientdb/releases/tag/1.5)|[Stable](https://github.com/orientechnologies/orientdb/issues?milestone=5&page=1&state=closed)|Development & Production| [Official](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/orientdb/1.5.0/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|Tag 1.5|
 |1.4.2|[Hot Fixes](https://github.com/orientechnologies/orientdb/issues?milestone=7&page=1&state=closed)|Production|[Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.4.2-SNAPSHOT/)|[hotfix-1.4.2](https://github.com/orientechnologies/orientdb/tree/hotfix-1.4.2)|
 |[1.4.1](https://github.com/orientechnologies/orientdb/releases/tag/1.4.1)|Stable|Production|[Regular](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/orientdb/1.4.1/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-stable)|[master](https://github.com/orientechnologies/orientdb/tree/master)|
@@ -12,14 +13,8 @@ The OrientDB development team is very active so if you've started learning Orien
 ## What distribution should I use ? ##
 
 OrientDB comes with 2 distributions:
-- OrientDB, the default distribution
-- OrientDB **[[Graph Edition|Graph-Ed-Tutorial]]**
-
-The **[[Graph Edition|Graph-Ed-Tutorial]]** is the same of OrientDB main package with something more:
-- [[TinkerPop Blueprints|Graph-Database-Tinkerpop]] API/Driver
-- [[TinkerPop GREMLIN|Gremlin]] language
-
-If you have planned to use the [TinkerPop stack](http://www.tinkerpop.com) download the **[[Graph Edition|Graph-Ed-Tutorial]]**, otherwise the base distribution is enough. Consider that you can start with the base distribution and then switch to the **[[Graph Edition|Graph-Ed-Tutorial]]**.
+- OrientDB Community Edition, the default Open Source version released with Apache 2 license
+- [OrientDB Enterprise Edition](http://www.orientechnologies.com/enterprise.htm), based on the Community Edition, adds Enterprise Level features. It's available with [support](http://www.orientechnologies.com/support.htm) by Orient Technologies company and has a commercial version.
 
 # Version numbers #
 
@@ -31,7 +26,7 @@ This system is called "Semantic Versioning." Under this scheme, version numbers 
 
 # Distributions #
 
-Download **latest official release** at  [this page](http://www.orientdb.org).
+Download **latest official release** at  [this page](http://www.orientdb.org/download.htm).
 
 ## Download binaries from Maven repository ##
 
@@ -78,20 +73,20 @@ Starting from 1.0rc9 the repository is the official Sonatype Maven repository, s
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.5.0</version>
+      <version>1.6</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.5.0</version>
+      <version>1.6</version>
       <type>bundle</type>
     </dependency>
     <!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.5.0</version>
+      <version>1.6</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
@@ -115,13 +110,13 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.6.0-SNAPSHOT</version>
+      <version>1.6.1-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.6.0-SNAPSHOT</version>
+      <version>1.6.1-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     
@@ -129,7 +124,7 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.6.0-SNAPSHOT</version>
+      <version>1.6.1-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
@@ -157,25 +152,25 @@ The OrientDB development team is very active, so if your in the middle of the de
 
 Then follow these simple steps:
 ```
-> git clone --branch develop https://github.com/orientechnologies/orientdb.git
+> git clone --branch hotfix-1.6.1 https://github.com/orientechnologies/orientdb.git
 > cd orientdb
 > ant clean installg
 ```
 
-At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-graphed-1.6.0-SNAPSHOT. Use it as a normal OrientDB distribution directory.
+At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-community-1.6.1-SNAPSHOT. Use it as a normal OrientDB distribution directory.
 
 Every time you want to update your distribution with last changes do:
 
 ```
-> git pull origin develop
+> git pull origin hotfix-1.6.1
 > ant clean installg
 ```
-At the end of the build your distribution (../releases/orientdb-graphed-1.6.0-SNAPSHOT) will be updated with last OrientDB libraries.
+At the end of the build your distribution (../releases/orientdb-community-1.6.1-SNAPSHOT) will be updated with last OrientDB libraries.
 
 Every time you compile a new version, assure to have the permissions to execute the .sh files under the "bin" directory:
 
 ```
-> cd ../releases/orientdb-graphed-1.6.0-SNAPSHOT/bin
+> cd ../releases/orientdb-community-1.6.1-SNAPSHOT/bin
 > chmod u+x *.sh
 ```
 
