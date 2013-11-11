@@ -192,6 +192,8 @@ Starting from release 0.9.20, OrientDB supports [[Fetching-Strategies|Fetching-S
 To let OrientDB use not supported types use the custom types. They MUST BE registered before domain classes registration, if not all custom type fields will be treated as domain classes.
 In case of registering a custom type that is already register as a domain class said class will be removed.
 
+**Important: java.lang classes cannot be managed this way**
+
 Example to manage an enumeration as custom type:
 
 **Enum declaration**
