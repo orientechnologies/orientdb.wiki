@@ -67,15 +67,17 @@ To start OrientDB server, go to the `bin` folder and run script `server.sh` for 
 ### Running the console
 
 Once Orient is installed on your system, you can open the console by double-clicking on **console** script or by executing it from a command shell. The output should be like this:
-```java
-    ORIENT database v.0.9.3 www.orientechnologies.com
-    Type 'help' to display all the commands supported
-    
-    >
 ```
+OrientDB console v.1.6.1 www.orientechnologies.com
+Type 'help' to display all the commands supported.
+
+orientdb>
+```
+
 Type **?** to show all the commands supported by the console. FOr ore information about them, go to [[Console Commands]]. By typing **?** command, output will be the following:
-```java
-    > ?
+
+```
+    orientdb> ?
     
     AVAILABLE COMMANDS:
     
@@ -121,6 +123,8 @@ Connecting to database [plocal:../databases/GratefulDeadConcerts]...OK
 Once connected, you may view the information about the database by typing [[info|Console-Command-Info]] command:
 
 ```
+orientdb> info
+
 Current database: GratefulDeadConcerts (url=plocal:../databases/GratefulDeadConcerts)
 
 DATABASE PROPERTIES:
