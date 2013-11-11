@@ -22,7 +22,7 @@ To connect to a local database loading it directly into the console.
 
 Example:
 ```
-> connect local:../databases/demo/demo admin admin
+> connect plocal:../databases/GratefulDeadConcerts admin admin
 ```
 
 ## Example: Connect to a remote database
@@ -31,13 +31,13 @@ To connect to a local or remote database by using a Orient Server.
 
 Example:
 ```
-> connect remote:127.0.0.1/demo admin admin
+> connect remote:127.0.0.1/GratefulDeadConcerts admin admin
 ```
 
 ```java
-> connect local:../databases/demo/demo admin admin
+> connect plocal:../databases/GratefulDeadConcerts admin
 
-Connecting to database [local:../databases/demo/demo]...OK
+Connecting to database [plocal:../databases/GratefulDeadConcerts]...OK
 ```
 
 This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
