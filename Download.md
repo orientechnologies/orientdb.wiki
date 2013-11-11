@@ -3,11 +3,11 @@ The OrientDB development team is very active so if you've started learning Orien
 
 |Release |Status|Suggested for|Maven Repository|GIT branch|
 |--------|-----|-------|------|----------|----|----|
-|1.6.1-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=10&state=open)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6.1-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/develop)
-|1.6.0|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Production| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/1.6)
-|[1.5.0](https://github.com/orientechnologies/orientdb/releases/tag/1.5)|[Stable](https://github.com/orientechnologies/orientdb/issues?milestone=5&page=1&state=closed)|Development & Production| [Official](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/orientdb/1.5.0/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|Tag 1.5|
-|1.4.2|[Hot Fixes](https://github.com/orientechnologies/orientdb/issues?milestone=7&page=1&state=closed)|Production|[Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.4.2-SNAPSHOT/)|[hotfix-1.4.2](https://github.com/orientechnologies/orientdb/tree/hotfix-1.4.2)|
-|[1.4.1](https://github.com/orientechnologies/orientdb/releases/tag/1.4.1)|Stable|Production|[Regular](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/orientdb/1.4.1/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-stable)|[master](https://github.com/orientechnologies/orientdb/tree/master)|
+|1.6.1-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=10&state=open)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6.1-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[hotfix-1.6.1](https://github.com/orientechnologies/orientdb/tree/hotfix-1.6.1)
+|1.6.0|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Production| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[master](https://github.com/orientechnologies/orientdb)
+
+
+For older release or more information go to the official [download page](http://www.orientdb.org/download.htm).
 
 ------------
 ## What distribution should I use ? ##
