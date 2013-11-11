@@ -115,23 +115,18 @@ Now we can execute for example the list databases command:
 
     orientdb> list databases
 
-    Found 2 databases:
+    Found 1 databases:
 
-    * demo (local)
-    * temp (memory)
+    * GratefulDeadConcerts (plocal)
 
-To connect to specific database we can again use the `connect` command from the console and specify server URL, username and password. By default each database has "admin" user with password "admin". To connect to the *demo* database of the local server do the following:
+To connect to specific database we can again use the `connect` command from the console and specify server URL, username and password. By default each database has "admin" user with password "admin". To connect to the *GratefulDeadConcerts* database of the local server do the following:
 
-    > connect remote:localhost/demo admin admin
-    Connecting to database [remote:localhost/demo] with user 'admin'...OK
+    orientdb> connect remote:localhost/GratefulDeadConcerts admin admin
+    Connecting to database [remote:localhost/GratefulDeadConcerts] with user 'admin'...OK
 
-Let's analyze the URL we have used: remote:localhost/demo. The first part is the protocol, *remote* in this case, which means to contact the server using the TCP/IP protocol. *localhost* is the host name or the IP address where the server resides, in this case it is on the same machine. *demo* is the name of the database with which we want to connect. 
+Let's analyze the URL we have used: remote:localhost/GratefulDeadConcerts. The first part is the protocol, *remote* in this case, which means to contact the server using the TCP/IP protocol. *localhost* is the host name or the IP address where the server resides, in this case it is on the same machine. *GratefulDeadConcerts* is the name of the database with which we want to connect. 
 
-Both OrientDB distributions comes with a bundled databases:
-- Standard edition has the **demo** database which represents result of all test cases
-- Graph edition has the **tinkerpop** database which represents Graph of the Grateful Dead's concerts.
-
-These two databases can be used by anyone to start exploring the features and characteristics of OrientDB.
+OrientDB distribution comes with the bundled database **GratefulDeadConcerts** which represents the Graph of the [Grateful Dead's](http://en.wikipedia.org/wiki/Grateful_Dead) concerts. This database can be used by anyone to start exploring the features and characteristics of OrientDB.
 
 For more detailed information about commands look at [console](Console-Commands) page.
 
