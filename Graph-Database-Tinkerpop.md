@@ -6,7 +6,7 @@ To use the TinkerPop Graph Database interface you must include these jars in you
     blueprints-orient-graph-*.jar
 ```
 
-If you're using the TinkerPop Graph Database interface connected to a remote server (not local/embedded mode) include also:
+If you're using the TinkerPop Graph Database interface connected to a remote server (not local/plocal/memory modes) include also:
 ```
     orientdb-client-*.jar
     orientdb-enterprise-*.jar
@@ -43,7 +43,7 @@ alter database custom useVertexFieldsForEdgeLabels=false
 
 # Get started with Blueprints
 OrientDB supports different kind of storages and depends by the [[Database URL|Concepts#database_url]] used:
-- **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **local** as prefix. Example "local:/tmp/graph/test"
+- **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **plocal** as prefix. Example "plocal:/tmp/graph/test"
 - **In-Memory embedded** GraphDB. Keeps all the data only in memory. Use **memory** as prefix. Example "memory:test"
 - **Persistent remote** GraphDB. Uses a binary protocol to send and receive data from a remote OrientDB server. Use **remote** as prefix. Example "remote:localhost/test". It requires a OrientDB Server instance is up and running at the specified address (localhost in this case). Remote database can be persistent or in-memory as well.
 
@@ -55,7 +55,7 @@ Remember always to close the graph once done using the <code>.shutdown()</code> 
 
 Example:
 ```java
-OrientGraph graph = new OrientGraph("local:C:/temp/graph/db");
+OrientGraph graph = new OrientGraph("plocal:C:/temp/graph/db");
 try {
   ...
     
@@ -394,7 +394,7 @@ graph.command(
           new OCommandScript("javascript", "for(var i=0;i<10;++i){ print('\nHello World!'); }")).execute());
 ```
 
-This prints 10 times the line "Hello World!" in the server console, or in the local console if the database has been open in "local" mode.
+This prints 10 times the line "Hello World!" in the server console, or in the local console if the database has been open in "plocal" mode.
 
 # Access to the underlying Graph
 
@@ -407,7 +407,7 @@ The [OrientGraph](http://github.com/tinkerpop/blueprints/blob/master/blueprints-
 
 Example:
 ```java
-final OrientGraph graph = new OrientGraph("local:C:/temp/graph/db");
+final OrientGraph graph = new OrientGraph("plocal:C:/temp/graph/db");
 try {
   List<ODocument> result = graph.getRawGraph().query( 
                                    new OSQLSynchQuery("select from V where color = 'red'"));
