@@ -1,6 +1,6 @@
 # Network BINARY protocol specification
 
-Current protocol version for 1.6.0-SNAPSHOT: **18**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.6.0-SNAPSHOT: **19**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 - [Introduction](#Introduction)
   - [Connection](#Connection)
@@ -47,6 +47,7 @@ Current protocol version for 1.6.0-SNAPSHOT: **18**. Look at [compatibility](#Co
 - [Special use of LINKSET types](#Special_use_of_LINKSET_types)
   - [Tree node binary structure](#Tree_node_binary_structure)
 - [History](#History)
+  - [Version 19](#Version_19)
   - [Version 18](#Version_18) 
   - [Version 17](#Version_17)
   - [Version 16](#Version_16)
@@ -299,7 +300,7 @@ Every time the client sends a request, and the command is not in asynchronous mo
 
 ## <a name="wiki-Errors">Errors</a>
 
-The format is: `[(1)(exception-class:string)(exception-message:string)]*(0)`
+The format is: `[(1)(exception-class:string)(exception-message:string)]*(0)(serialized-exception:bytes)`
 
 The pairs exception-class and exception-message continue while the following byte is 1. A 0 in this position indicates that no more data follows.
 
@@ -311,6 +312,9 @@ Example of 2 depth-levels exception:
 ```
 (1)(com.orientechnologies.orient.core.exception.OStorageException)(Can't open the storage 'demo')(1)(com.orientechnologies.orient.core.exception.OStorageException)(File not found)(0)
 ```
+
+Since 1.6.1 we also send serialized version of exception thrown on server side. This allows to preserve full 
+stack trace of server exception on client side but this feature can be used by Java clients only.
 
 # <a name="wiki-Operations">Operations</a>
 
@@ -736,6 +740,9 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # <a name="wiki-History">History</a>
+## <a name="wiki-Version_19">Version 19</a>
+Serialized version of server exception is sent to the client.
+
 ## <a name="wiki-Version_18">Version 18</a>
 Ability to set cluster id during cluster creation was added. 
 
@@ -771,6 +778,7 @@ To support upcoming auto-sharding support feature following changes were done
 # <a name="wiki-Compatibility">Compatibility</a>
 
 Current release of OrientDB server supports older client versions.
+- version 19: 100% compatible  1.6.1-SNAPSHOT
 - version 18: 100% compatible  1.6-SNAPSHOT
 - version 17: 100% compatible. 1.5
 - version 16: 100% compatible. 1.5-SNAPSHOT
