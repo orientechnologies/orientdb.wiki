@@ -7,18 +7,18 @@ Import a database to the current one opened. The input file is in [JSON](http://
 Use the [[Export|Console-Command-Export]] command to generate the JSON file to import.
 ## Syntax
 
-```xml
+```
     import database <input-file> [-preserveClusterIDs = <true|false>] [-merge = <true|false>]
 ```
 
 Where:
-- **input-file**           Input file path
-- **-preserveClusterIDs**  Allows to keep the same cluster ids during import. Valid only for plocal storage. Import tool usually creates temporary clusters to keep cluster ids the same, but this approach fails some times so if you use plocal storage it is recommended to set this parameter during DB import. 
-- **-merge**               Merges the database to import into the current one. Security classes (ORole, OUser and OIdentity) are always preserved. By default is false that means overwrite current database (but security classes). Since 1.6.1
+- **input-file**: input file path
+- **-preserveClusterIDs**: allows to keep the same cluster ids during import. Valid only for plocal storage. Import tool usually creates temporary clusters to keep cluster ids the same, but this approach fails some times so if you use plocal storage it is recommended to set this parameter during DB import. 
+- **-merge**: merges the database to import into the current one. Security classes (ORole, OUser and OIdentity) are always preserved. By default is false that means overwrite current database (but security classes). Since 1.6.1
 
 ## Example
 
-```java
+```
 > import database C:/temp/petshop.export -preserveClusterIDs=true
 Importing records...
 - Imported records into the cluster 'internal': 5 records
@@ -44,7 +44,7 @@ Importing records...
 ## Troubleshooting
 
 If during the importing you experience that "Imported cluster 'XXX' has id=6 different from the original: 5" means that your database was created with an ancient version of OrientDB:
-```java
+```
 - Creating cluster 'company'...Error on database import happened just before line 16, column 52
 com.orientechnologies.orient.core.exception.OConfigurationException: Imported cluster 'company' has id=6 different from the original: 5
         at com.orientechnologies.orient.core.db.tool.ODatabaseImport.importClusters(ODatabaseImport.java:500)
@@ -52,7 +52,7 @@ com.orientechnologies.orient.core.exception.OConfigurationException: Imported cl
 ```
 
 To fix it just drop the ORIDs class before to import the database:
-```java
+```
 orientdb> drop class ORIDs
 orientdb> import database ...
 ```
