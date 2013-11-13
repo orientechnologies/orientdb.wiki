@@ -8,12 +8,14 @@ Use the [[Export|Console-Command-Export]] command to generate the JSON file to i
 ## Syntax
 
 ```xml
-    import database <input-file> [-preserveClusterIDs = <true|false>]
+    import database <input-file> [-preserveClusterIDs = <true|false>] [-merge = <true|false>]
 ```
 
 Where:
-- input-file           Input file path
-- -preserveClusterIDs Allows to keep the same cluster ids during import. Valid only for plocal storage. Import tool usually creates temporary clusters to keep cluster ids the same, but this approach fails some times so if you use plocal storage it is recommended to set this parameter during DB import. 
+- **input-file**           Input file path
+- **-preserveClusterIDs**  Allows to keep the same cluster ids during import. Valid only for plocal storage. Import tool usually creates temporary clusters to keep cluster ids the same, but this approach fails some times so if you use plocal storage it is recommended to set this parameter during DB import. 
+- **-merge**               Merges the database to import into the current one. Security classes (ORole, OUser and OIdentity) are always preserved. By default is false that means overwrite current database (but security classes). Since 1.6.1
+
 ## Example
 
 ```java
