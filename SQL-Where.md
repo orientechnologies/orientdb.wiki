@@ -144,12 +144,12 @@ In this case first() function doesn't aggregate everything in only one record, b
 
 |Name    |Description    |Example    |Available since    |
 |--------|---------------|-----------|-------------------|
-|out([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;])|Get the adjacent outgoing vertices starting from the current record as Vertex|SELECT out() from V - SELECT out('Car','Moto') from Vehicle|1.4.0|
-|in([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;])|Get the adjacent incoming vertices starting from the current record as Vertex|SELECT in() from V - SELECT in('Car','Moto') from Vehicle|1.4.0|
-|both([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;])|Get the adjacent outgoing and incoming vertices starting from the current record as Vertex|SELECT both() from V - SELECT both('Car','Moto') from Vehicle|1.4.0|
-|outE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;])|Get the adjacent outgoing edges starting from the current record as Vertex|SELECT outE() from V - SELECT outE('Car','Moto') from Vehicle|1.4.0|
-|inE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;])|Get the adjacent incoming edges starting from the current record as Vertex|SELECT inE() from V - SELECT inE('Car','Moto') from Vehicle|1.4.0|
-|bothE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;])|Get the adjacent outgoing and incoming edges starting from the current record as Vertex|SELECT bothE() from V - SELECT bothE('Car','Moto') from Vehicle|1.4.0|
+|out([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing vertices starting from the current record as Vertex|SELECT out() from V - SELECT out('Car','Moto') from Vehicle|1.4.0|
+|in([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent incoming vertices starting from the current record as Vertex|SELECT in() from V - SELECT in('Car','Moto') from Vehicle|1.4.0|
+|both([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing and incoming vertices starting from the current record as Vertex|SELECT both() from V - SELECT both('Car','Moto') from Vehicle|1.4.0|
+|outE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing edges starting from the current record as Vertex|SELECT outE() from V - SELECT outE('Car','Moto') from Vehicle|1.4.0|
+|inE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent incoming edges starting from the current record as Vertex|SELECT inE() from V - SELECT inE('Car','Moto') from Vehicle|1.4.0|
+|bothE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing and incoming edges starting from the current record as Vertex|SELECT bothE() from V - SELECT bothE('Car','Moto') from Vehicle|1.4.0|
 |outV()|Get outgoing vertices starting from the current record as Edge|SELECT outV() from E|1.4.0|
 |inV()|Get incoming vertices starting from the current record as Edge|SELECT inV() from E|1.4.0|
 |coalesce(&lt;field&#124;value&gt;)|the first field/value not null parameter. if no field/value is not null, returns null|SELECT coalesce(amount, amount2, amount3) from Account|1.3.0|
