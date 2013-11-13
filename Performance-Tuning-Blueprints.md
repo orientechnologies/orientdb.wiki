@@ -17,12 +17,11 @@ It's even faster if you set properties directly on creation of vertices and edge
 
 See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]]. To access to the underlying database use:
 
-    ODatabaseDocumentTx db = database.getRawGraph();
-    db.declareIntent( new OIntentMassiveInsert() );
+    database.getRawGraph().declareIntent( new OIntentMassiveInsert() );
   
     // YOUR MASSIVE INSERTION
  
-    db.declareIntent( null );
+    database.getRawGraph().declareIntent( null );
 
 ## Avoid transactions if you can
 
