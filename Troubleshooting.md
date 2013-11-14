@@ -8,8 +8,8 @@ This page aims to link all the guides to Problems and Troubleshooting.
 ## Topics
 
 ### JVM crash on Solaris and other NIX platforms.
-The reason of this issue is massive usage of sun.misc.Unsafe which may have different contract then it is 
-done for Linux and Windows JDKs.
+The reason of this issue is massive usage of sun.misc.Unsafe which may have different contract than it is 
+implemented for Linux and Windows JDKs.
 To avoid this error please use following settings during server start.
 -Dmemory.useUnsafe=false and -Dstorage.compressionMethod=gzip.
 
