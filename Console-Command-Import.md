@@ -4,7 +4,10 @@ Use the [[Export|Console-Command-Export]] command to generate the JSON file to i
 ## Syntax
 
 ```
-import database <input-file> [-preserveClusterIDs = <true|false>] [-merge = <true|false>] [-migrateLinks = <true|false>] [-rebuildIndexes = <true|false>]
+import database <input-file> [-preserveClusterIDs = <true|false>]
+                             [-merge = <true|false>]
+                             [-migrateLinks = <true|false>]
+                             [-rebuildIndexes = <true|false>]
 ```
 
 Where:
