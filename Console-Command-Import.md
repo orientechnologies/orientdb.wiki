@@ -4,7 +4,7 @@ Use the [[Export|Console-Command-Export]] command to generate the JSON file to i
 ## Syntax
 
 ```
-import database <input-file> [-preserveClusterIDs = <true|false>] [-merge = <true|false>] [-migrateLinks = <true|false>]
+import database <input-file> [-preserveClusterIDs = <true|false>] [-merge = <true|false>] [-migrateLinks = <true|false>] [-rebuildIndexes = <true|false>]
 ```
 
 Where:
@@ -12,6 +12,7 @@ Where:
 - **-preserveClusterIDs**: allows to keep the same cluster ids during import. Valid only for plocal storage. Import tool usually creates temporary clusters to keep cluster ids the same, but this approach fails some times so if you use plocal storage it is recommended to set this parameter during DB import. 
 - **-merge**: merges the database to import into the current one. Security classes (ORole, OUser and OIdentity) are always preserved. By default is false that means overwrite current database (but security classes). Since 1.6.1.
 - **-migrateLinks**: Migrate links after import. This is needed to update all the references to the new RID. By default is true that means all the links are updated. Set it to false to speed up the importing only when -merge=true and if you're very sure no other existent records are linking the records you're importing. Since 1.6.1.
+- **-rebuildIndexes**: Rebuild indexes after import. By default is true that means all the indexes are rebuilt. Set it to false to speed up the importing only when you're very sure indexes aren't impacted from import. Since 1.6.1.
 
 ## Example
 
