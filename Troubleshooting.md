@@ -9,9 +9,9 @@ This page aims to link all the guides to Problems and Troubleshooting.
 
 ### JVM crash on Solaris and other NIX platforms.
 The reason of this issue is massive usage of sun.misc.Unsafe which may have different contract than it is 
-implemented for Linux and Windows JDKs.
-To avoid this error please use following settings during server start.
--Dmemory.useUnsafe=false and -Dstorage.compressionMethod=gzip.
+implemented for Linux and Windows JDKs. To avoid this error please use following settings during server start:
+
+    java ... -Dmemory.useUnsafe=false and -Dstorage.compressionMethod=gzip ...
 
 ### Error occurred while locking memory: Unable to lock JVM memory. This can result in part of the JVM being swapped out, especially if mmapping of files enabled. Increase RLIMIT_MEMLOCK or run OrientDB server as root(ENOMEM)
 
