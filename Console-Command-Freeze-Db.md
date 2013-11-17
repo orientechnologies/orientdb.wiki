@@ -1,4 +1,4 @@
-Flushes all cached content to the disk storage and allows to perform only read commmands.
+Flushes all cached content to the disk storage and allows to perform only read commands.
 Database will be "frozen" till release database command will not been executed.
 
 This command requires presence of server administration rights and can be executed only on remote DBs. If you would like to freeze/release local DB use methods ODatabase#freeze/ODatabase#release directly from OrientDB API.
