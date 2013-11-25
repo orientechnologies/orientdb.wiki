@@ -2,7 +2,7 @@
 
 Orient supports the SQL language to execute queries against the engine. Look at the [[operators|SQL-Where#operators]] and [[Functions|SQL-Where#functions]]. To know the main difference with SQL-92 standard look at: [[OrientDB SQL dialect]].
 
-# Syntax =
+# Syntax
 
 ```sql
     SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
@@ -12,6 +12,8 @@ Orient supports the SQL language to execute queries against the engine. Look at 
       [SKIP <SkipRecords>]
       [LIMIT <MaxRecords>]
       [FETCHPLAN <FetchPlan>]
+      [TIMEOUT <Timeout> [<STRATEGY>]
+
 ```
 
 - **[[Projections|SQL-Query#projections]]**, optionals, are what you want to extract from the query as result set. Look at [[Projections|SQL-Query#projections]]. Available since 0.9.25.
@@ -23,6 +25,9 @@ Orient supports the SQL language to execute queries against the engine. Look at 
 - **SKIP** skips <code>&lt;SkipRecords&gt;</code> records from the result set. This is useful in [[Pagination|Pagination]] together with LIMIT.
 - **LIMIT** sets the maximum record the query can return to <code>&lt;MaxRecords&gt;</code>. This is useful in [[Pagination|Pagination]] together with SKIP.
 - **FETCHPLAN** sets the [fetchplan](Fetching-Strategies). Example: FETCHPLAN 'out:3' to pre-fetch up to 3rd level under "out" field. Since v1.5.
+- **TIMEOUT** sets the maximum timeout for the query. By default the query has no timeout. If you don't specify the strategy, the default one "EXCEPTION" is used. Strategies are:
+ - RETURN, truncate the result set returning the data collected till the timeout
+ - EXCEPTION, default one, throws an exception if the timeout has been reached
 
 *NOTE: Starting from 1.0rc7 the **RANGE** keyword has been removed. To execute range queries use the BETWEEN operator against @rid as explained  in [[Pagination]].*
 
