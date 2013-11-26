@@ -19,6 +19,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [Migration from version 1.5.x to version 1.6.x](wiki/Migration-from-1.5.x-to-1.6.x)
 - [Migration from version 1.4.x to version 1.5.x](wiki/Migration-from-1.4.x-to-1.5.x)
 - [Migration from version 1.3.x to version 1.4.x](wiki/Migration-from-1.3.x-to-1.4.x)
+
 ## Reference documentation
 
 ### General
