@@ -26,7 +26,7 @@ Indexes can be updated:
 
 ## Index types
 Indexes can be of these types. The type can't be changed once created:
-- MVRB-Tree algorithm:
+- SB-Tree algorithm:
  - **UNIQUE**, doesn't allow duplicates. For composite index means uniqueness of composite keys.
  - **NOTUNIQUE**, allows duplicates
  - **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator CONTAINSTEXT
