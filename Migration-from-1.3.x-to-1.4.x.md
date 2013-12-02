@@ -2,6 +2,19 @@
 
 OrientDB 1.4.x uses a new optimized structure to manage graphs. You can use the new OrientDB 1.4.x API against graph databases created with OrientDB 1.3.x setting few properties at database level. In this way you can continue to work with your database but remember that this doesn't use the new structure so it's strongly suggested to export and import the database.
 
+The new Engine uses some novel techniques based on the idea of a dynamic Graph that change shape at run-time based on the settings and content. The new Engine is much faster than before and needs less space in memory and disk. Below the main improvements:
+- avoid creation of edges as document if haven't properties. With Graphs wit no properties on edges this can save more than 50% of space on disk and therefore memory with more chances to have a big part of database in cache. Furthermore this speed up traversal too because requires one record load less. As soon as the first property is set the edge is converted transparently
+- Vertex "in" and "out" fields aren't defined in the schema anymore because can be of different types and change at run-time adapting to the content:
+ - no connection = null (no space taken)
+ - 1 connection = store as LINK (few bytes)
+ - >1 connections = use the Set of LINKS (using the MVRBTreeRIDSet class)
+- binding of Blueprints "label" concept to OrientDB sub-classes. If you create an edge with label "friend", then the edge sub-type "friend" will be used (created by the engine transparently). This means:
+1 field less in document (the field "label") and therefore less space and the ability to use the technique 1 (see above)
+- edges are stored on different files at file system level because are used different clusters
+- better partitioning against multiple disks (and in the future more parallelism)
+- direct queries like "select from friend" rather than "select from E" and then filtering the result-set looking for the edge with the wanted label property
+- multiple properties for edges of different labels. Not anymore a "in" and "out" in Vertex but "out_friend" to store all the outgoing edges of class "friend". This means faster traversal of edges giving one or multiple labels avoiding to scan the entire Set of edges to find the right one
+
 ### Blueprints changes
 
 If you was using Blueprints look also to the [Blueprints changes 1.x and 2.x](https://github.com/tinkerpop/blueprints/wiki/The-Major-Differences-Between-Blueprints-1.x-and-2.x).
@@ -21,7 +34,7 @@ Before 1.4.x the base classes for Vertices was "OGraphVertex" with alias "V" and
 
 If you don't export and import the database you can rename the classes by hand typing these commands:
 
-```sql
+```
 alter class OGraphVertex shortname null
 alter class OGraphVertex name V
 alter class OGraphEdge shortname=null
@@ -34,6 +47,7 @@ Use GREMLIN and GraphML format.
 If you're exporting the database using the version 1.4.x you've to set few configurations at database level. See above [Working with database created with 1.3.x](Migration-from-1.3.x-to-1.4.x#working-with-database-created-with-13x).
 
 #### Export the database
+
 ```
 $ cd $ORIENTDB_HOME/bin
 $ ./gremlin.sh
@@ -46,6 +60,7 @@ gremlin> g = new OrientGraph("local:/temp/db");
 gremlin> g.saveGraphML("/temp/export.xml")
 ==>null
 ```
+
 #### Import the exported database
 
 ```
@@ -63,6 +78,7 @@ Your new database will be created under "/temp/newdb" directory.
 If you want to migrate from release 1.3.x to 1.4.x you've to export the database using the 1.3.x and re-import it using 1.4.x. Example:
 
 ### Export the database using 1.3.x
+
 ```
 $ cd $ORIENTDB_HOME/bin
 $ ./console.sh
@@ -119,6 +135,7 @@ Database export completed in 1913ms
 ```
 
 ### Re-import the exported database using OrientDB 1.4.x:
+
 ```
 $ cd $ORIENTDB_HOME/bin
 $ ./console.sh
