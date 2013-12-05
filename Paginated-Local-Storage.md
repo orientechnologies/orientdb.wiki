@@ -3,6 +3,7 @@ The **Paginated Local Storage**, "plocal" from now, is a disk based storage whic
 Basically paginated storage is nothing more than 2-level disk cache which works together with write ahead log. 
 
 2-level disk cache allows:
+
 1. Cache frequently accessed pages in memory.
 2. Automatically separate pages which are rarely accessed from frequently accessed and rid off the first from cache memory.
 3. Minimize amount of disk head seeks during data writes.
@@ -12,6 +13,7 @@ Basically paginated storage is nothing more than 2-level disk cache which works 
 2-level cache itself consist of **Read Cache** (implementation is based on 2Q cache algorithm) and **Write cache* (implementation is based on WOW cache algorithm).
 
 Typical set of operations are needed to work with any file looks like following:
+
 1. Open file using OReadWriteDiskCache#openFile operation and get id of open file. If files does not exist it will be automatically created. Id of file is stored in special meta data file and always will belong to given file till it will be deleted.
 2. Allocate new page OReadWriteDiskCache#allocateNewPage or load existing one ORreadWriteDiskCache#load into off heap memory.
 3. Retrieve pointer to the allocated area of off-heap memory OCacheEntry#getCachePointer().
