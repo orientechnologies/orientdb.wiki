@@ -1,5 +1,3 @@
-# Team behind OrientDB
-
 # Committers
 
 Committers have reached the <a href="http://orientechnologies.com/certification.htm"><b>Joda Level</b> OrientDB certification</a>. They coordinates updates, patches, new tasks and answer actively to the [Google Group](http://groups.google.com/group/orient-database). They talk in a private Mailing List to take decision all together. All the committers refer to the [Committer's guide](Committers-Guide).
