@@ -17,6 +17,7 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 - [[Relationships|Tutorial:-Relationships]]
 - [[Working with graphs|Tutorial:-Working-with-graphs]]
 - [[Setup a distributed database|Tutorial:-Setup-a-distributed-database]]
+- [[Working with distributed graph database|Tutorial:-working-with-distributed-graph-database]]
 
 ### Java tutorial ###
 
