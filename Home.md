@@ -1,6 +1,6 @@
 ## Are you new in OrientDB?
 
-- Start using OrientDB from [[Tutorials]]
+- Start using OrientDB from the [Tutorial](Tutorial:-Document-and-graph-model)
 - Have question, troubles, problems? Jump to the [OrientDB User Group](http://groups.google.com/group/orient-database)
 - [[Who is using OrientDB in production?|Production-Deployments]]
 - Interested about the future of OrientDB ? Look at the [[Roadmap]]
