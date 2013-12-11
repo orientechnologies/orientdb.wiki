@@ -29,7 +29,7 @@
 # <a name="wiki-Storage">Storage</a>
 
 It's the real physical database. It can be:
-- **local** or **[plocal](Paginated_Local_Storage)**, where the access is made in the same process
+- **local** or **[plocal](Paginated-Local-Storage)**, where the access is made in the same process
 - **remote**, by using the network to access a remote storage
 - **memory**, all data remain in memory without to use the file system at all
 
