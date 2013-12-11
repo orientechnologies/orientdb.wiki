@@ -1,4 +1,4 @@
-This page is referring to OrientDB v1.6 distributed configuration. Look also at [[Replication]] and pages.
+This page is referring to OrientDB v1.6.* distributed configuration. Look also at [[Replication]] and pages.
 
 # orientdb-dserver-config.xml
 
