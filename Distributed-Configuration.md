@@ -122,9 +122,68 @@ A OrientDB cluster is composed by two or more servers that are the **nodes** of 
     </group>
 ```
 
+*NOTE: Change the name and password of the group to prevent external nodes from joining it!*
+
+## Network configuration
+
+### Automatic discovery in LAN using Multicast
+
+OrientDB by default uses TCP Multicast to discover nodes. This is contained in **config/hazelcast.xml** file under the **network** tag. This is the default configuration:
+
+```xml
+<hazelcast>
+  ...
+  <network>
+    <port auto-increment="true">2434</port>
+    <join>
+      <multicast enabled="true">
+        <multicast-group>235.1.1.1</multicast-group>
+        <multicast-port>2434</multicast-port>
+      </multicast>
+     </join>
+  </network>
+  ...
+</hazelcast>
+```
+
+### Manual IP
+
+When Multicast is disabled or you prefer to assign Hostnames/IP-addresses manually use the TCP/IP tag in configuration. Pay attention to disable the **multicast**:
+
+```xml
+<hazelcast>
+  ...
+  <network>
+    <port auto-increment="true">2434</port>
+    <join>
+      <multicast enabled="false">
+        <multicast-group>235.1.1.1</multicast-group>
+        <multicast-port>2434</multicast-port>
+      </multicast>
+      <tcp-ip enabled="true">
+        <member>europe0:2434</member>
+        <member>europe1:2434</member>
+        <member>usa0:2434</member>
+        <member>asia0:2434</member>
+        <member>192.168.1.0-7:2434</member>
+      </tcp-ip>
+     </join>
+  </network>
+  ...
+</hazelcast>
+```
+
+For more information look at: [Hazelcast Config TCP/IP](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14s02.html#ConfigTcpIp).
+
+### WAN 
 To setup the Orient server cluster across a WAN, in Amazon cloud or as point-to-point refer to the [Hazelcast documentation](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch12.html).
 
-*NOTE: Change the name and password of the group to prevent external nodes from joining it!*
+### Cloud support
+
+Since multicast is disabled on most of the Cloud stacks, you have to change the **config/hazelcast.xml** configuration file based on the Cloud used.
+
+#### Amazon EC2
+OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/) through the Hazelcast's Amazon discovery plugin. In order to use it include also the **hazelcast-cloud.jar** library under the **lib/** directory.
 
 # Misc
 
