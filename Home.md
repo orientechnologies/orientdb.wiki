@@ -1,7 +1,5 @@
 ## Are you new in OrientDB?
 
-- What is OrientDB? Look at [[Presentations]] to know the main features
-- [[Download]] and [[Install|Installation]] OrientDB, or [[Upgrade]] an old version
 - Start using OrientDB from [[Tutorials]]
 - Have question, troubles, problems? Jump to the [OrientDB User Group](http://groups.google.com/group/orient-database)
 - [[Who is using OrientDB in production?|Production-Deployments]]
