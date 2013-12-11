@@ -1,8 +1,16 @@
-The **Paginated Local Storage**, "plocal" from now, is a disk based storage which works with data using page model. Every file is spitted on pages, and each file operation is atomic at page level.
+The **Paginated Local Storage**, "plocal" from now, is a disk based storage which works with data using page model. 
+
+PLocal storage writes the database on file system using different files. Below all the extensions:
+
+- **.cpm**, is mapping between real physical position and cluster position. If you delete record tombstone is placed here. it is about 12 bytes lost.
+- **.sbt**, is index file.
+- **.wal** and **.wmr**, are write ahead(operation) log files.
+- **.cm**, is mapping between file id and real file name (is used internally).
+- **.irs**, is rid set file for not unique index.
 
 Basically paginated storage is nothing more than 2-level disk cache which works together with write ahead log. 
 
-2-level disk cache allows:
+Every file is spitted on pages, and each file operation is atomic at page level. 2-level disk cache allows:
 
 1. Cache frequently accessed pages in memory.
 2. Automatically separate pages which are rarely accessed from frequently accessed and rid off the first from cache memory.
