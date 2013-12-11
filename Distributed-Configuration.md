@@ -114,12 +114,29 @@ Example in **orientdb-dserver-config.xml** file:
 
 # Hazelcast configuration
 
-A OrientDB cluster is composed by two or more servers that are the **nodes** of the cluster. All the server nodes that want to be part of the same cluster must to define the same group. By default "orientdb" is the group name. Look at the default [hazelcast.xml](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html) file reported below:
+A OrientDB cluster is composed by two or more servers that are the **nodes** of the cluster. All the server nodes that want to be part of the same cluster must to define the same [Cluster Group](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html). By default "orientdb" is the group name. Look at the default **config/hazelcast.xml** configuration file reported below:
+
 ```xml
-    <group>
-      <name>orientdb</name>
-      <password>orientdb</password>
-    </group>
+<?xml version="1.0" encoding="UTF-8"?>
+<hazelcast xsi:schemaLocation="http://www.hazelcast.com/schema/config hazelcast-config-3.0.xsd"
+           xmlns="http://www.hazelcast.com/schema/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <group>
+    <name>orientdb</name>
+    <password>orientdb</password>
+  </group>
+  <network>
+    <port auto-increment="true">2434</port>
+    <join>
+      <multicast enabled="true">
+        <multicast-group>235.1.1.1</multicast-group>
+        <multicast-port>2434</multicast-port>
+      </multicast>
+    </join>
+  </network>
+  <executor-service>
+    <pool-size>16</pool-size>
+  </executor-service>
+</hazelcast>
 ```
 
 *NOTE: Change the name and password of the group to prevent external nodes from joining it!*
