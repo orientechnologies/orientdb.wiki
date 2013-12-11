@@ -4,6 +4,7 @@ The distributed configuration is made of 3 files under the **config/** directory
 - [orientdb-dserver-config.xml](Distributed-Configuration#orientdb-dserver-configxml)
 - [default-distributed-db-config.json](Distributed-Configuration#default-distributed-db-configjson)
 - [hazelcast.xml](Distributed-Configuration#hazelcastxml)
+  - [Cloud support](Distributed-Configuration#cloud-support)
 
 ## orientdb-dserver-config.xml
 
@@ -197,14 +198,15 @@ When Multicast is disabled or you prefer to assign Hostnames/IP-addresses manual
 
 For more information look at: [Hazelcast Config TCP/IP](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14s02.html#ConfigTcpIp).
 
-### WAN 
+#### WAN
+
 To setup the Orient server cluster across a WAN look at [Hazelcast Config WAN](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch12.html).
 
-### Cloud support
+#### Cloud support
 
 Since multicast is disabled on most of the Cloud stacks, you have to change the **config/hazelcast.xml** configuration file based on the Cloud used.
 
-#### Amazon EC2
+##### Amazon EC2
 OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/) through the Hazelcast's Amazon discovery plugin. In order to use it include also the **hazelcast-cloud.jar** library under the **lib/** directory.
 
 ```xml
@@ -232,7 +234,7 @@ OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/) through the 
 
 For more information look at [Hazelcast Config Amazon EC2 Auto Discovery](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14s02.html#EC2AutoDiscovery).
 
-#### Other Cloud provider
+##### Other Cloud providers
 Uses manual IP like explained in [Manual IP](Distributed-Configuration#manual-ip).
 
 ## Misc
