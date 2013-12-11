@@ -207,6 +207,31 @@ Since multicast is disabled on most of the Cloud stacks, you have to change the 
 #### Amazon EC2
 OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/) through the Hazelcast's Amazon discovery plugin. In order to use it include also the **hazelcast-cloud.jar** library under the **lib/** directory.
 
+```xml
+<hazelcast>
+  ...
+    <join>
+      <multicast enabled="false">
+        <multicast-group>235.1.1.1</multicast-group>
+        <multicast-port>2434</multicast-port>
+      </multicast>
+      <aws enabled="true">
+        <access-key>my-access-key</access-key>
+        <secret-key>my-secret-key</secret-key>
+        <region>us-west-1</region>                               <!-- optional, default is us-east-1 -->
+        <host-header>ec2.amazonaws.com</host-header>             <!-- optional, default is ec2.amazonaws.com. If set,
+                                                                      region shouldn't be set as it will override this property -->
+        <security-group-name>hazelcast-sg</security-group-name>  <!-- optional -->
+        <tag-key>type</tag-key>                                  <!-- optional -->
+        <tag-value>hz-nodes</tag-value>                          <!-- optional -->
+      </aws>
+    </join>
+  ...
+</hazelcast>
+```
+
+For more information look at [Hazelcast Config Amazon EC2 Auto Discovery](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14s02.html#EC2AutoDiscovery).
+
 ## Misc
 
 ### Load balancing
