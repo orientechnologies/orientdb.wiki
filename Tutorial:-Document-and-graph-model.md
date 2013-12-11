@@ -1,6 +1,6 @@
 [Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
 
-OrientDB supports document and graph data models that provide extended set of features that can be used to solve several different scenarios.
+OrientDB supports both document and graph data models that provide extended set of features that can be used to solve several different scenarios.
 
 ### Document model
 
