@@ -219,8 +219,8 @@ OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/) through the 
         <access-key>my-access-key</access-key>
         <secret-key>my-secret-key</secret-key>
         <region>us-west-1</region>                               <!-- optional, default is us-east-1 -->
-        <host-header>ec2.amazonaws.com</host-header>             <!-- optional, default is ec2.amazonaws.com. If set,
-                                                                      region shouldn't be set as it will override this property -->
+        <host-header>ec2.amazonaws.com</host-header>             <!-- optional, default is ec2.amazonaws.com. If set region
+                                                                      shouldn't be set as it will override this property -->
         <security-group-name>hazelcast-sg</security-group-name>  <!-- optional -->
         <tag-key>type</tag-key>                                  <!-- optional -->
         <tag-value>hz-nodes</tag-value>                          <!-- optional -->
@@ -231,6 +231,9 @@ OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/) through the 
 ```
 
 For more information look at [Hazelcast Config Amazon EC2 Auto Discovery](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14s02.html#EC2AutoDiscovery).
+
+#### Other Cloud provider
+Uses manual IP like explained in [Manual IP](Distributed-Configuration#manual-ip).
 
 ## Misc
 
