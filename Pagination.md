@@ -16,7 +16,7 @@ Where:
 Example
 # Use the RID-LIMIT
 
-This method is faster then the SKIP-LIMIT because OrientDB will begin the scan from the starting RID. OrientDB can seek the first record in about O(1) time. The cons is that is more complex to use.
+This method is faster than the SKIP-LIMIT because OrientDB will begin the scan from the starting RID. OrientDB can seek the first record in about O(1) time. The cons is that is more complex to use.
 
 The trick here is to execute the query multiple times setting the LIMIT as the page size and using the greater than > operator against @rid. The **lower-rid** is the starting point where to start to search, for example #10:300.
 
