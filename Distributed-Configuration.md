@@ -1,6 +1,6 @@
 This page is referring to OrientDB v1.6.* distributed configuration. Look also at [[Replication]] and pages.
 
-# orientdb-dserver-config.xml
+## orientdb-dserver-config.xml
 
 To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [[Server handler|DB-Server#handlers]]. The default configuration is reported below.
 
@@ -29,7 +29,7 @@ Where:
 |configuration.hazelcast|Path of [Hazelcast](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html) configuration file|<code>${ORIENTDB_HOME}/config/hazelcast.xml</code>|
 |sharding.strategy.<algorithm>|Partition sharding strategies where <code>algorithm</code> is the name of the algorithm to use. By default [round-robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) is provided. [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) means that in case of multiple partitions all the partitions are assigned in circular order. Round robin implementation is: <code>com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy</code>. You can provide your own strategy by implementing interface com.orientechnologies.orient.server.distributed.ODistributedPartitioningStrategy and registering it with your name. Multiple strategies can be configured.|
 
-# default-distributed-db-config.json
+## default-distributed-db-config.json
 
 This is the JSON file containing the default configuration for distributed databases. The first time a database run in distributed version this file is copied in the database's folder, then every time the cluster shape changes the database specific file is changed.
 
@@ -93,11 +93,11 @@ The **partitioning** configuration is:
 |**strategy**|Strategy used on selecting partition|[round-robin](#orientdb-dserver-configxml)|
 |**partitions**|Partition array containing the node names that are part of the partition (see below)|One partition shared between any node that joins the cluster: ```[ [ "<NEW_NODE>" ] ]```
 
-## Default configuration
+### Default configuration
 
 In the default configuration all the record clusters are replicated but <code>internal</code>, <code>index</code> because all the changes remain locally to each node (indexing is per node). Every node that joins the cluster shares all the rest of the clusters ("*" settings). Since "readQuorum" is 1 all the reads are executed on the first available node where the local node is preferred if own the requested record. "writeQuorum" to 2 means that all the changes are in at least 2 nodes.
 
-## Distributed 2nd Level cache
+### Distributed 2nd Level cache
 
 To enable the 2nd level cache using the distributed intra-JVM cache, set the <code>cache.level2.impl</code> parameter to <code>com.orientechnologies.orient.server.hazelcast.OHazelcastCache</code>.
 
@@ -112,7 +112,7 @@ Example in **orientdb-dserver-config.xml** file:
     </properties>
 ```
 
-# Hazelcast configuration
+## hazelcast.xml
 
 A OrientDB cluster is composed by two or more servers that are the **nodes** of the cluster. All the server nodes that want to be part of the same cluster must to define the same [Cluster Group](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html). By default "orientdb" is the group name. Look at the default **config/hazelcast.xml** configuration file reported below:
 
@@ -141,9 +141,9 @@ A OrientDB cluster is composed by two or more servers that are the **nodes** of 
 
 *NOTE: Change the name and password of the group to prevent external nodes from joining it!*
 
-## Network configuration
+### Network configuration
 
-### Automatic discovery in LAN using Multicast
+#### Automatic discovery in LAN using Multicast
 
 OrientDB by default uses TCP Multicast to discover nodes. This is contained in **config/hazelcast.xml** file under the **network** tag. This is the default configuration:
 
@@ -163,7 +163,7 @@ OrientDB by default uses TCP Multicast to discover nodes. This is contained in *
 </hazelcast>
 ```
 
-### Manual IP
+#### Manual IP
 
 When Multicast is disabled or you prefer to assign Hostnames/IP-addresses manually use the TCP/IP tag in configuration. Pay attention to disable the **multicast**:
 
@@ -193,7 +193,7 @@ When Multicast is disabled or you prefer to assign Hostnames/IP-addresses manual
 For more information look at: [Hazelcast Config TCP/IP](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14s02.html#ConfigTcpIp).
 
 ### WAN 
-To setup the Orient server cluster across a WAN, in Amazon cloud or as point-to-point refer to the [Hazelcast documentation](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch12.html).
+To setup the Orient server cluster across a WAN look at [Hazelcast Config WAN](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch12.html).
 
 ### Cloud support
 
@@ -202,9 +202,9 @@ Since multicast is disabled on most of the Cloud stacks, you have to change the 
 #### Amazon EC2
 OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/) through the Hazelcast's Amazon discovery plugin. In order to use it include also the **hazelcast-cloud.jar** library under the **lib/** directory.
 
-# Misc
+## Misc
 
-## Load balancing
+### Load balancing
 
 The simplest and most powerful way to achieve load balancing seems to use some hidden (to some) properties of DNS. The trick is to create a TXT record listing the servers.
 
