@@ -1,5 +1,6 @@
 The **Paginated Local Storage**, "plocal" from now, is a disk based storage which works with data using page model. 
 
+## File types
 PLocal storage writes the database on file system using different files. Below all the extensions:
 
 - **.cpm**, contains the mapping between real physical positions and cluster positions. If you delete record, the tombstone is placed here. Each tombstone consumes about 12 bytes
