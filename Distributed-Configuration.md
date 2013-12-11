@@ -1,5 +1,10 @@
 This page is referring to OrientDB v1.6.* distributed configuration. Look also at [[Replication]] and pages.
 
+The distributed configuration is made of 3 files under the **config/** directory:
+- [orientdb-dserver-config.xml](Distributed-Configuration#orientdb-dserver-configxml)
+- [default-distributed-db-config.json](Distributed-Configuration#default-distributed-db-configjson)
+- [hazelcast.xml](Distributed-Configuration#hazelcastxml)
+
 ## orientdb-dserver-config.xml
 
 To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [[Server handler|DB-Server#handlers]]. The default configuration is reported below.
