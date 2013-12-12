@@ -4,6 +4,7 @@ The **Paginated Local Storage**, "plocal" from now, is a disk based storage whic
 PLocal storage writes the database on file system using different files. Below all the extensions:
 
 - **.cpm**, contains the mapping between real physical positions and cluster positions. If you delete record, the tombstone is placed here. Each tombstone consumes about 12 bytes
+- **.pcl**, data file
 - **.sbt**, is index file
 - **.wal** and **.wmr**, are Journal Write Ahead (operation) Log files
 - **.cm**, is the mapping between file id and real file name (is used internally)
