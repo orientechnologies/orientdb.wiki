@@ -334,7 +334,7 @@ index.put(key1, doc1);
 
 Since OrientDB 1.6:
 ```sql
-select flatten(indexes) from metadata:indexemanager
+select flatten(indexes) from metadata:indexmanager
 ```
 
 Since OrientDB 1.0:
