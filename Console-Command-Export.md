@@ -1,10 +1,8 @@
-# Console command: export database
-
-# Export database
-
 Exports the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [[Export-Format|Export-Format]]. By default the file is compressed using the GZIP algorithm. The Export/[Import](Console-Command-Import) commands allow to migrate the database between different releases of OrientDB without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
 
 Then [[Import|Console-Command-Import]] it with the new one. The database will be imported and will be ready to be used.
+
+Look also to [Backup Database](Console-Command-Backup) and [Restore Database](Console-Command-Restore) commands.
 
 ## Syntax
 By default the export command exports the full database, but there are some flags to disable some parts.
