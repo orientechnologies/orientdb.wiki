@@ -14,7 +14,7 @@ Where:
 ## Example ##
 
 ```
-orientdb> export database /backups/mydb.zip
+orientdb> backup database /backups/mydb.zip
 
 Backuping current database to: database mydb.zip...
 
