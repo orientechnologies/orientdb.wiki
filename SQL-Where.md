@@ -80,7 +80,8 @@ And `item` can be:
 |Numbers|/|Divide|total / 12|1.0rc7|
 |Numbers|%|Mod|total % 3|1.0rc7|
 
-Starting from v1.4 OrientDB supports the eval() function to execute complex operations. Example:
+Starting from v1.4 OrientDB supports the **eval()** function to execute complex operations. Example:
+
     select eval( "amount * 120 / 100 - discount" ) as finalPrice from Order
 
 ## Field Operators
@@ -154,6 +155,7 @@ In this case first() function doesn't aggregate everything in only one record, b
 |bothE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing and incoming edges starting from the current record as Vertex|SELECT bothE() from V - SELECT bothE('Car','Moto') from Vehicle|1.4.0|
 |outV()|Get outgoing vertices starting from the current record as Edge|SELECT outV() from E|1.4.0|
 |inV()|Get incoming vertices starting from the current record as Edge|SELECT inV() from E|1.4.0|
+|eval('&lt;expression&gt;')|Evaluates the expression between quotes (or double quotes)|SELECT eval('price * 120 / 100 - discount') as finalPrice from Order|1.4.0|
 |coalesce(&lt;field&#124;value&gt;)|the first field/value not null parameter. if no field/value is not null, returns null|SELECT coalesce(amount, amount2, amount3) from Account|1.3.0|
 |ifnull(&lt;field&#124;value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field&#124;value&gt;]*)|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null|SELECT ifnull(salary, 0) from Account|1.3.0|
 |expand(&lt;field&gt;)|Expands the collection in the field &lt;field&gt; and use it as result|select expand( addresses ) from Account. This replaces the flatten() now deprecated|1.4.0|
