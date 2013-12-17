@@ -1,6 +1,6 @@
 Executes a complete backup against the currently opened database. The backup file is compressed using the ZIP algorithm. To restore the database use the (Restore Database command)[Console-Command-RestoreDatabase]. Backup is much faster than (Export Database)[Console-Command-Export].
 
-Look also to (Export Database)[Console-Command-Export] and (Import Database)[Console-Command-Import] commands.
+Look also to [Export Database](Console-Command-Export) and [Import Database](Console-Command-Import) commands.
 
 ## Syntax
 
