@@ -27,12 +27,12 @@ OrientDB comes with some jar files contained in the lib directory
 <table><tbody>
   <tr><th>JAR name</th><th>Description</th><td> When required? </td><th>Depends on 3rd party jars</th></tr>
   <tr><td>orient-commons-*.jar</td><td>Library with some utility classes that are not part of OrientDB itself but usable with any kind of project</td><td>Always</td></tr>
-  <tr><td>orientdb-core-*.jar</td><td>Core library</td><td>Always</td><td>Optional Performance Pack: orientdb-nativeos-*.jar, jna-*.jar and jna-platform-*.jar</td></tr>
+  <tr><td>orientdb-core-*.jar</td><td>Core library</td><td>Always</td><td>Optional Performance Pack:<br>orientdb-nativeos-*.jar,<br>jna-*.jar and<br>jna-platform-*.jar</td></tr>
   <tr><td>orientdb-client-*.jar</td><td>Remote client</td><td>When your application talks with a remote server</td></tr>
   <tr><td>orientdb-enterprise-*.jar</td><td>Base package with the protocol and network classes shared by client and server</td><td>When your application talks with a remote server</td></tr>
   <tr><td>orientdb-server-*.jar</td><td>Server component</td><td>It's used by the server component. Include it only if you're embedding a server</td></tr>
   <tr><td>orientdb-tools-*.jar</td><td>Contain the console and console commands</td><td>Never, unless you want to execute console command directly by your application. Used by the console application</td></tr>
-  <tr><td>orientdb-object-*.jar</td><td>Contain the Object Database interface</td><td>Include it if you're using this interface</td><td>javassist.jar, persistence-api-1.0.jar</td></tr>
+  <tr><td>orientdb-object-*.jar</td><td>Contain the Object Database interface</td><td>Include it if you're using this interface</td><td>javassist.jar,<br>persistence-api-1.0.jar</td></tr>
 </tbody></table>
 
 ## Engines
