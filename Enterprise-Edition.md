@@ -66,6 +66,4 @@ Now point your browser to the local server's IP address, port 2491, example: **h
 
 ![Login page](http://www.orientechnologies.com/enterprise/1.6.2/login.png)
 
-## Help
-
-[Getting Started](http://www.orientechnologies.com/enterprise/1.6.2/gettingstarted.html) and [online help](http://www.orientechnologies.com/enterprise/1.6.2/introduction.html). 
+For the complete guide goto [Getting Started](http://www.orientechnologies.com/enterprise/1.6.2/gettingstarted.html) and [online help](http://www.orientechnologies.com/enterprise/1.6.2/introduction.html). 
