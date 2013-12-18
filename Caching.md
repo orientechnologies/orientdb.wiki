@@ -1,8 +1,3 @@
-# Caching management
-
-
-# Introduction
-
 OrientDB has several caching mechanisms that act at different levels. Look at this picture:
 
 [[http://www.orientdb.org/images/caching.png]]
