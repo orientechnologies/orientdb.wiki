@@ -4,8 +4,8 @@ Enterprise Edition is in Beta stage, ask for a Trial by writing to: info@oriente
 
 ## Installation
 The installation can be summarize in 2 steps:
-- install the agent
-- install the Workbench tool
+- install the Agents
+- install the Workbench Web Tool
 
 ### OrientDB Server agent
 In order to enable Enterprise feature, copy the provided **agent-*.jar** file under the OrientDB Server "plugins" directory. The plugin will be hot loaded by the server after few seconds (look at the server's output). In case the plugin is not loaded restart the OrientDB Server.
