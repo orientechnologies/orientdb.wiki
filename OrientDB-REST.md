@@ -595,7 +595,8 @@ Where:
 
 HTTP GET request: `http://localhost:2480/document/demo/9:0`
 
-HTTP response returns a single document, such as:
+HTTP response can be:
+- HTTP Code 200, with the document in JSON format in the payload, such as:
 ```json
     {
       "_id": "9:0", 
@@ -612,11 +613,28 @@ HTTP response returns a single document, such as:
       "online": true
     }
 ```
+- HTTP Code 404, if the document was not found
 
 The example above can be extended to return all the edges and vertices beneath #9:0
 
 HTTP GET request: `http://localhost:2480/document/demo/9:0/*:-1`
 
+### HEAD - Document ###
+
+Check if a document exists
+
+Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
+
+Where:
+- `<record-id>` [[See Concepts: RecordID|Concepts#wiki-recordID]]
+
+#### Example ###
+
+HTTP HEAD request: `http://localhost:2480/document/demo/9:0`
+
+HTTP response can be:
+- HTTP Code 204, if the document exists
+- HTTP Code 404, if the document was not found
 
 ### POST - Document ###
 
@@ -714,6 +732,8 @@ Retrieve a document by cluster name and record position.
 Syntax: `http://<server>:[<port>]/documentbyclass/<database>/<class-name>/<record-position>[/fetchPlan]`
 
 Where:
+- `<class-name>` is the name of the document's class
+- `<record-position>` is the absolute position of the record inside the class' default cluster
 - `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [[Fetching Strategies|Fetching-Strategies]] for more information.
 
 
@@ -738,6 +758,25 @@ HTTP response:
       "online": true
     }
 ```
+
+
+### HEAD - Document by Class ###
+
+Check if a document exists
+
+Syntax: `http://<server>:[<port>]/documentbyclass/<database>/<class-name>/<record-position>`
+
+Where:
+- `<class-name>` is the name of the document's class
+- `<record-position>` is the absolute position of the record inside the class' default cluster
+
+#### Example ###
+
+HTTP HEAD request: `http://localhost:2480/documentbyclass/demo/Profile/0`
+
+HTTP response can be:
+- HTTP Code 204, if the document exists
+- HTTP Code 404, if the document was not found
 
 ## Allocation ##
 
