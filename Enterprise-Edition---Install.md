@@ -31,6 +31,9 @@ _NOTE: OrientDB Enterprise Plugin and OrientDB Server must be of the same versio
 ## Install Workbench Web Application
 
 Download the right OrientDB Workbench Web Application, using the same Agent version:
-- Workbench Web Application v.1.6.2 
+- Workbench Web Application v.1.6.2
  - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown/-/-/-/-/-/orientdb-community-1.6.2.zip/-/-)
  - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown/-/-/-/-/-/orientdb-community-1.6.2.tar.gz-/-)
+- Workbench Web Application v.1.6.1
+ - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown/-/-/-/-/-/orientdb-community-1.6.1.zip/-/-)
+ - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown/-/-/-/-/-/orientdb-community-1.6.1.tar.gz-/-)
