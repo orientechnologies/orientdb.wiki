@@ -1,5 +1,3 @@
-# Java APIs
-
 OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter.
 
 First of all need to choose the database type to use by checking what you need:
