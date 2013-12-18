@@ -1,25 +1,13 @@
 OrientDB RESTful HTTP protocol allows to talk with a [[OrientDB Server instance|DB-Server]] using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) and [JSON](http://en.wikipedia.org/wiki/JSON). OrientDB supports also a highly optimized [[Binary protocol|Network-Binary-Protocol]] for superior performances.
 
-## Table Of Contents
+## Available Commands
 
-[allocation](OrientDB-REST#allocation)
-[batch](OrientDB-REST#batch)
-[class](OrientDB-REST#class)
-[cluster](OrientDB-REST#cluster)
-[command](OrientDB-REST#command)
-[connect](OrientDB-REST#connect)
-[database](OrientDB-REST#database)
-[disconnect](OrientDB-REST#disconnect)
-[document](OrientDB-REST#document)
-[documentbyclass](OrientDB-REST#document By Class)
-[export](OrientDB-REST#export)
-[function](OrientDB-REST#function)
-[index](OrientDB-REST#index)
-[listDatabases](OrientDB-REST#list_databases)
-[property](OrientDB-REST#property)
-[query](OrientDB-REST#query)
-[server](OrientDB-REST#server)
-
+| [allocation](OrientDB-REST#allocation)<br>DB's defragmentation| [batch](OrientDB-REST#batch)<br>Batch of commands | [class](OrientDB-REST#class)<br>Operations against schema classes | **[cluster](OrientDB-REST#cluster)**<br>Operations against clusters |
+|:--------:|:---------:|:-----:|:-----:|
+| **[command](OrientDB-REST#command)**<br>Executes commands | **[connect](OrientDB-REST#connect)**<br>Create the session | **[database](OrientDB-REST#database)**<br>Information about database | **[disconnect](OrientDB-REST#disconnect)**<br>Disconnect session |
+| **[document](OrientDB-REST#document)**<br> | **[documentbyclass](OrientDB-REST#document-by-class)**<br> | **[export](OrientDB-REST#export)**<br> | **[function](OrientDB-REST#function)**<br>Executes a server-side function
+| **[index](OrientDB-REST#index)**<br>Operations against indexes | **[listDatabases](OrientDB-REST#list-databases)**<br>Available databases | **[property](OrientDB-REST#property)**<br>Operations against schema properties | **[query](OrientDB-REST#query)**<br>Query | 
+|**[server](OrientDB-REST#server)**<br>Information about the server
 
 ## HTTP Methods ##
 
