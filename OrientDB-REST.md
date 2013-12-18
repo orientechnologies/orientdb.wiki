@@ -88,7 +88,7 @@ Connect to a remote server using basic authentication.
 
 Syntax: `http://<server>:[<port>]/connect/<database>`
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/connect/demo`
 HTTP response: 200 if ok, otherwise 401.
@@ -143,7 +143,7 @@ HTTP response:
 ```
 For more information about properties look at the [[supported types|Types]], or see the [[SQL Create property|SQL-Create-Property]] page for text values to be used when getting or posting class commands 
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/class/demo/Address`
 HTTP response:
@@ -227,7 +227,7 @@ Syntax: `http://<server>:[<port>]/property/<database>/<class-name>/`
     }
 ```
 
-### Example ##
+#### Example ##
 
 *Single property*:
 
@@ -286,7 +286,7 @@ Syntax: `http://<server>:[<port>]/cluster/<database>/<cluster-name>/`
 
 Where `<limit>` is optional and tells the maximum of records to load. Default is 20.
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/cluster/demo/Address`
 
@@ -329,7 +329,7 @@ Where the command-text is included in the URL, it must be encoded as per normal 
 Read the [[SQL section|SQL]] or the [[Gremlin introduction|Gremlin]] for the type of commands.
 
 
-### Example ###
+#### Example ###
 
 HTTP POST request: `http://localhost:2480/command/demo/sql`
 content: `update Profile set online = false`
@@ -365,7 +365,7 @@ Where:
  - 'language', between the language installed in the JVM. Javascript is the default one.
  - 'script' as the text of the script to execute
 
-### Example ###
+#### Example ###
 ```json
 { "transaction" : true, 
   "operations" : [ 
@@ -415,7 +415,7 @@ Where
 
 Creation of functions, when not using the Java API, can be done through the Studio in either Orient DB SQL or Java – see the [[OrientDB Functions page|Functions]].
 
-### Example ###
+#### Example ###
 
 HTTP POST request: `http://localhost:2480/function/demo/sum/3/5`
 
@@ -430,7 +430,7 @@ Retrieve all the information about a database.
 
 Syntax: `http://<server>:[<port>]/database/<database>`
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/database/demo`
 
@@ -460,7 +460,7 @@ Syntax for the url `http://<server>:
 - 'memory' for in memory only database.
 - *type*, is optional, and can be document or graph. By default is a document.
 
-### Example ###
+#### Example ###
 
 HTTP POST request: `http://localhost:2480/database/demo2/local`
 HTTP response:
@@ -488,7 +488,7 @@ Syntax: `http://<server>:[<port>]/database/<databaseName>`
 Where:
 - **databaseName** is the name of database
 
-### Example ###
+#### Example ###
 
 HTTP DELETE request: `http://localhost:2480/database/demo2`
 HTTP response code 204
@@ -518,7 +518,7 @@ For more details see [[Server Resources|Security#wiki-serverResources]]
 Example of configuration of "guest" server user:
 a15b5e6bb7d06bd5d6c35db97e51400b
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/listDatabases`
 HTTP response:
@@ -538,7 +538,7 @@ Imports a database from an uploaded JSON text file.
 Syntax: `http://<server>:[<port>]/import/<database>`
 
 **Important**: Connect required: the connection with the selected database must be already established
-### Example ###
+#### Example ###
 
 HTTP POST request: `http://localhost:2480/import/`
 HTTP response: returns a JSON object containing the result text
@@ -562,7 +562,7 @@ _Fail::
 
 Syntax: `http://<server>:[<port>]/disconnect`
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/disconnect`
 HTTP response: empty.
@@ -579,7 +579,7 @@ Where:
 - `<record-id>` [[See Concepts: RecordID|Concepts#wiki-recordID]]
 - `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [[Fetching Strategies|Fetching-Strategies]] for more information.
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/document/demo/9:0`
 
@@ -612,7 +612,7 @@ Create a new document. Returns the document with the new @rid assigned. Before 1
 
 Syntax: `http://<server>:[<port>]/document/<database>`
 
-### Example ###
+##### Example
 
 HTTP POST request: `http://localhost:2480/document/demo`
 ```json
@@ -653,7 +653,7 @@ Update a document. Remember to always pass the version to update. This prevent t
 
 Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
 
-### Example
+#### Example
 
 HTTP PUT request: `http://localhost:2480/document/demo/9:0`
 ```json
@@ -687,7 +687,7 @@ Delete a document.
 
 Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/document/demo/9:0`
 
@@ -705,7 +705,7 @@ Where:
 - `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [[Fetching Strategies|Fetching-Strategies]] for more information.
 
 
-### Example ###
+##### Example
 
 HTTP GET request: `http://localhost:2480/documentbyclass/demo/Profile/0`
 
@@ -735,7 +735,7 @@ Retrieve information about the storage space of a disk-based database.
 
 Syntax: `http://<server>:[<port>]/allocation/<database>`
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/allocation/demo`
 
@@ -764,7 +764,7 @@ Retrieve a record looking into the index.
 
 Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/dictionary/test`
 HTTP response:
@@ -781,7 +781,7 @@ Create or modify an index entry.
 
 Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 
-### Example ###
+#### Example ###
 
 HTTP PUT request: `http://localhost:2480/dictionary/test`
 content: 
@@ -798,7 +798,7 @@ Remove an index entry.
 
 Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 
-### Example ###
+#### Example ###
 
 HTTP DELETE request: `http://localhost:2480/dictionary/test`
 HTTP response: No response.
@@ -823,7 +823,7 @@ Other key points:
 - The command-text included in the URL must be encoded as per a normal URL
 - See the [[SQL section|SQL]], or the [[Gremlin introduction|gremlin]] for the type of queries that can be sent
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/query/demo/sql/select from Profile`
 
@@ -860,7 +860,7 @@ Retrieve information about the connected OrientDB Server. Requires additional au
 
 Syntax: `http://<server>:[<port>]/server`
 
-### Example ###
+#### Example ###
 
 HTTP GET request: `http://localhost:2480/server`
 HTTP response:
