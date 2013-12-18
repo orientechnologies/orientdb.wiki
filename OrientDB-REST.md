@@ -1,5 +1,26 @@
 OrientDB RESTful HTTP protocol allows to talk with a [[OrientDB Server instance|DB-Server]] using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) and [JSON](http://en.wikipedia.org/wiki/JSON). OrientDB supports also a highly optimized [[Binary protocol|Network-Binary-Protocol]] for superior performances.
 
+## Table Of Contents
+
+[allocation](OrientDB-REST#allocation)
+[batch](OrientDB-REST#batch)
+[class](OrientDB-REST#class)
+[cluster](OrientDB-REST#cluster)
+[command](OrientDB-REST#command)
+[connect](OrientDB-REST#connect)
+[database](OrientDB-REST#database)
+[disconnect](OrientDB-REST#disconnect)
+[document](OrientDB-REST#document)
+[documentbyclass](OrientDB-REST#document By Class)
+[export](OrientDB-REST#export)
+[function](OrientDB-REST#function)
+[index](OrientDB-REST#index)
+[listDatabases](OrientDB-REST#list_databases)
+[property](OrientDB-REST#property)
+[query](OrientDB-REST#query)
+[server](OrientDB-REST#server)
+
+
 ## HTTP Methods ##
 
 This protocol uses the four methods of the HTTP protocol:
@@ -492,6 +513,7 @@ Where:
 
 HTTP DELETE request: `http://localhost:2480/database/demo2`
 HTTP response code 204
+
 ## Export ##
 
 ### GET - Export ###
@@ -503,31 +525,6 @@ Syntax: http://<server>:[<port>]/export/<database>
 HTTP GET request: `http://localhost:2480/export/demo2`
 HTTP response: demo2.gzip file
 
-## List Databases
-
-### GET - List Databases
-
-Retrieves the available databases.
- 
-Syntax: `http://<server>:<port>/listDatabases`
-
-To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
-
-For more details see [[Server Resources|Security#wiki-serverResources]]
-
-Example of configuration of "guest" server user:
-a15b5e6bb7d06bd5d6c35db97e51400b
-
-#### Example ###
-
-HTTP GET request: `http://localhost:2480/listDatabases`
-HTTP response:
-```json
-    {
-      "@type": "d", "@version": 0, 
-        "databases": ["demo", "temp"]
-          }
-```
 
 ## Import ##
 
@@ -556,7 +553,34 @@ _Fail::
     }
 ```
 <a name="disconnect"/>
-##Disconnect##
+
+## List Databases
+
+### GET - List Databases
+
+Retrieves the available databases.
+ 
+Syntax: `http://<server>:<port>/listDatabases`
+
+To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
+
+For more details see [[Server Resources|Security#wiki-serverResources]]
+
+Example of configuration of "guest" server user:
+a15b5e6bb7d06bd5d6c35db97e51400b
+
+#### Example ###
+
+HTTP GET request: `http://localhost:2480/listDatabases`
+HTTP response:
+```json
+    {
+      "@type": "d", "@version": 0, 
+        "databases": ["demo", "temp"]
+          }
+```
+
+## Disconnect
 
 ### GET - Disconnect ###
 
@@ -612,7 +636,7 @@ Create a new document. Returns the document with the new @rid assigned. Before 1
 
 Syntax: `http://<server>:[<port>]/document/<database>`
 
-##### Example
+#### Example
 
 HTTP POST request: `http://localhost:2480/document/demo`
 ```json
@@ -705,7 +729,7 @@ Where:
 - `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [[Fetching Strategies|Fetching-Strategies]] for more information.
 
 
-##### Example
+#### Example
 
 HTTP GET request: `http://localhost:2480/documentbyclass/demo/Profile/0`
 
@@ -803,7 +827,6 @@ Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 HTTP DELETE request: `http://localhost:2480/dictionary/test`
 HTTP response: No response.
 
-<a name="query"/>
 ## Query ##
 
 ### GET - Query ###
