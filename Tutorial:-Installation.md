@@ -23,7 +23,7 @@ The easiest and fastest way to start using OrientDB is to download binaries from
 ### Compile your own the Community Edition
 Alternatively you can clone the Community Edition project from [GitHub](https://github.com/orientechnologies/orientdb) and compile it if you want to use the most latest functionality. For this task you have to install the [Apache Ant tool](http://ant.apache.org/bindownload.cgi) and follow these steps:
 
-    > git clone git://github.com/orientechnologies/orientdb.git
+    > git clone git@github.com:orientechnologies/orientdb.git
     > cd orientdb
     > ant clean install
 
