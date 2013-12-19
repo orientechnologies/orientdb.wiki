@@ -17,14 +17,14 @@ The main concepts of Traversal are:
 #### DEPTH_FIRST strategy
 This is the default strategy used by OrientDB traversal. It explores as far as possible along each branch before backtracking. It's implemented using recursion. Below the ordered steps executed while traversing the graph using *BREADTH_FIRST* strategy:
 
-http://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Depth-first-tree.svg/600px-Depth-first-tree.svg.png
+![Depth-first-tree](http://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Depth-first-tree.svg/600px-Depth-first-tree.svg.png)
 
 #### BREADTH_FIRST strategy
 It inspects all the neighboring nodes, then for each of those neighbor nodes in turn, it inspects their neighbor nodes which were unvisited, and so on. Compare **BREADTH_FIRST** with the equivalent, but more memory-efficient Iterative deepening **DEPTH_FIRST** search and contrast with **DEPTH_FIRST** search.
 
 Below the ordered steps executed while traversing the graph using *Depth-First* strategy:
 
-http://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Breadth-first-tree.svg/600px-Breadth-first-tree.svg.png
+![Breadth-first-tree](http://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Breadth-first-tree.svg/600px-Breadth-first-tree.svg.png)
 
 ### Context variables
 
