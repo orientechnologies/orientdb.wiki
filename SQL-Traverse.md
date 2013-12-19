@@ -2,7 +2,7 @@ Traverse is a special command that retrieves the connected records crossing the 
 
 To know more look at [[Java-Traverse|Java-Traverse]] page.
 
-# Syntax
+## Syntax
 
 ```sql
 TRAVERSE <[class.]field>|*|any()|all()
@@ -18,15 +18,15 @@ TRAVERSE <[class.]field>|*|any()|all()
 - **[[LET|SQL-Query#let_block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **[[while|SQL-Where]]** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using <code>$depth &lt; &lt;x&gt;</code> where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
 - **max-records** sets the maximum result the command can return
-- **strategy**, to specify the [strategy](Java-Traverse#traversing-strategies) used. For more information about Traversing strategies look at [Strategies](Java-Traverse#traversing-strategies)
+- **[strategy](Java-Traverse#traversing-strategies)**, to specify how to traverse the graph
 
-## Fields
+### Fields
 
 Are the list of fields you want to traverse. If <code>*</code>, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [[Polymorphism|Inheritance]] is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
 
 Field names are case-sensitive, classes not.
 
-## Target
+### Target
 
 Target can be:
 - **Class** is the class name to browse all the record to be traversed. You can avoid to specify **class:** as prefix
@@ -34,7 +34,7 @@ Target can be:
 - A set of [[RID|Concepts#recordid]]s inside square brackets to specify one or a small set of records. This is useful to navigate graphs starting from some root nodes
 - A root record specifying its [[RID|Concepts#recordid]]
 
-## Context
+### Context
 
 Traverse command uses the following variables in the context:
 - **$parent**, to access to the parent's context if any. This is useful when the Traverse is called in a sub-query
@@ -49,23 +49,24 @@ Traverse command uses the following variables in the context:
  - **OTraverseMultiValueProcess**, use on fields that are multivalue: arrays, collections and maps
 - **$history**, as the set of all the records traversed as a <code>Set&lt;ORID&gt;</code>.
 
-# Examples
+## Examples
 
-## Traverse all the fields of a root record
+### Traverse all the fields of a root record
 
 Assuming #10:1234 is the [[RID|Concepts#rid]] of the record to start traversing:
 ```sql
     traverse * from #10:1234
 ```
 
-## Social Network domain
+### Social Network domain
 
 In a social-network-like domain a profile is linked to all the friends. Below some commands.
-### Specify fields and depth level
 
-Assuming #10:1234 is the [[RID|Concepts#rid]] of the record to start traversing get all the friends up to the third level of depth:
+#### Specify fields and depth level
+
+Assuming #10:1234 is the [[RID|Concepts#rid]] of the record to start traversing get all the friends up to the third level of depth using the [BREADTH_FIRST](Java-Traverse#traversing-strategies) strategy:
 ```sql
-    traverse friends from #10:1234 while $depth <= 3
+    traverse friends from #10:1234 while $depth <= 3 strategy BREADTH_FIRST
 ```
 
 In case you want to filter per minimum depth create a predicate in the select. Example like before but excluding the first target vertex (#10:1234):
@@ -75,7 +76,7 @@ In case you want to filter per minimum depth create a predicate in the select. E
 
 *NOTE: You can also define the maximum depth in the SELECT clause but it's much more efficient to set it at the inner TRAVESE statement because the returning record sets are already filtered by depth*
 
-### Mix with select to have more power
+#### Mix with select to have more power
 
 Traverse command can be combined with [[SQL SELECT|SQL-Query]] statement to filter the result set. Below the same example above but filtering by Rome as city:
 ```sql
@@ -91,14 +92,14 @@ Another example to extract all the movies of actors that have worked, at least o
     ) where @class = 'Movie'
 ```
 
-## Display the current path
+### Display the current path
 
 To return or use the current path in traversal refer to the **$path** variable:
 ```sql
     select $path from ( traverse out from V while $depth <= 10 )
 ```
 
-# Using TRAVERSE with Graph model and API
+## Using TRAVERSE with Graph model and API
 
 Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [[Graph-Database|Graph-Database]] model.
 
@@ -121,7 +122,7 @@ So in a mailing-like domain to find all the messages sent in 1/1/2012 from the u
     ) where @class = 'Message'
 ```
 
-# Operator TRAVERSE
+## Operator TRAVERSE
 
 Before the introducing of TRAVERSE command OrientDB has the TRAVERSE operator but worked in the opposite way and it was applied in the WHERE condition.
 
@@ -145,7 +146,7 @@ Where:
 - **fields**, optionally tells the field list to traverse. Default is any()
 - **conditions** are the conditions to check for any traversed vertex. To know more about the query syntax see [SQL syntax](http://code.google.com/p/orient/wiki/SQLWhere)
 
-## Examples
+### Examples
 
 Example of a query that returns all the vertices that have at least one friend (connected with out), up to the 3rd degree, that lives in Rome:
 
@@ -164,23 +165,21 @@ This can be rewritten using the most power TRAVERSE command:
     )
     where $temp.size() > 0
 ```
-# Examples Of Graph Query.
+### Examples Of Graph Query.
 
 Vertex    edge         Vertex
 User----->Friends----->User
           Label='f'
 
-## Query to Find the first level friends of User Whose record Id is #10:11
+#### Query to Find the first level friends of User Whose record Id is #10:11
 ```sql
     select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E.in from #10:11 while $depth <=1) where @class='Friends'
 ```
 
-## 2nd level friends of a user, to find that we have to just change the depth to 3
+#### 2nd level friends of a user, to find that we have to just change the depth to 3
 
 ```sql
     select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E.in from #10:11 while $depth <=3) where @class='Friends'
 ```
-
-# Conclusion
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
