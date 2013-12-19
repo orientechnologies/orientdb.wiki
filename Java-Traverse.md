@@ -10,19 +10,17 @@ The main concepts of Traversal are:
 - **limit**, the maximum number of records to retrieve
 - **predicate**, as the predicate to execute against each document traversed. If the predicate returns true, then the document is returned, otherwise is skipped
 - **strategy**, as the way the traverse go in deep:
- - *[DEPTH_FIRST](http://en.wikipedia.org/wiki/Depth-first_search)*, the default, 
- - *[BREADTH_FIRST](http://en.wikipedia.org/wiki/Breadth-first_search)*, 
+ - *[DEPTH_FIRST](https://github.com/orientechnologies/orientdb/wiki/Java-Traverse#depth_first-strategy)*, the default, 
+ - *[BREADTH_FIRST](https://github.com/orientechnologies/orientdb/wiki/Java-Traverse#breadth_first-strategy)*, 
 
 ### Traversing strategies
 #### DEPTH_FIRST strategy
-This is the default strategy used by OrientDB traversal. It explores as far as possible along each branch before backtracking. It's implemented using recursion. Below the ordered steps executed while traversing the graph using *BREADTH_FIRST* strategy:
+This is the default strategy used by OrientDB traversal. It explores as far as possible along each branch before backtracking. It's implemented using recursion. To know more look at [Depth-First algorithm](http://en.wikipedia.org/wiki/Depth-first_search). Below the ordered steps executed while traversing the graph using *BREADTH_FIRST* strategy:
 
 ![Depth-first-tree](http://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Depth-first-tree.svg/600px-Depth-first-tree.svg.png)
 
 #### BREADTH_FIRST strategy
-It inspects all the neighboring nodes, then for each of those neighbor nodes in turn, it inspects their neighbor nodes which were unvisited, and so on. Compare **BREADTH_FIRST** with the equivalent, but more memory-efficient Iterative deepening **DEPTH_FIRST** search and contrast with **DEPTH_FIRST** search.
-
-Below the ordered steps executed while traversing the graph using *Depth-First* strategy:
+It inspects all the neighboring nodes, then for each of those neighbor nodes in turn, it inspects their neighbor nodes which were unvisited, and so on. Compare **BREADTH_FIRST** with the equivalent, but more memory-efficient Iterative deepening **DEPTH_FIRST** search and contrast with **DEPTH_FIRST** search. To know more look at [Breadth-First algorithm](http://en.wikipedia.org/wiki/Breadth-first_search). Below the ordered steps executed while traversing the graph using *Depth-First* strategy:
 
 ![Breadth-first-tree](http://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Breadth-first-tree.svg/600px-Breadth-first-tree.svg.png)
 
