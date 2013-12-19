@@ -1,7 +1,8 @@
 plocal storage consists of several components each of those components use disk data through disk cache.
 
 Bellow is list of plocal storage components and short description of each of them:
-1. Cluster. It uses files with extensions .cpm (map between record's cluster position and real physical position) and .pcl (contains cluster data).
+
+1.  Cluster. It uses files with extensions .cpm (map between record's cluster position and real physical position) and .pcl (contains cluster data).
 2. Write ahead (operation) log - it uses files with extensions .wal (content of log) and .wmr (information of times when synchronization between storage cache and disk system was performed).
 3. SBTree index - It uses files with extensions .sbt.
 4. Hash index - It uses files with extensions .hit .him and .hib.
