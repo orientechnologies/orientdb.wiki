@@ -7,6 +7,8 @@
  - February 24 - 28, 2014
  - Montreal, Canada
  - OrientDB is a NoSQL graph database which also includes a document layer (like MongoDB): it gained a lot of attention, enough to push big companies like Sky and UltraDNS to use it in production: it's written in Java and it's amazingly fast, since it can store up to 150,000 records per second on common hardware; moreover, thanks to being a graphdb, it can manage relationship so fast that, compared to traditional DBs, can be 1000% faster than them.
+  - Language: English
+  - Speaker: [Alessandro Nadalin](http://odino.org/) (Namshi/Rocket Internet)
 
 ## Past events
 
@@ -14,8 +16,8 @@
  - April 19th, 2013
   - Turin, Italy
   - 7 hours full-immersion course with theory and practice and live examples. This is the foundation course for the developer that aim to design and build applications with OrientDB. The course covers the OrientDB philosophy and concepts, schema design, schema-less mode, CRUD operations, SQL and native queries, best practices, working at Document level and OO level
-  - Italian
-  - Luca Garulli
+  - Language: Italian
+  - Speaker: Luca Garulli
 
 <a href="http://www.cloudconf.it/#block2">Cloud Conference</a>
  - April 18th, 2013
