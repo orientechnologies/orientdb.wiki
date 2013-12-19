@@ -1,7 +1,3 @@
-# Events about OrientDB
-
-## Next events
-
 <a href="http://confoo.ca/en/2014/session/orientdb-the-fastest-document-based-graphdb">
 <img src="http://confoo.ca/images/design/logo.gif"></a>
  - February 24 - 28, 2014
