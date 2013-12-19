@@ -9,6 +9,24 @@ The main concepts of Traversal are:
 - **fields**, the fields to traverse. Use <code>*</code>, <code>any()</code> or <code>all()</code> to traverse all the fields of a document
 - **limit**, the maximum number of records to retrieve
 - **predicate**, as the predicate to execute against each document traversed. If the predicate returns true, then the document is returned, otherwise is skipped
+- **strategy**, as the way the traverse go in deep:
+ - *[DEPTH_FIRST](http://en.wikipedia.org/wiki/Depth-first_search)*, the default, 
+ - *[BREADTH_FIRST](http://en.wikipedia.org/wiki/Breadth-first_search)*, 
+
+### Traversing strategies
+#### DEPTH_FIRST strategy
+This is the default strategy used by OrientDB traversal. It explores as far as possible along each branch before backtracking. It's implemented using recursion. Below the ordered steps executed while traversing the graph using *BREADTH_FIRST* strategy:
+
+http://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Depth-first-tree.svg/600px-Depth-first-tree.svg.png
+
+#### BREADTH_FIRST strategy
+It inspects all the neighboring nodes, then for each of those neighbor nodes in turn, it inspects their neighbor nodes which were unvisited, and so on. Compare **BREADTH_FIRST** with the equivalent, but more memory-efficient Iterative deepening **DEPTH_FIRST** search and contrast with **DEPTH_FIRST** search.
+
+Below the ordered steps executed while traversing the graph using *Depth-First* strategy:
+
+http://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Breadth-first-tree.svg/600px-Breadth-first-tree.svg.png
+
+### Context variables
 
 During traversing some context variables are managed and can be used by the traverse condition:
 - **$depth**, as an integer that contain the depth level of nesting in traversal. First level is 0
@@ -18,7 +36,7 @@ During traversing some context variables are managed and can be used by the trav
 
 Below how to traverse using different approaches.
 
-# SQL Traverse
+## SQL Traverse
 
 The simpler available way to execute a traversal is using the [[SQL Traverse command|SQL-Traverse]]. Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
 ```java
@@ -29,9 +47,8 @@ The simpler available way to execute a traversal is using the [[SQL Traverse com
 
 Look at the [[command syntax|SQL-Traverse]] for more information.
 
-# Native Fluent API
+## Native Fluent API
 
-*(Available since 1.0)*
 Native API supports fluent execution guaranteeing compact and readable syntax. The main class is **<code>OTraverse</code>**:
 - **<code>target(&lt;iter:Iterable&lt;OIdentifiable&gt;&gt;)</code>**, to specify the target as any iterable object like collections or arrays of OIdentifiable objects.
 - **<code>target(&lt;iter:Iterator&lt;OIdentifiable&gt;&gt;)</code>**, to specify the target as any iterator object. To specify a class use <code>database.browseClass(&lt;class-name&gt;).iterator()</code>
@@ -47,13 +64,13 @@ In the traverse command context iContext you can read/put any variable. Traverse
 - **depth**, as the current depth of nesting
 - **path**, as the string representation of the current path. You can also display it. Example: <code>select $path from (traverse * from V)</code>
 - **stack**, as the List of operation in the stack. Use it to access to the history of the traversal. It's a <code>List&lt;OTraverseAbstractProcess&lt;?&gt;&gt;</code> where process implementations are:
-- **<code>OTraverseRecordSetProcess</code>**, usually the first one it's the base target of traverse
-- **<code>OTraverseRecordProcess</code>**, represent a traversed record
-- **<code>OTraverseFieldProcess</code>**, represent a traversal through a record's field
-- **<code>OTraverseMultiValueProcess</code>**, use on fields that are multivalue: arrays, collections and maps
+ - **<code>OTraverseRecordSetProcess</code>**, usually the first one it's the base target of traverse
+ - **<code>OTraverseRecordProcess</code>**, represent a traversed record
+ - **<code>OTraverseFieldProcess</code>**, represent a traversal through a record's field
+ - **<code>OTraverseMultiValueProcess</code>**, use on fields that are multivalue: arrays, collections and maps
 - **history**, as the set of records traversed as a <code>Set&lt;ORID&gt;</code>.
 
-## Example using an anonymous OCommandPredicate as predicate
+### Example using an anonymous OCommandPredicate as predicate
 
 ```java
     for (OIdentifiable id : new OTraverse()
@@ -70,7 +87,7 @@ In the traverse command context iContext you can read/put any variable. Traverse
     }
 ```
 
-## Example using the OSQLPredicate as predicate
+### Example using the OSQLPredicate as predicate
 
 ```java
     for (OIdentifiable id : new OTraverse()
@@ -82,7 +99,7 @@ In the traverse command context iContext you can read/put any variable. Traverse
     }
 ```
 
-# = Other example
+### Other examples
 
 OTraverse gets any Iterable, Iterator and Single/Multi OIdentifiable. There's also the limit() clause. To specify multiple fields use fields(). Full example:
 ```java
