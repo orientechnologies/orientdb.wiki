@@ -1,5 +1,3 @@
-# Traverse command
-
 Traverse is a special command that retrieves the connected records crossing the relationships. This command works not only with graph API but at document level. This means you can traverse relationships between invoice and customers without the need to model the domain using the Graph API.
 
 To know more look at [[Java-Traverse|Java-Traverse]] page.
@@ -7,7 +5,7 @@ To know more look at [[Java-Traverse|Java-Traverse]] page.
 # Syntax
 
 ```sql
-    TRAVERSE [FROM <target> [LET <Assignment>*](<[class.]field>|*|any()|all()]) [<condition>*](WHILE)  [<max-records>](LIMIT)
+    TRAVERSE [FROM <target> [LET <Assignment>*](<[class.]field>|*|any()|all()]) [<condition>*](WHILE)  [<max-records>](LIMIT) [STRATEGY <strategy>]
 ```
 
 - **[fields](#Fields)** are the list of fields you want to traverse.
@@ -15,6 +13,7 @@ To know more look at [[Java-Traverse|Java-Traverse]] page.
 - **[[LET|SQL-Query#let_block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **[[while|SQL-Where]]** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using <code>$depth &lt; &lt;x&gt;</code> where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
 - **max-records** sets the maximum result the command can return
+- **strategy**, to specify the strategy used. For more information about Traversing strategies look at [Strategies](Java-Traverse#traversing-strategies)
 
 ## Fields
 
