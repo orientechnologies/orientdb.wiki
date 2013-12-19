@@ -44,12 +44,6 @@ Contributors are all the people that contribute in any way to the OrientDB devel
 
 Contributors (in alphabetic order):
 
-## Alfonso Focareta
-<img src="http://www.orientdb.org/team/AlfonsoFocareta.jpg" width="150" align="right" style="padding: 0 0 10px 10px;" />
-**Description** Alfonso is working to the Enterprise features of OrientDB like the Full Text search. Alfonso contributed also in testing OrientDB in BigData environments<br/>
-**Company** [Pronetics](http://www.pronetics.com)<br/>
-**Since** 2012
-
 ## Anton Terekhov
 <img src="http://www.orientdb.org/team/AntonTerekhov.jpg" width="150" align="right" style="padding: 0 0 10px 10px;" />
 **Description** Web developer since 2001, PHP developer since 2002. Developer and maintainer of OrientDB-PHP driver for binary protocol (https://github.com/AntonTerekhov/OrientDB-PHP), bug hunter, binary protocol tester :-) .  Speaker on two Russian IT-conferences. Founder, CEO and Lead Developer of own company. Now specialized at high load, distributed web systems.<br/>
