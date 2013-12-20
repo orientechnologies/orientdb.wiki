@@ -30,8 +30,9 @@ Eventually when a1out contains requested pages we need room for am queue pages, 
 
 More formal algorithm is bellow.
 
-On accessing a page X :
-begin
+<pre> 
+On accessing a page X
+begin:
  if X is in Am then
    move X to the head of Am
 else if (X is in A1out) then
@@ -60,7 +61,8 @@ begin
   // accessed for a while
  end if
 end
-
+</pre>
+ 
 ## Write cache.
 
 The main target of write cache is to eliminate disk I/O overhead.
@@ -70,8 +72,9 @@ It is done using following approaches.
 3. Groups are continuously flushed by background thread, so till it is enough memory all data operations do not suffer from I/O overhead, all operations are performed in memory.
 
 Bellow is pseudo code for write cache algorithms.
-Add changed page in cache:
 
+Add changed page in cache:
+<pre>
 begin
  try to find page in page group.
  if such page exist 
@@ -83,8 +86,10 @@ begin
   set group's "recency bit" to true 
  end if
 end
+</pre>
 
 On periodical background flush
+<pre>
 begin
  calculate amount of groups to flush
  start from group next to flushed in previous flush iteration
@@ -101,7 +106,7 @@ begin
 
   if we need to flush more than one group and not all of them are flushed repeat "flush loop" with "force sync" flag set to true. 
 end
-
+</pre>
 Amount of groups to flush is calculated in following way:
 
 1. if amount of RAM consumed by pages is less than 80% 1 group is flushed.
