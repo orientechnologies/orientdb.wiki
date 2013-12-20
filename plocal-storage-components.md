@@ -1,4 +1,4 @@
-plocal storage consists of several components each of those components use disk data through disk cache.
+plocal storage consists of several components each of those components use disk data through **[disk cache](plocal-storage-disk-cache)** .
 
 Bellow is list of plocal storage components and short description of each of them:
 
