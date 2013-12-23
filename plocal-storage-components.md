@@ -1,69 +1,66 @@
 plocal storage consists of several components each of those components use disk data through **[disk cache](plocal-storage-disk-cache)** .
 
-Bellow is list of plocal storage components and short description of each of them:
+Below is list of plocal storage components and short description of each of them:
 
-1.  Cluster. It uses files with extensions .cpm (map between record's cluster position and real physical position) and .pcl (contains cluster data).
-2. Write ahead (operation) log - it uses files with extensions .wal (content of log) and .wmr (information of times when synchronization between storage cache and disk system was performed).
-3. SBTree index - It uses files with extensions .sbt.
-4. Hash index - It uses files with extensions .hit .him and .hib.
-5. Container for values of single entry of not unique index (Index RID Set) - It uses files with extension .irs.
-6. Map between file names and file ids (used internally) - it is single file which is called name_id_map.cm .
+1. **Clusters** are managed by 2 kinds of files:
+ - **.pcl** files contain the cluster data
+ - **.cpm** files contain the mapping between record's cluster position and real physical position
+2. **Write Ahead (operation) Log (WAL)** are managed by 2 kinds of files:
+ - **.wal** to store the log content 
+ - **.wmr** contains timing about synchronization operations between storage cache and disk system
+3. **SBTree Index**, it uses files with extensions **.sbt**.
+4. **Hash Index**, it uses files with extensions **.hit**, **.him** and **.hib**.
+5. **Index Containers** to store values of single entries of not unique index (Index RID Set). It uses files with extension **.irs**.
+6. **File mapping**, maps between file names and file ids (used internally). It's a single file with name: **name_id_map.cm**.
 
 ## Cluster
 
-Cluster is logical piece of disk space where storage stores records data.
-Each cluster is split by pages. Page is single atomic unit, which is used by cluster.
-Each page contains system information and records data. System information includes "magic number" and  crc32 check sum of page content.
-This information is used to check storage integrity after DB crash. To start integrity check run command "check database" from console.
-Each cluster has 2 sub components those are: data file and map between physical position of record in data file and cluster position.
-Map between data file and physical position is a list, each entry of this list is fixed size element which is pointer to the physical position of record in data file.
-Because data file is paginated this pointer consist of 2 items : page index (long value) and position of record inside page (int value), so each record pointer consumes 12 bytes.
-When new record inserted new pointer is added to the map (list) so index of this pointer becomes cluster position.
-List is append only data structure so if you add new record it's cluster position will be unique and will not be reused.
-When you delete record page index and record position are become -1. So record pointer is become record tombstone.
-You can think about record id as about uuid. It is unique and never reused.
+**Cluster** is logical piece of disk space where storage stores records data. Each cluster is split in pages. **Page** is a single atomic unit, which is used by cluster.
 
-Usually when you delete records you lose very small amount of disk space. But if it is not acceptable for you can periodically do "offline compaction" by performing database export/import.
-In such case records cluster positions will be changed (tombstones will be ignored during export) and lost space will be revoked.
-Despite the fact that cluster positions are changed there is a map, in form of manual hash index, between old record ids and new record ids.
-You can find all entries of this map by accessing manual index with name ___exportImportRIDMap .
+Each page contains system information and records data. System information includes "magic number" and crc32 check sum of page content. This information is used to check storage integrity after DB crash. To start integrity check run command "check database" from console.
 
-More detail about cluster internal can be found here.
+Each cluster has 2 sub components: 
+- data file, with extension .pcl
+- mapping between physical position of record in data file and cluster position, with extension .cpm
 
-## Write ahead (operation) log.
+### Cluster pointers
+The mapping between data file and physical position is managed with a list, where each entry of this list is a fixed size element which is the pointer to the physical position of record in data file.
 
-Write ahead log is used to restore storage data after storage crash and to perform transaction rollback.
-All operations on plocal components are logged in WAL(write ahead log) before they are performed on these components.
-WAL is append only data structure, you can think about it as about list of records which contains information about operations performed on storage components.
-WAL content is flushed to the disk every 1 second in background thread (flush interval can be changed in storage.wal.commitTimeout configuration property), also synchronous flush will be triggered if
-amount of RAM consumed by WAL log records will exceed 65Mb (can be changed in storage.wal.cacheSize configuration property).
+Because data file is paginated, this pointer consist of 2 items: page index (long value) and position of record inside page (int value), so each record pointer consumes 12 bytes.
 
-As result if database is crashed data changes were done during 1 second interval before crash will be lost, that is trade off between performance and durability.
+### Creation of new records in cluster
+When a new record is inserted, a new pointer is added to the list so index of this pointer becomes cluster position. The list is append only data structure so if you add a new record its cluster position will be unique and will not be reused.
 
-It is recommended to store WAL records on separate from DB content disk in such  way data I/O operations will not be interrupted by WAL I/O operations.
-It can be done using following configuration property - storage.wal.path, it contains path to the folder where storage WAL files will be placed.
+### Deletion of records in cluster
+When you delete a record, the page index and record position are set to -1. So record pointer is transformed in record tombstone. You can think about record id like a **uuid**. It is unique and never reused.
 
-Indexes can work with WAL in 2 modes ROLLBACK_ONLY(default mode) and FULL. In ROLLBACK_ONLY mode only data are needed to rollback tx are stored. 
-WAL records can not be used to restore index content after crash, in such case indexes are rebuild. In FULL mode indexes can be restored after DB crash without rebuild.
-You can set index durability mode using index.txMode configuration property.
+Usually when you delete records you lose very small amount of disk space. This could be mitigated with a periodic "offline compaction" by performing database export/import. In such case records cluster positions will be changed (tombstones will be ignored during export) and the lost space will be revoked. So during the import process, the cluster positions can change.
 
-More detail about WAL internals can be found here.
+#### Migration of RID
+OrientDB import tool uses a manual hash index (by default the name is '___exportImportRIDMap') to map the old record ids and new record ids.
 
-## SBTree index
+## Write Ahead (operation) Log (WAL)
 
-This index is based on B-Tree index whith several optimizations related to data insertion and range queries.
-As any other tree based indexes they have log(N) complexity but base of this logarithm is about 500.
+Write Ahead Log, WAL from now, is used to restore storage data after a non-soft shutdown:
+- Hard kill of the OrientDB process
+- Crash/Failure of the Java Virtual Machine that runs OrientDB
+- Crash/Failure of the Operating System that is hosting OrientDB
 
-There is issue about replacement of B-Tree based index by COLA Tree based index to avoid slowdown introduced by random I/O operations https://github.com/orientechnologies/orientdb/issues/1756
+All the operations on plocal components are logged in WAL before they are performed on these components. WAL is append only data structure, you can think about it like a list of records which contains information about operations performed on storage components.
 
-## Hash index
+### WAL flush
+WAL content is flushed to the disk on these events:
+- every 1 second in background thread (flush interval can be changed in **storage.wal.commitTimeout** configuration property)
+- synchronously if the amount of RAM used by WAL exceeds 65Mb (can be changed in **storage.wal.cacheSize** configuration property).
 
-Hash index allows to perform index read operations for 1 I/O operation, and index write for 3 I/O operations as maximum.
-Hash index algorithm is based on extendible hashing [extendible hasing](http://en.wikipedia.org/wiki/Extendible_hashing) algorithm.
-Hash index does not support range queries but noticeable faster (about 2 times on 10M records) than SBTree index.
+As result if OrientDB crashes, all data changes done during <=1 second interval before crash will be lost. This is the trade off between performance and durability.
 
-There is issue about enhancement of hash index to avoid slowdown introduced by random I/O operations using LSM Tree aproaches https://github.com/orientechnologies/orientdb/issues/1757
+### Put the WAL to a separate disk
+It's strongly recommended to store WAL records on separate disk than the disk used to store the DB content. In this way data I/O operations will not be interrupted by WAL I/O operations. This can be done by setting the **storage.wal.path** property to the folder where storage WAL files will be placed.
 
-## Index RID Set
+### How Indexes use WAL?
+Indexes can work with WAL in 2 modes:
+- **ROLLBACK_ONLY** (default mode) and
+- **FULL**.
 
-Is sbtree index in nutshell but is changed to store many index instances inside of single file.
+In ROLLBACK_ONLY mode only data are needed to rollback transactions are stored. WAL records can not be used to restore index content after crash, in such case automatic indexes are rebuild. In FULL mode indexes can be restored after DB crash without rebuild. You can change index durability mode by setting the property **index.txMode**.
