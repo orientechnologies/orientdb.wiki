@@ -38,7 +38,8 @@ Every single database has a default manual index of type "DICTIONARY" called **d
 - handle root records of trees and graphs
 - handle singleton records used for configuration
 
-## Create an index
+## Operations against indexes
+### Create an index
 
 Creates a new index. To create an automatic index bound to a schema property use section "ON" of create index command or use as name the <code>&lt;class.property&gt;</code> notation. But assure to have created the schema for it before the index. See the example below.
 
@@ -91,20 +92,20 @@ CREATE INDEX books ON Book (author, title, publicationYears) unique
 
 For more information look at [[Create index command|SQL-Create-Index]].
 
-## Drop an index
+### Drop an index
 
-Drop definitely an index. Linked records will be not removed.
+Drop an index. Linked records will be not removed.
 Syntax:
 ```sql
 DROP INDEX <name>
 ```
-Where:
 
+Where:
 - **name** of the index to drop
 
 For more information look at [Drop index command](SQLRemoveIndex).
 
-## Lookup
+### Lookup
 
 Returns all the records with the requested *key*.
 ```sql
@@ -114,7 +115,7 @@ Example:
 ```sql
 select from index:dictionary where key = 'Luke'
 ```
-## Put an entry
+### Put an entry
 
 Inserts a new entry in the index with *key* and *rid*.
 ```sql
@@ -124,7 +125,7 @@ Example:
 ```sql
 insert into index:dictionary (key,rid) values ('Luke',#10:4)
 ```
-## Query range
+### Query range
 
 Retrieves the key ranges between *min* and *max*.
 ```sql
@@ -134,7 +135,7 @@ Example:
 ```sql
 select from index:coordinates where key between 10.3 and 10.7
 ```
-## Remove entries by key
+### Remove entries by key
 
 Deletes all the entries with the requested *key*. 
 ```sql
@@ -144,7 +145,7 @@ Example:
 ```sql
 delete from index:addressbook where key = 'Luke'
 ```
-## Remove an entry
+### Remove an entry
 
 Deletes an entry by passing *key* and *rid*. Returns true if removed, otherwise false if the entry wasn't found.
 ```sql
@@ -154,7 +155,7 @@ Example:
 ```sql
 delete from index:dictionary where key = 'Luke' and rid = #10:4
 ```
-## Remove all references to a record
+### Remove all references to a record
 
 Removes all the entries with the *rid* passed.
 ```sql
@@ -164,7 +165,7 @@ Example:
 ```sql
 delete from index:dictionary where rid = #10:4
 ```
-## Count all the entries
+### Count all the entries
 
 Returns the size of the index as entries.
 ```sql
@@ -174,7 +175,7 @@ Example:
 ```sql
 select count(*) as size from index:dictionary
 ```
-## Retrieve all the keys
+### Retrieve all the keys
 
 Retrieves all the keys of the index.
 ```sql
@@ -184,7 +185,7 @@ Example:
 ```sql
 select key from index:dictionary
 ```
-## Retrieve all the entries
+### Retrieve all the entries
 
 Retrieves all the entries of the index as pairs *key* and *rid*.
 ```sql
@@ -194,7 +195,7 @@ Example:
 ```sql
 select key, value from index:dictionary
 ```
-## Clear the index
+### Clear the index
 
 Removes all the entries. The index will be empty after this call.
 This removes all the entries of an index.
