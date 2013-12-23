@@ -1,7 +1,4 @@
-OrientDB supports 2 kind of indexes:
-- **SBTree**, the default one is durable and transactional
-- **HashIndex**, works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000) and it's neither transactional nor durable yet (waiting for [Issue #1605](https://github.com/orientechnologies/orientdb/issues/1605))
-- **MVRB-Tree**, is a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and fast lookup. It's not durable but it's transactional.
+OrientDB supports 3 kinds of indexes:
 
 |Index type|Durable|Transactional|Range queries|Best features|
 |----------|-------|-------------|-------------|-------------|
@@ -9,15 +6,14 @@ OrientDB supports 2 kind of indexes:
 |HashIndex|not yet|not yet|no|Super fast lookup, very light on disk|
 |MVRB-Tree|no|**YES**|**YES**|In some use cases could be faster than SBTree|
 
+To know more about the differences between those algorithms look at [Supported-Indexing-Algorithms].
 
 Starting from OrientDB 1.5 we suggest to use the default SBTree algorithm.
 
+## What's an index?
 Indexes can be handled like classes (or tables for RDBMS users) using the SQL language and prefixing with "index:" the index name. The index is like a class (or table) with 2 properties:
 - **key**, as the index's key
 - **rid**, as the [[RecordId|Concepts#recordid]] that points to the record associated with the key
-
-# Key/Value store
-OrientDB can be used like a Key/Value store by using manual indexes and the HTTP protocol. Look at the [Key-Value-engine] use case.
 
 ## Index target
 Indexes can be updated:
@@ -42,7 +38,7 @@ Every single database has a default manual index of type "DICTIONARY" called **d
 - handle root records of trees and graphs
 - handle singleton records used for configuration
 
-# Create an index
+## Create an index
 
 Creates a new index. To create an automatic index bound to a schema property use section "ON" of create index command or use as name the <code>&lt;class.property&gt;</code> notation. But assure to have created the schema for it before the index. See the example below.
 
@@ -95,7 +91,7 @@ CREATE INDEX books ON Book (author, title, publicationYears) unique
 
 For more information look at [[Create index command|SQL-Create-Index]].
 
-# Drop an index
+## Drop an index
 
 Drop definitely an index. Linked records will be not removed.
 Syntax:
@@ -108,7 +104,7 @@ Where:
 
 For more information look at [Drop index command](SQLRemoveIndex).
 
-# Lookup
+## Lookup
 
 Returns all the records with the requested *key*.
 ```sql
@@ -118,7 +114,7 @@ Example:
 ```sql
 select from index:dictionary where key = 'Luke'
 ```
-# Put an entry
+## Put an entry
 
 Inserts a new entry in the index with *key* and *rid*.
 ```sql
@@ -128,7 +124,7 @@ Example:
 ```sql
 insert into index:dictionary (key,rid) values ('Luke',#10:4)
 ```
-# Query range
+## Query range
 
 Retrieves the key ranges between *min* and *max*.
 ```sql
@@ -138,7 +134,7 @@ Example:
 ```sql
 select from index:coordinates where key between 10.3 and 10.7
 ```
-# Remove entries by key
+## Remove entries by key
 
 Deletes all the entries with the requested *key*. 
 ```sql
@@ -148,7 +144,7 @@ Example:
 ```sql
 delete from index:addressbook where key = 'Luke'
 ```
-# Remove an entry
+## Remove an entry
 
 Deletes an entry by passing *key* and *rid*. Returns true if removed, otherwise false if the entry wasn't found.
 ```sql
@@ -158,7 +154,7 @@ Example:
 ```sql
 delete from index:dictionary where key = 'Luke' and rid = #10:4
 ```
-# Remove all references to a record
+## Remove all references to a record
 
 Removes all the entries with the *rid* passed.
 ```sql
@@ -168,7 +164,7 @@ Example:
 ```sql
 delete from index:dictionary where rid = #10:4
 ```
-# Count all the entries
+## Count all the entries
 
 Returns the size of the index as entries.
 ```sql
@@ -178,7 +174,7 @@ Example:
 ```sql
 select count(*) as size from index:dictionary
 ```
-# Retrieve all the keys
+## Retrieve all the keys
 
 Retrieves all the keys of the index.
 ```sql
@@ -188,7 +184,7 @@ Example:
 ```sql
 select key from index:dictionary
 ```
-# Retrieve all the entries
+## Retrieve all the entries
 
 Retrieves all the entries of the index as pairs *key* and *rid*.
 ```sql
@@ -198,7 +194,7 @@ Example:
 ```sql
 select key, value from index:dictionary
 ```
-# Clear the index
+## Clear the index
 
 Removes all the entries. The index will be empty after this call.
 This removes all the entries of an index.
@@ -209,7 +205,7 @@ Example:
 ```sql
 delete from index:dictionary
 ```
-# Composite keys
+## Composite keys
 
 You can do the same operations with composite indexes. 
 
@@ -222,7 +218,7 @@ Or to look up a book within a *publication year* range:
 ```sql
 select from index:books where key between ["Donald Knuth", "The Art of Computer Programming", 1960] and ["Donald Knuth", "The Art of Computer Programming", 2000]
 ```
-## Partial match search
+### Partial match search
 
 This is a mechanism that allows searching index record by several first fields of its composite key. In this case the remaining fields with undefined value can match any value in result.
 
@@ -239,17 +235,17 @@ Or equivalent
 select from index:books where key = "Donald Knuth"
 ```
 
-## Direct insertion for composite indexes
+### Direct insertion for composite indexes
 
 Unsupported yet.
 
-# Custom keys
+## Custom keys
 
 OrientDB since release 1.0 supports custom keys for indexes. This could give a huge improvement if you want to minimize memory used using your own serializer.
 
 Below an example to handle SHA-256 data as binary keys without using a STRING to represent it saving disk space, cpu and memory.
 
-## Create your own type
+### Create your own type
 
 ```java
     public static class ComparableBinary implements Comparable<ComparableBinary> {
@@ -276,7 +272,7 @@ Below an example to handle SHA-256 data as binary keys without using a STRING to
     }
 ```
 
-## Create your own binary serializer
+### Create your own binary serializer
 
 ```java
     public static class OHash256Serializer implements OBinarySerializer<ComparableBinary> {
@@ -313,14 +309,14 @@ Below an example to handle SHA-256 data as binary keys without using a STRING to
     }
 ```
 
-### Register your serializer
+#### Register your serializer
 
 ```java
 OBinarySerializerFactory.INSTANCE.registerSerializer(new OHash256Serializer(), null);
 index = database.getMetadata().getIndexManager().createIndex("custom-hash", "UNIQUE", new ORuntimeKeyIndexDefinition(OHash256Serializer.ID), null, null);
 ```
 
-### Usage
+#### Usage
 
 ```java
 ComparableBinary key1 = new ComparableBinary(new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1 });
@@ -328,9 +324,9 @@ ODocument doc1 = new ODocument().field("k", "key1");
 index.put(key1, doc1);
 ```
 
-# Tips and Tricks
+## Tips and Tricks
 
-## Retrieve the list of indexes
+### Retrieve the list of indexes
 
 Since OrientDB 1.6:
 ```sql
@@ -341,6 +337,7 @@ Since OrientDB 1.0:
 ```sql
 select flatten(indexes) from cluster:0
 ```
+
 Before OrientDB 1.0:
 ```sql
 select flatten(indexes) from #0:2 
