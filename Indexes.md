@@ -6,7 +6,7 @@ OrientDB supports 3 kinds of indexes:
 |HashIndex|not yet|not yet|no|Super fast lookup, very light on disk|
 |MVRB-Tree|no|**YES**|**YES**|In some use cases could be faster than SBTree|
 
-To know more about the differences between those algorithms look at [Supported Indexing Algorithms].
+To know more about the differences between those algorithms look at [[Supported Indexing Algorithms]].
 
 Starting from OrientDB 1.5 we suggest to use the default SBTree algorithm.
 
