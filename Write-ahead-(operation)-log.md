@@ -2,7 +2,7 @@ Write ahead log is operation log which is used to store data about operations wh
 During each page change following values are stored:
 
 1. Offset and length of chunk of bytes which was changed.
-2. previous value of chunk of bytes 
+2. previous value of chunk of bytes. 
 3. replaced (new) value of chunk of bytes.
 
 As you can see write ahead log (WAL) contains not logical but raw (in form of chunk of bytes) presentation of data which was/is contained inside of cache page. Such format of record of write ahead log allows to apply the same changes to the page several times and as result allows do not flush cache content after each TX operation but do such flush on demand and flush only chosen pages instead of whole cache. The second advantage is following if storage is crashed during data restore operation it can be restored again , again and again.
@@ -22,32 +22,35 @@ When operation records are logged to WAL they are serialized and binary content 
 Any operation may include not single but several pages, to avoid data inconsistency all operations on several records inside of one logical operation are considered as single atomic operation.
 To achieve this functionality following types of WAL records were introduced:
 
-1. atomic operation start
-2. atomic operation end
+1. atomic operation start.
+2. atomic operation end.
 3. record which contains changes are done in single page inside of atomic operation.
 
+These records contain following fields:
 
 1. Atomic operation start record contains following fields:
-  a. Atomic operation id (uuid).
-  b. LSN (log sequence number) - physical position of log record inside WAL.
+   1. Atomic operation id (uuid).
+   2. LSN (log sequence number) - physical position of log record inside WAL.
 2. Atomic operation end record contains following fields:
-  a. Atomic operation id (uuid).
-  b. LSN (log sequence number) - physical position of log record inside WAL.
-  c. rollback flag  - indicates whether given atomic operation should be rolled back.
+   1. Atomic operation id (uuid).
+   2. LSN (log sequence number) - physical position of log record inside WAL.
+   3. rollback flag  - indicates whether given atomic operation should be rolled back.
 3. Record which contains page changes contains following fields:
-  a. LSN (log sequence number) - physical position of log record inside WAL.
-  b. page index and file id of changed page.
-  c. Page changes itself.
-  d. LSN of change which was applied to the current page before given one (prevLSN).
+   1. LSN (log sequence number) - physical position of log record inside WAL.
+   2. page index and file id of changed page.
+   3. Page changes itself.
+   4. LSN of change which was applied to the current page before given one - prevLSN.
  
 The last record's type (page changes container) contains filed (d. item) which deserves additional explanation. Each cache page contains following "system" fields:
+
 1. CRC32 code of the rest of content.
 2. magic number
-3. LSN of last change applied to the page - (page LSN).
+3. LSN of last change applied to the page - page LSN.
 
 Every time we perform changes on the page before we release it back to the cache we log page changes to the WAL, assign LSN of WAL record as the "page LSN" and only after that release page back to the cache.
 
 When WAL flushes it's pages it does not do it at once when current page is filled it is put in cache and is flushed in background along with other flushed pages. Flush is performed every second in background thread (it is trade off between performance and durability). But there are two exceptions:
+
 1. If WAL page's cache is exhausted.
 2. If cache page is flushed, page LSN is compared with LSN of last flushed WAL record and if page LSN  is more than LSN of flushed WAL record then flush of WAL pages is triggered. LSN is physical position of WAL record, because of WAL is append only log so if "page LSN" is more than LSN of flushed record it means that changes for given page were logged but not flushed, but we can restore state of page only and only if all stored page changes will be contained in WAL too.
 
