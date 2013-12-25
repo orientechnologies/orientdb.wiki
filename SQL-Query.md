@@ -1,4 +1,4 @@
-Orient supports the SQL language to execute queries against the engine. Look at the [[operators|SQL-Where#operators]] and [[Functions|SQL-Where#functions]]. To know the main difference with SQL-92 standard look at: [[OrientDB SQL dialect]].
+Orient supports the SQL language to execute queries against the engine. Look at the [[operators|SQL-Where#operators]] and [[Functions|SQL-Where#functions]]. To know the main difference with SQL-92 standard look at: [OrientDB SQL](SQL).
 
 # Syntax
 
