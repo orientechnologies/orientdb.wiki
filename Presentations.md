@@ -1,6 +1,3 @@
-# Presentations
-
-
 ## Videos and Presentations in English
 
 - Video *Switching from relational to the graph model* by Luca Garulli at [All Your Base conference](http://allyourbaseconf.com) on November, 23rd 2012
