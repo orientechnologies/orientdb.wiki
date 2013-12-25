@@ -21,7 +21,6 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 ## Reference documentation
 
 ### General
-- [[Architecture]]
 - [[Main concepts|Concepts]]
   - [[URL|Concepts#database_url]], [[Record|Concepts#record]], [[Document|Concepts#document]], [[RecordID|Concepts#recordid]], [[Class|Concepts#class]], [[Relationships|Concepts#relationships]], [[Database|Concepts#database]], [[Storage|Concepts#storage]], [[Cluster|Concepts#cluster]], [[Data Segment|Concepts#data_segment]]
 - [[Common use cases resolved|Use-Cases]]
