@@ -19,7 +19,6 @@ Bear in mind that field names are case-sensitive. If you have a class <code>MyCl
 - [[Find References|SQL-Find-References]]
 - [[Alter Database|SQL-Alter-Database]], [[Alter Cluster|SQL-Alter-Cluster]]
 - [[Pagination]]
-- [[OrientDB-SQL-dialect]]
 - [[Syntax|SQL-Syntax]]
 
 ## OrientDB SQL dialect
