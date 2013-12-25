@@ -1,5 +1,3 @@
-# SQL
-
 Although OrientDB is a NoSQL DBMS, it supports SQL as language to execute queries and commands. The choice was made for the main reason that most developers already know SQL and they feel more comfortable using something familiar at first. However there are few differences covered in [[OrientDB-SQL-dialect]].
 
 Many SQL commands share the [[WHERE conditions|SQL-Where]]. In these examples the SQL keywords are in uppercase but OrientDB ignore the case when parses.
