@@ -157,6 +157,7 @@ end
 </pre>
 
 The collection of groups to flush is calculated in following way:
+
 1. if amount of RAM consumed by pages is less than 80%, then 1 group is flushed.
 2. if amount of RAM consumed by pages is more than 80%, then 20% of groups is flushed.
 3. if amount of RAM consumed by pages is more than 90%, then 40% of groups is flushed. 
