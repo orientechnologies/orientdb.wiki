@@ -64,3 +64,5 @@ Indexes can work with WAL in 2 modes:
 - **FULL**.
 
 In ROLLBACK_ONLY mode only data are needed to rollback transactions are stored. WAL records can not be used to restore index content after crash, in such case automatic indexes are rebuild. In FULL mode indexes can be restored after DB crash without rebuild. You can change index durability mode by setting the property **index.txMode**.
+
+You can find more details about WAL **[here](Write-ahead-log)** 
