@@ -18,7 +18,7 @@ When a page is read for the first time, it's loaded from the disk and put in the
 
 If the same page is accessed again, then:
   1. if it is in **a1in** queue, nothing
-  2. if it is in **a1out** queue, the page is supposed to be a "hot page" (accessed several times), but doesn't follow the pattern when the page is accessed several times for short interval, and then not accessed at all, we put it in **am** queue
+  2. if it is in **a1out** queue, the page is supposed to be a "hot page" (that is page which is accessed several times, but doesn't follow the pattern when the page is accessed several times for short interval, and then not accessed at all) we put it in **am** queue
   3. if it is in **am** queue, we put the page at the top of am queue
 
 ### Queue sizes
@@ -30,6 +30,52 @@ By default this is the configuration of queues:
 When OrientDB starts, both caches are empty, so all the accessed pages are put in **a1in** queue, and the size of this queue is 100% of the size of the Read Cache.
 
 But then, when there is no more room for new pages in **a1in**, the old pages are moved from **a1in** to **a1out**. Eventually when **a1out** contains requested pages we need room for **am** queue pages, so once again we move pages from **a1in** queue to **a1out** queue, **a1m** queue is truncated till it is reached 25% size of read cache.
+
+To make more clear how RAM and pages are distributed through queues lets look at example.
+Lets suppose we have cache which should cache in RAM 4 pages, and we have 8 pages stored on disk (which have indexes from 0 till 7 accordingly).
+
+When we start database server all queues contain 0 pages:
+
+* am - []
+* a1in - []
+* a1out - []
+
+Then we read first 4 pages from the disk.
+So we have:
+
+* am - []
+* a1in - [3, 2, 1, 0]
+* a1out - []
+
+Then we read 5-th page from the disk and then 6-th , because only 4 pages can be fit into RAM we remove the last pages with indexes 0 and 1, free memory which is consumed by those pages and put them in a1out.
+So we have:
+
+* am - []
+* a1in - [5, 4, 3, 2]
+* a1out - [1, 0]
+
+lets read pages with indexes from 6 till 7 (last 2 pages) but a1out can contain only 2 pages (50% of cache size) so the first pages will be removed from o1out.
+We have here:
+
+* am - []
+* a1in - [7, 6, 5, 4]
+* a1out - [3, 2]
+
+Then if we will read pages 2, 3 then we mark them (obviously) as hot pages and we put them in am queue but we do not have enough memory for these pages, so we remove pages 5 and 4 from a1in queue and free memory which they consumed.
+Here we have:
+
+* am - [3, 2]
+* a1in - [7, 6]
+* a1out - [5, 4]
+
+Then we read page 4  because we read it several times during long time interval it is hot page and we put it in am queue.
+So we have:
+
+* am - [4, 3, 5]
+* a1in - [7]
+* a1out - [6, 5]
+
+We reached state when queues can not grow any more so we reached stable, from point of view of memory distribution, state.   
 
 This is the used algorithm in pseudo code:
 <pre> 
