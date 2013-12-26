@@ -1,6 +1,6 @@
 OrientDB Disk cache consists of two separate cache components that work together:
-- **Read Cache**, based on 2Q cache algorithm
-- **Write Cache**, based on WOW cache algorithm
+- **Read Cache**, based on [2Q](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.54.392) cache algorithm
+- **Write Cache**, based on [WOW](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.108.8729) cache algorithm
 
 ## Read Cache
 
