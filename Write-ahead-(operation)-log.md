@@ -69,16 +69,19 @@ end
 </pre> 
   
 As it is written before WAL files are usual files and they can be flushed only partially if power is switched off during WAL cache flush. There are two cases how WAL pages can be broken:
+
 1. Pages are flushed partially.
 2. Some of pages are completely flushed, some are not flushed.
 
 First case is very easy to detect and resolve:
+
 1. When we open WAL during DB start we verify that size of WAL multiplies of WAL page size if it is not WAL size is truncated to page size.
 2. When we read pages one by one we verify CR32 and magic number of each page. If page is broken we stop data restore procedure here.
 
 Second case a bit more tricky. Because WAL is append only log, there is two possible sub-cases,
 lets suppose we have 3 pages after 2-nd (broken) flush. First and first half of second page were flushed during first flush and second half of second page and third page were flushed during second flush.
 Because second flush was interrupted by power failure we can have two possible states:
+
 1. Second half of page was flushed but third was not. It is easy to detect by checking CRC and magic number values.
 2. Second half of page is not flushed but third page is flushed. In such case CRC and magic number values will be correct and we can not use them instead of this when we read WAL page we check if this page has free space if it has then we check if this is last page if it is not we mark this WAL page as broken.         
   
