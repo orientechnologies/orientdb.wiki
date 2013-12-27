@@ -5,8 +5,8 @@
 Where:
 
 - *database-url*   The url of the database to create in the format '<code>&lt;mode&gt;:&lt;path&gt;</code>'
-- *user*           with local database is the database's user name, in remote database is the Server's administrator name
-- *password*       with local database is the server's password, in remote database is the Server's administrator password
+- *user*           with local database is the database's user name ('admin' by default), in remote database is the Server's administrator name
+- *password*       with local database is the server's password, ('admin' by default) in remote database is the Server's administrator password
 - *storage-type*   The type of the storage between 'plocal' or 'local' for disk-based database and 'memory' for in memory only database. Look at [Storage types](Concepts#storage).
 - *db-type*        Optional, is the database type between "graph" (the default) and "document"
 
