@@ -1,4 +1,4 @@
-Write Ahead Log, WAL form now, is operation log which is used to store data about operations which were performed on disk cache page. This log is not high level log, which is used to log operations on record level.
+Write Ahead Log, **WAL** form now, is operation log which is used to store data about operations which were performed on disk cache page. This log is not high level log, which is used to log operations on record level.
 During each page change following values are stored:
 
 1. offset and length of chunk of bytes which was changed.
