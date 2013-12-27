@@ -13,7 +13,7 @@ Where:
 ## Example: create a local database
 
 ```
-> create database plocal:/usr/local/orient/databases/demo/demo admin admin local
+> create database plocal:/usr/local/orient/databases/demo/demo admin admin plocal
 
 Creating database [plocal:/usr/local/orient/databases/demo/demo]...
 Connecting to database [plocal:/usr/local/orient/databases/demo/demo]...OK
