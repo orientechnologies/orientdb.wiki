@@ -1,11 +1,11 @@
-Write ahead log is operation log which is used to store data about operations which were performed on disk cache page. This log is not high level log, which is used to log operations on record level.
+Write Ahead Log, WAL form now, is operation log which is used to store data about operations which were performed on disk cache page. This log is not high level log, which is used to log operations on record level.
 During each page change following values are stored:
 
 1. offset and length of chunk of bytes which was changed.
 2. previous value of chunk of bytes. 
 3. replaced (new) value of chunk of bytes.
 
-As you can see write ahead log (WAL) contains not logical but raw (in form of chunk of bytes) presentation of data which was/is contained inside of page. Such format of record of write ahead log allows to apply the same changes to the page several times and as result allows do not flush cache content after each TX operation but do such flush on demand and flush only chosen pages instead of whole cache. The second advantage is following if storage is crashed during data restore operation it can be restored again , again and again.
+As you can see WAL contains not logical but raw (in form of chunk of bytes) presentation of data which was/is contained inside of page. Such format of record of write ahead log allows to apply the same changes to the page several times and as result allows do not flush cache content after each TX operation but do such flush on demand and flush only chosen pages instead of whole cache. The second advantage is following if storage is crashed during data restore operation it can be restored again , again and again.
 
 Lets say we have page where following changes are done.
 
