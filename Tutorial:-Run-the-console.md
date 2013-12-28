@@ -106,7 +106,7 @@ Type the "help" or "?" command to see all available console commands:
 
 ### Connecting to server instance
 
-Some console commands such as `list databases` or `create database` can be run only if we are connected to the server instance while others require you to be connected to specific database. Before we can connect to our fresh server instance and fully control it, we need to know root password which is located in "config/orientdb-server-config.xml" in users element. Now we can connect with the following command:
+Some console commands such as `list databases` or `create database` can be run only if we are connected to the server instance while others require you to be connected to specific database. Before we can connect to our fresh server instance and fully control it, we need to know (root password)[Security#orientdb-server-security] which is located in "config/orientdb-server-config.xml" in users element. To change it modify the XML file and restart the server. Now we can connect with the following command:
 
     orientdb> connect remote:localhost root someUglyPassword
     Connecting to remote Server instance [remote:localhost] with user 'root'...OK
@@ -119,7 +119,7 @@ Now we can execute for example the list databases command:
 
     * GratefulDeadConcerts (plocal)
 
-To connect to specific database we can again use the `connect` command from the console and specify server URL, username and password. By default each database has "admin" user with password "admin". To connect to the *GratefulDeadConcerts* database of the local server do the following:
+To connect to specific database we can again use the `connect` command from the console and specify server URL, username and password. By default each database has "admin" user with password "admin" ([change the default password](Security#work-with-users) on your real database). To connect to the *GratefulDeadConcerts* database of the local server do the following:
 
     orientdb> connect remote:localhost/GratefulDeadConcerts admin admin
     Connecting to database [remote:localhost/GratefulDeadConcerts] with user 'admin'...OK
