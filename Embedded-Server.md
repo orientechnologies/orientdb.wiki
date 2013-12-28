@@ -1,7 +1,3 @@
-# Embed the server in Java applications
-
-# Introduction
-
 Embedding an OrientDB Server inside a Java application has several advantages and interesting features:
 - Java application that runs embedded with the server can bypass the remote connection and use the database directly with [local mode](https://github.com/nuvolabase/orientdb/wiki/Concepts#wiki-Database_URL). local and remote connections against the same database can work in concurrency: OrientDB will synchronize the access.
 - You can use the [Console](https://github.com/nuvolabase/orientdb/wiki/Console-Commands) to control it
@@ -39,7 +35,8 @@ Even if most of the HTTP commands are auto registered assure to have all the com
     public class OrientDBEmbeddable {
     
      public static void main(String[] args) throws Exception {
-      OServerMain.create().startup(
+      OServer server = OServerMain.create();
+      server.startup(
        "<?xml version=\\"1.0\\" encoding=\\"UTF-8\\" standalone=\\"yes\\"?>"
        + "<orient-server>"
        + "<network>"
@@ -61,6 +58,7 @@ Even if most of the HTTP commands are auto registered assure to have all the com
        + "<entry name=\\"server.cache.staticResources\\" value=\\"false\\"/>"
        + "<entry name=\\"log.console.level\\" value=\\"info\\"/>" + "<entry name=\\"log.file.level\\" value=\\"fine\\"/>"
        + "</properties>" + "</orient-server>");
+      server.activate();
     	}
     }
 ```
