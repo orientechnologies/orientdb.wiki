@@ -106,7 +106,7 @@ Type the "help" or "?" command to see all available console commands:
 
 ### Connecting to server instance
 
-Some console commands such as `list databases` or `create database` can be run only if we are connected to the server instance while others require you to be connected to specific database. Before we can connect to our fresh server instance and fully control it, we need to know (root password)[Security#orientdb-server-security] which is located in "config/orientdb-server-config.xml" in users element. To change it modify the XML file and restart the server. Now we can connect with the following command:
+Some console commands such as `list databases` or `create database` can be run only if we are connected to the server instance while others require you to be connected to specific database. Before we can connect to our fresh server instance and fully control it, we need to know [root password](Security#orientdb-server-security) which is located in "config/orientdb-server-config.xml" in users element. To change it modify the XML file and restart the server. Now we can connect with the following command:
 
     orientdb> connect remote:localhost root someUglyPassword
     Connecting to remote Server instance [remote:localhost] with user 'root'...OK
