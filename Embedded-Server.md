@@ -37,32 +37,44 @@ Even if most of the HTTP commands are auto registered assure to have all the com
      public static void main(String[] args) throws Exception {
       OServer server = OServerMain.create();
       server.startup(
-       "<?xml version=\\"1.0\\" encoding=\\"UTF-8\\" standalone=\\"yes\\"?>"
+       "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
        + "<orient-server>"
        + "<network>"
        + "<protocols>"
-       + "<protocol name=\\"binary\\" implementation=\\"com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary\\"/>"
-       + "<protocol name=\\"http\\" implementation=\\"com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb\\"/>"
+       + "<protocol name=\"binary\" implementation=\"com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary\"/>"
+       + "<protocol name=\"http\" implementation=\"com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb\"/>"
        + "</protocols>"
        + "<listeners>"
-       + "<listener ip-address=\\"0.0.0.0\\" port-range=\\"2424-2430\\" protocol=\\"binary\\"/>"
-       + "<listener ip-address=\\"0.0.0.0\\" port-range=\\"2480-2490\\" protocol=\\"http\\"/>"
+       + "<listener ip-address=\"0.0.0.0\" port-range=\"2424-2430\" protocol=\"binary\"/>"
+       + "<listener ip-address=\"0.0.0.0\" port-range=\"2480-2490\" protocol=\"http\"/>"
        + "</listeners>"
        + "</network>"
        + "<users>"
-       + "<user name=\\"root\\" password=\\"ThisIsA_TEST\\" resources=\\"*\\"/>"
+       + "<user name=\"root\" password=\"ThisIsA_TEST\" resources=\"*\"/>"
        + "</users>"
        + "<properties>"
-       + "<entry name=\\"orientdb.www.path\\" value=\\"C:/work/dev/orientechnologies/orientdb/releases/1.0rc1-SNAPSHOT/www/\\"/>"
-       + "<entry name=\\"orientdb.config.file\\" value=\\"C:/work/dev/orientechnologies/orientdb/releases/1.0rc1-SNAPSHOT/config/orientdb-server-config.xml\\"/>"
-       + "<entry name=\\"server.cache.staticResources\\" value=\\"false\\"/>"
-       + "<entry name=\\"log.console.level\\" value=\\"info\\"/>" + "<entry name=\\"log.file.level\\" value=\\"fine\\"/>"
+       + "<entry name=\"orientdb.www.path\" value=\"C:/work/dev/orientechnologies/orientdb/releases/1.0rc1-SNAPSHOT/www/\"/>"
+       + "<entry name=\"orientdb.config.file\" value=\"C:/work/dev/orientechnologies/orientdb/releases/1.0rc1-SNAPSHOT/config/orientdb-server-config.xml\"/>"
+       + "<entry name=\"server.cache.staticResources\" value=\"false\"/>"
+       + "<entry name=\"log.console.level\" value=\"info\"/>"
+       + "<entry name=\"log.file.level\" value=\"fine\"/>"
+       //The following is required to eliminate an error or warning "Error on resolving property: ORIENTDB_HOME"
+       + "<entry name=\"plugin.dynamic\" value=\"false\"/>"
        + "</properties>" + "</orient-server>");
       server.activate();
     	}
     }
 ```
-
+Once the embedded server is running, clients can connect using the remote connection method.  For example in the console, you can connect with:
+```
+connect remote:localhost:{port}/{db} {user} {password}
+where
+  port     : the port that the binary server listens on 
+             (first free port from 2424-2430 according to the configuration above)
+  db       : the database name to connect to (defaults to "db" and can be set using <entry name="server.database.path" value="db"/> in the configuration
+  user     : the user to connect with (this is NOT the same as root user in the configuration)
+  password : the user to connect with (this is NOT the same as root password in the configuration)
+```
 ## Use custom file for configuration
 
 Use a regular <code>File</code>:
