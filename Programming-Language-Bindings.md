@@ -1,7 +1,3 @@
-# One-sentence summary of this page.
-
-## Language bindings
-
 We've 3 kinds of drivers:
 - **Native binary remote**, that talks directly against the TCP/IP socket using the [binary protocol](https://github.com/nuvolabase/orientdb/wiki/Network-Binary-Protocol)
 - **HTTP REST/JSON**, that talks directly against the TCP/IP socket using the [HTTP protocol](https://github.com/nuvolabase/orientdb/wiki/OrientDB-REST)
