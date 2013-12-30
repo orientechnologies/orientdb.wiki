@@ -1,4 +1,4 @@
-Since 1.2.0 OrientDB supports **Functions**. A **Function** is an executable unit of code that can takes parameters and returns a result. Using the Functions you can do [Functional programming](http://en.wikipedia.org/wiki/Functional_programming) where logic and data are all together in a central place. Functions are similar to the [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure) of RDBMS.
+OrientDB introduced support for **Functions in version 1.2.0. A **Function** is an executable unit of code that can take parameters and return a result. Using Functions you can perform [Functional programming](http://en.wikipedia.org/wiki/Functional_programming) where logic and data are all together in a central place. Functions are similar to the [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure) of RDBMS.
 
 _NOTE: This guide refers to the last available release of OrientDB. For past revisions look at [Compatibility](https://github.com/orientechnologies/orientdb/wiki/Functions#compatibility)._
 
