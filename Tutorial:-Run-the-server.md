@@ -1,11 +1,11 @@
 [Previous (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation) - [Next (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)
 
-Once the binary distribution of OrientDB is downloaded and unpacked we can run the server by executing the **server.sh** (or **server.bat** on Windows) which is located in "bin" directory:
+After you have downloaded the binary distribution of OrientDB and unpacked it, you may now start the server by executing the **server.sh** (or **server.bat** on Windows) located in "bin" directory:
 
     > cd bin
     > ./server.sh
 
-This is the output you should see after executing the script:
+You should now see the following output:
 
                .                                              
               .`        `                                     
@@ -39,7 +39,7 @@ This is the output you should see after executing the script:
     2012-12-28 01:25:47:290 INFO Listening http connections on 0.0.0.0:2480 [OServerNetworkListener]
     2012-12-28 01:25:47:317 INFO OrientDB Server v1.6 is active. [OServer]
 
-These log messages explain what happens when the server starts:
+Notice the log messages that explains what happens when the server starts:
 
 1. The server configuration is loaded from **config/orientdb-server-config.xml** file. To know more about this step, look into [[DB server]]
 2. By default, a "temp" database is always loaded into memory. This is a volatile database that can be used to store temporary data
