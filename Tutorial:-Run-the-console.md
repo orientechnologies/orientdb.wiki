@@ -1,11 +1,13 @@
 [Previous (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server) - [Next (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
 
-Console with command line interface is used to connect and work with the remote or local OrientDB servers and can be run by executing **console.sh** (or **console.bat** on Windows) which is located in "bin" directory:
+OrientDB provides a command line interface. It can be used to connect and work with the remote or local OrientDB servers.
+
+You can start the command line interface by executing **console.sh** (or **console.bat** on Windows) which is located in "bin" directory:
 
     > cd bin
     > ./console.sh
 
-This is the welcome message with prompt which you should be able to see after executing previous script:
+You should now see a welcome message:
 
     OrientDB console v.1.6 www.orientechnologies.com
     Type 'help' to display all the commands supported.
@@ -106,12 +108,14 @@ Type the "help" or "?" command to see all available console commands:
 
 ### Connecting to server instance
 
-Some console commands such as `list databases` or `create database` can be run only if we are connected to the server instance while others require you to be connected to specific database. Before we can connect to our fresh server instance and fully control it, we need to know [root password](Security#orientdb-server-security) which is located in "config/orientdb-server-config.xml" in users element. To change it modify the XML file and restart the server. Now we can connect with the following command:
+Some console commands such as `list databases` or `create database` can be run as long as you are connected to a server instance (you do not have to be connected to a database). Other commands require you to be connected to a database. Before you can connect to a fresh server instance and fully control it, you need to know the [root password](Security#orientdb-server-security). The root password is located in "config/orientdb-server-config.xml" (just search for the **users** element). If you want to change it, modify the XML file and then restart the server. 
+
+If you have the required credentials, you should now be able to connect using the following command:
 
     orientdb> connect remote:localhost root someUglyPassword
     Connecting to remote Server instance [remote:localhost] with user 'root'...OK
 
-Now we can execute for example the list databases command:
+Next, you can (for example)  list databases using the command:
 
     orientdb> list databases
 
@@ -119,7 +123,7 @@ Now we can execute for example the list databases command:
 
     * GratefulDeadConcerts (plocal)
 
-To connect to specific database we can again use the `connect` command from the console and specify server URL, username and password. By default each database has "admin" user with password "admin" ([change the default password](Security#work-with-users) on your real database). To connect to the *GratefulDeadConcerts* database of the local server do the following:
+To connect to another database we can again use the `connect` command from the console and specify server URL, username and password. By default each database has "admin" user with password "admin" ([change the default password](Security#work-with-users) on your real database). To connect to the *GratefulDeadConcerts* database on the local server do the following:
 
     orientdb> connect remote:localhost/GratefulDeadConcerts admin admin
     Connecting to database [remote:localhost/GratefulDeadConcerts] with user 'admin'...OK
@@ -128,6 +132,6 @@ Let's analyze the URL we have used: remote:localhost/GratefulDeadConcerts. The f
 
 OrientDB distribution comes with the bundled database **GratefulDeadConcerts** which represents the Graph of the [Grateful Dead's](http://en.wikipedia.org/wiki/Grateful_Dead) concerts. This database can be used by anyone to start exploring the features and characteristics of OrientDB.
 
-For more detailed information about commands look at [console](Console-Commands) page.
+For more detailed information about the commands see [console](Console-Commands) page.
 
 [Previous (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server) - [Next (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes)
