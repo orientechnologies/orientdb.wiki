@@ -5,7 +5,7 @@ OrientDB RESTful HTTP protocol allows to talk with a [[OrientDB Server instance|
 | [allocation](OrientDB-REST#allocation)<br>DB's defragmentation| [batch](OrientDB-REST#batch)<br>Batch of commands | [class](OrientDB-REST#class)<br>Operations on schema classes | **[cluster](OrientDB-REST#cluster)**<br>Operations on clusters |
 |:--------:|:---------:|:-----:|:-----:|
 | **[command](OrientDB-REST#command)**<br>Executes commands | **[connect](OrientDB-REST#connect)**<br>Create the session | **[database](OrientDB-REST#database)**<br>Information about database | **[disconnect](OrientDB-REST#disconnect)**<br>Disconnect session |
-| **[document](OrientDB-REST#document)**<br>Operations on documents by RID| **[documentbyclass](OrientDB-REST#document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST#export)**<br>Exports a database | **[function](OrientDB-REST#function)**<br>Executes a server-side function
+| **[document](OrientDB-REST#document)**<br>Operations on documents by RID<br>[GET](OrientDB-REST#get---document) [HEAD](OrientDB-REST#head---document) [POST](OrientDB-REST#post---document) [PUT](OrientDB-REST#put---document) [DELETE](OrientDB-REST#delete---document)| **[documentbyclass](OrientDB-REST#document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST#export)**<br>Exports a database | **[function](OrientDB-REST#function)**<br>Executes a server-side function
 | **[index](OrientDB-REST#index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST#list-databases)**<br>Available databases | **[property](OrientDB-REST#property)**<br>Operations on schema properties | **[query](OrientDB-REST#query)**<br>Query | 
 |**[server](OrientDB-REST#server)**<br>Information about the server
 
