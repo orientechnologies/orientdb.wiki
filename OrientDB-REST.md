@@ -681,7 +681,9 @@ HTTP response, as the document created with the assigned [[RecordID|Concepts#wik
 
 Update a document. Remember to always pass the version to update. This prevent to update documents changed by other users (MVCC).
 
-Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
+Syntax: `http://<server>:[<port>]/document/<database>[/<record-id>][?updateMode=full|partial]`
+Where:
+- **updateMode** can be **full** (default) or **partial**. With partial mode only the delta of changes is sent, otherwise the entire document is replaced (full mode)
 
 #### Example
 
