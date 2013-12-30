@@ -1,14 +1,16 @@
 [Previous (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes) - [Next (Record ID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID)
 
-Even though we talked about classes, this is a logical concept in OrientDB. The records are stored in [cluster](Concepts#cluster).
+We talked about classes which is a logical concept in OrientDB. You will also have to learn about clusters. The records (or documents/vertices) are stored in [cluster](Concepts#cluster).
 
 What is a cluster?
 
-The [cluster](Concepts#cluster) is a place where are stored a group of records. The equivalent of the relational world would be a *Table*, but a cluster can also record heterogeneous records, for example Customers and Providers all together. Or again the "new Orders received today". But by default we have one cluster per class. All the records of a class go in the same cluster with the same name of the class.
+The [cluster](Concepts#cluster) is a place where a group of records are stored. Perhaps the best equivalent in the relational world would be a *Table*, but a cluster can may store heterogeneous records (or records of different type/structure). For example, we may decide to store all Customers and Providers together in the same cluster. We may also use multiple clusters for the same type. For example, we may decide to store "new Orders received today" in a separate cluster from the other orders. 
 
-Understanding the concepts of class and clusters at the very beginning allows you to use the power of clusters at first stage while you're designing your new database.
+By default, we OrientDB will use one cluster per class. All the records of a class go in the same cluster with the same name as the class.
 
-Even though by default one class = one cluster, a class can rely on multiple clusters. Why? This is because you can spawn records physically in multiple places. Example:
+Understanding the concepts of class and clusters, allows you to take advantage of the power of clusters while you're designing your new database.
+
+Even though by default strategy (class = one cluster), a class can rely on multiple clusters. Why? This is because you can spawn records physically in multiple places. Example:
 
 ![Class-Custer](http://www.orientdb.org/images/class-clusters.png)
 
@@ -20,11 +22,11 @@ The default cluster, in this case USA_customers, is used by default when the gen
 
 ![Class-Custer](http://www.orientdb.org/images/class-newrecord.png)
 
-When query the "Customer" class, all the involved clusters are scanned:
+When querying the "Customer" class, all the involved clusters are scanned:
 
 ![Class-Custer](http://www.orientdb.org/images/class-query.png)
 
-But if you know the type of customer you're looking for you can query *directly* the target cluster avoiding to scan all the others:
+But if you know the location of customer you're looking for you can query *directly* the target cluster and avoid having to scan all the others:
 
 ![Class-Custer](http://www.orientdb.org/images/class-query-cluster.png)
 
@@ -57,7 +59,7 @@ To view all clusters from clusters console run the [cluster](Console-Command-Clu
      TOTAL                                                                           23481 |
     ---------------------------------------------------------------------------------------+
 
-Since by default each class has own cluster we can query database's users by class or by cluster:
+Since by default each class has own cluster, we can query database's users by class or by cluster:
 
     orientdb> browse cluster OUser
 
