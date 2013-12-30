@@ -2,9 +2,9 @@ OrientDB introduced support for **Functions** in version 1.2.0. A **Function** i
 
 _NOTE: This guide refers to the last available release of OrientDB. For past revisions look at [Compatibility](https://github.com/orientechnologies/orientdb/wiki/Functions#compatibility)._
 
-These the features of OrientDB Functions:
+OrientDB Functions:
 - are persistent
-- can be written in Javascript, but Ruby, Scala, Java and other languages are coming
+- can be written in Javascript (Ruby, Scala, Java and other languages are coming)
 - can be executed via [Java](#Usage_via_Java_API), [REST](#Usage_via_HTTP_REST) and [Studio](https://github.com/orientechnologies/orientdb-studio/wiki)
 - can call each other
 - supports recursion
@@ -18,11 +18,13 @@ To start using Functions the simplest way is using the [Studio](https://github.c
     return a + b;
 ```
 
-Then click on the "Save" button. Well, your function has been saved and will appear on the left between the available functions. Now let's go to test it. On the bottom you will find your brand new function with 2 empty boxes. That's the place where to insert run-time parameter. Write 3 and 5 as parameters and click "Execute" to see the result. "8.0" will appear in the output box below.
+Click on the "Save" button. Your function has been saved and will appear on the left between the available functions. 
+
+Now let's go to test it. On the bottom you will find 2 empty boxes. This is where you can insert the parameters when invoking the function. Write 3 and 5 as parameters and click "Execute" to see the result. "8.0" will appear in the output box below.
 
 [[http://www.orientdb.org/images/orientdb-studio-function-sum.png]]
 
-# Where my functions are saved?
+# Where are my functions saved?
 
 Functions are saved in the database using the **OFunction** class and the following properties:
 - **name**, as the name of the function
@@ -32,13 +34,13 @@ Functions are saved in the database using the **OFunction** class and the follow
 
 ## Concurrent editing
 
-Since OrientDB uses 1 record per function, the MVCC mechanism is used against concurrent record updates. This means that concurrent developers can work on functions all together and in case anyone update the function you're saving an error is thrown.
+Since OrientDB uses 1 record per function, the [MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) mechanism is used to protect against concurrent record updates. 
 
 # Usage
 
 ## Usage via Java API
 
-Using OrientDB's functions from Java is straightforward. First get the reference to the Function Manager, get the right function and execute it passing the parameters if any. In this example parameters are passed by position:
+Using OrientDB's functions from Java is straightforward. First get the reference to the Function Manager, get the right function and execute it passing the parameters (if any). In this example parameters are passed by position:
 ```java
     ODatabaseDocumentTx db = new ODatabaseDocumentTx("local:/tmp/db");
     db.open("admin", "admin");
@@ -63,17 +65,17 @@ Below how to execute the "sum" function created before:
     http://localhost:2480/function/demo/sum/3/5
 ```
 
-This will return a HTTP 202 OK with text:
+This will return an HTTP 202 OK with text:
 ```
     8.0
 ```
 
 You can call with HTTP GET method only functions declared as "idempotent". Use HTTP POST to call any functions.
 
-For more information look at [HTTP REST protocol](OrientDB_REST#Function). To know how to write server-side function for web applications look at [Server-Side functions](#Server-Side_functions).
+For more information, see [HTTP REST protocol](OrientDB_REST#Function). To learn how to write server-side function for web applications, see [Server-Side functions](#Server-Side_functions).
 
 # Access to the databases from Functions
-OrientDB always binds the special variable "orient" to use OrientDB services from inside the functions. The most important methods are:
+OrientDB always binds a special variable "orient" to use OrientDB services from inside the functions. The most important methods are:
 - **orient.getGraph()**, returns the current transactional graph database instance
 - **orient.getGraphNoTx()**, returns the current non-transactional graph database instance
 - **orient.getDatabase()**, returns the current document database instance
@@ -86,18 +88,20 @@ OrientDB always binds the special variable "orient" to use OrientDB services fro
 
 ## Execute a query with external parameters
 
-Create the new function with name "getyUserRoles" with the parameter "user". Then write this code:
+Create a new function with name "getyUserRoles" with the parameter "user". Then write this code:
 ```javascript
     return orient.getDatabase().query("select roles from ouser where name = ?", name );
 ```
 
-The name parameter is bound as variable in Javascript! You can use to build your query.
+The name parameter is bound as variable in Javascript! You can use this variable to build your query.
 
 # Write your own repository classes
 
-Functions are the perfect place where to write the logic your application access to the database. You could adopt a [DDD](http://en.wikipedia.org/wiki/Domain-driven_design) approach letting to the function to work as [Repositories](http://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks_of_DDD) or [DAO](http://en.wikipedia.org/wiki/Data_access_object).
+Functions are the perfect place where to write the logic for your application to access to the database. You could adopt a [DDD](http://en.wikipedia.org/wiki/Domain-driven_design) approach letting to the function to work as [Repositories](http://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks_of_DDD) or [DAO](http://en.wikipedia.org/wiki/Data_access_object).
 
-This mechanism it's very powerful allowing to avoid re-deploying an application if database/query change. Furthermore each function is published and reachable via HTTP REST protocol allowing the automatic creation of a RESTful service.
+This mechanism provides a thin (or thick if you prefer) layer of encapsulation which may protect you from database changes.  
+
+Furthermore each function is published and reachable via HTTP REST protocol allowing the automatic creation of a RESTful service.
 
 ## Example
 
@@ -160,7 +164,7 @@ This function calls it self to find the factorial number for <code>&lt;num&gt;</
 
 # Server-Side functions
 
-Server-Side functions can be used as Servlet replacement. To know how to call a Server-Side function look at [Usage via HTTP REST](#Usage_via_HTTP_REST). When are called via HTTP REST protocol, OrientDB embeds two more variable:
+Server-Side functions can be used as Servlet replacement. To know how to call a Server-Side function, see [Usage via HTTP REST](#Usage_via_HTTP_REST). When server-side functions are called via HTTP REST protocol, OrientDB embeds two additional variable:
 - **request**, as the HTTP request and implemented by <code>OHttpRequestWrapper</code> class
 - **response**, as the HTTP request response implemented by <code>OHttpResponseWrapper</code> class
 - **util**, as an utility class with helper functions to use inside the functions. It's implemented by <code>OFunctionUtilWrapper</code> class
