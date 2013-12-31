@@ -39,7 +39,7 @@ To learn more on how to install Orient DB on specific environment please follow 
 - [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
 - [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
 
-## Other resources
+### Other resources
 - [How To Install and Use OrientDB on an Ubuntu 12.04 VPS](https://www.digitalocean.com/community/articles/how-to-install-and-use-orientdb-on-an-ubuntu-12-04-vps)
 
 
