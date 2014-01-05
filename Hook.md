@@ -1,8 +1,3 @@
-# Hook Java API
-
-
-# Introduction
-
 Hook works like a trigger. Hook lets to the user application to intercept internal events before and after each CRUD operation against records. You can use to write custom validation rules, to enforce security or even to orchestrate external events like the replication against a Relational DBMS.
 
 # The ORecordHook interface
