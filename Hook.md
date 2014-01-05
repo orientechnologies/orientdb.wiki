@@ -1,6 +1,6 @@
 Hook works like a trigger. Hook lets to the user application to intercept internal events before and after each CRUD operation against records. You can use to write custom validation rules, to enforce security or even to orchestrate external events like the replication against a Relational DBMS.
 
-# The ORecordHook interface
+## The ORecordHook interface
 
 A hook is an implementation of the interface [ORecordHook](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java):
 
@@ -16,7 +16,7 @@ A hook is an implementation of the interface [ORecordHook](http://code.google.co
     }
 ```
 
-# The ORecordHookAbstract abstract class
+## The ORecordHookAbstract abstract class
 
 OrientDB comes with an abstract implementation of the [ORecordHook](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java) interface called [ORecordHookAbstract.java](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHookAbstract.java). It switches the callback event calling seperate methods for each one:
 
@@ -31,9 +31,64 @@ OrientDB comes with an abstract implementation of the [ORecordHook](http://code.
       public void onRecordBeforeDelete(ORecord<?> iRecord){}
       public void onRecordAfterDelete(ORecord<?> iRecord){}
       ...
+    }
 ```
 
-# Hook example
+## The ODocumentHookAbstract abstract class
+When you want to catch event from Document only, the best way to create a hook is to extend the **ODocumentHookAbstract** abstract class. You can specify what classes you're interested in. In this way the callbacks will be called only to the document of specified classes.
+
+You can specify only the class you're interested or the classes you want to exclude. Example to include only the "Client" and "Provider" classes:
+
+    public class MyHook extends ODocumentHookAbstract {
+      public MyHook() {
+        setIncludeClasses("Client", "Provider");
+      }
+    }
+
+Example to get called for all the changes on documents of any class but "Log":
+
+    public class MyHook extends ODocumentHookAbstract {
+      public MyHook() {
+        setExcludeClasses("Log");
+      }
+    }
+
+## Self registration
+
+Hooks could be installed only to certain database instances, but in most of the cases you'd need to register it for each instance. To do this programmatically you can intercept the **onOpen()** and **onCreate()** callbacks from OrientDB to install hooks. All you need is to implement the **ODatabaseLifecycleListener** interface. Example:
+
+    public class MyHook extends ODocumentHookAbstract implements ODatabaseLifecycleListener {
+      public MyHook() {
+        // REGISTER MYSELF AS LISTENER TO THE DATABASE LIFECYCLE
+        Orient.instance().addDbLifecycleListener(this);
+      }
+      ...
+      @Override
+      public void onOpen(final ODatabase iDatabase) {
+        // REGISTER THE HOOK
+        ((ODatabaseComplex<?>)iDatabase).registerHook(this);
+      }
+
+      @Override
+      public void onCreate(final ODatabase iDatabase) {
+        // REGISTER THE HOOK
+        ((ODatabaseComplex<?>)iDatabase).registerHook(this);
+      }
+
+      @Override
+      public void onClose(final ODatabase iDatabase) {
+        // REGISTER THE HOOK
+        ((ODatabaseComplex<?>)iDatabase).unregisterHook(this);
+      }
+      ...
+      public RESULT onRecordBeforeCreate(final ODocument iDocument) {
+        // DO SOMETHING BEFORE THE DOCUMENT IS CREATED
+        ...
+      }
+      ...
+    }
+
+## Hook example
 
 In this example the events "*before-create*" and "*after-delete*" are called during the save() of the Profile object where:
 - *before-create* is used to check custom validation rules
