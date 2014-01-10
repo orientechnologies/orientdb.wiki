@@ -131,22 +131,21 @@ HTTP response:
 
 Gets informations about requested class.
 
-Syntax: `http://<server>:[<port>](<port>]/class/<database>/<class-name>`
+Syntax: `http://<server>:[<port>]/class/<database>/<class-name>`
 
 HTTP response:
 ```json
     { "class": {
         "name": "<class-name>"
-        "properties": {
-          <property-name> : {
-             "name": <property-name>,
-             "type": <property-type>,
-             "mandatory": <mandatory>,
-             "notNull": <not-null>,
-             "min": <min>,
-             "max": <max>
-           }
-        }
+        "properties": [
+          { "name": <property-name>,
+            "type": <property-type>,
+            "mandatory": <mandatory>,
+            "notNull": <not-null>,
+            "min": <min>,
+            "max": <max>
+          }
+        ]
       }
     }
 ```
@@ -154,40 +153,74 @@ For more information about properties look at the [[supported types|Types]], or 
 
 #### Example ###
 
-HTTP GET request: `http://localhost:2480/class/demo/Address`
+HTTP GET request: `http://localhost:2480/class/demo/OFunction`
 HTTP response:
 ```json
-    {
-        "class": {
-            "name": "Account",
-            "properties": {
-                "id": {
-                    "name": "id",
-                    "type": "INTEGER",
-                    "mandatory": false,
-                    "notNull": false,
-                    "min": null,
-                    "max": null
-                },
-                "binary": {
-                    "name": "binary",
-                    "type": "BINARY",
-                    "mandatory": false,
-                    "notNull": false,
-                    "min": null,
-                    "max": null
-                },
-                "birthDate": {
-                    "name": "birthDate",
-                    "type": "DATE",
-                    "mandatory": false,
-                    "notNull": false,
-                    "min": null,
-                    "max": null
-                }
-            }
+{
+    "name": "OFunction",
+    "superClass": "",
+    "alias": null,
+    "abstract": false,
+    "strictmode": false,
+    "clusters": [
+        7
+    ],
+    "defaultCluster": 7,
+    "records": 0,
+    "properties": [
+        {
+            "name": "language",
+            "type": "STRING",
+            "mandatory": false,
+            "readonly": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
+            "collate": "default"
+        },
+        {
+            "name": "name",
+            "type": "STRING",
+            "mandatory": false,
+            "readonly": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
+            "collate": "default"
+        },
+        {
+            "name": "idempotent",
+            "type": "BOOLEAN",
+            "mandatory": false,
+            "readonly": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
+            "collate": "default"
+        },
+        {
+            "name": "code",
+            "type": "STRING",
+            "mandatory": false,
+            "readonly": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
+            "collate": "default"
+        },
+        {
+            "name": "parameters",
+            "linkedType": "STRING",
+            "type": "EMBEDDEDLIST",
+            "mandatory": false,
+            "readonly": false,
+            "notNull": false,
+            "min": null,
+            "max": null,
+            "collate": "default"
         }
-    }
+    ]
+}
 ```
 ### POST - Class ###
 
