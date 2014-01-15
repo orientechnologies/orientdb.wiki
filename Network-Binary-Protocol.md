@@ -269,15 +269,15 @@ Each request has own format depending of the operation requested. The operation 
   <tr><td>DB_RELOAD</td><td>73</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc4</td></tr>
   <tr><td>DB_LIST<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
 
-  <tr><td>REQUEST_PUSH_RECORD<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
-  <tr><td>REQUEST_PUSH_DISTRIB_CONFIG<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
-  <tr><td>REQUEST_DB_COPY<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc8</td></tr>
-  <tr><td>REQUEST_REPLICATION<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
-  <tr><td>REQUEST_CLUSTER<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
-  <tr><td>REQUEST_DB_TRANSFER<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0.2</td></tr>
-  <tr><td>REQUEST_REPLICATION<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
-  <tr><td>REQUEST_DB_FREEZE<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
-  <tr><td>REQUEST_DB_RELEASE<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
+  <tr><td>REQUEST_PUSH_RECORD<td>79</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+  <tr><td>REQUEST_PUSH_DISTRIB_CONFIG<td>80</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+  <tr><td>REQUEST_DB_COPY<td>90</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc8</td></tr>
+  <tr><td>REQUEST_REPLICATION<td>91</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
+  <tr><td>REQUEST_CLUSTER<td>92</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
+  <tr><td>REQUEST_DB_TRANSFER<td>93</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0.2</td></tr>
+  <tr><td>REQUEST_REPLICATION<td>91</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+  <tr><td>REQUEST_DB_FREEZE<td>94</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
+  <tr><td>REQUEST_DB_RELEASE<td>95</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
 </table>
 
 # <a name="wiki-Response">Response</a>
