@@ -237,7 +237,7 @@ Each request has own format depending of the operation requested. The operation 
   <tr><td>DB_CREATE</td><td>4</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
   <tr><td>DB_CLOSE</td><td>5</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
   <tr><td>DB_EXIST</td><td>6</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DB_DROP</td><td>7</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>DB_DELETE</td><td>7</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
   <tr><td>DB_SIZE</td><td>8</td><td>Database (DB_OPEN operation)</td><td>Returns the database size in bytes</td><td>no</td><td>0.9.25</td></tr>
   <tr><td>DB_COUNTRECORDS</td><td>9</td><td>Database (DB_OPEN operation)</td><td>Returns the total number of records in the database</td><td>no</td><td>0.9.25</td></tr>
   <tr><td>DATACLUSTER_ADD</td><td>10</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
@@ -749,7 +749,7 @@ Ability to set cluster id during cluster creation was added.
 Synchronous commands can send fetched records like asynchronous one.
 
 ## <a name="wiki-Version_16">Version 16</a>
-Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, DB_DROP, DB_EXIST commands.
+Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, DB_DELETE, DB_EXIST commands.
 This is required to support both local and plocal storages.
 ## <a name="wiki-Version_15">Version 15</a>
 
