@@ -28,7 +28,7 @@ Current protocol version for 1.6.0-SNAPSHOT: **19**. Look at [compatibility](#Co
   - [DB_SIZE](#DB_SIZE)
   - [DB_COUNTRECORDS](#DB_COUNTRECORDS)
   - [DATACLUSTER_ADD](#DATACLUSTER_ADD)
-  - [DATACLUSTER_REMOVE](#DATACLUSTER_REMOVE)
+  - [DATACLUSTER_DROP](#DATACLUSTER_DROP)
   - [DATACLUSTER_COUNT](#DATACLUSTER_COUNT)
       - [Example](#DATACLUSTER_COUNT-Example)
   - [DATACLUSTER_DATARANGE](#DATACLUSTER_DATARANGE)
@@ -457,7 +457,7 @@ Response: (new-cluster:short)
 Where: type is one of "PHYSICAL" or "MEMORY".
 If cluster-id is -1 (recommended value) new cluster id will be generated.
 
-## <a name="wiki-DATACLUSTER_REMOVE">DATACLUSTER_REMOVE</a>
+## <a name="wiki-DATACLUSTER_DROP">DATACLUSTER_DROP</a>
 
 Remove a cluster.
 ```
