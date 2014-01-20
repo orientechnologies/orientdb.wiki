@@ -24,7 +24,7 @@ Current protocol version for 1.6.0-SNAPSHOT: **19**. Look at [compatibility](#Co
   - [DB_CLOSE](#DB_CLOSE)
   - [DB_EXIST](#DB_EXIST)
   - [DB_RELOAD](#DB_RELOAD)
-  - [DB_DELETE](#DB_DELETE)
+  - [DB_DROP](#DB_DROP)
   - [DB_SIZE](#DB_SIZE)
   - [DB_COUNTRECORDS](#DB_COUNTRECORDS)
   - [DATACLUSTER_ADD](#DATACLUSTER_ADD)
@@ -416,7 +416,7 @@ Request:  empty
 Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)]
 ```
 
-## <a name="wiki-DB_DELETE">DB_DELETE</a>
+## <a name="wiki-DB_DROP">DB_DROP</a>
 
 Removes a database from the OrientDB Server instance. It returns nothing if the database has been deleted or throws a OStorageException if the database doesn't exists.
 
@@ -750,7 +750,7 @@ Ability to set cluster id during cluster creation was added.
 Synchronous commands can send fetched records like asynchronous one.
 
 ## <a name="wiki-Version_16">Version 16</a>
-Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, DB_DELETE, DB_EXIST commands.
+Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, REQUEST_DB_DROP, REQUEST_DB_EXIST commands.
 This is required to support both local and plocal storages.
 ## <a name="wiki-Version_15">Version 15</a>
 
