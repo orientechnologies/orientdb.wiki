@@ -231,52 +231,53 @@ Each request has own format depending of the operation requested. The operation 
 
 <table>
   <tr><th>Command</th><th>Value as byte</th><td>**Require authentication?**</td><th>Description</th><td>Can asynchronous? (no response)</td><td>Since</td></tr>
-  <tr><td>SHUTDOWN</td><td>1</td><td>Server (CONNECT operation)</td><td>Shut down the server</td><td>no</td><td></td></tr>
-  <tr><td>CONNECT</td><td>2</td><td></td><td>First operation to access to server commands</td><td>no</td><td></td></tr>
-  <tr><td>DB_OPEN</td><td>3</td><td></td><td>First operation to access to the database</td><td>no</td><td></td></tr>
-  <tr><td>DB_CREATE</td><td>4</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DB_CLOSE</td><td>5</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DB_EXIST</td><td>6</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DB_DELETE</td><td>7</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DB_SIZE</td><td>8</td><td>Database (DB_OPEN operation)</td><td>Returns the database size in bytes</td><td>no</td><td>0.9.25</td></tr>
-  <tr><td>DB_COUNTRECORDS</td><td>9</td><td>Database (DB_OPEN operation)</td><td>Returns the total number of records in the database</td><td>no</td><td>0.9.25</td></tr>
-  <tr><td>DATACLUSTER_ADD</td><td>10</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DATACLUSTER_DROP<td>11</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DATACLUSTER_COUNT</td><td>12</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DATACLUSTER_DATARANGE</td><td>13</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DATACLUSTER_COPY</td><td>14</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DATACLUSTER_LH_CLUSTER_IS_USED</td><td>16</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td>1.2.0<td></td></tr>
-  <tr><td>DATASEGMENT_ADD</td><td>20</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DATASEGMENT_DROP</td><td>21</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_SHUTDOWN</td><td>1</td><td>Server (CONNECT operation)</td><td>Shut down the server</td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_CONNECT</td><td>2</td><td></td><td>First operation to access to server commands</td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DB_OPEN</td><td>3</td><td></td><td>First operation to access to the database</td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DB_CREATE</td><td>4</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DB_CLOSE</td><td>5</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DB_EXIST</td><td>6</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DB_DROP</td><td>7</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DB_SIZE</td><td>8</td><td>Database (DB_OPEN operation)</td><td>Returns the database size in bytes</td><td>no</td><td>0.9.25</td></tr>
+  <tr><td>REQUEST_DB_COUNTRECORDS</td><td>9</td><td>Database (DB_OPEN operation)</td><td>Returns the total number of records in the database</td><td>no</td><td>0.9.25</td></tr>
+  <tr><td>REQUEST_DATACLUSTER_ADD</td><td>10</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DATACLUSTER_DROP<td>11</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DATACLUSTER_COUNT</td><td>12</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DATACLUSTER_DATARANGE</td><td>13</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DATACLUSTER_COPY</td><td>14</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DATACLUSTER_LH_CLUSTER_IS_USED</td><td>16</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.2.0</td></tr>
+  <tr><td>REQUEST_DATASEGMENT_ADD</td><td>20</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DATASEGMENT_DROP</td><td>21</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
   <tr><td>REQUEST_RECORD_METADATA</td><td>29</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.4.0</td></tr>
-  <tr><td>RECORD_LOAD</td><td>30</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>RECORD_CREATE</td><td>31</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-  <tr><td>RECORD_UPDATE</td><td>32</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-  <tr><td>RECORD_DELETE</td><td>33</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-  <tr><td>RECORD_COPY</td><td>34</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-  <tr><td>REQUEST_RECORD_CHANGE_IDENTITY</td><td>35</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td>1.2.0<td></td></tr>
+  <tr><td>REQUEST_RECORD_LOAD</td><td>30</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_RECORD_CREATE</td><td>31</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
+  <tr><td>REQUEST_RECORD_UPDATE</td><td>32</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
+  <tr><td>REQUEST_RECORD_DELETE</td><td>33</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
+  <tr><td>REQUEST_RECORD_COPY</td><td>34</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
   <tr><td>REQUEST_POSITIONS_HIGHER</td><td>36</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
   <tr><td>REQUEST_POSITIONS_LOWER</td><td>37</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
   <tr><td>REQUEST_RECORD_CLEAN_OUT</td><td>38</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
   <tr><td>REQUEST_POSITIONS_FLOOR</td><td>39</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-  <tr><td>COUNT (DEPRECATED: USE REQUEST_DATACLUSTER_COUNT)</td><td>40</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>COMMAND</td><td>41</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_COUNT (DEPRECATED: USE REQUEST_DATACLUSTER_COUNT)</td><td>40</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_COMMAND</td><td>41</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
   <tr><td>REQUEST_POSITIONS_CEILING</td><td>42</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.3.0</td></tr>
-  <tr><td>TX_COMMIT</td><td>60</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>CONFIG_GET</td><td>70</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>CONFIG_SET</td><td>71</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>CONFIG_LIST</td><td>72</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>DB_RELOAD</td><td>73</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc4</td></tr>
-  <tr><td>DB_LIST<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+  <tr><td>REQUEST_TX_COMMIT</td><td>60</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_CONFIG_GET</td><td>70</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_CONFIG_SET</td><td>71</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_CONFIG_LIST</td><td>72</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DB_RELOAD</td><td>73</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc4</td></tr>
+  <tr><td>REQUEST_DB_LIST<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
 
   <tr><td>REQUEST_PUSH_RECORD<td>79</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
   <tr><td>REQUEST_PUSH_DISTRIB_CONFIG<td>80</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
   <tr><td>REQUEST_DB_COPY<td>90</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc8</td></tr>
-  <tr><td>REQUEST_REPLICATION<td>91</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+  <tr><td>REQUEST_REPLICATION<td>91</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
   <tr><td>REQUEST_CLUSTER<td>92</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
   <tr><td>REQUEST_DB_TRANSFER<td>93</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0.2</td></tr>
   <tr><td>REQUEST_DB_FREEZE<td>94</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
   <tr><td>REQUEST_DB_RELEASE<td>95</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
+<tr><td>REQUEST_DATACLUSTER_FREEZE<td>96</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+  <tr><td>REQUEST_DATACLUSTER_RELEASE<td>97</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
 </table>
 
 # <a name="wiki-Response">Response</a>
