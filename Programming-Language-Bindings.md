@@ -139,14 +139,14 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="3">
         <center><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></center>
     </td>
-    <td><a href="https://github.com/gabipetrovay/node-orientdb">orientdb</a></td>
+    <td><a href="https://github.com/nitrog7/node-orientdb">node-orientdb</a></td>
     <td>Native</td>
-    <td>Binary protocol, in development yet. Branched from <a href="https://github.com/yojimbo87/east">east</a> </td>
+    <td>Binary protocol, new branch that has been updated with the latest functionality. Tested on 1.7.0. Branched from <a href="https://github.com/gabipetrovay/node-orientdb">gabipetrovay</a></td>
 </tr>
 <tr>
-    <td><a href="https://github.com/maggiolo00/node-orientdb">Node-OrientDB</a></td>
+    <td><a href="https://github.com/Havelaer/node-orientdb-http">node-orientdb-http</a></td>
     <td>HTTP</td>
-    <td>HTTP protocol based on JS driver</td>
+    <td>RESTful HTTP protocol. Tested on 1.6.1</td>
 </tr>
 <tr>
     <td><a href="https://github.com/entrendipity/gremlin-node">Gremlin-Node</a></td>
