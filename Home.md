@@ -76,7 +76,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [[Javascript-API|Javascript-API]]
 - [[HTTP RESTful API|OrientDB-REST]]
 - [[NodeJS]]
-  - [[node-orientdb]]
+  - [[orientdb-binary]]
     - [Document API](https://github.com/nitrog7/node-orientdb/wiki/Document-Database)
     - [Graph API](https://github.com/nitrog7/node-orientdb/wiki/Graph-Database)
     - [Tutorial with ExpressJS](https://github.com/nitrog7/node-orientdb/wiki/ExpressJS-and-OrientDB)
