@@ -1,6 +1,3 @@
-# Extends OrientDB server
-
-
 # Introduction
 
 The OrientDB Server is a customizable platform to build powerful server component and applications.
