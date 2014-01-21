@@ -34,7 +34,7 @@ Current protocol version for 1.6.0-SNAPSHOT: **19**. Look at [compatibility](#Co
   - [DATACLUSTER_DATARANGE](#DATACLUSTER_DATARANGE)
       - [Example](#DATACLUSTER_DATARANGE-Example)
   - [DATASEGMENT_ADD](#DATASEGMENT_ADD)
-  - [DATASEGMENT_REMOVE](#DATASEGMENT_REMOVE)
+  - [DATASEGMENT_DROP](#DATASEGMENT_DROP)
   - [RECORD_LOAD](#RECORD_LOAD)
   - [RECORD_CREATE](#RECORD_CREATE)
   - [RECORD_UPDATE](#RECORD_UPDATE)
@@ -513,7 +513,7 @@ Request:  (name:string)(location:string)
 Response: (new-datasegment-id:int)
 ```
 
-## <a name="wiki-DATASEGMENT_REMOVE">DATASEGMENT_REMOVE</a>
+## <a name="wiki-DATASEGMENT_DROP">DATASEGMENT_DROP</a>
 
 Drop a data segment.
 ```
