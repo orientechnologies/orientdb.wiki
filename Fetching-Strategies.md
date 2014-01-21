@@ -1,9 +1,7 @@
-# Fetching strategies
-
 Starting from release 0.9.20, OrientDB supports fetching strategies by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records.
 
 Example:
-```java
+```
     Invoice
      3:100 
        |
