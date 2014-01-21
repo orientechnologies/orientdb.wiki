@@ -12,6 +12,13 @@
 ### Books
 <a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
 
+### YouTube
+- [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E)
+- [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw)
+- [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII)
+- [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw)
+- [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
+
 ## Migrations
 Look at the [[Upgrade]] page to see the difference between versions and how to upgrade. Below the quick link to the upgrade of last versions:
 - [Migration from version 1.5.x to version 1.6.x](wiki/Migration-from-1.5.x-to-1.6.x)
@@ -68,6 +75,11 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [[Scala API|Scala-Language]]
 - [[Javascript-API|Javascript-API]]
 - [[HTTP RESTful API|OrientDB-REST]]
+- [[NodeJS]]
+  - [[node-orientdb]]
+    - [Document API](https://github.com/nitrog7/node-orientdb/wiki/Document-Database)
+    - [Graph API](https://github.com/nitrog7/node-orientdb/wiki/Graph-Database)
+    - [Tutorial with ExpressJS](https://github.com/nitrog7/node-orientdb/wiki/ExpressJS-and-OrientDB)
 - [[Other languages|Programming-Language-Bindings]]
 
 ### Query languages
