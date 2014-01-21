@@ -114,7 +114,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
     - [[JMX-Plugin|JMX-Plugin]]
     - [[Distributed Server|Distributed-Configuration]]
     - [[Server-side script interpreter|Javascript-Command#enable_server_side_scripting]]
-    - [Write your own](Extend-Server)
+    - [Write your own](wiki/Extend-Server)
   - [[HTTP RESTful Protocol|OrientDB-REST]]
   - [[Network-Binary-Protocol|Network-Binary-Protocol]]
   - [[Wrapping-As-A-Windows-Service|Wrapping-As-A-Windows-Service]]
