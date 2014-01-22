@@ -2,8 +2,12 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 
 <table width="100%">
 <tr>
+<td><h3>First Tutorial</h3></td>
+<td><h3>Books</h3></td>
+<td><h3>Other tutorials</h3></td>
+</tr>
+<tr>
 <td>
-<h1>First Tutorial</h1>
 <ul>
 <li> [[Introduction to the NoSQL world|Tutorial:-Introduction-to-the-NoSQL-world]]</li>
 <li> [[Document and graph model|Tutorial:-Document-and-graph-model]]</li>
@@ -21,7 +25,6 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 </ul>
 </td>
 <td>
-<h2>Books</h2>
 <a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
 </td>
 </tr>
