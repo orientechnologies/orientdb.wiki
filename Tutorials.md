@@ -3,7 +3,7 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 <table width="100%">
 <tr>
 <td><h3>First Tutorial</h3></td>
-<td><h3>Other tutorials</h3></td>
+<td><h3>Video tutorial</h3></td>
 <td><h3>Books</h3></td>
 </tr>
 <tr>
@@ -28,7 +28,7 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 <a href="http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html">
 <img width="250" src="http://upload.wikimedia.org/wikipedia/commons/3/3a/GraphDatabase_PropertyGraph.png">
 <br>
-Getting Started with OrientDB<br>Video Tutorial by Petter Graff</a></li>
+Getting Started with OrientDB<br>by Petter Graff</a></li>
 <br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
 </td>
 <td style="vertical-align: top;">
