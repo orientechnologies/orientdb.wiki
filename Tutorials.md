@@ -1,8 +1,9 @@
 This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
 
-<table>
+<table width="100%">
 <tr>
 <td>
+<h1>First Tutorial</h1>
 <ul>
 <li> [[Introduction to the NoSQL world|Tutorial:-Introduction-to-the-NoSQL-world]]</li>
 <li> [[Document and graph model|Tutorial:-Document-and-graph-model]]</li>
