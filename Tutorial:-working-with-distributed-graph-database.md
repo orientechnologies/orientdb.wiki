@@ -1,4 +1,4 @@
-[[Previous (Setup a distributed database)|Tutorial:-setup-a-distributed-database]]
+[[Previous (Setup a distributed database)|Tutorial:-setup-a-distributed-database]] - [[Next (Tutorials Page)|Tutorials]]
 
 Now that a server joined the distributed cluster all the clients are constantly notified about it, so in case of failure they switch transparently to the next available server. Check this by using the console. When OrientDB runs in distributed configuration the current cluster shape is visible with "[info](Console-Command-Info)" command.
 
@@ -103,4 +103,4 @@ Aligned! You can do the same with N servers where every server is a Master. Ther
 
 For more information look at [[Distributed Architecture|Distributed-Architecture#how-does-it-work]].
 
-[[Previous (Setup a distributed database)|Tutorial:-setup-a-distributed-database]]
+[[Previous (Setup a distributed database)|Tutorial:-setup-a-distributed-database]] - [[Next (Tutorials Page)|Tutorials]]
