@@ -53,17 +53,7 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 - [.NET tutorial](https://github.com/yojimbo87/OrientDB-NET.binary/wiki)
 
 ## External tutorials ##
-### English ###
-
-OrientDB User's Guide on a step-by-step tutorial approach :
-- [Introduction to the NoSQL world](http://www.assembla.com/wiki/show/dXFHzgy-mr4jN5eJe5cbCb/Introduction_to_the_NoSQL_world)
-- [First use](http://www.assembla.com/wiki/show/orientdb/First_use)
-- [Cluster and RecordID Concepts](http://www.assembla.com/wiki/show/orientdb/Cluster_and_RecordID_Concepts)
-- [SQL Query on a NoSQL database](http://www.assembla.com/wiki/show/orientdb/SQL_Query_on_a_NoSQL_database)
-- [SQL commands](http://www.assembla.com/spaces/orientdb/wiki/SQL_commands)
-- [The Java API](http://www.assembla.com/spaces/orientdb/wiki/The_Java_API_)
-
-#### Miscellaneous ####
+### Miscellaneous ####
 - [[Graph-Ed-Tutorial|Graph-Ed-Tutorial]], a step-by-step tutorial to use OrientDB as pure GraphDB starting from the download till the execution of GREMLIN queries
 - [Graph databases OrientDB to the rescue](http://www.odino.org/327/graph-databases-orientdb-to-the-rescue)
 - [Graph in PHP through OrientDB](http://www.odino.org/328/graph-in-php-through-orientdb)
