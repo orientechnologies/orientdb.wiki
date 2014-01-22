@@ -1,23 +1,33 @@
 This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
 
-### Books
+<table>
+<tr>
+<td>
+<ul>
+<li> [[Introduction to the NoSQL world|Tutorial:-Introduction-to-the-NoSQL-world]]</li>
+<li> [[Document and graph model|Tutorial:-Document-and-graph-model]]</li>
+<li> [[Installation|Tutorial:-Installation]]</li>
+<li> [[Run the server|Tutorial:-Run-the-server]]</li>
+<li> [[Run the console|Tutorial:-Run-the-console]]</li>
+<li> [[Classes|Tutorial:-Classes]]</li>
+<li> [[Clusters|Tutorial:-Clusters]]</li>
+<li> [[Record ID|Tutorial:-Record-ID]]</li>
+<li> [[SQL select|Tutorial:-SQL-select]]</li>
+<li> [[Relationships|Tutorial:-Relationships]]</li>
+<li> [[Working with graphs|Tutorial:-Working-with-graphs]]</li>
+<li> [[Setup a distributed database|Tutorial:-Setup-a-distributed-database]]</li>
+<li> [[Working with distributed graph database|Tutorial:-working-with-distributed-graph-database]]</li>
+</ul>
+</td>
+<td>
+<h2>Books</h2>
 <a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
+</td>
+</tr>
+</table>
 
-### Basics ###
-
-- [[Introduction to the NoSQL world|Tutorial:-Introduction-to-the-NoSQL-world]]
-- [[Document and graph model|Tutorial:-Document-and-graph-model]]
-- [[Installation|Tutorial:-Installation]]
-- [[Run the server|Tutorial:-Run-the-server]]
-- [[Run the console|Tutorial:-Run-the-console]]
-- [[Classes|Tutorial:-Classes]]
-- [[Clusters|Tutorial:-Clusters]]
-- [[Record ID|Tutorial:-Record-ID]]
-- [[SQL select|Tutorial:-SQL-select]]
-- [[Relationships|Tutorial:-Relationships]]
-- [[Working with graphs|Tutorial:-Working-with-graphs]]
-- [[Setup a distributed database|Tutorial:-Setup-a-distributed-database]]
-- [[Working with distributed graph database|Tutorial:-working-with-distributed-graph-database]]
+### 3rdy party tutorials
+http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html
 
 ### Java tutorial ###
 
