@@ -28,7 +28,9 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 <a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
 </td>
 <td>
-<a href="http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html">Getting Started with OrientDB - Video Tutorial by Petter Graff</a>
+<ul>
+<li><a href="http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html">Getting Started with OrientDB - Video Tutorial by Petter Graff</a></li>
+</ul>
 </td>
 </tr>
 </table>
