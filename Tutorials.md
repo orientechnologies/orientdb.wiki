@@ -7,7 +7,7 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 <td><h3>Other tutorials</h3></td>
 </tr>
 <tr>
-<td>
+<td style="vertical-align: top;">
 <ul>
 <li> [[Introduction to the NoSQL world|Tutorial:-Introduction-to-the-NoSQL-world]]</li>
 <li> [[Document and graph model|Tutorial:-Document-and-graph-model]]</li>
@@ -24,10 +24,10 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 <li> [[Working with distributed graph database|Tutorial:-working-with-distributed-graph-database]]</li>
 </ul>
 </td>
-<td>
+<td style="vertical-align: top;">
 <a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
 </td>
-<td>
+<td style="vertical-align: top;">
 <ul>
 <li><a href="http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html">Getting Started with OrientDB - Video Tutorial by Petter Graff</a></li>
 </ul>
