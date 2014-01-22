@@ -29,10 +29,10 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 <br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
 </td>
 <td style="vertical-align: top;">
-<ul>
-<li><a href="http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html">Getting Started with OrientDB - Video Tutorial by Petter Graff</a></li>
-</ul>
-<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
+<img width="250" src="http://upload.wikimedia.org/wikipedia/commons/3/3a/GraphDatabase_PropertyGraph.png">
+<br>
+<a href="http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html">Getting Started with OrientDB<br>Video Tutorial by Petter Graff</a></li>
+<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
 </td>
 </tr>
 </table>
