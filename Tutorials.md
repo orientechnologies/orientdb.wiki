@@ -3,8 +3,8 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 <table width="100%">
 <tr>
 <td><h3>First Tutorial</h3></td>
-<td><h3>Books</h3></td>
 <td><h3>Other tutorials</h3></td>
+<td><h3>Books</h3></td>
 </tr>
 <tr>
 <td style="vertical-align: top;">
@@ -25,15 +25,15 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 </ul>
 </td>
 <td style="vertical-align: top;">
-<a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
-<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
-</td>
-<td style="vertical-align: top;">
 <a href="http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html">
 <img width="250" src="http://upload.wikimedia.org/wikipedia/commons/3/3a/GraphDatabase_PropertyGraph.png">
 <br>
 Getting Started with OrientDB<br>Video Tutorial by Petter Graff</a></li>
 <br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
+</td>
+<td style="vertical-align: top;">
+<a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
+<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
 </td>
 </tr>
 </table>
