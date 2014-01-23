@@ -44,6 +44,17 @@ This is the list of the known drivers to use OrientDB through different language
     <td>Binary protocol, new branch that has been updated with the latest functionality. Tested on 1.7.0. Branched from <a href="https://github.com/gabipetrovay/node-orientdb">gabipetrovay</a></td>
 </tr>
 <tr>
+    <td><a href="https://github.com/Havelaer/node-orientdb-http">node-orientdb-http</a></td>
+    <td>HTTP</td>
+    <td>RESTful HTTP protocol. Tested on 1.6.1</td>
+</tr>
+<tr>
+    <td><a href="https://github.com/entrendipity/gremlin-node">Gremlin-Node</a></td>
+    <td></td>
+    <td>to execute Gremlin queries against a remote OrientDB server</td>
+</tr>
+
+<tr>
     <td rowspan="3">
         <center><a href="https://en.wikipedia.org/wiki/Scala_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/en/8/85/Scala_logo.png" alt="Scala" height="50px"/></a></center>
     </td>
@@ -140,16 +151,6 @@ This is the list of the known drivers to use OrientDB through different language
     <td><a href="https://github.com/emehrkay/Compass">Python</a></td>
     <td>HTTP</td>
     <td></td>
-</tr>
-<tr>
-    <td><a href="https://github.com/Havelaer/node-orientdb-http">node-orientdb-http</a></td>
-    <td>HTTP</td>
-    <td>RESTful HTTP protocol. Tested on 1.6.1</td>
-</tr>
-<tr>
-    <td><a href="https://github.com/entrendipity/gremlin-node">Gremlin-Node</a></td>
-    <td></td>
-    <td>to execute Gremlin queries against a remote OrientDB server</td>
 </tr>
 
 <tr>
