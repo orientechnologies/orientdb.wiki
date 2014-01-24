@@ -73,7 +73,7 @@ You don't need to convert Java and Scala collections manually (even don't need t
     	implicit def dbWrapper(db: OObjectDatabaseTx) = new {
     		def queryBySql[T](sql: String, params: AnyRef*): List[T] = {
     			val params4java = params.toArray
-    			val results: java.util.List[T] = db.query(new OSQLSynchQuery[[T|SQL]], params4java: _*)
+    			val results: java.util.List[T] = db.query(new OSQLSynchQuery[T](sql), params4java: _*)
     			results.asScala.toList
     		}
     	}
