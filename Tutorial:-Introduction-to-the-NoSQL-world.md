@@ -12,6 +12,6 @@ NoSQL based solutions provide in general powerful, scalable and flexible way to 
 - **Document databases**: data model consists of document collections where single document can have multiple fields, without necessarily defining a schema. The best known and used are MongoDB, CouchDB and ArangoDB;
 - **Graph databases**: domain model consists of vertices interconnected by edges which creates a rich graph structure. Examples of this group are for example OrientDB, Neo4J, Sones and InfinityGraph.
 
-Each of these categories has its own peculiarities and limitations. There is not a single solutions which is better than all the others, however certain types of databases are better at solving specific problems which leads to the motto of NoSQL: choose the best tool for your specific case. In the following parts of this turotial we will look closely at **OrientDB**, an open source NoSQL product of new generation.
+Each of these categories has its own peculiarities and limitations. There is not a single solutions which is better than all the others, however certain types of databases are better at solving specific problems which leads to the motto of NoSQL: choose the best tool for your specific case. In the following parts of this tutorial we will look closely at **OrientDB**, an open source NoSQL product of new generation.
 
 [Next (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model)
