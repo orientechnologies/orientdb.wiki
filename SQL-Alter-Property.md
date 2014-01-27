@@ -48,7 +48,7 @@ Supported attribute names are:
 ### Set a custom field on property
 
 ```java
-    alter property Foo.bar1 custom stereotype visible
+    alter property Foo.bar1 custom stereotype = visible
 ```
 
 To create a property use the [[Create Property|SQL-Create-Property]] command, to remove a property use the [Drop Property](SQLRemoveProperty) command.
