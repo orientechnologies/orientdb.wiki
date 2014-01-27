@@ -164,7 +164,7 @@ _NOTE: available since 1.2.0_
 
 Let's use an example: Let's assume you created a class "Invoice" and 2 clusters "invoice2011" and "invoice2012". 
 
-You cam mow query all the invoices by using the class as target in SQL select:
+You can now query all the invoices by using the class as target in SQL select:
 ```
 SELECT FROM Invoice
 ```
