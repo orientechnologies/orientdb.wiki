@@ -1,7 +1,3 @@
-# Multi-threading and Multi-database management
-
-# Introduction
-
 OrientDB supports multi-threads access to the database. <code>ODatabase*</code> instances are not thread-safe, so you've to get *an instance per thread* and each database instance can be used *only in one thread per time*.
 
 Multiple database instances points to the same storage by using the same URL. In this case Storage is thread-save and orchestrates requests from different <code>ODatabase*</code> instances.
