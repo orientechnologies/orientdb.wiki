@@ -1,15 +1,16 @@
-Previous: [[Tutorials]]   -   Next: [[Java Tutorial: Dunno]]
+Previous: [[Tutorials]]   -   Next: [[Java Tutorial: Document API]]
 
 If you're only used to traditional RDBMS databases, you'll find that OrientDB is a very different beast: being it able to support a document mode, a graph mode, and an object-oriented mode different Java APIs are required. But there are some similarities too: in a roughly similar way to JDBC, a [Blueprints](https://github.com/tinkerpop/blueprints/) API exists, made by Tinkerpop, which supports the basic operations on a graph database. There is an OrientDB "driver" (or, better, "adapter") which makes it possible to operate without having to deal with OrientDB classes, and the resulting code should be mainly portable (Blueprints offers more adapters for other graph database products).
 
 In any case, if you need to tweak with the database configuration you need to directly use the OrientDB APIs. Of course, a good idea is to use a mix: Blueprints when you can, and the OrientDB APIs when you need.
 
-
 ### OrientDB Java APIs
+OrientDB comes with 3 different APIs. Pick your based on your model (for more information look at [Java API](Java-API)):
+- Graph API
+- Document API
+- Object API
 
-TODO
-
-### Tinkerpop Blueprints APIs
+### Graph API
 
 #### Connecting to a database
 
@@ -111,4 +112,4 @@ PENDING: example with definition of properties
 
 
 
-Previous: [[Tutorials]]   -   Next: [[Java Tutorial: Dunno]]
+Previous: [[Tutorials]]   -   Next: [[Java Tutorial: Document API]]
