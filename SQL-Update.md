@@ -13,13 +13,13 @@ Where:
 - **SET** updates the field
 - **INCREMENT** increments the field by the value. If the record had 10 as value and "INCREMENT value = 3" is executed, then the new value will be 13. This is useful for atomic updates of counters. Use negative numbers to decrement.
 
-For COLLECTIONS:
+### For COLLECTIONS
 
 ```sql
     UPDATE <class>|cluster:<cluster>> [[<field-name> = <field-value>](ADD|REMOVE])[<field-name> = <field-value>](,)* [<conditions>](WHERE)
 ```
 
-For MAPS:
+### For MAPS
 
 ```sql
     UPDATE <class>|cluster:<cluster>> [[<field-name> = <map-key> [,<map-value>]](PUT|REMOVE])[<field-name> = <map-key> [,<map-value>]](,)* [<conditions>](WHERE)
