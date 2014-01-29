@@ -53,7 +53,7 @@ To check if a database exists in a server via API use the <code>OServerAdmin.exi
 ```java
     // CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
     OServerAdmin serverAdmin = new OServerAdmin("remote:localhost/GratefulDeadConcerts").connect("admin", "admin");
-    serverAdmin.existsDatabase();
+    serverAdmin.existsDatabase("local");
 ```
 
 
