@@ -126,4 +126,6 @@ Now let's make things more complicated. Get all the restaurants where Luca's fri
 
 Cool, isn't?
 
+For more information look at [Graph API](Graph-Database-Tinkerpop).
+
 [[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]
