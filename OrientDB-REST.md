@@ -898,7 +898,7 @@ Execute a query against the database. Query means only idempotent commands like 
 Syntax: `http://<server>:[<port>]/query/<database>/<language>/<query-text>[/<limit>][/<fetchPlan>]`
 
 Where:
-- *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
+- *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" only. Gremlin language cannot be executed with **query** because it cannot guarantee to be idempotent. To execute Gremlin use [command](OrientDB-REST#command) instead.
 - *`query-text`* is the text containing the query to execute
 - *`limit`* is the maximum number of record to return. Optional, default is 20
 - *`fetchPlan`* is the fetching strategy to use. For more information look at [[Fetching Strategies|Fetching-Strategies]]. Optional, default is *:1 (1 depth level only)
@@ -906,7 +906,7 @@ Where:
 Other key points:
 - To use commands that change the database (non-idempotent), see the [POST – Command section](#postCommand)
 - The command-text included in the URL must be encoded as per a normal URL
-- See the [[SQL section|SQL]], or the [[Gremlin introduction|gremlin]] for the type of queries that can be sent
+- See the [[SQL section|SQL]] for the type of queries that can be sent
 
 #### Example ###
 
