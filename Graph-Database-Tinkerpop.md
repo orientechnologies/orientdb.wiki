@@ -313,6 +313,62 @@ The same variants apply also to the ```getEdges()``` method as:
 - ```getEdgesOfClass(String className)``` and
 - ```getEdgesOfClass(String className, boolean polymorphic)```
 
+## Working on detached elements
+
+When you work with Web Applications, it’s very common to query elements and render them to the user to let him to apply some changes. Once the user updates some fields and press the “save” button, what happens?
+
+Before now the developer had to track the changes in a separate structure, load the vertex/edge from the database and apply the changes to the element.
+
+Starting from OrientDB v1.7 we added 2 new methods to the Graph API against OrientElement and OrientBaseGraph classes:
+- OrientElement.detach()
+- OrientElement.attach()
+- OrientBaseGraph.detach( OrientElement )
+- OrientBaseGraph.attach( OrientElement )
+
+### Detach
+
+Detach methods fetch all the record content in RAM and reset the connection to the Graph instance. This allow to modify the element off-line and re-attach it once finished.
+
+### Attach
+
+Once the detached element has been modified, to be saved back to the database you need to call the attach() method. It restore back the connection between the Graph Element and the Graph Instance.
+
+### Example
+
+The first step is load some vertex and detach them.
+
+```java
+OrientGraph g = OrientGraph("plocal:/temp/db");
+try{
+  Iterable<OrientVertex> results = g.query().has("name", EQUALS, 'fast');
+  for( OrientVertex v : results )
+    v.detach();
+} finally {
+  g.shutdown();
+}
+```
+After a while the element is updated (from GUI or by application)
+```java
+v.setProperty("name", "super fast!");
+```
+
+On “save” button re-attach the element and save it to the database.
+```java
+OrientGraph g = OrientGraph("plocal:/temp/db");
+try{
+  v.attach( g ); v.save();
+} finally {
+  g.shutdown();
+}
+```
+
+### FAQ
+**Does detach go recursively to detach all connected elements?**
+No, it works only at the current element level.
+
+**Can I add edge against detached elements?**
+No, you can only get/set/remove property while is detached. Any other operation that requires the database will throw an IllegalStateException.
+
 ## Transactions
 OrientDB supports optimistic transactions, so no lock is kept when a transaction is running, but at commit time each graph element version is checked to see if have been updated by other clients. This is the reason why you should write your code to be concurrency-proof by handling the concurrent updating case:
 
