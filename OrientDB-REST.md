@@ -4,9 +4,9 @@ OrientDB RESTful HTTP protocol allows to talk with a [[OrientDB Server instance|
 
 | [allocation](OrientDB-REST#allocation)<br>DB's defragmentation| [batch](OrientDB-REST#batch)<br>Batch of commands | [class](OrientDB-REST#class)<br>Operations on schema classes | **[cluster](OrientDB-REST#cluster)**<br>Operations on clusters |
 |:--------:|:---------:|:-----:|:-----:|
-| **[command](OrientDB-REST#command)**<br>Executes commands | **[connect](OrientDB-REST#connect)**<br>Create the session | **[database](OrientDB-REST#database)**<br>Information about database | **[disconnect](OrientDB-REST#disconnect)**<br>Disconnect session |
-| **[document](OrientDB-REST#document)**<br>Operations on documents by RID<br>[GET](OrientDB-REST#get---document) - [HEAD](OrientDB-REST#head---document) - [POST](OrientDB-REST#post---document) - [PUT](OrientDB-REST#put---document) - [DELETE](OrientDB-REST#delete---document)| **[documentbyclass](OrientDB-REST#document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST#export)**<br>Exports a database | **[function](OrientDB-REST#function)**<br>Executes a server-side function
-| **[index](OrientDB-REST#index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST#list-databases)**<br>Available databases | **[property](OrientDB-REST#property)**<br>Operations on schema properties | **[query](OrientDB-REST#query)**<br>Query | 
+| **[command](OrientDB-REST#wiki-command)**<br>Executes commands | **[connect](OrientDB-REST#wiki-connect)**<br>Create the session | **[database](OrientDB-REST#wiki-database)**<br>Information about database | **[disconnect](OrientDB-REST#wiki-disconnect)**<br>Disconnect session |
+| **[document](OrientDB-REST#wiki-document)**<br>Operations on documents by RID<br>[GET](OrientDB-REST#wiki-get---document) - [HEAD](OrientDB-REST#wiki-head---document) - [POST](OrientDB-REST#wiki-post---document) - [PUT](OrientDB-REST#wiki-put---document) - [DELETE](OrientDB-REST#wiki-delete---document)| **[documentbyclass](OrientDB-REST#wiki-document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST#wiki-export)**<br>Exports a database | **[function](OrientDB-REST#wiki-function)**<br>Executes a server-side function
+| **[index](OrientDB-REST#wiki-index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST#wiki-list-databases)**<br>Available databases | **[property](OrientDB-REST#wiki-property)**<br>Operations on schema properties | **[query](OrientDB-REST#wiki-query)**<br>Query | 
 |**[server](OrientDB-REST#server)**<br>Information about the server
 
 ## HTTP Methods ##
@@ -898,7 +898,7 @@ Execute a query against the database. Query means only idempotent commands like 
 Syntax: `http://<server>:[<port>]/query/<database>/<language>/<query-text>[/<limit>][/<fetchPlan>]`
 
 Where:
-- *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" only. Gremlin language cannot be executed with **query** because it cannot guarantee to be idempotent. To execute Gremlin use [command](OrientDB-REST#command) instead.
+- *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" only. Gremlin language cannot be executed with **query** because it cannot guarantee to be idempotent. To execute Gremlin use [command](OrientDB-REST#wiki-command) instead.
 - *`query-text`* is the text containing the query to execute
 - *`limit`* is the maximum number of record to return. Optional, default is 20
 - *`fetchPlan`* is the fetching strategy to use. For more information look at [[Fetching Strategies|Fetching-Strategies]]. Optional, default is *:1 (1 depth level only)
