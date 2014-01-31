@@ -37,6 +37,8 @@ To create a new database in a remote server you can use the console's [[create d
     OServerAdmin serverAdmin = new OServerAdmin("remote:localhost").connect("admin", "admin");
     serverAdmin.createDatabase("GratefulDeadConcerts", "graph", "local");
 ```
+The iStorageMode can be local, memory or [plocal](https://github.com/orientechnologies/orientdb/wiki/plocal-storage-engine)
+
 
 # Drop a database
 
