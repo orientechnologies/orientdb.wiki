@@ -63,6 +63,19 @@ try {
   graph.shutdown();
 }
 ```
+## Use the factory
+Starting from v1.7 the best way to get a Graph instance is through the OrientGraphFactory. To know more: [Use the Graph Factory](GraphFactory). Example:
+```java
+OrientGraphFactory factory = new OrientGraphFactory("plocal:C:/temp/graph/db").setupPool(1,10);
+OrientGraph graph = factory.getTx();
+try {
+  ...
+    
+}finally{
+  graph.shutdown();
+}
+```
+
 # Transactions
 
 Every time the graph is modified an implicit transaction is started automatically if no previous transaction was running. Transactions are committed automatically when the graph is closed by calling the shutdown() method or by explicit commit(). To rollback changes call the rollback() method.
