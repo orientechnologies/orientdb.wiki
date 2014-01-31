@@ -66,7 +66,10 @@ try {
 ## Use the factory
 Starting from v1.7 the best way to get a Graph instance is through the OrientGraphFactory. To know more: [Use the Graph Factory](GraphFactory). Example:
 ```java
+// AT THE BEGINNING
 OrientGraphFactory factory = new OrientGraphFactory("plocal:C:/temp/graph/db").setupPool(1,10);
+
+// EVERY TIME YOU NEED A GRAPH INSTANCE
 OrientGraph graph = factory.getTx();
 try {
   ...
