@@ -10,3 +10,14 @@ If you'd like to contribute to OrientDB with a patch follow the following steps:
 You can find eclipse java formatter config file here: [_base/ide/eclipse-formatter.xml](https://github.com/orientechnologies/orientdb/blob/master/_base/ide/eclipse-formatter.xml)
 
 If you use IntelliJ IDEA you can install [this](http://plugins.jetbrains.com/plugin/?id=6546) plugin and use formatter profile mentioned above.
+
+## Issue priorities
+
+As soon as github issues does not provide way to manage issue prioritization, priorities of issues are defined as tags. 
+
+|Priority | Definition    |
+|---------|---------------| 
+|Critical | The OrientDB server in Production doesn’t start up or the database is corrupted in anyway. Issues encountered in a test or development environment and enhancement requests should not be listed as Critical.|
+|High     | The Issue has impact on OrientDB functionality in Production, but against a non critical component. OrientDB still works.|
+|Medium   | The Issue hasn’t impact on the OrientDB operation and can be bypassed with a round trip.|
+|Low      | Little or no impact on OrientDB. Cosmetic problem or minor enhancement.|
