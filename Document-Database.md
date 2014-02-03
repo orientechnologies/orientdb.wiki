@@ -166,27 +166,6 @@ v= Count records of a cluster ==
 ```
 ## Execute a query
 
-Orient supports two kinds of queries: native and SQL.
-
-### Native query
-
-Native queries are written in Java code. They are pretty fast since the JVM compiles it as for the rest of application. Bear in mind that field names are case-sensitive. For the class names, case sensitivity doesn't hold so you can write them in any case.
-
-Unfortunately at current release Native Queries don't support all the operators of SQL queries and don't use Indexes when present.
-
-Example:
-```java
-    List<ODocument> result = database.query(new ONativeSynchQuery<ODocument, OQueryContextNativeSchema<ODocument>>
-       (database, "Person", new OQueryContextNativeSchema<ODocument>()) {
-    			@Override
-    			public boolean filter(OQueryContextNativeSchema<ODocument> iRecord) {
-    				return iRecord.field("city").field("name").eq("Rome").and().
-                                      field("name").like("G%").go();
-    			};
-    		});
-```
-### SQL query
-
 Although OrientDB is part of the NoSQL database community, it supports a subset of SQL that allows it to process links to documents and graphs.
 
 To know more about the SQL syntax supported go to: [[SQL-Query|SQL-Query]].
@@ -197,7 +176,7 @@ Example of a SQL query:
       new OSQLSynchQuery<ODocument>("select * from Animal where ID = 10 and name like 'G%'"));
 ```
 
-#### Asynchronous query
+### Asynchronous query
 
 OrientDB supports asynchronous queries. The result is not collected and returned like synchronous ones (see above) but a callback is called every time a record satisfy the predicates:
 
@@ -223,7 +202,7 @@ database.command(
 
 Asynchronous queries are useful to manage big result sets because don't allocate memory to collect results.
 
-#### Prepared query 
+### Prepared query 
 
 Prepared query are quite similar to the Prepared Statement of JDBC. Prepared queries are pre-parsed so on multiple execution of the same query are faster than classic SQL queries. Furthermore the pre-parsing doesn't allow SQL Injection.
 
