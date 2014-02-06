@@ -94,7 +94,7 @@ OrientDB uses a direct **link** to the referenced record(s) without the need of 
       RID=5:23                       RID=10:2
 ```
 **Record A** will contain the *reference* to the **Record B** in the property called "customer". Note that both records are reachable by any other records since they have a [[RecordID|Concepts#recordid]].
-### = 1-1 and N-1 referenced relationships =
+### 1-1 and N-1 referenced relationships
 
 1-1 and N-1 referenced relationships are expressed using the **LINK** type.
 ```java
@@ -107,7 +107,7 @@ OrientDB uses a direct **link** to the referenced record(s) without the need of 
     invoice.createProperty("customer", OType.LINK, customer);
 ```
 In this case records of class "Invoice" will link to a record of class "Customer" using the field "customer".
-### = 1-N and N-M referenced relationships =
+### 1-N and N-M referenced relationships
 
 1-N and N-M referenced relationships are expressed using the collection of links such as:
 - **LINKLIST** as an ordered list of links
@@ -142,7 +142,7 @@ Example:
 ```java
     SELECT FROM account WHERE address.city = 'Rome'
 ```
-### = 1-1 and N-1 referenced relationships =
+### 1-1 and N-1 referenced relationships
 
 1-1 and N-1 referenced relationships are expressed using the **EMBEDDED** type.
 ```java
@@ -155,7 +155,7 @@ Example:
 ```
 In this case, records of class "Account" will embed a record of class "Address".
 
-### = 1-N and N-M referenced relationships =
+### 1-N and N-M referenced relationships
 
 1-N and N-M referenced relationships are expressed using the collection of links such as:
 - **EMBEDDEDLIST**, as an ordered list of records
@@ -210,11 +210,3 @@ Creation of composite index:
 ```
 
 For more information about indexes look at [[Index guide|Indexes]].
-
-# Full example
-
-Have a look at the unit tests that creates the Schema: 
-
-http://code.google.com/p/orient/source/browse/trunk/tests/src/test/java/com/orientechnologies/orient/test/database/auto/SchemaTest.java
-
-http://code.google.com/p/orient/source/browse/trunk/tests/src/test/java/com/orientechnologies/orient/test/database/auto/ClassIndexTest.java
