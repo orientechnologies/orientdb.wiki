@@ -1,9 +1,3 @@
-# Orient Database Benchmarks
-
-<wiki:toc max_depth="4" />
-
-# Introduction
-
 Hey, I know. These are <b>micro benchmarks</b> and can't be taken as unique meter to compare products. However it's an index of the speed of the engine. Take it for what it is!
 
 The tests aim to demonstrate the performance of all Database types.
