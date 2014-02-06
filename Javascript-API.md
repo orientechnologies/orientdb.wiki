@@ -1,5 +1,3 @@
-# Introduction
-
 This API wraps the most common use cases in database usage. All parameters required by methods or constructor are Strings. This library works on top of [HTTP RESTful protocol](OrientDB_REST). Available since release 0.9.25.<br/>
 *Note: Due to cross-domain XMLHttpRequest restriction this API works, for now, only placed in the server deployment. To use it with cross-site look at [[Cross-site scripting | Javascript-API#cross-site-scripting]].*
 
