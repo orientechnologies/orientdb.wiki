@@ -16,6 +16,7 @@ Orient uses SQL-like commands very similar to MySQL. To learn more about the SQL
 * [INSERT](https://github.com/orientechnologies/orientdb/wiki/SQL-Insert)
 * [UPDATE](https://github.com/orientechnologies/orientdb/wiki/SQL-Update)
 * [DELETE](https://github.com/orientechnologies/orientdb/wiki/SQL-Delete)
+* [Prepared Statements](https://github.com/orientechnologies/orientdb/wiki/Document-Database#wiki-prepared-query)
 * [More...](https://github.com/orientechnologies/orientdb/wiki/SQL)
 
 ##API
