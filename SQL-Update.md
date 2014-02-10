@@ -4,8 +4,9 @@ Update one or more records into the current database. Remember that Orient can w
 
 ```sql
 UPDATE <class>|cluster:<cluster>>|<recordID> 
-[SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <json-content>] [LOCK <default|record>] [RETURN <returning>] [WHERE <conditions>]
-[LIMIT <max-records>] [TIMEOUT <timeout>]
+  [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <json-content>]
+  [LOCK <default|record>] [RETURN <returning>] [WHERE <conditions>]
+  [LIMIT <max-records>] [TIMEOUT <timeout>]
 ```
 
 Where:
