@@ -301,7 +301,7 @@ Multi-threads application must use one OrientGraph instance per thread. For more
 
 # Blueprints extensions
 
-OrientDB is a Graph Database with steroids because merges the graph, document and object-oriented worlds all together. Look below some exclusive OrientDB's features.
+OrientDB is a Graph Database with steroids because it merges the graph, document and object-oriented worlds together. Below are some of the features exclusive to OrientDB.
 
 ## Custom types
 
