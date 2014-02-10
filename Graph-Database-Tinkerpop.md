@@ -3,7 +3,7 @@ To use the TinkerPop Graph Database interface you must include these jars in you
     orient-commons-*.jar
     orientdb-core-*.jar
     blueprints-core-*.jar
-    blueprints-orient-graph-*.jar
+    blueprints-orient-graph-*.jar / orientdb-graphdb-*.jar (depending on version)
 ```
 
 If you're using the TinkerPop Graph Database interface connected to a remote server (not local/plocal/memory modes) include also:
