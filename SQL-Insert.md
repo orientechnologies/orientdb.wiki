@@ -1,11 +1,10 @@
-# SQL Insert
-
 The **SQL Insert** command creates a new record into the database. Records can be schema-less.
 
 ## Syntax
 
-```xml
-    INSERT INTO <Class>|cluster:<cluster>|index:<index> [<cluster>](cluster) [VALUES (<expression>[,]((<field>[,]*))*)]|[<field> = <expression>[,](SET)*]
+```sql
+INSERT INTO [class:]<class>|cluster:<cluster>|index:<index>
+  [(<field>[,]*) VALUES (<expression>[,]*)[,]*]|[SET <field> = <expression>|<sub-command>[,]*]|CONTENT {<JSON>}
 ```
 
 ## Examples
