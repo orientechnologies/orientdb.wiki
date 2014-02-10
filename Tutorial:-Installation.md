@@ -32,7 +32,38 @@ After the compilation, all the binaries are placed under ../releases directory.
 ### Change permissions
 The Mac OS X, Linux and UNIX based operating systems typically requires you to change the permissions to execute scripts. The following command will apply the necessary permissions for these scripts in "bin" directory of OrientDB distribution:
 
-    > chmod u+x bin/*.sh
+    > chmod 755 bin/*.sh
+    > chmod -R 777 config
+
+### Update Configuration
+You will need to edit the configuration file (./config/orientdb-server-config.xml). Near line 90 will be a block for users, &lt;users&gt;&lt;/users&gt;. For starters, lets add a super user called "admin". Insert the following line inside the users tags:
+
+```xml
+<user resources="*" password="admin" name="admin"/>
+```
+
+This will create a new user with the username and password set as "admin".
+
+### Run the Server
+There are two ways to run the server. If you are in the terminal change directory to the bin directory:
+
+    > cd bin
+
+The quickest way is to run:
+
+    > ./server.sh
+
+The best way to to edit the ./bin/orientdb.sh file. Near line 5 and 6 there are two variables, ORIENTDB_DIR and ORIENTDB_USER. Update with your current OrientDB directory (where you moved the folder from _releases_, the dir you are currently in) and the user to run. Then you can run:
+
+    > ./orientdb.sh start
+
+OrientDB is now running successfully!!
+
+### Stop the Server
+If you are running ./server.sh, you will have to force quit by pressing ctrl+c. If you are running ./orientdb.sh, you can run:
+
+    > ./orientdb.sh stop
+
 
 ### Application Servers 
 To learn more on how to install Orient DB on specific environment please follow the guide below:
@@ -40,8 +71,7 @@ To learn more on how to install Orient DB on specific environment please follow 
 - [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
 
 ### Other resources
-- [How To Install and Use OrientDB on an Ubuntu 12.04 VPS](https://www.digitalocean.com/community/articles/how-to-install-and-use-orientdb-on-an-ubuntu-12-04-vps)
-
+- [Install on Ubuntu 12.04 VPS](https://www.digitalocean.com/community/articles/how-to-install-and-use-orientdb-on-an-ubuntu-12-04-vps)
 
 
 [Previous (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model)   -   [Next (Run the server)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-server)
