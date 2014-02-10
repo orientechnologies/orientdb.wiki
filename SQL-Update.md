@@ -1,10 +1,10 @@
-Update one or more records into the current database. Remember that Orient can work also in schema-less mode, so you can create any field on-the-fly. Furthermore OrientDB works on collection. This is the reason why the SQL has some extension to handle collections.
+Update one or more records into the current database. Remember that OrientDB can work also in schema-less mode, so you can create any field on-the-fly. Furthermore OrientDB works on collection. This is the reason why the SQL has some extension to handle collections.
 
 ## Syntax
 
 ```sql
-UPDATE <class>|cluster:<cluster>>|<recordID> 
-  [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <json-content>]
+UPDATE <class>|cluster:<cluster>|<recordID> 
+  [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <JSON>]
   [LOCK <default|record>] [RETURN <returning>] [WHERE <conditions>]
   [LIMIT <max-records>] [TIMEOUT <timeout>]
 ```
@@ -22,12 +22,13 @@ Where:
  - *RECORD*, locks the record during the update
 - **UPSERT** updates a record if it already exists, or inserts a new record if it does not, all in a single statement. This avoid to execute 2 commands, one for query and conditional insert/update. UPSERT requires a WHERE clause and a class target
 - **RETURN** specifies what to return. It can be a value between:
- - **COUNT**, the default, returns the number of records updated
+ - **COUNT**, the default, returns the number of updated records
  - **BEFORE**, returns the records before the update
  - **AFTER**, returns the records after the update
-- WHERE, SQL where condition to select records to update
+- WHERE, [[SQL-Where]] condition to select records to update
 - LIMIT, sets the maximum number of records to update
 - TIMEOUT, if any limits the update operation to a timeout
+
 Note that [[RecordID|Concepts#recordid]] must be prefixed with '#'. Example: #12:3.
 
 To know more about conditions look at [[WHERE conditions|SQL-Where]].
