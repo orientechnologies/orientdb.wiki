@@ -63,7 +63,11 @@ After the Server #2 left the Cluster the updated configuration is sent again to 
 
 # Distributed transactions
 
-Today transactions can't be distributed across multiple servers. The transaction semantic is not guarantee if the involved records come from different server nodes.
+Starting from v1.6, OrientDB supports distributed transactions. When a transaction is committed, all the updated records are sent across all the servers, so each server is responsible to commit the transaction. In case one or more nodes fail on commit, the quorum is checked. If the quorum has been respected, then the failing nodes are aligned to the winner nodes, otherwise all the nodes rollback the transaction.
+
+What about the visibility during distributed transaction?
+
+During the distributed transaction, in case of rollback, there could be an amount of time when the records appear changed before they are rollbacked.
 
 # Further readings
 
