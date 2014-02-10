@@ -4,27 +4,29 @@ Update one or more records into the current database. Remember that Orient can w
 
 ```sql
 UPDATE <class>|cluster:<cluster>>|<recordID> 
-SET|INCREMENT [= <field-value>](<field-name>)[<field-name> = <field-value>](,)* 
-[<conditions>] (WHERE) 
-[<max-records>](LIMIT)
+[SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <json-content>] [LOCK <default|record>] [RETURN <returning>] [WHERE <conditions>]
+[LIMIT <max-records>] [TIMEOUT <timeout>]
 ```
 
 Where:
 - **SET** updates the field
-- **INCREMENT** increments the field by the value. If the record had 10 as value and "INCREMENT value = 3" is executed, then the new value will be 13. This is useful for atomic updates of counters. Use negative numbers to decrement.
-
-### For COLLECTIONS
-
-```sql
-    UPDATE <class>|cluster:<cluster>> [[<field-name> = <field-value>](ADD|REMOVE])[<field-name> = <field-value>](,)* [<conditions>](WHERE)
-```
-
-### For MAPS
-
-```sql
-    UPDATE <class>|cluster:<cluster>> [[<field-name> = <map-key> [,<map-value>]](PUT|REMOVE])[<field-name> = <map-key> [,<map-value>]](,)* [<conditions>](WHERE)
-```
-
+- **INCREMENT** increments the field by the value. If the record had 10 as value and "INCREMENT value = 3" is executed, then the new value will be 13. This is useful for atomic updates of counters. Use negative numbers to decrement
+- **ADD**, add a new item in collection fields
+- **REMOVE**, removes an item in collection and maps fields
+- **PUT**, put an entry in map fields
+- **CONTENT**, replaces the record content with a JSON
+- **MERGE**, merges the record content with a JSON
+- **LOCK** specifies how the record is locked between the load and the update. It can be a value between:
+ - *DEFAULT*, no lock. In case of concurrent update, the MVCC throws an exception
+ - *RECORD*, locks the record during the update
+- **UPSERT** updates a record if it already exists, or inserts a new record if it does not, all in a single statement. This avoid to execute 2 commands, one for query and conditional insert/update. UPSERT requires a WHERE clause and a class target
+- **RETURN** specifies what to return. It can be a value between:
+ - **COUNT**, the default, returns the number of records updated
+ - **BEFORE**, returns the records before the update
+ - **AFTER**, returns the records after the update
+- WHERE, SQL where condition to select records to update
+- LIMIT, sets the maximum number of records to update
+- TIMEOUT, if any limits the update operation to a timeout
 Note that [[RecordID|Concepts#recordid]] must be prefixed with '#'. Example: #12:3.
 
 To know more about conditions look at [[WHERE conditions|SQL-Where]].
