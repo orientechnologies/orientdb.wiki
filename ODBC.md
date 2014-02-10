@@ -1,9 +1,4 @@
-# JDBC Driver usage
-
-# Introduction
-
 The home page of the JDBC driver is: https://github.com/robfrank/orientdb-jdbc
-
 
 # Download
 
