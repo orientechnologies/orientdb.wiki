@@ -1,18 +1,23 @@
-## Are you new in OrientDB?
+## Quick Start
+Are you new in OrientDB?
 
-- Start using OrientDB from the [Tutorial](https://github.com/orientechnologies/orientdb/wiki/Tutorial:-Document-and-graph-model), or jump directly to the [Download](https://github.com/orientechnologies/orientdb/wiki/Tutorial:-Installation)
-- Have question, troubles, problems? Jump to the [OrientDB User Group](http://groups.google.com/group/orient-database)
-- [[Who is using OrientDB in production?|Production-Deployments]]
-- Interested about the future of OrientDB ? Look at the [[Roadmap]]
-- Need [Professional Support](http://orientechnologies.com/support.htm)?
-- Need a [course](http://orientechnologies.com/training.htm)?
-- Follow OrientDB at the next [[Events]]!
-- Meet the [[Team]] behind OrientDB and [[Contribute|Contribute-to-OrientDB]] to the project.
+- [Quick Start Guide](https://github.com/orientechnologies/orientdb/wiki/Quick-Start) - Start using OrientDB today!
+- [Download](http://www.orientechnologies.com/download/) - Jump directly to the downloads.
+- [User Group](http://groups.google.com/group/orient-database) - Have question, troubles, problems?
+- [[Clients|Production-Deployments]] - Clients using OrientDB in production.
+- [[Roadmap]] - The future of OrientDB
+- [Professional Support](http://orientechnologies.com/support.htm)
+- [Training](http://orientechnologies.com/training.htm) - Training and classes.
+- [[Events]] - Follow OrientDB at the next event!
+- [[Team]] - Meet the team behind OrientDB
+- [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
 
 ### Books
-<a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
+- [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
+Handy manual forEasy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 
-### YouTube
+### Videos
+- [Overview](http://www.youtube.com/watch?v=o_7NCiTLVis)
 - [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E)
 - [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw)
 - [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII)
@@ -56,7 +61,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [[Binary data management (BLOB)|Binary-Data]]
 
 ### API
-- [[Java APIs|Java-API]]
+- [[Java|Java-API]]
   - [JavaDoc (latest version)](http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
   - [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
   - [[Document-Database|Document-Database]]
@@ -72,15 +77,15 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
   - [[Hooks - Triggers|Hook]]
   - [[Embed the Server|Embedded-Server]]
   - [[Troubleshooting Java API|Troubleshooting-Java]]
-- [[Scala API|Scala-Language]]
-- [[Javascript-API|Javascript-API]]
-- [[HTTP RESTful API|OrientDB-REST]]
-- NodeJS
-  - [node-orientdb](https://github.com/nitrog7/node-orientdb)
+- [[HTTP|OrientDB-REST]]
+- [[Javascript|Javascript-API]]
+- [PHP](https://github.com/AntonTerekhov/OrientDB-PHP)
+- [NodeJS](https://github.com/nitrog7/node-orientdb)
     - [Document API](https://github.com/nitrog7/node-orientdb/wiki/Document-Database)
     - [Graph API](https://github.com/nitrog7/node-orientdb/wiki/Graph-Database)
     - [Tutorial with ExpressJS](https://github.com/nitrog7/node-orientdb/wiki/ExpressJS-and-OrientDB)
-- [[Other languages|Programming-Language-Bindings]]
+- [[Scala|Scala-Language]]
+- [[Other Languages|Programming-Language-Bindings]]
 
 ### Query languages
 - [[SQL]]
