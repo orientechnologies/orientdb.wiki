@@ -1,7 +1,3 @@
-# Extract document field parts
-
-# Introduction
-
 OrientDB has a powerful way to extract portion from document field. This applies to Java API, SQL Where conditions and SQL projections.
 
 To extract parts you have to use the square brackets.
