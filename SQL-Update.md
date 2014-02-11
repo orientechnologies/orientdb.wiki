@@ -5,7 +5,7 @@ Update one or more records into the current database. Remember that OrientDB can
 ```sql
 UPDATE <class>|cluster:<cluster>|<recordID> 
   [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <JSON>]
-  [LOCK <default|record>] [RETURN <returning>] [WHERE <conditions>]
+  [LOCK <default|record>] [UPSERT] [RETURN <returning>] [WHERE <conditions>]
   [LIMIT <max-records>] [TIMEOUT <timeout>]
 ```
 
@@ -35,50 +35,54 @@ To know more about conditions look at [[WHERE conditions|SQL-Where]].
 
 ## Examples
 
-### Example 1: change the value of a field
-
+### Example 1: Change the value of a field
 ```sql
-    > update Profile set nick = 'Luca' where nick is null
+    > UPDATE Profile SET nick='Luca' WHERE nick IS NULL
     
     Updated 2 record(s) in 0,008000 sec(s).
 ```
-### Example 2: remove a field from all the records
 
+### Example 2: Remove a field from all the records
 ```sql
-    > update Profile remove nick
+    > UPDATE Profile REMOVE nick
 ```
+
 ### Example 3: Add a value into a collection
-
 ```sql
-    > update Account add addresses = #12:0
+    > UPDATE Account ADD addresses=#12:0
 ```
+
 ### Example 4: Remove a value from a collection
-
 ```sql
-    > update Account remove addresses = #12:0
+    > UPDATE Account REMOVE addresses=#12:0
 ```
+
 ### Example 5: Put a map entry into a map
-
 ```sql
-    > update Account put addresses = 'Luca', #12:0
+    > UPDATE Account PUT addresses='Luca', #12:0
 ```
+
 ### Example 6: Remove a value from a map
-
 ```sql
-    > update Account remove addresses = 'Luca'
+    > UPDATE Account REMOVE addresses='Luca'
 ```
+
 ### Example 7: Update an embedded document
 
 Update command can take a JSON as value to update:
 
 ```sql
-    > update Account set address = { "street" : "Melrose Avenue", "city" : { "name" : "Beverly Hills" } }
+    > UPDATE Account SET address={"street":"Melrose Avenue", "city":{"name":"Beverly Hills"}}
 ```
 
-### Example 8: update only the first 20 records that satisfy a condition
-
+### Example 8: Update the first 20 records that satisfy a condition
 ```sql
-    > update Profile set nick = 'Luca' where nick is null limit 20
+    > UPDATE Profile SET nick='Luca' WHERE nick IS NULL LIMIT 20
+```
+
+### Example 9: Update a record or insert if it does not already exist.
+```sql
+    > UPDATE Profile SET nick='Luca' UPSERT WHERE type=1
 ```
 
 
