@@ -82,7 +82,7 @@ Update command can take a JSON as value to update:
 
 ### Example 9: Update a record or insert if it does not already exist.
 ```sql
-    > UPDATE Profile SET nick='Luca' UPSERT WHERE type=1
+    > UPDATE Profile SET nick='Luca' UPSERT WHERE nick='Luca'
 ```
 
 
