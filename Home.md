@@ -26,39 +26,45 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
 
 ## Migrations
 Look at the [[Upgrade]] page to see the difference between versions and how to upgrade. Below the quick link to the upgrade of last versions:
-- [Migration from version 1.5.x to version 1.6.x](wiki/Migration-from-1.5.x-to-1.6.x)
-- [Migration from version 1.4.x to version 1.5.x](wiki/Migration-from-1.4.x-to-1.5.x)
-- [Migration from version 1.3.x to version 1.4.x](wiki/Migration-from-1.3.x-to-1.4.x)
+- [Migration from version 1.5.x to 1.6.x](wiki/Migration-from-1.5.x-to-1.6.x)
+- [Migration from version 1.4.x to 1.5.x](wiki/Migration-from-1.4.x-to-1.5.x)
+- [Migration from version 1.3.x to 1.4.x](wiki/Migration-from-1.3.x-to-1.4.x)
 
 ## Reference documentation
 
 ### General
-- [[Main concepts|Concepts]]
-  - [[URL|Concepts#database_url]], [[Record|Concepts#record]], [[Document|Concepts#document]], [[RecordID|Concepts#recordid]], [[Class|Concepts#class]], [[Relationships|Concepts#relationships]], [[Database|Concepts#database]], [[Storage|Concepts#storage]], [[Cluster|Concepts#cluster]], [[Data Segment|Concepts#data_segment]]
-- [[Common use cases resolved|Use-Cases]]
-- Languages
- - [[Drivers and Language Bindings (supported programming languages)|Programming-Language-Bindings]]
- - [[Plugins]]
-- Configuration and tuning
- - [[Configuration]]
- - [[Performance tuning]]
- - [[Profiler]]
-- [[Import-From-RDBMS|Import-From-RDBMS]], how to import Relational exports
-- [[Troubleshooting]]:
-  - [[Troubleshooting Java API|Troubleshooting-Java]]
-- [[Project development cycle|Project-development-cycle]]
+- [[Concepts]]
+  - [[Storage|Concepts#storage]]
+  - [[Cluster|Concepts#cluster]]
+  - [[Data Segment|Concepts#data_segment]]
+  - [[Record|Concepts#record]]
+  - [[Class|Concepts#class]]
+  - [[Relationships|Concepts#relationships]]
+  - [[Database|Concepts#database]]
+- [[Common Use Cases|Use-Cases]]
+- Configuration
+  - [[Configuration]]
+  - [[Performance Tuning|Performance tuning]]
+  - [[Profiler]]
+- [[Import From RDBMS|Import-From-RDBMS]], how to import Relational exports
+- [[Troubleshooting]]
+- [[Project Development Cycle|Project-development-cycle]]
 
-### **Hot Topics**
-- All the [[Supported types|Types]]
-- Object Oriented [[Inheritance]]
+### Database Structure
+- [[Supported Data Types|Types]]
+- [[Object Oriented Inheritance|Inheritance]]
 - [[Functions]]
-- [[Security]] architecture
+- [[Security Architecture|Security]]
 - [[Indexes]] to speed up searches
-- [[Caching]] levels
-- [[Distributed Architecture]] clustering multiple OrientDB servers all together. Look also at the [[Distributed Routing]], [[Replication]] and [[Distributed Configuration]]
-- [[Logging]] strategies
-- ACID [[Transactions]]
-- [[Binary data management (BLOB)|Binary-Data]]
+- [[Caching Levels|Caching]]
+- Distribution
+  - [[Distributed Architecture]] clustering multiple OrientDB servers all together.
+  - [[Distributed Routing]]
+  - [[Replication]]
+  - [[Distributed Configuration]]
+- [[Logging Strategies|Logging]]
+- [[ACID Transactions|Transactions]]
+- [[Binary Data Management (BLOB)|Binary-Data]]
 
 ### API
 - [[Java|Java-API]]
@@ -113,7 +119,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 
 ### **Tools**
 - [[DB-Server|DB-Server]] - ([roadmap](http://code.google.com/p/orient/issues/list?can=2&q=db&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles) - [history](http://code.google.com/p/orient/source/browse/trunk/history-db.txt))
-  - Plugins:
+  - [[Plugins]]:
     - [[Automatic-Backup|Automatic-Backup]]
     - [[EMail Plugin|Mail-Plugin]]
     - [[JMX-Plugin|JMX-Plugin]]
