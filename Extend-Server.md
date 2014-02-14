@@ -1,5 +1,3 @@
-# Introduction
-
 The OrientDB Server is a customizable platform to build powerful server component and applications.
 
 Since the OrientDB server contains an integrated Web Server what about creating server side applications without the need to have a J2EE and Servlet container? By extending the server you can benefit of the best performance because you don't have many layers but the database and the application reside on the same JVM without the cost of the network and serialization of requests.
