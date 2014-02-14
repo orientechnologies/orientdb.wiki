@@ -90,7 +90,8 @@ The first column is a number used as an identifier to display the record's detai
                     name : admin               
                 password : {SHA-256}8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918
                   status : ACTIVE              
-                   roles : [#4:0=#4:0]         
-
+                   roles : [#4:0=#4:0] 
+        
+@TODO: List of field types with explanations or link to it (e.g. it's not clear after reading this page what is the binary data type)
 
 [Previous (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console) - [Next (Clusters)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters)
