@@ -1,27 +1,27 @@
 To use the TinkerPop Graph Database interface you must include these jars in your classpath:
 ```
-    orient-commons-*.jar
-    orientdb-core-*.jar
-    blueprints-core-*.jar
-    blueprints-orient-graph-*.jar / orientdb-graphdb-*.jar (depending on version)
+orient-commons-*.jar
+orientdb-core-*.jar
+blueprints-core-*.jar
+blueprints-orient-graph-*.jar / orientdb-graphdb-*.jar (depending on version)
 ```
 
 If you're using the TinkerPop Graph Database interface connected to a remote server (not local/plocal/memory modes) include also:
 ```
-    orientdb-client-*.jar
-    orientdb-enterprise-*.jar
+orientdb-client-*.jar
+orientdb-enterprise-*.jar
 ```
 
 To also use the [TinkerPop Pipes](http://wiki.github.com/tinkerpop/pipes) tool include also:
 ```
-    pipes-*.jar
+pipes-*.jar
 ```
 
 To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin) language include also:
 ```java
-    gremlin-java-*.jar
-    gremlin-groovy-*.jar
-    groovy-*.jar
+gremlin-java-*.jar
+gremlin-groovy-*.jar
+groovy-*.jar
 ```
 
 _NOTE: If you use OrientDB v1.4.x or major with the Deprecated Native API, set this configuration to make the new graphs compatible with the deprecated API:_
@@ -99,7 +99,7 @@ try{
     
   graph.commit();
 
-} catch( Exception e ) {    
+} catch( Exception e ) {
   graph.rollback();
 }
 ```
@@ -114,7 +114,7 @@ To create a new Vertex in the current Graph call the <code>Vertex OrientGraph.ad
 Example:
 ```java
 Vertex v = graph.addVertex(null);
-System.out.println( "Created vertex: " + v.getId() );
+System.out.println("Created vertex: " + v.getId());
 ```
 
 ## Create an edge
@@ -123,34 +123,34 @@ An edge links two vertexes previously created. To create a new Edge in the curre
 Example:
 ```java
 Vertex luca = graph.addVertex(null);
-luca.setProperty( "name", "Luca" );
+luca.setProperty("name", "Luca");
     
 Vertex marko = graph.addVertex(null);
-marko.setProperty( "name", "Marko" );
+marko.setProperty("name", "Marko");
     
 Edge lucaKnowsMarko = graph.addEdge(null, luca, marko, "knows");
-System.out.println( "Created edge: " + lucaKnowsMarko.getId() );
+System.out.println("Created edge: " + lucaKnowsMarko.getId());
 ```
 
 ## Retrieve all the vertices
 
-To retrieve all the vertices use the ```getVertices()``` method:
+To retrieve all the vertices use the `getVertices()` method:
 ```java
-for( Vertex v : graph.getVertices() ) {
-  System.out.println(v.getProperty("name"));
+for (Vertex v : graph.getVertices()) {
+    System.out.println(v.getProperty("name"));
 }
 ```
 
 ## Retrieve all the edges
 
-To retrieve all the vertices use the ```getEdges()``` method:
+To retrieve all the vertices use the `getEdges()` method:
 ```java
-for( Edge e : graph.getEdges() ) {
-  System.out.println(e.getProperty("age"));
+for (Edge e : graph.getEdges()) {
+    System.out.println(e.getProperty("age"));
 }
 ```
 
-*NOTE: Starting from OrientDB v1.4.x edges could be not physically created on database in form of records. This is to improve performance. In this case retrieving of edges will get only physical edges. If you're really interested on browsing all the edges (really?) disable the Lightweight-Edge feature by executing this command once: ```alter database custom useLightweightEdges=false```*
+*NOTE: Starting from OrientDB v1.4.x edges could be not physically created on database in form of records. This is to improve performance. In this case retrieving of edges will get only physical edges. If you're really interested on browsing all the edges (really?) disable the Lightweight-Edge feature by executing this command once: `alter database custom useLightweightEdges=false`*
 
 ## Remove a vertex
 
@@ -165,28 +165,28 @@ graph.removeVertex(luca);
 To remove an edge from the current Graph call the <code>void OrientGraph.removeEdge(Edge edge)</code> method. The edge will be removed and the two vertexes will result not connected anymore.
 Example:
 ```java
-    graph.removeEdge(lucaKnowsMarko);
+graph.removeEdge(lucaKnowsMarko);
 ```
 
 ## Set and get properties
 
 Vertexes and Edges can have multiple properties where the key is a String and the value can be any [[supported OrientDB types|Types]].
 
-- To set a property use the method <code>void setProperty(String key, Object value)</code>.
+- To set a property use the method `void setProperty(String key, Object value)`.
 - To get a property use the method <code>Object getProperty(String key)</code>.
 - To get all the properties use the method <code>Set&lt;String&gt; getPropertyKeys()</code>.
 - To remove a property use the method <code>void removeProperty(String key)</code>.
 
 Example:
 ```java
-    vertex2.setProperty( "x", 30.0f );
-    vertex2.setProperty( "y", ((float) vertex1.getProperty( "y" )) / 2 );
+vertex2.setProperty("x", 30.0f);
+vertex2.setProperty("y", ((float) vertex1.getProperty( "y" )) / 2);
     
-    for( String property : vertex2.getPropertyKeys() ){
-      System.out.println("Property: " + property + "=" + vertex2.getProperty( property ) );
-    }
+for (String property : vertex2.getPropertyKeys()) {
+      System.out.println("Property: " + property + "=" + vertex2.getProperty(property));
+}
     
-    vertex1.removeProperty( "y" );
+vertex1.removeProperty("y");
 ```
 
 ### Setting multiple properties
@@ -205,7 +205,7 @@ props.put("name", "Jill");
 props.put("age", 33);
 props.put("city", "Rome");
 props.put("born", "Victoria, TX");
-vertex.setProperties( props );
+vertex.setProperties(props);
 ```
 
 ### Create Element and properties all together
@@ -216,51 +216,51 @@ If you want to create a vertex or an edge setting also the initial properties, O
 graph.addVertex( "class:Customer", "name", "Jill", "age", 33, "city", "Rome", "born", "Victoria, TX" );
 ```
 
-This creates a new Vertex of class "Customer" with the properties: "name", "age", "city", and "born". The same is for Edges:
+This creates a new Vertex of class `Customer` with the properties: `name`, `age`, `city`, and `born`. The same is for Edges:
 
 ```java
-person1.addEdge( "class:Friend", person2, null, null, "since", "2013-07-30" );
+person1.addEdge("class:Friend", person2, null, null, "since", "2013-07-30");
 ```
 
-This creates a new Edge of class "Friend" between vertices person1 and person2 with the property "since".
+This creates a new Edge of class `Friend` between vertices `person1` and `person2` with the property `since`.
 
-Both methods accepts a Map<String,Object> as parameter to set one property per map entry (see above for the example).
+Both methods accepts a `Map<String, Object>` as parameter to set one property per map entry (see above for the example).
 
 These methods are specially useful if you've declared constraints in the schema, for example a property cannot be null, and only using this methods the validation checks succeed.
 
 ## Use indices
 
 The first rule to speed up queries is to setup indexes on the key properties you use in query. For example if you have a query that is looking for all the vertices with the name 'OrientDB' you do:
-
-    graph.getVertices("name", "OrientDB");
-
+```java
+graph.getVertices("name", "OrientDB");
+```
 Without an index against the property "name" this execution could takes a lot of time. So let's create a new index against the "name" property:
-
-    graph.createKeyIndex("name", Vertex.class);
-
+```java
+graph.createKeyIndex("name", Vertex.class);
+```
 If the name MUST be unique you can enforce this constraint by setting the index as "UNIQUE" (this is an OrientDB only feature):
-
-    graph.createKeyIndex("name", Vertex.class, new Parameter("type", "UNIQUE"));
-
+```java
+graph.createKeyIndex("name", Vertex.class, new Parameter("type", "UNIQUE"));
+```
 This constraint will be applied to all the Vertex and sub-types instances. To specify an index against a custom type like the "Customer" vertices use the additional parameter "class":
-
-    graph.createKeyIndex("name", Vertex.class, new Parameter("class", "Customer"));
-
+```java
+graph.createKeyIndex("name", Vertex.class, new Parameter("class", "Customer"));
+```
 You can also have both UNIQUE index against custom types:
-
-    graph.createKeyIndex("name", Vertex.class, new Parameter("type", "UNIQUE"), new Parameter("class", "Customer"));
-
-To get a vertex or an edge by key prefix the class name to the field. For the example above use "Customer.name" in place of only "name" to use the index created against the field "name" of class "Customer":
-
-    for( Vertex v : graph.getVertices("Customer.name", "Jay") ) {
-      System.out.println("Found vertex: " + v );
-    }
-
+```java
+graph.createKeyIndex("name", Vertex.class, new Parameter("type", "UNIQUE"), new Parameter("class", "Customer"));
+```
+To get a vertex or an edge by key prefix the class name to the field. For the example above use `Customer.name` in place of only `name` to use the index created against the field `name` of class `Customer`:
+```java
+for (Vertex v : graph.getVertices("Customer.name", "Jay")) {
+    System.out.println("Found vertex: " + v);
+}
+```
 If the class name is not passed, then "V" is taken for vertices and "E" for edges:
-
-    graph.getVertices("name", "Jay");
-    graph.getEdges("age", 20);
-
+```java
+graph.getVertices("name", "Jay");
+graph.getEdges("age", 20);
+```
 For more information about indexes look at [[Index guide|Indexes]].
 
 # Use Non Transactional Graph
@@ -311,23 +311,23 @@ OrientDB added few variants to the Blueprints methods to work with types.
 
 ### Retrieve vertices and edges by type
 
-To retrieve all the vertices of "Person" class use the special ```getVerticesOfClass(String className)```  method:
+To retrieve all the vertices of "Person" class use the special `getVerticesOfClass(String className)` method:
 ```java
-for( Vertex v : graph.getVerticesOfClass("Person") ) {
-  System.out.println(v.getProperty("name"));
+for (Vertex v : graph.getVerticesOfClass("Person")) {
+    System.out.println(v.getProperty("name"));
 }
 ```
 
-All the vertices of class Person and all subclasses will be retrieved. This is because by default the polymorphism is used. If you're interested ONLY into "Person" vertices excluding any sub-types use the ```getVerticesOfClass(String className, boolean polymorphic)``` method specifying "false" in the second argument "polymorphic":
+All the vertices of class Person and all subclasses will be retrieved. This is because by default the polymorphism is used. If you're interested ONLY into `Person` vertices excluding any sub-types use the `getVerticesOfClass(String className, boolean polymorphic)` method specifying `false` in the second argument `polymorphic`:
 ```java
-for( Vertex v : graph.getVerticesOfClass("Person", false) ) {
-  System.out.println(v.getProperty("name"));
+for (Vertex v : graph.getVerticesOfClass("Person", false)) {
+    System.out.println(v.getProperty("name"));
 }
 ```
 
-The same variants apply also to the ```getEdges()``` method as:
-- ```getEdgesOfClass(String className)``` and
-- ```getEdgesOfClass(String className, boolean polymorphic)```
+The same variants apply also to the `getEdges()` method as:
+- `getEdgesOfClass(String className)` and
+- `getEdgesOfClass(String className, boolean polymorphic)`
 
 ## Working on detached elements
 
@@ -336,10 +336,10 @@ When you work with Web Applications, it’s very common to query elements and re
 Before now the developer had to track the changes in a separate structure, load the vertex/edge from the database and apply the changes to the element.
 
 Starting from OrientDB v1.7 we added 2 new methods to the Graph API against OrientElement and OrientBaseGraph classes:
-- OrientElement.detach()
-- OrientElement.attach()
-- OrientBaseGraph.detach( OrientElement )
-- OrientBaseGraph.attach( OrientElement )
+- `OrientElement.detach()`
+- `OrientElement.attach()`
+- `OrientBaseGraph.detach(OrientElement)`
+- `OrientBaseGraph.attach(OrientElement)`
 
 ### Detach
 
@@ -355,10 +355,10 @@ The first step is load some vertex and detach them.
 
 ```java
 OrientGraph g = OrientGraph("plocal:/temp/db");
-try{
-  Iterable<OrientVertex> results = g.query().has("name", EQUALS, 'fast');
-  for( OrientVertex v : results )
-    v.detach();
+try {
+    Iterable<OrientVertex> results = g.query().has("name", EQUALS, 'fast');
+    for (OrientVertex v : results)
+        v.detach();
 } finally {
   g.shutdown();
 }
@@ -371,10 +371,11 @@ v.setProperty("name", "super fast!");
 On “save” button re-attach the element and save it to the database.
 ```java
 OrientGraph g = OrientGraph("plocal:/temp/db");
-try{
-  v.attach( g ); v.save();
+try {
+    v.attach( g );
+    v.save();
 } finally {
-  g.shutdown();
+    g.shutdown();
 }
 ```
 
@@ -389,18 +390,15 @@ No, you can only get/set/remove property while is detached. Any other operation 
 OrientDB supports optimistic transactions, so no lock is kept when a transaction is running, but at commit time each graph element version is checked to see if have been updated by other clients. This is the reason why you should write your code to be concurrency-proof by handling the concurrent updating case:
 
 ```java
-for( int retry = 0; retry < maxRetries; ++retry ) {
-    try{
+for (int retry = 0; retry < maxRetries; ++retry) {
+    try {
       // LOOKUP FOR THE INVOICE VERTEX
       Vertex invoice = graph.getVertices("invoiceId", 2323);
-
       // CREATE A NEW ITEM
       Vertex invoiceItem = graph.addVertex("class:InvoiceItem");
-      invoiceItem.field( "price", 1000 );
-
+      invoiceItem.field("price", 1000);
       // ADD IT TO THE INVOICE
-      invoice.addEdge( invoiceItem );
-
+      invoice.addEdge(invoiceItem);
       graph.commit();
       break;
     } catch( OTransactionException e ) {
@@ -411,7 +409,6 @@ for( int retry = 0; retry < maxRetries; ++retry ) {
 
 ### Auto-retry
 Starting from v.1.5 transactions auto retry if a timeout exception occurs. This happens in case of deadlocks or network latency. By default the AutoRetry setting is 10 but you can adjust, or disable with 0, by calling:
-
 ```java
 ((OTransactionOptimistic) graph.getRawGraph().getTransaction()).setAutoRetries( 0 );
 ```
@@ -423,20 +420,20 @@ OrientDB Blueprints implementation allows to execute commands using SQL, Javascr
 ```java
 for (Vertex v : (Iterable<Vertex>) graph.command(
             new OCommandSQL("select expand( out('bough') ) from Customer where name = 'Jay'")).execute()) {
-  System.out.println("- Bought: " + v );
+    System.out.println("- Bought: " + v);
 }
 ```
 
 ### SQL commands
 
 As log as queries you can execute any SQL command like CREATE VERTEX, UPDATE and DELETE VERTEX. In the example below it sets a new property called "local" to true to all the Customers lives in Rome:
-```
+```java
 int modified = graph.command(
           new OCommandSQL("update Customer set local = true where out('lives').name = 'Rome'")).execute());
 ```
 
 To execute asynchronous query:
-```
+```java
 graph.command(
           new OSQLAsynchQuery<Vertex>("select from Member",
             new OCommandResultListener() {
@@ -454,14 +451,14 @@ graph.command(
 ### Database functions
 
 To execute a database function, written in Javascript or any other supported languages. In the example below we imagine to have written the function ```updateAllTheCustomersInCity(cityName)``` that execute the same update like above. Note the 'Rome' attribute passed in execute() method:
-```
+```java
 graph.command(
           new OCommandFunction("updateAllTheCustomersInCity")).execute('Rome'));
 ```
-### Code
 
+### Code
 To execute code at the server side you can select between the supported language (by default Javascript):
-```
+```java
 graph.command(
           new OCommandScript("javascript", "for(var i=0;i<10;++i){ print('\nHello World!'); }")).execute());
 ```
