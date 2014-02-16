@@ -75,7 +75,7 @@ select from Customer
 ```
 
 ## DISTINCT
-OrientDB supports DISTINCT not as keyword but as function, so if your query is:
+OrientDB supports `DISTINCT` not as keyword but as function, so if your query is:
 ```sql
 select DISTINCT name from City
 ```
