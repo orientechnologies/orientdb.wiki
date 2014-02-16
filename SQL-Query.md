@@ -19,8 +19,8 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 - **[[LET|SQL-Query#let-block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
 - **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending)
-- **SKIP** skips <code>&lt;SkipRecords&gt;</code> records from the result set. This is useful in [[Pagination|Pagination]] together with `LIMIT`.
-- **LIMIT** sets the maximum record the query can return to <code>&lt;MaxRecords&gt;</code>. This is useful in [[Pagination|Pagination]] together with SKIP.
+- **SKIP** skips `<SkipRecords>` records from the result set. This is useful in [[Pagination|Pagination]] together with `LIMIT`.
+- **LIMIT** sets the maximum record the query can return to `<MaxRecords>`. This is useful in [[Pagination|Pagination]] together with SKIP.
 - **FETCHPLAN** sets the [fetchplan](Fetching-Strategies). Example: `FETCHPLAN out:3` to pre-fetch up to 3rd level under `out` field. Since v1.5.
 - **TIMEOUT** sets the maximum timeout in milliseconds for the query. By default the query has no timeout. If you don't specify the strategy, the default one `EXCEPTION` is used. Strategies are:
  - `RETURN`, truncate the result set returning the data collected till the timeout
@@ -30,12 +30,12 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 
 ## Projections
 
-In the standard SQL projections are mandatory, but in OrientDB if omitted the entire record is returned, namely the equivalent of <code>*</code> keyword, but the record's identity and version are preserved. Example:
+In the standard SQL projections are mandatory, but in OrientDB if omitted the entire record is returned, namely the equivalent of `*` keyword, but the record's identity and version are preserved. Example:
 ```sql
 SELECT FROM Account
 ```
 
-By using the wildcard <code>*</code> the fields retrieved will be the same but the RID and version will be lost:
+By using the wildcard `*` the fields retrieved will be the same but the RID and version will be lost:
 ```sql
 SELECT * FROM Account
 ```
@@ -43,23 +43,23 @@ SELECT * FROM Account
 So remember that when use projections a new temporary document is created and the `@rid` and `@version` of the original record are lost.
 
 The convention naming for the returned document's fields are:
-- the field name for plain fields <code>invoice -&gt; invoice</code>
-- the first field name for chained fields, like <code>invoice.customer.name -&gt; invoice</code>
-- the name of the function for functions, like <code>max(salary) -&gt; max</code>
+- the field name for plain fields `invoice -> invoice`
+- the first field name for chained fields, like `invoice.customer.name -> invoice`
+- the name of the function for functions, like `max(salary) -> max`
 
 If the target field already exists, a progressive number is used as prefix. Example:
 ```sql
 SELECT max(incoming), max(cost) FROM Balance
 ```
 
-Will return a document with the field <code>max</code> and <code>max2</code>.
+Will return a document with the field `max` and `max2`.
 
-To override the field name use <code>AS</code>. Example:
+To override the field name use `AS`. Example:
 ```sql
 SELECT max(incoming) AS max_incoming, max(cost) AS max_cost FROM Balance
 ```
 
-By using the dollar (<code>$</code>) as prefix you can access to the context variables. Every time you run a command it accesses to the context to read and write variables. Example to display the path and depth level of the [[traversal | SQL-Traverse]] on all the movies, up to the 5th level of depth:
+By using the dollar (`$`) as prefix you can access to the context variables. Every time you run a command it accesses to the context to read and write variables. Example to display the path and depth level of the [[traversal | SQL-Traverse]] on all the movies, up to the 5th level of depth:
 ```sql
 SELECT $path, $depth FROM ( TRAVERSE * FROM Movie WHERE $depth <= 5 )
 ```
