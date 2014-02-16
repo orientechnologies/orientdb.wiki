@@ -34,17 +34,17 @@ In this way OrientDB will start to scan the cluster from the given position **lo
 ## Handle it by hand
 
 ```java
-    database.open("admin", "admin");
-    final OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<ODocument>("select from Customer where @rid > ? LIMIT 20");
-    ORID last = new ORecordId();
+database.open("admin", "admin");
+final OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<ODocument>("select from Customer where @rid > ? LIMIT 20");
+ORID last = new ORecordId();
     
-    List<ODocument> resultset = database.query(query, last);
+List<ODocument> resultset = database.query(query, last);
     
-    while (!resultset.isEmpty()) {
-        last = resultset.get(resultset.size() - 1).getIdentity();
-        resultset = database.query(query, last);
-    }
-    database.close();
+while (!resultset.isEmpty()) {
+    last = resultset.get(resultset.size() - 1).getIdentity();
+    resultset = database.query(query, last);
+}
+database.close();
 ```
 
 ## Automatic management
@@ -54,17 +54,17 @@ In order to simplify the pagination the `OSQLSynchQuery` object (usually used in
 Example:
 
 ```java
-    OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<ODocument>("select from Customer LIMIT 20");
-    for (List<ODocument> resultset = database.query(query); !resultset.isEmpty(); resultset = database.query(query)) {
-      ...
-    }
+OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<ODocument>("select from Customer LIMIT 20");
+for (List<ODocument> resultset = database.query(query); !resultset.isEmpty(); resultset = database.query(query)) {
+    ...
+}
 ```
 
 # Usage of indexes
 
 This is the faster way to achieve pagination with large clusters.
 
-If you've defined an index you can use it to paginate results. Example to get all the names next to "Jay" limiting it to 20:
+If you've defined an index you can use it to paginate results. Example to get all the names next to `Jay` limiting it to 20:
 ```java
-    Collection<ODocument> indexEntries = (Collection<ODocument>) index.getEntriesMajor("Jay", true, 20);
+Collection<ODocument> indexEntries = (Collection<ODocument>) index.getEntriesMajor("Jay", true, 20);
 ```
