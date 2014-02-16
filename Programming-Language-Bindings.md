@@ -193,6 +193,6 @@ This is the list of the library to use OrientDB by using such standard:
 
 <a href="http://www.oracle.com/technetwork/java/index-jsp-135919.html"><img src="http://service-architecture.static-barryandassociates.com/images/database/jdo-logo.gif" /></a>
 ### JDO
-- [JDO 2.2](http://www.oracle.com/technetwork/java/index-jsp-135919.html) and [JPA 2](http://www.oracle.com/technetwork/articles/javaee/jpa-137156.html)** by using the **[Data Nucleus](http://www.datanucleus.org) adapter: [datanucleus](https://github.com/luigidellaquila/datanucleus-store-orientdb/)
+- [JDO 2.2](http://www.oracle.com/technetwork/java/index-jsp-135919.html) and [JPA 2](http://www.oracle.com/technetwork/articles/javaee/jpa-137156.html) by using the [Data Nucleus](http://www.datanucleus.org) adapter: [datanucleus](https://github.com/luigidellaquila/datanucleus-store-orientdb/)
 
 All the trademarks are property of their legal owners.
