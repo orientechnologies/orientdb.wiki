@@ -29,7 +29,7 @@ Where:
 - **lower-rid** is the exclusive lower bound of the range as [[RecordID|Concepts#recordid]]
 - **max-records** is the maximum number of records returned by the query
 
-In this way OrientDB will start to scan the cluster from the given position **lower-rid** + 1. After the first call the **lower-rid** will be the rid of the last record returned by the previous call. To scan cluster form beginning use #-1:-1 as **lower-rid** .
+In this way OrientDB will start to scan the cluster from the given position **lower-rid** + 1. After the first call the **lower-rid** will be the rid of the last record returned by the previous call. To scan cluster form beginning use `#-1:-1` as **lower-rid** .
 
 ## Handle it by hand
 
