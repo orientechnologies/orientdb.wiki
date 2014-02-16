@@ -18,7 +18,7 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
 
 ### Videos
 - [Overview](http://www.youtube.com/watch?v=o_7NCiTLVis)
-- [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E)
+- [Getting Started Tutorial by Petter Graff](https://www.youtube.com/watch?v=X-pXqvVTK6E&list=PL5nrRxhsZ9_yUHSF7qJvEeWiJju8NKt0P)
 - [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw)
 - [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII)
 - [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw)
