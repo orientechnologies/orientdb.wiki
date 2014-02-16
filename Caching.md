@@ -51,14 +51,14 @@ You can manually control which records are cached. By default all records are ca
 
 Example:
 ```java
-    // SAVE AND AUTO-CACHE IT FOLLOWING THE CONFIGURED STRATEGY
-    new ODocument("Country").field("name", "Austria").save();
-    
-    // SAVE AND LEAVE IT IN CACHE
-    new ODocument("Country").field("name", "Germany").save().pin();
-    
-    // SAVE AND FORGET IT
-    new ODocument("Country").field("name", "Italy").save().unpin();
+// SAVE AND AUTO-CACHE IT FOLLOWING THE CONFIGURED STRATEGY
+new ODocument("Country").field("name", "Austria").save();
+
+// SAVE AND LEAVE IT IN CACHE
+new ODocument("Country").field("name", "Germany").save().pin();
+
+// SAVE AND FORGET IT
+new ODocument("Country").field("name", "Italy").save().unpin();
 ```
 
 # Record cache
@@ -71,18 +71,18 @@ Level-1 cache acts at database level. Each database instance has a Level-1 cache
 
 To remove all the records in Level-1 cache you can invoke the <code>invalidate()</code> method:
 ```java
-    db.getLevel1Cache().invalidate();
+db.getLevel1Cache().invalidate();
 ```
 
 ### Disable Level-1 cache
 
 To disable it use the system property <code>cache.level1.enabled</code> by setting it at startup:
 ```java
-    java ... -Dcache.level1.enabled=false ...
+java ... -Dcache.level1.enabled=false ...
 ```
 or via code before to open the database:
 ```java
-    OGlobalConfiguration.CACHE_LEVEL1_ENABLED.setValue(false);
+OGlobalConfiguration.CACHE_LEVEL1_ENABLED.setValue(false);
 ```
 ### Change size
 
@@ -90,11 +90,11 @@ Level-1 cache size is in terms of record entries. Default size is set to -1 that
 
 To change the default size use the system property <code>cache.level1.size</code> by setting it at startup:
 ```java
-    java ... -Dcache.level1.size=100 ...
+java ... -Dcache.level1.size=100 ...
 ```
 or via code before to open the database:
 ```java
-    OGlobalConfiguration.CACHE_LEVEL1_SIZE.setValue(100);
+OGlobalConfiguration.CACHE_LEVEL1_SIZE.setValue(100);
 ```
 
 ## Level 2
@@ -112,18 +112,18 @@ To change default strategy act globally changing the global parameter. Look at [
 
 You can also set it per database cache via Java API calling:
 ```java
-    database.getLevel2Cache().setStrategy(STRATEGY.COPY_RECORD);
+database.getLevel2Cache().setStrategy(STRATEGY.COPY_RECORD);
 ```
 
 ### Disable Level-2 cache
 
 To disable it use the system property <code>cache.level2.enabled</code> by setting it at startup:
 ```java
-    java ... -Dcache.level2.enabled=false ...
+java ... -Dcache.level2.enabled=false ...
 ```
 or via code before to open the database:
 ```java
-    OGlobalConfiguration.CACHE_LEVEL2_ENABLED.setValue(false);
+OGlobalConfiguration.CACHE_LEVEL2_ENABLED.setValue(false);
 ```
 ### Change size
 
@@ -131,9 +131,9 @@ Level-2 cache size is in terms of record entries. Default size is set to -1 that
 
 To change the default size use the system property <code>cache.level2.size</code> by setting it at startup:
 ```java
-    java ... -Dcache.level2.size=100 ...
+java ... -Dcache.level2.size=100 ...
 ```
 or via code before to open the database:
 ```java
-    OGlobalConfiguration.CACHE_LEVEL2_SIZE.setValue(100);
+OGlobalConfiguration.CACHE_LEVEL2_SIZE.setValue(100);
 ```
