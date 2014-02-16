@@ -3,7 +3,7 @@ Embedding an OrientDB Server inside a Java application has several advantages an
 - You can use the [Console](https://github.com/nuvolabase/orientdb/wiki/Console-Commands) to control it
 - You can use the [OrientDB Studio](https://github.com/nuvolabase/orientdb/wiki/OrientDB-Studio)
 
-To embed an OrientDB Server inside a Java application you have to create the <code>OServer</code> object and use a valid configuration for it.
+To embed an OrientDB Server inside a Java application you have to create the `OServer` object and use a valid configuration for it.
 
 ## Requirements
 
@@ -77,44 +77,48 @@ where
 ```
 ## Use custom file for configuration
 
-Use a regular <code>File</code>:
+Use a regular `File`:
 ```java
-    public class OrientDBEmbeddable {
+public class OrientDBEmbeddable {
     
-     public static void main(String[] args) throws Exception {
-      OServer server = OServerMain.create();
-      server.startup(new File("/usr/local/temp/db.config"));
-      server.activate();
-     }
-    }
+public static void main(String[] args) throws Exception {
+    OServer server = OServerMain.create();
+    server.startup(new File("/usr/local/temp/db.config"));
+    server.activate();
+}
+
+}
 ```
 
-Or an <code>InputStream</code> from the class loader:
+Or an `InputStream` from the class loader:
 ```java
-    public class OrientDBEmbeddable {
+public class OrientDBEmbeddable {
     
-     public static void main(String[] args) throws Exception {
-      OServer server = OServerMain.create();
-      server.startup(getClass().getResourceAsStream("db.config"));
-      server.activate();
-     }
-    }
+public static void main(String[] args) throws Exception {
+    OServer server = OServerMain.create();
+    server.startup(getClass().getResourceAsStream("db.config"));
+    server.activate();
+}
+
+}
 ```
 
 ## Shutdown
 
-OrientDB Server creates some threads internally as non-daemon threads, so they runs even if the main application exists. Use the <code>OServer.shutdown()</code> method to shutdown the server in soft way:
+OrientDB Server creates some threads internally as non-daemon threads, so they runs even if the main application exists. Use the `OServer.shutdown()` method to shutdown the server in soft way:
 ```java
-    import com.orientechnologies.orient.server.OServerMain;
+import com.orientechnologies.orient.server.OServerMain;
     
-    public class OrientDBEmbeddable {
+public class OrientDBEmbeddable {
     
-     public static void main(String[] args) throws Exception {
-      OServer server = OServerMain.create();
-      server.startup(new File("/usr/local/temp/db.config"));
-      server.activate();
-      ...
-      server.shutdown();
-     }
-    }
+public static void main(String[] args) throws Exception {
+    OServer server = OServerMain.create();
+    server.startup(new File("/usr/local/temp/db.config"));
+    server.activate();
+    ...
+    server.shutdown();
+}
+
+}
 ```
+
