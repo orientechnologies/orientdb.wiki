@@ -32,7 +32,7 @@ Cons:
 
 ## Store it as a Document field
 
-ODocument class is able to manage binary data in form of {{{byte[(byte array). Example:
+ODocument class is able to manage binary data in form of `byte[]` (byte array). Example:
 ```java
 ODocument doc = new ODocument(db);
 doc.field("binary", "Binary data".getBytes());
