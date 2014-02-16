@@ -65,7 +65,7 @@ select * from Employee where city.country.name = 'Italy'
 ```
 
 ## Projections
-In SQL projections are mandatory and you can use the star character (*) to include all the fields. OrientDB supports also the absence of any projections. This means you want the entire record. Example:
+In SQL projections are mandatory and you can use the star character `*` to include all the fields. OrientDB supports also the absence of any projections. This means you want the entire record. Example:
 ```sql
 select * from Customer
 ```
