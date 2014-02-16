@@ -2,7 +2,11 @@ Although OrientDB is a NoSQL DBMS, it supports SQL as language to execute querie
 
 Many SQL commands share the [[WHERE conditions|SQL-Where]]. In these examples the SQL keywords are in uppercase but OrientDB ignore the case when parses.
 
-Bear in mind that field names are case-sensitive. If you have a class <code>MyClass</code> with a field named <code>id</code>, then the SQL statement <code>SELECT FROM MyClass WHERE ID = 1</code> will always return an empty result set. For the class names, case sensitivity doesn't hold so you can write them in any case.
+Bear in mind that field names are case-sensitive. If you have a class <code>MyClass</code> with a field named <code>id</code>, then the SQL statement
+```sql
+SELECT FROM MyClass WHERE ID = 1
+```
+will always return an empty result set. For the class names, case sensitivity doesn't hold so you can write them in any case.
 
 - [[SQL expression syntax|SQL-Where]] - [[Operators|SQL-Where#operators]] - [[Functions|SQL-Where#functions]]
 - [[Select|SQL-Query]] used as command and for queries
@@ -26,9 +30,10 @@ Bear in mind that field names are case-sensitive. If you have a class <code>MyCl
 OrientDB supports SQL as query language with some differences with the standard one. We decided to avoid creating Yet-Another-Query-Language, but rather start from the famous SQL and apply some extensions to work with graphs. This is because all the developers already knows SQL.
 
 If you want learn SQL use the many online courses like:
-- http://www.w3schools.com/sql/sql_intro.asp
-- http://www.sqlcourse2.com/intro2.html
-- http://www.youtube.com/playlist?list=PLD20298E653A970F8
+- [Online course Introduction to Databases by Jennifer Widom from Stanford university](https://class.coursera.org/db)
+- [Introduction to SQL at W3 Schools](http://www.w3schools.com/sql/sql_intro.asp)
+- [SQLCourse.com](http://www.sqlcourse2.com/intro2.html)
+- [YouTube chanel Basic SQL Training by Joey Blue](http://www.youtube.com/playlist?list=PLD20298E653A970F8)
 
 Or order any book like [those](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql)
 
