@@ -4,10 +4,10 @@ There are 2 ways to achieve pagination.
 
 # Use the SKIP-LIMIT
 
-The first and simpler way to do pagination is to using the SKIP/LIMIT approach. This is the slower way because OrientDB repeats the query and just skip the first X records from the result.
+The first and simpler way to do pagination is to using the `SKIP`/`LIMIT` approach. This is the slower way because OrientDB repeats the query and just skip the first X records from the result.
 Syntax:
-```xml
-    SELECT FROM <target> [WHERE ...] SKIP <records-to-skip> LIMIT <max-records>
+```sql
+SELECT FROM <target> [WHERE ...] SKIP <records-to-skip> LIMIT <max-records>
 ```
 Where:
 - **records-to-skip** is the number of records to skip before to start collecting them as result set
@@ -18,11 +18,11 @@ Example
 
 This method is faster than the SKIP-LIMIT because OrientDB will begin the scan from the starting RID. OrientDB can seek the first record in about O(1) time. The cons is that is more complex to use.
 
-The trick here is to execute the query multiple times setting the LIMIT as the page size and using the greater than > operator against @rid. The **lower-rid** is the starting point where to start to search, for example #10:300.
+The trick here is to execute the query multiple times setting the `LIMIT` as the page size and using the greater than > operator against @rid. The **lower-rid** is the starting point where to start to search, for example #10:300.
 
 Syntax:
-```xml
-    SELECT FROM <target> WHERE @rid > <lower-rid> ... [LIMIT <max-records>]
+```sql
+SELECT FROM <target> WHERE @rid > <lower-rid> ... [LIMIT <max-records>]
 ```
 
 Where:
@@ -49,11 +49,11 @@ In this way OrientDB will start to scan the cluster from the given position **lo
 
 ## Automatic management
 
-In order to simplify the pagination the OSQLSynchQuery object (usually used in queries) keeps track of the current page and if executed multiple times it advances by page to page automatically without using the ">" operator.
+In order to simplify the pagination the `OSQLSynchQuery` object (usually used in queries) keeps track of the current page and if executed multiple times it advances by page to page automatically without using the `>` operator.
 
 Example:
 
-```xml
+```java
     OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<ODocument>("select from Customer LIMIT 20");
     for (List<ODocument> resultset = database.query(query); !resultset.isEmpty(); resultset = database.query(query)) {
       ...
@@ -65,6 +65,6 @@ Example:
 This is the faster way to achieve pagination with large clusters.
 
 If you've defined an index you can use it to paginate results. Example to get all the names next to "Jay" limiting it to 20:
-```xml
+```java
     Collection<ODocument> indexEntries = (Collection<ODocument>) index.getEntriesMajor("Jay", true, 20);
 ```
