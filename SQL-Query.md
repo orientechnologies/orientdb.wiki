@@ -21,7 +21,7 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 - **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending)
 - **SKIP** skips <code>&lt;SkipRecords&gt;</code> records from the result set. This is useful in [[Pagination|Pagination]] together with `LIMIT`.
 - **LIMIT** sets the maximum record the query can return to <code>&lt;MaxRecords&gt;</code>. This is useful in [[Pagination|Pagination]] together with SKIP.
-- **FETCHPLAN** sets the [fetchplan](Fetching-Strategies). Example: `FETCHPLAN out:3' to pre-fetch up to 3rd level under `out` field. Since v1.5.
+- **FETCHPLAN** sets the [fetchplan](Fetching-Strategies). Example: `FETCHPLAN out:3` to pre-fetch up to 3rd level under `out` field. Since v1.5.
 - **TIMEOUT** sets the maximum timeout in milliseconds for the query. By default the query has no timeout. If you don't specify the strategy, the default one `EXCEPTION` is used. Strategies are:
  - `RETURN`, truncate the result set returning the data collected till the timeout
  - `EXCEPTION`, default one, throws an exception if the timeout has been reached
