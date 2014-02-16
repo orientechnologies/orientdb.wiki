@@ -80,7 +80,7 @@ or
 select * from Person where name.substring(0,3) = 'Luk'
 ```
 
-Get all the records of type `!AnimalType` where the collection `races` contains at least one entry where the first character of the name, ignoring the case, is equals to 'e':
+Get all the records of type `!AnimalType` where the collection `races` contains at least one entry where the first character of the name, ignoring the case, is equals to `e`:
 ```sql
 select * from animaltype where races contains (name.toLowerCase().subString(0,1) = 'e')
 ```
