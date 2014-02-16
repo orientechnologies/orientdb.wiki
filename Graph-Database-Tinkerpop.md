@@ -58,8 +58,7 @@ Example:
 OrientGraph graph = new OrientGraph("plocal:C:/temp/graph/db");
 try {
   ...
-    
-}finally{
+} finally {
   graph.shutdown();
 }
 ```
@@ -74,8 +73,8 @@ OrientGraph graph = factory.getTx();
 try {
   ...
     
-}finally{
-  graph.shutdown();
+} finally {
+   graph.shutdown();
 }
 ```
 
@@ -91,14 +90,10 @@ Full example:
 try{
   Vertex luca = graph.addVertex(null); // 1st OPERATION: IMPLICITLY BEGIN A TRANSACTION
   luca.setProperty( "name", "Luca" );
-    
   Vertex marko = graph.addVertex(null);
   marko.setProperty( "name", "Marko" );
-    
   Edge lucaKnowsMarko = graph.addEdge(null, luca, marko, "knows");
-    
   graph.commit();
-
 } catch( Exception e ) {
   graph.rollback();
 }
@@ -311,7 +306,7 @@ OrientDB added few variants to the Blueprints methods to work with types.
 
 ### Retrieve vertices and edges by type
 
-To retrieve all the vertices of "Person" class use the special `getVerticesOfClass(String className)` method:
+To retrieve all the vertices of `Person` class use the special `getVerticesOfClass(String className)` method:
 ```java
 for (Vertex v : graph.getVerticesOfClass("Person")) {
     System.out.println(v.getProperty("name"));
@@ -347,7 +342,7 @@ Detach methods fetch all the record content in RAM and reset the connection to t
 
 ### Attach
 
-Once the detached element has been modified, to be saved back to the database you need to call the attach() method. It restore back the connection between the Graph Element and the Graph Instance.
+Once the detached element has been modified, to be saved back to the database you need to call the `attach()` method. It restore back the connection between the Graph Element and the Graph Instance.
 
 ### Example
 
@@ -356,11 +351,11 @@ The first step is load some vertex and detach them.
 ```java
 OrientGraph g = OrientGraph("plocal:/temp/db");
 try {
-    Iterable<OrientVertex> results = g.query().has("name", EQUALS, 'fast');
+    Iterable<OrientVertex> results = g.query().has("name", EQUALS, "fast");
     for (OrientVertex v : results)
         v.detach();
 } finally {
-  g.shutdown();
+    g.shutdown();
 }
 ```
 After a while the element is updated (from GUI or by application)
@@ -372,7 +367,7 @@ On “save” button re-attach the element and save it to the database.
 ```java
 OrientGraph g = OrientGraph("plocal:/temp/db");
 try {
-    v.attach( g );
+    v.attach(g);
     v.save();
 } finally {
     g.shutdown();
@@ -392,19 +387,19 @@ OrientDB supports optimistic transactions, so no lock is kept when a transaction
 ```java
 for (int retry = 0; retry < maxRetries; ++retry) {
     try {
-      // LOOKUP FOR THE INVOICE VERTEX
-      Vertex invoice = graph.getVertices("invoiceId", 2323);
-      // CREATE A NEW ITEM
-      Vertex invoiceItem = graph.addVertex("class:InvoiceItem");
-      invoiceItem.field("price", 1000);
-      // ADD IT TO THE INVOICE
-      invoice.addEdge(invoiceItem);
-      graph.commit();
-      break;
+        // LOOKUP FOR THE INVOICE VERTEX
+        Vertex invoice = graph.getVertices("invoiceId", 2323);
+        // CREATE A NEW ITEM
+        Vertex invoiceItem = graph.addVertex("class:InvoiceItem");
+        invoiceItem.field("price", 1000);
+        // ADD IT TO THE INVOICE
+        invoice.addEdge(invoiceItem);
+        graph.commit();
+        break;
     } catch( OTransactionException e ) {
-      // SOMEONE HAVE UPDATE THE INVOICE VERTEX AT THE SAME TIME, RETRY IT
+        // SOMEONE HAVE UPDATE THE INVOICE VERTEX AT THE SAME TIME, RETRY IT
     }
-  }
+}
 ```
 
 ### Auto-retry
@@ -426,7 +421,7 @@ for (Vertex v : (Iterable<Vertex>) graph.command(
 
 ### SQL commands
 
-As log as queries you can execute any SQL command like CREATE VERTEX, UPDATE and DELETE VERTEX. In the example below it sets a new property called "local" to true to all the Customers lives in Rome:
+As log as queries you can execute any SQL command like `CREATE VERTEX`, `UPDATE` and `DELETE VERTEX`. In the example below it sets a new property called "local" to true to all the Customers lives in Rome:
 ```java
 int modified = graph.command(
           new OCommandSQL("update Customer set local = true where out('lives').name = 'Rome'")).execute());
@@ -450,10 +445,10 @@ graph.command(
 
 ### Database functions
 
-To execute a database function, written in Javascript or any other supported languages. In the example below we imagine to have written the function ```updateAllTheCustomersInCity(cityName)``` that execute the same update like above. Note the 'Rome' attribute passed in execute() method:
+To execute a database function, written in Javascript or any other supported languages. In the example below we imagine to have written the function `updateAllTheCustomersInCity(cityName)` that execute the same update like above. Note the 'Rome' attribute passed in `execute()` method:
 ```java
 graph.command(
-          new OCommandFunction("updateAllTheCustomersInCity")).execute('Rome'));
+          new OCommandFunction("updateAllTheCustomersInCity")).execute("Rome"));
 ```
 
 ### Code
