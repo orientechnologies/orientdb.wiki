@@ -23,8 +23,8 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 - **LIMIT** sets the maximum record the query can return to <code>&lt;MaxRecords&gt;</code>. This is useful in [[Pagination|Pagination]] together with SKIP.
 - **FETCHPLAN** sets the [fetchplan](Fetching-Strategies). Example: `FETCHPLAN out:3' to pre-fetch up to 3rd level under `out` field. Since v1.5.
 - **TIMEOUT** sets the maximum timeout in milliseconds for the query. By default the query has no timeout. If you don't specify the strategy, the default one `EXCEPTION` is used. Strategies are:
- - RETURN, truncate the result set returning the data collected till the timeout
- - EXCEPTION, default one, throws an exception if the timeout has been reached
+ - `RETURN`, truncate the result set returning the data collected till the timeout
+ - `EXCEPTION`, default one, throws an exception if the timeout has been reached
 
 *NOTE: Starting from 1.0rc7 the `RANGE` keyword has been removed. To execute range queries use the `BETWEEN` operator against `@rid` as explained  in [[Pagination]].*
 
