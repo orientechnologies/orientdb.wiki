@@ -40,7 +40,7 @@ Or order any book like [those](http://www.amazon.com/s/ref=nb_sb_noss/189-025115
 ## JOINs
 The most important difference between a Graph Database and a Relational Database is the missing of JOINs to cross a relationship in favor of direct LINK.
 
-For this reason the classic JOIN syntax is not supported. OrientDB has the "dot notation" that use the dot (.) to cross the links. Example 1:
+For this reason the classic JOIN syntax is not supported. OrientDB has the "dot notation" that use the dot `.` to cross the links. Example 1:
 ```sql
 select *
 from Employee A, City B
