@@ -2,7 +2,7 @@ Although OrientDB is a NoSQL DBMS, it supports SQL as language to execute querie
 
 Many SQL commands share the [[WHERE conditions|SQL-Where]]. In these examples the SQL keywords are in uppercase but OrientDB ignore the case when parses.
 
-Bear in mind that field names are case-sensitive. If you have a class <code>MyClass</code> with a field named <code>id</code>, then the SQL statement
+Bear in mind that field names are case-sensitive. If you have a class `MyClass` with a field named `id`, then the SQL statement
 ```sql
 SELECT FROM MyClass WHERE ID = 1
 ```
@@ -38,7 +38,7 @@ If you want learn SQL use the many online courses like:
 Or order any book like [those](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql)
 
 ## JOINs
-The most important difference between a Graph Database and a Relational Database is the missing of JOINs to cross a relationship in favor of direct LINK.
+The most important difference between a Graph Database and a Relational Database is the missing of JOINs to cross a relationship in favor of direct `LINK`.
 
 For this reason the classic JOIN syntax is not supported. OrientDB has the "dot notation" that use the dot `.` to cross the links. Example 1:
 ```sql
@@ -86,7 +86,7 @@ select DISTINCT(name) from City
 
 ## HAVING
 
-OrientDB has not HAVING keyword, but with a nested query it's easy to get the same result. Example in standard SQL:
+OrientDB has not `HAVING` keyword, but with a nested query it's easy to get the same result. Example in standard SQL:
 ```SQL
 select city, sum(salary) as salary
 from Employee
@@ -94,7 +94,7 @@ group by city
 having salary > 0
 ```
 
-This group all the salaries by city extracting the result of aggregates with the total salary bigger than 1,000 dollars. In OrientDB the HAVING conditions go in the containing select:
+This group all the salaries by city extracting the result of aggregates with the total salary bigger than 1,000 dollars. In OrientDB the `HAVING` conditions go in the containing select:
 
 ```SQL
 select (
@@ -106,7 +106,7 @@ select (
 
 ## Select from multiple target
 
-OrientDB allows only one class (like table) as target, so if you want to select from 2 classes you've to execute 2 sub queries and join them with the UNION function:
+OrientDB allows only one class (like table) as target, so if you want to select from 2 classes you've to execute 2 sub queries and join them with the `UNION` function:
 ```sql
 select from E, V
 ```
