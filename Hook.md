@@ -199,7 +199,7 @@ Once implemented create a `.jar` file containing your class and put it under the
 
 ### Register it in the server configuration
 
-Change the <`orientdb-server-config.xml` file adding your hook inside the `<hooks>` tag. The position can be one of following values `FIRST`, `EARLY`, `REGULAR`, `LATE`, `LAST`:
+Change the `orientdb-server-config.xml` file adding your hook inside the `<hooks>` tag. The position can be one of following values `FIRST`, `EARLY`, `REGULAR`, `LATE`, `LAST`:
 ```xml
 <hook class="org.orientdb.test.MyHook" position="REGULAR"/>
 ```
