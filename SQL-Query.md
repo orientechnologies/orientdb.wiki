@@ -1,7 +1,6 @@
 Orient supports the SQL language to execute queries against the engine. Look at the [[operators|SQL-Where#operators]] and [[Functions|SQL-Where#functions]]. To know the main difference with SQL-92 standard look at: [OrientDB SQL](SQL).
 
 # Syntax
-
 ```sql
 SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
     [WHERE <Condition>*]
@@ -68,7 +67,7 @@ Projections are available since 0.9.25.
 
 # Examples
 
-Get all the records of type 'Person' where the name starts with 'Luk':
+Get all the records of type `Person` where the name starts with `Luk`:
 ```sql
 select * from Person where name like 'Luk%'
 ```
@@ -81,33 +80,33 @@ or
 select * from Person where name.substring(0,3) = 'Luk'
 ```
 
-Get all the records of type '!AnimalType' where the collection 'races' contains at least one entry where the first character of the name, ignoring the case, is equals to 'e':
+Get all the records of type `!AnimalType` where the collection `races` contains at least one entry where the first character of the name, ignoring the case, is equals to 'e':
 ```sql
 select * from animaltype where races contains (name.toLowerCase().subString(0,1) = 'e')
 ```
 
-Get all the records of type '!AnimalType' where the collection 'races' contains at least one entry with name 'European' or 'Asiatic':
+Get all the records of type `!AnimalType` where the collection `races` contains at least one entry with name `European` or `Asiatic`:
 ```sql
 select * from animaltype where races contains (name in ['European','Asiatic'])
 ```
 
-Get all the records of type 'Profile' where any field contains the word 'danger':
+Get all the records of type `Profile` where any field contains the word `danger`:
 
 ```sql
 select from profile where any() like '%danger%'
 ```
 
-Get any record at any level that has the word 'danger':
+Get any record at any level that has the word `danger`:
 ```sql
 select from profile where any() traverse ( any() like '%danger%' )
 ```
 
-Get all the records where up to the 3rd level of connections has some field that contains the word 'danger' ignoring the case:
+Get all the records where up to the 3rd level of connections has some field that contains the word `danger` ignoring the case:
 ```sql
 select from Profile where any() traverse( 0,3 ) ( any().toUpperCase().indexOf( 'danger' ) > -1 )
 ```
 
-Order the result set by the 'name' in descending order:
+Order the result set by the `name` in descending order:
 ```sql
 select from Profile order by name desc
 ```
@@ -133,7 +132,7 @@ Select only three fields from Profile:
 select nick, followings, followers from Profile
 ```
 
-Select the 'name' field in upper-case and the 'country name' of the linked city of the address:
+Select the `name` field in upper-case and the `country name` of the linked city of the address:
 ```sql
 select name.toUppercase(), address.city.country.name from Profile
 ```
