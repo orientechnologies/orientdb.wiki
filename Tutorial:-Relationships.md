@@ -13,9 +13,9 @@ RDBMS stores in the Customer table the value of the target record in the Address
 ![RDBMS 1-to-1](http://www.orientdb.org/images/rdbms-1to1.jpg)
 
 To retrieve the address pointed to by customer "Luca" the query in RDBMS would be:
-
-    SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND A.address = B.id
-
+```sql
+SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND A.address = B.id
+```
 This is a **JOIN**! A JOIN is executed at run-time every time you retrieve a relationship.
 
 ## 1-to-Many relationship ##
@@ -25,8 +25,9 @@ Since RDBMS have no concept of collection, the Customer table cannot have multip
 ![RDBMS 1-to-N](http://www.orientdb.org/images/rdbms-1toN.jpg)
 
 To extract all addresses of Customer 'Luca' the query in RDBMS reads:
-
-    SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND B.customer = A.id
+```sql
+SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND B.customer = A.id
+```
 
 ## Many-to-Many relationship ##
 
@@ -35,11 +36,12 @@ The most complex case is the Many-to-Many relationship. To handle this type of a
 ![RDBMS Many-to-Many](http://www.orientdb.org/images/rdbms-NtoM.jpg)
 
 To extract all addresses of Customer 'Luca' the query in RDBMS becomes:
-
-    SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = 'Luca' AND B.id = A.id AND B.address = C.id
+```sql
+SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = 'Luca' AND B.id = A.id AND B.address = C.id
+```
 
 ## The problem with JOINS ##
-Looking for an ID at runtime, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. That's true, indexes speed up searches but slow down INSERT, UPDATE and DELETE operations.
+Looking for an ID at runtime, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. That's true, indexes speed up searches but slow down `INSERT`, `UPDATE` and `DELETE` operations.
 
 Furthermore they occupy substantial space on disk and memory. And are we sure the lookup into an index is so fast? Let's try to understand how indexes work.
 
@@ -57,6 +59,6 @@ What about 1-N relationships? Well, it's handled as a collection of [[RIDs|Tutor
 - **LINK**, to point to one record only
 - **LINKSET**, to point to several records. Like Java Sets the same RID cannot be contained more than once. Furthermore pointers have no order
 - **LINKLIST**, to point to several records. Like Java List are ordered and can contain duplicates
-- **LINKMAP**, to point to several records with a key stored in the source record. The Map values are the RIDs. Works like the Java Map&lt;?,Record&gt;.
+- **LINKMAP**, to point to several records with a key stored in the source record. The Map values are the RIDs. Works like the Java `Map<?,Record>`.
 
 [Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select)     -      [[Next (Working with Graphs)|Tutorial:-Working-with-graphs]]
