@@ -35,9 +35,9 @@ OrientDB comes with an abstract implementation of the [ORecordHook](http://code.
 ```
 
 ## The ODocumentHookAbstract abstract class
-When you want to catch event from Document only, the best way to create a hook is to extend the **ODocumentHookAbstract** abstract class. You can specify what classes you're interested in. In this way the callbacks will be called only to the document of specified classes.
+When you want to catch event from Document only, the best way to create a hook is to extend the `ODocumentHookAbstract` abstract class. You can specify what classes you're interested in. In this way the callbacks will be called only to the document of specified classes.
 
-You can specify only the class you're interested or the classes you want to exclude. Example to include only the "Client" and "Provider" classes:
+You can specify only the class you're interested or the classes you want to exclude. Example to include only the `Client` and `Provider` classes:
 
 ```java
 public class MyHook extends ODocumentHookAbstract {
@@ -47,7 +47,7 @@ public class MyHook extends ODocumentHookAbstract {
 }
 ```
 
-Example to get called for all the changes on documents of any class but "Log":
+Example to get called for all the changes on documents of any class but `Log`:
 
 ```java
 public class MyHook extends ODocumentHookAbstract {
@@ -59,7 +59,7 @@ public class MyHook extends ODocumentHookAbstract {
 
 ## Self registration
 
-Hooks could be installed only to certain database instances, but in most of the cases you'd need to register it for each instance. To do this programmatically you can intercept the **onOpen()** and **onCreate()** callbacks from OrientDB to install hooks. All you need is to implement the **ODatabaseLifecycleListener** interface. Example:
+Hooks could be installed only to certain database instances, but in most of the cases you'd need to register it for each instance. To do this programmatically you can intercept the `onOpen()` and `onCreate()` callbacks from OrientDB to install hooks. All you need is to implement the `ODatabaseLifecycleListener` interface. Example:
 
 ```java
     public class MyHook extends ODocumentHookAbstract implements ODatabaseLifecycleListener {
@@ -96,9 +96,9 @@ Hooks could be installed only to certain database instances, but in most of the 
 
 ## Hook example
 
-In this example the events "*before-create*" and "*after-delete*" are called during the save() of the Profile object where:
-- *before-create* is used to check custom validation rules
-- *after-delete* is used to maintain the references valid
+In this example the events `before-create` and `after-delete` are called during the `save()` of the `Profile` object where:
+- `before-create` is used to check custom validation rules
+- `after-delete` is used to maintain the references valid
 
 ```java
     public class HookTest extends ORecordHookAbstract {
@@ -155,7 +155,7 @@ For more information take a look to the [HookTest.java](http://code.google.com/p
 
 ## Install server-side hooks
 
-To let a hook to be executed in the Server space you've to register it in the server <code>orientdb-server-config.xml</code> configuration file. 
+To let a hook to be executed in the Server space you've to register it in the server `orientdb-server-config.xml` configuration file. 
 
 ### Write your hook
 
@@ -195,24 +195,24 @@ Example of a hook to execute custom validation rules:
 
 ### Deploy the hook
 
-Once implemented create a .jar file containing your class and put it under the $ORIENTDB_HOME/lib directory.
+Once implemented create a `.jar` file containing your class and put it under the `$ORIENTDB_HOME/lib` directory.
 
 ### Register it in the server configuration
 
-Change the <code>orientdb-server-config.xml</code> file adding your hook inside the <code>&lt;hooks&gt;</code> tag. The position can be one of following values FIRST, EARLY, REGULAR, LATE, LAST:
+Change the <`orientdb-server-config.xml` file adding your hook inside the `<hooks>` tag. The position can be one of following values `FIRST`, `EARLY`, `REGULAR`, `LATE`, `LAST`:
 ```xml
-    <hook class="org.orientdb.test.MyHook" position="REGULAR"/>
+<hook class="org.orientdb.test.MyHook" position="REGULAR"/>
 ```
 
 ### Configurable hooks
 
-If your hook must be configurable with external parameters write the parameters in the orientdb-server-config.xml file:
+If your hook must be configurable with external parameters write the parameters in the `orientdb-server-config.xml` file:
 ```xml
-    <hook class="org.orientdb.test.MyHook" position="REGULAR">
-      <parameters>
+<hook class="org.orientdb.test.MyHook" position="REGULAR">
+    <parameters>
         <parameter name="userCanDelete" value="admin" />
-      </parameters>
-    </hook>
+    </parameters>
+</hook>
 ```
 
 And in your Java class implement the config() method to read the parameter:
