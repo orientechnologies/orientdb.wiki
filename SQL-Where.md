@@ -80,9 +80,10 @@ And `item` can be:
 |Numbers|/|Divide|total / 12|1.0rc7|
 |Numbers|%|Mod|total % 3|1.0rc7|
 
-Starting from v1.4 OrientDB supports the **eval()** function to execute complex operations. Example:
-
-    select eval( "amount * 120 / 100 - discount" ) as finalPrice from Order
+Starting from v1.4 OrientDB supports the `eval()` function to execute complex operations. Example:
+```sql
+select eval( "amount * 120 / 100 - discount" ) as finalPrice from Order
+```
 
 ## Field Operators
 
