@@ -86,14 +86,14 @@ What we're going to do is to change the generated SQL file to be imported into a
 
 Before to import the database you need an open connection to a OrientDB database. You can create a brand new database or use an existent one. You can use a volatile in-memory only database or a persistent disk-based one.
 
-For persistent databases you can choose to create it in a remote server or locally using the "local" mode avoiding the server at all. This is suggested to have better performance on massive insertion.
+For persistent databases you can choose to create it in a remote server or locally using the "plocal" mode avoiding the server at all. This is suggested to have better performance on massive insertion.
 
 ### Create a new database
 
 ### Use the embedded mode
 
 ```sql
-    create database local:/tmp/db/blog admin admin local document
+    create database plocal:/tmp/db/blog admin admin plocal document
 ```
 
 This [[will create a new database|Console-Command-Create-Db]] under the directory "/tmp/db/blog".
@@ -102,7 +102,7 @@ This [[will create a new database|Console-Command-Create-Db]] under the director
 
 Or start a OrientDB server and create a database using the "remote" protocol in the connection URL. Example:
 ```sql
-    create database remote:localhost/blog root dkdf383dhdsj local document
+    create database remote:localhost/blog root dkdf383dhdsj plocal document
 ```
 
 *NOTE: When you create a remote database you need the server's credentials to do it. Use the user "root" and the password stored in <code>config/orientdb-server-config.xml</code> file.*
@@ -113,7 +113,7 @@ Or start a OrientDB server and create a database using the "remote" protocol in 
 
 If you already have a database where to import, just open it:
 ```sql
-    connect local:/tmp/db/blog admin admin
+    connect plocal:/tmp/db/blog admin admin
 ```
 ### Use the remote mode
 
@@ -168,7 +168,7 @@ This is an optional step. Now you've direct links the field 'postId' has no more
 
 After these steps the expected output should be similar to that below:
 ```sql
-    CONNECT local:/tmp/db/blog admin admin
+    CONNECT plocal:/tmp/db/blog admin admin
     
     DECLARE INTENT massiveinsert
     
