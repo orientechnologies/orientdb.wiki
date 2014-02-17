@@ -35,7 +35,7 @@ Using OrientDB, instead, you have direct relationship as in your object model. S
 
 ## Syntax
 
-`CREATE LINK <link-name> TYPE [<link-type>] FROM <source-class>.<source-property> TO <destination-class>.<destination-property>`
+`CREATE LINK <link-name> TYPE [<link-type>] FROM <source-class>.<source-property> TO <destination-class>.<destination-property> [INVERSE]`
 
 Where:
 - *link-name* is the name of the property for the link. If not expressed will be overwritten the *destination-property* field
@@ -44,11 +44,12 @@ Where:
 - *source-property*, is the source property
 - *destination-class*, is the destination class
 - *destination-property*, is the destination property
+- *INVERSE*, tells to create the connection on the opposite direction. This is common when you've imported 1-N relationships from a RDBMS where they are mapped at the opposite direction
 
 ## Examples
 
 ```java
-    CREATE LINK comments TYPE LINKSET FROM comments.PostId To posts.Id INVERSE
+    CREATE LINK comments TYPE LINKSET FROM comments.PostId TO posts.Id INVERSE
 ```
 
-To know more about other SQL commands look at [SQL SQL commands](INVERSE]}}}).
+To know more about other SQL commands look at [SQL].
