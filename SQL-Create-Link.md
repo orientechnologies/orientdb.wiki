@@ -1,5 +1,3 @@
-# SQL Create Link
-
 The **Create Link** transform two simple values in a link. This is very useful when you're importing data from a Relational database. In facts in the Relational world relationships are resolved as foreign keys.
 
 This is not the way to create links in general, but a way to convert two values in two different classes in a link. To create a link in OrientDB look at For more information about importing a Relational Database into OrientDB look at [[Import from RDBMS|Import-From-RDBMS]].
@@ -37,7 +35,7 @@ Using OrientDB, instead, you have direct relationship as in your object model. S
 
 ## Syntax
 
-`CREATE LINK <link-name> [<link-type>](TYPE) FROM <source-class>.<source-property> TO <destination-class>.<destination-property>`
+`CREATE LINK <link-name> [<link-type>] FROM <source-class>.<source-property> TO <destination-class>.<destination-property>`
 
 Where:
 - *link-name* is the name of the property for the link. If not expressed will be overwritten the *destination-property* field
