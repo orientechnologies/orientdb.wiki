@@ -48,7 +48,7 @@ Where:
 ## Examples
 
 ```java
-    CREATE LINK comments TYPE LINKSET FROM comments.!PostId To posts.Id INVERSE
+    CREATE LINK comments TYPE LINKSET FROM comments.PostId To posts.Id INVERSE
 ```
 
 To know more about other SQL commands look at [SQL SQL commands](INVERSE]}}}).
