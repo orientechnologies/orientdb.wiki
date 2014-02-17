@@ -38,13 +38,13 @@ Using OrientDB, instead, you have direct relationship as in your object model. S
 `CREATE LINK <link-name> TYPE [<link-type>] FROM <source-class>.<source-property> TO <destination-class>.<destination-property> [INVERSE]`
 
 Where:
-- *link-name* is the name of the property for the link. If not expressed will be overwritten the *destination-property* field
-- *link-type*, optional, is the type to use for the link. In case of inverse relationships (the most commons) you can specify LINKSET or LINKLIST for 1-N relationships
-- *source-class*, is the source class
-- *source-property*, is the source property
-- *destination-class*, is the destination class
-- *destination-property*, is the destination property
-- *INVERSE*, tells to create the connection on the opposite direction. This is common when you've imported 1-N relationships from a RDBMS where they are mapped at the opposite direction
+- **link-name** is the name of the property for the link. If not expressed will be overwritten the *destination-property* field
+- **link-type**, optional, is the type to use for the link. In case of inverse relationships (the most commons) you can specify LINKSET or LINKLIST for 1-N relationships
+- **source-class**, is the source class
+- **source-property**, is the source property
+- **destination-class**, is the destination class
+- **destination-property**, is the destination property
+- **INVERSE**, tells to create the connection on the opposite direction. This is common when you've imported 1-N relationships from a RDBMS where they are mapped at the opposite direction
 
 ## Examples
 
