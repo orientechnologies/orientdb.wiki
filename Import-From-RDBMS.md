@@ -1,5 +1,3 @@
-# Introduction
-
 OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward.
 
 You can import a database using the API, the [OrientDB Studio visual tool](OrientDB_Studio) or the [[Console|Console-Commands]]. In this guide the console is used.
