@@ -1,6 +1,6 @@
 The **Create Link** transform two simple values in a link. This is very useful when you're importing data from a Relational database. In facts in the Relational world relationships are resolved as foreign keys.
 
-This is not the way to create links in general, but a way to convert two values in two different classes in a link. To create a link in OrientDB look at For more information about importing a Relational Database into OrientDB look at [[Import from RDBMS|Import-From-RDBMS]].
+This is not the way to create links in general, but a way to convert two values in two different classes in a link. To create a link in OrientDB look at [Relationships](Concepts#Relationships). For more information about importing a Relational Database into OrientDB look at [[Import from RDBMS|Import-From-RDBMS]].
 
 Consider this example where the class "Post" has a relationship 1-N to "Comment":
 
@@ -10,7 +10,7 @@ Consider this example where the class "Post" has a relationship 1-N to "Comment"
 
 In a Relational database you'll have something like that:
 
-```java
+```
     Table Post
     +----+----------------+
     | Id | Title          |
@@ -48,8 +48,8 @@ Where:
 
 ## Examples
 
-```java
+```sql
     CREATE LINK comments TYPE LINKSET FROM comments.PostId TO posts.Id INVERSE
 ```
 
-To know more about other SQL commands look at [SQL].
+To know more about other SQL commands look at [[SQL]].
