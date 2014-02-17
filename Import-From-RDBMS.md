@@ -90,7 +90,7 @@ For persistent databases you can choose to create it in a remote server or local
 
 ### Create a new database
 
-### Use the embedded mode
+#### Use the embedded mode
 
 ```sql
     create database plocal:/tmp/db/blog admin admin plocal document
@@ -98,7 +98,7 @@ For persistent databases you can choose to create it in a remote server or local
 
 This [[will create a new database|Console-Command-Create-Db]] under the directory "/tmp/db/blog".
 
-### Use the remote mode
+#### Use the remote mode
 
 Or start a OrientDB server and create a database using the "remote" protocol in the connection URL. Example:
 ```sql
@@ -109,13 +109,13 @@ Or start a OrientDB server and create a database using the "remote" protocol in 
 
 ### Use an existent database
 
-### Use the embedded mode
+#### Use the embedded mode
 
 If you already have a database where to import, just open it:
 ```sql
     connect plocal:/tmp/db/blog admin admin
 ```
-### Use the remote mode
+#### Use the remote mode
 
 ```sql
     connect remote:localhost/blog admin admin
