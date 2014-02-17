@@ -35,7 +35,7 @@ Using OrientDB, instead, you have direct relationship as in your object model. S
 
 ## Syntax
 
-`CREATE LINK <link-name> [<link-type>] FROM <source-class>.<source-property> TO <destination-class>.<destination-property>`
+`CREATE LINK <link-name> TYPE [<link-type>] FROM <source-class>.<source-property> TO <destination-class>.<destination-property>`
 
 Where:
 - *link-name* is the name of the property for the link. If not expressed will be overwritten the *destination-property* field
