@@ -491,6 +491,15 @@ By setting the "automaticSchemaGeneration" property to true the schema will be g
     db.getEntityManager().registerEntityClasses("com.mycompany.myapp.mydomainpackage"); // Generates the schema for all classes contained in the given package after registering.
 ```
 
+class Foo could look like, generating one field with an Integer and ignoring the String field.
+
+```java
+public class Foo {
+  private transient String field1; // ignore this field
+  private Integer field2; // create a Integer  
+}
+```
+
 ### Standard schema management equivalent
 
 Having the Foo class defined as following
