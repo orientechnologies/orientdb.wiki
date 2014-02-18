@@ -41,9 +41,9 @@ Getting Started with OrientDB<br>by Petter Graff</a></li>
 ## API ##
 <table>
 <tr>
-  <td>[Java](https://github.com/nuvolabase/orientdb/wiki/Java-Tutorial:-Introduction)</td>
-  <td>[Node.js](https://github.com/gabipetrovay/node-orientdb/wiki/Blog-Tutorial-with-ExpressJS-and-OrientDB)</td>
-  <td>[.NET](https://github.com/yojimbo87/OrientDB-NET.binary/wiki)</td>
+  <td> [[Java|https://github.com/nuvolabase/orientdb/wiki/Java-Tutorial:-Introduction]] </td>
+  <td> [[Node.js|https://github.com/gabipetrovay/node-orientdb/wiki/Blog-Tutorial-with-ExpressJS-and-OrientDB]]</td>
+  <td> [[.NET|https://github.com/yojimbo87/OrientDB-NET.binary/wiki]] </td>
 </tr>
 </table>
 ### .NET tutorial
