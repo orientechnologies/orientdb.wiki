@@ -1,6 +1,6 @@
 Are you new in OrientDB?
 
-- [Quick Start Guide](https://github.com/orientechnologies/orientdb/wiki/Quick-Start) - Start using OrientDB today!
+- [Quick Start Guide](Tutorials) - Start using OrientDB today!
 - [Download](http://www.orientechnologies.com/download/) - Jump directly to the downloads.
 - [User Group](http://groups.google.com/group/orient-database) - Have question, troubles, problems?
 - [[Clients|Production-Deployments]] - Clients using OrientDB in production.
