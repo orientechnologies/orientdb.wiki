@@ -1,4 +1,4 @@
-[Previous](Quick-Start) - [Next (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model)
+[Previous (Quick-Start)](Quick-Start) - [Next (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model)
 
 In the last few years we have witnessed an explosion of several NoSQL solutions and products. Meaning of this word is probably best described by the following: it's not a campaign against the SQL language, but rather a movement to open the minds of developers (and others) to the new possibilities beyond the classic relational approach to data persistence.
 
@@ -16,4 +16,4 @@ NoSQL based solutions provide in general powerful, scalable and flexible way to 
 
 Each of these categories has its own peculiarities and limitations. There is not a single solutions which is better than all the others, however certain types of databases are better at solving specific problems which leads to the motto of NoSQL: choose the best tool for your specific case. In the following parts of this tutorial we will look closely at **OrientDB**, an open source NoSQL product of new generation.
 
-[Previous](Quick-Start) - [Next (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model)
+[Previous (Quick-Start)](Quick-Start) - [Next (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model)
