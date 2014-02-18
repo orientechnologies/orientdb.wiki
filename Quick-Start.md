@@ -39,14 +39,18 @@ Getting Started with OrientDB<br>by Petter Graff</a></li>
 </table>
 
 ## API ##
-<table>
+<table width="100%">
 <tr>
+  <td><a href="https://en.wikipedia.org/wiki/Java_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Java_logo_and_wordmark.svg/300px-Java_logo_and_wordmark.svg.png" alt="JAVA" height="50px"/></a></td>
+  <td><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></td>
+  <td><a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" alt=".Net" height="50px"/></a></td>
+</tr><tr>
   <td> [[Java|https://github.com/nuvolabase/orientdb/wiki/Java-Tutorial:-Introduction]] </td>
   <td> [[Node.js|https://github.com/gabipetrovay/node-orientdb/wiki/Blog-Tutorial-with-ExpressJS-and-OrientDB]]</td>
   <td> [[.NET|https://github.com/yojimbo87/OrientDB-NET.binary/wiki]] </td>
+  <td> [[More Languages|Programming-Language-Bindings]] </td>
 </tr>
 </table>
-### .NET tutorial
 
 ## External tutorials ##
 ### Miscellaneous ####
