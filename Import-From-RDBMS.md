@@ -25,5 +25,5 @@ Where the relationship is between Post and comment as One-2-Many.
     +----+--------+--------------+
 ```
 
-- [Import using the Document Model](Import-RDBMS-to-Document-Model)
-- [Import using the Graph Model](Import-RDBMS-to-Graph-Model)
+- [Import using the Document Model (relationships as links)](Import-RDBMS-to-Document-Model)
+- [Import using the Graph Model (relationships as edges)](Import-RDBMS-to-Graph-Model)
