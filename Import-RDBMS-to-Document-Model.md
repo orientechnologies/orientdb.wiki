@@ -1,6 +1,6 @@
-OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward.
+This guide is to import an exported relational database into OrientDB using the Document Model. If you're using the Graph Model, look at [Import into Graph Model](Import-RDBMS-to-Graph-Model).
 
-You can import a database using the API, the [OrientDB Studio visual tool](OrientDB_Studio) or the [[Console|Console-Commands]]. In this guide the console is used.
+OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward. You can import a database using the API, the [OrientDB Studio visual tool](OrientDB_Studio) or the [[Console|Console-Commands]]. In this guide the console is used.
 
 For the sake of simplicity consider your Relational database having just these two tables:
 - POST
@@ -34,16 +34,9 @@ In a RDBMS you have:
 ```
 Table POST    <- (foreign key) Table COMMENT
 ```
-In OrientDB this depends by the model used:
-
-The Document Model uses [Links](Concepts#Relationships):
+In OrientDB the Document model uses [Links](Concepts#Relationships) to manage relationships:
 ```
 Class POST ->* (collection of links) Class COMMENT
-```
-
-While the Graph Model uses [Edges](Graph-Database-Tinkerpop#wiki-create-an-edge):
-```
-Class POST (extends V) <----(collection of edges)----> Class COMMENT (extends V)
 ```
 
 # Export your Relational Database
@@ -139,12 +132,6 @@ Since the Relational Model hasn't Object Oriented concepts you can create a clas
 ```sql
     CREATE CLASS POST
     CREATE CLASS COMMENT
-```
-
-If you're using the Graph Model, let all the classes to extend the base Vertex class "V". Example:
-```sql
-    CREATE CLASS POST EXTENDS V
-    CREATE CLASS COMMENT EXTENDS V
 ```
 
 ### Pseudo Object Oriented database
