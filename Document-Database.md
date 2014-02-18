@@ -354,5 +354,5 @@ While automatic indexes are managed automatically by OrientDB hooks, the manual 
 ```
 # Resources
 
-- Javadoc: [JavaDoc](http://www.orientechnologies.com/releases/latest/javadoc/index.html)
+- Javadoc: [JavaDoc](http://www.orientechnologies.com/javadoc/latest/)
 - [OrientDB Studio Web tool](OrientDB_Studio).
