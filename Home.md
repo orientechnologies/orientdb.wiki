@@ -1,4 +1,3 @@
-## Quick Start
 Are you new in OrientDB?
 
 - [Quick Start Guide](https://github.com/orientechnologies/orientdb/wiki/Quick-Start) - Start using OrientDB today!
