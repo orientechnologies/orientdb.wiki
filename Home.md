@@ -8,7 +8,7 @@ Are you new in OrientDB?
 - [[Roadmap]] - The future of OrientDB
 - [Professional Support](http://orientechnologies.com/support.htm)
 - [Training](http://orientechnologies.com/training.htm) - Training and classes.
-- [[Events]] - Follow OrientDB at the next event!
+- [Events](http://www.orientechnologies.com/events) - Follow OrientDB at the next event!
 - [[Team]] - Meet the team behind OrientDB
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
 
