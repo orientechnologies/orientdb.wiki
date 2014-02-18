@@ -32,11 +32,18 @@ Where the relationship is between Post and comment as One-2-Many.
 Since the Relational Model hasn't Object Oriented concepts you can create a class per table in OrientDB. Furthermore in the RDBMS references One-2-Many are inverted from the target table to the source one. In OrientDB the Object Oriented model is respected and you've a collection of links from POST to COMMENT instances.
 In a RDBMS you have:
 ```
-    Table POST    <- (foreign key) Table COMMENT
+Table POST    <- (foreign key) Table COMMENT
 ```
-In OrientDB:
+In OrientDB this depends by the model used:
+
+The Document Model uses [Links](Concepts#Relationships):
 ```
-    Class POST ->* (collection of links) Class COMMENT
+Class POST ->* (collection of links) Class COMMENT
+```
+
+While the Graph Model uses [Edges](Graph-Database-Tinkerpop#wiki-create-an-edge):
+```
+Class POST (extends V) <----(collection of edges)----> Class COMMENT (extends V)
 ```
 
 # Export your Relational Database
@@ -132,6 +139,12 @@ Since the Relational Model hasn't Object Oriented concepts you can create a clas
 ```sql
     CREATE CLASS POST
     CREATE CLASS COMMENT
+```
+
+If you're using the Graph Model, let all the classes to extend the base Vertex class "V". Example:
+```sql
+    CREATE CLASS POST EXTENDS V
+    CREATE CLASS COMMENT EXTENDS V
 ```
 
 ### Pseudo Object Oriented database
