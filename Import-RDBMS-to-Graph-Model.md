@@ -155,14 +155,14 @@ In the Relational world relationships are resolved as foreign keys. Using Orient
 
 Execute (this command is still in draft):
 ```sql
-    CREATE EDGE e TRANSFORM comment.postId TO post.id INVERSE
+CREATE EDGE e CONNECTING comment.postId TO post.id INVERSE
 ```
 
 ## Remove old constraints
 
 This is an optional step. Now you've direct links the field 'postId' has no more sense, so remove it:
 ```sql
-    UPDATE comment REMOVE postId
+UPDATE comment REMOVE postId
 ```
 
 ## Expected output
