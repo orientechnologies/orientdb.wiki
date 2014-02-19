@@ -18,7 +18,7 @@ Supported attribute names are:
 - **MIN**, the minimum value as constraint. Accepts strings, numbers or dates as value. NULL to remove it
 - **MANDATORY**, true if the property is mandatory. Accepts "true" or "false"
 - **MAX**, the maximum value as constraint. Accepts strings, numbers or dates as value. NULL to remove it
-- **NAME**, the class name. Accepts a string as value
+- **NAME**, the property name. Accepts a string as value
 - **NOTNULL**, the property can't be null. Accepts "true" or "false"
 - **REGEXP** the regular expression as constraint. Accepts a string as value. NULL to remove it
 - **TYPE**, the type between those supported: Boolean, Integer, Short, Long, Float, Double, Datetime, String, Binary, Embedded, EmbeddedList, EmbeddedSet, EmbeddedMap, Link, LinkList, LinkSet, LinkMap, Byte, Transient, Date. Accepts a string as value. NULL to remove it
