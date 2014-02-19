@@ -211,7 +211,12 @@ delete from index:dictionary
 You can do the same operations with composite indexes. 
 
 A composite key is a collection of values by its nature, so syntactically it is defined as a collection.
-For example, if we have class book, indexed by its three fields: *author*, *title* and *publication year*, we can use following query to look up a book:
+For example, if we have class book, indexed by its three fields:
+- *author*,
+- *title* and
+- *publication year*
+
+We can use following query to look up a book:
 ```sql
 select from index:books where key = ["Donald Knuth", "The Art of Computer Programming", 1968]
 ```
@@ -222,6 +227,8 @@ select from index:books where key between ["Donald Knuth", "The Art of Computer 
 ### Partial match search
 
 This is a mechanism that allows searching index record by several first fields of its composite key. In this case the remaining fields with undefined value can match any value in result.
+
+Composite indexes are used for partial match search only when the fields declare in composite are used from left to right. Using the example above, if you search only for *title*, the composite index cannot be used, but it will be used if you search for *author* + *title*.
 
 For example, if we don't care when books have been published, we can throw away the *publication year* field from the query. So, the result of the following query will be all books with this *author* and *title* and any *publication year*
 ```sql
