@@ -1,10 +1,6 @@
-<a href="http://confoo.ca/en/2014/session/orientdb-the-fastest-document-based-graphdb">
-<img src="http://confoo.ca/images/design/logo.gif"></a>
- - February 24 - 28, 2014
- - Montreal, Canada
- - OrientDB is a NoSQL graph database which also includes a document layer (like MongoDB): it gained a lot of attention, enough to push big companies like Sky and UltraDNS to use it in production: it's written in Java and it's amazingly fast, since it can store up to 150,000 records per second on common hardware; moreover, thanks to being a graphdb, it can manage relationship so fast that, compared to traditional DBs, can be 1000% faster than them.
- - Language: English
- - Speaker: [Alessandro Nadalin](http://odino.org/) (Namshi/Rocket Internet)
+Upcoming events:
+
+http://www.orientechnologies.com/events/
 
 ## Past events
 
