@@ -60,5 +60,18 @@ To migrate your LOCAL storage to the new PLOCAL you've to export and reimport th
 
 5) If you access to the database in the same JVM remember to change the URL from "local:" to "plocal:"
 
+# Migrate graph to RidBag
+Since OrientDB 1.7 RidBag is default collection that manage adjacency relations in graphs. While the older database managed by MVRB-Tree are fully compatible, you can update your database to more recent format.
+
+You can upgrade your graph via console or using the ORidBagMigration class
+
+## Using console
++ Connect to database `connect plocal:databases/GratefulDeadConcerts`
++ Run `upgrade graph` command
+
+## Using the API
++ Create ORidBagMigration instance. Pass database connection to constructor.
++ Invoke method execute()
+
 # API history
  - 1.4.x Blueprints becomes the new standard API for the Graph Database. All the GraphDB APIs are deprecated
