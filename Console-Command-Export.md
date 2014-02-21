@@ -8,7 +8,7 @@ Look also to [Backup Database](Console-Command-Backup) and [Restore Database](Co
 By default the export command exports the full database, but there are some flags to disable some parts.
 
 ```
-    export database <output-file> [-includeClass <class-name>*] [-excludeClass <class-name>*]
+    export database <output-file> [-excludeAll] [-includeClass <class-name>*] [-excludeClass <class-name>*]
       [-includeCluster <cluster-name>*] [-excludeCluster <cluster-name>*]
       [-includeInfo <true|false>] [-includeClusterDefinitions <true|false>] [-includeSchema <true|false>]
       [-includeSecurity <true|false>] [-includeRecords <true|false>]
@@ -17,6 +17,7 @@ By default the export command exports the full database, but there are some flag
 
 Where:
 - *output-file* is the output file path
+- *-excludeAll* exclude everything. This is useful to export only few things. Instead of exclude all the feature it's much easier exclude all, and include what you're interested. Example: "-excludeAll -includeSchema" to export the schema only. Available since v1.7.
 - *-includeClass* includes few classes to export. Class names must be separated by spaces
 - *-excludeClass* excludes few classes to export. Class names must be separated by spaces
 - *-includeCluster* includes few clusters to export. Cluster names must be separated by spaces
