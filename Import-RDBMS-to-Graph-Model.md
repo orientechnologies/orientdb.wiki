@@ -155,7 +155,7 @@ In the Relational world relationships are resolved as foreign keys. Using Orient
 
 Execute (this command is still in draft):
 ```sql
-CREATE EDGE e JOIN postId (select from comment) TO post.id INVERSE
+CREATE EDGE e FROM comment JOIN post ON postId = id INVERSE
 ```
 
 ## Remove old constraints
