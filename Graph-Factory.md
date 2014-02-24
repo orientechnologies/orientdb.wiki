@@ -7,7 +7,7 @@ OrientGraph g = new OrientGraph(pool.acquire());
 
 _NOTE: You could also use a OGraphDatabase instance in place of ODatabaseDocumentPool, but this API has been deprecated since a long time and will be removed in v1.7._
  
-Now everything is simpler, thanks to the new OrientGraphFactory class to manage graphs in easy way (Issue #1971). These the main features:
+Now everything is simpler, thanks to the new OrientGraphFactory class to manage graphs in easy way (Issue #1971). These are the main features:
 - by default acts as a factory by creating new database instances every time
 - can be configured to work as a pool, by recycling database instances
 - if the database doesn’t exist, it’s created automatically (but in "remote" mode)
