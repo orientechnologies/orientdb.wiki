@@ -1,4 +1,4 @@
-Go back to [[Graph-Database-Tinkerpop]].
+(Go back to [[Graph-Database-Tinkerpop]])
 
 Although OrientDB can work in schema-less mode, sometimes you need to enforce your data model using a schema. OrientDB supports schema-full or schema-hybrid solutions where the second one means to set such constraints only for certain fields and leave the user to add custom fields to the records. This mode is at class level, so you can have the "Employee" class as schema-full and "EmployeeInformation" class as schema-less.
 
@@ -141,3 +141,5 @@ If the class name is not passed, then "V" is taken for vertices and "E" for edge
     graph.getEdges("age", 20);
 
 For more information about indexes look at [[Index guide|Indexes]].
+
+(Go back to [[Graph-Database-Tinkerpop]])
