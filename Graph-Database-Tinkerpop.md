@@ -324,6 +324,29 @@ The same variants apply also to the `getEdges()` method as:
 - `getEdgesOfClass(String className)` and
 - `getEdgesOfClass(String className, boolean polymorphic)`
 
+## Ordered Edges
+
+OrientDB, by default, uses Set to handle the edge collection. Sometimes it's better having an ordered List to access to the edge by offset. Example:
+
+```java
+person.createEdgeProperty(Direction.OUT, "Photos").setOrdered(true);
+```
+
+Every time you access to the edge collection the edges are ordered. Below an example to print all the photos in ordered way.
+
+```java
+for (Edge e : loadedPerson.getEdges(Direction.OUT, "Photos")) {
+  System.out.println( "Photo name: " + e.getVertex(Direction.IN).getProperty("name") );
+}
+```
+
+To access to the underlying edge list you've to use the Document Database API. Example to swap 10th photo with last one.
+
+// REPLACE EDGE Photos 
+List<ODocument> photos = loadedPerson.getRecord().field("out_Photos");
+photos.add(photos.remove(9));
+```
+
 ## Working on detached elements
 
 When you work with Web Applications, it’s very common to query elements and render them to the user to let him to apply some changes. Once the user updates some fields and press the “save” button, what happens?
