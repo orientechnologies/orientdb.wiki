@@ -24,7 +24,7 @@ You can build a graph using V and E instances but it's strongly suggested to use
 To create a custom Vertex class (or type) use the ``createVertexType(<name>)``:
 
     OrientGraph graph = new OrientGraph("local:/temp/db");
-    OClass account = graph.createVertexType("Account");
+    OrientVertexType account = graph.createVertexType("Account");
 
 To create a vertex of type "Account" pass a string with the format ``"class:<name>"`` as vertex id:
 
@@ -41,10 +41,10 @@ To retrieve only the vertices of "Account" class:
 In Blueprints Edges has the concept of "label" to distinguish between edge types. In OrientDB we binds the concept of Edge label to Edge class. To create an Edge custom type use the similar method ``createEdgeType(<name>)``:
 
     OrientGraph graph = new OrientGraph("local:/temp/db");
-    OClass accountVertex = graph.createVertexType("Account");
-    OClass addressVertex = graph.createVertexType("Address");
+    OrientVertexType accountVertex = graph.createVertexType("Account");
+    OrientVertexType addressVertex = graph.createVertexType("Address");
     // CREATE THE EDGE TYPE
-    OClass livesEdge = graph.createEdgeType("Lives");
+    OrientEdgeType livesEdge = graph.createEdgeType("Lives");
 
     Vertex account = graph.addVertex("class:Account");
     Vertex address = graph.addVertex("class:Address");
@@ -60,8 +60,8 @@ NOTE: _For version 2.3.0 and older, you must enable the use of custom types on t
 
 To retrieve such custom classes use the methods ``graph.getVertexType(<name>)`` and ``graph.getEdgeType(<name>)``. Example:
 
-    OClass accountVertex = graph.getVertexType("Account");
-    OClass livesEdge = graph.getEdgeType("Lives");
+    OrientVertexType accountVertex = graph.getVertexType("Account");
+    OrientEdgeType livesEdge = graph.getEdgeType("Lives");
 
 ### Drop persistent types
 
@@ -76,7 +76,7 @@ Properties are the fields of the class. In this guide Property is synonym of Fie
 ### Create a property
 Once the class has been created, you can define fields (properties). Below an example:
 
-    OClass accountVertex = graph.getVertexType("Account");
+    OrientVertexType accountVertex = graph.getVertexType("Account");
     accountVertex.createProperty("id", OType.INTEGER);
     accountVertex.createProperty("birthDate", OType.DATE);
 
@@ -101,6 +101,7 @@ OrientDB supports a number of constrains for each field:
 - **Not Null**, can't be NULL ``setNotNull()``
 - **Unique**, doesn't allow duplicates and speedup searches.
 - **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression).
+- **Ordered**, specify if edge list must be ordered, so a List will be used in place of Set. The method is ``setOrdered()``
 
 Example:
 
@@ -111,7 +112,6 @@ Example:
     profile.createProperty("surname", OType.STRING).setMin("3").setMax("30");
     profile.createProperty("registeredOn", OType.DATE).setMin("2010-01-01 00:00:00");
     profile.createProperty("lastAccessOn", OType.DATE).setMin("2010-01-01 00:00:00");
-
 
 #### Indexes as constrains
 
@@ -139,3 +139,26 @@ If the class name is not passed, then "V" is taken for vertices and "E" for edge
     graph.getEdges("age", 20);
 
 For more information about indexes look at [[Index guide|Indexes]].
+
+### Ordered Edges
+
+OrientDB, by default, uses Set to handle the edge collection. Sometimes it's better having an ordered List to access to the edge by offset. Example:
+
+```java
+person.createEdgeProperty(Direction.OUT, "Photos").setOrdered(true);
+```
+
+Every time you access to the edge collection the edges are ordered. Below an example to print all the photos in ordered way.
+
+```java
+for (Edge e : loadedPerson.getEdges(Direction.OUT, "Photos")) {
+  System.out.println( "Photo name: " + e.getVertex(Direction.IN).getProperty("name") );
+}
+```
+
+To access to the underlying edge list you've to use the Document Database API. Example to swap 10th photo with last one.
+
+// REPLACE EDGE Photos 
+List<ODocument> photos = loadedPerson.getRecord().field("out_Photos");
+photos.add(photos.remove(9));
+```
