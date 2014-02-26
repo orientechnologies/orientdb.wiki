@@ -139,26 +139,3 @@ If the class name is not passed, then "V" is taken for vertices and "E" for edge
     graph.getEdges("age", 20);
 
 For more information about indexes look at [[Index guide|Indexes]].
-
-### Ordered Edges
-
-OrientDB, by default, uses Set to handle the edge collection. Sometimes it's better having an ordered List to access to the edge by offset. Example:
-
-```java
-person.createEdgeProperty(Direction.OUT, "Photos").setOrdered(true);
-```
-
-Every time you access to the edge collection the edges are ordered. Below an example to print all the photos in ordered way.
-
-```java
-for (Edge e : loadedPerson.getEdges(Direction.OUT, "Photos")) {
-  System.out.println( "Photo name: " + e.getVertex(Direction.IN).getProperty("name") );
-}
-```
-
-To access to the underlying edge list you've to use the Document Database API. Example to swap 10th photo with last one.
-
-// REPLACE EDGE Photos 
-List<ODocument> photos = loadedPerson.getRecord().field("out_Photos");
-photos.add(photos.remove(9));
-```
