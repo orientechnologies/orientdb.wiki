@@ -2,12 +2,12 @@ Are you new in OrientDB?
 
 - [Quick Start Guide](Quick-Start) - Start using OrientDB today!
 - [Download](http://www.orientechnologies.com/download/) - Jump directly to the downloads.
-- [User Group](http://groups.google.com/group/orient-database) - Have question, troubles, problems?
-- [[Clients|Production-Deployments]] - Clients using OrientDB in production.
+- [User Group](http://www.orientechnologies.com/active-user-community/) - Have question, troubles, problems?
+- [Who is using OrientDB?](http://www.orientechnologies.com/customers/) - Clients using OrientDB in production.
 - [[Roadmap]] - The future of OrientDB
-- [Professional Support](http://orientechnologies.com/support.htm)
-- [Training](http://orientechnologies.com/training.htm) - Training and classes.
-- [Events](http://www.orientechnologies.com/events) - Follow OrientDB at the next event!
+- [Professional Support](http://orientechnologies.com/support/)
+- [Training](http://orientechnologies.com/training/) - Training and classes.
+- [Events](http://www.orientechnologies.com/events/) - Follow OrientDB at the next event!
 - [[Team]] - Meet the team behind OrientDB
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
 
