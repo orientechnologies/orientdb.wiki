@@ -197,7 +197,7 @@ database.command(
       @Override
       public void end() {
       }
-    })).execute());
+    })).execute();
 ```
 
 Asynchronous queries are useful to manage big result sets because don't allocate memory to collect results.
