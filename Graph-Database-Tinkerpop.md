@@ -342,6 +342,7 @@ for (Edge e : loadedPerson.getEdges(Direction.OUT, "Photos")) {
 
 To access to the underlying edge list you've to use the Document Database API. Example to swap 10th photo with last one.
 
+```java
 // REPLACE EDGE Photos 
 List<ODocument> photos = loadedPerson.getRecord().field("out_Photos");
 photos.add(photos.remove(9));
