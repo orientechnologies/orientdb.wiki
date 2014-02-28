@@ -1,6 +1,6 @@
 [[Previous (Setup a distributed database)|Tutorial:-setup-a-distributed-database]] - [[Next (Tutorials Page)|Tutorials]]
 
-Now that a server joined the distributed cluster all the clients are constantly notified about it, so in case of failure they switch transparently to the next available server. Check this by using the console. When OrientDB runs in distributed configuration the current cluster shape is visible with "[info](Console-Command-Info)" command.
+Once a server has joined the distributed cluster, all the clients are constantly notified about it so that in case of failure they will switch transparently to the next available server. Check this by using the console. When OrientDB runs in distributed configuration, the current cluster shape is visible with the [`info`](Console-Command-Info) command.
 
 ```
 $ cd bin
@@ -16,7 +16,7 @@ orientdb> info
 
 Current database: GratefulDeadConcerts (url=remote:localhost/GratefulDeadConcerts)
 
-Cluster configuration: 
+Cluster configuration:
 ```
 
 ```json
@@ -54,7 +54,7 @@ Now from another shell (Command Prompt on Windows) connect to the node2 and exec
     ----+------+----
     1 item(s) found. Query executed in 0.19 sec(s).
 
-The vertex has been correctly replicated on Node2. Well. Now kill the node1 process. You will see these messages in the console of node2:
+The vertex has been correctly replicated on Node2. Cool! Now kill the node1 process. You will see these messages in the console of node2:
 
 ```
 INFO [192.168.1.179]:2435 [orientdb] Removing Member [192.168.1.179]:2434 [ClusterService]
@@ -67,7 +67,7 @@ WARN [node1384015873680] node removed id=Member [192.168.1.179]:2434 name=node13
 INFO [192.168.1.179]:2435 [orientdb] Partition balance is ok, no need to re-partition cluster data...  [PartitionService]
 ```
 
-Node2 recognizes that the Node1 is unreachable. Let's see if the console connected to the node1 reports the failure. Test it by executing a query:
+Node2 recognizes that Node1 is unreachable. Let's see if the console connected to the node1 reports the failure. Test it by executing a query:
 
 ```
 orientdb> select from V limit 2
@@ -82,14 +82,14 @@ WARN Connection re-acquired transparently after 30ms and 1 retries: no errors wi
 ----+----+--------------+---------+------------+----+---------------+--------------+-----------+--------------
 ```
 
-Wow! The console auto switched to the next available node2. The warning reports that everything happens in transparent way, so the application must not manage this.
+Wow! The console auto switched to the next available node2. The warning reports that everything happens in transparent way, so the application need not manage this.
 
-Now from the console connected to the Node2 create a new vertex:
+Now, from the console connected to the Node2, create a new vertex:
 
     orientdb> create vertex V set node = 2
     Created vertex 'V#9:816{node:2} v1' in 0,014000 sec(s).
 
-The operation has been journaled to be synchronized to the Node1 once it will become online again. Now restart Node1 and see if auto re-alignment succeed. Let's connect with the console against Node1 to check if the node has been aligned after the restart:
+The operation has been journaled to be synchronized to the Node1 once it comes online again. Now let's restart Node1 and see if auto re-alignment succeeds. Connect with the console against Node1 to check if the node has been aligned after the restart:
 
     orientdb> select from v where node = 2
     ----+------+----
@@ -99,7 +99,7 @@ The operation has been journaled to be synchronized to the Node1 once it will be
     ----+------+----
     1 item(s) found. Query executed in 0.209 sec(s).
 
-Aligned! You can do the same with N servers where every server is a Master. There are no limits on the number of running servers. With many servers across not fast network you could tune the network timeouts to be more permissive and let to a big distributed cluster of server to work properly.
+Aligned! You can do the same with N servers where every server is a Master. There are no limits on the number of running servers. With many servers across a not-fast network, you could tune the network timeouts to be more permissive and let a big, distributed cluster of servers do the work properly.
 
 For more information look at [[Distributed Architecture|Distributed-Architecture#how-does-it-work]].
 
