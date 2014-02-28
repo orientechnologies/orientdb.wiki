@@ -40,6 +40,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
   - [[Class|Concepts#class]]
   - [[Relationships|Concepts#relationships]]
   - [[Database|Concepts#database]]
+  - [[Backward compatibility|Backward-compatibility]]
 - [[Common Use Cases|Use-Cases]]
 - Configuration
   - [[Configuration]]
