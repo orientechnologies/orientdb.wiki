@@ -3,11 +3,11 @@
 OrientDB can run in a [[Distributed Architecture|Distributed-Architecture]] by sharing a database across multiple server instances. 
 
 For the purpose of this tutorial we're going to run 2 servers. There are 2 ways to share the same database across multiple nodes:
-- before to start the very same database directory must be copied to all the servers before to start the server instances. Copy & Paste the database directory under "databases" folder is enough.
-- or keep the database on the first node running, the default configuration shares automatically the database with the new servers that join
+- Prior to startup, the database directory must be copied to all the servers. Copy & Paste-ing the database directory under the "databases" folder is enough.
+- Alternately, keep the database on the first node running. The default configuration automatically shares the database with new servers that join.
 
 ## Start the first server node
-To start OrientDB in distributed mode don't use **bin/server.sh** (or .bat on Windows), but rather the **bin/dserver.sh** (or bin/dserver.bat) script:
+To start OrientDB in distributed mode, don't use `bin/server.sh` (or `.bat` on Windows), but rather the `bin/dserver.sh` (or `bin/dserver.bat`) script:
 
 ```
 > cd bin
@@ -21,7 +21,7 @@ INFO Installing dynamic plugin 'studio-1.6.zip'... [OServerPluginManager]
 INFO Installing GREMLIN language v.2.5.0-SNAPSHOT - graph.pool.max=20 [OGraphServerHandler]
 ```
 
-Note the configuration file isn't orientdb-server-config.xml but the distributed version of it: **orientdb-dserver-config.xml**. For more information look at [[Distributed Configuration|Distributed-Configuration]].
+Note that the configuration file isn't `orientdb-server-config.xml` but the distributed version of it: `orientdb-dserver-config.xml`. For more information, look at [[Distributed Configuration|Distributed-Configuration]].
 
 The rest of the server startup log is below:
 
@@ -59,16 +59,16 @@ INFO updated distributed configuration for database: GratefulDeadConcerts:
 }
 ```
 
-By reading the last piece of log we should pay attention that by default the **nodeId** is empty in **config/orientdb-dserver-config.xml**, so it's automatically assigned to random value, "node1383734730415" in this case. Use a more familiar name like "europe0" or "production1". 
+By reading the last piece of log we should notice that by default the `nodeId` is empty in `config/orientdb-dserver-config.xml`, so it's automatically assigned to random value: "node1383734730415" in this case. You should set a more familiar name like "europe0" or "production1". 
 
-On starting OrientDB loads all the databases in "databases" directory and configure them to run in distributed mode. For this reason the first time the default distributed configuration contained in **config/default-distributed-db-config.json** is copied into the database's directory. On next start the file **databases/GratefulDeadConcerts/default-distributed-db-config.json** will be used instead of default configuration. This is because the shape of cluster of servers changes every time nodes join or leave and the configuration is kept updated by OrientDB on each server node.
+Upon starting, OrientDB loads all the databases in the "databases" directory and configures them to run in distributed mode. For this reason, on the first load the default distributed configuration contained in `config/default-distributed-db-config.json` is copied into the database's directory. On subsequent starts, the file `databases/GratefulDeadConcerts/default-distributed-db-config.json` will be used instead of default configuration. This is because the shape of the cluster of servers changes every time nodes join or leave, and the configuration is kept updated by OrientDB on each server node.
 
-To know more about the meaning of the configuration contained in **config/default-distributed-db-config.json** file look at [Distributed Configuration](Distributed-Configuration).
+To know more about the meaning of the configuration contained in the `config/default-distributed-db-config.json` file look at [Distributed Configuration](Distributed-Configuration).
 
 ## Start the second server node
-Now start the second server like the first one. Assure both servers has the same Hazelcast's credentials to join the same cluster in **config/hazelcast.xml** file. The fastest way is to copy & paste the OrientDB directory from the first node to the other ones. If you run multiple server instances in the same host (makes sense only for testing purpose) remember to change the port in **config/hazelcast.xml** file.
+Now start the second server like the first one. Make sure that both servers have the same Hazelcast's credentials to join the same cluster in the `config/hazelcast.xml` file. The fastest way to do this is to copy & paste the OrientDB directory from the first node to the other ones. If you run multiple server instances in the same host (makes sense only for testing purpose) remember to change the port in `config/hazelcast.xml`.
 
-Once the other node is online both nodes see each other and dump a message like this:
+Once the other node is online, both nodes see each other and dump a message like this:
 
 ```
 WARN [node1384014656983] added new node id=Member [192.168.1.179]:2435 name=null [OHazelcastPlugin]
