@@ -1,11 +1,11 @@
 [[Previous (Working with Graphs)|Tutorial:-working-with-graphs]]     -      [[Next - (Setup a distributed database)|Tutorial:-Setup-a-distributed-database]]
 
 
-OrientDB is a Graph Database "on steroids" because it supports concepts taken from both the Document Database and Object-Oriented worlds. This Tutorial step shows the powerful of Graphs used in conjunction with schema and constraints.
+OrientDB is a Graph Database "on steroids" because it supports concepts taken from both the Document Database and Object-Oriented worlds. This Tutorial step shows the power of Graphs used in conjunction with schema and constraints.
 
 Take a look at this use case:  Creating a graph to map the relationships between Person and Cars.
 
-Let's open a shell (or command prompt in Windows) and launch the OrientDB Console (use console.bat on Windows):
+Let's open a shell (or command prompt in Windows) and launch the OrientDB Console (use `console.bat` on Windows):
 
     > cd $ORIENTDB_HOME/bin
     > ./console.sh
@@ -44,7 +44,7 @@ Ok, now we can traverse vertices. For example, what is Luca's car? Traverse from
     0   |#-2:1|Ferrari Modena
     ----+-----+--------------
 
-Perfect. Now we have the location of Person and we need another Vertex type called "Country" to connect to the person with a new "Lives" Edge type:
+Perfect. Now we want to have the location of each Person. We need another Vertex type called "Country" to connect to the Person with a new "Lives" Edge type:
 
     orientdb> create class Country extends V
     orientdb> create class Lives extends E
@@ -53,7 +53,7 @@ Perfect. Now we have the location of Person and we need another Vertex type call
 
     Created vertex 'Country#14:0{name:UK} v1' in 0,004000 sec(s).
 
-Next, let's associate Luca to the UK Country:
+Next, let's associate Luca with the UK Country:
 
     orientdb> create edge Lives from (select from Person) to (select from Country)
     
@@ -76,7 +76,7 @@ Now we've modeled our graph using a schema without any constraints. But it would
     orientdb> create property Owns.out LINK Person
     orientdb> create property Owns.in LINK Car
 
-The MANDATORY setting against a property prevents OrientDB from using a lightweight edge (no physical document is created).  Be sure to pay attention and not put spaces between MANDATORY=true.
+The `MANDATORY` setting against a property prevents OrientDB from using a lightweight edge (no physical document is created).  Be sure to pay attention and not put spaces between `MANDATORY=true`.
 
     orientdb> alter property Owns.out MANDATORY=true;
     orientdb> alter property Owns.in MANDATORY=true;
