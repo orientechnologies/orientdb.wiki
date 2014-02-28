@@ -1,18 +1,18 @@
 [Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select)     -      [[Next (Working with Graphs)|Tutorial:-Working-with-graphs]]
 
-The most important feature of a **graph** database is the management of **relationships**. Many users comes to OrientDB from [MongoDB](http://www.mongodb.org) or other document databases because they lack an efficient support for relationships.
+The most important feature of a **graph** database is the management of **relationships**. Many users come to OrientDB from [MongoDB](http://www.mongodb.org) or other document databases because they lack efficient support for relationships.
 
 # Relational Model #
-The relational model (and RDBMS - relational database management systems) has long been thought to be the best way to handle relationships. This page suggests a fresh approach of the topic.
+The relational model (and RDBMS - relational database management systems) has long been thought to be the best way to handle relationships. This page suggests a fresh approach to this topic.
 
-Since mostly everyone is familiar with the relational model (30+ years dominance spreading over generations of developers) let's look at how relationships are managed. We will use the relationships between the Customer and Address tables.
+Although most database developers will be familiar with the relational model (given its 30+ years dominance spreading over generations of developers), let's review how relationships are managed. As an example, we will use the relationships between the Customer and Address tables.
 
 ## 1-to-1 relationship ##
 RDBMS stores in the Customer table the value of the target record in the Address table. This is a **foreign key** that points to the **primary key** of the Address table: 
 
 ![RDBMS 1-to-1](http://www.orientdb.org/images/rdbms-1to1.jpg)
 
-To retrieve the address pointed to by customer "Luca" the query in RDBMS would be:
+To retrieve the address pointed to by customer "Luca", the query in RDBMS would be:
 ```sql
 SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND A.address = B.id
 ```
@@ -20,45 +20,43 @@ This is a **JOIN**! A JOIN is executed at run-time every time you retrieve a rel
 
 ## 1-to-Many relationship ##
 
-Since RDBMS have no concept of collection, the Customer table cannot have multiple foreign keys. The way to manage a 1-to-Many relationship is by moving the foreign key to the Address table. 
+Since RDBMS have no concept of collections, the Customer table cannot have multiple foreign keys. The way to manage a 1-to-Many relationship is by moving the foreign key to the Address table. 
 
 ![RDBMS 1-to-N](http://www.orientdb.org/images/rdbms-1toN.jpg)
 
-To extract all addresses of Customer 'Luca' the query in RDBMS reads:
+To extract all addresses of Customer 'Luca', the query in RDBMS reads:
 ```sql
 SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND B.customer = A.id
 ```
 
 ## Many-to-Many relationship ##
 
-The most complex case is the Many-to-Many relationship. To handle this type of association, RDBMS need a separate (intermediary) table that matches both Customer and Addresses in all required combinations. This results in a **double JOIN** per record at runtime;
+The most complex case is the Many-to-Many relationship. To handle this type of association, RDBMS need a separate, intermediary table that matches both Customer and Addresses in all required combinations. This results in a **double JOIN** per record at runtime;
 
 ![RDBMS Many-to-Many](http://www.orientdb.org/images/rdbms-NtoM.jpg)
 
-To extract all addresses of Customer 'Luca' the query in RDBMS becomes:
+To extract all addresses of Customer 'Luca's the query in RDBMS becomes:
 ```sql
 SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = 'Luca' AND B.id = A.id AND B.address = C.id
 ```
 
 ## The problem with JOINS ##
-Looking for an ID at runtime, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. That's true, indexes speed up searches but slow down `INSERT`, `UPDATE` and `DELETE` operations.
-
-Furthermore they occupy substantial space on disk and memory. And are we sure the lookup into an index is so fast? Let's try to understand how indexes work.
+Looking for an ID at runtime, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. Indexes speed up searches, but they slow down `INSERT`, `UPDATE` and `DELETE` operations.  Furthermore, they occupy substantial space on disk and in memory. And are we sure the lookup into an index is so fast? Let's try to understand how indexes work.
 
 ## Do indexes solve the problem with JOIN? ##
-We've plenty of Indexing algorithms but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree). However all the balanced trees work in similar ways. This is how works when you're looking for "Luca": After only 5 hops the record has been found.
+We have plenty of Indexing algorithms, but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree). However, all balanced trees work in similar ways. This is how it would work when you're looking for "Luca": after only 5 hops the record has been found.
 
 ![RDBMS Indexes](http://www.orientdb.org/images/index-lookup.jpg)
 
-But what about having millions or billions of records? These hops would be much more. And this operation is executed at every JOIN per record! Think joining 4 tables with thousands of records: the JOINS could be millions!
+But what if there were millions or billions of records? There would be many, many more hops. And this operation is executed at every JOIN per record! Think joining 4 tables with thousands of records: the number of JOINS could be in the millions!
 
 # Relations in OrientDB #
-OrientDB don't use JOINs but rather uses the LINKs. A LINK is a relationship managed by storing the target [[RID|Tutorial:-Record-ID]] into the source record. It's like storing a pointer between 2 objects in memory. When you've Invoice -> Customer, then you've a pointer to Customer inside Invoice as attribute. It's exactly the same. In this way it's like your database was in memory, a memory of several exabytes.
+OrientDB doesn't use JOINs but rather uses LINKs. A LINK is a relationship managed by storing the target [[RID|Tutorial:-Record-ID]] into the source record. It's like storing a pointer between 2 objects in memory. When you have Invoice -> Customer, then you have a pointer to Customer inside Invoice as attribute. It's exactly the same. In this way it's like your database was in memory, a memory of several exabytes.
 
-What about 1-N relationships? Well, it's handled as a collection of [[RIDs|Tutorial:-Record-ID]], like you would manage with objects in memory. OrientDB supports different kinds of relationships:
+What about 1-to-N relationships? Well, it's handled as a collection of [[RIDs|Tutorial:-Record-ID]], like you would manage with objects in memory. OrientDB supports different kinds of relationships:
 - **LINK**, to point to one record only
-- **LINKSET**, to point to several records. Like Java Sets the same RID cannot be contained more than once. Furthermore pointers have no order
-- **LINKLIST**, to point to several records. Like Java List are ordered and can contain duplicates
+- **LINKSET**, to point to several records. Like Java Sets, the same RID cannot be contained more than once. Furthermore, pointers have no order
+- **LINKLIST**, to point to several records. Like Java Lists, they are ordered and can contain duplicates
 - **LINKMAP**, to point to several records with a key stored in the source record. The Map values are the RIDs. Works like the Java `Map<?,Record>`.
 
 [Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select)     -      [[Next (Working with Graphs)|Tutorial:-Working-with-graphs]]
