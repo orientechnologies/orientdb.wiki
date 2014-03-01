@@ -5,7 +5,7 @@ Update one or more records into the current database. Remember that OrientDB can
 ```sql
 UPDATE <class>|cluster:<cluster>|<recordID> 
   [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <JSON>]
-  [LOCK <default|record>] [UPSERT] [RETURN <returning>] [WHERE <conditions>]
+  [LOCK default|record] [UPSERT] [RETURN <returning>] [WHERE <conditions>]
   [LIMIT <max-records>] [TIMEOUT <timeout>]
 ```
 
@@ -80,10 +80,14 @@ Update command can take a JSON as value to update:
     > UPDATE Profile SET nick='Luca' WHERE nick IS NULL LIMIT 20
 ```
 
-### Example 9: Update a record or insert if it does not already exist.
+### Example 9: Update a record or insert if it does not already exist
 ```sql
     > UPDATE Profile SET nick='Luca' UPSERT WHERE nick='Luca'
 ```
 
+### Example 10: Update a web counter, avoiding concurrent accesses
+```sql
+    > UPDATE Counter INCREMENT viewes = 1 LOCK RECORD WHERE page='/downloads/'
+```
 
 To know more about the SQL syntax used in Orient take a look to: [[SQL-Query|SQL-Query]].
