@@ -1,12 +1,16 @@
-Although OrientDB is a NoSQL DBMS, it supports SQL as language to execute queries and commands. The choice was made for the main reason that most developers already know SQL and they feel more comfortable using something familiar at first. However there are few differences covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
+Although OrientDB is a NoSQL DBMS, it supports using SQL to execute queries and commands. Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by Orient DB.  This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
 
-Many SQL commands share the [[WHERE conditions|SQL-Where]]. In these examples the SQL keywords are in uppercase but OrientDB ignore the case when parses.
+Many SQL commands share the [[WHERE conditions|SQL-Where]]. Keywords and class names in OrientDB SQL are case insensitive.  Field names and values are case sensitive.  In these examples the keywords are in uppercase but this is not required.
 
-Bear in mind that field names are case-sensitive. If you have a class `MyClass` with a field named `id`, then the SQL statement
+For example, if you have a class `MyClass` with a field named `id`, then the following SQL statements are equivalent:
+```sql
+SELECT FROM MyClass WHERE id = 1
+select from myclass where id = 1
+```
+The following is NOT equivalent.  Notice that the field name 'ID' is not the same as 'id'.
 ```sql
 SELECT FROM MyClass WHERE ID = 1
 ```
-will always return an empty result set. For the class names, case sensitivity doesn't hold so you can write them in any case.
 
 - [[SQL expression syntax|SQL-Where]] - [[Operators|SQL-Where#operators]] - [[Functions|SQL-Where#functions]]
 - [[Select|SQL-Query]] used as command and for queries
