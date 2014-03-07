@@ -12,7 +12,10 @@ The following is NOT equivalent.  Notice that the field name 'ID' is not the sam
 SELECT FROM MyClass WHERE ID = 1
 ```
 
-- [[SQL expression syntax|SQL-Where]] - [[Operators|SQL-Where#operators]] - [[Functions|SQL-Where#functions]]
+- [[SQL expression syntax|SQL-Where]]
+ - [[Where clause|SQL-Where]] 
+ - [[Operators|SQL-Where#operators]]  
+ - [[Functions|SQL-Where#functions]]
 - [[Select|SQL-Query]] used as command and for queries
 - [[Traverse|SQL-Traverse]] to cross records by relationships
 - [[Insert|SQL-Insert]] to insert new records
@@ -31,90 +34,90 @@ SELECT FROM MyClass WHERE ID = 1
 
 ## OrientDB SQL dialect
 
-OrientDB supports SQL as query language with some differences with the standard one. We decided to avoid creating Yet-Another-Query-Language, but rather start from the famous SQL and apply some extensions to work with graphs. This is because all the developers already knows SQL.
+OrientDB supports SQL as query language with some differences compared with SQL. We decided to avoid creating Yet-Another-Query-Language, but rather to start from familiar SQL with extensions to work with graphs. This is because many developers already know SQL.
 
 If you want learn SQL use the many online courses like:
 - [Online course Introduction to Databases by Jennifer Widom from Stanford university](https://class.coursera.org/db)
 - [Introduction to SQL at W3 Schools](http://www.w3schools.com/sql/sql_intro.asp)
 - [SQLCourse.com](http://www.sqlcourse2.com/intro2.html)
-- [YouTube chanel Basic SQL Training by Joey Blue](http://www.youtube.com/playlist?list=PLD20298E653A970F8)
+- [YouTube channel Basic SQL Training by Joey Blue](http://www.youtube.com/playlist?list=PLD20298E653A970F8)
 
-Or order any book like [those](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql)
+Or order any book like [these](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql)
 
 ## JOINs
-The most important difference between a Graph Database and a Relational Database is the missing of JOINs to cross a relationship in favor of direct `LINK`.
+The most important difference between a OrientDB and a Relational Database is that relationships are represented by `LINKS` instead of JOINs.
 
-For this reason the classic JOIN syntax is not supported. OrientDB has the "dot notation" that use the dot `.` to cross the links. Example 1:
+For this reason the classic JOIN syntax is not supported. OrientDB uses the "dot (`.`) notation" to navigate `LINKS`. Example 1 : In SQL you might create a join such as:
 ```sql
-select *
-from Employee A, City B
-where A.city = B.id
-and B.name = 'Rome'
+SELECT *
+FROM Employee A, City B
+WHERE A.city = B.id
+AND B.name = 'Rome'
 ```
-In OrientDB becomes:
+But in OrientDB it becomes:
 ```sql
-select * from Employee where city.name = 'Rome'
+SELECT * FROM Employee WHERE city.name = 'Rome'
 ```
-Much simpler, shorter and powerful! Imagine when you have multiple JOINs the OrientDB equivalent will be shorter yet. Example 2:
+This is much simpler, shorter and more powerful! If you use multiple JOINs SQL the OrientDB equivalent will be event shorter. Example 2:  In SQL you might create a join such as:
 ```sql
-select *
-from Employee A, City B, Country C,
-where A.city = B.id
-and B.country = C.id
-and C.name = 'Italy'
+SELECT *
+FROM Employee A, City B, Country C,
+WHERE A.city = B.id
+AND B.country = C.id
+AND C.name = 'Italy'
 ```
-In OrientDB becomes:
+But in OrientDB it becomes:
 ```sql
-select * from Employee where city.country.name = 'Italy'
+SELECT * FROM Employee WHERE city.country.name = 'Italy'
 ```
 
 ## Projections
-In SQL projections are mandatory and you can use the star character `*` to include all the fields. OrientDB supports also the absence of any projections. This means you want the entire record. Example:
+In SQL projections are mandatory and you can use the star character `*` to include all of the fields. In OrientDB this type of projection is optional. Example: In SQL to select all of the columns of Customer you would write:
 ```sql
-select * from Customer
+SELECT * FROM Customer
 ```
-In OrientDB works also as:
+But in OrientDB the `*` is optional:
 ```sql
-select from Customer
+SELECT FROM Customer
 ```
 
 ## DISTINCT
-OrientDB supports `DISTINCT` not as keyword but as function, so if your query is:
+In SQL, `DISTINCT` is a keyword but in OrientDB it is a function, so if your query is:
 ```sql
-select DISTINCT name from City
+SELECT DISTINCT name FROM City
 ```
-You've to change in:
+In OrientDB you would write:
 ```sql
-select DISTINCT(name) from City
+SELECT DISTINCT(name) FROM City
 ```
 
 ## HAVING
 
-OrientDB has not `HAVING` keyword, but with a nested query it's easy to get the same result. Example in standard SQL:
+OrientDB does not support the `HAVING` keyword, but with a nested query it's easy to obtain the same result. Example in SQL:
 ```SQL
-select city, sum(salary) as salary
-from Employee
-group by city
-having salary > 0
+SELECT city, sum(salary) AS salary
+FROM Employee
+GROUP BY city
+HAVING salary > 1000
 ```
 
-This group all the salaries by city extracting the result of aggregates with the total salary bigger than 1,000 dollars. In OrientDB the `HAVING` conditions go in the containing select:
+This groups all of the salaries by city and extracts the result of aggregates with the total salary greater than 1,000 dollars. In OrientDB the `HAVING` conditions go in a select statement in the predicate:
 
 ```SQL
-select (
-    select city, sum(salary) as salary
-    from Employee
-    group by city
-) where salary > 0
+SELECT (
+    SELECT city, SUM(salary) AS salary
+    FROM Employee
+    GROUP BY city
+) WHERE salary > 1000
 ```
 
 ## Select from multiple target
 
-OrientDB allows only one class (like table) as target, so if you want to select from 2 classes you've to execute 2 sub queries and join them with the `UNION` function:
+OrientDB allows only one class (classes are equivalent to tables in this discussion) as opposed to SQL which allows for many tables as the target.  If you want to select from 2 classes you have to execute 2 sub queries and join them with the `UNION` function:
 ```sql
-select from E, V
+SELECT FROM E, V
 ```
-In OrientDB is:
+In OrientDB you can accomplish this with a few variable definitions and by using the `expand` function to the union:
 ```sql
-select expand( $c ) let $a = ( select from E ), $b = ( select from V ), $c = union( $a, $b )
+SELECT EXPAND( $c ) LET $a = ( SELECT FROM E ), $b = ( SELECT FROM V ), $c = UNION( $a, $b )
 ```
