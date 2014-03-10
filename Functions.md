@@ -42,18 +42,24 @@ Since OrientDB uses 1 record per function, the [MVCC](http://en.wikipedia.org/wi
 
 Using OrientDB's functions from Java is straightforward. First get the reference to the Function Manager, get the right function and execute it passing the parameters (if any). In this example parameters are passed by position:
 ```java
-    ODatabaseDocumentTx db = new ODatabaseDocumentTx("local:/tmp/db");
-    db.open("admin", "admin");
-    OFunction sum = db.getMetadata().getFunctionLibrary().getFunction("sum");
-    Number result = sum.execute(3, 5);
+ODatabaseDocumentTx db = new ODatabaseDocumentTx("local:/tmp/db");
+db.open("admin", "admin");
+OFunction sum = db.getMetadata().getFunctionLibrary().getFunction("sum");
+Number result = sum.execute(3, 5);
+```
+
+If you're using the Blueprints Graph API get the reference to the Function in this way:
+
+```java
+OFunction sum = graph.getRawGraph().getMetadata().getFunctionLibrary().getFunction("sum");
 ```
 
 You can execute functions passing parameters by name:
 ```java
-    Map<String,Object> params = new HashMap<String,Object>();
-    params.put("a", 3);
-    params.put("b", 5);
-    Number result = sum.execute(params);
+Map<String,Object> params = new HashMap<String,Object>();
+params.put("a", 3);
+params.put("b", 5);
+Number result = sum.execute(params);
 ```
 
 ## Usage via HTTP REST
