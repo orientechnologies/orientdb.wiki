@@ -113,11 +113,11 @@ SELECT (
 
 ## Select from multiple target
 
-OrientDB allows only one class (classes are equivalent to tables in this discussion) as opposed to SQL which allows for many tables as the target.  If you want to select from 2 classes you have to execute 2 sub queries and join them with the `UNION` function:
+OrientDB allows only one class (classes are equivalent to tables in this discussion) as opposed to SQL which allows for many tables as the target.  If you want to select from 2 classes you have to execute 2 sub queries and join them with the `UNIONALL` function:
 ```sql
 SELECT FROM E, V
 ```
 In OrientDB you can accomplish this with a few variable definitions and by using the `expand` function to the union:
 ```sql
-SELECT EXPAND( $c ) LET $a = ( SELECT FROM E ), $b = ( SELECT FROM V ), $c = UNION( $a, $b )
+SELECT EXPAND( $c ) LET $a = ( SELECT FROM E ), $b = ( SELECT FROM V ), $c = UNIONALL( $a, $b )
 ```
