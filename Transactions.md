@@ -151,9 +151,6 @@ In Optimistic transaction new records take temporary [[RecordID|Concepts#recordi
 
 At commit time these record temporary [[RecordID|Concepts#recordid]]s will be converted in the final ones.
 
-#### Transaction propagation
-If one transaction is started inside of other transaction all changes of outer transaction will be propagated to nested transaction this feature is called [[Transaction propagation|Transaction-propagation]]
-
 ### Pessimistic Transaction
 
 This mode is not supported yet by the engine. Track [issue](http://code.google.com/p/orient/issues/detail?id=12) for more information.
