@@ -153,7 +153,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td>Uses <a href="https://github.com/tinkerpop/rexster/wiki">Rexter</a> Graph HTTP Server to access to OrientDB database <br/> <a href="https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration">Configure Rexster for OrientDB</a></td>
 </tr>
 <tr>
-    <td><a href="https://github.com/emehrkay/Compass">Python</a></td>
+    <td><a href="https://github.com/emehrkay/Compass">Compass</a></td>
     <td>HTTP</td>
     <td></td>
 </tr>
