@@ -32,12 +32,6 @@ Committers have reached the <a href="http://orientechnologies.com/certification.
 **Links** [Twitter](http://twitter.com/MaDaPHaKa) [GitHub](http://github.com/MaDaPHaKa)<br/>
 **Since** 2012
 
-## Johann Sorel
-**Description** Java Developer specialized in Geographic Information Systems (GIS). Core developer on Geotoolkit project (http://www.geotoolkit.org) and related projects : GeoAPI, Mapfaces, Constellation, MDWeb, Puzzle-GIS. Member at the Open Geospatial Consortium (OGC) for elaboration of geographic specifications. Contributions on OrientDB are related to modularisation and performances.<br/>
-**Company** [Geomatys](http://www.geomatys.com)<br/>
-**Links** [Web Site](http://jsorel.developpez.com) [Ohloh](http://www.ohloh.net/accounts/Eclesia)<br/>
-**Since** 2013, contributors since 2012
-
 <br/>
 <br/>
 # Contributors
@@ -72,6 +66,12 @@ Contributors (in alphabetic order):
 **Description** Gabriel has been started the node.js OrientDB driver that implements the binary protocol. This helped discovering some problems in the binary protocol. Also helped a little with the corresponding documentation pages.<br/>
 **Links** [Twitter](http://twitter.com/gabipetrovay) [LinkedIn](http://ch.linkedin.com/in/gabrielpetrovay)<br/>
 **Since** 2012
+
+## Johann Sorel
+**Description** Java Developer specialized in Geographic Information Systems (GIS). Core developer on Geotoolkit project (http://www.geotoolkit.org) and related projects : GeoAPI, Mapfaces, Constellation, MDWeb, Puzzle-GIS. Member at the Open Geospatial Consortium (OGC) for elaboration of geographic specifications. Contributions on OrientDB are related to modularisation and performances.<br/>
+**Company** [Geomatys](http://www.geomatys.com)<br/>
+**Links** [Web Site](http://jsorel.developpez.com) [Ohloh](http://www.ohloh.net/accounts/Eclesia)<br/>
+**Since** 2013, contributors since 2012
 
 ## Rus V. Brushkoff
 <img src="http://www.gravatar.com/avatar/07b63445ef623d719d2ae41196b6fd22.png" width="150" align="right" style="padding: 0 0 10px 10px;" />
