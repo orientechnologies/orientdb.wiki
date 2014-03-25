@@ -23,9 +23,9 @@ Committers have reached the <a href="http://orientechnologies.com/certification.
 **Description** Committer since 2012 and contributor since 2011. He started diving into indexes, composite indexes and many other was introduced.<br/> 
 He is:
 
-1. Author of modern disk based storage system in OrientDB (plocal) which provides such features as durability and thread safety. Durability is achieved using write-ahead logging approach.
+1. Author of disk based storage system in OrientDB (plocal) which provides such features as durability and thread safety. Durability is achieved using write-ahead logging approach.
 2. Author of "direct memory" disk cache (it is replacement of MMAP which is used underneath of all plocal components) which is based on 2Q and WOW cache algorithms.
-3. Author of modern index system. Both hash and sbtree indexes.
+3. Author of index system. Both hash and sbtree indexes.
 4. Co-author (together with Artem Orobets) modern implementation of graph relationships.
 <br/>
 **Company** [Orient Technologies Ltd](http://orientechnologies.com)<br/>
