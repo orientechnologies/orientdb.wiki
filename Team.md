@@ -20,7 +20,15 @@ Committers have reached the <a href="http://orientechnologies.com/certification.
 
 ## Andrey Lomakin
 <img src="http://www.orientdb.org/team/AndreyLomakin.png" width="150" align="right" style="padding: 0 0 10px 10px;" />
-**Description** Committer since 2012 and contributor since 2011. He started diving into indexes, composite indexes and many other was introduced.<br/> He have deep knowledge about the MVRB-Tree algorithm, the optimization of the indexes on queries, Transactions and Binary storage.<br/>
+**Description** Committer since 2012 and contributor since 2011. He started diving into indexes, composite indexes and many other was introduced.<br/> 
+He is:
+
+1. Author of modern disk based storage system in OrientDB which provides such features as durability and thread safety. Durability is achieved using write-ahead logging approach.
+2. Author of "direct memory" disk cache (as replacement of MMAP) which is based on 2Q and WOW cache algorithms.
+3. Author of modern indexes system. Two index types are supported based on B-Tree and based on 
+extendible hashing algorithms.
+4. Co-author (together with Artem Orobets) modern implementation of graph relationships.
+<br/>
 **Company** [Orient Technologies Ltd](http://orientechnologies.com)<br/>
 **Links** [Twitter](https://twitter.com/#!/Andrey_Lomakin) [LinkedIn](http://ua.linkedin.com/in/andreylomakin)<br/>
 **Since** 2012
