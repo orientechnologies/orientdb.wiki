@@ -22,7 +22,7 @@
  1. add the JavaDoc at the top of the class. This is the most important documentation in code we can have. if it's pertinent
  1. add the JavaDoc for the public methods. It't better having a description about the method than the detail of all the parameters, exceptions, etc
 
-Send a Pull Request!
+## Send a Pull Request!
 
 We use GitHub and it's fantastic to work in a team. In order to make our life easier, the best way to contribute is with a Pull Request:
 
