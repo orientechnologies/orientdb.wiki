@@ -24,7 +24,8 @@
 
 Send a Pull Request!
 
-We use GitHub and it's fantastic to work in a team. In order to make our life easier, the best way to contribute is with a Pull Request.
+We use GitHub and it's fantastic to work in a team. In order to make our life easier, the best way to contribute is with a Pull Request:
+
 1. Goto your GitHub account. if you don't have it, create it in 2 minutes: www.github.com
 1. Fork this project: https://github.com/orientechnologies/orientdb, or any other projects you want to contribute
 1. Commit locally against the "develop" branch
