@@ -24,9 +24,8 @@ Committers have reached the <a href="http://orientechnologies.com/certification.
 He is:
 
 1. Author of modern disk based storage system in OrientDB which provides such features as durability and thread safety. Durability is achieved using write-ahead logging approach.
-2. Author of "direct memory" disk cache (as replacement of MMAP) which is based on 2Q and WOW cache algorithms.
-3. Author of modern indexes system. Two index types are supported based on B-Tree and based on 
-extendible hashing algorithms.
+2. Author of "direct memory" disk cache (it is replacement of MMAP which is used underneath of all plocal components) which is based on 2Q and WOW cache algorithms.
+3. Author of modern index system. Both hash and sbtree indexes.
 4. Co-author (together with Artem Orobets) modern implementation of graph relationships.
 <br/>
 **Company** [Orient Technologies Ltd](http://orientechnologies.com)<br/>
