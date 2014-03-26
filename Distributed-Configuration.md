@@ -87,7 +87,7 @@ The **cluster** configuration is:
 |---------|-----------|-------------|
 |**replication**|Replication is active for current cluster. It can be <code>true</code> or <code>false</code>|<code>true</code>|
 |**readQuorum**|Minimum number of nodes to report a distributed read operation as valid. Leave 1 if you don't want to check the database is aligned on reads. Local node is always preferred if own the requested record|1|
-|**writeQuorum**|Minimum number of nodes to report a distributed write operation as valid. To assure consistency set it to the <code>N/2+1</code> where N is the number of nodes|2|
+|**writeQuorum**|Minimum number of nodes to report a distributed write operation as valid. To assure consistency set it to the <code>N/2+1</code> where N is the number of nodes. Set to 1 if you want all the writes to be asynchronous|2|
 |**failureAvailableNodesLessQuorum**|Raise the exception of Not-reached-quorum even is the available running nodes are less then quorum settings|false|
 |**readYourWrites**|When is enabled it assures that a node can read own writes on further operations. Disable it to improve replication performance if such consistency is not important|true|
 |**partitioning**|the partitioning settings|-|
@@ -102,6 +102,9 @@ The **partitioning** configuration is:
 ### Default configuration
 
 In the default configuration all the record clusters are replicated but <code>internal</code>, <code>index</code> because all the changes remain locally to each node (indexing is per node). Every node that joins the cluster shares all the rest of the clusters ("*" settings). Since "readQuorum" is 1 all the reads are executed on the first available node where the local node is preferred if own the requested record. "writeQuorum" to 2 means that all the changes are in at least 2 nodes.
+
+### 100% asynchronous writes
+By default writeQuorum is 2. This means that it waits and checks the answer from at least 2 nodes before to send the ACK to the client. You could just set this to 1, so all the writes will be asynchronous.
 
 ### Distributed 2nd Level cache
 
