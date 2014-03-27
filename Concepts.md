@@ -1,4 +1,4 @@
-- [Storage](#Storage)
+- [Storage](#storage)
 - [Cluster](#Cluster)
 - [Data Segment](#Data_Segment)
 - [Record](#Record)
