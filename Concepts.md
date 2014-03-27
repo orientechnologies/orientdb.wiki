@@ -16,8 +16,8 @@
       - [1-N and N-M embedded relationships](#1-N_and_N-M_embedded_relationships)
   - [Inverse Relationships](#inverse-relationships)
 - [Database](#database)
-  - [Database_URL](#database-url)
-  - [Database_usage](#database-usage)
+  - [Database URL](#database-url)
+  - [Database Usage](#database-usage)
 
 # <a name="wiki-Storage">Storage</a>
 
