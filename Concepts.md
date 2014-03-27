@@ -6,7 +6,7 @@
   - [Record version](#record-version)
 - [Class](#class)
   - [Abstract Class](#abstract-class)
-  - [When to use class or cluster in queries?](when-to-use-class-or-cluster-in-queries)
+  - [When to use class or cluster in queries?](#when-to-use-class-or-cluster-in-queries)
 - [Relationships](#relationships)
   - [Referenced relationships](#referenced-relationships)
       - [1-1 and N-1 referenced relationships](#1-1-and-n-1-referenced-relationships)
