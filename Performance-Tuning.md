@@ -8,8 +8,10 @@ This guide contains the general tips to optimize your application that use the O
 ## Configuration
 To tune OrientDB look at the [[Configuration]] settings.
 
-## General settings
+## Platforms
+- [[Performance analysis on ZFS|http://carloprad.blogspot.it/2014/03/orientdb-on-zfs-performance-analysis.html]]
 
+## General settings
 ### JVM settings
 
 The JVM settings suggested when you run your application that uses OrientDB are:
