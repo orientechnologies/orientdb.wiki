@@ -239,7 +239,7 @@ This kind of relationships are expressed using the collection of links such as:
 
 ## <a name="wiki-Inverse_relationships">Inverse relationships</a>
 
-Using the Graph Model all the edges (connections between vertices) are always bi-directional, so OrientDB keeps the consistency of relationships out of the box. Using the Document Model, instead, relationships are always mono-directional, so the developer is responsible of maintaining integrity.
+In OrientDB, all Graph Model edges (connections between vertices) are bi-directional. And unlike the Document Model where relationships are always mono-directional, thus requiring the developer to maintain data integrity, OrientDB automatically maintains the consistency of all bi-directional edge relationships.
 
 # <a name="wiki-Database">Database</a>
 
