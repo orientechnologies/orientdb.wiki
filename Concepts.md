@@ -14,7 +14,7 @@
   - [Embedded relationships](#Embedded_relationships)
       - [1-1 and N-1 embedded relationships](#1-1_and_N-1_embedded_relationships)
       - [1-N and N-M embedded relationships](#1-N_and_N-M_embedded_relationships)
-  - [Inverse_relationships](#Inverse_relationships)
+  - [Inverse-relationships](#Inverse-relationships)
 - [Database](#Database)
   - [Database_URL](#Database_URL)
   - [Database_usage](#Database_usage)
