@@ -3,7 +3,7 @@ This is the main guide on using <b>OrientDB Enterprise Edition</b>. For more inf
 Enterprise Edition is in Beta stage, ask for a Trial by writing to: info@orientechnologies.com.
 
 OrientDB Enterprise Edition is composed by 2 modules:
-- Enterprise **Agent**s
+- Enterprise **Agent**
 - Enterprise **Workbench**
 
 ## OrientDB Enterprise Agent
