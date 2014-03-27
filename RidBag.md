@@ -1,0 +1,1 @@
+The **RidBag** is a data structure that manages multiple RIDs. Bag (or multi-set) is similar to set, but could hold several instances of the same object.
