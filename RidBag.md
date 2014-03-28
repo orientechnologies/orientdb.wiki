@@ -55,6 +55,7 @@ The flow of save/commit commands:
 
 #Serialization.
 > NOTE: This topic is rather for contributors or driver developers. OrietnDB users don't have to care about bag serialization
+
 ```
 (config:byte)[(temp_id:uuid:optional)](content)
 ```
