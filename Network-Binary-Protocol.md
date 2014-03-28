@@ -629,22 +629,21 @@ Where the request:
 
 Response is different for synchronous and asynchronous request:
 - **synchronous**:
- - **synch-result-type** can be:
-  - 'n', means null result
-  - 'r', means single record returned
-  - 'l', collection of records. The format is:
-   -  an integer to indicate the collection size
-   -  all the records one by one
-  - 'a', serialized result, a byte[] is sent
- - **synch-result-content**, can only be a record
- - **pre-fetched-record-size**, as the number of pre-fetched records not directly part of the result set but joined to it by fetching
- - **pre-fetched-record** as the pre-fetched record content
+  - **synch-result-type** can be:
+    - 'n', means null result
+    - 'r', means single record returned
+    - 'l', collection of records. The format is:
+      -  an integer to indicate the collection size
+      -  all the records one by one
+    - 'a', serialized result, a byte[] is sent
+    - 2, means a prefetched record, that is not directly part of the result set but is referenced by a record which is.
+  - **synch-result-content**, can only be a record
 - **asynchronous**:
- - **asynch-result-type** can be:
-  - 0: no records remain to be fetched
-  - 1: a record is returned as a resultset
-  - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
- - **asynch-result-content**, can only be a record
+  - **asynch-result-type** can be:
+    - 0: no records remain to be fetched
+    - 1: a record is returned as a resultset
+    - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
+  - **asynch-result-content**, can only be a record
 
 ### <a name="wiki-SQL_command_payload">SQL command payload</a>
 
