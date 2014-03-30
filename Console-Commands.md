@@ -1,6 +1,3 @@
-# Console command list
-
-# Introduction
 The OrientDB Console is a Java Application made to work against OrientDB databases and Server instances.
 
 ## Interactive mode
@@ -27,10 +24,11 @@ To execute commands in batch mode run the **bin/console.sh** (or **bin/console.b
 
 Or call the console script passing the name of the file in text format containing the list of commands to execute. Commands must be separated with semicolon ";". Example:
 
-```
-    > console.bat commands.txt
-```
+    orientdb> console.bat commands.txt
 
+In batch mode you can ignore errors to let the script to continue the execution by setting the "ignoreErrors" variable to true:
+
+    orientdb> set ignoreErrors true
 
 # Console commands
 
@@ -135,15 +133,15 @@ So, for example, if you want to create the brand new "move cluster" command:
     }
 ```
 If you type:
-```java
-    > console
-    > help
-```
+
+    orientdb> help
+
 Your new command will appear. And now try:
-```java
-    > move cluster foo /temp
+
+```
+orientdb> move cluster foo /temp
     
-    Moving cluster 'foo' to path /temp...
+Moving cluster 'foo' to path /temp...
 ```
 
 Don't miss to contribute your command to the OrientDB community! ;-)
