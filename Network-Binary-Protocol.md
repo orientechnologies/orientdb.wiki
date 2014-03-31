@@ -742,43 +742,38 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 # <a name="wiki-History">History</a>
 ## <a name="wiki-Version_20">Version 20</a>
-+ Rid bag commands were introduced.
-+ Save/commit was adapted to support client notifications about changes of collection pointers
+- Rid bag commands were introduced.
+- Save/commit was adapted to support client notifications about changes of collection pointers
 
 ## <a name="wiki-Version_19">Version 19</a>
-Serialized version of server exception is sent to the client.
+- Serialized version of server exception is sent to the client.
 
 ## <a name="wiki-Version_18">Version 18</a>
-Ability to set cluster id during cluster creation was added.
+- Ability to set cluster id during cluster creation was added.
 
 ## <a name="wiki-Version_17">Version 17</a>
-Synchronous commands can send fetched records like asynchronous one.
+- Synchronous commands can send fetched records like asynchronous one.
 
 ## <a name="wiki-Version_16">Version 16</a>
-Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, REQUEST_DB_DROP, REQUEST_DB_EXIST commands.
-This is required to support both local and plocal storages.
-## <a name="wiki-Version_15">Version 15</a>
+- Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, REQUEST_DB_DROP, REQUEST_DB_EXIST commands.
+- This is required to support both local and plocal storages.
 
-1. SET types are stored in different way then LIST. Before rel. 15 both were stored between squared braces [] while now SET are stored between <>
+## <a name="wiki-Version_15">Version 15</a>
+- SET types are stored in different way then LIST. Before rel. 15 both were stored between squared braces [] while now SET are stored between <>
 
 ## <a name="wiki-Version_14">Version 14</a>
-
-1. DB_OPEN returns information about version of OrientDB deployed on server.
+- DB_OPEN returns information about version of OrientDB deployed on server.
 
 ## <a name="wiki-Version_13">Version 13</a>
-
-To support upcoming auto-sharding support feature following changes were done
-
-1. RECORD_LOAD flag to support ability to load tombstones was added.
-2. DATACLUSTER_COUNT flag to support ability to count tombstones in cluster was added.
+- To support upcoming auto-sharding support feature following changes were done
+  - RECORD_LOAD flag to support ability to load tombstones was added.
+  - DATACLUSTER_COUNT flag to support ability to count tombstones in cluster was added.
 
 ## <a name="wiki-Version_12">Version 12</a>
-
-1. DB_OPEN returns the dataSegmentId foreach cluster
+- DB_OPEN returns the dataSegmentId foreach cluster
 
 ## <a name="wiki-Version_11">Version 11</a>
-
-1. RECORD_CREATE always returns the record version. This was necessary because new records could have version > 0 to avoid MVCC problems on RID recycle
+- RECORD_CREATE always returns the record version. This was necessary because new records could have version > 0 to avoid MVCC problems on RID recycle
 
 # <a name="wiki-Compatibility">Compatibility</a>
 
