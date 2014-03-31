@@ -481,9 +481,8 @@ cmd += "return $e";
 OIdentifiable edge = graph.command(new OCommandScript("sql", cmd)).execute();
 ```
 
-For more information look at [SQL Batch|SQL-Batch].
+For more information look at [SQL Batch](SQL-batch).
 
-SQL-batch
 
 ### Database functions
 
