@@ -1,4 +1,4 @@
-**RidBag** is a data structure that manages multiple RIDs. It is a collection without order that could contain duplication. Actually the bag (or multi-set) is similar to set, but could hold several instances of the same object.
+**RidBag** is a data structure that manages multiple RIDs. It is a collection without an order that could contain duplication. Actually the bag (or multi-set) is similar to set, but could hold several instances of the same object.
 
 **RidBag** is designed to efficiently manage edges in graph database, however it could be used directly in document level. 
 
