@@ -280,6 +280,11 @@ Each request has own format depending of the operation requested. The operation 
 <tr><td>REQUEST_DB_RELEASE<td>95</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
 <tr><td>REQUEST_DATACLUSTER_FREEZE<td>96</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
 <tr><td>REQUEST_DATACLUSTER_RELEASE<td>97</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CREATE_SBTREE_BONSAI<td>110</td><td>Database (DB_OPEN operation)</td><td>Creates an sb-tree bonsai on the remote server</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td>REQUEST_SBTREE_BONSAI_GET<td>111</td><td>Database (DB_OPEN operation)</td><td>Get value by key from sb-tree bonsai</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td>REQUEST_SBTREE_BONSAI_FIRST_KEY<td>112</td><td>Database (DB_OPEN operation)</td><td>Get first key from sb-tree bonsai</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td>REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR<td>113</td><td>Database (DB_OPEN operation)</td><td>Gets the portion of entries major than specified one. If returns 0 entries than the specified entrie is the largest</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td>REQUEST_RIDBAG_GET_SIZE<td>114</td><td>Database (DB_OPEN operation)</td><td>Rid-bag specific operation. Send but does not save changes of rid bag. Retrieves computed size of rid bag.</td><td>no</td><td>1.7rc1</td></tr>
 </table>
 
 # <a name="wiki-Response">Response</a>
@@ -552,7 +557,7 @@ Create a new record. Returns the position in the cluster of the new record. New 
 
 ```
 Request: (datasegment-id:int)(cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
-Response: (cluster-position:long)(record-version:int)
+Response: (cluster-position:long)(record-version:int)(count-of-collection-changes)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
 Where:
 - **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one.
@@ -565,12 +570,14 @@ and **mode** is:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
 
+The last part of response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
+
 ## <a name="wiki-RECORD_UPDATE">RECORD_UPDATE</a>
 
 Update a record. Returns the new record's version.
 ```
 Request: (cluster-id:short)(cluster-position:long)(record-content:bytes)(record-version:int)(record-type:byte)(mode:byte)
-Response: (record-version:int)
+Response: (record-version:int)(count-of-collection-changes)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
 Where **record-type** is:
 - 'b': raw bytes
@@ -586,6 +593,8 @@ and **record-version** **policy** is:
 and **mode** is:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
+
+The last part of response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
 
 ## <a name="wiki-RECORD_DELETE">RECORD_DELETE</a>
 
@@ -678,7 +687,7 @@ Payload is:
 Commits a transaction. This operation flushes all the pending changes to the server side.
 ```
 Request: (tx-id:int)(using-tx-log:byte)[(operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)<record-content>]*(0-byte indicating end-of-records)
-Response: (created-record-count:int)[(client-specified-cluster-id:short)(client-specified-cluster-position:long)(created-cluster-id:short)(created-cluster-position:long)]*(updated-record-count:int)[(updated-cluster-id:short)(updated-cluster-position:long)(new-record-version:int)]*
+Response: (created-record-count:int)[(client-specified-cluster-id:short)(client-specified-cluster-position:long)(created-cluster-id:short)(created-cluster-position:long)]*(updated-record-count:int)[(updated-cluster-id:short)(updated-cluster-position:long)(new-record-version:int)]*(count-of-collection-changes)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
 
 Where:
@@ -697,7 +706,10 @@ This response contains two parts: a map of 'temporary' client-generated record i
 
 Look at [[Optimistic Transaction|Transactions#wiki-Optimistic_Transaction]] to know how temporary [[RecordID|Concepts#RecordID]]s are managed.
 
+The last part or response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
+
 # <a name="wiki-Special_use_of_LINKSET_types">Special use of LINKSET types</a>
+> NOTE. Since 1.7rc1 this feature is deprecated. Usage of RidBag is preferable.
 
 Starting from 1.0rc8-SNAPSHOT OrientDB can transform collections of links from the classic mode:
 ```
