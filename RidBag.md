@@ -24,6 +24,7 @@ RidBag could be configured with OGlobalConfiguration.
 
 #Interaction with remote clients
 > NOTE: This topic is rather for contributors or driver developers. OrietnDB users don't have to care about bag internals.
+
 As been said rid bag could be represented in two ways: _embedded_ and _tree-based_. The first implementation serializes its entries right into stream of its owner. The second one serializes only a special pointer to an external data structure.
 
 In the same time the server could automatically convert the bag from embedded to tree-based during save/commit. So client should be aware of such conversion because it can hold an instance of rid bag. 
