@@ -153,7 +153,9 @@ At commit time these record temporary [[RecordID|Concepts#recordid]]s will be co
 
 ### Pessimistic Transaction
 
-This mode is not supported yet by the engine. Track [issue](http://code.google.com/p/orient/issues/detail?id=12) for more information.
+This mode is not supported yet by the engine, but you can expressly lock records during transaction. All the acquired locks are kept in the transaction until the closing, namely commit() or rollback().
+
+Look also at [[SQL batch|SQL-batch]].
 
 ## Record IDs
 
