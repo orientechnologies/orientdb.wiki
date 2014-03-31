@@ -404,7 +404,7 @@ Where:
  - 'language', between those supported (sql, gremlin, script, etc.)
  - 'command' as the text of the command to execute
 - 'script' for scripts (Since v1.6). The expected fields are:
- - 'language', between the language installed in the JVM. Javascript is the default one.
+ - 'language', between the language installed in the JVM. Javascript is the default one, but you can also use SQL (see below)
  - 'script' as the text of the script to execute
 
 #### Example ###
@@ -436,6 +436,22 @@ Where:
       "type" : "script",
       "language" : "javascript",
       "script" : "orient.getGraph().createVertex('class:Account')"
+    }
+  ]
+}
+```
+
+#### SQL batch
+
+```json
+{ "transaction" : true, 
+  "operations" : [ 
+    {
+      "type" : "script",
+      "language" : "sql",
+      "script" : [ "let account = create vertex Account set name = 'Luke'",
+                   "let city =select from City where name = 'London'",
+                   "create edge Lives from $account to $city retry 100" ]
     }
   ]
 }
