@@ -30,6 +30,7 @@ SELECT FROM MyClass WHERE ID = 1
 - [[Find References|SQL-Find-References]]
 - [[Alter Database|SQL-Alter-Database]], [[Alter Cluster|SQL-Alter-Cluster]]
 - [[Pagination]]
+- [[SQL batch|SQL-batch]]
 - [[Syntax|SQL-Syntax]]
 
 ## OrientDB SQL dialect
