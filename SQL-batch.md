@@ -20,7 +20,7 @@ It's plain OrientDB SQL, but with few news:
 - *```let <variable> = <command>```* -> executes a command and assign it in the context as . That variable can be used in further commands by prefixing it with $
 - *```return <variable>|<value>|null```* -> returns a value instead of last command result (default)
 
-Note also the usage of $account and $city on further SQL commands.
+Note also the usage of $account and $city in further SQL commands.
 
 ## Java API
 
