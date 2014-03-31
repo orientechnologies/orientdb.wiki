@@ -113,6 +113,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
   - [[Explain|SQL-Explain]]
   - [[Pagination]]
   - [[Pivoting-With-Query|Pivoting-With-Query]]
+  - [[SQL batch|SQL-batch]]
   - [[Syntax|SQL-Syntax]]
 - [[Javascript|Javascript-Command]]
 - [[Gremlin]] Graph manipulation language
