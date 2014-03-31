@@ -466,6 +466,24 @@ graph.command(
             } ).execute();
 ```
 
+### SQL batch
+
+To execute multiple SQL commands in a batch, use the OCommandScript using SQL as language. This is recommended in case of creation edges on the server side minimizing the network roundtrip:
+
+```java
+String cmd = "begin\n";
+cmd += "let a = create vertex set script = true\n";
+cmd += "let b = select from v limit 1\n";
+cmd += "let e = create edge from $a to $b retry 100\n";
+cmd += "commit\n";
+cmd += "return $e";
+
+OIdentifiable edge = graph.command(new OCommandScript("sql", cmd)).execute();
+```
+
+For more information look at [SQL Batch|SQL-Batch].
+
+SQL-batch
 
 ### Database functions
 
