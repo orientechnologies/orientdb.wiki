@@ -50,8 +50,8 @@ The OrientDB binary protocol is the fastest way to interface a client applicatio
 
 If you'd like to develop a new binding, please take a look to the available ones before starting a new project from scratch
 - **[C Language binding](https://github.com/tglman/orientdb-c)** compatible with C++ and other languages that support C calls,
-- **[OrientDB-PHP](https://github.com/AntonTerekhov/OrientDB-PHP)** binary protocol,
-- **[node-orientdb](https://github.com/nitrog7/node-orientdb)** binary protocol,
+- **[PHP (OrientDB-PHP)](https://github.com/AntonTerekhov/OrientDB-PHP)** binary protocol,
+- **[NodeJS (node-orientdb)](https://github.com/nitrog7/node-orientdb)** binary protocol,
 - Ruby, publicly available soon.
 
 Also, check the available [[REST implementations|OrientDB-REST]].
