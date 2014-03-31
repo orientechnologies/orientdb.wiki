@@ -1,61 +1,62 @@
 # Network BINARY protocol specification
 
-Current protocol version for 1.6.0-SNAPSHOT: **19**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.7rc2-SNAPSHOT: **20**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 - [Introduction](#Introduction)
-  - [Connection](#Connection)
-  - [Getting started](#Getting_started)
-  - [Session-Id](#Session-Id)
+- [Connection](#Connection)
+- [Getting started](#Getting_started)
+- [Session-Id](#Session-Id)
 - [Enable debug messages on protocol](#Enable_debug_messages_on_protocol)
 - [Exchange](#Exchange)
 - [Network message format](#Network_message_format)
 - [Supported types](#Supported_types)
 - [Record format](#Record_format)
 - [Request](#Request)
-  - [Operation types](#Operation_types)
+- [Operation types](#Operation_types)
 - [Response](#Response)
-  - [Statuses](#Statuses)
-  - [Errors](#Errors)
+- [Statuses](#Statuses)
+- [Errors](#Errors)
 - [Operations](#Operations)
-  - [SHUTDOWN](#SHUTDOWN)
-  - [CONNECT](#CONNECT)
-  - [DB_OPEN](#DB_OPEN)
-  - [DB_CREATE](#DB_CREATE)
-  - [DB_CLOSE](#DB_CLOSE)
-  - [DB_EXIST](#DB_EXIST)
-  - [DB_RELOAD](#DB_RELOAD)
-  - [DB_DROP](#DB_DROP)
-  - [DB_SIZE](#DB_SIZE)
-  - [DB_COUNTRECORDS](#DB_COUNTRECORDS)
-  - [DATACLUSTER_ADD](#DATACLUSTER_ADD)
-  - [DATACLUSTER_DROP](#DATACLUSTER_DROP)
-  - [DATACLUSTER_COUNT](#DATACLUSTER_COUNT)
-      - [Example](#DATACLUSTER_COUNT-Example)
-  - [DATACLUSTER_DATARANGE](#DATACLUSTER_DATARANGE)
-      - [Example](#DATACLUSTER_DATARANGE-Example)
-  - [DATASEGMENT_ADD](#DATASEGMENT_ADD)
-  - [DATASEGMENT_DROP](#DATASEGMENT_DROP)
-  - [RECORD_LOAD](#RECORD_LOAD)
-  - [RECORD_CREATE](#RECORD_CREATE)
-  - [RECORD_UPDATE](#RECORD_UPDATE)
-  - [RECORD_DELETE](#RECORD_DELETE)
-  - [COUNT](#COUNT)
-  - [COMMAND](#COMMAND)
-      - [SQL command payload](#SQL_command_payload)
-      - [SQL Script command payload](#SQL_Script_command_payload)
-  - [TX_COMMIT](#TX_COMMIT)
+- [SHUTDOWN](#SHUTDOWN)
+- [CONNECT](#CONNECT)
+- [DB_OPEN](#DB_OPEN)
+- [DB_CREATE](#DB_CREATE)
+- [DB_CLOSE](#DB_CLOSE)
+- [DB_EXIST](#DB_EXIST)
+- [DB_RELOAD](#DB_RELOAD)
+- [DB_DROP](#DB_DROP)
+- [DB_SIZE](#DB_SIZE)
+- [DB_COUNTRECORDS](#DB_COUNTRECORDS)
+- [DATACLUSTER_ADD](#DATACLUSTER_ADD)
+- [DATACLUSTER_DROP](#DATACLUSTER_DROP)
+- [DATACLUSTER_COUNT](#DATACLUSTER_COUNT)
+- [Example](#DATACLUSTER_COUNT-Example)
+- [DATACLUSTER_DATARANGE](#DATACLUSTER_DATARANGE)
+- [Example](#DATACLUSTER_DATARANGE-Example)
+- [DATASEGMENT_ADD](#DATASEGMENT_ADD)
+- [DATASEGMENT_DROP](#DATASEGMENT_DROP)
+- [RECORD_LOAD](#RECORD_LOAD)
+- [RECORD_CREATE](#RECORD_CREATE)
+- [RECORD_UPDATE](#RECORD_UPDATE)
+- [RECORD_DELETE](#RECORD_DELETE)
+- [COUNT](#COUNT)
+- [COMMAND](#COMMAND)
+- [SQL command payload](#SQL_command_payload)
+- [SQL Script command payload](#SQL_Script_command_payload)
+- [TX_COMMIT](#TX_COMMIT)
 - [Special use of LINKSET types](#Special_use_of_LINKSET_types)
-  - [Tree node binary structure](#Tree_node_binary_structure)
+- [Tree node binary structure](#Tree_node_binary_structure)
 - [History](#History)
-  - [Version 19](#Version_19)
-  - [Version 18](#Version_18) 
-  - [Version 17](#Version_17)
-  - [Version 16](#Version_16)
-  - [Version 15](#Version_15)
-  - [Version 14](#Version_14)
-  - [Version 13](#Version_13)
-  - [Version 12](#Version_12)
-  - [Version 11](#Version_11)
+- [Version 20](#Version_20)
+- [Version 19](#Version_19)
+- [Version 18](#Version_18) 
+- [Version 17](#Version_17)
+- [Version 16](#Version_16)
+- [Version 15](#Version_15)
+- [Version 14](#Version_14)
+- [Version 13](#Version_13)
+- [Version 12](#Version_12)
+- [Version 11](#Version_11)
 - [Compatibility](#Compatibility)
 
 # <a name="wiki-Introduction">Introduction</a>
@@ -90,7 +91,7 @@ The first operation following the socket-level connection must be one of:
 - [Connect to the server](#CONNECT) to work with the OrientDB Server instance
 - [Database Open](#DB_OPEN) to open an existing database
 
-In both cases a [Session-Id](#Session-Id) is sent back to the client. The server assigns a unique Session-Id to the client. This value must be used for all further operations against the server. 
+In both cases a [Session-Id](#Session-Id) is sent back to the client. The server assigns a unique Session-Id to the client. This value must be used for all further operations against the server.
 
 ## <a name="wiki-Session-Id">Session-Id</a>
 
@@ -105,14 +106,14 @@ This **Session-Id** can be used into the client to keep track of the requests if
 To make the development of a new client easier it's strongly suggested to activate debug mode on the binary channel. To activate this, edit the file orientdb-server-config.xml and configure the new parameter "network.binary.debug" on the "binary" or "distributed" listener. E.g.:
 
 ```
-      ...
-      <listener protocol="distributed" port-range="2424-2430"
-                ip-address="127.0.0.1">
-        <parameters>
-          <parameter name="network.binary.debug" value="true" />
-        </parameters>
-      </listener>
-      ...
+...
+<listener protocol="distributed" port-range="2424-2430"
+ip-address="127.0.0.1">
+<parameters>
+<parameter name="network.binary.debug" value="true" />
+</parameters>
+</listener>
+...
 ```
 
 In the log file (or the console if you have configured the orientdb-server-log.properties file)
@@ -122,25 +123,25 @@ all the packets received will be printed.
 
 This is the typical exchange of messages between client and server sides:
 ```
-    +------+                    +------+
-    |Client|                    |Server|
-    +------+                    +------+
-       | TCP/IP Socket connection  |
-       +-------------------------->|
-       | DB_OPEN                   |
-       +-------------------------->|
-       |  RESPONSE (+ SESSION-ID)  |
-       +<--------------------------+
-      ...                         ...
-       | REQUEST (+ SESSION-ID)    |
-       +-------------------------->|
-       |  RESPONSE (+ SESSION-ID)  |
-       +<--------------------------+
-      ...                         ...
-       | DB_CLOSE (+ SESSION-ID)   |
-       +-------------------------->|
-       | TCP/IP Socket close       |
-       +-------------------------->|
++------+ +------+
+|Client| |Server|
++------+ +------+
+| TCP/IP Socket connection |
++-------------------------->|
+| DB_OPEN |
++-------------------------->|
+| RESPONSE (+ SESSION-ID) |
++<--------------------------+
+... ...
+| REQUEST (+ SESSION-ID) |
++-------------------------->|
+| RESPONSE (+ SESSION-ID) |
++<--------------------------+
+... ...
+| DB_CLOSE (+ SESSION-ID) |
++-------------------------->|
+| TCP/IP Socket close |
++-------------------------->|
 ```
 # <a name="wiki-Network_message_format">Network message format</a>
 
@@ -151,18 +152,18 @@ In explaining the network messages these conventions will be used:
 
 The network protocol supports different types of information:
 <table>
- <tbody>
-  <tr><th>Type</th><th>Minimum length in bytes</th><th>Maximum length in bytes</th><th>Notes</th><th>Example</th></tr>
-  <tr><th>boolean</th><td>1</td><td>1</td><td>Single byte: 1 = true, 0 = false</td><td>1</td></tr>
-  <tr><th>byte</th><td>1</td><td>1</td><td>Single byte, used to store small numbers and booleans</td><td>1</td></tr>
-  <tr><th>short</th><td>2</td><td>2</td><td>Signed short type</td><td>01</td></tr>
-  <tr><th>int</th><td>4</td><td>4</td><td>Signed integer type</td><td>0001</td></tr>
-  <tr><th>long</th><td>8</td><td>8</td><td>Signed long type</td><td>00000001</td></tr>
-  <tr><th>bytes</th><td>4</td><td>N</td><td>Used for binary data. The format is <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>000511111</code></td></tr>
-  <tr><th>string</th><td>4</td><td>N</td><td>Used for text messages.The format is: <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>0005Hello</code></td></tr>
-  <tr><th>record</th><td>2</td><td>N</td><td>An entire record serialized. The format depends if a RID is passed or an entire record with its content. In case of null record then -2 as short is passed. In case of RID -3 is passes as short and then the RID: <code>(-3:short)(cluster-id:short)(cluster-position:long)</code>. In case of record: <code>(0:short)(record-type:byte)(cluster-id:short)(cluster-position:long)(record-version:int)(record-content:bytes)</code></td><td></td></tr>
-  <tr><th>strings</th><td>4</td><td>N</td><td>Used for multiple text messages. The format is: <code>(length:int)[(Nth-string:string)]</code></td><td><code>00020005Hello0007World!</code></td></tr>
- </tbody>
+<tbody>
+<tr><th>Type</th><th>Minimum length in bytes</th><th>Maximum length in bytes</th><th>Notes</th><th>Example</th></tr>
+<tr><th>boolean</th><td>1</td><td>1</td><td>Single byte: 1 = true, 0 = false</td><td>1</td></tr>
+<tr><th>byte</th><td>1</td><td>1</td><td>Single byte, used to store small numbers and booleans</td><td>1</td></tr>
+<tr><th>short</th><td>2</td><td>2</td><td>Signed short type</td><td>01</td></tr>
+<tr><th>int</th><td>4</td><td>4</td><td>Signed integer type</td><td>0001</td></tr>
+<tr><th>long</th><td>8</td><td>8</td><td>Signed long type</td><td>00000001</td></tr>
+<tr><th>bytes</th><td>4</td><td>N</td><td>Used for binary data. The format is <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>000511111</code></td></tr>
+<tr><th>string</th><td>4</td><td>N</td><td>Used for text messages.The format is: <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>0005Hello</code></td></tr>
+<tr><th>record</th><td>2</td><td>N</td><td>An entire record serialized. The format depends if a RID is passed or an entire record with its content. In case of null record then -2 as short is passed. In case of RID -3 is passes as short and then the RID: <code>(-3:short)(cluster-id:short)(cluster-position:long)</code>. In case of record: <code>(0:short)(record-type:byte)(cluster-id:short)(cluster-position:long)(record-version:int)(record-content:bytes)</code></td><td></td></tr>
+<tr><th>strings</th><td>4</td><td>N</td><td>Used for multiple text messages. The format is: <code>(length:int)[(Nth-string:string)]</code></td><td><code>00020005Hello0007World!</code></td></tr>
+</tbody>
 </table>
 
 # <a name="wiki-Record_format">Record format</a>
@@ -173,26 +174,27 @@ To know more about types look at [[Supported types|Types]].
 
 These are the rules:
 - Any string content must escape some characters:
-  - <code>" -&gt; \"</code>
-  - <code>\ -&gt; \\</code>
+- <code>" -&gt; \"</code>
+- <code>\ -&gt; \\</code>
 - The **class**, if present, is at the begin and must end with <code>@</code>. E.g. <code>Customer@</code>
 - Each **Field** must be present with its name and value separated by <code>:</code>. E.g.<code>name:"Barack"</code>
 - **Fields** must be separated by <code>,</code>. E.g. <code>name:"Barack",surname:"Obama"</code>
 - All **Strings** must be enclosed by <code>"</code> character. E.g. <code>city:"Rome"</code>
 - All **Binary** content (like byte[must be encoded in Base64 and enclosed by underscore <code>_</code> character. E.g. <code>buffer:_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGx_</code>. Since v1.0rc7
 - *Numbers* (integer, long, short, byte, floats, double) are formatted as strings as ouput by the Java toString() method. No thousands separator must be used. The decimal separator is always <code>.</code> Starting from version 0.9.25, if the type is not integer, a suffix is used to distinguish the right type when unmarshalled: b=byte, s=short, l=long, f=float, d=double, c=BigDecimal (since 1.0rc8). E.g. <code>salary:120.3f</code> or <code>code:124b</code>.
-  - Output of [Floats](http://docs.oracle.com/javase/6/docs/api/java/lang/Float.html#toString%28float%29)
-  - Output of [Doubles](http://docs.oracle.com/javase/6/docs/api/java/lang/Double.html#toString%28double%29)
-  - Output of [BigDecimal](http://docs.oracle.com/javase/6/docs/api/java/math/BigDecimal.html#toPlainString%28%29)
+- Output of [Floats](http://docs.oracle.com/javase/6/docs/api/java/lang/Float.html#toString%28float%29)
+- Output of [Doubles](http://docs.oracle.com/javase/6/docs/api/java/lang/Double.html#toString%28double%29)
+- Output of [BigDecimal](http://docs.oracle.com/javase/6/docs/api/java/math/BigDecimal.html#toPlainString%28%29)
 - **Booleans** are expressed as <code>true</code> and <code>false</code> always in lower-case. They are recognized as boolean since the text has no double quote as is the case with strings
 - **Dates** must be in the POSIX format (also called UNIX format: http://en.wikipedia.org/wiki/Unix_time). Are always stored as longs but end with:
-  - the 't' character when it's DATETIME type (default in schema-less mode when a Date object is used). Datetime handles the maximum precision up to milliseconds. E.g. <code>lastUpdate:1296279468000t</code> is read as 2011-01-29 05:37:48
-  - the 'a' character when it's DATE type. Date handles up to day as precision. E.g. <code>lastUpdate:1306281600000a</code> is read as 2011-05-25 00:00:00 (Available since 1.0rc2)
+- the 't' character when it's DATETIME type (default in schema-less mode when a Date object is used). Datetime handles the maximum precision up to milliseconds. E.g. <code>lastUpdate:1296279468000t</code> is read as 2011-01-29 05:37:48
+- the 'a' character when it's DATE type. Date handles up to day as precision. E.g. <code>lastUpdate:1306281600000a</code> is read as 2011-05-25 00:00:00 (Available since 1.0rc2)
 - **[[RecordID|Concepts#wiki-RecordID]]** (link) must be prefixed by <code>#</code>. A Record Id always has the format <code>&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>. E.g. <code>location:#3:2</code>
 - **Embedded** documents are enclosed by parenthesis <code>(</code> and <code>)</code> characters. E.g. <code>(name:"rules")</code>. *Note: before SVN revision 2007 (0.9.24-snapshot) only <code>*</code> characters were used to begin and end the embedded document.*
 - **Lists** (array and list) must be enclosed by `[` and `]` characters. E.g. `[1,2,3]`, `[#10:3,#10:4]` and `[(name:"Luca")]`. Before rel.15 SET type was stored as a list, but now it uses own format (see below)
 - **Sets** (collections without duplicates) must be enclosed by `<` and `>` characters. E.g. `<1,2,3>`, `<#10:3,#10:4>` and `<(name:"Luca")>`. There is a special case when use LINKSET type reported in detail in [Special use of LINKSET types](#Special_use_of_LINKSET_types) section. Before rel.15 SET type was stored as a list (see upon).
 - **Maps** (as a collection of entries with key/value) must be enclosed in `{` and `}` characters. E.g. `rules:{"database":2,"database.cluster.internal":2</code>}` (NB. to set a value part of a key/value pair, set it to the text "null", without quotation marks. Eg. `rules:{"database_name":"fred","database_alias":null}`)
+- **RidBags** a special collection for link management. Represented as `%(content:binary);` where the content is binary data encoded in base64. Take a look at [the main page](RidBag) for more details.
 - **Null** fields have an empty value part of the field. E.g. `salary_cloned:,salary:`
 
 ```
@@ -230,54 +232,54 @@ Each request has own format depending of the operation requested. The operation 
 ## <a name="wiki-Operation_types">Operation types</a>
 
 <table>
-  <tr><th>Command</th><th>Value as byte</th><td>**Require authentication?**</td><th>Description</th><td>Can asynchronous? (no response)</td><td>Since</td></tr>
-  <tr><td>REQUEST_SHUTDOWN</td><td>1</td><td>Server (CONNECT operation)</td><td>Shut down the server</td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_CONNECT</td><td>2</td><td></td><td>First operation to access to server commands</td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DB_OPEN</td><td>3</td><td></td><td>First operation to access to the database</td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DB_CREATE</td><td>4</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DB_CLOSE</td><td>5</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DB_EXIST</td><td>6</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DB_DROP</td><td>7</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DB_SIZE</td><td>8</td><td>Database (DB_OPEN operation)</td><td>Returns the database size in bytes</td><td>no</td><td>0.9.25</td></tr>
-  <tr><td>REQUEST_DB_COUNTRECORDS</td><td>9</td><td>Database (DB_OPEN operation)</td><td>Returns the total number of records in the database</td><td>no</td><td>0.9.25</td></tr>
-  <tr><td>REQUEST_DATACLUSTER_ADD</td><td>10</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DATACLUSTER_DROP<td>11</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DATACLUSTER_COUNT</td><td>12</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DATACLUSTER_DATARANGE</td><td>13</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DATACLUSTER_COPY</td><td>14</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DATACLUSTER_LH_CLUSTER_IS_USED</td><td>16</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.2.0</td></tr>
-  <tr><td>REQUEST_DATASEGMENT_ADD</td><td>20</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DATASEGMENT_DROP</td><td>21</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_RECORD_METADATA</td><td>29</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.4.0</td></tr>
-  <tr><td>REQUEST_RECORD_LOAD</td><td>30</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_RECORD_CREATE</td><td>31</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-  <tr><td>REQUEST_RECORD_UPDATE</td><td>32</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-  <tr><td>REQUEST_RECORD_DELETE</td><td>33</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-  <tr><td>REQUEST_RECORD_COPY</td><td>34</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-  <tr><td>REQUEST_POSITIONS_HIGHER</td><td>36</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-  <tr><td>REQUEST_POSITIONS_LOWER</td><td>37</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-  <tr><td>REQUEST_RECORD_CLEAN_OUT</td><td>38</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-  <tr><td>REQUEST_POSITIONS_FLOOR</td><td>39</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-  <tr><td>REQUEST_COUNT (DEPRECATED: USE REQUEST_DATACLUSTER_COUNT)</td><td>40</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_COMMAND</td><td>41</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_POSITIONS_CEILING</td><td>42</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.3.0</td></tr>
-  <tr><td>REQUEST_TX_COMMIT</td><td>60</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_CONFIG_GET</td><td>70</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_CONFIG_SET</td><td>71</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_CONFIG_LIST</td><td>72</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DB_RELOAD</td><td>73</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc4</td></tr>
-  <tr><td>REQUEST_DB_LIST<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+<tr><th>Command</th><th>Value as byte</th><td>**Require authentication?**</td><th>Description</th><td>Can asynchronous? (no response)</td><td>Since</td></tr>
+<tr><td>REQUEST_SHUTDOWN</td><td>1</td><td>Server (CONNECT operation)</td><td>Shut down the server</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CONNECT</td><td>2</td><td></td><td>First operation to access to server commands</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DB_OPEN</td><td>3</td><td></td><td>First operation to access to the database</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DB_CREATE</td><td>4</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DB_CLOSE</td><td>5</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DB_EXIST</td><td>6</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DB_DROP</td><td>7</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DB_SIZE</td><td>8</td><td>Database (DB_OPEN operation)</td><td>Returns the database size in bytes</td><td>no</td><td>0.9.25</td></tr>
+<tr><td>REQUEST_DB_COUNTRECORDS</td><td>9</td><td>Database (DB_OPEN operation)</td><td>Returns the total number of records in the database</td><td>no</td><td>0.9.25</td></tr>
+<tr><td>REQUEST_DATACLUSTER_ADD</td><td>10</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_DROP<td>11</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_COUNT</td><td>12</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_DATARANGE</td><td>13</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_COPY</td><td>14</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_LH_CLUSTER_IS_USED</td><td>16</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.2.0</td></tr>
+<tr><td>REQUEST_DATASEGMENT_ADD</td><td>20</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATASEGMENT_DROP</td><td>21</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_RECORD_METADATA</td><td>29</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.4.0</td></tr>
+<tr><td>REQUEST_RECORD_LOAD</td><td>30</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_RECORD_CREATE</td><td>31</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
+<tr><td>REQUEST_RECORD_UPDATE</td><td>32</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
+<tr><td>REQUEST_RECORD_DELETE</td><td>33</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
+<tr><td>REQUEST_RECORD_COPY</td><td>34</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
+<tr><td>REQUEST_POSITIONS_HIGHER</td><td>36</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_POSITIONS_LOWER</td><td>37</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_RECORD_CLEAN_OUT</td><td>38</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_POSITIONS_FLOOR</td><td>39</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_COUNT (DEPRECATED: USE REQUEST_DATACLUSTER_COUNT)</td><td>40</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_COMMAND</td><td>41</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_POSITIONS_CEILING</td><td>42</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_TX_COMMIT</td><td>60</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CONFIG_GET</td><td>70</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CONFIG_SET</td><td>71</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CONFIG_LIST</td><td>72</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DB_RELOAD</td><td>73</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc4</td></tr>
+<tr><td>REQUEST_DB_LIST<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
 
-  <tr><td>REQUEST_PUSH_RECORD<td>79</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
-  <tr><td>REQUEST_PUSH_DISTRIB_CONFIG<td>80</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
-  <tr><td>REQUEST_DB_COPY<td>90</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc8</td></tr>
-  <tr><td>REQUEST_REPLICATION<td>91</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
-  <tr><td>REQUEST_CLUSTER<td>92</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
-  <tr><td>REQUEST_DB_TRANSFER<td>93</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0.2</td></tr>
-  <tr><td>REQUEST_DB_FREEZE<td>94</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
-  <tr><td>REQUEST_DB_RELEASE<td>95</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
+<tr><td>REQUEST_PUSH_RECORD<td>79</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+<tr><td>REQUEST_PUSH_DISTRIB_CONFIG<td>80</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+<tr><td>REQUEST_DB_COPY<td>90</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc8</td></tr>
+<tr><td>REQUEST_REPLICATION<td>91</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
+<tr><td>REQUEST_CLUSTER<td>92</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
+<tr><td>REQUEST_DB_TRANSFER<td>93</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0.2</td></tr>
+<tr><td>REQUEST_DB_FREEZE<td>94</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
+<tr><td>REQUEST_DB_RELEASE<td>95</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
 <tr><td>REQUEST_DATACLUSTER_FREEZE<td>96</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-  <tr><td>REQUEST_DATACLUSTER_RELEASE<td>97</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_RELEASE<td>97</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
 </table>
 
 # <a name="wiki-Response">Response</a>
@@ -291,8 +293,8 @@ Every request has a response unless the command supports the asynchronous mode (
 
 Every time the client sends a request, and the command is not in asynchronous mode (look at the table above), client must read the one-byte response status that indicates OK or ERROR. The rest of response bytes depends on this first byte.
 ```
- * OK                     = 0;
- * ERROR                  = 1;
+* OK = 0;
+* ERROR = 1;
 ```
 
 
@@ -325,7 +327,7 @@ This section explains the *request* and *response* messages of all suported oper
 Shut down the server. Requires "shutdown" permission to be set in *orientdb-server-config.xml* file.
 
 ```
-Request:  (user-name:string)(user-password:string)
+Request: (user-name:string)(user-password:string)
 Response: empty
 ```
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases.
@@ -334,14 +336,14 @@ Typically the credentials are those of the OrientDB server administrator. This i
 This is the first operation requested by the client when it needs to work with the server instance. It returns the session id of the client.
 
 ```
-Request:  (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(user-name:string)(user-password:string)
+Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(user-name:string)(user-password:string)
 Response: (session-id:int)
 ```
 Where:
 - client's *driver-name* as string. Example: "OrientDB Java client"
 - client's *driver-version* as string. Example: "1.0rc8-SNAPSHOT"
 - client's *protocol-version* as short. Example: 7
-- client's *client-id* as string. Can be null for clients. In clustered  configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
+- client's *client-id* as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
 - *user-name* as string. Example: "root"
 - *user-password* as string. Example: "kdsjkkasjad"
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
@@ -351,14 +353,14 @@ Typically the credentials are those of the OrientDB server administrator. This i
 This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [[clusters|Concepts#wiki-Cluster]].
 
 ```
-Request:  (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
+Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
 Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)](cluster-config:bytes)(orientdb-release:string)
 ```
 Where:
 - client's **driver-name** as string. Example: "OrientDB Java client"
 - client's **driver-version** as string. Example: "1.0rc8-SNAPSHOT"
 - client's **protocol-version** as short. Example: 7
-- client's **client-id** as string. Can be null for clients. In clustered  configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
+- client's **client-id** as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
 - **database-name** as string. Example: "demo"
 - **database-type** as string, can be 'document' or 'graph' (since version 8). Example: "document"
 - **user-name** as string. Example: "admin"
@@ -371,25 +373,25 @@ Where:
 Creates a database in the remote OrientDB server instance
 
 ```
-Request:  (database-name:string)(database-type:string)(storage-type:string)
+Request: (database-name:string)(database-type:string)(storage-type:string)
 Response: empty
 ```
 Where:
 - **database-name** as string. Example: "demo"
 - **database-type** as string, can be 'document' or 'graph' (since version 8). Example: "document"
 - **storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
-  - local, as a persistent database
-  - memory, as a volatile database
-  
-  NB. It doesn't make sense to use "remote" in this context
+- local, as a persistent database
+- memory, as a volatile database
+
+NB. It doesn't make sense to use "remote" in this context
 
 ## <a name="wiki-DB_CLOSE">DB_CLOSE</a>
 
 Closes the database and the network connection to the OrientDB Server instance. No return is expected. The socket is also closed.
 
 ```
-    Request:  empty
-    Response: no response, the socket is just closed at server side
+Request: empty
+Response: no response, the socket is just closed at server side
 ```
 
 ## <a name="wiki-DB_EXIST">DB_EXIST</a>
@@ -397,14 +399,14 @@ Closes the database and the network connection to the OrientDB Server instance. 
 Asks if a database exists in the OrientDB Server instance. It returns true (non-zero) or false (zero).
 
 ```xml
-    Request:  (database-name:string) <-- before 1.0rc1 this was empty (server-storage-type:string - since 1.5-snapshot)
-    Response: (result:byte)
+Request: (database-name:string) <-- before 1.0rc1 this was empty (server-storage-type:string - since 1.5-snapshot)
+Response: (result:byte)
 ```
 
 Where:
 - **server-storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
-  - local or plocal as a persistent database
-  - memory, as a volatile database
+- local or plocal as a persistent database
+- memory, as a volatile database
 
 
 ## <a name="wiki-DB_RELOAD">DB_RELOAD</a>
@@ -412,7 +414,7 @@ Where:
 Reloads database information. Available since 1.0rc4.
 
 ```
-Request:  empty
+Request: empty
 Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)]
 ```
 
@@ -421,21 +423,21 @@ Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster
 Removes a database from the OrientDB Server instance. It returns nothing if the database has been deleted or throws a OStorageException if the database doesn't exists.
 
 ```
-Request:  (database-name:string)(server-storage-type:string - since 1.5-snapshot)
+Request: (database-name:string)(server-storage-type:string - since 1.5-snapshot)
 Response: empty
 ```
 
 Where:
 - **server-storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
-  - local or plocal as a persistent database
-  - memory, as a volatile database
+- local or plocal as a persistent database
+- memory, as a volatile database
 
 ## <a name="wiki-DB_SIZE">DB_SIZE</a>
 
 Asks for the size of a database in the OrientDB Server instance.
 
 ```
-Request:  empty
+Request: empty
 Response: (size:long)
 ```
 
@@ -444,7 +446,7 @@ Response: (size:long)
 Asks for the number of records in a database in the OrientDB Server instance.
 
 ```
-Request:  empty
+Request: empty
 Response: (count:long)
 ```
 
@@ -452,7 +454,7 @@ Response: (count:long)
 
 Add a new data cluster.
 ```
-Request:  (type:string)(name:string)(location:string)(datasegment-name:string)(cluster-id:short - since 1.6 snapshot)
+Request: (type:string)(name:string)(location:string)(datasegment-name:string)(cluster-id:short - since 1.6 snapshot)
 Response: (new-cluster:short)
 ```
 Where: type is one of "PHYSICAL" or "MEMORY".
@@ -462,7 +464,7 @@ If cluster-id is -1 (recommended value) new cluster id will be generated.
 
 Remove a cluster.
 ```
-Request:  (cluster-number:short)
+Request: (cluster-number:short)
 Response: (delete-on-clientside:byte)
 ```
 
@@ -473,7 +475,7 @@ Where:
 
 Returns the number of records in one or more clusters.
 ```
-Request:  (cluster-count:short)(cluster-number:short)*(count-tombstones:byte)
+Request: (cluster-count:short)(cluster-number:short)*(count-tombstones:byte)
 Response: (records-in-clusters:long)
 ```
 Where:
@@ -486,7 +488,7 @@ Where:
 
 Request the record count for clusters 5, 6 and 7. Note the "03" at the beginning to tell you're passing 3 cluster ids (as short each). 1,000 as long (8 bytes) is the answer.
 ```
-Request:  03050607
+Request: 03050607
 Response: 00001000
 ```
 
@@ -494,14 +496,14 @@ Response: 00001000
 
 Returns the range of record ids for a cluster.
 ```
-Request:  (cluster-number:short)
+Request: (cluster-number:short)
 Response: (begin:long)(end:long)
 ```
 ### <a name="wiki-DATACLUSTER_DATARANGE-Example">Example</a>
 
 Request the range for cluster 7. The range 0-1,000 is returned in the response as 2 longs (8 bytes each).
 ```
-Request:  07
+Request: 07
 Response: 0000000000001000
 ```
 
@@ -509,7 +511,7 @@ Response: 0000000000001000
 
 Add a new data segment.
 ```
-Request:  (name:string)(location:string)
+Request: (name:string)(location:string)
 Response: (new-datasegment-id:int)
 ```
 
@@ -517,7 +519,7 @@ Response: (new-datasegment-id:int)
 
 Drop a data segment.
 ```
-Request:  (name:string)
+Request: (name:string)
 Response: (succeeded:boolean)
 ```
 Where:
@@ -528,7 +530,7 @@ Where:
 Load a record by [[RecordID|Concepts#RecordID]], according to a [[fetch plan|Fetching-Strategies]]
 
 ```
-Request:  (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)(load-tombstones:byte)
+Request: (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)(load-tombstones:byte)
 Response: [(payload-status:byte)[(record-content:bytes)(record-version:int)(record-type:byte)]*]+
 ```
 Where:
@@ -536,28 +538,28 @@ Where:
 - **ignore-cache**, tells if the cache must be ignored: 1 = ignore the cache, 0 = not ignore. since protocol v.9 (introduced in release 1.0rc9)
 - **load-tombstones**, the flag which indicates whether information about deleted record should be loaded. The flag is applied only to autosharded storage and ignored otherwise.
 - **payload-status** can be:
- - 0: no records remain to be fetched
- - 1: a record is returned as resultset
- - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access. This value is not currently used.
+- 0: no records remain to be fetched
+- 1: a record is returned as resultset
+- 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access. This value is not currently used.
 - **record-type** is
- - 'b': raw bytes
- - 'f': flat data
- - 'd': document
+- 'b': raw bytes
+- 'f': flat data
+- 'd': document
 
 ## <a name="wiki-RECORD_CREATE">RECORD_CREATE</a>
 
 Create a new record. Returns the position in the cluster of the new record. New records can have version > 0 (since v1.0) in case the RID has been recycled.
 
 ```
-Request:  (datasegment-id:int)(cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
+Request: (datasegment-id:int)(cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
 Response: (cluster-position:long)(record-version:int)
 ```
 Where:
 - **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one.
 - **record-type** is:
- - 'b': raw bytes
- - 'f': flat data
- - 'd': document
+- 'b': raw bytes
+- 'f': flat data
+- 'd': document
 
 and **mode** is:
 - 0 = synchronous (default mode waits for the answer)
@@ -567,7 +569,7 @@ and **mode** is:
 
 Update a record. Returns the new record's version.
 ```
-Request:  (cluster-id:short)(cluster-position:long)(record-content:bytes)(record-version:int)(record-type:byte)(mode:byte)
+Request: (cluster-id:short)(cluster-position:long)(record-content:bytes)(record-version:int)(record-type:byte)(mode:byte)
 Response: (record-version:int)
 ```
 Where **record-type** is:
@@ -590,20 +592,20 @@ and **mode** is:
 Delete a record by its [[RecordID|Concepts#RecordID]]. During the optimistic transaction the record will be deleted only if the versions match. Returns true if has been deleted otherwise false.
 
 ```
-Request:  (cluster-id:short)(cluster-position:long)(record-version:int)(mode:byte)
+Request: (cluster-id:short)(cluster-position:long)(record-version:int)(mode:byte)
 Response: (payload-status:byte)
 ```
 
 Where:
 - **mode** is:
-  - 0 = synchronous (default mode waits for the answer)
-  - 1 = asynchronous (don't need an answer)
+- 0 = synchronous (default mode waits for the answer)
+- 1 = asynchronous (don't need an answer)
 - **payload-status** returns 1 if the record has been deleted, otherwise 0. If the record didn't exist 0 is returned.
 
 ## <a name="wiki-COUNT">COUNT</a>
 
 ```
-Request:  (cluster-name:string)
+Request: (cluster-name:string)
 Response: (record-count:long)
 ```
 
@@ -612,7 +614,7 @@ Response: (record-count:long)
 Executes remote commands:
 
 ```
-Request:  (mode:byte)(class-name:string)(command-payload-length:int)(command-payload)
+Request: (mode:byte)(class-name:string)(command-payload-length:int)(command-payload)
 Response:
 - synchronous commands: [(synch-result-type:byte)[(synch-result-content:?)]]+
 - asynchronous commands: [(asynch-result-type:byte)[(asynch-result-content:?)]*](pre-fetched-record-size)[(pre-fetched-record)]*+
@@ -621,29 +623,30 @@ Response:
 Where the request:
 - **mode** can be 'a' for asynchronous mode and 's' for synchronous mode
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
- - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
- - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
- - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
- - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
+- **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
+- **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
+- **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
+- **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
 - **command-payload** is the command's serialized payload (see below [SQL command payload](#SQL_command_payload))
 
 Response is different for synchronous and asynchronous request:
 - **synchronous**:
-  - **synch-result-type** can be:
-    - 'n', means null result
-    - 'r', means single record returned
-    - 'l', collection of records. The format is:
-      -  an integer to indicate the collection size
-      -  all the records one by one
-    - 'a', serialized result, a byte[] is sent
-    - 2, means a prefetched record, that is not directly part of the result set but is referenced by a record which is.
-  - **synch-result-content**, can only be a record
+- **synch-result-type** can be:
+- 'n', means null result
+- 'r', means single record returned
+- 'l', collection of records. The format is:
+- an integer to indicate the collection size
+- all the records one by one
+- 'a', serialized result, a byte[] is sent
+- **synch-result-content**, can only be a record
+- **pre-fetched-record-size**, as the number of pre-fetched records not directly part of the result set but joined to it by fetching
+- **pre-fetched-record** as the pre-fetched record content
 - **asynchronous**:
-  - **asynch-result-type** can be:
-    - 0: no records remain to be fetched
-    - 1: a record is returned as a resultset
-    - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
-  - **asynch-result-content**, can only be a record
+- **asynch-result-type** can be:
+- 0: no records remain to be fetched
+- 1: a record is returned as a resultset
+- 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
+- **asynch-result-content**, can only be a record
 
 ### <a name="wiki-SQL_command_payload">SQL command payload</a>
 
@@ -674,7 +677,7 @@ Payload is:
 
 Commits a transaction. This operation flushes all the pending changes to the server side.
 ```
-Request:  (tx-id:int)(using-tx-log:byte)[(operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)<record-content>]*(0-byte indicating end-of-records)
+Request: (tx-id:int)(using-tx-log:byte)[(operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)<record-content>]*(0-byte indicating end-of-records)
 Response: (created-record-count:int)[(client-specified-cluster-id:short)(client-specified-cluster-position:long)(created-cluster-id:short)(created-cluster-position:long)]*(updated-record-count:int)[(updated-cluster-id:short)(updated-cluster-position:long)(new-record-version:int)]*
 ```
 
@@ -682,15 +685,15 @@ Where:
 - **tx-id** is the Transaction's Id
 - **use-tx-log** tells if the server must use the Transaction Log to recover the transaction. 1 = true, 0 = false
 - **operation-type** can be:
-  - 1, for **UPDATES**
-  - 2, for **DELETES**
-  - 3, for **CREATIONS**
+- 1, for **UPDATES**
+- 2, for **DELETES**
+- 3, for **CREATIONS**
 - **record-content** depends on the operation type:
-  - For **UPDATED** (1): <code>(original-record-version:int)(record-content:bytes)</code>
-  - For **DELETED** (2): <code>(original-record-version:int)</code>
-  - For **CREATED** (3): <code>(record-content:bytes)</code>
+- For **UPDATED** (1): <code>(original-record-version:int)(record-content:bytes)</code>
+- For **DELETED** (2): <code>(original-record-version:int)</code>
+- For **CREATED** (3): <code>(record-content:bytes)</code>
 
-This response contains two parts: a map of 'temporary' client-generated record ids to 'real' server-provided record ids for each CREATED record, and a  map of UPDATED record ids to update record-versions.
+This response contains two parts: a map of 'temporary' client-generated record ids to 'real' server-provided record ids for each CREATED record, and a map of UPDATED record ids to update record-versions.
 
 Look at [[Optimistic Transaction|Transactions#wiki-Optimistic_Transaction]] to know how temporary [[RecordID|Concepts#RecordID]]s are managed.
 
@@ -709,7 +712,7 @@ For more information look at the announcement of this new feature: https://group
 
 In practice to optimize cases with many relationships/edges the collection is transformed in a mvrb-tree. This is because the embedded object. In that case the important thing is the link to the root node of the balanced tree.
 
-You can disable this behaviour by setting 
+You can disable this behaviour by setting
 
 *mvrbtree.ridBinaryThreshold* = -1
 
@@ -739,11 +742,15 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # <a name="wiki-History">History</a>
+## <a name="wiki-Version_20">Version 20</a>
++ Rid bag commands were introduced.
++ Save/commit was adapted to support client notifications about changes of collection pointers
+
 ## <a name="wiki-Version_19">Version 19</a>
 Serialized version of server exception is sent to the client.
 
 ## <a name="wiki-Version_18">Version 18</a>
-Ability to set cluster id during cluster creation was added. 
+Ability to set cluster id during cluster creation was added.
 
 ## <a name="wiki-Version_17">Version 17</a>
 Synchronous commands can send fetched records like asynchronous one.
@@ -753,11 +760,11 @@ Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, REQUEST_DB_D
 This is required to support both local and plocal storages.
 ## <a name="wiki-Version_15">Version 15</a>
 
- 1. SET types are stored in different way then LIST. Before rel. 15 both were stored between squared braces [] while now SET are stored between <>
+1. SET types are stored in different way then LIST. Before rel. 15 both were stored between squared braces [] while now SET are stored between <>
 
 ## <a name="wiki-Version_14">Version 14</a>
 
- 1. DB_OPEN returns information about version of OrientDB deployed on server.
+1. DB_OPEN returns information about version of OrientDB deployed on server.
 
 ## <a name="wiki-Version_13">Version 13</a>
 
@@ -777,8 +784,9 @@ To support upcoming auto-sharding support feature following changes were done
 # <a name="wiki-Compatibility">Compatibility</a>
 
 Current release of OrientDB server supports older client versions.
-- version 19: 100% compatible  1.6.1-SNAPSHOT
-- version 18: 100% compatible  1.6-SNAPSHOT
+- version 20: 100% compatible 1.7rc1-SNAPSHOT
+- version 19: 100% compatible 1.6.1-SNAPSHOT
+- version 18: 100% compatible 1.6-SNAPSHOT
 - version 17: 100% compatible. 1.5
 - version 16: 100% compatible. 1.5-SNAPSHOT
 - version 15: 100% compatible. 1.4-SNAPSHOT
