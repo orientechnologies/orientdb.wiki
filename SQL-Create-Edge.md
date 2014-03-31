@@ -3,12 +3,17 @@ This command creates a new Edge into the database. Edges, together with Vertices
 ## Syntax
 
 ```sql
-CREATE EDGE <class> [CLUSTER <cluster>] FROM <rid>|(<query>)|[<rid>]* TO <rid>|(<query>)|[<rid>]* [SET <field> = <expression>[,]*]
+CREATE EDGE <class> [CLUSTER <cluster>] FROM <rid>|(<query>)|[<rid>]* TO <rid>|(<query>)|[<rid>]*
+                    [SET <field> = <expression>[,]*]|CONTENT {<JSON>}
+                    [RETRY <retry> [WAIT <pauseBetweenRetriesInMs]] 
 ```
 
 Where:
 - *class*, is the Edge's class name, or "E" if you don't use sub-types
 - *cluster*, is the cluster name where to physically store the edge
+- *JSON*, is the JSON content to set as record content, instead of field by field
+- *retry*, is the number of retries in case of conflict (optimistic approach)
+- *pauseBetweenRetriesInMs*, are the milliseconds of delay between retries
 
 ## History and compatibility
 
