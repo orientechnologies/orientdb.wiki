@@ -232,59 +232,63 @@ Each request has own format depending of the operation requested. The operation 
 ## <a name="wiki-Operation_types">Operation types</a>
 
 <table>
-<tr><th>Command</th><th>Value as byte</th><td>**Require authentication?**</td><th>Description</th><td>Can asynchronous? (no response)</td><td>Since</td></tr>
-<tr><td>REQUEST_SHUTDOWN</td><td>1</td><td>Server (CONNECT operation)</td><td>Shut down the server</td><td>no</td><td></td></tr>
-<tr><td>REQUEST_CONNECT</td><td>2</td><td></td><td>First operation to access to server commands</td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DB_OPEN</td><td>3</td><td></td><td>First operation to access to the database</td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DB_CREATE</td><td>4</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DB_CLOSE</td><td>5</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DB_EXIST</td><td>6</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DB_DROP</td><td>7</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DB_SIZE</td><td>8</td><td>Database (DB_OPEN operation)</td><td>Returns the database size in bytes</td><td>no</td><td>0.9.25</td></tr>
-<tr><td>REQUEST_DB_COUNTRECORDS</td><td>9</td><td>Database (DB_OPEN operation)</td><td>Returns the total number of records in the database</td><td>no</td><td>0.9.25</td></tr>
-<tr><td>REQUEST_DATACLUSTER_ADD</td><td>10</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DATACLUSTER_DROP<td>11</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DATACLUSTER_COUNT</td><td>12</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DATACLUSTER_DATARANGE</td><td>13</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DATACLUSTER_COPY</td><td>14</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DATACLUSTER_LH_CLUSTER_IS_USED</td><td>16</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.2.0</td></tr>
-<tr><td>REQUEST_DATASEGMENT_ADD</td><td>20</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DATASEGMENT_DROP</td><td>21</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_RECORD_METADATA</td><td>29</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.4.0</td></tr>
-<tr><td>REQUEST_RECORD_LOAD</td><td>30</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_RECORD_CREATE</td><td>31</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-<tr><td>REQUEST_RECORD_UPDATE</td><td>32</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-<tr><td>REQUEST_RECORD_DELETE</td><td>33</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-<tr><td>REQUEST_RECORD_COPY</td><td>34</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td></td></tr>
-<tr><td>REQUEST_POSITIONS_HIGHER</td><td>36</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-<tr><td>REQUEST_POSITIONS_LOWER</td><td>37</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-<tr><td>REQUEST_RECORD_CLEAN_OUT</td><td>38</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-<tr><td>REQUEST_POSITIONS_FLOOR</td><td>39</td><td>Database (DB_OPEN operation)</td><td></td><td>yes</td><td>1.3.0</td></tr>
-<tr><td>REQUEST_COUNT (DEPRECATED: USE REQUEST_DATACLUSTER_COUNT)</td><td>40</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_COMMAND</td><td>41</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_POSITIONS_CEILING</td><td>42</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.3.0</td></tr>
-<tr><td>REQUEST_TX_COMMIT</td><td>60</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_CONFIG_GET</td><td>70</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_CONFIG_SET</td><td>71</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_CONFIG_LIST</td><td>72</td><td>Server (CONNECT operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DB_RELOAD</td><td>73</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc4</td></tr>
-<tr><td>REQUEST_DB_LIST<td>74</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
+<tr><th>Command</th><th>Value as byte</th><th>Description</th><th>Async</th><th>Since</th></tr>
 
-<tr><td>REQUEST_PUSH_RECORD<td>79</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
-<tr><td>REQUEST_PUSH_DISTRIB_CONFIG<td>80</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc6</td></tr>
-<tr><td>REQUEST_DB_COPY<td>90</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0rc8</td></tr>
-<tr><td>REQUEST_REPLICATION<td>91</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
-<tr><td>REQUEST_CLUSTER<td>92</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0</td></tr>
-<tr><td>REQUEST_DB_TRANSFER<td>93</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.0.2</td></tr>
-<tr><td>REQUEST_DB_FREEZE<td>94</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
-<tr><td>REQUEST_DB_RELEASE<td>95</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td>1.1.0</td></tr>
-<tr><td>REQUEST_DATACLUSTER_FREEZE<td>96</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_DATACLUSTER_RELEASE<td>97</td><td>Database (DB_OPEN operation)</td><td></td><td>no</td><td></td></tr>
-<tr><td>REQUEST_CREATE_SBTREE_BONSAI<td>110</td><td>Database (DB_OPEN operation)</td><td>Creates an sb-tree bonsai on the remote server</td><td>no</td><td>1.7rc1</td></tr>
-<tr><td>REQUEST_SBTREE_BONSAI_GET<td>111</td><td>Database (DB_OPEN operation)</td><td>Get value by key from sb-tree bonsai</td><td>no</td><td>1.7rc1</td></tr>
-<tr><td>REQUEST_SBTREE_BONSAI_FIRST_KEY<td>112</td><td>Database (DB_OPEN operation)</td><td>Get first key from sb-tree bonsai</td><td>no</td><td>1.7rc1</td></tr>
-<tr><td>REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR<td>113</td><td>Database (DB_OPEN operation)</td><td>Gets the portion of entries major than specified one. If returns 0 entries than the specified entrie is the largest</td><td>no</td><td>1.7rc1</td></tr>
-<tr><td>REQUEST_RIDBAG_GET_SIZE<td>114</td><td>Database (DB_OPEN operation)</td><td>Rid-bag specific operation. Send but does not save changes of rid bag. Retrieves computed size of rid bag.</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td colspan="5"><h3>Server <i>(CONNECT Operations)</i></h3></td></tr>
+<tr><td><a href="#shutdown">REQUEST_SHUTDOWN</a></td><td>1</td><td>Shut down server.</td><td>no</td><td></td></tr>
+<tr><td><a href="#connect">REQUEST_CONNECT</a></td><td>2</td><td>Required initial operation</b> to access to server commands.</td><td>no</td><td></td></tr>
+<tr><td><a href="#db_open">REQUEST_DB_OPEN</a></td><td>3</td><td><b>Required initial operation</b> to access to the database.</td><td>no</td><td></td></tr>
+<tr><td><a href="#db_create">REQUEST_DB_CREATE</a></td><td>4</td><td>Add a new database.</td><td>no</td><td></td></tr>
+<tr><td><a href="#db_exist">REQUEST_DB_EXIST</a></td><td>6</td><td>Check if database exists.</td><td>no</td><td></td></tr>
+<tr><td><a href="#db_drop">REQUEST_DB_DROP</a></td><td>7</td><td>Delete database.</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CONFIG_GET</td><td>70</td><td>Get a configuration property.</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CONFIG_SET</td><td>71</td><td>Set a configuration property.</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CONFIG_LIST</td><td>72</td><td>Get a list of configuration properties.</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DB_LIST<td>74</td><td>Get a list of databases.</td><td>no</td><td>1.0rc6</td></tr>
+
+<tr><td colspan="5"><h3>Database <i>(DB_OPEN Operations)</i></h3></td></tr>
+<tr><td><a href="#db_close">REQUEST_DB_CLOSE</a></td><td>5</td><td>Close a database.</td><td>no</td><td></td></tr>
+
+<tr><td><a href="#db_size">REQUEST_DB_SIZE</a></td><td>8</td><td>Get the size of a database (in bytes).</td><td>no</td><td>0.9.25</td></tr>
+<tr><td><a href="#db_countrecords">REQUEST_DB_COUNTRECORDS</a></td><td>9</td><td>Get total number of records in a database.</td><td>no</td><td>0.9.25</td></tr>
+<tr><td><a href="#datacluster_add">REQUEST_DATACLUSTER_ADD</a></td><td>10</td><td>Add a data cluster.</td><td>no</td><td></td></tr>
+<tr><td><a href="#datacluster_drop">REQUEST_DATACLUSTER_DROP</a><td>11</td><td>Delete a data cluster.</td><td>no</td><td></td></tr>
+<tr><td><a href="#datacluster_count">REQUEST_DATACLUSTER_COUNT</a></td><td>12</td><td>Get the total number of data clusters.</td><td>no</td><td></td></tr>
+<tr><td><a href="#datacluster_datarange">REQUEST_DATACLUSTER_DATARANGE</a></td><td>13</td><td>Get the data range of data clusters.</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_COPY</td><td>14</td><td>Copy a data cluster.</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_LH_CLUSTER_IS_USED</td><td>16</td><td></td><td>no</td><td>1.2.0</td></tr>
+<tr><td><a href="#datasegment_add">REQUEST_DATASEGMENT_ADD</a></td><td>20</td><td>Add a data segment.</td><td>no</td><td></td></tr>
+<tr><td><a href="#datasegment_drop">REQUEST_DATASEGMENT_DROP</a></td><td>21</td><td>Delete a data segment.</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_RECORD_METADATA</td><td>29</td><td>Get metadata from a record.</td><td>no</td><td>1.4.0</td></tr>
+<tr><td><a href="#record_load">REQUEST_RECORD_LOAD</a></td><td>30</td><td>Load a record.</td><td>no</td><td></td></tr>
+<tr><td><a href="#record_create">REQUEST_RECORD_CREATE</a></td><td>31</td><td>Add a record.</td><td>yes</td><td></td></tr>
+<tr><td><a href="#record_update">REQUEST_RECORD_UPDATE</a></td><td>32</td><td><Update a record./td><td>yes</td><td></td></tr>
+<tr><td><a href="#record_delete">REQUEST_RECORD_DELETE</a></td><td>33</td><td>Delete a record.</td><td>yes</td><td></td></tr>
+<tr><td>REQUEST_RECORD_COPY</td><td>34</td><td>Copy a record.</td><td>yes</td><td></td></tr>
+<tr><td>REQUEST_POSITIONS_HIGHER</td><td>36</td><td>Get a record above the current record.</td><td>yes</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_POSITIONS_LOWER</td><td>37</td><td>Get the record below the current record.</td><td>yes</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_RECORD_CLEAN_OUT</td><td>38</td><td>Clean out record.</td><td>yes</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_POSITIONS_FLOOR</td><td>39</td><td>Get the last record.</td><td>yes</td><td>1.3.0</td></tr>
+<tr><td>REQUEST_COUNT <i>(DEPRECATED)</i></td><td>40</td><td>See REQUEST_DATACLUSTER_COUNT</td><td>no</td><td></td></tr>
+<tr><td><a href="#command">REQUEST_COMMAND</a></td><td>41</td><td>Execute a command.</td><td>no</td><td></td></tr>
+<tr><td>REQUEST_POSITIONS_CEILING</td><td>42</td><td>Get the first record.</td><td>no</td><td>1.3.0</td></tr>
+<tr><td><a href="#tx_commit">REQUEST_TX_COMMIT</a></td><td>60</td><td>Commit transaction.</td><td>no</td><td></td></tr>
+<tr><td><a href="#db_reload">REQUEST_DB_RELOAD</a></td><td>73</td><td>Reload database.</td><td>no</td><td>1.0rc4</td></tr>
+<tr><td>REQUEST_PUSH_RECORD<td>79</td><td></td><td>no</td><td>1.0rc6</td></tr>
+<tr><td>REQUEST_PUSH_DISTRIB_CONFIG<td>80</td><td></td><td>no</td><td>1.0rc6</td></tr>
+<tr><td>REQUEST_DB_COPY<td>90</td><td></td><td>no</td><td>1.0rc8</td></tr>
+<tr><td>REQUEST_REPLICATION<td>91</td><td></td><td>no</td><td>1.0</td></tr>
+<tr><td>REQUEST_CLUSTER<td>92</td><td></td><td>no</td><td>1.0</td></tr>
+<tr><td>REQUEST_DB_TRANSFER<td>93</td><td></td><td>no</td><td>1.0.2</td></tr>
+<tr><td>REQUEST_DB_FREEZE<td>94</td><td></td><td>no</td><td>1.1.0</td></tr>
+<tr><td>REQUEST_DB_RELEASE<td>95</td><td></td><td>no</td><td>1.1.0</td></tr>
+<tr><td>REQUEST_DATACLUSTER_FREEZE<td>96</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_DATACLUSTER_RELEASE<td>97</td><td></td><td>no</td><td></td></tr>
+<tr><td>REQUEST_CREATE_SBTREE_BONSAI<td>110</td><td>Creates an sb-tree bonsai on the remote server</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td>REQUEST_SBTREE_BONSAI_GET<td>111</td><td>Get value by key from sb-tree bonsai</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td>REQUEST_SBTREE_BONSAI_FIRST_KEY<td>112</td><td>Get first key from sb-tree bonsai</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td>REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR<td>113</td><td>Gets the portion of entries major than specified one. If returns 0 entries than the specified entrie is the largest</td><td>no</td><td>1.7rc1</td></tr>
+<tr><td>REQUEST_RIDBAG_GET_SIZE<td>114</td><td>Rid-bag specific operation. Send but does not save changes of rid bag. Retrieves computed size of rid bag.</td><td>no</td><td>1.7rc1</td></tr>
 </table>
 
 # <a name="wiki-Response">Response</a>
@@ -610,13 +614,6 @@ Where:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
 - **payload-status** returns 1 if the record has been deleted, otherwise 0. If the record didn't exist 0 is returned.
-
-## <a name="wiki-COUNT">COUNT</a>
-
-```
-Request: (cluster-name:string)
-Response: (record-count:long)
-```
 
 ## <a name="wiki-COMMAND">COMMAND</a>
 
