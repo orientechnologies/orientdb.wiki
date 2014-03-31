@@ -1,4 +1,4 @@
-Starting from release 0.9.20, OrientDB supports fetching strategies by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records.
+OrientDB supports fetching strategies by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records.
 
 Example:
 ```
@@ -20,6 +20,10 @@ Example:
 By default OrientDB loads all the linked records in lazy way. So in this example the linked "customer", "city" and "orders" fields are not loaded until are traversed. If you need the entire tree it could be slow the lazy loading of every single linked records. In this case it would need 7 different loads. If the database is open on a remote server they are 7 different network calls.
 
 This is the reason why OrientDB supports custom fetching strategies using the **Fetch Plans**.  The aim of fetch plans is to pre-load connected records in one shot.
+
+Where use fetch-plans?
+- On record loading through the remote connection
+- On JSON serializer to produce JSON with nested records
 
 ## Remote connection
 
@@ -76,26 +80,3 @@ OrientDB handles circular dependencies avoid any loop while fetches linked recor
 **Important:** fetching Object will mean their presence inside your domain entities. So if you load an object using fetchplan **:0 all LINK** type references won't be loaded.
 
 
-## Older versions
-
-### v1.0rc7-
-
-**Format**
-
-The syntax is:
-
-```
-<[<class>.]field>:<depth-level>*
-```
-
-Where:
-- **class**, optional, is the class that owns the <code>field</code>. If not specified, then all the fields called as <code>field</code> of any class traversed will be subject to the rule. **class** follows the object oriented inheritance, so if your class extends other classes (or implements interfaces) the rules are applyied recursively traversing the object inheritance
-- **field**, is the field name or the wildcard <code>*</code> for "any" field
-- **depth-level**, is the deep level requested. 0 = no load (therefore lazy-loading), 1-N = load only the first connected record. -1 = unlimited
-
-To express multiple rules separate them by spaces.
-
-Examples with the record tree above:
-- <code>"*:-1"</code>: fetches the entire tree recursively
-- <code>"*:-1 orders:0"</code>: fetches all the records but the "orders". Note that "orders" has no the prefix of the class, so any field named "orders" will be not loaded
-- <code>"*:-1 City.country:0"</code>: fetches all the records but the country field of City class
