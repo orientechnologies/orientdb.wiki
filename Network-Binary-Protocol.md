@@ -62,7 +62,7 @@ If you'd like to develop a new binding, please take a look to the available ones
 Also, check the available [[REST implementations|OrientDB-REST]].
 
 Before starting, please note that:
-- **[[Record|Concepts#wiki-Record]]** is an abstraction of **[[Document|Concepts#wiki-Document]]**. However, keep in mind that in OrientDB you can handle structures at a lower level than Documents. These include positional records, raw strings, raw bytes, etc. Look at [[Record|Concepts#wiki-Record_types]] for more information.
+- **[[Record|Concepts#wiki-record]]** is an abstraction of **[[Document|Concepts#wiki-document]]**. However, keep in mind that in OrientDB you can handle structures at a lower level than Documents. These include positional records, raw strings, raw bytes, etc.
 
 For more in-depth information please look at the Java classes:
 - Client side: [OStorageRemote.java](https://github.com/nuvolabase/orientdb/tree/master/client/src/main/java/com/orientechnologies/orient/client/remote/OStorageRemote.java)
@@ -75,13 +75,13 @@ For more in-depth information please look at the Java classes:
 
 ## <a name="wiki-Getting_started">Getting started</a>
 
-After the connection has been established, a client can [Connect](#CONNECT) to the server or request the opening of a database [Database Open](#DB_OPEN). Currently, only TCP/IP raw sockets are supported. For this operation use socket APIs appropriate to the language you're using. After the [Connect](#CONNECT) and [Database Open](#DB_OPEN) all the client's requests are sent to the server until the client closes the socket. When the socket is closed, OrientDB Server instance frees resources the used for the connection.
+After the connection has been established, a client can <b>Connect</b> to the server or request the opening of a database <b>Database Open</b>. Currently, only TCP/IP raw sockets are supported. For this operation use socket APIs appropriate to the language you're using. After the <b>Connect</b> and <b>Database Open</b> all the client's requests are sent to the server until the client closes the socket. When the socket is closed, OrientDB Server instance frees resources the used for the connection.
 
 The first operation following the socket-level connection must be one of:
-- [Connect to the server](#CONNECT) to work with the OrientDB Server instance
-- [Database Open](#DB_OPEN) to open an existing database
+- [Connect to the server](#connect) to work with the OrientDB Server instance
+- [Open a database](#db_open) to open an existing database
 
-In both cases a [Session-Id](#Session-Id) is sent back to the client. The server assigns a unique Session-Id to the client. This value must be used for all further operations against the server.
+In both cases a [Session-Id](#Session-Id) is sent back to the client. The server assigns a unique Session-Id to the client. This value must be used for all further operations against the server. You may open a database after connecting to the server, using the same Session-Id
 
 ## <a name="wiki-Session-Id">Session-Id</a>
 
@@ -321,7 +321,7 @@ stack trace of server exception on client side but this feature can be used by J
 
 This section explains the *request* and *response* messages of all suported operations.
 
-## <a name="wiki-SHUTDOWN">SHUTDOWN</a>
+## <a name="wiki-shutdown">REQUEST_SHUTDOWN</a>
 
 Shut down the server. Requires "shutdown" permission to be set in *orientdb-server-config.xml* file.
 
@@ -330,7 +330,7 @@ Request: (user-name:string)(user-password:string)
 Response: empty
 ```
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases.
-## <a name="wiki-CONNECT">CONNECT</a>
+## <a name="wiki-connect">REQUEST_CONNECT</a>
 
 This is the first operation requested by the client when it needs to work with the server instance. It returns the session id of the client.
 
@@ -347,7 +347,7 @@ Where:
 - *user-password* as string. Example: "kdsjkkasjad"
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
 
-## <a name="wiki-DB_OPEN">DB_OPEN</a>
+## <a name="wiki-db_open">REQUEST_DB_OPEN</a>
 
 This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [[clusters|Concepts#wiki-Cluster]].
 
@@ -367,7 +367,7 @@ Where:
 - **cluster-config** is always null unless you're running in a server clustered configuration.
 - **orientdb-release** as string. Contains version of OrientDB release deployed on server and optionally build number. Example: "1.4.0-SNAPSHOT (build 13)"
 
-## <a name="wiki-DB_CREATE">DB_CREATE</a>
+## <a name="wiki-DB_CREATE">REQUEST_DB_CREATE</a>
 
 Creates a database in the remote OrientDB server instance
 
@@ -384,7 +384,7 @@ Where:
 
 NB. It doesn't make sense to use "remote" in this context
 
-## <a name="wiki-DB_CLOSE">DB_CLOSE</a>
+## <a name="wiki-DB_CLOSE">REQUEST_DB_CLOSE</a>
 
 Closes the database and the network connection to the OrientDB Server instance. No return is expected. The socket is also closed.
 
@@ -393,7 +393,7 @@ Request: empty
 Response: no response, the socket is just closed at server side
 ```
 
-## <a name="wiki-DB_EXIST">DB_EXIST</a>
+## <a name="wiki-DB_EXIST">REQUEST_DB_EXIST</a>
 
 Asks if a database exists in the OrientDB Server instance. It returns true (non-zero) or false (zero).
 
@@ -408,7 +408,7 @@ Where:
 - memory, as a volatile database
 
 
-## <a name="wiki-DB_RELOAD">DB_RELOAD</a>
+## <a name="wiki-DB_RELOAD">REQUEST_DB_RELOAD</a>
 
 Reloads database information. Available since 1.0rc4.
 
@@ -417,7 +417,7 @@ Request: empty
 Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)]
 ```
 
-## <a name="wiki-DB_DROP">DB_DROP</a>
+## <a name="wiki-DB_DROP">REQUEST_DB_DROP</a>
 
 Removes a database from the OrientDB Server instance. It returns nothing if the database has been deleted or throws a OStorageException if the database doesn't exists.
 
@@ -431,7 +431,7 @@ Where:
 - local or plocal as a persistent database
 - memory, as a volatile database
 
-## <a name="wiki-DB_SIZE">DB_SIZE</a>
+## <a name="wiki-DB_SIZE">REQUEST_DB_SIZE</a>
 
 Asks for the size of a database in the OrientDB Server instance.
 
@@ -440,7 +440,7 @@ Request: empty
 Response: (size:long)
 ```
 
-## <a name="wiki-DB_COUNTRECORDS">DB_COUNTRECORDS</a>
+## <a name="wiki-DB_COUNTRECORDS">REQUEST_DB_COUNTRECORDS</a>
 
 Asks for the number of records in a database in the OrientDB Server instance.
 
@@ -449,7 +449,7 @@ Request: empty
 Response: (count:long)
 ```
 
-## <a name="wiki-DATACLUSTER_ADD">DATACLUSTER_ADD</a>
+## <a name="wiki-DATACLUSTER_ADD">REQUEST_DATACLUSTER_ADD</a>
 
 Add a new data cluster.
 ```
@@ -459,7 +459,7 @@ Response: (new-cluster:short)
 Where: type is one of "PHYSICAL" or "MEMORY".
 If cluster-id is -1 (recommended value) new cluster id will be generated.
 
-## <a name="wiki-DATACLUSTER_DROP">DATACLUSTER_DROP</a>
+## <a name="wiki-DATACLUSTER_DROP">REQUEST_DATACLUSTER_DROP</a>
 
 Remove a cluster.
 ```
@@ -470,7 +470,7 @@ Response: (delete-on-clientside:byte)
 Where:
 - **delete-on-clientside** can be 1 if the cluster has been successfully removed and the client has to remove too, otherwise 0
 
-## <a name="wiki-DATACLUSTER_COUNT">DATACLUSTER_COUNT</a>
+## <a name="wiki-DATACLUSTER_COUNT">REQUEST_DATACLUSTER_COUNT</a>
 
 Returns the number of records in one or more clusters.
 ```
@@ -491,7 +491,7 @@ Request: 03050607
 Response: 00001000
 ```
 
-## <a name="wiki-DATACLUSTER_DATARANGE">DATACLUSTER_DATARANGE</a>
+## <a name="wiki-DATACLUSTER_DATARANGE">REQUEST_DATACLUSTER_DATARANGE</a>
 
 Returns the range of record ids for a cluster.
 ```
@@ -506,7 +506,7 @@ Request: 07
 Response: 0000000000001000
 ```
 
-## <a name="wiki-DATASEGMENT_ADD">DATASEGMENT_ADD</a>
+## <a name="wiki-DATASEGMENT_ADD">REQUEST_DATASEGMENT_ADD</a>
 
 Add a new data segment.
 ```
@@ -514,7 +514,7 @@ Request: (name:string)(location:string)
 Response: (new-datasegment-id:int)
 ```
 
-## <a name="wiki-DATASEGMENT_DROP">DATASEGMENT_DROP</a>
+## <a name="wiki-DATASEGMENT_DROP">REQUEST_DATASEGMENT_DROP</a>
 
 Drop a data segment.
 ```
@@ -524,7 +524,7 @@ Response: (succeeded:boolean)
 Where:
 - **succeeded** is true if the data segment has been removed, otherwise false
 
-## <a name="wiki-RECORD_LOAD">RECORD_LOAD</a>
+## <a name="wiki-RECORD_LOAD">REQUEST_RECORD_LOAD</a>
 
 Load a record by [[RecordID|Concepts#RecordID]], according to a [[fetch plan|Fetching-Strategies]]
 
@@ -545,7 +545,7 @@ Where:
 - 'f': flat data
 - 'd': document
 
-## <a name="wiki-RECORD_CREATE">RECORD_CREATE</a>
+## <a name="wiki-RECORD_CREATE">REQUEST_RECORD_CREATE</a>
 
 Create a new record. Returns the position in the cluster of the new record. New records can have version > 0 (since v1.0) in case the RID has been recycled.
 
@@ -566,7 +566,7 @@ and **mode** is:
 
 The last part of response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
 
-## <a name="wiki-RECORD_UPDATE">RECORD_UPDATE</a>
+## <a name="wiki-RECORD_UPDATE">REQUEST_RECORD_UPDATE</a>
 
 Update a record. Returns the new record's version.
 ```
@@ -590,7 +590,7 @@ and **mode** is:
 
 The last part of response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
 
-## <a name="wiki-RECORD_DELETE">RECORD_DELETE</a>
+## <a name="wiki-RECORD_DELETE">REQUEST_RECORD_DELETE</a>
 
 Delete a record by its [[RecordID|Concepts#RecordID]]. During the optimistic transaction the record will be deleted only if the versions match. Returns true if has been deleted otherwise false.
 
@@ -605,7 +605,7 @@ Where:
 - 1 = asynchronous (don't need an answer)
 - **payload-status** returns 1 if the record has been deleted, otherwise 0. If the record didn't exist 0 is returned.
 
-## <a name="wiki-COMMAND">COMMAND</a>
+## <a name="wiki-COMMAND">REQUEST_COMMAND</a>
 
 Executes remote commands:
 
@@ -669,7 +669,7 @@ Payload is:
 - **fetchplan**: used only for select queries, otherwise empty
 - **serialized-params**: used to parametrise query. Send 0:int to disable
 
-## <a name="wiki-TX_COMMIT">TX_COMMIT</a>
+## <a name="wiki-TX_COMMIT">REQUEST_TX_COMMIT</a>
 
 Commits a transaction. This operation flushes all the pending changes to the server side.
 ```
