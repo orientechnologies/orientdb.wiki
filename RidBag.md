@@ -23,7 +23,7 @@ RidBag could be configured with OGlobalConfiguration.
 + `RID_BAG_SBTREEBONSAI_TO_EMBEDDED_THRESHOLD` (`ridBag.sbtreeBonsaiToEmbeddedToThreshold`) - The threshold of LINKBAG conversion to embedded implementation. _Disabled by default_.
 
 #Interaction with remote clients
-> NOTE: This topic is rather for contributors or driver developers. OrietnDB users don't have to care about bag internals.
+> NOTE: This topic is rather for contributors or driver developers. OrientDB users don't have to care about bag internals.
 
 As been said rid bag could be represented in two ways: _embedded_ and _tree-based_. The first implementation serializes its entries right into stream of its owner. The second one serializes only a special pointer to an external data structure.
 
