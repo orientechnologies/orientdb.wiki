@@ -205,6 +205,7 @@ Asynchronous queries are useful to manage big result sets because don't allocate
 ### Prepared query 
 
 Prepared query are quite similar to the Prepared Statement of JDBC. Prepared queries are pre-parsed so on multiple execution of the same query are faster than classic SQL queries. Furthermore the pre-parsing doesn't allow SQL Injection.
+Note: prepared queries (parameter substition) only works with select statements (but not select statements within other types of queries such as "create vertex").
 
 Prepared query uses two kinds of markers to substitute parameters on execution:
 ```java
