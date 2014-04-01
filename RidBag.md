@@ -57,7 +57,32 @@ The flow of save/commit commands:
 #Serialization.
 > NOTE: This topic is rather for contributors or driver developers. OrietnDB users don't have to care about bag serialization
 
+The bag is serialized in a binary format. If it is serialized into document by CSV serializer it's encoded with base64.
+
+The format is following:
 ```
 (config:byte)[(temp_id:uuid:optional)](content)
 ```
-The first byte is reserved for configuration
+The first byte is reserved for configuration. The bits of config byte define the further structure of binary stream:
+1. 1st: 1 if bag is embedded. 0 if tree-based.
+2. 2nd: 1 if uuid is assigned, 0 otherwise. Used to prevent storing of UUID to disk.
+
+If bag is embedded content has following 
+```
+(size:int32)(link:rid)*
+```
+
+If bag is tree based it doesn't serialize the content it serialize just a **collection pointer** that points where the tree structure is saved:
+```
+(fileId:long)(pageIndex:long)(pageOffset:int)(size:int)(changesSize:int)[(changes)]
+```
+The cached size value is also saved to stream. It don't have to be recalculated in most cases.
+
+The _changes_ part is used by client to send changes to server. In all other cases _changesSize_ is 0
+Changes structure is the following:
+```
+[(link:rid)(changeType:byte)(value:int)]*
+```
+changes could be 2 types:
+- **Diff** - value defines how the number of entries is changed for specific link.
+- **Absolute** - sets the number of entries of specified link. The number defined by value field. 
