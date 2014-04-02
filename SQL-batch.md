@@ -18,7 +18,7 @@ It's plain OrientDB SQL, but with few news:
 - *```rollback```* -> rollbacks an active transaction
 - *```commit [retry <times>]```* -> commits an active transaction
 - *```let <variable> = <command>```* -> executes a command and assign it in the context as . That variable can be used in further commands by prefixing it with $
-- *```return <variable>|<value>|null```* -> returns a value instead of last command result (default)
+- *```return <$variable>|<value>|null```* -> returns a value instead of last command result (default)
 
 Note also the usage of $account and $city in further SQL commands.
 
