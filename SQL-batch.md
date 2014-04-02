@@ -2,7 +2,9 @@ OrientDB allowed to execute arbitrary script written in Javascript or any script
 
 Batch of commands are very useful when you have to execute multiple things at the server side avoiding the network roundtrip for each command.
 
-Example to create a new vertex in a transaction and attach it to an existent vertex by creating a new edge between them:
+## Optimistic transaction
+
+Example to create a new vertex in a [[Transaction]] and attach it to an existent vertex by creating a new edge between them. If a concurrent modification occurs, repeat the transaction up to 100 times:
 
 ```sql
 begin
@@ -21,6 +23,8 @@ It's plain OrientDB SQL, but with few news:
 - *```return <$variable>|<value>|null```* -> returns a value instead of last command result (default)
 
 Note also the usage of $account and $city in further SQL commands.
+
+## Pessimistic transaction
 
 This was a script that used an Optimistic approach: in case of conflict it retries up top 100 times by re-executing the entire transaction (commit retry 100). To follow a Pessimistic approach by locking the records, try this:
 
