@@ -39,7 +39,7 @@ return $edge
 
 Note the "lock record" after the select. This means the returning records will be locked until commit (or rollback). In this way concurrent updates against London will wait for this [transaction](Transactions) to complete.
 
-_NOTE: locks inside transactions works ONLY against MEMORY storage, we're working to provide such feature also against plocal. Stay tuned (Issue #https://github.com/orientechnologies/orientdb/issues/1677)_
+_NOTE: locks inside transactions works ONLY against MEMORY storage, we're working to provide such feature also against plocal. Stay tuned (Issue https://github.com/orientechnologies/orientdb/issues/1677)_
 
 ## Java API
 
