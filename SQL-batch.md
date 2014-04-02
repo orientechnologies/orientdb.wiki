@@ -8,19 +8,32 @@ Example to create a new vertex in a transaction and attach it to an existent ver
 begin
 let account = create vertex Account set name = 'Luke'
 let city = select from City where name = 'London'
-let edge = create edge Lives from $account to $city retry 100
-commit
+let edge = create edge Lives from $account to $city
+commit retry 100
 return $edge
 ```
 
 It's plain OrientDB SQL, but with few news:
 - *```begin```* -> begins a transaction
 - *```rollback```* -> rollbacks an active transaction
-- *```commit```* -> commits an active transaction
+- *```commit [retry <times>]```* -> commits an active transaction
 - *```let <variable> = <command>```* -> executes a command and assign it in the context as . That variable can be used in further commands by prefixing it with $
 - *```return <variable>|<value>|null```* -> returns a value instead of last command result (default)
 
 Note also the usage of $account and $city in further SQL commands.
+
+This was a script that used an Optimistic approach: in case of conflict it retries up top 100 times by re-executing the entire transaction (commit retry 100). To follow a Pessimistic approach by locking the records, try this:
+
+```sql
+begin
+let account = create vertex Account set name = 'Luke'
+let city = select from City where name = 'London' lock record
+let edge = create edge Lives from $account to $city
+commit
+return $edge
+```
+
+Note the "lock record" after the select. This means the returning records will be locked until commit (or rollback). In this way concurrent updates against London will wait for this transaction to complete.
 
 ## Java API
 
@@ -31,28 +44,30 @@ database.open("admin", "admin");
 String cmd = "begin\n";
 cmd += "let a = create vertex set script = true\n";
 cmd += "let b = select from v limit 1\n";
-cmd += "let e = create edge from $a to $b retry 100\n";
-cmd += "commit\n";
+cmd += "let e = create edge from $a to $b\n";
+cmd += "commit retry 100\n";
 cmd += "return $e";
 
 OIdentifiable edge = database.command(new OCommandScript("sql", cmd)).execute();
 ```
 
-Remember to put one command per line (postfix it with \n).
+Remember to put one command per line (postfix it with \n) or use the semicolon (;) as separator.
 
 ## HTTP REST API
 
 And via HTTP REST interface (https://github.com/orientechnologies/orientdb/issues/2056). Execute a POST against /batch URL by sending this payload:
 
 ```json
-{ "transaction" : true, 
+{ "transaction" : false, 
   "operations" : [ 
     {
       "type" : "script",
       "language" : "sql",
-      "script" : [ "let account = create vertex Account set name = 'Luke'",
+      "script" : [ "begin",
+                   "let account = create vertex Account set name = 'Luke'",
                    "let city =select from City where name = 'London'",
-                   "create edge Lives from $account to $city retry 100" ]
+                   "create edge Lives from $account to $city",
+                   "commit retry 100" ]
     }
   ]
 }
