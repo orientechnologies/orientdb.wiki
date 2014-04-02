@@ -26,7 +26,7 @@ Note also the usage of $account and $city in further SQL commands.
 
 ## Pessimistic transaction
 
-This was a script that used an Optimistic approach: in case of conflict it retries up top 100 times by re-executing the entire transaction (commit retry 100). To follow a Pessimistic approach by locking the records, try this:
+This script above used an Optimistic approach: in case of conflict it retries up top 100 times by re-executing the entire transaction (commit retry 100). To follow a Pessimistic approach by locking the records, try this:
 
 ```sql
 begin
@@ -38,6 +38,8 @@ return $edge
 ```
 
 Note the "lock record" after the select. This means the returning records will be locked until commit (or rollback). In this way concurrent updates against London will wait for this [transaction](Transactions) to complete.
+
+_NOTE: locks inside transactions works ONLY against MEMORY storage, we're working to provide such feature also against plocal. Stay tuned (Issue #https://github.com/orientechnologies/orientdb/issues/1677)_
 
 ## Java API
 
