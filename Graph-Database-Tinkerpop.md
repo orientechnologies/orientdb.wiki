@@ -101,6 +101,8 @@ try{
 
 Surrounding the transaction between a try/catch assure that any errors will rollback the transaction to the previous status for all the involved elements.
 
+NOTE: To work against a graph use always transactional OrientGraph instances, an never non-transactional ones to avoid graph corruption on multi-thread changes.
+
 # Work with vertexes and edges
 
 ## Create a vertex
@@ -260,7 +262,9 @@ For more information about indexes look at [[Index guide|Indexes]].
 
 # Use Non Transactional Graph
 
-To speed up operation like on massive insertion you could avoid transactions at all by using a different class then OrientGraph: **OrientGraphNoTx**. In this case each operation is *atomic* and data is updated at each operation. When the method returns the underlying storage is updated. Use this for bulk insert ans massive operations.
+To speed up operation like on massive insertion you could avoid transactions at all by using a different class then OrientGraph: **OrientGraphNoTx**. In this case each operation is *atomic* and data is updated at each operation. When the method returns the underlying storage is updated. Use this for bulk insert and massive operations.
+
+NOTE: The usage of Non-Transactional graphs could drive corruption of the graph on multi-thread changes, so use Non-Transactional graph instances only for non multi-threads operations.
 
 # Configure the Graph
 Starting from v1.6 OrientDB supports configuration of the graph by setting all the properties on construction:
