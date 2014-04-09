@@ -4,34 +4,34 @@ OrientDB provides the ability to secure is HTTP and BINARY protocols using SSL (
 ## Setting up the Key and Trust Stores
 
 OrientDB uses the JAVA Keytool to setup and manage certificates. This tutorial shows how to create key and trust stores that reference 
-a self signed cert. Use of CA signed certs is outside the scope of this docuemnt. For more details on using the java Keytool please visit 
+a self signed cert. Use of CA signed certs is outside the scope of this document. For more details on using the java Keytool please visit 
 <http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#security> and for more information.  
 
 
 1. Using keytool, create a certificate for the server:
 
-    keytool -genkey -alias server -keystore orientdb.ks -keyalg RSA -keysize 2048 -validity 3650
+    ```keytool -genkey -alias server -keystore orientdb.ks -keyalg RSA -keysize 2048 -validity 3650```
    
 2. Export the server's certificate so it can be shared with clients:
 
-    keytool -export -alias server -keystore orientdb.ks -file orientdb.cert
+    ```keytool -export -alias server -keystore orientdb.ks -file orientdb.cert```
 
 3. Create a certificate/keystore for the console/clients:
 
-    keytool -genkey -alias console -keystore orientdb-console.ks -keyalg RSA -keysize 2048 -validity 3650
+    ```keytool -genkey -alias console -keystore orientdb-console.ks -keyalg RSA -keysize 2048 -validity 3650```
 
-4. Create a truststore for the client, and import the broker's certificate. This establishes that the client "trusts" the broker:
+4. Create a trust-store for the client, and import the broker's certificate. This establishes that the client "trusts" the broker:
 
-    keytool -import -alias server -keystore orientdb-console.ts -file orientdb.cert
+    ```keytool -import -alias server -keystore orientdb-console.ts -file orientdb.cert```
 
 
 NOTE: You will need to repeat steps 3 and 4 for each remote client vm you wish to connect to the server. 
-      Remember to change the alias and keystore and truststore filenames accordingly.
+      Remember to change the alias and keystore and trust-store filenames accordingly.
 
 
 ## Configuring the Server
 
-The OrientDB server config ($ORIENTDB_HOME/config/orientdb-server-config.xml) does not enable SSL by default. To enable SSL on a protcol
+The OrientDB server config ($ORIENTDB_HOME/config/orientdb-server-config.xml) does not enable SSL by default. To enable SSL on a protocol
 listener you simply change the "socket" attribute of the <listener> from "default" to one of your configured <socket> definitions. 
 
 There are two default definitions named "ssl" and "https". These should be sufficient for most uses cases, however more can be defined if you
@@ -112,22 +112,22 @@ If you want to verify/authenticate client certificates, you need to take a few e
 
 1. Export the client's certificate so it can be shared with server:
 
-    keytool -export -alias <client_alias> -keystore <client.ks> -file client_cert
+    ```keytool -export -alias <client_alias> -keystore <client.ks> -file client_cert```
    
    Example using console:
    	
-    keytool -export -alias console -keystore orientdb-console.ks -file orientdb-console.cert 
+    ```keytool -export -alias console -keystore orientdb-console.ks -file orientdb-console.cert```
 
 2. Create a truststore for the server if one does not exist, and import the client's certificate. This establishes that the server "trusts" the client:
 
-    keytool -import -alias <client_alias> -keystore orientdb.ts -file client_cert
+    ```keytool -import -alias <client_alias> -keystore orientdb.ts -file client_cert```
    
    Example using console:
    	
-    keytool -import -alias console -keystore orientdb.ts -file orientdb-console.cert   
+    ```keytool -import -alias console -keystore orientdb.ts -file orientdb-console.cert```
 
 
-In the server config make sure that client authentication is enable for the <socket> and that the truststore path and password are correct:
+In the server config make sure that client authentication is enable for the <socket> and that the trust-store path and password are correct:
 
 Example
 
