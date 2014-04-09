@@ -1,4 +1,4 @@
-OrientDB provides the ability to secure is HTTP and BINARY protocols using SSL (For Distributed SSL see the HazelCast Documentation). 
+Starting from v1.7, OrientDB provides the ability to secure is HTTP and BINARY protocols using SSL (For Distributed SSL see the HazelCast Documentation). 
 
 
 ## Setting up the Key and Trust Stores
