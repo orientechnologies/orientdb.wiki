@@ -283,3 +283,7 @@ This section contains all the available server's resources. Each user can declar
   <tr><td>database.drop</td><td>Drops a database</td></tr>
   <tr><td>database.passthrough</td><td>Starting from 1.0rc7 the server's user can access to all the managed databases if has the resource **database.passthrough** defined. Example:<code>&lt;user name="replicator" password="repl" resources="database.passthrough" /&gt;</code></td></tr>
 </table>
+
+## SSL Secure connections
+
+Starting from v1.7 OrientDB support [secure SSL connections](Using-SSL-with-OrientDB).
