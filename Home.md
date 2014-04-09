@@ -116,7 +116,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [[Gremlin]] Graph manipulation language
 
 ### **Tools**
-- [[DB-Server|DB-Server]] - ([roadmap](http://code.google.com/p/orient/issues/list?can=2&q=db&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles) - [history](http://code.google.com/p/orient/source/browse/trunk/history-db.txt))
+- [[DB-Server|DB-Server]]
   - [[Plugins]]:
     - [[Automatic-Backup|Automatic-Backup]]
     - [[EMail Plugin|Mail-Plugin]]
@@ -126,6 +126,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
     - [Write your own](wiki/Extend-Server)
   - [[HTTP RESTful Protocol|OrientDB-REST]]
   - [[Network-Binary-Protocol|Network-Binary-Protocol]]
+  - [Secure SSL connections](Using-SSL-with-OrientDB)
   - [[Wrapping-As-A-Windows-Service|Wrapping-As-A-Windows-Service]]
 - [[OrientDB Studio app|OrientDB-Studio]]
 - [[Gephi Graph Analysis Visual tool|Gephi]]
