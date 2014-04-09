@@ -1,49 +1,47 @@
 OrientDB Server (DB-Server from now) is a multi-threaded Java application that listens to remote commands and executes them against the Orient databases. OrientDB Server supports both binary and HTTP protocols. The first one is used by the Orient native client and the Orient Console. The second one can be used by any languages since it's based on [HTTP RESTful API](OrientDB_REST). The HTTP protocol is used also by the [[OrientDB Studio application|OrientDB-Studio]].
 
-# Start the server
+Starting from v1.7 OrientDB support [protected SSL connections](Using-SSL-with-OrientDB).
+
+## Start the server
 
 To start the server, execute bin/orient-db.sh (or bin/orient-db.bat on Microsoft Windows systems). By default both the binary and http interfaces are active. If you want to disable one of these change the [Server configuration](#Configuration).
 
 Upon startup, the server runs on port 2424 for the binary protocol and 2480 for the http one. If a port is busy the next free one will be used. The default range is 2424-2430 (binary) and 2480-2490 (http). These default ranges can be changed in in [Server configuration](#Configuration).
 
-# Stop the server
+## Stop the server
 
 To stop a running server, press CTRL+C in the open shell that runs the Server instance or soft kill the process to be sure that the opened databases close softly. Soft killing on Windows can be done by closing the window. On Unix-like systems, a simple kill is enough (Do not use kill -9 unless you want to force a hard shutdown).
 
-# Connect to the server
+## Connect to the server
 
-## Console
-
+### Console
 The OrientDB distribution provides the [[Orient Console|Console-Commands]] tool as a console Java application that uses the binary protocol to work with the database.
 
-## OrientDB Studio
-
+### OrientDB Studio
 Starting from the release 0.9.13 Orient comes with the [OrientDB Studio application](OrientDB_Studio), a client-side web app that uses the HTTP protocol to work with the database.
 
-## Write your application
-
+### Write your application
 Consider the [[native APIs|Java-API]] if you use Java. For all the other languages you can use the [HTTP RESTful protocol](OrientDB_REST).
 
-# Distributed servers
+## Distributed servers
 
 To setup a distributed configuration look at: [[Distributed-Architecture]].
 
 ## Change the Server's database directory
 
 By default OrientDB server manages the database under the directory "$ORIENTDB_HOME/databases" where $ORIENTDB_HOME is the OrientDB installation directory. By setting the configuration parameter <code>"server.database.path"</code> in server orientdb-server-config.xml you can specify a custom path. Example:
+
 ```xml
-    <orient-server>
-       ...
-    	<properties>
-    		<entry value="C:/temp/databases" name="server.database.path" />
-    />
-    	</properties>
-    </orient-server>
+<orient-server>
+  ...
+  <properties>
+    <entry value="C:/temp/databases" name="server.database.path" />
+  </properties>
+</orient-server>
 ```
 
-Lvc@
-
-## Plugins
+## Configuration
+### Plugins
 
 Plug-ins (old name "Handler") are the way the OrientDB Server can be extended.
 
@@ -56,21 +54,21 @@ Available plugins:
 - [[Distributed-Server-Manager|Distributed-Server-Manager]]
 - [[Server-side script interpreter|Javascript-Command#enable_server_side_scripting]]
 
-## Protocols
+### Protocols
 
 Contains the list of protocols used by the [listeners section](#Listeners).
 The protocols supported today are:
 - **binary**: the Raw binary protocol used by OrientDB clients and console application.
 - **http**: the HTTP RESTful protocol used by OrientDB Studio and direct raw access from any language and browsers.
 
-## Listeners
+### Listeners
 
 You can configure multiple listeners by adding items under the <code>&lt;listeners&gt;</code> tag and selecting the ip-address and TCP/IP port to bind. The protocol used must be listed in the [protocols section](#Protocols). Listeners can be configured with single port or port range. If a range of ports is specified, then it will try to acquire the first port available. If no such port is available, then an error is thrown.
 By default the Server configuration activates connections from both the protocols:
 - **binary**: by default the binary connections are listened to the port range 2424-2430.
 - **http**: by default the HTTP connections are listened to the port range 2480-2490.
 
-## Storages
+### Storages
 
 Contains the list of the static configured storages. When the server starts for each storages static configured storage enlisted check if exists. If exists opens it, otherwise creates it transparently.
 
@@ -89,15 +87,15 @@ Example of configuration:
 
 To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb) or create it dinamically using the [[Java-API|Java-API]].
 
-## Users
+### Users
 
 Starting from v.0.9.15 OrientDB supports per-server users in order to protect sensible operations to the users. In facts the creation of a new database is a server operation as much as the retrieving of server statistics.
 
-### Automatic password generation
+#### Automatic password generation
 
 When an OrientDB server starts for the first time, a new user called "root" will be generated and saved in the server configuration. This avoid security problems when, very often, the passwords remain the default ones.
 
-### Resources
+#### Resources
 
 User based authentication checks if the logged user has the permission to access to the requested resource. "*" means access to all the resource. This is the typical setting for the user "root". Multiple resources must be separated by comma.
 
@@ -123,7 +121,7 @@ Supported resources are:
 - <code>server.config.get</code>, to retrieve a configuration setting value
 - <code>server.config.set</code>, to set a configuration setting value
 
-## Create new user with some privileges
+### Create new user with some privileges
 
 To configure a new user open the **config/orientdb-server-config.xml** file and add a new XML tag under the tag <code>&lt;users&gt;</code>:
 
@@ -133,11 +131,11 @@ To configure a new user open the **config/orientdb-server-config.xml** file and 
       </users>
 ```
 
-# Extend the server
+## Extend the server
 
 To extend the server's features look at [[Extends the server|Extend-Server]].
 
-# Debug the server
+## Debug the server
 
 To debug the server configure your IDE to execute the class OServerMain:
 ```java
@@ -157,14 +155,3 @@ Passing these parameters:
 
 Changing the ORIENTDB_HOME according to your path.
 
-# Benchmarks
-
-[[Benchmarks|Database-Benchmarks]].
-
-# Roadmap
-
-[[Roadmap]]
-
-# History
-
-[[Change history|https://github.com/nuvolabase/orientdb/blob/master/history.txt]].
