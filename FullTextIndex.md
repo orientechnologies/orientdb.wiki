@@ -20,7 +20,7 @@ with default configuration.
 |minWordLength|3|Minimum word length to index|
 |stopWords|"the in a at as and or for his her him this that what which while up with be was were is"|Stop words escluded from indexing|
 
-####Configure a FullText Index
+####Configure a FullText Index (OrientDB v. 1.7)
 
 To configure fulltext index use the metadata field .
 
