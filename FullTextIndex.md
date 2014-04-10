@@ -1,3 +1,5 @@
+Full Text indexes allow to index text as single word and its radix. Full text indexes are like a search engine on your database.
+
 ###Create a FullText Index
 
 Example:
