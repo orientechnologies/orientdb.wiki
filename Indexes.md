@@ -4,6 +4,8 @@ OrientDB supports 3 kinds of indexes:
 |----------|-------|-------------|-------------|-------------|
 |[SBTree](Supported-Indexing-Algorithms#sbtree-index)|**YES**|**YES**|**YES**|Good mix of all|
 |[HashIndex](Supported-Indexing-Algorithms#hash-index)|not yet|not yet|no|Super fast lookup, very light on disk|
+|[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
+|[SBTree](Supported-Indexing-Algorithms#sbtree-index)|**YES**|**YES**|**YES**|Good mix of all|
 |MVRB-Tree|no|**YES**|**YES**|In some use cases could be faster than SBTree|
 
 To know more about the differences between those algorithms look at [[Supported Indexing Algorithms]].
@@ -242,6 +244,11 @@ Or equivalent
 ```sql
 select from index:books where key = "Donald Knuth"
 ```
+
+### Range Queries
+In case of range queries, the field subject to the range must be the last one. Example:
+
+select from index:books where key between ["Donald Knuth", "The Art of Computer Programming", 1900] and ["Donald Knuth", "The Art of Computer Programming", 2014]
 
 ### Direct insertion for composite indexes
 
