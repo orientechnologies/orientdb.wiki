@@ -49,7 +49,7 @@ OrientDB supports different kind of storages and depends by the [[Database URL|C
 
 # Work with GraphDB
 
-Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [[URL|Concepts#database_url]] that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one OrientGraph instance per thread.
+Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [[URL|Concepts#database_url]] that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one [OrientGraph](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraph.html) instance per thread.
 
 Remember always to close the graph once done using the <code>.shutdown()</code> method.
 
@@ -63,7 +63,7 @@ try {
 }
 ```
 ## Use the factory
-Starting from v1.7 the best way to get a Graph instance is through the OrientGraphFactory. To know more: [Use the Graph Factory](Graph Factory). Example:
+Starting from v1.7 the best way to get a Graph instance is through the [OrientGraphFactory](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraphFactory.html). To know more: [Use the Graph Factory](Graph Factory). Example:
 ```java
 // AT THE BEGINNING
 OrientGraphFactory factory = new OrientGraphFactory("plocal:C:/temp/graph/db").setupPool(1,10);
@@ -101,13 +101,13 @@ try{
 
 Surrounding the transaction between a try/catch assure that any errors will rollback the transaction to the previous status for all the involved elements.
 
-NOTE: To work against a graph use always transactional OrientGraph instances, an never non-transactional ones to avoid graph corruption on multi-thread changes.
+NOTE: To work against a graph use always transactional [OrientGraph](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraph.html) instances, an never non-transactional ones to avoid graph corruption on multi-thread changes.
 
 # Work with vertexes and edges
 
 ## Create a vertex
 
-To create a new Vertex in the current Graph call the <code>Vertex OrientGraph.addVertex(Object id)</code> method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the vertex is created. To return it use <code>Vertex.getId()</code>.
+To create a new Vertex in the current Graph call the [Vertex OrientGraph.addVertex(Object id)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.html#addVertex(java.lang.Object)) method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the vertex is created. To return it use [Vertex.getId()](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#getId()).
 Example:
 ```java
 Vertex v = graph.addVertex(null);
@@ -116,7 +116,7 @@ System.out.println("Created vertex: " + v.getId());
 
 ## Create an edge
 
-An edge links two vertexes previously created. To create a new Edge in the current Graph call the <code>Edge OrientGraph.addEdge(Object id, Vertex outVertex, Vertex inVertex, String label )</code> method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the edge is created. To return it use <code>Edge.getId()</code>. <code>outVertex</code> is the vertex instance where the edge starts and <code>inVertex</code> is the vertex instance where the edge ends. <code>label</code> is the edge's label. Null to not assign it.
+An edge links two vertexes previously created. To create a new Edge in the current Graph call the [Edge OrientGraph.addEdge(Object id, Vertex outVertex, Vertex inVertex, String label )](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.html#addEdge(java.lang.Object, Vertex, Vertex, java.lang.String)) method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the edge is created. To return it use [Edge.getId()](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#getId()). <code>outVertex</code> is the vertex instance where the edge starts and <code>inVertex</code> is the vertex instance where the edge ends. <code>label</code> is the edge's label. Null to not assign it.
 Example:
 ```java
 Vertex luca = graph.addVertex(null);
@@ -140,7 +140,7 @@ for (Vertex v : graph.getVertices()) {
 
 ## Retrieve all the edges
 
-To retrieve all the vertices use the `getEdges()` method:
+To retrieve all the vertices use the [getEdges()](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.html#getEdges()) method:
 ```java
 for (Edge e : graph.getEdges()) {
     System.out.println(e.getProperty("age"));
@@ -151,7 +151,7 @@ for (Edge e : graph.getEdges()) {
 
 ## Remove a vertex
 
-To remove a vertex from the current Graph call the <code>void OrientGraph.removeVertex(Vertex vertex)</code> method. The vertex will be disconnected from the graph and then removed. Disconnection means that all the vertex's edges will be deleted as well.
+To remove a vertex from the current Graph call the [OrientGraph.removeVertex(Vertex vertex)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.html#removeVertex(Vertex)) method. The vertex will be disconnected from the graph and then removed. Disconnection means that all the vertex's edges will be deleted as well.
 Example:
 ```java
 graph.removeVertex(luca);
@@ -159,7 +159,7 @@ graph.removeVertex(luca);
 
 ## Remove an edge
 
-To remove an edge from the current Graph call the <code>void OrientGraph.removeEdge(Edge edge)</code> method. The edge will be removed and the two vertexes will result not connected anymore.
+To remove an edge from the current Graph call the [OrientGraph.removeEdge(Edge edge)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.html#removeEdge(Edge)) method. The edge will be removed and the two vertexes will result not connected anymore.
 Example:
 ```java
 graph.removeEdge(lucaKnowsMarko);
@@ -169,10 +169,10 @@ graph.removeEdge(lucaKnowsMarko);
 
 Vertexes and Edges can have multiple properties where the key is a String and the value can be any [[supported OrientDB types|Types]].
 
-- To set a property use the method `void setProperty(String key, Object value)`.
-- To get a property use the method <code>Object getProperty(String key)</code>.
-- To get all the properties use the method <code>Set&lt;String&gt; getPropertyKeys()</code>.
-- To remove a property use the method <code>void removeProperty(String key)</code>.
+- To set a property use the method [setProperty(String key, Object value)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#setProperty(java.lang.String, java.lang.Object)).
+- To get a property use the method [Object getProperty(String key)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#getProperty(java.lang.String)).
+- To get all the properties use the method [Set&lt;String&gt; getPropertyKeys()](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientVertex.html#getPropertyKeys()).
+- To remove a property use the method [void removeProperty(String key)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#removeProperty(java.lang.String)).
 
 Example:
 ```java
@@ -189,7 +189,8 @@ vertex1.removeProperty("y");
 ### Setting multiple properties
 
 *Blueprints extension*
-OrientDB Blueprints implementation supports setting of multiple properties in one shot against Vertices and Edges. This improve performance avoiding to save the graph element at every property set:
+OrientDB Blueprints implementation supports setting of multiple properties in one shot against Vertices and Edges. This improves performance avoiding to save the graph element at every property set: 
+[setProperties(Object ...)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#setProperties(java.lang.Object...)). Example:
 
 ```java
 vertex.setProperties( "name", "Jill", "age", 33, "city", "Rome", "born", "Victoria, TX" );
