@@ -88,7 +88,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [PHP](https://github.com/AntonTerekhov/OrientDB-PHP)
 - [NodeJS](https://github.com/codemix/oriento)
 - [[Scala|Scala-Language]]
-- [[Other Languages|Programming-Language-Bindings]]
+- [[Drivers for other Languages|Programming-Language-Bindings]]
 
 ### Query languages
 - [[SQL]]
