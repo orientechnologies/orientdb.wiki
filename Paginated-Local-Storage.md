@@ -1,6 +1,6 @@
 The Paginated Local Storage, "**plocal**" from now, is a disk based storage which works with data using page model. 
 
-plocal storage consists of several components each of those components use disk data through **[disk cache](plocal-storage-disk-cache)** .
+plocal storage consists of several components each of those components use disk data through **[disk cache](plocal-storage-disk-cache)**.
 
 Below is list of plocal storage components and short description of each of them:
 
