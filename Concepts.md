@@ -21,17 +21,13 @@
 
 # <a name="wiki-Storage">Storage</a>
 
-OrientDB is a database. The data can be stored in memory or on disks. This is configured using:
-- **[plocal](plocal-storage-components)**, where the access is made in the same JVM process
+Any OrientDB database relies on a Storage. OrientDB supports 4 storage types:
+- **[plocal](plocal-storage-components)**, persistent disk-based, where the access is made in the same JVM process
 - **remote**, by using the network to access a remote storage
 - **memory**, all data remains in memory
 - **local**, it's the first version of disk based storage, but has been replaced by **plocal**
 
-A Storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_Segment). 
-
-OrientDB provides utilities and API's to help you move physical files on the disk. To prevent data corruption, you must always use the OrientDB tools/API's to move physical files.
-
-![](http://www.orientdb.org/images/orientdb-storage.png)
+A Storage is composed of multiple [Clusters](#Cluster). 
 
 # <a name="wiki-Cluster">Cluster</a>
 
