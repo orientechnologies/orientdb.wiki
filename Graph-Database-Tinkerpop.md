@@ -43,7 +43,7 @@ alter database custom useVertexFieldsForEdgeLabels=false
 
 # Get started with Blueprints
 OrientDB supports different kind of storages and depends by the [[Database URL|Concepts#database_url]] used:
-- **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **plocal** as prefix. Example "plocal:/tmp/graph/test"
+- **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **[plocal](Paginated Local Storage)** as prefix. Example "plocal:/tmp/graph/test"
 - **In-Memory embedded** GraphDB. Keeps all the data only in memory. Use **memory** as prefix. Example "memory:test"
 - **Persistent remote** GraphDB. Uses a binary protocol to send and receive data from a remote OrientDB server. Use **remote** as prefix. Example "remote:localhost/test". It requires a OrientDB Server instance is up and running at the specified address (localhost in this case). Remote database can be persistent or in-memory as well.
 
