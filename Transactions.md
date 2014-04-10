@@ -32,7 +32,7 @@ Look at this example:
 ### Isolation
 "The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed serially, i.e. one after the other. Providing isolation is the main goal of concurrency control. Depending on concurrency control method, the effects of an incomplete transaction might not even be visible to another transaction." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
-OrientDB has different level of isolation based on the configuration. By using local, plocal and memory access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**.
+OrientDB has different level of isolation based on the configuration. By using "plocal" (or the old "local") and "memory" access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**.
 
 Look at this examples:
 
@@ -88,6 +88,10 @@ At start-up the OrientDB Engine checks to if it is restarting from a crash. In t
 
 OrientDB has different level of durability base on storage type, configuration and settings.
 
+#### Using PLocal storage
+**PLocal** (Paginated-Local) is durable by definition because use a Write Ahead Log (WAL) to recover operations in case of failure. Any change is appended into the WAL before to be applied to the underlying clusters.
+
+
 #### Using Local storage
 
 By default **Local** uses the Operating System's Memory Mapping capabilities to speed up access to the underlying file system.
@@ -114,8 +118,6 @@ or via API:
 ```java
     OGlobalConfiguration.TX_COMMIT_SYNCH.setValue(true);
 ```
-#### Using PLocal storage
-**PLocal** (Paginated-Local) is durable by definition because use a Write Ahead Log (WAL) to recover operations in case of failure. Any change is appended into the WAL before to be applied to the underlying clusters.
 
 ## Transaction types
 ### No Transaction
