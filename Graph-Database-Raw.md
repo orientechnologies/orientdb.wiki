@@ -2,7 +2,6 @@ _**Starting from v 1.4.x this API has been deprecated in favor of [[Graph Databa
 
 
 
-
 # Requirements
 
 To use the Graph Database interface you must include these jars in your classpath:
@@ -29,7 +28,7 @@ Main graph classes:
 In order to recycle database instance use the OGraphDatabasePool class. Remember to close ALWAYS the database instance when you've finished by using a try/finally block. Example:
 
 ```java
-    database = OGraphDatabasePool.global().acquire("local:/tmp/graphdb", "admin", "admin");
+    database = OGraphDatabasePool.global().acquire("plocal:/tmp/graphdb", "admin", "admin");
     
     try{
       ...
@@ -44,7 +43,7 @@ In order to recycle database instance use the OGraphDatabasePool class. Remember
 
 Launch the [[console|Console-Commands]] and type:
 ```java
-    > create database local:C:/temp/graph/graph admin admin local
+    > create database plocal:C:/temp/graph/graph admin admin local
 ```
 
 *If you're using Linux, MacOsX or any other Operative System change the location of the database to adhere to its file system.*
@@ -53,7 +52,7 @@ Launch the [[console|Console-Commands]] and type:
 
 This example creates a graph of 1,000 vertex. The root node will be bound to the database to get accessed for further uses (such as read). The graph has only one edge, so the deep level is of 1,000!
 ```java
-    OGraphDatabase database = new OGraphDatabase("local:C:/temp/graph/graph");
+    OGraphDatabase database = new OGraphDatabase("plocal:C:/temp/graph/graph");
     database.open("admin", "admin");
     
     ODocument rootNode = database.createVertex().field("id", 0);
@@ -79,7 +78,7 @@ The main points of the code above are:
 
 ```java
     public static void main(String[] args) {
-      OGraphDatabase database = new OGraphDatabase("local:C:/temp/graph/graph");
+      OGraphDatabase database = new OGraphDatabase("plocal:C:/temp/graph/graph");
       database.open("admin", "admin");
     
       ODocument rootNode = database.getRoot("graph");
@@ -228,7 +227,7 @@ OGraphDatabase.LOCK_MODE {
 
 By default <code>DATABASE_LEVEL_LOCKING</code> is used. In case of single-thread massive insertion you can disable it:
 ```java
-OGraphDatabase db = new OGraphDatabase("local:/tmp/db");
+OGraphDatabase db = new OGraphDatabase("plocal:/tmp/db");
 db.open("admin", "admin");
 
 OGraphDatabase.setLockMode( LOCK_MODE.NO_LOCKING );
