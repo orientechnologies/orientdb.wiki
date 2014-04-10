@@ -22,9 +22,10 @@
 # <a name="wiki-Storage">Storage</a>
 
 OrientDB is a database. The data can be stored in memory or on disks. This is configured using:
-- **local** or **[plocal](plocal-storage-components)**, where the access is made in the same process
+- **[plocal](plocal-storage-components)**, where the access is made in the same JVM process
 - **remote**, by using the network to access a remote storage
 - **memory**, all data remains in memory
+- **local**, it's the first version of disk based storage, but has been replaced by **plocal**
 
 A Storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_Segment). 
 
@@ -48,39 +49,13 @@ A cluster can be local (physical) or in-memory.
 
 **Note: If you used an earlier version of OrientDB. The concept of "Logical Clusters" are not supported after the introduction of version 1.0.**
 
-## <a name="wiki-Local_Physical_Cluster">Local Physical Cluster</a>
+## <a name="wiki-Local_Physical_Cluster">Persistent Cluster</a>
 
-The cluster is mapped 1-by-2 to files in the underlying File System. The local physical cluster uses two or more files: One or more files with extension "ocl" (OrientDB Cluster) and only one file with the extension "och" (OrientDB Cluster Holes).
-
-For example, if you create the "Person" cluster, the following files will be created in the folder that contains your database:
-- person.0.ocl
-- person.och
-
-The first file contains the pointers to the record content in ODA (OrientDB Data Segment). The '0' in the name indicates that more successive data files can be created for this cluster. You can split a physical cluster into multiple real files. This behavior depends on your configuration. When a cluster file is full, a new file will be used. 
-
-The second file is the "Hole" file that stores the holes in the cluster caused by deleted data.
-
-**NOTE (again, but very important): You can move real files in your file system only by using the OrientDB APIs.**
+Also called Physical cluster, it stores data on disk.
 
 ## <a name="wiki-In-Memory_cluster">In-Memory cluster</a>
 
 The information stored in "In-Member clusters" is volatile (that is, it is never stored to disk). Use this cluster only to work with temporary data. If you need an In-Memory database, create it as an In-memory Database. In-memory databases have only In-memory clusters.
-
-# <a name="wiki-Data_Segment">Data Segment</a>
-
-OrientDB uses **data segments** to store the record content. The data segment behaves similar to the physical cluster files: it uses two or more files. One or multiple files with the extension "oda" (OrientDB Data) and only one file with the extension "odh" (OrientDB Data Holes).
-
-By default OrientDB creates the first data segment named "default". In the folder that contains your database you will find the following files:
-- default.0.oda
-- default.odh
-
-The first file is the one that contains the real data. The '0' in the name indicates that more successive data files can be created for this cluster. You can split a data segment into multiple real files. This behavior depends on your configuration. When a data segment file is full, a new file will be used.
-
-**NOTE (again, but it can't be said too many times): You can move real files in your file system only by using the OrientDB APIs.**
-
-Interaction between components: load record use case:
-
-![](http://www.orientdb.org/images/orientdb-loadrecord.png)
 
 # <a name="wiki-Record">Record</a>
 
