@@ -48,7 +48,6 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
   - [[Profiler]]
 - [[Import From RDBMS|Import-From-RDBMS]], how to import Relational exports
 - [[Troubleshooting]]
-- [[Project Development Cycle|Project-development-cycle]]
 
 ### Database Structure
 - [[Supported Data Types|Types]]
