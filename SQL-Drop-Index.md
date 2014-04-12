@@ -1,5 +1,3 @@
-# SQL Drop Index
-
 The **SQL Drop Index** command removes an index on a property defined in the schema.
 
 ## Syntax
