@@ -1,5 +1,3 @@
-# SQL Create Index
-
 Creates a new index. To create an automatic index bound to a schema property use section "**ON**" of create index command or use as name the <**class.property**> notation. But assure to have created the schema for it before the index. See the example below.
 
 Indexes can be:
