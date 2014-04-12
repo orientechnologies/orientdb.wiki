@@ -10,6 +10,7 @@ Are you new in OrientDB?
 - [Events](http://www.orientechnologies.com/events/) - Follow OrientDB at the next event!
 - [[Team]] - Meet the team behind OrientDB
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
+- [[Troubleshooting]]
 
 ### Books
 - [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
@@ -31,15 +32,8 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 
 ## Reference documentation
 
-### General
-- [[Concepts]]
-  - [[Storage|Concepts#storage]]
-  - [[Cluster|Concepts#cluster]]
-  - [[Data Segment|Concepts#data_segment]]
-  - [[Record|Concepts#record]]
-  - [[Class|Concepts#class]]
-  - [[Relationships|Concepts#relationships]]
-  - [[Database|Concepts#database]]
+### General topics
+- [[Concepts]] ( [[Storage|Concepts#storage]], [[Cluster|Concepts#cluster]], [[Data Segment|Concepts#data_segment]], [[Record|Concepts#record]], [[Class|Concepts#class]],  [[Relationships|Concepts#relationships]], [[Database|Concepts#database]] )
   - [[Backward compatibility|Backward-compatibility]]
 - [[Common Use Cases|Use-Cases]]
 - Configuration
@@ -47,9 +41,6 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
   - [[Performance Tuning|Performance tuning]]
   - [[Profiler]]
 - [[Import From RDBMS|Import-From-RDBMS]], how to import Relational exports
-- [[Troubleshooting]]
-
-### Database Structure
 - [[Supported Data Types|Types]]
 - [[Object Oriented Inheritance|Inheritance]]
 - [[Functions]]
