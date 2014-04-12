@@ -10,19 +10,16 @@ Are you new in OrientDB?
 - [Events](http://www.orientechnologies.com/events/) - Follow OrientDB at the next event!
 - [[Team]] - Meet the team behind OrientDB
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
-- [[Troubleshooting]]
+- [[Troubleshooting]] <- Look here before to ask for help
 
 ### Books
 - [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
 Handy manual forEasy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 
 ### Videos
-- [Overview](http://www.youtube.com/watch?v=o_7NCiTLVis)
-- [Getting Started Tutorial by Petter Graff](https://www.youtube.com/watch?v=X-pXqvVTK6E&list=PL5nrRxhsZ9_yUHSF7qJvEeWiJju8NKt0P)
-- [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw)
-- [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII)
-- [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw)
-- [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
+- [Overview](http://vimeo.com/56630862)
+- [OrientDB and HTTP/JSON](http://www.youtube.com/watch?v=o_7NCiTLVis)
+- Tutorials by Petter Graff: [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E&list=PL5nrRxhsZ9_yUHSF7qJvEeWiJju8NKt0P), [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw), [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII), [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw), [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
 
 ## Migrations
 Look at the [[Upgrade]] page to see the difference between versions and how to upgrade. Below the quick link to the upgrade of last versions:
