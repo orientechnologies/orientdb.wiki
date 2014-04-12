@@ -7,6 +7,12 @@ This page aims to link all the guides to Problems and Troubleshooting.
 
 ## Topics
 
+### Why I can't see all the edges?
+
+OrientDB manage edges as lightweight edges if has no properties, so they have no physical record stored. For this reason if you execute a ```select from E```no edges or less edges than expected are returned. It's extremely rare the need to have the list of edges, but if this is your case you can disable this feature by issuing this command once (with a slow down and a bigger database size):
+
+    alter database custom useLightweightEdges=false
+
 ### JVM crash on Solaris and other NIX platforms.
 The reason of this issue is massive usage of sun.misc.Unsafe which may have different contract than it is 
 implemented for Linux and Windows JDKs. To avoid this error please use following settings during server start:
@@ -22,7 +28,7 @@ This lock is needed in case of you work on OS which uses aggressive swapping lik
 
 This usually happens because the database has been corrupted by a hw/sw crash or a hard kill of the process during the writing to disk. If this happens on index clusters just rebuild indexes, otherwise re-import a previously exported database.
 
-### WARNIGN: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level
+### WARNING: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level
 
 This means that probably default timeouts are too low and server side operation need more time to complete. Follow these  [[MemoryLocker.lockMemory]|Performance-Tuning#remote_connections.suggestions]].
 
