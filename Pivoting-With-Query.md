@@ -1,7 +1,3 @@
-# One-sentence summary of this page.
-
-# Determining the pivot class on SELECT queries
-
 When planning an OrientDB [[SELECT|SQL-Query]] query, it is important to determine the model class that will be used as the pivot class of the query.  This class is expressed in the FROM clause. It affects other elements in the query as follows:
 - projections will be relative to the pivot class. It is possible to traverse within a projection to refer to neighboring classes by chaining edge syntax expressions  (i.e. ```in[label='office'].out.out[label='office'].size()```). However, consider that multiple results from a projection traversed from the pivot class will be returned as a collection within the result set (unless there is only a single value).
 - filtering conditions in the WHERE clause are also relative to the pivot class. It is also possible to traverse to neighboring classes in order to compose advanced conditions by using edge syntax expressions (e.g. ```and in[label='company'].out.out[label='employee'].in.id IN '0000345'```).
