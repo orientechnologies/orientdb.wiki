@@ -36,7 +36,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 
 ### General topics
 - [[Concepts]] ( [[Storage|Concepts#storage]], [[Cluster|Concepts#cluster]], [[Data Segment|Concepts#data_segment]], [[Record|Concepts#record]], [[Class|Concepts#class]],  [[Relationships|Concepts#relationships]], [[Database|Concepts#database]] )
-  - [[Backward compatibility|Backward-compatibility]]
+- [[Backward compatibility|Backward-compatibility]]
 - [[Common Use Cases|Use-Cases]]
 - Configuration
   - [[Configuration]]
@@ -49,7 +49,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [[Security Architecture|Security]]
 - [[Indexes]] to speed up searches
 - [[Caching Levels|Caching]]
-- Distribution
+- Distributed Architecture and HA
   - [[Distributed Architecture]] clustering multiple OrientDB servers all together.
   - [[Distributed Routing]]
   - [[Replication]]
