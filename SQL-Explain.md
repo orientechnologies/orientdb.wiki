@@ -1,8 +1,6 @@
-# SQL Explain
-
 Profiles any command and returns back result of execution. This is useful to know why a query is slow. Use EXPLAIN as keyword before the command you want to profile.
 
-# Syntax =
+# Syntax
 
 ```
 EXPLAIN <command>
