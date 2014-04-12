@@ -1,5 +1,3 @@
-# Troubleshooting main page
-
 This page aims to link all the guides to Problems and Troubleshooting.
 
 ## Sub sections
@@ -9,7 +7,7 @@ This page aims to link all the guides to Problems and Troubleshooting.
 
 ### Why I can't see all the edges?
 
-OrientDB manage edges as lightweight edges if has no properties, so they have no physical record stored. For this reason if you execute a ```select from E```no edges or less edges than expected are returned. It's extremely rare the need to have the list of edges, but if this is your case you can disable this feature by issuing this command once (with a slow down and a bigger database size):
+OrientDB, by default, manages edges as "lightweight" edges if they have no properties. This means that if an edge has no properties, it's not stored as physical record. But don't worry, your edge is still there but encoded in a separate data structure. For this reason if you execute a ```select from E```no edges or less edges than expected are returned. It's extremely rare the need to have the list of edges, but if this is your case you can disable this feature by issuing this command once (with a slow down and a bigger database size):
 
     alter database custom useLightweightEdges=false
 
