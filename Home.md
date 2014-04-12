@@ -10,7 +10,7 @@ Are you new in OrientDB?
 - [Events](http://www.orientechnologies.com/events/) - Follow OrientDB at the next event!
 - [[Team]] - Meet the team behind OrientDB
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
-- [[Troubleshooting]] <- Look here before to ask for help
+- [[Troubleshooting]] <- **Look here before to ask for help**
 
 ### Books
 - [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
