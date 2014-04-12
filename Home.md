@@ -109,7 +109,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
 - [[Gremlin]] Graph manipulation language
 
 ### **Tools**
-- [[DB-Server|DB-Server]]
+- [OrientDB Server](DB-Server)
   - [[Plugins]]:
     - [[Automatic-Backup|Automatic-Backup]]
     - [[EMail Plugin|Mail-Plugin]]
