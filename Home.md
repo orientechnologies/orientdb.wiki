@@ -25,6 +25,7 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
  - [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw)
  - [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
 - [OrientDB and HTTP/JSON](http://www.youtube.com/watch?v=o_7NCiTLVis)
+- [Other presentations](Presentations)
 
 ## Migrations
 Look at the [[Upgrade]] page to see the difference between versions and how to upgrade. Below the quick link to the upgrade of last versions:
