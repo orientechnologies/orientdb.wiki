@@ -1,5 +1,3 @@
-# SQL command: CREATE CLUSTER
-
 The **SQL Create Cluster** command creates a new cluster.
 
 ## Syntax
@@ -14,6 +12,7 @@ Where:
 - *data-segment*, optional, is the data segment used by default. If omitted or it's equals to 'default' the first data segment is used.
 - *path*, optional, is the path where to create the new cluster. If omitted or it's equals to 'default' the database's path is used
 - *position*, optional, is the position where to add the cluster. If omitted or it's equals to 'default' the cluster is appended at the end
+
 ## Examples
 
 Create the cluster 'Account':
