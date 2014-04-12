@@ -18,7 +18,7 @@ Remove the class 'Account':
 
 To create a new class use the [[Create Class|SQL-Create-Class]] command.
 
-To drop the associated cluster use the [[Drop Cluster|Console-Command-Drop-Cluster]] command.
+To drop the associated cluster use the [[Drop Cluster|SQL-Drop-Cluster]] command.
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
