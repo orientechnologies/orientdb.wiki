@@ -1,5 +1,3 @@
-# SQL Alter Database
-
 The **SQL Alter Database** command update database settings.
 
 ## Syntax
