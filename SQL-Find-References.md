@@ -1,5 +1,3 @@
-# SQL Find References
-
 SQL command to search all records that contains a link to a given record id in the entire database or a subset of specified class and cluster. Returns a set of record ids.
 
 # Syntax
