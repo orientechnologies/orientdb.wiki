@@ -17,9 +17,14 @@ Are you new in OrientDB?
 Handy manual forEasy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 
 ### Videos
-- [Overview](http://vimeo.com/56630862)
+- [OrientDB and BigData challenge](http://vimeo.com/56630862)
+- Tutorials by Petter Graff:
+ - [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E&list=PL5nrRxhsZ9_yUHSF7qJvEeWiJju8NKt0P)
+ - [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw)
+ - [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII)
+ - [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw)
+ - [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
 - [OrientDB and HTTP/JSON](http://www.youtube.com/watch?v=o_7NCiTLVis)
-- Tutorials by Petter Graff: [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E&list=PL5nrRxhsZ9_yUHSF7qJvEeWiJju8NKt0P), [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw), [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII), [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw), [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
 
 ## Migrations
 Look at the [[Upgrade]] page to see the difference between versions and how to upgrade. Below the quick link to the upgrade of last versions:
