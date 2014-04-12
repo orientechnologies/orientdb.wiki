@@ -1,5 +1,3 @@
-# SQL Rebuild Index
-
 The **SQL Rebuild Index** command rebuilds an automatic index.
 
 ## Syntax
