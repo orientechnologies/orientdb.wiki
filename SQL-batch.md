@@ -6,6 +6,7 @@ SQL Batch supports all the OrientDB SQL commands, plus the following:
 - ```begin```
 - ```commit [retry <retry>]```, where:
  - <retry> is the number of retries in case of concurrent modification exception
+- ```let <variable> = <SQL>```, to assign the result of a SQL command to a variable. To reuse the variable prefix it with the dollar sign $
 - ```return``` <value>, where value can be:
  - any value. Example: ```return 3```
  - any variable with $ as prefix. Example: ```return $a```
