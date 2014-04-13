@@ -10,8 +10,8 @@ Where:
 - **cluster-name** name of the cluster to modify
 - **cluster-id** id of the cluster to modify
 - **attribute-name** between those supported:
-- **NAME** cluster's name
-- **DATASEGMENT** [[data-segment|Concepts#data_segment]] to use for this cluster
+ - **NAME** cluster's name
+ - **DATASEGMENT** [[data-segment|Concepts#data_segment]] to use for this cluster
 - **attribute-value** attribute's value to set
 
 ## Examples
