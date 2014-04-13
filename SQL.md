@@ -24,6 +24,7 @@ SELECT FROM MyClass WHERE ID = 1
 - [[Create Vertex|SQL-Create-Vertex]] and [[Create Edge|SQL-Create-Edge]] to work with graphs
 - [[Truncate Class|SQL-Truncate-Class]], [[Truncate Cluster|SQL-Truncate-Cluster]], [[Truncate Record|SQL-Truncate-Record]]
 - [[Grant|SQL-Grant]] and [[Revoke|SQL-Revoke]]
+- [[Create Cluster|SQL-Create-Cluster]], [[Drop Cluster|SQL-Drop-Cluster]], [[Alter Cluster|SQL-Alter-Cluster]],
 - [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [Drop Class](SQLRemoveClass), [[Create Property|SQL-Create-Property]], [[Alter Property|SQL-Alter-Property]], [Drop Property](SQLRemoveProperty)
 - [[Create Index|SQL-Create-Index]], [[Rebuild Index|SQL-Rebuild-Index]], [Drop Index](SQLRemoveIndex)
 - [[Create Link|SQL-Create-Link]]
