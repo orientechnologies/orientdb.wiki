@@ -94,7 +94,7 @@ Look at the [[Upgrade]] page to see the difference between versions and how to u
   - [[Create Vertex|SQL-Create-Vertex]], [[Create Edge|SQL-Create-Edge]], [[Delete Edge|SQL-Delete-Edge]] and [[Delete Vertex|SQL-Delete-Vertex]] to work with graphs
   - [[Truncate Class|SQL-Truncate-Class]], [[Truncate Cluster|SQL-Truncate-Cluster]], [[Truncate Record|SQL-Truncate-Record]]
   - [[Grant|SQL-Grant]] and [[Revoke|SQL-Revoke]]
-  - [[Create Cluster|SQL-Create-Cluster]], [[Drop Cluster|SQL-Drop-Cluster]],
+  - [[Create Cluster|SQL-Create-Cluster]], [[Drop Cluster|SQL-Drop-Cluster]], [[Alter Cluster|SQL-Alter-Cluster]],
   - [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [[Drop Class|SQL-Drop-Class]], [[Create Property|SQL-Create-Property]], [[Alter Property|SQL-Alter-Property]], [[Drop Property|SQL-Drop-Property]]
   - [[Create Index|SQL-Create-Index]], [[Rebuild Index|SQL-Rebuild-Index]], [[Drop Index|SQL-Drop-Index]]
   - [[Create Link|SQL-Create-Link]]
