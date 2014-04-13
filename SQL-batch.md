@@ -2,6 +2,16 @@ OrientDB allowed to execute arbitrary script written in Javascript or any script
 
 Batch of commands are very useful when you have to execute multiple things at the server side avoiding the network roundtrip for each command.
 
+SQL Batch supports all the OrientDB SQL commands, plus the following:
+- begin
+- commit [retry <retry>], where:
+ - <retry> is the number of retries in case of concurrent modification exception
+- return <value>, where value can be:
+ - any value. Example: ```return 3```
+ - any variable with $ as prefix. Example: ```return $a```
+ - arrays. Example: ```return [ $a, $b ]```
+ - maps. Example: ```return { 'first' : $a, 'second' : $b }```
+
 ## Optimistic transaction
 
 Example to create a new vertex in a [Transaction](Transactions) and attach it to an existent vertex by creating a new edge between them. If a concurrent modification occurs, repeat the transaction up to 100 times:
