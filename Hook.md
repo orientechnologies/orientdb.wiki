@@ -57,6 +57,17 @@ public class MyHook extends ODocumentHookAbstract {
 }
 ```
 
+## Access to the modified fields
+In Hook methods, you can access to the dirty fields and the original values. Example:
+
+```java
+for( String field : document.getDirtyFields() ) {
+  Object originalValue = document.getOriginalValue( field );
+  ...
+}
+```
+
+
 ## Self registration
 
 Hooks could be installed only to certain database instances, but in most of the cases you'd need to register it for each instance. To do this programmatically you can intercept the `onOpen()` and `onCreate()` callbacks from OrientDB to install hooks. All you need is to implement the `ODatabaseLifecycleListener` interface. Example:
