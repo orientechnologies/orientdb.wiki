@@ -1,6 +1,5 @@
 - [Storage](#storage)
 - [Cluster](#cluster)
-- [Data Segment](#data-segment)
 - [Record](#record)
   - [RecordID](#recordid)
   - [Record version](#record-version)
