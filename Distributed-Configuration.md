@@ -98,6 +98,7 @@ The **partitioning** configuration is:
 |---------|-----------|-------------|
 |**strategy**|Strategy used on selecting partition|[round-robin](#orientdb-dserver-configxml)|
 |**partitions**|Partition array containing the node names that are part of the partition (see below)|One partition shared between any node that joins the cluster: ```[ [ "<NEW_NODE>" ] ]```
+|**default**|Default partition to use. 0 is the first one|
 
 ### Default configuration
 
