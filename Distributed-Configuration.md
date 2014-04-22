@@ -252,20 +252,20 @@ The format is:
 v=opf<version> (s=<hostname[:<port>]> )*
 ```
 
-Example of TXT record for domain **test.nuvolabase.com**:
+Example of TXT record for domain **dbservers.mydomain.com**:
 ```
-v=opf1 s=s1.nuvolabase.com s=s2.nuvolabase.com:3434
+v=opf1 s=192.168.0.101:2424 s=192.168.0.133:2424
 ```
 
-In this way if you open a database against the URL <code>remote:test.nuvolabase.com/demo</code> the OrientDB client library will try to connect to the address **s1.nuvolabase.com** port 2424. If the connection fails, then the next address **s2.nuvolabase.com** port 3434 is tried.
+In this way if you open a database against the URL <code>remote:dbservers.mydomain.com/demo</code> the OrientDB client library will try to connect to the address **192.168.0.101** port 2424. If the connection fails, then the next address **192.168.0.133:** port 3434 is tried.
 
-To enable this feature in Java Client driver set network.binary.loadBalancing.enabled=true:
+To enable this feature in Java Client driver set ```network.binary.loadBalancing.enabled=true```:
 
 ```
 java ... -Dnetwork.binary.loadBalancing.enabled=true
 ```
 or via Java code:
 
-```
+```java
 OGlobalConfiguration.NETWORK_BINARY_DNS_LOADBALANCING_ENABLED.setValue(true);
 ```
