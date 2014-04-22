@@ -70,7 +70,7 @@ You can upgrade your graph via console or using the ORidBagMigration class
 + Run `upgrade graph` command
 
 ## Using the API
-+ Create ORidBagMigration instance. Pass database connection to constructor.
++ Create OGraphMigration instance. Pass database connection to constructor.
 + Invoke method execute()
 
 # API history
