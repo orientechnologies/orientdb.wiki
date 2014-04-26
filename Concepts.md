@@ -96,11 +96,9 @@ Where:
 - cluster, is the cluster id. Positive numbers mean persistent records. Negative numbers mean temporary records, like those used in result sets for queries that use projections.
 - position, is the absolute position of the record inside a cluster.
 
-*NOTE: After the 1.0rc4 release, the prefix character # is mandatory to recognize a RecordID.*
+*NOTE: The prefix character # is mandatory to recognize a RecordID.*
 
-The record never looses its identity unless is deleted. Once deleted its identity could be recycled and assigned to a new record. See [Inverse relationships](#Inverse_relationships) to learn more about this.
-
-You can access a record directly by its RecordID. For this reason you don't need to create a field as a primary key like in a Relational DBMS.
+The record never looses its identity unless is deleted. Once deleted its identity is never recycled (but with "local" storage). You can access a record directly by its RecordID. For this reason you don't need to create a field as a primary key like in a Relational DBMS.
 
 ## <a name="wiki-Record_version">Record version</a>
 
