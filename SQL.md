@@ -1,7 +1,7 @@
 ## Commands by category
 | CRUD     | Graph | Schema | Indexes | Security | Database | Utility |
 |----------|-------|--------|---------|---------|-----------|---------|
-| [[Select|SQL-Query]] | [[Create Vertex|SQL-Create-Vertex]] | [[Create Class|SQL-Create-Class]] | [[Create Index|SQL-Create-Index]]| [[Grant|SQL-Grant]] | [[Create Cluster|SQL-Create-Cluster]] || [[Create Link|SQL-Create-Link]] |
+| [[Select|SQL-Query]] | [[Create Vertex|SQL-Create-Vertex]] | [[Create Class|SQL-Create-Class]] | [[Create Index|SQL-Create-Index]]| [[Grant|SQL-Grant]] | [[Create Cluster|SQL-Create-Cluster]] | [[Create Link|SQL-Create-Link]] |
 | [[Insert|SQL-Insert]] | [[Create Edge|SQL-Create-Edge]] |[[Alter Class|SQL-Alter-Class]] |[[Rebuild Index|SQL-Rebuild-Index]]  | [[Revoke|SQL-Revoke]] |[[Alter Cluster|SQL-Alter-Cluster]] |[[Find References|SQL-Find-References]] |
 | [[Update|SQL-Update]] | [[Delete Vertex|SQL-Delete-Vertex]] |[[Drop Class|SQL-Drop-Class]] |[[Drop Index|SQL-Drop-Index]] | | [[Drop Cluster|SQL-Drop-Cluster]] | [[Explain|SQL-Explain]] |
 | [[Delete|SQL-Delete]] | [[Delete Edge|SQL-Delete-Edge]] | [[Create Property|SQL-Create-Property]] |
