@@ -8,6 +8,8 @@ So what are the reasons which drive many companies to leave the comfort of the w
 
 These assumptions have been taken into account on the application front by creating frameworks, introducing standards, or leveraging best practices. However, in the database world, the situation has remained more or less the same for over 30 years. From the 1970s until recently, relational DBMSs have played the leading role. The languages ​​have evolved as well as the methodologies, but the concept of data persistence and DBMS have remained mostly unchanged: tables, records and joins.
 
+## NoSQL categories
+
 NoSQL-based solutions in general provide a powerful, scalable, and flexible way to solve various kinds of situations and use cases which have previously been solved by relational databases. To clarify the NoSQL world, lets examine the most common categories:
 - **Key / Value databases**: the model is reduced to a simple hash table which consists of key / value pairs. It is often easily distributed across multiple servers. The most famous products of this group include Redis, Dynamo, and Riak.
 - **Column-oriented databases**: data are stored in sections of columns which offers more flexibility and easy aggregation. Facebook's Cassandra, BigTable from Google, and Amazon's SimpleDB are the examples which belongs to this group.
