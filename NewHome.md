@@ -1,6 +1,6 @@
 |Getting Started	|Developers	|Administration	|Reference|
 |-----------------------|---------------|---------------|---------|
-|[[Introduction to OrientDB]] | [[SQL]]| | |
+|[Introduction to OrientDB](Introduction) | [[SQL]]| | |
 |[Installation](Install)  | [Java API](Graph-Database-Tinkerpop) | | |
 |[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Other APIs](Programming-Language-Bindings)  | | |
 |[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | | |
