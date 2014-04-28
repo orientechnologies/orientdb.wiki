@@ -4,12 +4,7 @@
 |[Installation](Install)  | [Java API](Graph-Database-Tinkerpop) | | |
 |[First Steps](Tutorial:-Document-and-graph-model)  | [Other APIs](Programming-Language-Bindings)  | | |
 |[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | | |
-| - [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E&list=PL5nrRxhsZ9_yUHSF7qJvEeWiJju8NKt0P)
-| - [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw)
-| - [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII)
-| - [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw)
-| - [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
-|   | | | |
+| | | | |
 
 
 
@@ -27,17 +22,6 @@
 ### Books
 - [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
 Handy manual forEasy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
-
-### Videos
-- [OrientDB and BigData challenge](http://vimeo.com/56630862)
-- Tutorials by Petter Graff:
- - [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E&list=PL5nrRxhsZ9_yUHSF7qJvEeWiJju8NKt0P)
- - [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw)
- - [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII)
- - [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw)
- - [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
-- [OrientDB and HTTP/JSON](http://www.youtube.com/watch?v=o_7NCiTLVis)
-- [Other presentations](Presentations)
 
 ## Migrations
 Look at the [[Upgrade]] page to see the difference between versions and how to upgrade. Below the quick link to the upgrade of last versions:
