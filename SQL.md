@@ -12,27 +12,34 @@ The following is NOT equivalent.  Notice that the field name 'ID' is not the sam
 SELECT FROM MyClass WHERE ID = 1
 ```
 
+## Syntax
 - [[SQL expression syntax|SQL-Where]]
  - [[Where clause|SQL-Where]] 
  - [[Operators|SQL-Where#operators]]  
  - [[Functions|SQL-Where#functions]]
+
+## Commands
 - [[Select|SQL-Query]] used as command and for queries
 - [[Traverse|SQL-Traverse]] to cross records by relationships
 - [[Insert|SQL-Insert]] to insert new records
 - [[Update|SQL-Update]] to update one or more records
 - [[Delete|SQL-Delete]] to delete one or more records
-- [[Create Vertex|SQL-Create-Vertex]] and [[Create Edge|SQL-Create-Edge]] to work with graphs
+- [[Create Vertex|SQL-Create-Vertex]], [[Create Edge|SQL-Create-Edge]], [[Delete Edge|SQL-Delete-Edge]] and [[Delete Vertex|SQL-Delete-Vertex]] to work with graphs
 - [[Truncate Class|SQL-Truncate-Class]], [[Truncate Cluster|SQL-Truncate-Cluster]], [[Truncate Record|SQL-Truncate-Record]]
 - [[Grant|SQL-Grant]] and [[Revoke|SQL-Revoke]]
 - [[Create Cluster|SQL-Create-Cluster]], [[Drop Cluster|SQL-Drop-Cluster]], [[Alter Cluster|SQL-Alter-Cluster]],
-- [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [Drop Class](SQLRemoveClass), [[Create Property|SQL-Create-Property]], [[Alter Property|SQL-Alter-Property]], [Drop Property](SQLRemoveProperty)
-- [[Create Index|SQL-Create-Index]], [[Rebuild Index|SQL-Rebuild-Index]], [Drop Index](SQLRemoveIndex)
+- [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [[Drop Class|SQL-Drop-Class]], [[Create Property|SQL-Create-Property]], [[Alter Property|SQL-Alter-Property]], [[Drop Property|SQL-Drop-Property]]
+- [[Create Index|SQL-Create-Index]], [[Rebuild Index|SQL-Rebuild-Index]], [[Drop Index|SQL-Drop-Index]]
 - [[Create Link|SQL-Create-Link]]
 - [[Find References|SQL-Find-References]]
 - [[Alter Database|SQL-Alter-Database]], [[Alter Cluster|SQL-Alter-Cluster]]
+- [[Explain|SQL-Explain]]
+
+## Extra resources
+
 - [[Pagination]]
+- [[Pivoting-With-Query|Pivoting-With-Query]]
 - [[SQL batch|SQL-batch]]
-- [[Syntax|SQL-Syntax]]
 
 ## OrientDB SQL dialect
 
@@ -43,6 +50,8 @@ If you want learn SQL use the many online courses like:
 - [Introduction to SQL at W3 Schools](http://www.w3schools.com/sql/sql_intro.asp)
 - [SQLCourse.com](http://www.sqlcourse2.com/intro2.html)
 - [YouTube channel Basic SQL Training by Joey Blue](http://www.youtube.com/playlist?list=PLD20298E653A970F8)
+
+To know more, look to [[OrientDB SQL Syntax|SQL-Syntax]].
 
 Or order any book like [these](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql)
 
