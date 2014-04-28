@@ -1,9 +1,14 @@
-|Getting Started	|Developers	|Administrators	|Reference|
+|Getting Started	|Developers	|Administration	|Reference|
 |-----------------------|---------------|---------------|---------|
 |[Quick Start Guide](Quick-Start) | [[SQL]]| | |
-|[Installation](Install)  |  [API](Programming-Language-Bindings)  | | |
-|[First Steps](Tutorial:-Document-and-graph-model)  | | | |
-|[Troubleshooting: look here before to ask for help](Troubleshooting) | | | |
+|[Installation](Install)  | [Java API](Graph-Database-Tinkerpop) | | |
+|[First Steps](Tutorial:-Document-and-graph-model)  | [Other APIs](Programming-Language-Bindings)  | | |
+|[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | | |
+| - [Getting Started](https://www.youtube.com/watch?v=X-pXqvVTK6E&list=PL5nrRxhsZ9_yUHSF7qJvEeWiJju8NKt0P)
+| - [Querying](https://www.youtube.com/watch?v=w0VfWljYEbw)
+| - [Creating a Schema](https://www.youtube.com/watch?v=KzkjKwkpMII)
+| - [Populating the Database](https://www.youtube.com/watch?v=MeXLuErdDHw)
+| - [Using the Database](https://www.youtube.com/watch?v=oAeY-pXBi-I)
 |   | | | |
 
 
@@ -18,7 +23,6 @@
 - [Events](http://www.orientechnologies.com/events/) - Follow OrientDB at the next event!
 - [[Team]] - Meet the team behind OrientDB
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
-- [[Troubleshooting]] <- **Look here before to ask for help**
 
 ### Books
 - [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
