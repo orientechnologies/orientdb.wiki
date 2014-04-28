@@ -1,5 +1,3 @@
-# SQL Queries
-
 Orient supports the SQL language to execute queries against the engine. Look at the [operators](SQLWhere#Operators) and [functions](SQLWhere#Functions).
 
 # Syntax =
