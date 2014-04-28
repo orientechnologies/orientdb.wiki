@@ -356,3 +356,7 @@ Before OrientDB 1.0:
 ```sql
 select flatten(indexes) from #0:2 
 ```
+
+## Create your index engine
+
+Here a guide how to create a custom index engine [here](Custom-Index-Engine)
