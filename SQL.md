@@ -1,8 +1,3 @@
-- [[SQL expression syntax|SQL-Where]]
- - [[Where clause|SQL-Where]] 
- - [[Operators|SQL-Where#operators]]  
- - [[Functions|SQL-Where#functions]]
-
 ## Commands by category
 | CRUD     | Graph | Schema | Indexes | Security | Database | Utility |
 |----------|-------|--------|---------|---------|-----------|---------|
@@ -43,7 +38,10 @@ SELECT FROM MyClass WHERE ID = 1
 ```
 
 ## Extra resources
-
+- [[SQL expression syntax|SQL-Where]]
+ - [[Where clause|SQL-Where]] 
+ - [[Operators|SQL-Where#operators]]  
+ - [[Functions|SQL-Where#functions]]
 - [[Pagination]]
 - [[Pivoting-With-Query|Pivoting-With-Query]]
 - [[SQL batch|SQL-batch]]
