@@ -1,7 +1,7 @@
 |Getting Started	|Developers	|Administrators	|Reference|
 |-----------------------|---------------|---------------|---------|
-|[Quick Start Guide](Quick-Start) | [API](Programming-Language-Bindings) | | |
-|[Installation](Install)  | | | |
+|[Quick Start Guide](Quick-Start) | [[SQL]]| | |
+|[Installation](Install)  |  [API](Programming-Language-Bindings)  | | |
 |[First Steps](Tutorial:-Document-and-graph-model)  | | | |
 |[Troubleshooting: look here before to ask for help](Troubleshooting) | | | |
 |   | | | |
