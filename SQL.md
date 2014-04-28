@@ -1,3 +1,60 @@
+## Syntax
+- [[SQL expression syntax|SQL-Where]]
+ - [[Where clause|SQL-Where]] 
+ - [[Operators|SQL-Where#operators]]  
+ - [[Functions|SQL-Where#functions]]
+
+## Commands by name
+- [[Alter Class|SQL-Alter-Class]]
+- [[Alter Cluster|SQL-Alter-Cluster]]
+- [[Alter Database|SQL-Alter-Database]]
+- [[Alter Property|SQL-Alter-Property]]
+- [[Explain|SQL-Explain]]
+- [[Create Class|SQL-Create-Class]]
+- [[Create Cluster|SQL-Create-Cluster]]
+- [[Create Edge|SQL-Create-Edge]]
+- [[Create Index|SQL-Create-Index]]
+- [[Create Link|SQL-Create-Link]]
+- [[Create Property|SQL-Create-Property]]
+- [[Create Vertex|SQL-Create-Vertex]]
+- [[Delete|SQL-Delete]]
+- [[Delete Edge|SQL-Delete-Edge]]
+- [[Delete Vertex|SQL-Delete-Vertex]]
+- [[Drop Class|SQL-Drop-Class]]
+- [[Drop Cluster|SQL-Drop-Cluster]]
+- [[Drop Index|SQL-Drop-Index]]
+- [[Drop Property|SQL-Drop-Property]]
+- [[Find References|SQL-Find-References]]
+- [[Grant|SQL-Grant]]
+- [[Insert|SQL-Insert]]
+- [[Rebuild Index|SQL-Rebuild-Index]]
+- [[Revoke|SQL-Revoke]]
+- [[Select|SQL-Query]]
+- [[Traverse|SQL-Traverse]]
+- [[Truncate Class|SQL-Truncate-Class]]
+- [[Truncate Cluster|SQL-Truncate-Cluster]]
+- [[Truncate Record|SQL-Truncate-Record]]
+- [[Update|SQL-Update]]
+
+## Commands by category
+| CRUD | Graph | Schema | Indexes | Security | Database|
+|----------|-------|--------|---------|---------|----------|
+| [[Select|SQL-Query]] | [[Create Vertex|SQL-Create-Vertex]] | [[Create Class|SQL-Create-Class]] | [[Create Index|SQL-Create-Index]]| [[Grant|SQL-Grant]] | [[Create Cluster|SQL-Create-Cluster]] |
+| [[Insert|SQL-Insert]] | [[Create Edge|SQL-Create-Edge]] |[[Alter Class|SQL-Alter-Class]] |[[Rebuild Index|SQL-Rebuild-Index]]  | [[Revoke|SQL-Revoke]] |[[Alter Cluster|SQL-Alter-Cluster]] |
+| [[Update|SQL-Update]] | [[Delete Vertex|SQL-Delete-Vertex]] |[[Drop Class|SQL-Drop-Class]] |[[Drop Index|SQL-Drop-Index]] | | [[Drop Cluster|SQL-Drop-Cluster]] |
+| [[Delete|SQL-Delete]] | [[Delete Edge|SQL-Delete-Edge]] | [[Create Property|SQL-Create-Property]] |
+| [[Traverse|SQL-Traverse]] | |  [[Alter Property|SQL-Alter-Property]] | [[Alter Database|SQL-Alter-Database]] |
+| [[Truncate Class|SQL-Truncate-Class]] | |  | [[Drop Property|SQL-Drop-Property]] |
+| [[Truncate Cluster|SQL-Truncate-Cluster]] |
+| [[Truncate Record|SQL-Truncate-Record]] |
+
+
+| [[Create Link|SQL-Create-Link]] |
+| [[Find References|SQL-Find-References]] |
+| [[Explain|SQL-Explain]] |
+
+## Introduction
+
 Although OrientDB is a NoSQL DBMS, it supports using SQL to execute queries and commands. Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by Orient DB.  This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
 
 Many SQL commands share the [[WHERE conditions|SQL-Where]]. Keywords and class names in OrientDB SQL are case insensitive.  Field names and values are case sensitive.  In these examples the keywords are in uppercase but this is not required.
@@ -11,29 +68,6 @@ The following is NOT equivalent.  Notice that the field name 'ID' is not the sam
 ```sql
 SELECT FROM MyClass WHERE ID = 1
 ```
-
-## Syntax
-- [[SQL expression syntax|SQL-Where]]
- - [[Where clause|SQL-Where]] 
- - [[Operators|SQL-Where#operators]]  
- - [[Functions|SQL-Where#functions]]
-
-## Commands
-- [[Select|SQL-Query]] used as command and for queries
-- [[Traverse|SQL-Traverse]] to cross records by relationships
-- [[Insert|SQL-Insert]] to insert new records
-- [[Update|SQL-Update]] to update one or more records
-- [[Delete|SQL-Delete]] to delete one or more records
-- [[Create Vertex|SQL-Create-Vertex]], [[Create Edge|SQL-Create-Edge]], [[Delete Edge|SQL-Delete-Edge]] and [[Delete Vertex|SQL-Delete-Vertex]] to work with graphs
-- [[Truncate Class|SQL-Truncate-Class]], [[Truncate Cluster|SQL-Truncate-Cluster]], [[Truncate Record|SQL-Truncate-Record]]
-- [[Grant|SQL-Grant]] and [[Revoke|SQL-Revoke]]
-- [[Create Cluster|SQL-Create-Cluster]], [[Drop Cluster|SQL-Drop-Cluster]], [[Alter Cluster|SQL-Alter-Cluster]],
-- [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [[Drop Class|SQL-Drop-Class]], [[Create Property|SQL-Create-Property]], [[Alter Property|SQL-Alter-Property]], [[Drop Property|SQL-Drop-Property]]
-- [[Create Index|SQL-Create-Index]], [[Rebuild Index|SQL-Rebuild-Index]], [[Drop Index|SQL-Drop-Index]]
-- [[Create Link|SQL-Create-Link]]
-- [[Find References|SQL-Find-References]]
-- [[Alter Database|SQL-Alter-Database]], [[Alter Cluster|SQL-Alter-Cluster]]
-- [[Explain|SQL-Explain]]
 
 ## Extra resources
 
