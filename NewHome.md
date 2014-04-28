@@ -1,4 +1,5 @@
 |Getting Started	|Developers	|Administrators	|Reference|
+|-----------------------|---------------|---------------|---------|
 |[Quick Start Guide](Quick-Start) | [API](Programming-Language-Bindings) | | |
 |[Installation](Install)  | | | |
 |[First Steps](Tutorial:-Document-and-graph-model)  | | | |
