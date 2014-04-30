@@ -10,7 +10,7 @@ INSERT INTO [class:]<class>|cluster:<cluster>|index:<index>
   [FROM <query>]
 ```
 
-INSERT INTO ... FROM query has been introduced in v1.7.
+_NOTE: INSERT INTO ... FROM query has been introduced in v1.7._
 
 ## Examples
 
