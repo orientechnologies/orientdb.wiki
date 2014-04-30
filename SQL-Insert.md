@@ -4,8 +4,10 @@ The **SQL Insert** command creates a new record into the database. Records can b
 
 ```sql
 INSERT INTO [class:]<class>|cluster:<cluster>|index:<index>
-  [(<field>[,]*) VALUES (<expression>[,]*)[,]*]|[SET <field> = <expression>|<sub-command>[,]*]|CONTENT {<JSON>}
+  [(<field>[,]*) VALUES (<expression>[,]*)[,]*]|[SET <field> = <expression>|<sub-command>[,]*]|CONTENT {<JSON>}|FROM <query>
 ```
+
+INSERT INTO ... FROM query has been introduced in v1.7.
 
 ## Examples
 
@@ -90,5 +92,22 @@ That will insert the document of type 'employee' in the cluster 'asiaemployee'.
 ```sql
 insert into Profile (name, address) values ('Luca', { "@type" : "d", "street" : "Melrose Avenue", "@version" : 0 } )
 ```
+
+### Insert from query
+
+#### Copy records in another class
+```sql
+insert into GermanyClient from ( select from Client where country = 'Germany' )
+```
+
+Will insert all the records from Client where the country is "Germany".
+
+#### Copy records in another class adding a field
+```sql
+insert into GermanyClient from ( select *, true as copied from Client where country = 'Germany' )
+```
+
+Will insert all the records from Client where the country is "Germany" and will add an additional field called "coped" with value true.
+
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
