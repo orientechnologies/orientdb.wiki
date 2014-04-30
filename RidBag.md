@@ -57,6 +57,9 @@ The flow of save/commit commands:
 #Serialization.
 > NOTE: This topic is rather for contributors or driver developers. OrietnDB users don't have to care about bag serialization
 
+Save and load operations are performed during save/load of owner of RidBag. Other operations are performed separately and have its own commands in binary protocol.
+
+##Serialization during save and load
 The bag is serialized in a binary format. If it is serialized into document by CSV serializer it's encoded with base64.
 
 The format is following:
@@ -69,20 +72,57 @@ The first byte is reserved for configuration. The bits of config byte define the
 
 If bag is embedded content has following 
 ```
-(size:int32)(link:rid)*
+(size:int)(link:rid)*
 ```
 
 If bag is tree based it doesn't serialize the content it serialize just a **collection pointer** that points where the tree structure is saved:
 ```
-(fileId:long)(pageIndex:long)(pageOffset:int)(size:int)(changesSize:int)[(changes)]
+(collectionPointer)(size:int)(changes)
 ```
+See also [serialization of collection pointer](#serialization-of-collection-pointer) and [rid bag changes](#serialization-of-rid-bag-changes)
+
 The cached size value is also saved to stream. It don't have to be recalculated in most cases.
 
-The _changes_ part is used by client to send changes to server. In all other cases _changesSize_ is 0
-Changes structure is the following:
+The _changes_ part is used by client to send changes to server. In all other cases _size_ of cahnges is 0
+
+##Size of rid bag
+Calculation of size for embedded rid bag is straight forward. But what about tree-based bag. 
+
+The issue there that we probably have some changes on client that have not been send to the server. On the other hand we probably have billions of records in bag on server. So we can't just calculate size on server because we don't know how to apply changes readjust that size regarding to changes on client. And in the same time calculation of size on client is inefficient because we had to iterate over big amount of records over the network.
+
+That's why following approach is used:
+- Client ask server for RidBag size and provide client changes
+- Server apply changes in memory to calculate size, but doesn't save them to bag.
+- New entries (documents that have never been saved) are not sent to server for recalculation, and the size is adjusted on client. New entries doesn't have an identity yet, but rid bag works only with identities. So to prevent miscalculation it is easier to add the count of not saved entries to calculated bag size on client.
+
+###REQUEST_RIDBAG_GET_SIZE network command
+__Request:__
 ```
-[(link:rid)(changeType:byte)(value:int)]*
+(treePointer:collectionPointer)(changes)
+```
+See also [serialization of collection pointer](#serialization-of-collection-pointer) and [rid bag changes](#serialization-of-rid-bag-changes)
+
+__Response:__
+```
+(size:int)
+```
+
+##Iteration over tree-based RidBag
+Iteration over tree-based RidBag could be implemented with **REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR** and **REQUEST_SBTREE_BONSAI_FIRST_KEY**.
+
+The iterator implementation should apply changes to the result before returning result to the user.
+
+**TODO**
+
+##Serialization of rid bag changes
+```
+(changesSize:int)[(link:rid)(changeType:byte)(value:int)]*
 ```
 changes could be 2 types:
 - **Diff** - value defines how the number of entries is changed for specific link.
 - **Absolute** - sets the number of entries of specified link. The number defined by value field. 
+
+##Serialization of collection pointer
+```
+(fileId:long)(pageIndex:long)(pageOffset:int)
+```
