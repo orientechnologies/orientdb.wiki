@@ -4,7 +4,10 @@ The **SQL Insert** command creates a new record into the database. Records can b
 
 ```sql
 INSERT INTO [class:]<class>|cluster:<cluster>|index:<index>
-  [(<field>[,]*) VALUES (<expression>[,]*)[,]*]|[SET <field> = <expression>|<sub-command>[,]*]|CONTENT {<JSON>}|FROM <query>
+  [(<field>[,]*) VALUES (<expression>[,]*)[,]*]|
+  [SET <field> = <expression>|<sub-command>[,]*]|
+  [CONTENT {<JSON>}]|
+  [FROM <query>]
 ```
 
 INSERT INTO ... FROM query has been introduced in v1.7.
