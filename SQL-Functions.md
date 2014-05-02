@@ -24,9 +24,9 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 ### out()
 
-Get the adjacent outgoing vertices starting from the current record as Vertex
+Get the adjacent outgoing vertices starting from the current record as Vertex.
 
-Syntax: ```out([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+Syntax: ```out([<label-1>][,<label-n>]*)```
 
 Available since: 1.4.0
 
@@ -38,9 +38,9 @@ SELECT out() from V - SELECT out('Car','Moto') from Vehicle
 
 ### in()
 
-Get the adjacent incoming vertices starting from the current record as Vertex
+Get the adjacent incoming vertices starting from the current record as Vertex.
 
-Syntax: ```in([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+Syntax: ```in([<label-1>][,<label-n>]*)```
 
 Available since: 1.4.0
 
@@ -52,30 +52,44 @@ SELECT in() from V - SELECT in('Car','Moto') from Vehicle
 
 ### both()
 
-Get the adjacent outgoing and incoming vertices starting from the current record as Vertex
+Get the adjacent outgoing and incoming vertices starting from the current record as Vertex.
 
-Syntax: ```both([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+Syntax: ```both([<label1>][,<label-n>]*)```
 
 Available since: 1.4.0
 
 #### Example
 
+Get all the incoming and outgoing vertices from vertex with rid #13:33:
+
 ```sql
-SELECT both() from V - SELECT both('Car','Moto') from Vehicle
+SELECT both() from #13:33
+```
+
+Get all the incoming and outgoing vertices of type Car and Moto from vertex with rid #13:33:
+
+```sql
+SELECT both('Car','Moto') from Vehicle
 ```
 
 ### outE()
 
-Get the adjacent outgoing edges starting from the current record as Vertex
+Get the adjacent outgoing edges starting from the current record as Vertex.
 
-Syntax: ```outE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+Syntax: ```outE([<label1>][,<label-n>]*)```
 
 Available since: 1.4.0
 
 #### Example
 
+Get all the outgoing edges from all the vertices:
 ```sql
-SELECT outE() from V - SELECT outE('Car','Moto') from Vehicle
+SELECT outE() from V
+```
+
+Get all the outgoing edges of type Car ad Moto from all the Vehicle vertices:
+```sql
+SELECT outE('Car','Moto') from Vehicle
 ```
 
 Available since: 1.4.0
@@ -84,17 +98,40 @@ Available since: 1.4.0
 
 ### inE()
 
-Get the adjacent incoming edges starting from the current record as Vertex
+Get the adjacent incoming edges starting from the current record as Vertex.
 
-Syntax: ```inE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+Syntax: ```inE([<label1>][,<label-n>]*)```
 
 #### Example
 
+Get all the incoming edges from all the vertices:
+
 ```sql
-SELECT inE() from V - SELECT inE('Car','Moto') from Vehicle
+SELECT inE() from V
 ```
 
-|bothE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing and incoming edges starting from the current record as Vertex|SELECT bothE() from V - SELECT bothE('Car','Moto') from Vehicle|1.4.0|
+Get all the incoming edges of type Car ad Moto from all the Vehicle vertices:
+```sql
+SELECT inE('Car','Moto') from Vehicle
+```
+
+### bothE()
+
+Get the adjacent outgoing and incoming edges starting from the current record as Vertex.
+
+Syntax: ```bothE([<label1>][,<label-n>]*)```
+
+
+#### Example
+Get both incoming and outgoingedges from all the vertices:
+```sql
+SELECT bothE() from V
+```
+
+Get both incoming and outgoing edges of type Car ad Moto from all the Vehicle vertices:
+```sql
+SELECT bothE('Car','Moto') from Vehicle
+```
 
 Available since: 1.4.0
 
