@@ -22,13 +22,37 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 ## Bundled functions
 
-|Name    |Description    |Example    |Available since    |
-|--------|---------------|-----------|-------------------|
-|out([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing vertices starting from the current record as Vertex|SELECT out() from V - SELECT out('Car','Moto') from Vehicle|1.4.0|
+### out([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)
 
-|in([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent incoming vertices starting from the current record as Vertex|SELECT in() from V - SELECT in('Car','Moto') from Vehicle|1.4.0|
+Get the adjacent outgoing vertices starting from the current record as Vertex
 
-|both([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing and incoming vertices starting from the current record as Vertex|SELECT both() from V - SELECT both('Car','Moto') from Vehicle|1.4.0|
+Available since: 1.4.0
+
+#### Example
+
+SELECT out() from V - SELECT out('Car','Moto') from Vehicle
+
+
+### in([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)
+
+Get the adjacent incoming vertices starting from the current record as Vertex
+
+Available since: 1.4.0
+
+#### Example
+
+SELECT in() from V - SELECT in('Car','Moto') from Vehicle
+
+### both([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)
+
+Get the adjacent outgoing and incoming vertices starting from the current record as Vertex
+
+Available since: 1.4.0
+
+#### Example
+
+SELECT both() from V - SELECT both('Car','Moto') from Vehicle
+
 
 |outE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing edges starting from the current record as Vertex|SELECT outE() from V - SELECT outE('Car','Moto') from Vehicle|1.4.0|
 
