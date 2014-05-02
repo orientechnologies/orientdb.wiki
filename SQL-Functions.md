@@ -91,10 +91,7 @@ Get all the outgoing edges of type Car ad Moto from all the Vehicle vertices:
 ```sql
 SELECT outE('Car','Moto') from Vehicle
 ```
-
-Available since: 1.4.0
-
-#### Example
+---
 
 ### inE()
 
