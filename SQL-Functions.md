@@ -22,53 +22,113 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 ## Bundled functions
 
-### out([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)
+### out()
 
 Get the adjacent outgoing vertices starting from the current record as Vertex
 
+Syntax: ```out([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+
 Available since: 1.4.0
 
 #### Example
 
+```sql
 SELECT out() from V - SELECT out('Car','Moto') from Vehicle
+```
 
-
-### in([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)
+### in()
 
 Get the adjacent incoming vertices starting from the current record as Vertex
 
+Syntax: ```in([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+
 Available since: 1.4.0
 
 #### Example
 
+```sql
 SELECT in() from V - SELECT in('Car','Moto') from Vehicle
+```
 
-### both([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)
+### both()
 
 Get the adjacent outgoing and incoming vertices starting from the current record as Vertex
 
+Syntax: ```both([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+
 Available since: 1.4.0
 
 #### Example
 
+```sql
 SELECT both() from V - SELECT both('Car','Moto') from Vehicle
+```
 
+### outE()
 
-|outE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing edges starting from the current record as Vertex|SELECT outE() from V - SELECT outE('Car','Moto') from Vehicle|1.4.0|
+Get the adjacent outgoing edges starting from the current record as Vertex
 
-|inE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent incoming edges starting from the current record as Vertex|SELECT inE() from V - SELECT inE('Car','Moto') from Vehicle|1.4.0|
+Syntax: ```outE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+
+Available since: 1.4.0
+
+#### Example
+
+```sql
+SELECT outE() from V - SELECT outE('Car','Moto') from Vehicle
+```
+
+Available since: 1.4.0
+
+#### Example
+
+### inE()
+
+Get the adjacent incoming edges starting from the current record as Vertex
+
+Syntax: ```inE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)```
+
+#### Example
+
+```sql
+SELECT inE() from V - SELECT inE('Car','Moto') from Vehicle
+```
 
 |bothE([&lt;field&#124;value&gt;][,&lt;field&#124;value&gt;]*)|Get the adjacent outgoing and incoming edges starting from the current record as Vertex|SELECT bothE() from V - SELECT bothE('Car','Moto') from Vehicle|1.4.0|
 
+Available since: 1.4.0
+
+#### Example
+
 |outV()|Get outgoing vertices starting from the current record as Edge|SELECT outV() from E|1.4.0|
+
+Available since: 1.4.0
+
+#### Example
 
 |inV()|Get incoming vertices starting from the current record as Edge|SELECT inV() from E|1.4.0|
 
+Available since: 1.4.0
+
+#### Example
+
 |eval('&lt;expression&gt;')|Evaluates the expression between quotes (or double quotes)|SELECT eval('price * 120 / 100 - discount') as finalPrice from Order|1.4.0|
+
+Available since: 1.4.0
+
+#### Example
 
 |coalesce(&lt;field&#124;value&gt;)|the first field/value not null parameter. if no field/value is not null, returns null|SELECT coalesce(amount, amount2, amount3) from Account|1.3.0|
 
+Available since: 1.4.0
+
+#### Example
+
 |ifnull(&lt;field&#124;value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field&#124;value&gt;]*)|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null|SELECT ifnull(salary, 0) from Account|1.3.0|
+
+Available since: 1.4.0
+
+#### Example
 
 |expand(&lt;field&gt;)|Expands the collection in the field &lt;field&gt; and use it as result|select expand( addresses ) from Account. This replaces the flatten() now deprecated|1.4.0|
 
