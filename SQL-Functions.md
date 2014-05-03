@@ -26,20 +26,21 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 
 
-| Graph | Math  | Collections | Misc  |       |
-|-------|-------|-------------|-------|-------|
+| Graph | Math  | Collections | Misc  |
+|-------|-------|-------------|-------|
 |[out()](SQL-Functions#out)|[eval()](SQL-Functions#eval)|[set()](SQL-Functions#set)|[date()](SQL-Functions#date)
 |[in()](SQL-Functions#in)|[min()](SQL-Functions#min)|[map()](SQL-Functions#map)|[sysdate()](SQL-Functions#sysdate)
 |[both()](SQL-Functions#both)|[max()](SQL-Functions#max)|[list()](SQL-Functions#list)|[format()](SQL-Functions#format)
 |[outE()](SQL-Functions#outE)|[sum()](SQL-Functions#sum)|[difference()](SQL-Functions#difference)|[distance()](SQL-Functions#distance)
-|[inE()](SQL-Functions#inE)|[shortestPath()](SQL-Functions#shortestPath)|[first()](SQL-Functions#first)|[ifnull()](SQL-Functions#ifnull)
-|[bothE()](SQL-Functions#bothE)|[dijkstra()](SQL-Functions#dijkstra)|[intersect()](SQL-Functions#intersect)|[coalescence()](SQL-Functions#coalescence)
+|[inE()](SQL-Functions#inE)||[first()](SQL-Functions#first)|[ifnull()](SQL-Functions#ifnull)
+|[bothE()](SQL-Functions#bothE)||[intersect()](SQL-Functions#intersect)|[coalescence()](SQL-Functions#coalescence)
 |[outV()](SQL-Functions#outV)|[avg()](SQL-Functions#avg)|[distinct()](SQL-Functions#distinct)|
 |[inV()](SQL-Functions#inV)|[count()](SQL-Functions#count)|[expand()](SQL-Functions#expand)|
-|[traversedElement()](SQL-Functions#traversedElement)||[union()](SQL-Functions#union)|[flatten()](SQL-Functions#flatten)
-|[traversedVertex()](SQL-Functions#traversedVertex)|||
+|[traversedElement()](SQL-Functions#traversedElement)||[union()](SQL-Functions#union)|
+|[traversedVertex()](SQL-Functions#traversedVertex)||[flatten()](SQL-Functions#flatten)|[last()](SQL-Functions#last)|
 |[traversedEdge()](SQL-Functions#traversedEdge)|||
-
+|[shortestPath()](SQL-Functions#shortestPath)|
+|[dijkstra()](SQL-Functions#dijkstra)|
 
 ### Functions by name
 
@@ -288,6 +289,20 @@ Available since: 1.2.0
 
 ```sql
 select first( addresses ) from Account
+```
+---
+### last()
+
+Retrieves only the last item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value.
+
+Syntax: ```last(<field>)```
+
+Available since: 1.2.0
+
+#### Example
+
+```sql
+select last( addresses ) from Account
 ```
 ---
 ### count()
