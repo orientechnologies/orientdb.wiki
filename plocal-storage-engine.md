@@ -1,4 +1,5 @@
-plocal storage engine is intended to be used as durable replacement of local storage.
+Paginated Local storage engine, also called as **"plocal"**, is intended to be used as durable replacement of the previous [local storage](local-storage-engine).
+
 plocal storage is based on principle that using disk cache which contains disk data that are split by fixed size portions (pages) and write ahead logging approach (when changes in page are logged first in so called durable storage) we can achieve following characteristics:
 
 1. Operations on single page are atomic.
