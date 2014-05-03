@@ -130,6 +130,7 @@ Get the adjacent outgoing and incoming edges starting from the current record as
 
 Syntax: ```bothE([<label1>][,<label-n>]*)```
 
+Available since: 1.4.0
 
 #### Example
 Get both incoming and outgoingedges from all the vertices:
@@ -142,90 +143,113 @@ Get both incoming and outgoing edges of type Car ad Moto from all the Vehicle ve
 SELECT bothE('Car','Moto') from Vehicle
 ```
 
+### outV()
+
+Get outgoing vertices starting from the current record as Edge.
+
+Syntax: ```outV()```
+
 Available since: 1.4.0
 
-#### Example
-
-|outV()|Get outgoing vertices starting from the current record as Edge
 #### Example
 
 ```sql
 SELECT outV() from E
 ```
 
+### inV()
+
+Get incoming vertices starting from the current record as Edge.
+
+Syntax: ```inV()```
+
 Available since: 1.4.0
 
-#### Example
-
-|inV()|Get incoming vertices starting from the current record as Edge
 #### Example
 
 ```sql
 SELECT inV() from E
 ```
 
+### eval()
+
+Syntax: ```eval('<expression>')```
+
+Evaluates the expression between quotes (or double quotes).
+
 Available since: 1.4.0
 
-#### Example
-
-|eval('&lt;expression&gt;')|Evaluates the expression between quotes (or double quotes)
 #### Example
 
 ```sql
 SELECT eval('price * 120 / 100 - discount') as finalPrice from Order
 ```
 
-Available since: 1.4.0
+### coalesce()
 
-#### Example
+Returns the first field/value not null parameter. if no field/value is not null, returns null.
 
-|coalesce(&lt;field&#124;value&gt;)|the first field/value not null parameter. if no field/value is not null, returns null
+Syntax: ```coalesce(&lt;field&#124;value&gt;)```
+
+Available since: 1.3.0
+
 #### Example
 
 ```sql
 SELECT coalesce(amount, amount2, amount3) from Account
 ```
 
+### ifnull()
+
+Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null.
+
+Syntax: ```ifnull(&lt;field&#124;value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field&#124;value&gt;]*)```
+
 Available since: 1.3.0
 
-#### Example
-
-|ifnull(&lt;field&#124;value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field&#124;value&gt;]*)|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null
 #### Example
 
 ```sql
 SELECT ifnull(salary, 0) from Account
 ```
 
-Available since: 1.3.0
-
 ---
 ### expand()
 
-|expand(&lt;field&gt;)|Expands the collection in the field &lt;field&gt; and use it as result
+Expands the collection in the field <field> and use it as result.
+
+Available since: 1.4.0
+
+Syntax: ```expand(<field>)
+
 #### Example
 
 ```sql
 select expand( addresses ) from Account. This replaces the flatten() now deprecated
 ```
 
-Available since: 1.4.0
-
 ---
 ### flatten()
 
-|flatten(&lt;field&gt;)|_Deprecated, use the EXPAND() instead_ Extracts the collection in the field &lt;field&gt; and use it as result
+_Deprecated, use the EXPAND() instead_. Extracts the collection in the field <field> and use it as result.
+
+Syntax: ```flatten(<field>)
+
+Available since: 1.0rc1
+
 #### Example
 
 ```sql
 select flatten( addresses ) from Account
 ```
-
-Available since: 1.0rc1
 ---
 ### first()
 
-|first(&lt;field&gt;)|Retrieves only the first item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value
+Syntax: ```first(<field>)
+
+Retrieves only the first item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value.
+
+
 #### Example
 
 ```sql
@@ -236,123 +260,155 @@ Available since: 1.2.0
 ---
 ### count()
 
-|count(&lt;field&gt;&#124;\*)|Counts the records that match the query condition. If \* is not used as a field, then the record will be counted only if the field content is not null
+Counts the records that match the query condition. If \* is not used as a field, then the record will be counted only if the field content is not null.
+
+Syntax: ```count(<field>&#124;\*)
+
+Available since: 0.9.25
+
 #### Example
 
 ```sql
 select count(*) from Account
 ```
-
-Available since: 0.9.25
 ---
 ### min()
 
-|min(&lt;field&gt;)|Returns the minimum value
+Returns the minimum value. If invoked with more than one parameters, the function doesn't aggregate, but returns the minimum value between all the arguments.
+
+Syntax: ```min(<field> [, <field-n>]* )
+
+Available since: 0.9.25
+
 #### Example
 
+Returns the minimum salary of all the Account records:
 ```sql
 select min(salary) from Account
 ```
-
-|min(&lt;field&gt; [, &lt;field&gt;]*)|Returns the minimum value between all the values taken as argument
-#### Example
-
+Returns the minimum value between 'salary1', 'salary2' and 'salary3' fields.
 ```sql
 select min(salary1, salary2, salary3) from Account
 ```
 
-Available since: 0.9.25
----
 ### max()
 
-|max(&lt;field&gt;)|Returns the maximum value|select max(salary) from Account|0.9.25|
-|max(&lt;field&gt; [, &lt;field&gt;]*)|Returns the maximum value between all the values taken as argument
+Returns the maximum value. If invoked with more than one parameters, the function doesn't aggregate, but returns the maximum value between all the arguments.
+
+Syntax: ```max(<field> [, <field-n>]* )
+
+Available since: 0.9.25
+
 #### Example
 
+Returns the maximum salary of all the Account records:
+```sql
+select max(salary) from Account.
+```
+
+Returns the maximum value between 'salary1', 'salary2' and 'salary3' fields.
 ```sql
 select max(salary1, salary2, salary3) from Account
 ```
-
-Available since: 0.9.25
 ---
 ### avg()
 
-|avg(&lt;field&gt;)|Returns the average value
+Returns the average value.
+
+Syntax: ```avg(<field>)
+
+Available since: 0.9.25
+
 #### Example
 
 ```sql
 select avg(salary) from Account
 ```
 
-Available since: 0.9.25
-
 ---
 ### sum()
 
-|sum(&lt;field&gt;)|Returns the sum of all the values returned
+Syntax: ```sum(<field>)
+
+Returns the sum of all the values returned.
+
+Available since: 0.9.25
+
 #### Example
 
 ```sql
 select average(salary) from Account
 ```
-
-Available since: 0.9.25
 ---
 ### date()
 
-|date(```<date-as-string> [<format>] [,<timezone>]```)|Returns a date formatting a string. &lt;date-as-string&gt; is the date in string format, and &lt;format&gt; is the date format following these [rules](http://download.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html). If no format is specified, then the default database format is used
+Returns a date formatting a string. &lt;date-as-string&gt; is the date in string format, and &lt;format&gt; is the date format following these [rules](http://download.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html). If no format is specified, then the default database format is used.
+
+Syntax: ```date(```<date-as-string> [<format>] [,<timezone>]```)
+
+Available since: 0.9.25
+
 #### Example
 
 ```sql
 select from Account where created <= date('2012-07-02', 'yyyy-MM-dd')
 ```
-
-
-Available since: 0.9.25
 ---
 ### sysdate()
 
-|sysdate(```[<format>] [,<timezone>]```)|Returns the current date time
+Returns the current date time.
+
+Syntax: ```sysdate(```[<format>] [,<timezone>]```)
+
+Available since: 0.9.25
+
 #### Example
 
 ```sql
 select sysdate('dd-MM-yyyy') from Account
 ```
-
-Available since: 0.9.25
 ---
 ### format()
 
-|format(&lt;format&gt;, &lt;arg1&gt; [the values using the [http://pubs.opengroup.org/onlinepubs/9699919799/functions/printf.html printf()](,&lt;argN&gt;]*)|Formats) and [String.format()](http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html) conventions. Look [here for more information](http://download.oracle.com/javase/1.5.0/docs/api/java/util/Formatter.html#syntax).
+Formats a value using the [String.format()](http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html) conventions. Look [here for more information](http://download.oracle.com/javase/1.5.0/docs/api/java/util/Formatter.html#syntax).
+
+Syntax: ```format( <format> [,<arg1> ](,<arg-n>]*)
+
+Available since: 0.9.25
+
 #### Example
 
 ```sql
 select format("%d - Mr. %s %s (%s)", id, name, surname, address) from Account
 ```
-
-Available since: 0.9.25
 ---
 ### dijkstra()
 
-|dijkstra(&lt;sourceVertex&gt;, &lt;destinationVertex&gt;, &lt;weightEdgeFieldName&gt; [the cheapest path between two vertices using the [http://en.wikipedia.org/wiki/Dijkstra's_algorithm Dijkstra algorithm](,&lt;direction&gt;])|Returns) where the **weightEdgeFieldName** parameter is the field containing the weight. Direction can be OUT (default), IN or BOTH
+Returns the cheapest path between two vertices using the [http://en.wikipedia.org/wiki/Dijkstra's_algorithm Dijkstra algorithm] where the **weightEdgeFieldName** parameter is the field containing the weight. Direction can be OUT (default), IN or BOTH.
+
+Syntax: ```dijkstra(<sourceVertex>, <destinationVertex>, <weightEdgeFieldName> [, <direction>])
+
+Available since: 1.3.0
+
 #### Example
 
 ```sql
 select dijkstra($current, #8:10, 'weight') from V
 ```
-
-Available since: 1.3.0
 ---
 ### shortestPath()
 
-|shortestPath(&lt;sourceVertex&gt;, &lt;destinationVertex&gt;)|the shortest path between two vertices. Direction can be OUT (default), IN or BOTH
+Returns the shortest path between two vertices. Direction can be OUT (default), IN or BOTH.
+
+Syntax: ```shortestPath( <sourceVertex>, <destinationVertex> [, <direction>])
+
+Available since: 1.3.0
+
 #### Example
 
 ```sql
 select shortestPath(#8:32, #8:10, 'BOTH')
 ```
-
-Available since: 1.3.0
 ---
 ### distance()
 
@@ -367,7 +423,7 @@ Available since: 0.9.25
 ---
 ### distinct()
 
-|distinct(&lt;field&gt;)|Retrieves only unique data entries depending on the field you have specified as argument. The main differences with standard SQL DISTINCT are that in OrientDB is a function with parenthesis and only one field can be specified
+|distinct(<field>)|Retrieves only unique data entries depending on the field you have specified as argument. The main differences with standard SQL DISTINCT are that in OrientDB is a function with parenthesis and only one field can be specified
 #### Example
 
 ```sql
@@ -421,7 +477,7 @@ select difference(inEdges, outEdges) from OGraphVertex
 Available since: 1.0rc2
 ### set()
 
-|set(&lt;field&gt;)|Add a value to a set. The first time the set is created. If &lt;value&gt; is a collection, then is merged with the set, otherwise &lt;value&gt; is added to the set
+|set(<field>)|Add a value to a set. The first time the set is created. If &lt;value&gt; is a collection, then is merged with the set, otherwise &lt;value&gt; is added to the set
 #### Example
 
 ```sql
@@ -432,7 +488,7 @@ Available since: 1.2.0
 ---
 ### list()
 
-|list(&lt;field&gt;)|Add a value to a list. The first time the list is created. If &lt;value&gt; is a collection, then is merged with the list, otherwise &lt;value&gt; is added to the list
+|list(<field>)|Add a value to a list. The first time the list is created. If &lt;value&gt; is a collection, then is merged with the list, otherwise &lt;value&gt; is added to the list
 #### Example
 
 ```sql
@@ -443,7 +499,7 @@ Available since: 1.2.0
 ---
 ### map()
 
-|map(&lt;field&gt;&#124;&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry
+|map(<field>&#124;&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry
 #### Example
 
 ```sql
