@@ -11,32 +11,32 @@ To tune OrientDB look at the [[Configuration]] settings.
 ## Platforms
 - [[Performance analysis on ZFS|http://carloprad.blogspot.it/2014/03/orientdb-on-zfs-performance-analysis.html]]
 
-## General settings
-### JVM settings
+## Memory settings
+### Server and Embedded settings
+These settings are valid for both Server component and the JVM where is running the Java application that use OrientDB in Embedded Mode, by using directly [plocal](plocal-storage-engine).
 
-The JVM settings suggested when you run your application that uses OrientDB are:
+The most important thing on tuning is assuring the memory settings are correct. What can make the real difference is the right balancing between the heap and the virtual memory used by Memory Mapping, specially on large datasets (GBs, TBs and more) where the in memory cache structures count less than raw IO.
+
+For example if you can assign maximum 8GB to the Java process, it's usually better assigning small heap and large disk cache buffer (off-heap memory). So rather than:
+
+```
+    java -Xmx8g ...
+```
+
+You could instead try this:
+```
+    java -Xmx800m -Dstorage.diskCache.bufferSize=7200 ...
+```
+
+The **storage.diskCache.bufferSize** setting (with old "local" storage it was **file.mmap.maxMemory**) is in MB and tells how much memory to use for [Disk Cache](plocal-storage-disk-cache) component. By default is 4GB.
+
+_NOTE: If the sum of maximum heap and disk cache buffer is too high, could cause the OS to swap with huge slow down._
+
+## JVM settings
+JVM settings are encoded in server.sh (and server.bat) batch files. You can change them to tune the JVM according to your usage and hw/sw settings. We found these setting work well on most configurations:
 ```java
     -server -XX:+AggressiveOpts -XX:CompileThreshold=200
 ```
-### Memory optimization
-
-What can make the difference is the right balancing between the heap and the virtual memory used by Memory Mapping, specially on large datasets (GBs, TBs and more) where the in memory cache structures count less than raw IO.
-
-For example if you can assign 4GB to the Java process, it could be better assigning small heap and large Virtual Memory. Rather than:
-
-```
-    java -Xmx4g ...
-```
-You could instead try this:
-```
-    java -Xmx800m -Dfile.mmap.maxMemory=3.2gb ...
-```
-
-The parameter **file.mmap.maxMemory** tells how much memory to use for the Memory Mapping at the storage level. The default value for 32-bit systems is very tiny (134 Mb) but with 32-bit architecture you have a lot of limitation and you need to pay attention to set it too large. On 64 bit systems I suggest to set it to: <code>( os tot memory - orientdb heap ) * 85%</code>. 85% should be reduced when you're running other memory expensive process on your OS.
-
-On 64 bit systems the default value is <code>(maxOsMemory - maxProcessHeapMemory) / 2</code>.
-
-*NOTE: If you use too much memory your system will goes in swap and the entire machine will slow down. Play with this parameter in order to find the best value for your configuration.*
 
 ### High concurrent updates
 
@@ -71,12 +71,6 @@ try{
   ((OStorageEmbedded)db.getStorage()).releaseSharedLock(record.getIdentity());
 }
 ```
-
-### File System access strategy
-
-This is more technical. It tells to the storage engine the strategy to use when access to the file system. Previous versions always used the 0 strategy, namely uses Memory Mapping techniques for all. Mode 1 tells to use Memory Mapping but on reads only if there is room in memory, otherwise regular Java NIO file channel read will be used. The strategy 2 is more conservative since reads will use Memory Mapping only if the requested data has already been loaded in memory. The strategy 3 means use Memory Mapping until there is space in the pool, then use regular Java NIO file channel read/write. Strategy 4 means don't use Memory Mapping at all.
-
-By default the strategy 1 is used, but feel free to test the others to know what is the best for your use case.
 
 ## Remote connections
 
@@ -118,7 +112,7 @@ Example of configuration by using database properties:
 
 If you see a lot of messages like:
 ```
-    WARNIGN: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level 
+    WARNING: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level 
 ```
 means that probably default timeouts are too low and server side operation need more time to complete. It's strongly suggested you enlarge your timeout only after tried to enlarge the [Network Connection Pool](#Network_Connection_Pool). The timeout parameters to tune are:
 - <code>network.lockTimeout</code>, the timeout in ms to acquire a lock against a channel. The default is 15 seconds.
