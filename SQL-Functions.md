@@ -37,8 +37,8 @@ In this case `first()` function doesn't aggregate everything in only one record,
 |[outV()](SQL-Functions#outV)|[avg()](SQL-Functions#avg)|[distinct()](SQL-Functions#distinct)|
 |[inV()](SQL-Functions#inV)|[count()](SQL-Functions#count)|[expand()](SQL-Functions#expand)|
 |[traversedElement()](SQL-Functions#traversedElement)||[union()](SQL-Functions#union)|
-|[traversedVertex()](SQL-Functions#traversedVertex)||[flatten()](SQL-Functions#flatten)|[last()](SQL-Functions#last)|
-|[traversedEdge()](SQL-Functions#traversedEdge)|||
+|[traversedVertex()](SQL-Functions#traversedVertex)||[flatten()](SQL-Functions#flatten)|
+|[traversedEdge()](SQL-Functions#traversedEdge)||[last()](SQL-Functions#last)|
 |[shortestPath()](SQL-Functions#shortestPath)|
 |[dijkstra()](SQL-Functions#dijkstra)|
 
