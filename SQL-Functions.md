@@ -220,7 +220,7 @@ Expands the collection in the field <field> and use it as result.
 
 Available since: 1.4.0
 
-Syntax: ```expand(<field>)
+Syntax: ```expand(<field>)```
 
 #### Example
 
@@ -231,9 +231,11 @@ select expand( addresses ) from Account. This replaces the flatten() now depreca
 ---
 ### flatten()
 
-_Deprecated, use the EXPAND() instead_. Extracts the collection in the field <field> and use it as result.
+_Deprecated, use the EXPAND() instead_.
 
-Syntax: ```flatten(<field>)
+Extracts the collection in the field <field> and use it as result.
+
+Syntax: ```flatten(<field>)```
 
 Available since: 1.0rc1
 
@@ -245,24 +247,23 @@ select flatten( addresses ) from Account
 ---
 ### first()
 
-Syntax: ```first(<field>)
-
 Retrieves only the first item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value.
 
+Syntax: ```first(<field>)```
+
+Available since: 1.2.0
 
 #### Example
 
 ```sql
 select first( addresses ) from Account
 ```
-
-Available since: 1.2.0
 ---
 ### count()
 
 Counts the records that match the query condition. If \* is not used as a field, then the record will be counted only if the field content is not null.
 
-Syntax: ```count(<field>&#124;\*)
+Syntax: ```count(<field>)```
 
 Available since: 0.9.25
 
@@ -276,7 +277,7 @@ select count(*) from Account
 
 Returns the minimum value. If invoked with more than one parameters, the function doesn't aggregate, but returns the minimum value between all the arguments.
 
-Syntax: ```min(<field> [, <field-n>]* )
+Syntax: ```min(<field> [, <field-n>]* )```
 
 Available since: 0.9.25
 
@@ -295,7 +296,7 @@ select min(salary1, salary2, salary3) from Account
 
 Returns the maximum value. If invoked with more than one parameters, the function doesn't aggregate, but returns the maximum value between all the arguments.
 
-Syntax: ```max(<field> [, <field-n>]* )
+Syntax: ```max(<field> [, <field-n>]* )```
 
 Available since: 0.9.25
 
@@ -315,7 +316,7 @@ select max(salary1, salary2, salary3) from Account
 
 Returns the average value.
 
-Syntax: ```avg(<field>)
+Syntax: ```avg(<field>)```
 
 Available since: 0.9.25
 
@@ -328,7 +329,7 @@ select avg(salary) from Account
 ---
 ### sum()
 
-Syntax: ```sum(<field>)
+Syntax: ```sum(<field>)```
 
 Returns the sum of all the values returned.
 
@@ -344,7 +345,7 @@ select average(salary) from Account
 
 Returns a date formatting a string. &lt;date-as-string&gt; is the date in string format, and &lt;format&gt; is the date format following these [rules](http://download.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html). If no format is specified, then the default database format is used.
 
-Syntax: ```date(```<date-as-string> [<format>] [,<timezone>]```)
+Syntax: ```date( <date-as-string> [<format>] [,<timezone>] )```
 
 Available since: 0.9.25
 
@@ -358,7 +359,7 @@ select from Account where created <= date('2012-07-02', 'yyyy-MM-dd')
 
 Returns the current date time.
 
-Syntax: ```sysdate(```[<format>] [,<timezone>]```)
+Syntax: ```sysdate( [<format>] [,<timezone>] )```
 
 Available since: 0.9.25
 
@@ -372,7 +373,7 @@ select sysdate('dd-MM-yyyy') from Account
 
 Formats a value using the [String.format()](http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html) conventions. Look [here for more information](http://download.oracle.com/javase/1.5.0/docs/api/java/util/Formatter.html#syntax).
 
-Syntax: ```format( <format> [,<arg1> ](,<arg-n>]*)
+Syntax: ```format( <format> [,<arg1> ](,<arg-n>]*)```
 
 Available since: 0.9.25
 
@@ -386,7 +387,7 @@ select format("%d - Mr. %s %s (%s)", id, name, surname, address) from Account
 
 Returns the cheapest path between two vertices using the [http://en.wikipedia.org/wiki/Dijkstra's_algorithm Dijkstra algorithm] where the **weightEdgeFieldName** parameter is the field containing the weight. Direction can be OUT (default), IN or BOTH.
 
-Syntax: ```dijkstra(<sourceVertex>, <destinationVertex>, <weightEdgeFieldName> [, <direction>])
+Syntax: ```dijkstra(<sourceVertex>, <destinationVertex>, <weightEdgeFieldName> [, <direction>])```
 
 Available since: 1.3.0
 
@@ -400,7 +401,7 @@ select dijkstra($current, #8:10, 'weight') from V
 
 Returns the shortest path between two vertices. Direction can be OUT (default), IN or BOTH.
 
-Syntax: ```shortestPath( <sourceVertex>, <destinationVertex> [, <direction>])
+Syntax: ```shortestPath( <sourceVertex>, <destinationVertex> [, <direction>])```
 
 Available since: 1.3.0
 
@@ -412,29 +413,40 @@ select shortestPath(#8:32, #8:10, 'BOTH')
 ---
 ### distance()
 
-|distance()|Computes the distance between two points in the globe using the Haversine algorithm. Coordinates must be as degrees
+Syntax: ```distance( <x-field>, <y-field>, <x-value>, <y-value> )```
+
+Returns the distance between two points in the globe using the Haversine algorithm. Coordinates must be as degrees.
+
+Available since: 0.9.25
+
 #### Example
 
 ```sql
-where distance(x, y,52.20472, 0.14056 ) <= 30
+select from POI where distance(x, y, 52.20472, 0.14056 ) <= 30
 ```
-
-Available since: 0.9.25
 ---
 ### distinct()
 
-|distinct(<field>)|Retrieves only unique data entries depending on the field you have specified as argument. The main differences with standard SQL DISTINCT are that in OrientDB is a function with parenthesis and only one field can be specified
+Syntax: ```distinct(<field>)```
+
+Retrieves only unique data entries depending on the field you have specified as argument. The main differences with standard SQL DISTINCT are that in OrientDB is a function with parenthesis and only one field can be specified.
+
+Available since: 1.0rc2
+
 #### Example
 
 ```sql
 select distinct(name) from City
 ```
-
-Available since: 1.0rc2
 ---
 ### union()
 
-|union(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, a UNION of the collections received as parameters. Works also with no collection values
+Syntax: ```union(<field> [,<field-n>]*)```
+
+Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, a UNION of the collections received as parameters. Works also with no collection values.
+
+Available since: 1.0rc2
+
 #### Example
 
 ```sql
@@ -444,12 +456,15 @@ select union(friends) from profile
 ```sql
 select union(inEdges, outEdges) from OGraphVertex where label = 'test'
 ```
-
-Available since: 1.0rc2
 ---
 ### intersect()
 
-|intersect(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the INTERSECTION of the collections received as parameters
+Syntax: ```intersect(<field> [,<field-n>]*)```
+
+Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the INTERSECTION of the collections received as parameters.
+
+Available since: 1.0rc2
+
 #### Example
 
 ```sql
@@ -459,12 +474,15 @@ select intersect(friends) from profile where jobTitle = 'programmer'
 ```sql
 select intersect(inEdges, outEdges) from OGraphVertex
 ```
-
-Available since: 1.0rc2
 ---
 ### difference()
 
-|difference(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the DIFFERENCE between the collections received as parameters
+Syntax: ```difference(<field> [,<field-n>]*)```
+
+Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the DIFFERENCE between the collections received as parameters.
+
+Available since: 1.0rc2
+
 #### Example
 
 ```sql
@@ -474,41 +492,120 @@ select difference(tags) from book
 select difference(inEdges, outEdges) from OGraphVertex
 ```
 
-Available since: 1.0rc2
 ### set()
 
-|set(<field>)|Add a value to a set. The first time the set is created. If &lt;value&gt; is a collection, then is merged with the set, otherwise &lt;value&gt; is added to the set
+Adds a value to a set. The first time the set is created. If ```<value>``` is a collection, then is merged with the set, otherwise ```<value>``` is added to the set.
+
+Syntax: ```set(<field>)```
+
+Available since: 1.2.0
+
 #### Example
 
 ```sql
 SELECT name, set(roles.name) as roles FROM OUser
 ```
-
-Available since: 1.2.0
 ---
 ### list()
 
-|list(<field>)|Add a value to a list. The first time the list is created. If &lt;value&gt; is a collection, then is merged with the list, otherwise &lt;value&gt; is added to the list
+Adds a value to a list. The first time the list is created. If ```<value>``` is a collection, then is merged with the list, otherwise ```<value>``` is added to the list.
+
+Syntax: ```list(<field>)```
+
+Available since: 1.2.0
+
 #### Example
 
 ```sql
 SELECT name, list(roles.name) as roles FROM OUser
 ```
-
-Available since: 1.2.0
 ---
 ### map()
 
-|map(<field>&#124;&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry
+Adds a value to a map. The first time the map is created. If ```<value>``` is a map, then is merged with the map, otherwise the pair ```<key>``` and ```<value>``` is added to the map as new entry.
+
+Syntax: ```map(<key>, <value>)```
+
+Available since: 1.2.0
+
 #### Example
 
 ```sql
 SELECT map(name, roles.name) FROM OUser
 ```
-
-Available since: 1.2.0
 ---
+### traversedElement()
 
+Returns the traversed element(s) in Traverse commands.
+
+Syntax: ```traversedElement(<index> [,<items>])```
+
+Where:
+- ```<index>``` is the starting item to retrieve. Value >= 0 means absolute position in the traversed stack. 0 means the first record. Negative values are counted from the end: -1 means last one, -2 means the record before last one, etc.
+- ```<items>```, optional, by default is 1. If >1 a collection of items is returned
+
+Available since: 1.7
+
+#### Example
+
+Returns last traversed item of TRAVERSE command:
+```sql
+SELECT traversedElement(-1) FROM ( TRAVERSE out() from #34:3232 WHILE $depth <= 10 )
+```
+
+Returns last 3 traversed items of TRAVERSE command:
+```sql
+SELECT traversedElement(-1, 3) FROM ( TRAVERSE out() from #34:3232 WHILE $depth <= 10 )
+```
+---
+### traversedEdge()
+
+Returns the traversed edge(s) in Traverse commands.
+
+Syntax: ```traversedEdge(<index> [,<items>])```
+
+Where:
+- ```<index>``` is the starting edge to retrieve. Value >= 0 means absolute position in the traversed stack. 0 means the first record. Negative values are counted from the end: -1 means last one, -2 means the edge before last one, etc.
+- ```<items>```, optional, by default is 1. If >1 a collection of edges is returned
+
+Available since: 1.7
+
+#### Example
+
+Returns last traversed edge(s) of TRAVERSE command:
+```sql
+SELECT traversedEdge(-1) FROM ( TRAVERSE outE(), inV() from #34:3232 WHILE $depth <= 10 )
+```
+
+Returns last 3 traversed edge(s) of TRAVERSE command:
+```sql
+SELECT traversedEdge(-1, 3) FROM ( TRAVERSE outE(), inV() from #34:3232 WHILE $depth <= 10 )
+```
+---
+### traversedVertex()
+
+Returns the traversed vertex(es) in Traverse commands.
+
+Syntax: ```traversedVertex(<index> [,<items>])```
+
+Where:
+- ```<index>``` is the starting vertex to retrieve. Value >= 0 means absolute position in the traversed stack. 0 means the first vertex. Negative values are counted from the end: -1 means last one, -2 means the vertex before last one, etc.
+- ```<items>```, optional, by default is 1. If >1 a collection of vertices is returned
+
+Available since: 1.7
+
+#### Example
+
+Returns last traversed vertex of TRAVERSE command:
+```sql
+SELECT traversedVertex(-1) FROM ( TRAVERSE out() from #34:3232 WHILE $depth <= 10 )
+```
+
+Returns last 3 traversed vertices of TRAVERSE command:
+```sql
+SELECT traversedVertex(-1, 3) FROM ( TRAVERSE out() from #34:3232 WHILE $depth <= 10 )
+```
+---
 
 ## Custom functions
 
