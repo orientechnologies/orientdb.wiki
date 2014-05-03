@@ -22,8 +22,8 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 ## Bundled functions
 
-|       |       |       |       |       |       |       |
-|-------|-------|-------|-------|-------|-------|-------|
+|       |       |       |       |       |       
+|-------|-------|-------|-------|-------|
 |[avg()](SQL-Functions#avg)|[both()](SQL-Functions#both)|[bothE()](SQL-Functions#bothE)|[coalescence()](SQL-Functions#coalescence)|[count()](SQL-Functions#count)
 |[date()](SQL-Functions#date)|[difference()](SQL-Functions#difference)|[dijkstra()](SQL-Functions#dijkstra)|[distance()](SQL-Functions#distance)|[distinct()](SQL-Functions#distinct)
 |[eval()](SQL-Functions#eval)|[expand()](SQL-Functions#expand)|[format()](SQL-Functions#format)|[first()](SQL-Functions#first)|[flatten()](SQL-Functions#flatten)
