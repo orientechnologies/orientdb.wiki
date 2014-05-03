@@ -32,10 +32,16 @@ Available since: 1.4.0
 
 #### Example
 
+Get all the outgoing vertices from all the Vehicle vertices:
 ```sql
-SELECT out() from V - SELECT out('Car','Moto') from Vehicle
+SELECT out() from V
 ```
 
+Get all the outgoing vertices of type Car ad Moto from all the Vehicle vertices:
+```sql
+SELECT out('Car','Moto') from Vehicle
+```
+---
 ### in()
 
 Get the adjacent incoming vertices starting from the current record as Vertex.
@@ -46,10 +52,17 @@ Available since: 1.4.0
 
 #### Example
 
+Get all the incoming vertices from all the Vehicle vertices:
+
 ```sql
-SELECT in() from V - SELECT in('Car','Moto') from Vehicle
+SELECT in() from V
 ```
 
+Get all the incoming vertices of type Car ad Moto from all the Vehicle vertices:
+```sql
+SELECT in('Car','Moto') from Vehicle
+```
+---
 ### both()
 
 Get the adjacent outgoing and incoming vertices starting from the current record as Vertex.
@@ -71,7 +84,7 @@ Get all the incoming and outgoing vertices of type Car and Moto from vertex with
 ```sql
 SELECT both('Car','Moto') from Vehicle
 ```
-
+---
 ### outE()
 
 Get the adjacent outgoing edges starting from the current record as Vertex.
@@ -92,7 +105,6 @@ Get all the outgoing edges of type Car ad Moto from all the Vehicle vertices:
 SELECT outE('Car','Moto') from Vehicle
 ```
 ---
-
 ### inE()
 
 Get the adjacent incoming edges starting from the current record as Vertex.
@@ -111,7 +123,7 @@ Get all the incoming edges of type Car ad Moto from all the Vehicle vertices:
 ```sql
 SELECT inE('Car','Moto') from Vehicle
 ```
-
+---
 ### bothE()
 
 Get the adjacent outgoing and incoming edges starting from the current record as Vertex.
@@ -134,79 +146,312 @@ Available since: 1.4.0
 
 #### Example
 
-|outV()|Get outgoing vertices starting from the current record as Edge|SELECT outV() from E|1.4.0|
+|outV()|Get outgoing vertices starting from the current record as Edge
+#### Example
+
+```sql
+SELECT outV() from E
+```
 
 Available since: 1.4.0
 
 #### Example
 
-|inV()|Get incoming vertices starting from the current record as Edge|SELECT inV() from E|1.4.0|
+|inV()|Get incoming vertices starting from the current record as Edge
+#### Example
+
+```sql
+SELECT inV() from E
+```
 
 Available since: 1.4.0
 
 #### Example
 
-|eval('&lt;expression&gt;')|Evaluates the expression between quotes (or double quotes)|SELECT eval('price * 120 / 100 - discount') as finalPrice from Order|1.4.0|
+|eval('&lt;expression&gt;')|Evaluates the expression between quotes (or double quotes)
+#### Example
+
+```sql
+SELECT eval('price * 120 / 100 - discount') as finalPrice from Order
+```
 
 Available since: 1.4.0
 
 #### Example
 
-|coalesce(&lt;field&#124;value&gt;)|the first field/value not null parameter. if no field/value is not null, returns null|SELECT coalesce(amount, amount2, amount3) from Account|1.3.0|
+|coalesce(&lt;field&#124;value&gt;)|the first field/value not null parameter. if no field/value is not null, returns null
+#### Example
 
-Available since: 1.4.0
+```sql
+SELECT coalesce(amount, amount2, amount3) from Account
+```
+
+Available since: 1.3.0
 
 #### Example
 
-|ifnull(&lt;field&#124;value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field&#124;value&gt;]*)|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null|SELECT ifnull(salary, 0) from Account|1.3.0|
+|ifnull(&lt;field&#124;value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field&#124;value&gt;]*)|Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null
+#### Example
+
+```sql
+SELECT ifnull(salary, 0) from Account
+```
+
+Available since: 1.3.0
+
+---
+### expand()
+
+|expand(&lt;field&gt;)|Expands the collection in the field &lt;field&gt; and use it as result
+#### Example
+
+```sql
+select expand( addresses ) from Account. This replaces the flatten() now deprecated
+```
 
 Available since: 1.4.0
 
+---
+### flatten()
+
+|flatten(&lt;field&gt;)|_Deprecated, use the EXPAND() instead_ Extracts the collection in the field &lt;field&gt; and use it as result
 #### Example
 
-|expand(&lt;field&gt;)|Expands the collection in the field &lt;field&gt; and use it as result|select expand( addresses ) from Account. This replaces the flatten() now deprecated|1.4.0|
+```sql
+select flatten( addresses ) from Account
+```
 
-|flatten(&lt;field&gt;)|_Deprecated, use the EXPAND() instead_ Extracts the collection in the field &lt;field&gt; and use it as result|select flatten( addresses ) from Account|1.0rc1|
+Available since: 1.0rc1
+---
+### first()
 
-|first(&lt;field&gt;)|Retrieves only the first item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value|select first( addresses ) from Account|1.2.0|
+|first(&lt;field&gt;)|Retrieves only the first item of multi-value fields (arrays, collections and maps). For non multi-value types just returns the value
+#### Example
 
-|count(&lt;field&gt;&#124;\*)|Counts the records that match the query condition. If \* is not used as a field, then the record will be counted only if the field content is not null|select count(*) from Account|0.9.25|
+```sql
+select first( addresses ) from Account
+```
 
-|min(&lt;field&gt;)|Returns the minimum value|select min(salary) from Account|0.9.25|
-|min(&lt;field&gt; [, &lt;field&gt;]*)|Returns the minimum value between all the values taken as argument|select min(salary1, salary2, salary3) from Account|0.9.25|
+Available since: 1.2.0
+---
+### count()
+
+|count(&lt;field&gt;&#124;\*)|Counts the records that match the query condition. If \* is not used as a field, then the record will be counted only if the field content is not null
+#### Example
+
+```sql
+select count(*) from Account
+```
+
+Available since: 0.9.25
+---
+### min()
+
+|min(&lt;field&gt;)|Returns the minimum value
+#### Example
+
+```sql
+select min(salary) from Account
+```
+
+|min(&lt;field&gt; [, &lt;field&gt;]*)|Returns the minimum value between all the values taken as argument
+#### Example
+
+```sql
+select min(salary1, salary2, salary3) from Account
+```
+
+Available since: 0.9.25
+---
+### max()
 
 |max(&lt;field&gt;)|Returns the maximum value|select max(salary) from Account|0.9.25|
-|max(&lt;field&gt; [, &lt;field&gt;]*)|Returns the maximum value between all the values taken as argument|select max(salary1, salary2, salary3) from Account|0.9.25|
+|max(&lt;field&gt; [, &lt;field&gt;]*)|Returns the maximum value between all the values taken as argument
+#### Example
 
-|avg(&lt;field&gt;)|Returns the average value|select avg(salary) from Account|0.9.25|
+```sql
+select max(salary1, salary2, salary3) from Account
+```
 
-|sum(&lt;field&gt;)|Returns the sum of all the values returned|select average(salary) from Account|0.9.25|
+Available since: 0.9.25
+---
+### avg()
 
-|date(```<date-as-string> [<format>] [,<timezone>]```)|Returns a date formatting a string. &lt;date-as-string&gt; is the date in string format, and &lt;format&gt; is the date format following these [rules](http://download.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html). If no format is specified, then the default database format is used|select from Account where created <= date('2012-07-02', 'yyyy-MM-dd')|0.9.25|
+|avg(&lt;field&gt;)|Returns the average value
+#### Example
 
-|sysdate(```[<format>] [,<timezone>]```)|Returns the current date time|select sysdate('dd-MM-yyyy') from Account|0.9.25|
+```sql
+select avg(salary) from Account
+```
 
-|format(&lt;format&gt;, &lt;arg1&gt; [the values using the [http://pubs.opengroup.org/onlinepubs/9699919799/functions/printf.html printf()](,&lt;argN&gt;]*)|Formats) and [String.format()](http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html) conventions. Look [here for more information](http://download.oracle.com/javase/1.5.0/docs/api/java/util/Formatter.html#syntax).|select format("%d - Mr. %s %s (%s)", id, name, surname, address) from Account|0.9.25|
+Available since: 0.9.25
 
-|dijkstra(&lt;sourceVertex&gt;, &lt;destinationVertex&gt;, &lt;weightEdgeFieldName&gt; [the cheapest path between two vertices using the [http://en.wikipedia.org/wiki/Dijkstra's_algorithm Dijkstra algorithm](,&lt;direction&gt;])|Returns) where the **weightEdgeFieldName** parameter is the field containing the weight. Direction can be OUT (default), IN or BOTH|select dijkstra($current, #8:10, 'weight') from V|1.3.0|
+---
+### sum()
 
-|shortestPath(&lt;sourceVertex&gt;, &lt;destinationVertex&gt;)|the shortest path between two vertices. Direction can be OUT (default), IN or BOTH|select shortestPath(#8:32, #8:10, 'BOTH')|1.3.0|
+|sum(&lt;field&gt;)|Returns the sum of all the values returned
+#### Example
 
-|distance()|Computes the distance between two points in the globe using the Haversine algorithm. Coordinates must be as degrees|where distance(x, y,52.20472, 0.14056 ) <= 30|0.9.25|
+```sql
+select average(salary) from Account
+```
 
-|distinct(&lt;field&gt;)|Retrieves only unique data entries depending on the field you have specified as argument. The main differences with standard SQL DISTINCT are that in OrientDB is a function with parenthesis and only one field can be specified|select distinct(name) from City|1.0rc2|
+Available since: 0.9.25
+---
+### date()
 
-|union(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, a UNION of the collections received as parameters. Works also with no collection values|select union(friends) from profile &#124; select union(inEdges, outEdges) from OGraphVertex where label = 'test'|1.0rc2|
+|date(```<date-as-string> [<format>] [,<timezone>]```)|Returns a date formatting a string. &lt;date-as-string&gt; is the date in string format, and &lt;format&gt; is the date format following these [rules](http://download.oracle.com/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html). If no format is specified, then the default database format is used
+#### Example
 
-|intersect(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the INTERSECTION of the collections received as parameters|select intersect(friends) from profile where jobTitle = 'programmer' &#124; select intersect(inEdges, outEdges) from OGraphVertex|1.0rc2|
+```sql
+select from Account where created <= date('2012-07-02', 'yyyy-MM-dd')
+```
 
-|difference(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the DIFFERENCE between the collections received as parameters|select difference(tags) from book &#124; select difference(inEdges, outEdges) from OGraphVertex|1.0rc2|
 
-|set(&lt;field&gt;)|Add a value to a set. The first time the set is created. If &lt;value&gt; is a collection, then is merged with the set, otherwise &lt;value&gt; is added to the set|SELECT name, set(roles.name) as roles FROM OUser|1.2.0|
+Available since: 0.9.25
+---
+### sysdate()
 
-|list(&lt;field&gt;)|Add a value to a list. The first time the list is created. If &lt;value&gt; is a collection, then is merged with the list, otherwise &lt;value&gt; is added to the list|SELECT name, list(roles.name) as roles FROM OUser|1.2.0|
+|sysdate(```[<format>] [,<timezone>]```)|Returns the current date time
+#### Example
 
-|map(&lt;field&gt;&#124;&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry|SELECT map(name, roles.name) FROM OUser|1.2.0|
+```sql
+select sysdate('dd-MM-yyyy') from Account
+```
+
+Available since: 0.9.25
+---
+### format()
+
+|format(&lt;format&gt;, &lt;arg1&gt; [the values using the [http://pubs.opengroup.org/onlinepubs/9699919799/functions/printf.html printf()](,&lt;argN&gt;]*)|Formats) and [String.format()](http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html) conventions. Look [here for more information](http://download.oracle.com/javase/1.5.0/docs/api/java/util/Formatter.html#syntax).
+#### Example
+
+```sql
+select format("%d - Mr. %s %s (%s)", id, name, surname, address) from Account
+```
+
+Available since: 0.9.25
+---
+### dijkstra()
+
+|dijkstra(&lt;sourceVertex&gt;, &lt;destinationVertex&gt;, &lt;weightEdgeFieldName&gt; [the cheapest path between two vertices using the [http://en.wikipedia.org/wiki/Dijkstra's_algorithm Dijkstra algorithm](,&lt;direction&gt;])|Returns) where the **weightEdgeFieldName** parameter is the field containing the weight. Direction can be OUT (default), IN or BOTH
+#### Example
+
+```sql
+select dijkstra($current, #8:10, 'weight') from V
+```
+
+Available since: 1.3.0
+---
+### shortestPath()
+
+|shortestPath(&lt;sourceVertex&gt;, &lt;destinationVertex&gt;)|the shortest path between two vertices. Direction can be OUT (default), IN or BOTH
+#### Example
+
+```sql
+select shortestPath(#8:32, #8:10, 'BOTH')
+```
+
+Available since: 1.3.0
+---
+### distance()
+
+|distance()|Computes the distance between two points in the globe using the Haversine algorithm. Coordinates must be as degrees
+#### Example
+
+```sql
+where distance(x, y,52.20472, 0.14056 ) <= 30
+```
+
+Available since: 0.9.25
+---
+### distinct()
+
+|distinct(&lt;field&gt;)|Retrieves only unique data entries depending on the field you have specified as argument. The main differences with standard SQL DISTINCT are that in OrientDB is a function with parenthesis and only one field can be specified
+#### Example
+
+```sql
+select distinct(name) from City
+```
+
+Available since: 1.0rc2
+---
+### union()
+
+|union(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, a UNION of the collections received as parameters. Works also with no collection values
+#### Example
+
+```sql
+select union(friends) from profile
+```
+
+```sql
+select union(inEdges, outEdges) from OGraphVertex where label = 'test'
+```
+
+Available since: 1.0rc2
+---
+### intersect()
+
+|intersect(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the INTERSECTION of the collections received as parameters
+#### Example
+
+```sql
+select intersect(friends) from profile where jobTitle = 'programmer'
+```
+
+```sql
+select intersect(inEdges, outEdges) from OGraphVertex
+```
+
+Available since: 1.0rc2
+---
+### difference()
+
+|difference(&lt;field*&gt;)|Works as aggregate or inline. If only one argument is passed than aggregates, otherwise executes, and returns, the DIFFERENCE between the collections received as parameters
+#### Example
+
+```sql
+select difference(tags) from book
+
+```sql
+select difference(inEdges, outEdges) from OGraphVertex
+```
+
+Available since: 1.0rc2
+### set()
+
+|set(&lt;field&gt;)|Add a value to a set. The first time the set is created. If &lt;value&gt; is a collection, then is merged with the set, otherwise &lt;value&gt; is added to the set
+#### Example
+
+```sql
+SELECT name, set(roles.name) as roles FROM OUser
+```
+
+Available since: 1.2.0
+---
+### list()
+
+|list(&lt;field&gt;)|Add a value to a list. The first time the list is created. If &lt;value&gt; is a collection, then is merged with the list, otherwise &lt;value&gt; is added to the list
+#### Example
+
+```sql
+SELECT name, list(roles.name) as roles FROM OUser
+```
+
+Available since: 1.2.0
+---
+### map()
+
+|map(&lt;field&gt;&#124;&lt;key&gt;,&lt;value&gt;&gt;)|Add a value to a map. The first time the map is created. If &lt;value&gt; is a map, then is merged with the map, otherwise the pair &lt;key&gt; and &lt;value&gt; is added to the map as new entry
+#### Example
+
+```sql
+SELECT map(name, roles.name) FROM OUser
+```
+
+Available since: 1.2.0
+---
 
 
 ## Custom functions
