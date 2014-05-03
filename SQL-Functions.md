@@ -22,6 +22,27 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 ## Bundled functions
 
+### Functions by category
+
+
+
+| Graph | Math  | Collections | Misc  |       |
+|-------|-------|-------------|-------|-------|
+|[out()](SQL-Functions#out)|[eval()](SQL-Functions#eval)|[set()](SQL-Functions#set)|[date()](SQL-Functions#date)
+|[in()](SQL-Functions#in)|[min()](SQL-Functions#min)|[map()](SQL-Functions#map)|[sysdate()](SQL-Functions#sysdate)
+|[both()](SQL-Functions#both)|[max()](SQL-Functions#max)|[list()](SQL-Functions#list)|[format()](SQL-Functions#format)
+|[outE()](SQL-Functions#outE)|[sum()](SQL-Functions#sum)|[difference()](SQL-Functions#difference)|[distance()](SQL-Functions#distance)
+|[inE()](SQL-Functions#inE)|[shortestPath()](SQL-Functions#shortestPath)|[first()](SQL-Functions#first)|[ifnull()](SQL-Functions#ifnull)
+|[bothE()](SQL-Functions#bothE)|[dijkstra()](SQL-Functions#dijkstra)|[intersect()](SQL-Functions#intersect)|[coalescence()](SQL-Functions#coalescence)
+|[outV()](SQL-Functions#outV)|[avg()](SQL-Functions#avg)|[distinct()](SQL-Functions#distinct)|
+|[inV()](SQL-Functions#inV)|[count()](SQL-Functions#count)|[expand()](SQL-Functions#expand)|
+|[traversedElement()](SQL-Functions#traversedElement)||[union()](SQL-Functions#union)|[flatten()](SQL-Functions#flatten)
+|[traversedVertex()](SQL-Functions#traversedVertex)|||
+|[traversedEdge()](SQL-Functions#traversedEdge)|||
+
+
+### Functions by name
+
 |       |       |       |       |       |       
 |-------|-------|-------|-------|-------|
 |[avg()](SQL-Functions#avg)|[both()](SQL-Functions#both)|[bothE()](SQL-Functions#bothE)|[coalescence()](SQL-Functions#coalescence)|[count()](SQL-Functions#count)
