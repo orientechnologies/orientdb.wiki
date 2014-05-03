@@ -22,6 +22,14 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 ## Bundled functions
 
+|       |       |       |       |       |       |       |
+|-------|-------|-------|-------|-------|-------|-------|
+|[avg()](SQL-Functions#avg)|[both()](SQL-Functions#both)|[bothE()](SQL-Functions#bothE)|[coalescence()](SQL-Functions#coalescence)|[count()](SQL-Functions#count)|[date()](SQL-Functions#date)|[difference()](SQL-Functions#difference)
+|[dijkstra()](SQL-Functions#dijkstra)|[distance()](SQL-Functions#distance)|[distinct()](SQL-Functions#distinct)|[eval()](SQL-Functions#eval)|[expand()](SQL-Functions#expand)|[format()](SQL-Functions#format)|[first()](SQL-Functions#first)
+|[flatten()](SQL-Functions#flatten)|[ifnull()](SQL-Functions#ifnull)|[in()](SQL-Functions#in)|[inE()](SQL-Functions#inE)|[inV()](SQL-Functions#inV)|[intersect()](SQL-Functions#intersect)|[list()](SQL-Functions#list)
+|[map()](SQL-Functions#map)|[min()](SQL-Functions#min)|[max()](SQL-Functions#max)|[out()](SQL-Functions#out)|[outE()](SQL-Functions#outE)|[outV()](SQL-Functions#outV)|[set()](SQL-Functions#set)
+|[shortestPath()](SQL-Functions#shortestPath)|[sum()](SQL-Functions#sum)|[sysdate()](SQL-Functions#sysdate)|[traversedElement()](SQL-Functions#traversedElement)|[traversedEdge()](SQL-Functions#traversedEdge)|[traversedVertex()](SQL-Functions#traversedVertex)|[union()](SQL-Functions#union)
+
 ### out()
 
 Get the adjacent outgoing vertices starting from the current record as Vertex.
