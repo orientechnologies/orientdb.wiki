@@ -3,14 +3,14 @@ OrientDB can be configured in several ways. To know the current settings use the
 
 To dump the OrientDB configuration you can set a parameter at JVM launch:
 
-```java
-    java -Denvironment.dumpCfgAtStartup=true ...
+```
+java -Denvironment.dumpCfgAtStartup=true ...
 ```
 
 Or via API at any time:
 
 ```java
-    OGlobalConfiguration.dumpConfiguration(System.out);
+OGlobalConfiguration.dumpConfiguration(System.out);
 ```
 
 ## By command line
@@ -22,17 +22,17 @@ java -Dcache.size=10000 -Dstorage.keepOpen=true ...
 
 Put in the <code>&lt;properties&gt;</code> section of the file **orientdb-server-config.xml** the entries to configure. Example:
 ```xml
-      ...
-      <properties>
-        <entry name="cache.size" value="10000" />
-        <entry name="storage.keepOpen" value="true" />
-      </properties>
-      ...
+  ...
+  <properties>
+    <entry name="cache.size" value="10000" />
+    <entry name="storage.keepOpen" value="true" />
+  </properties>
+  ...
 ```
 ## At run-time
 
 ```java
-      OGlobalConfiguration.MVRBTREE_NODE_PAGE_SIZE.setValue(2048);
+OGlobalConfiguration.MVRBTREE_NODE_PAGE_SIZE.setValue(2048);
 ```
 ## Parameters ##
 
