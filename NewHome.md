@@ -3,7 +3,7 @@
 |Getting Started	|Developers	|Operations	|Reference|
 |-----------------------|---------------|---------------|---------|
 |[Introduction to OrientDB](Introduction) | [[SQL]]| [[Upgrade]] | [Console](Console-Commands)
-|[Installation](Install)  | [HTTP API](OrientDB-REST) | [[Backup and Restore]] | [Studio Web tool](https://github.com/orientechnologies/orientdb-studio/wiki)|
+|[[Installation]]  | [HTTP API](OrientDB-REST) | [[Backup and Restore]] | [Studio Web tool](https://github.com/orientechnologies/orientdb-studio/wiki)|
 |[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Java API](Graph-Database-Tinkerpop)  | [[Export and Import]] | [Workbench (Enterprise Edition)](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) |
 |[[Concepts]]| [Other APIs](Programming-Language-Bindings) | [Import from Relational DB](Import-From-RDBMS) | |
 |[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | | |
@@ -11,16 +11,14 @@
 | | | |
 | [Enterprise Edition](Enterprise-Edition)  | | | 
 
-- [Quick Start Guide](Quick-Start) - Start using OrientDB today!
-- [Download](http://www.orientechnologies.com/download/) - Jump directly to the downloads.
+Resources:
 - [User Group](http://www.orientechnologies.com/active-user-community/) - Have question, troubles, problems?
-- [Who is using OrientDB?](http://www.orientechnologies.com/customers/) - Clients using OrientDB in production.
-- [[Roadmap]] - The future of OrientDB
 - [Professional Support](http://orientechnologies.com/support/)
 - [Training](http://orientechnologies.com/training/) - Training and classes.
 - [Events](http://www.orientechnologies.com/events/) - Follow OrientDB at the next event!
 - [[Team]] - Meet the team behind OrientDB
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
+- [Who is using OrientDB?](http://www.orientechnologies.com/customers/) - Clients using OrientDB in production.
 
 ### Books
 - [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
