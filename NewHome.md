@@ -2,11 +2,11 @@
 
 |Getting Started	|Developers	|Operations	|Reference|
 |-----------------------|---------------|---------------|---------|
-|[Introduction to OrientDB](Introduction) | [[SQL]]| [[Upgrade]] | [Console](Console-Commands)
-|[[Installation]]  | [HTTP API](OrientDB-REST) | [[Backup and Restore]] | [Studio Web tool](https://github.com/orientechnologies/orientdb-studio/wiki)|
-|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Java API](Graph-Database-Tinkerpop)  | [[Export and Import]] | [Workbench (Enterprise Edition)](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) |
+|[Introduction to OrientDB](Introduction) | [[SQL]]| [[Configuration]] | [Console](Console-Commands)
+|[[Installation]]  | [HTTP API](OrientDB-REST) | [[Performance Tuning|Performance tuning]][[Upgrade]] | [Studio Web tool](https://github.com/orientechnologies/orientdb-studio/wiki)|
+|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Java API](Graph-Database-Tinkerpop)  | [[Backup and Restore]]| [Workbench (Enterprise Edition)](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) |
 |[[Concepts]]| [Other APIs](Programming-Language-Bindings) | [Import from Relational DB](Import-From-RDBMS) | |
-|[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | | |
+|[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | [[Export and Import]]  | |
 | | [[Security]] ||
 | | | |
 | [Enterprise Edition](Enterprise-Edition)  | | | 
@@ -28,11 +28,7 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
 
 ### General topics
 - [[Common Use Cases|Use-Cases]]
-- Configuration
-  - [[Configuration]]
-  - [[Performance Tuning|Performance tuning]]
   - [[Profiler]]
-- [[Import From RDBMS|Import-From-RDBMS]], how to import Relational exports
 - [[Supported Data Types|Types]]
 - [[Object Oriented Inheritance|Inheritance]]
 - [[Functions]]
