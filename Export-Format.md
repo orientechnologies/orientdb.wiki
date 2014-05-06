@@ -31,9 +31,9 @@ First section resuming the database information and all the version used to chec
   <tr><td>schema-version</td><td>Version of the schema exporter</td><td>Integer</td></tr>
   <tr><td>mvrbtree-version</td><td>Version of the MVRB-Tree</td><td>Integer</td></tr>
 </tbody></table>
-
+ 
 #### Example
-
+ 
 
 ```json
 {
@@ -47,18 +47,18 @@ First section resuming the database information and all the version used to chec
   "mvrbtree-version": 0
 }
 ```
-
+ 
 
 ### Clusters Section
 
 Contains the database structure in clusters.
-
+ 
 ```json
 "clusters": [
   {"name": <cluster-name>, "id": <cluster-id>, "type": <cluster-type>}
 ]
 ```
-
+ 
 <table>
   <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
   <tr><td>cluster-name</td><td>Name of cluster</td><td>String</td></tr>
@@ -69,7 +69,8 @@ Contains the database structure in clusters.
 
 
 #### Example
-
+ 
+ 
 ```json
 "clusters": [
   {"name": "internal", "id": 0, "type": "PHYSICAL"}, 
@@ -77,7 +78,7 @@ Contains the database structure in clusters.
   {"name": "default", "id": 2, "type": "PHYSICAL"}
 ]
 ```
-
+  
 
 ### Schema Section
 
@@ -112,7 +113,7 @@ Contains the schema as classes and properties.
 
 #### Example
 
-
+ 
 ```json
 "schema":{
   "version": 210, 
@@ -127,6 +128,7 @@ Contains the schema as classes and properties.
   ]
 }
 ```
+ 
 
 ### Records Section
 
