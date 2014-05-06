@@ -75,6 +75,7 @@ Contains the database structure in clusters.
 ### Schema Section
 
 Contains the schema as classes and properties.
+
 ```json
 "schema":{
   "version": <schema-version>, 
@@ -87,6 +88,7 @@ Contains the schema as classes and properties.
   ]
 }
 ```
+
 <table><tbody>
   <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
   <tr><td>schema-version</td><td>Version of the record where the schema is stored. Range: 0-2,147,483,647</td><td>Integer</td></tr>
