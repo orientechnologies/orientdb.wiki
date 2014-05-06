@@ -108,9 +108,9 @@ To know all the commands supported by the Orient console open it and type **help
 |[[Console Command Sleep|sleep]]|Sleep for the time specified. Useful on scripts|
 |[[show holes|Console-Command-Show-Holes]]|Displays the database's holes|
 |[[traverse|SQL-Traverse]]|Traverse a graph of records|
-|[[Console Command Truncate Class|truncate class]]|Remove all the records of a class (by truncating all the underlying configured clusters)|
-|[[Console Command Truncate Cluster|truncate cluster]]|Remove all the records of a cluster|
-|[[Console Command Truncate Record|truncate record]]|Truncate a record you can't delete because it's corrupted|
+|[[SQL Truncate Class|truncate class]]|Remove all the records of a class (by truncating all the underlying configured clusters)|
+|[[SQL Truncate Cluster|truncate cluster]]|Remove all the records of a cluster|
+|[[SQL Truncate Record|truncate record]]|Truncate a record you can't delete because it's corrupted|
 |[[update|Console-Command-Update]]|Updates a record in the current database using the SQL syntax. To know more about the [[SQL syntax go here|SQL-Query]]|
 |help|Prints this help|
 |exit|Closes the console|
