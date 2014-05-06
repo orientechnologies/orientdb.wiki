@@ -1,4 +1,4 @@
-Functions can work in 2 ways based on the fact that receive 1 or more parameters:
+SQL Functions are all the functions bundled with OrientDB [SQL engine](SQL). You can create your own [Database Functions](Functions) in any language supported by JVM. SQL Functions can work in 2 ways based on the fact that receive 1 or more parameters:
 
 ## Aggregated mode
 
@@ -666,36 +666,36 @@ Look at the [[Functions]] page.
 Before to use them in your queries you need to register:
 
 ```java
-    // REGISTER 'BIGGER' FUNCTION WITH FIXED 2 PARAMETERS (MIN/MAX=2)
-    OSQLEngine.getInstance().registerFunction("bigger", new OSQLFunctionAbstract("bigger", 2, 2) {
-      public String getSyntax() {
-        return "bigger(<first>, <second>)";
-      }
-    
-      public Object execute(Object[] iParameters) {
-        if (iParameters[0] == null || iParameters[1] == null)
-          // CHECK BOTH EXPECTED PARAMETERS
-          return null;
-    
-        if (!(iParameters[0] instanceof Number) || !(iParameters[1] instanceof Number))
-          // EXCLUDE IT FROM THE RESULT SET
-          return null;
-    
-        // USE DOUBLE TO AVOID LOSS OF PRECISION
-        final double v1 = ((Number) iParameters[0]).doubleValue();
-        final double v2 = ((Number) iParameters[1]).doubleValue();
-    
-        return Math.max(v1, v2);
-      }
-    
-      public boolean aggregateResults() {
-        return false;
-      }
-    });
+// REGISTER 'BIGGER' FUNCTION WITH FIXED 2 PARAMETERS (MIN/MAX=2)
+OSQLEngine.getInstance().registerFunction("bigger", new OSQLFunctionAbstract("bigger", 2, 2) {
+  public String getSyntax() {
+    return "bigger(<first>, <second>)";
+  }
+
+  public Object execute(Object[] iParameters) {
+    if (iParameters[0] == null || iParameters[1] == null)
+      // CHECK BOTH EXPECTED PARAMETERS
+      return null;
+
+    if (!(iParameters[0] instanceof Number) || !(iParameters[1] instanceof Number))
+      // EXCLUDE IT FROM THE RESULT SET
+      return null;
+
+    // USE DOUBLE TO AVOID LOSS OF PRECISION
+    final double v1 = ((Number) iParameters[0]).doubleValue();
+    final double v2 = ((Number) iParameters[1]).doubleValue();
+
+    return Math.max(v1, v2);
+  }
+
+  public boolean aggregateResults() {
+    return false;
+  }
+});
 ```
 
 Now you can execute it:
 
-```xml
-    List<ODocument> result = database.command(new OSQLSynchQuery<ODocument>("select from Account where bigger( salary, 10 ) > 10")).execute();
+```java
+List<ODocument> result = database.command(new OSQLSynchQuery<ODocument>("select from Account where bigger( salary, 10 ) > 10")).execute();
 ```
