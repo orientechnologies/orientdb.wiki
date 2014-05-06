@@ -8,19 +8,20 @@ You can "freeze" database, do file system snapshot, "release" database, copy sna
 ## Syntax
 
 ```sql
-    RELEASE DATABASE
+RELEASE DATABASE
 ```
+
+## See also
+- [[Freeze Database|Console-Command-Freeze-Db]], to freeze a database
+- [[SQL commands|SQL]]
+- [[Console-Commands|Console-Commands]]
+
+
 
 ## Examples
 
 Release the current database:
 
 ```sql
-    RELEASE DATABASE
+RELEASE DATABASE
 ```
-
-To freeze database use the [[Freeze Database|Console-Command-Freeze-Db]] command.
-
-To know more about SQL commands look at [[SQL commands|SQL]].
-
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
