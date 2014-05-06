@@ -52,6 +52,7 @@ First section resuming the database information and all the version used to chec
 ### Clusters Section
 
 Contains the database structure in clusters.
+
 ```json
 "clusters": [
   {"name": <cluster-name>, "id": <cluster-id>, "type": <cluster-type>}
@@ -66,6 +67,7 @@ Contains the database structure in clusters.
 </table>
 
 
+
 #### Example
 
 ```json
@@ -75,6 +77,7 @@ Contains the database structure in clusters.
   {"name": "default", "id": 2, "type": "PHYSICAL"}
 ]
 ```
+
 
 ### Schema Section
 
@@ -106,7 +109,9 @@ Contains the schema as classes and properties.
   <tr><td>property-not-null</td><td>The property can't accept null? true or false</td><td>Boolean</td></tr>
 </tbody></table>
 
+
 #### Example
+
 
 ```json
 "schema":{
@@ -145,7 +150,9 @@ Contains the exported records with metadata (prefixed by @) and fields.
   <tr><td>field-type</td><td>Optional, it's the field type: 'l'=Long, 'f'=Float, 'd'=Double, 's'=Short, 't'=Datetime, 'd'=Date, 'c'=Decimal, 'b'=Byte</td><td>Any</td></tr>
 </table>
 
+
 #### Example
+
 
 ```json
 "records": [{
