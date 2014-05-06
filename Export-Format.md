@@ -113,6 +113,7 @@ Contains the schema as classes and properties.
             ]
           }
 ```
+
 ### Records
 
 Contains the exported records with metadata (prefixed by @) and fields.
