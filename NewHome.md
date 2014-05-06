@@ -1,3 +1,5 @@
+Welcome to OrientDB Documentation
+
 |Getting Started	|Developers	|Operations	|Reference|
 |-----------------------|---------------|---------------|---------|
 |[Introduction to OrientDB](Introduction) | [[SQL]]| [[Upgrade]] | [[Console-Commands]]
