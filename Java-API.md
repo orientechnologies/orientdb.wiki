@@ -1,4 +1,23 @@
-OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter. First of all need to choose the database type to use by checking what you need:
+OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter. 
+
+## See also
+- [JavaDoc (latest version)](http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
+- [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
+- [[Document-Database|Document-Database]]
+- [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
+- [[Graph native implementation|Graph-Database-Raw]] (Deprecated)
+- [[Traverse records|Java-Traverse]]
+- [[JDBC]]
+- [[Use it from Java Web Applications|Java-Web-Apps]]
+- [[Manage remote server instance via API|Server-Management-Java]]
+- [[Multi Threading|Java-Multi-Threading]]
+- [[Fetching-Strategies|Fetching-Strategies]]
+- [[Manage the Schema|Schema]]
+- [[Hooks - Triggers|Hook]]
+- [[Embed the Server|Embedded-Server]]
+- [[Troubleshooting Java API|Troubleshooting-Java]]
+
+First of all need to choose the database type to use by checking what you need:
 
 [[http://www.orientdb.org/images/orientdb-api-stack.png]]
 
@@ -37,7 +56,7 @@ OrientDB comes with some jar files contained in the lib directory
 
 ## Engines
 
-OrientDB supports pluggable engines. The engine is the first part of the [[database URL|Concepts#database_url]]. By default the "local" and "memory" are self-registered, while the "remote" requires to link the orient-client.jar library in your classpath.
+OrientDB supports pluggable engines. The engine is the first part of the [[database URL|Concepts#database_url]]. By default the "plocal" and "memory" are self-registered, while the "remote" requires to link the orient-client.jar library in your classpath.
 
 ## Multi-threading
 
