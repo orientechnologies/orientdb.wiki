@@ -6,7 +6,7 @@
 |[[Installation]]  | [HTTP API](OrientDB-REST) | [[Performance Tuning|Performance tuning]]| [Studio Web tool](https://github.com/orientechnologies/orientdb-studio/wiki)|
 |[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Java API](Graph-Database-Tinkerpop)  | [[Upgrade]] | [Workbench (Enterprise Edition)](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) |
 |[[Concepts]]| [Other APIs](Programming-Language-Bindings) | [Import from Relational DB](Import-From-RDBMS) | |
-|[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | [[Backup and Restore]] | |
+|[[Troubleshooting]]: look here before to ask for help | [[Indexes]] | [[Backup and Restore]] | |
 | | [[Security]] | [[Export and Import]]  | |
 | | [[Functions]] | [[Distributed Architecture]] | |
 | [Enterprise Edition](Enterprise-Edition)  | | | 
