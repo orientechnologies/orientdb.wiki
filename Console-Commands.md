@@ -6,7 +6,7 @@ This is the default mode. Just launch the console by executing the script **bin/
 
 Once started the console is ready to accepts commands.
 ```
-OrientDB console v.1.1.0 (build 11200) www.orientechnologies.com
+OrientDB console v.1.6.6 www.orientechnologies.com
 Type 'help' to display all the commands supported.
 
 orientdb>
@@ -108,9 +108,9 @@ To know all the commands supported by the Orient console open it and type **help
 |[[Console Command Sleep|sleep]]|Sleep for the time specified. Useful on scripts|
 |[[show holes|Console-Command-Show-Holes]]|Displays the database's holes|
 |[[traverse|SQL-Traverse]]|Traverse a graph of records|
-|[[SQL Truncate Class|truncate class]]|Remove all the records of a class (by truncating all the underlying configured clusters)|
-|[[SQL Truncate Cluster|truncate cluster]]|Remove all the records of a cluster|
-|[[SQL Truncate Record|truncate record]]|Truncate a record you can't delete because it's corrupted|
+|[[truncate class|SQL Truncate Class]]|Remove all the records of a class (by truncating all the underlying configured clusters)|
+|[[truncate cluster|SQL Truncate Cluster]]|Remove all the records of a cluster|
+|[[truncate record|SQL Truncate Record]]|Truncate a record you can't delete because it's corrupted|
 |[[update|Console-Command-Update]]|Updates a record in the current database using the SQL syntax. To know more about the [[SQL syntax go here|SQL-Query]]|
 |help|Prints this help|
 |exit|Closes the console|
