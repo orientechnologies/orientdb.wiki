@@ -17,52 +17,48 @@ OrientDB is written 100% in Java. You can use the native Java APIs without any d
 - [[Embed the Server|Embedded-Server]]
 - [[Troubleshooting Java API|Troubleshooting-Java]]
 
-First of all need to choose the database type to use by checking what you need:
+## Architecture of components
 
 [[http://www.orientdb.org/images/orientdb-api-stack.png]]
 
-## Database types
+OrientDB provides 3 different Java APIs to work with OrientDB. Each one has pros and cons.
 
-  <tr><th>Type</th><th>Use this if</th><th>Description</th><th>Java class</th><th>Query</th><th>Schema Less</th><th>Schema full</th><th>Speed<code>*</code></th></tr>
+## Database types
 
 ### Graph API
 
-|API|[[Graph API|Graph-Database-Tinkerpop]]|
-|----|----|
-|Use this if|If you work with <b>graphs</b> and want your code to be <b>portable</b> across <b>TinkerPop Blueprints</b> implementations|
-|Description|The bridge to use OrientDB with all <a href="http://www.tinkerpop.com">TinkerPop technologies</a>|
-|Java class|<a href="https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java">OrientGraph</a>|
-|Query|Yes|
-|Schema Less|Yes
-|Schema full|Yes|
-|Speed<code>*</code>|90%|
+Use OrientDB as a Graph Database working with Vertices and Edges. Graph API is 100% compliant with <a href="http://www.tinkerpop.com">TinkerPop</a> standard.
+
+API: [[Graph API|Graph-Database-Tinkerpop]]
 
 ### Document API
 
-|API|[[Document API|Document-Database]]|
-|----|----|
-|Use this if|If you need <b>high performance</b> and/or work with <b>schema-less structures</b>.|
-|Description|Handles records as documents. Documents are comprised of fields. Fields can be any of the types supported. Does not need a Java domain POJO, as required for the Object Database. Can be used as schema-less or schema-base modes|
-|Java class|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html">ODatabaseDocumentTx</a>|
-|Query|Yes|
-|Schema Less|Yes
-|Schema full|Yes|
-|Speed<code>*</code>|100%|
+Handles records as documents. Documents are comprised of fields. Fields can be any of the types supported. Does not need a Java domain POJO, as required for the Object Database. Can be used as schema-less or schema-base modes.
+
+API: [[Document API|Document-Database]]
 
 
 ### Object API
 
-|API|[[Object Database]]|
+It's the JPA like interface where POJO are automatically bound to the database as documents. Can be used in schema-less or schema-based modes.
+
+API: [[Object Database]]
+
+
+## What to use? Feature Matrix
+
+|    | Graph | Document | Object |
 |----|----|
-|Use this if|If you need a full <b>Object Oriented</b> abstraction that binds all the database entities to <b>POJO</b> (Plain Old Java Object)|
-|Description|It's the higher level database. Able to store and retrieve POJOs transparently. Under the hood, it uses the Document Database to store object information. Can be used in schema-less or schema-based modes|
-|Java class|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/object/db/OObjectDatabaseTx.html">OObjectDatabaseTx</a>|
-|Query|Yes|
-|Schema Less|Yes
-|Schema full|Yes|
-|Speed<code>*</code>|50%|
+|API|[[Graph API|Graph-Database-Tinkerpop]]|[[Document API|Document-Database]]|[[Object Database]]|
+|Use this if|You work with <b>graphs</b> and want your code to be <b>portable</b> across <b>TinkerPop Blueprints</b> implementations|Your domain fits better the Document Database use case with <b>schema-less structures</b>|If you need a full <b>Object Oriented</b> abstraction that binds all the database entities to <b>POJO</b> (Plain Old Java Object)|
+|Java class|<a href="https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java">OrientGraph</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html">ODatabaseDocumentTx</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/object/db/OObjectDatabaseTx.html">OObjectDatabaseTx</a>|
+|Query|Yes|Yes|Yes|
+|Schema Less|Yes|Yes|Yes
+|Schema full|Yes||Yes|Yes
+|Speed<code>*</code>|90%|100%|50%|
 
 <code>*</code> Speed comparison for generic CRUD operations such as query, insertion, update and deletion. Larger is better. 100% is fastest. In general the price of a high level of abstraction is a speed penalty, but remember that Orient is orders of magnitude faster than the classic RDBMS. So using the Object Database gives you a high level of abstraction with much less code to develop and maintain.
+
 
 ## JavaDoc
 
