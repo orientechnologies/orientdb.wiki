@@ -2,9 +2,7 @@ Exports the current opened database to a file. The exported file is in [JSON](ht
 
 Export doesn't lock your database, but browses it. This means that concurrent operation can be executed during the export, but the exported database couldn't be the exact replica when you issued the command because concurrent updates could occurs. If you need a snapshot of database at a point in a time, please use [Backup](Console-Command-Backup).
 
-Once exported, use the [[Import|Console-Command-Import]] to restore it. The database will be imported and will be ready to be used.
-
-Look also to [Backup Database](Console-Command-Backup) and [Restore Database](Console-Command-Restore) commands.
+Once exported, use the [[Import|Console-Command-Import]] to restore it. The database will be imported and will be ready to be used. Look also to [Backup Database](Console-Command-Backup) and [Restore Database](Console-Command-Restore) commands.
 
 ## Syntax
 By default the export command exports the full database, but there are some flags to disable some parts.
@@ -31,6 +29,12 @@ Where:
 - *-includeRecords* includes or not record contents
 - *-includeIndexDefinitions* includes or not database's index definition
 - *-includeManualIndexes* includes or not manual index contents
+
+## See also
+- [[Export File Format|Export-Format]]
+- [Import Database](Console-Command-Import)
+- [Backup Database](Console-Command-Backup)
+- [Restore Database](Console-Command-Restore)
 
 ## Examples ##
 
