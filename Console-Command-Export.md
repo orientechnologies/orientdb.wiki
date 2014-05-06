@@ -35,6 +35,7 @@ Where:
 - [Import Database](Console-Command-Import)
 - [Backup Database](Console-Command-Backup)
 - [Restore Database](Console-Command-Restore)
+- [[Console-Commands|Console-Commands]]
 
 ## Examples ##
 
@@ -67,5 +68,3 @@ Export of database completed.
 orientdb> export database functions.gz -includeClass=OFunction -includeInfo=false -includeClusterDefinitions=false -includeSchema=false 
                                        -includeIndexDefinitions=false -includeManualIndexes=false
 ```
-
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
