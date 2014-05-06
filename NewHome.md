@@ -1,12 +1,12 @@
-Welcome to OrientDB Documentation
+### Welcome to OrientDB Documentation
 
 |Getting Started	|Developers	|Operations	|Reference|
 |-----------------------|---------------|---------------|---------|
-|[Introduction to OrientDB](Introduction) | [[SQL]]| [[Upgrade]] | [[Console-Commands]]
-|[Installation](Install)  | [Java API](Graph-Database-Tinkerpop) | [[Backup and Restore]] | |
-|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Other APIs](Programming-Language-Bindings)  | [[Export and Import]] | |
+|[Introduction to OrientDB](Introduction) | [[SQL]]| [[Upgrade]] | [Console](Console-Commands)
+|[Installation](Install)  | [Java API](Graph-Database-Tinkerpop) | [[Backup and Restore]] | [Studio Web tool](https://github.com/orientechnologies/orientdb-studio/wiki)|
+|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Other APIs](Programming-Language-Bindings)  | [[Export and Import]] | [Workbench (Enterprise Edition)](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) |
 |[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | [Import from Relational DB](Import-From-RDBMS) | |
-| | | | |
+|[Enterprise Edition](Enterprise-Edition) | [Security] | | |
 
 
 - [Quick Start Guide](Quick-Start) - Start using OrientDB today!
