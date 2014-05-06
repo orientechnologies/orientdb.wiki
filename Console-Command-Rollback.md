@@ -1,17 +1,13 @@
-# Rollbacks an active transaction
-
-# Introduction
-
 OrientDB supports [[Transactions|Transactions]]. Once a transaction is [[begun|Console-Command-Begin]] you can abort changes in transactions by using the **rollback** command.
 # Syntax
 
-```java
-    rollback
+```sql
+rollback
 ```
 
 ## Example
 
-```java
+```
 orientdb> begin
 Transaction 1 is running
 
