@@ -1,6 +1,6 @@
 OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter. 
 
-## See also
+## Contents
 - [JavaDoc (latest version)](http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
 - [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
 - [[Document-Database|Document-Database]]
