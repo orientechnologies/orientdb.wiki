@@ -2,8 +2,8 @@ The **SQL Alter Class** command alters a class in the schema.
 
 ## Syntax
 
-```xml
-    ALTER CLASS <class> <attribute-name> <attribute-value>
+```sql
+ALTER CLASS <class> <attribute-name> <attribute-value>
 ```
 
 Where:
@@ -19,39 +19,41 @@ Where:
  - **CUSTOM**, to set custom properties. Property name and value must be expressed using the syntax: "<code>&lt;name&gt;=&lt;value&gt;</code>" without spaces between name and value
 - **attribute-value**, is the new attribute value to set
 
+## See also
+- [create class](SQL Create Class)
+- [drop class](SQL Drop Class)
+- [alter cluster](SQL Alter Cluster)
+- [[SQL commands|SQL]]
+- [[Console commands|Console-Commands]]
+
 ## Examples
 
 Change the name of the class 'Account':
 
-```java
-    ALTER CLASS Account NAME Seller
+```sql
+ALTER CLASS Account NAME Seller
 ```
 
 Change the oversize factor of the class 'Account':
 
-```java
-    ALTER CLASS Account OVERSIZE 2
+```
+ALTER CLASS Account OVERSIZE 2
 ```
 
 Adds a cluster by name to a class (since v1.1.0):
-```java
-    ALTER CLASS Account ADDCLUSTER account2
+```
+ALTER CLASS Account ADDCLUSTER account2
 ```
 
 Removes a cluster by id to a class (since v1.1.0):
-```java
-    ALTER CLASS Account REMOVECLUSTER 34
+```
+ALTER CLASS Account REMOVECLUSTER 34
 ```
 
 Add custom properties (in this case used in [[Record level security|Security#record_level_security]]):
-```java
-    ALTER CLASS Post CUSTOM onCreate.fields=_allowRead,_allowUpdate
-    ALTER CLASS Post CUSTOM onCreate.identityType=role
+```sql
+ALTER CLASS Post CUSTOM onCreate.fields=_allowRead,_allowUpdate
+ALTER CLASS Post CUSTOM onCreate.identityType=role
 ```
 
-
 To create a class use the [[Create Class|SQL-Create-Class]] command, to remove a class use the [Drop Class](SQLRemoveClass) command.
-
-To know more about other SQL commands look at [[SQL commands|SQL]].
-
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
