@@ -64,13 +64,14 @@ Contains the database structure in clusters.
 
 #### Example
 
-```java
+```json
       "clusters": [
         {"name": "internal", "id": 0, "type": "PHYSICAL"}, 
         {"name": "index", "id": 1, "type": "PHYSICAL"}, 
         {"name": "default", "id": 2, "type": "PHYSICAL"}
       ]
 ```
+
 ### Schema
 
 Contains the schema as classes and properties.
