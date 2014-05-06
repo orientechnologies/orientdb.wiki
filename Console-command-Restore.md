@@ -15,11 +15,10 @@ Where:
 - [Import Database](Console-command-Import)
 - [[Console-Commands|Console-Commands]]
 
-## Example ##
+## Example
 
 ```
 orientdb> restore database /backups/mydb.zip
-
 
 Restore executed in 6,33 seconds
 ```
