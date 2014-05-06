@@ -14,7 +14,7 @@ FREEZE DATABASE
 ```
 
 ## See also
-- [[Release Database|Console-Command-Release-Db]], to release the freezed database
+- [[release database|Console-Command-Release-Db]], to release the freezed database
 - [[SQL commands|SQL]]
 - [[Console-Commands|Console-Commands]]
 
