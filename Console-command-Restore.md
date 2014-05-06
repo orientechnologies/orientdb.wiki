@@ -10,9 +10,9 @@ Where:
 - *backup-file* is the backup input file path to restore
 
 ## See also
-- [Backup](Console-command-Backup)
-- [Export](Console-command-Export)
-- [Import](Console-command-Import)
+- [Backup Database](Console-command-Backup)
+- [Export Database](Console-command-Export)
+- [Import Database](Console-command-Import)
 - [[Console-Commands|Console-Commands]]
 
 ## Example ##
