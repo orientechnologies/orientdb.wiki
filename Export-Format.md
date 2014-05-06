@@ -1,5 +1,9 @@
 This page contains the format used by [[Export Database|Console-Command-Export]] and [[Import Database|Console-Command-Import]] tools. The file is 100% JSON compliant.
 
+## See also
+- [Export Database](Console-Command-Export)
+- [Import Database](Console-Command-Import)
+
 ## Sections
 
 ### Info
