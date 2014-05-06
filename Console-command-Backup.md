@@ -12,9 +12,9 @@ Where:
 - **bufferSize** the compression buffer size. Default is 1MB. Since v1.7.
 
 ## See also
-- [Restore](Console-command-Restore)
-- [Export](Console-command-Export)
-- [Import](Console-command-Import)
+- [Restore Database](Console-command-Restore)
+- [Export Database](Console-command-Export)
+- [Import Database](Console-command-Import)
 - [[Console-Commands|Console-Commands]]
 
 ## Example ##
