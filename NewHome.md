@@ -7,8 +7,8 @@
 |[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Java API](Graph-Database-Tinkerpop)  | [[Upgrade]] | [Workbench (Enterprise Edition)](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) |
 |[[Concepts]]| [Other APIs](Programming-Language-Bindings) | [Import from Relational DB](Import-From-RDBMS) | |
 |[Troubleshooting: look here before to ask for help](Troubleshooting) | [[Indexes]] | [[Backup and Restore]] | |
-| | [[Security]] | [[Export and Import]]  |
-| | | |
+| | [[Security]] | [[Export and Import]]  | |
+| | [[Functions]] | [[Distributed Architecture]] | |
 | [Enterprise Edition](Enterprise-Edition)  | | | 
 
 Resources:
@@ -31,15 +31,7 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
   - [[Profiler]]
 - [[Supported Data Types|Types]]
 - [[Object Oriented Inheritance|Inheritance]]
-- [[Functions]]
-- [[Security Architecture|Security]]
-- [[Indexes]] to speed up searches
 - [[Caching Levels|Caching]]
-- Distributed Architecture and HA
-  - [[Distributed Architecture]] clustering multiple OrientDB servers all together.
-  - [[Distributed Routing]]
-  - [[Replication]]
-  - [[Distributed Configuration]]
 - [[Logging Strategies|Logging]]
 - [[ACID Transactions|Transactions]]
 - [[Binary Data Management (BLOB)|Binary-Data]]
