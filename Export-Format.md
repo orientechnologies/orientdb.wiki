@@ -1,12 +1,8 @@
-# JSON format used in Database exports
-
-# Introduction
-
 This page contains the format used by [[Export Database|Console-Command-Export]] and [[Import Database|Console-Command-Import]] tools. The file is 100% JSON compliant.
 
-# Sections
+## Sections
 
-## Info
+### Info
 
 First section resuming the database information and all the version used to check compatibility on import.
 ```java
@@ -32,27 +28,27 @@ First section resuming the database information and all the version used to chec
   <tr><td>mvrbtree-version</td><td>Version of the MVRB-Tree</td><td>Integer</td></tr>
 </tbody></table>
 
-### Example
+#### Example
 
-```java
-    {
-      "info":{
-        "name": "demo", 
-        "default-cluster-id": 2, 
-        "exporter-version": 2, 
-        "engine-version": "1.0rc8-SNAPSHOT", 
-        "storage-config-version": 2, 
-        "schema-version": 4, 
-        "mvrbtree-version": 0
-      }
+```json
+{
+  "info":{
+  "name": "demo", 
+  "default-cluster-id": 2, 
+  "exporter-version": 2, 
+  "engine-version": "1.0rc8-SNAPSHOT", 
+  "storage-config-version": 2, 
+  "schema-version": 4, 
+  "mvrbtree-version": 0
+}
 ```
-## Clusters
+### Clusters
 
 Contains the database structure in clusters.
-```java
-      "clusters": [
-        {"name": <cluster-name>, "id": <cluster-id>, "type": <cluster-type>}
-      ]
+```json
+"clusters": [
+  {"name": <cluster-name>, "id": <cluster-id>, "type": <cluster-type>}
+]
 ```
 
 <table>
@@ -62,7 +58,7 @@ Contains the database structure in clusters.
   <tr><td>cluster-type</td><td>Cluster type between "PHYSICAL", "LOGICAL" and "MEMORY"</td><td>String</td></tr>
 </table>
 
-### Example
+#### Example
 
 ```java
       "clusters": [
@@ -71,10 +67,10 @@ Contains the database structure in clusters.
         {"name": "default", "id": 2, "type": "PHYSICAL"}
       ]
 ```
-## Schema
+### Schema
 
 Contains the schema as classes and properties.
-```java
+```json
       "schema":{
         "version": <schema-version>, 
         "classes": [
@@ -98,9 +94,9 @@ Contains the schema as classes and properties.
   <tr><td>property-not-null</td><td>The property can't accept null? true or false</td><td>Boolean</td></tr>
 </tbody></table>
 
-### Example
+#### Example
 
-```java
+```json
       "schema":{
         "version": 210, 
         "classes": [
@@ -112,10 +108,10 @@ Contains the schema as classes and properties.
             ]
           }
 ```
-## Records
+### Records
 
 Contains the exported records with metadata (prefixed by @) and fields.
-```java
+```json
      "records": [{
               "@type": <record-type>, "@rid": <record-id>, "@version": 0, "@class": <record-class>, 
               <field-name>: <field-value>, 
@@ -134,7 +130,7 @@ Contains the exported records with metadata (prefixed by @) and fields.
   <tr><td>field-type</td><td>Optional, it's the field type: 'l'=Long, 'f'=Float, 'd'=Double, 's'=Short, 't'=Datetime, 'd'=Date, 'c'=Decimal, 'b'=Byte</td><td>Any</td></tr>
 </table>
 
-### Example
+#### Example
 
 ```java
       "records": [{
@@ -153,9 +149,9 @@ Contains the exported records with metadata (prefixed by @) and fields.
       ]
 ```
 
-# Full Example
+## Full Example
 
-```java
+```json
     {
       "info":{
         "name": "demo", 
