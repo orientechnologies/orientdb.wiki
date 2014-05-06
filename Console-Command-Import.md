@@ -18,6 +18,12 @@ Where:
 - **-migrateLinks**: Migrate links after import. This is needed to update all the references to the new RID. By default is true that means all the links are updated. Set it to false to speed up the importing only when -merge=true and if you're very sure no other existent records are linking the records you're importing. Since 1.6.1.
 - **-rebuildIndexes**: Rebuild indexes after import. By default is true that means all the indexes are rebuilt. Set it to false to speed up the importing only when you're very sure indexes aren't impacted from import. Since 1.6.1.
 
+## See also
+- [[Export File Format|Export-Format]]
+- [Export Database](Console-Command-Export)
+- [Backup Database](Console-Command-Backup)
+- [Restore Database](Console-Command-Restore)
+
 ## Example
 
 ```
