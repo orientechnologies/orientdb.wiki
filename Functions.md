@@ -262,6 +262,8 @@ Refer to this object as "util". Example:
 |----------------|-----------|-----------|
 |exists(<code>&lt;variable&gt;*</code>)|Returns trues if any of the passed variables are defined. In JS, fr example, a variable is defined if it's not null and not equals to "undefined"|Boolean|
 
+## Native functions
+OrientDB [SQL dialect](SQL) supports many functions written in native language. To obtain better performance you can [write you own native functions](SQL-Functions#custom-functions-in-java) in Java language and register them to the engine.
 
 ## Compatibility
 ### 1.5.0 and before
