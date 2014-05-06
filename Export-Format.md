@@ -9,17 +9,17 @@ This page contains the format used by [[Export Database|Console-Command-Export]]
 ### Info
 
 First section resuming the database information and all the version used to check compatibility on import.
-```java
-    {
-      "info":{
-        "name": <database-name>, 
-        "default-cluster-id": <default-cluster-id>, 
-        "exporter-version": <exporter-format>, 
-        "engine-version": <engine-version>, 
-        "storage-config-version": <storage-version>, 
-        "schema-version": <schema-version>, 
-        "mvrbtree-version": <mvrbtree-version>
-      }
+```json
+{
+  "info":{
+  "name": <database-name>, 
+  "default-cluster-id": <default-cluster-id>, 
+  "exporter-version": <exporter-format>, 
+  "engine-version": <engine-version>, 
+  "storage-config-version": <storage-version>, 
+  "schema-version": <schema-version>, 
+  "mvrbtree-version": <mvrbtree-version>
+}
 ```
 <table><tbody>
   <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
