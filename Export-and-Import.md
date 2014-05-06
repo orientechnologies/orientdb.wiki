@@ -13,10 +13,10 @@ Export, instead, doesn't lock the database and allow concurrent writes during th
 
 ## Export Example
 
-```sql
-orientdb> export database C:\temp\petshop.export
+```
+orientdb> export database /temp/petshop.export
 
-Exporting current database to: C:\temp\petshop.export...
+Exporting current database to: /temp/petshop.export...
 
 Exporting database info...OK
 Exporting dictionary...OK
@@ -41,7 +41,7 @@ Export of database completed.
 ## Import Example
 
 ```
-> import database C:/temp/petshop.export -preserveClusterIDs=true
+> import database /temp/petshop.export -preserveClusterIDs=true
 Importing records...
 - Imported records into the cluster 'internal': 5 records
 - Imported records into the cluster 'index': 4 records
