@@ -43,10 +43,10 @@ To know all the commands supported by the Orient console open it and type **help
   <tr><td>[[begin|Console-Command-Begin]]</td><td>Begins a new transaction</td></tr>
   <tr><td>[[browse class|Console-Command-Browse-Class]]</td><td>Browses all the records of a class</td></tr>
   <tr><td>[[browse cluster|Console-Command-Browse-Cluster]]</td><td>Browses all the records of a cluster</td></tr>
-  <tr><td>[[Console Command Check Database|check database]]</td><td>Checks the database integrity</td></tr>
-  <tr><td>[[classes|Console-Command-Classes]]</td><td>Displays all the configured classes</td></tr>
-  <tr><td>[[Console Command Cluster Status|cluster status]]</td><td>Displays the status of distributed cluster of servers</td></tr>
-  <tr><td>[[clusters|Console-Command-Clusters]]</td><td>Displays all the configured clusters</td></tr>
+  <tr><td>[[check database](Console-Command-Check-Database)</td><td>Checks the database integrity</td></tr>
+  <tr><td>[classes](Console-Command-Classes)</td><td>Displays all the configured classes</td></tr>
+  <tr><td>[cluster status](Console Command Cluster Status)</td><td>Displays the status of distributed cluster of servers</td></tr>
+  <tr><td>[clusters](Console-Command-Clusters)</td><td>Displays all the configured clusters</td></tr>
   <tr><td>[[commit|Console-Command-Commit]]</td><td>Commits an active transaction</td></tr>
   <tr><td>[[Console Command Compare Databases|compare database]]</td><td>Compare 2 databases</td></tr>
   <tr><td>[compact database](SQLCompactDatabase)</td><td>Compacts the database reducing the free holes</td></tr>
