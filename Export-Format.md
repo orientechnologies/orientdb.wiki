@@ -21,19 +21,20 @@ First section resuming the database information and all the version used to chec
   "mvrbtree-version": <mvrbtree-version>
 }
 ```
-<table><tbody>
-  <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
-  <tr><td>database-name</td><td>Name of database</td><td>String</td></tr>
-  <tr><td>default-cluster-id</td><td>Cluster Id used by default. Range: 0-32,767</td><td>Integer</td></tr>
-  <tr><td>exporter-format</td><td>Version of Database exporter</td><td>Integer</td></tr>
-  <tr><td>engine-version</td><td>Version of OrientDB</td><td>String</td></tr>
-  <tr><td>storage-version</td><td>Version of Storage layer</td><td>Integer</td></tr>
-  <tr><td>schema-version</td><td>Version of the schema exporter</td><td>Integer</td></tr>
-  <tr><td>mvrbtree-version</td><td>Version of the MVRB-Tree</td><td>Integer</td></tr>
-</tbody></table>
+
+|Parameter|Description|JSON Type|
+|---------|-----------|---------|
+|database-name|Name of database|String|
+|default-cluster-id|Cluster Id used by default. Range: 0-32,767|Integer|
+|exporter-format|Version of Database exporter|Integer|
+|engine-version|Version of OrientDB|String|
+|storage-version|Version of Storage layer|Integer|
+|schema-version|Version of the schema exporter|Integer|
+|mvrbtree-version|Version of the MVRB-Tree|Integer|
+
  
 #### Example
- 
+
 
 ```json
 {
@@ -41,13 +42,12 @@ First section resuming the database information and all the version used to chec
   "name": "demo", 
   "default-cluster-id": 2, 
   "exporter-version": 2, 
-  "engine-version": "1.0rc8-SNAPSHOT", 
+  "engine-version": "1.7-SNAPSHOT", 
   "storage-config-version": 2, 
   "schema-version": 4, 
   "mvrbtree-version": 0
 }
-```
- 
+``` 
 
 ### Clusters Section
 
@@ -59,12 +59,12 @@ Contains the database structure in clusters.
 ]
 ```
  
-<table>
-  <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
-  <tr><td>cluster-name</td><td>Name of cluster</td><td>String</td></tr>
-  <tr><td>cluster-id</td><td>Cluster id. Range: 0-32,767</td><td>Integer</td></tr>
-  <tr><td>cluster-type</td><td>Cluster type between "PHYSICAL", "LOGICAL" and "MEMORY"</td><td>String</td></tr>
-</table>
+|Parameter|Description|JSON Type|
+|---------|-----------|---------|
+|cluster-name|Name of cluster|String|
+|cluster-id|Cluster id. Range: 0-32,767|Integer|
+|cluster-type|Cluster type between "PHYSICAL", "LOGICAL" and "MEMORY"|String|
+
 
 
 
@@ -98,17 +98,18 @@ Contains the schema as classes and properties.
 }
 ```
 
-<table><tbody>
-  <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
-  <tr><td>schema-version</td><td>Version of the record where the schema is stored. Range: 0-2,147,483,647</td><td>Integer</td></tr>
-  <tr><td>class-name</td><td>Class name</td><td>String</td></tr>
-  <tr><td>default-cluster-id</td><td>Default cluster id for the class. Represents the cluster where records will be stored</td><td>Integer</td></tr>
-  <tr><td>cluster-ids</td><td>Array of cluster ids where the class records can be stored. The first is always the <code>&lt;default-cluster-id&gt;</code></td><td>Array of Integer</td></tr>
-  <tr><td>property-name</td><td>Name of the property</td><td>String</td></tr>
-  <tr><td>property-type</td><td>Property type between the [[supported ones|Types]]</td><td>String</td></tr>
-  <tr><td>property-is-mandatory</td><td>Is this property mandatory? true or false</td><td>Boolean</td></tr>
-  <tr><td>property-not-null</td><td>The property can't accept null? true or false</td><td>Boolean</td></tr>
-</tbody></table>
+
+|Parameter|Description|JSON Type|
+|---------|-----------|---------|
+|schema-version|Version of the record where the schema is stored. Range: 0-2,147,483,647|Integer|
+|class-name|Class name|String|
+|default-cluster-id|Default cluster id for the class. Represents the cluster where records will be stored|Integer|
+|cluster-ids|Array of cluster ids where the class records can be stored. The first is always the <code>&lt;default-cluster-id&gt;</code>|Array of Integer|
+|property-name|Name of the property|String|
+|property-type|Property type between the [[supported ones|Types]]|String|
+|property-is-mandatory|Is this property mandatory? true or false|Boolean|
+|property-not-null|The property can't accept null? true or false|Boolean|
+
 
 
 #### Example
@@ -141,35 +142,36 @@ Contains the exported records with metadata (prefixed by @) and fields.
    }
 ```
 
-<table>
-  <tr><th>Parameter</th><th>Description</th><th>JSON Type</th></tr>
-  <tr><td>record-type</td><td>Record type: d = document, b = binary, f = flat</td><td>String</td></tr>
-  <tr><td>record-id</td><td>[[RecordID|Concepts#recordid]] in the format <code>#&lt;cluster-id&gt;:&lt;cluster-position&gt;</code></td><td>String</td></tr>
-  <tr><td>record-version</td><td>Record version from 0 to 2,147,483,647</td><td>Integer</td></tr>
-  <tr><td>record-class</td><td>Record class name</td><td>String</td></tr>
-  <tr><td>field-name</td><td>Field name</td><td>String</td></tr>
-  <tr><td>field-value</td><td>Field value</td><td>Any</td></tr>
-  <tr><td>field-type</td><td>Optional, it's the field type: 'l'=Long, 'f'=Float, 'd'=Double, 's'=Short, 't'=Datetime, 'd'=Date, 'c'=Decimal, 'b'=Byte</td><td>Any</td></tr>
-</table>
+
+|Parameter|Description|JSON Type|
+|---------|-----------|---------|
+|record-type|Record type: d = document, b = binary, f = flat|String|
+|record-id|[[RecordID|Concepts#recordid]] in the format <code>#&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>|String|
+|record-version|Record version from 0 to 2,147,483,647|Integer|
+|record-class|Record class name|String|
+|field-name|Field name|String|
+|field-value|Field value|Any|
+|field-type|Optional, it's the field type: 'l'=Long, 'f'=Float, 'd'=Double, 's'=Short, 't'=Datetime, 'd'=Date, 'c'=Decimal, 'b'=Byte|Any|
 
 
 #### Example
 
 
 ```json
-"records": [{
-        "@type": "d", "@rid": "#12:476", "@version": 0, "@class": "Whiz", 
-        "id": 476, 
-        "date": "2011-12-09 00:00:00:000", 
-        "text": "Los a went chip, of was returning cover, In the", 
-        "@fieldTypes": "date=t"
-      },{
-        "@type": "d", "@rid": "#12:477", "@version": 0, "@class": "Whiz", 
-        "id": 477, 
-        "date": "2011-12-09 00:00:00:000", 
-        "text": "He in office return He inside electronics for $500,000 Jay", 
-        "@fieldTypes": "date=t"
-      }
+"records": [
+  {
+    "@type": "d", "@rid": "#12:476", "@version": 0, "@class": "Whiz", 
+    "id": 476, 
+    "date": "2011-12-09 00:00:00:000", 
+    "text": "Los a went chip, of was returning cover, In the", 
+    "@fieldTypes": "date=t"
+  },{
+    "@type": "d", "@rid": "#12:477", "@version": 0, "@class": "Whiz", 
+    "id": 477, 
+    "date": "2011-12-09 00:00:00:000", 
+    "text": "He in office return He inside electronics for $500,000 Jay", 
+    "@fieldTypes": "date=t"
+  }
 ]
 ```
 
