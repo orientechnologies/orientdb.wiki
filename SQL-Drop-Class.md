@@ -1,25 +1,24 @@
-The **SQL Drop Class** command removes a class from the schema. *NOTE: Pay attention to maintain the schema coherent. For example avoid to remove classes that are super classes of others. The associated cluster  won't be deleted.*
+The **SQL Drop Class** command removes a class from the schema. *NOTE: Pay attention to maintain the schema coherent. For example avoid to remove classes that are super classes of others. The associated cluster won't be deleted.*
 
 ## Syntax
 
-```xml
-    DROP CLASS <class>
+```sql
+DROP CLASS <class>
 ```
 
 Where:
 - **class** is the class of the schema
 
+## See also
+- [create class](SQL Create Class)
+- [alter class](SQL Alter Class)
+- [alter cluster](SQL Alter Cluster)
+- [[SQL commands|SQL]]
+- [[Console commands|Console-Commands]]
+
 ## Examples
 
 Remove the class 'Account':
-```java
-    DROP CLASS Account
+```sql
+DROP CLASS Account
 ```
-
-To create a new class use the [[Create Class|SQL-Create-Class]] command.
-
-To drop the associated cluster use the [[Drop Cluster|SQL-Drop-Cluster]] command.
-
-To know more about other SQL commands look at [[SQL commands|SQL]].
-
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
