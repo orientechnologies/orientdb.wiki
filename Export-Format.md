@@ -89,9 +89,14 @@ Contains the schema as classes and properties.
 "schema":{
   "version": <schema-version>, 
   "classes": [
-    {"name": <class-name>, "default-cluster-id": <default-cluster-id>, "cluster-ids": [<cluster-ids>], 
+    { "name": <class-name>,
+      "default-cluster-id": <default-cluster-id>,
+      "cluster-ids": [<cluster-ids>], 
       "properties": [
-        {"name": <property-name>, "type": <property-type>, "mandatory": <property-is-mandatory>, "not-null": <property-not-null>}
+        { "name": <property-name>,
+          "type": <property-type>,
+          "mandatory": <property-is-mandatory>,
+          "not-null": <property-not-null> }
       ]
     }
   ]
@@ -135,11 +140,18 @@ Contains the schema as classes and properties.
 
 Contains the exported records with metadata (prefixed by @) and fields.
 ```json
-"records": [{
-   "@type": <record-type>, "@rid": <record-id>, "@version": 0, "@class": <record-class>, 
-            <field-name>: <field-value>, 
-            ["@fieldTypes": "<field-name>=<field-type>"]
-   }
+"records": [
+  {
+    "@type": <record-type>,
+    "@rid": <record-id>,
+    "@version": 0,
+    "@class": <record-class>, 
+
+    <field-name>: <field-value>,
+
+    ["@fieldTypes": "<field-name>=<field-type>"]
+  }
+]
 ```
 
 
