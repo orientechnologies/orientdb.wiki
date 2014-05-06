@@ -6,10 +6,10 @@ This is the default mode. Just launch the console by executing the script **bin/
 
 Once started the console is ready to accepts commands.
 ```
-    OrientDB console v.1.1.0 (build 11200) www.orientechnologies.com
-    Type 'help' to display all the commands supported.
-    
-    orientdb>
+OrientDB console v.1.1.0 (build 11200) www.orientechnologies.com
+Type 'help' to display all the commands supported.
+
+orientdb>
 ```
 
 To know all the supported commands look to [commands](#Console_Commands).
