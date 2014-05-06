@@ -8,8 +8,9 @@ rollback
 ## See also
 
 - [[Transactions]]
-- [[Console-Command-Begin]]
-- [[Console-Command-Commit]]
+- [[Console Command Commit]]
+- [[Console Command Rollback]]
+- [Console Commands](Console-Commands)
 
 ## Example
 
