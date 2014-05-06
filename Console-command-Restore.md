@@ -4,12 +4,18 @@ Look also to [Export Database](Console-Command-Export) and [Import Database](Con
 
 ## Syntax
 
-```
-    restore database <backup-file>
+```sql
+restore database <backup-file>
 ```
 
 Where:
 - *backup-file* is the backup input file path to restore
+
+## See also
+- [Backup](Console-command-Backup)
+- [Export](Console-command-Export)
+- [Import](Console-command-Import)
+- [[Console-Commands|Console-Commands]]
 
 ## Example ##
 
@@ -19,6 +25,3 @@ orientdb> restore database /backups/mydb.zip
 
 Restore executed in 6,33 seconds
 ```
-
-
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
