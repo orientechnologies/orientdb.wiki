@@ -23,7 +23,7 @@ OrientDB is written 100% in Java. You can use the native Java APIs without any d
 
 OrientDB provides 3 different Java APIs to work with OrientDB. Each one has pros and cons.
 
-## Database types
+## APIs
 
 ### Graph API
 
@@ -48,7 +48,7 @@ API: [[Object Database]]
 ## What to use? Feature Matrix
 
 |    | Graph | Document | Object |
-|----|----|
+|----|----|----|----|
 |API|[[Graph API|Graph-Database-Tinkerpop]]|[[Document API|Document-Database]]|[[Object Database]]|
 |Use this if|You work with <b>graphs</b> and want your code to be <b>portable</b> across <b>TinkerPop Blueprints</b> implementations|Your domain fits better the Document Database use case with <b>schema-less structures</b>|If you need a full <b>Object Oriented</b> abstraction that binds all the database entities to <b>POJO</b> (Plain Old Java Object)|
 |Java class|<a href="https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java">OrientGraph</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html">ODatabaseDocumentTx</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/object/db/OObjectDatabaseTx.html">OObjectDatabaseTx</a>|
