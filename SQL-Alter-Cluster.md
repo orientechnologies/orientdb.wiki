@@ -2,7 +2,7 @@ The **SQL Alter Cluster** command update a cluster.
 
 ## Syntax
 
-```
+```sql
 ALTER CLUSTER <cluster-name>|<cluster-id> <attribute-name> <attribute-value>
 ```
 
@@ -14,14 +14,22 @@ Where:
  - **DATASEGMENT** [[data-segment|Concepts#data_segment]] to use for this cluster
 - **attribute-value** attribute's value to set
 
+
+## See also
+- [create cluster](SQL Create Cluster)
+- [drop cluster](SQL Drop Cluster)
+- [alter class](SQL Alter Class)
+- [[SQL commands|SQL]]
+- [[Console commands|Console-Commands]]
+
 ## Examples
 
-```java
-    ALTER CLUSTER profile NAME profile2
+```sql
+ALTER CLUSTER profile NAME profile2
 ```
 
-```java
-    ALTER CLUSTER 9 NAME profile2
+```sql
+ALTER CLUSTER 9 NAME profile2
 ```
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
