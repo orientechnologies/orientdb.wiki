@@ -36,10 +36,10 @@ To know all the commands supported by the Orient console open it and type **help
 
 <table>
   <tr><th>Command</th><th>Description</th></tr>
-  <tr><td>[[Console Command Alter Class|alter class]]</td><td>Changes the class schema</td></tr>
-  <tr><td>[[Console Command Alter Class|alter cluster]]</td><td>Changes the cluster attributes</td></tr>
-  <tr><td>[[Console Command Alter Class|alter database]]</td><td>Changes the database attributes</td></tr>
-  <tr><td>[[Console Command Alter Property|alter property]]</td><td>Changes the class's property schema</td></tr>
+  <tr><td>[[SQL Alter Class|alter class]]</td><td>Changes the class schema</td></tr>
+  <tr><td>[[SQL Alter Class|alter cluster]]</td><td>Changes the cluster attributes</td></tr>
+  <tr><td>[[SQL Alter Class|alter database]]</td><td>Changes the database attributes</td></tr>
+  <tr><td>[[SQL Alter Property|alter property]]</td><td>Changes the class's property schema</td></tr>
   <tr><td>[[begin|Console-Command-Begin]]</td><td>Begins a new transaction</td></tr>
   <tr><td>[[browse class|Console-Command-Browse-Class]]</td><td>Browses all the records of a class</td></tr>
   <tr><td>[[browse cluster|Console-Command-Browse-Cluster]]</td><td>Browses all the records of a cluster</td></tr>
