@@ -2,7 +2,7 @@ OrientDB allowed to execute arbitrary script written in Javascript or any script
 
 Batch of commands are very useful when you have to execute multiple things at the server side avoiding the network roundtrip for each command.
 
-SQL Batch supports all the OrientDB SQL commands, plus the following:
+SQL Batch supports all the OrientDB [SQL commands](SQL), plus the following:
 - ```begin```
 - ```commit [retry <retry>]```, where:
  - <retry> is the number of retries in case of concurrent modification exception
