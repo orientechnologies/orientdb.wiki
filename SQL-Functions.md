@@ -667,7 +667,8 @@ Before to use them in your queries you need to register:
 
 ```java
 // REGISTER 'BIGGER' FUNCTION WITH FIXED 2 PARAMETERS (MIN/MAX=2)
-OSQLEngine.getInstance().registerFunction("bigger", new OSQLFunctionAbstract("bigger", 2, 2) {
+OSQLEngine.getInstance().registerFunction("bigger", 
+                                          new OSQLFunctionAbstract("bigger", 2, 2) {
   public String getSyntax() {
     return "bigger(<first>, <second>)";
   }
@@ -697,5 +698,7 @@ OSQLEngine.getInstance().registerFunction("bigger", new OSQLFunctionAbstract("bi
 Now you can execute it:
 
 ```java
-List<ODocument> result = database.command(new OSQLSynchQuery<ODocument>("select from Account where bigger( salary, 10 ) > 10")).execute();
+List<ODocument> result = database.command(
+  new OSQLSynchQuery<ODocument>("select from Account where bigger( salary, 10 ) > 10") )
+  .execute();
 ```
