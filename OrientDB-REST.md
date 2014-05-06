@@ -2,8 +2,9 @@ OrientDB RESTful HTTP protocol allows to talk with a [[OrientDB Server instance|
 
 ## Available Commands
 
-| [allocation](OrientDB-REST#allocation)<br>DB's defragmentation| [batch](OrientDB-REST#batch)<br>Batch of commands | [class](OrientDB-REST#class)<br>Operations on schema classes | **[cluster](OrientDB-REST#cluster)**<br>Operations on clusters |
+| | | | |
 |:--------:|:---------:|:-----:|:-----:|
+| [allocation](OrientDB-REST#allocation)<br>DB's defragmentation| [batch](OrientDB-REST#batch)<br>Batch of commands | [class](OrientDB-REST#class)<br>Operations on schema classes | **[cluster](OrientDB-REST#cluster)**<br>Operations on clusters |
 | **[command](OrientDB-REST#wiki-command)**<br>Executes commands | **[connect](OrientDB-REST#wiki-connect)**<br>Create the session | **[database](OrientDB-REST#wiki-database)**<br>Information about database | **[disconnect](OrientDB-REST#wiki-disconnect)**<br>Disconnect session |
 | **[document](OrientDB-REST#wiki-document)**<br>Operations on documents by RID<br>[GET](OrientDB-REST#wiki-get---document) - [HEAD](OrientDB-REST#wiki-head---document) - [POST](OrientDB-REST#wiki-post---document) - [PUT](OrientDB-REST#wiki-put---document) - [DELETE](OrientDB-REST#wiki-delete---document)| **[documentbyclass](OrientDB-REST#wiki-document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST#wiki-export)**<br>Exports a database | **[function](OrientDB-REST#wiki-function)**<br>Executes a server-side function
 | **[index](OrientDB-REST#wiki-index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST#wiki-list-databases)**<br>Available databases | **[property](OrientDB-REST#wiki-property)**<br>Operations on schema properties | **[query](OrientDB-REST#wiki-query)**<br>Query | 
