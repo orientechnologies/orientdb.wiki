@@ -237,18 +237,16 @@ if( roles == null || roles.length == 0 ){
 |writeHeaders(String contentType)|Sets the response's headers using the keep-alive|Request object|
 |writeHeaders(String contentType, boolean keepAlive)|Sets the response's headers specifying when using the keep-alive or not|Request object|
 |writeLine(String content)|Writes a line in the response. A line feed will be appended at the end of the content|Request object|
-</table>
-<table><tbody>
 |writeContent(String content) |Writes content directly to the response |Request object|
 |writeRecords(List<code>&lt;OIdentifiable&gt;</code> records) |Writes records as response. The records are serialized in JSON format |Request object|
-| writeRecords( List<code>&lt;OIdentifiable&gt;</code> records, String fetchPlan)|Writes records as response specifying a fetch-plan to serialize nested records. The records are serialized in JSON format |Request object|
+|writeRecords( List<code>&lt;OIdentifiable&gt;</code> records, String fetchPlan)|Writes records as response specifying a fetch-plan to serialize nested records. The records are serialized in JSON format |Request object|
 |writeRecord(ORecord record) | Writes a record as response. The record is serialized in JSON format|Request object|
-| writeRecord(ORecord record, String fetchPlan) | Writes a record as response. The record is serialized in JSON format|Request object|
-| send(int code, String reason, String contentType, Object content) | Sends the complete HTTP response in one call|Request object|
-| send(int code, String reason, String contentType, Object content, String headers) |Sends the complete HTTP response in one call specifying additional headers. Keep-alive is set |Request object|
-| send(int code, String reason, String contentType, Object content, String headers, boolean keepAlive) | Sends the complete HTTP response in one call specifying additional headers |Request object|
-| sendStream(int code, String reason, String contentType, InputStream content, long size) | Sends the complete HTTP response in one call specifying a stream as content|Request object |
-|flush() | Flushes the content to the TCP/IP socket |Request object|
+|writeRecord(ORecord record, String fetchPlan) | Writes a record as response. The record is serialized in JSON format|Request object|
+|send(int code, String reason, String contentType, Object content) | Sends the complete HTTP response in one call|Request object|
+|send(int code, String reason, String contentType, Object content, String headers) |Sends the complete HTTP response in one call specifying additional headers. Keep-alive is set |Request object|
+|send(int code, String reason, String contentType, Object content, String headers, boolean keepAlive) | Sends the complete HTTP response in one call specifying additional headers |Request object|
+|sendStream(int code, String reason, String contentType, InputStream content, long size) | Sends the complete HTTP response in one call specifying a stream as content|Request object |
+|flush()| Flushes the content to the TCP/IP socket |Request object|
 
 
 ### Util object
