@@ -34,6 +34,7 @@ First section resuming the database information and all the version used to chec
 
 #### Example
 
+
 ```json
 {
   "info":{
@@ -46,6 +47,8 @@ First section resuming the database information and all the version used to chec
   "mvrbtree-version": 0
 }
 ```
+
+
 ### Clusters Section
 
 Contains the database structure in clusters.
@@ -62,6 +65,7 @@ Contains the database structure in clusters.
   <tr><td>cluster-type</td><td>Cluster type between "PHYSICAL", "LOGICAL" and "MEMORY"</td><td>String</td></tr>
 </table>
 
+
 #### Example
 
 ```json
@@ -75,6 +79,7 @@ Contains the database structure in clusters.
 ### Schema Section
 
 Contains the schema as classes and properties.
+
 
 ```json
 "schema":{
