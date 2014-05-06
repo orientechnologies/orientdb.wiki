@@ -37,8 +37,8 @@ To know all the commands supported by the Orient console open it and type **help
 |Command|Description|
 |-------|-----------|
 |[[alter class|sql alter class]]|Changes the class schema|
-|[[alter class|sql alter cluster]]|Changes the cluster attributes|
-|[[alter class|sql alter database]]|Changes the database attributes|
+|[[alter cluster|sql alter cluster]]|Changes the cluster attributes|
+|[[alter database|sql alter database]]|Changes the database attributes|
 |[[alter property|sql alter property]]|Changes the class's property schema|
 |[[begin|Console-Command-Begin]]|Begins a new transaction|
 |[[browse class|Console-Command-Browse-Class]]|Browses all the records of a class|
@@ -49,14 +49,12 @@ To know all the commands supported by the Orient console open it and type **help
 |[clusters](Console-Command-Clusters)|Displays all the configured clusters|
 |[[commit|Console-Command-Commit]]|Commits an active transaction|
 |[[Console Command Compare Databases|compare database]]|Compare 2 databases|
-|[compact database](SQLCompactDatabase)|Compacts the database reducing the free holes|
 |[[config|Console-Command-Config]]|Displays the configuration where the opened database is located (local or remote)|
 |[[config get|Console-Command-Config-Get]]|Returns a configuration value|
 |[[config set|Console-Command-Config-Set]]|Set a configuration value|
 |[[connect|Console-Command-Connect]]|Connects to a database|
-|[[Console Command Copy Database|copy database]]|Copies a database to a remote server|
+|[[create class|SQL Create Class]]|Creates a new class|
 |[[create cluster|Console-Command-Create-Cluster]]|Creates a new cluster inside a database|
-|[[create class|Console-Command-Create-Class]]|Creates a new class|
 |[[create cluster|Console-Command-Create-Cluster]]|Creates a new record cluster|
 |[[create database|Console-Command-Create-Db]]|Creates a new database|
 |[[Console Command Create Data Segment|create datasegment]]|Creates a new data-segment|
@@ -82,17 +80,17 @@ To know all the commands supported by the Orient console open it and type **help
 |[[export database|Console-Command-Export]]|Exports a database|
 |[[export record|Console-Command-Export-Record]]|Exports a record in any of the supported format (i.e. json)|
 |[[find references|SQL-Find-References]]|Find the references to a record|
-|[[Console Freeze Database|freeze database]]|Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [[Console Release Database|release database]] to release it|
+|[[freeze database|Console Freeze Database]]|Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [[release database|Console Release Database]] to release it|
 |[[get|Console-Command-Get]]|Returns the value of a property|
 |[[grant|SQL-Grant]]|Grants a permission to a user|
 |[[import database|Console-Command-Import]]|Imports a database previously exported|
-|[[Console Command Indexes|Indexes]]|Displays information about indexes|
+|[[indexes|Console Command Indexes]]|Displays information about indexes|
 |[[info|Console-Command-Info]]|Displays information about current status|
 |[[info class|Console-Command-Info-Class]]|Displays information about a class|
 |[[insert|Console-Command-Insert]]|Inserts a new record in the current database using the SQL syntax. To know more about the [[SQL syntax go here|SQL-Query]]|
 |[[js|Javascript-Command#via_console]]|Executes a Javascript in the console|
 |[[jss|Javascript-Command#via_console]]|Executes a Javascript in the server|
-|[[Console Command List Databases|list databases]]|List the available databases|
+|[[list databases|Console Command List Databases]]|List the available databases|
 |[[load record|Console-Command-Load-Record]]|Loads a record in memory and set it as the current one|
 |[[Profiler|Console-Command-Profiler]]|Controls the [[Profiler]]|
 |[[properties|Console-Command-Properties]]|Returns all the configured properties|
@@ -105,7 +103,7 @@ To know all the commands supported by the Orient console open it and type **help
 |[[select|Console-Command-Select]]|Executes a SQL query against the database and display the results. To know more about the [[SQL syntax go here|SQL-Query]]|
 |[[revoke|SQL-Revoke]]|Revokes a permission to a user|
 |[[set|Console-Command-Set]]|Changes the value of a property|
-|[[Console Command Sleep|sleep]]|Sleep for the time specified. Useful on scripts|
+|[[sleep|Console Command Sleep]]|Sleep for the time specified. Useful on scripts|
 |[[show holes|Console-Command-Show-Holes]]|Displays the database's holes|
 |[[traverse|SQL-Traverse]]|Traverse a graph of records|
 |[[truncate class|SQL Truncate Class]]|Remove all the records of a class (by truncating all the underlying configured clusters)|
