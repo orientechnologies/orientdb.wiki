@@ -3,16 +3,16 @@
 |Getting Started	|Main Topics    |Developers   |
 |-----------------------|---------------|-------------|
 |[Introduction to OrientDB](Introduction) | [[Basic Concepts|Concepts]]  | [[SQL]]|  |
-|[[Installation]] | [[Supported Data Types|Types]] | [HTTP API](OrientDB-REST) | 
-|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [[Inheritance]] | [Java API](Graph-Database-Tinkerpop)|
-|[[Troubleshooting]] |[[Security]]|[[Javascript|Javascript-API]]|
+|[[Installation]] | [[Supported Data Types|Types]] | [[Gremlin]] | 
+|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [[Inheritance]] | [HTTP API](OrientDB-REST) |
+|[[Troubleshooting]] |[[Security]]| [Java API](Graph-Database-Tinkerpop)|
 |[Enterprise Edition](Enterprise-Edition)| [[Indexes]] | [NodeJS](https://github.com/codemix/oriento)|
 | | [[ACID Transactions|Transactions]] | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP) |
-| | [[Functions]] |[[Scala|Scala-Language]] |
-| | [[Caching Levels|Caching]] | [Other Drivers](Programming-Language-Bindings)| 
-| | [[Common Use Cases|Use-Cases]] | |
+| | [[Functions]] | [[Javascript|Javascript-API]]|
+| | [[Caching Levels|Caching]] | [[Scala|Scala-Language]] | 
+| | [[Common Use Cases|Use-Cases]] | [Other Drivers](Programming-Language-Bindings) |
 
-Operations:
+### Operations
 - [[Installation]] 
 - [[Upgrade]] 
 - [[Configuration]]
@@ -22,13 +22,13 @@ Operations:
 - [[Backup and Restore]]
 - [[Export and Import]]
 
-References:
+### Quick References
 - [Console](Console-Commands)
 - [Studio](https://github.com/orientechnologies/orientdb-studio/wiki) web tool
 - [Workbench](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) (Enterprise Edition) 
 - [[Network-Binary-Protocol|Network-Binary-Protocol]] 
 
-Resources:
+### Resources
 - [User Group](http://www.orientechnologies.com/active-user-community/) - Have question, troubles, problems?
 - [Professional Support](http://orientechnologies.com/support/)
 - [Training](http://orientechnologies.com/training/) - Training and classes.
@@ -42,11 +42,6 @@ Resources:
 Handy manual forEasy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 
 ## Reference documentation
-
-### General topics
-- [[Binary Data Management (BLOB)|Binary-Data]]
-- [[Javascript|Javascript-Command]]
-- [[Gremlin]] Graph manipulation language
 
 ### **Tools**
 - [OrientDB Server](DB-Server)
