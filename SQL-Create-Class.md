@@ -2,8 +2,8 @@ The **SQL Create Class** command creates a new class in the schema. *NOTE: If a 
 
 ## Syntax
 
-```xml
-    CREATE CLASS <class> [EXTENDS <super-class>] [CLUSTER <clusterId>*]
+```sql
+CREATE CLASS <class> [EXTENDS <super-class>] [CLUSTER <clusterId>*]
 ```
 
 Where:
@@ -14,25 +14,25 @@ Where:
 ## Examples
 
 Create the class 'Account':
-```java
-    CREATE CLASS Account
+```sql
+CREATE CLASS Account
 ```
 
 Create the class 'Car' that extends 'Vehicle':
-```java
-    CREATE CLASS Car extends Vehicle
+```sql
+CREATE CLASS Car extends Vehicle
 ```
 
 Create the class 'Car' with clusterId 10:
-```java
-    CREATE CLASS Car CLUSTER 10
+```sql
+CREATE CLASS Car CLUSTER 10
 ```
 
 ## Abstract class
 
 Create the class 'Person' as [[ABSTRACT]|Concepts#abstract_classabstract]]:
-```java
-    CREATE CLASS Person ABSTRACT
+```sql
+CREATE CLASS Person ABSTRACT
 ```
 
 To remove a class use the [Drop Class](SQLRemoveClass) command.
