@@ -11,6 +11,13 @@ Where:
 - *super-class*, optional, is the super-class to extend
 - *clusterId* can be a list separated by comma (,)
 
+## See also
+- [alter class](SQL Alter Class)
+- [drop class](SQL Drop Class)
+- [create cluster](SQL Create Cluster)
+- [[SQL commands|SQL]]
+- [[Console commands|Console-Commands]]
+
 ## Examples
 
 Create the class 'Account':
@@ -34,9 +41,3 @@ Create the class 'Person' as [[ABSTRACT]|Concepts#abstract_classabstract]]:
 ```sql
 CREATE CLASS Person ABSTRACT
 ```
-
-To remove a class use the [Drop Class](SQLRemoveClass) command.
-
-To know more about other SQL commands look at [[SQL commands|SQL]].
-
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
