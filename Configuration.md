@@ -1,7 +1,31 @@
 OrientDB can be configured in several ways. To know the current settings use the console with the [[config command|Console-Command-Config]].
 
-To dump the OrientDB configuration you can set a parameter at JVM launch:
+## Change settings
 
+By command line:
+You can pass settings via command line when the JVM is launched. This is typically stored inside server.sh (or server.bat on Windows):
+```
+java -Dcache.size=10000 -Dstorage.keepOpen=true ...
+```
+By server configuration:
+
+Put in the <code>&lt;properties&gt;</code> section of the file **orientdb-server-config.xml** (or orientdb-dserver-config.xml) the entries to configure. Example:
+```xml
+  ...
+  <properties>
+    <entry name="cache.size" value="10000" />
+    <entry name="storage.keepOpen" value="true" />
+  </properties>
+  ...
+```
+### At run-time
+
+```java
+OGlobalConfiguration.MVRBTREE_NODE_PAGE_SIZE.setValue(2048);
+```
+
+## Dump the configuration
+To dump the OrientDB configuration you can set a parameter at JVM launch:
 ```
 java -Denvironment.dumpCfgAtStartup=true ...
 ```
@@ -12,27 +36,6 @@ Or via API at any time:
 OGlobalConfiguration.dumpConfiguration(System.out);
 ```
 
-## By command line
-
-```
-java -Dcache.size=10000 -Dstorage.keepOpen=true ...
-```
-## By server configuration
-
-Put in the <code>&lt;properties&gt;</code> section of the file **orientdb-server-config.xml** the entries to configure. Example:
-```xml
-  ...
-  <properties>
-    <entry name="cache.size" value="10000" />
-    <entry name="storage.keepOpen" value="true" />
-  </properties>
-  ...
-```
-## At run-time
-
-```java
-OGlobalConfiguration.MVRBTREE_NODE_PAGE_SIZE.setValue(2048);
-```
 ## Parameters ##
 
 To know more look at the Java enumeration: <code>[OGlobalConfiguration.java](https://github.com/nuvolabase/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/config/OGlobalConfiguration.java)</code>.
@@ -195,8 +198,11 @@ To know more look at the Java enumeration: <code>[OGlobalConfiguration.java](htt
 
 *NOTE: On 64-bit systems you have not the limitation of 32-bit systems with memory.*
 
+## Logging
 
-# Storage configuration #
+Logging is configured in a separate file, look at [[Logging]] for more information.
+
+## Storage configuration
 OrientDB allows modifications to the storage configuration. Even though this will be supported with high level commands, for now it's pretty "internal" using Java API.
 
 To get the storage configuration for the current database:
