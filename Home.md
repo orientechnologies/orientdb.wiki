@@ -45,13 +45,6 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
 
 ### **Tools**
 - [OrientDB Server](DB-Server)
-  - [[Plugins]]:
-    - [[Automatic-Backup|Automatic-Backup]]
-    - [[EMail Plugin|Mail-Plugin]]
-    - [[JMX-Plugin|JMX-Plugin]]
-    - [[Distributed Server|Distributed-Configuration]]
-    - [[Server-side script interpreter|Javascript-Command#enable_server_side_scripting]]
-    - [Write your own](wiki/Extend-Server)
   - [[Network-Binary-Protocol|Network-Binary-Protocol]]
   - [[Wrapping-As-A-Windows-Service|Wrapping-As-A-Windows-Service]]
 - [[Gephi Graph Analysis Visual tool|Gephi]]
