@@ -14,13 +14,13 @@ To stop a running server, press CTRL+C in the open shell that runs the Server in
 
 ## Connect to the server
 
-### Console
+### By Console
 The OrientDB distribution provides the [[Orient Console|Console-Commands]] tool as a console Java application that uses the binary protocol to work with the database.
 
-### OrientDB Studio
+### By OrientDB Studio
 Starting from the release 0.9.13 Orient comes with the [OrientDB Studio application](OrientDB_Studio), a client-side web app that uses the HTTP protocol to work with the database.
 
-### Write your application
+### By your application
 Consider the [[native APIs|Java-API]] if you use Java. For all the other languages you can use the [HTTP RESTful protocol](OrientDB_REST).
 
 ## Distributed servers
@@ -41,6 +41,8 @@ By default OrientDB server manages the database under the directory "$ORIENTDB_H
 ```
 
 ## Configuration
+
+
 ### Plugins
 
 Plug-ins (old name "Handler") are the way the OrientDB Server can be extended.
@@ -80,9 +82,9 @@ By default the **"temp"** database is always configured as in-memory storage use
 
 Example of configuration:
 ```xml
-      <storage name="mydb" path="local:C:/temp/databases/mydb"
-               userName="admin" userPassword="admin"
-               loaded-at-startup="true" />
+<storage name="mydb" path="local:C:/temp/databases/mydb"
+         userName="admin" userPassword="admin"
+         loaded-at-startup="true" />
 ```
 
 To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb) or create it dinamically using the [[Java-API|Java-API]].
@@ -102,13 +104,13 @@ User based authentication checks if the logged user has the permission to access
 Example to let to the "root" user to access to all the server commands:
 
 ```xml
-    <user name="root" resources="*" password="095F17F6488FF5416ED24E"/>
+<user name="root" resources="*" password="095F17F6488FF5416ED24E"/>
 ```
 
 Example to let to the "guest" user to access only to the "info-server" command:
 
 ```xml
-    <user name="guest" resources="info-server" password="3489438DKJDK4343UDH76"/>
+<user name="guest" resources="info-server" password="3489438DKJDK4343UDH76"/>
 ```
 
 Supported resources are:
@@ -126,9 +128,9 @@ Supported resources are:
 To configure a new user open the **config/orientdb-server-config.xml** file and add a new XML tag under the tag <code>&lt;users&gt;</code>:
 
 ```xml
-    <users>
-      <user name="MyUser" password="MyPassword" resources="database.exists"/>
-      </users>
+<users>
+    <user name="MyUser" password="MyPassword" resources="database.exists"/>
+</users>
 ```
 
 ## Extend the server
@@ -143,14 +145,14 @@ To debug the server configure your IDE to execute the class OServerMain:
 ```
 
 Passing these parameters:
-```java
-    -server
-    -Dorientdb.config.file=config/orientdb-server-config.xml
-    -Dorientdb.www.path=src/site
-    -DORIENTDB_HOME=url/local/orientdb/releases/orientdb-1.2.0-SNAPSHOT
-    -Djava.util.logging.config.file=config/orientdb-server-log.properties
-    -Dcache.level1.enabled=false
-    -Dprofiler.enabled=true
+```
+-server
+-Dorientdb.config.file=config/orientdb-server-config.xml
+-Dorientdb.www.path=src/site
+-DORIENTDB_HOME=url/local/orientdb/releases/orientdb-1.2.0-SNAPSHOT
+-Djava.util.logging.config.file=config/orientdb-server-log.properties
+-Dcache.level1.enabled=false
+-Dprofiler.enabled=true
 ```
 
 Changing the ORIENTDB_HOME according to your path.
