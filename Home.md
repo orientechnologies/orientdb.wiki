@@ -52,11 +52,8 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
     - [[Distributed Server|Distributed-Configuration]]
     - [[Server-side script interpreter|Javascript-Command#enable_server_side_scripting]]
     - [Write your own](wiki/Extend-Server)
-  - [[HTTP RESTful Protocol|OrientDB-REST]]
   - [[Network-Binary-Protocol|Network-Binary-Protocol]]
-  - [Secure SSL connections](Using-SSL-with-OrientDB)
   - [[Wrapping-As-A-Windows-Service|Wrapping-As-A-Windows-Service]]
-- [[OrientDB Studio app|OrientDB-Studio]]
 - [[Gephi Graph Analysis Visual tool|Gephi]]
 - [[Rexster Support and configuration|Rexster]]
 
