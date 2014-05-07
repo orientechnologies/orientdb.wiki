@@ -14,6 +14,7 @@
 
 ### Operations
 - [[Installation]] 
+- [3rdy party Plugins](Plugins)
 - [[Upgrade]] 
 - [[Configuration]]
 - [[Distributed Architecture]] (replication, sharding and high-availability)
