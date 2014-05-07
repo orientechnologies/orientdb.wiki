@@ -44,10 +44,7 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
 ## Reference documentation
 
 ### General topics
-- [[Profiler]]
-- [[Logging Strategies|Logging]]
 - [[Binary Data Management (BLOB)|Binary-Data]]
-
 - [[Javascript|Javascript-Command]]
 - [[Gremlin]] Graph manipulation language
 
