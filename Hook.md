@@ -5,15 +5,15 @@ Hook works like a trigger. Hook lets to the user application to intercept intern
 A hook is an implementation of the interface [ORecordHook](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java):
 
 ```java
-    public interface ORecordHook {
-      public enum TYPE {
-        ANY,
-        BEFORE_CREATE, BEFORE_READ, BEFORE_UPDATE, BEFORE_DELETE,
-        AFTER_CREATE, AFTER_READ, AFTER_UPDATE, AFTER_DELETE
-      };
-    
-      public void onTrigger(TYPE iType, ORecord<?> iRecord);
-    }
+public interface ORecordHook {
+  public enum TYPE {
+    ANY,
+    BEFORE_CREATE, BEFORE_READ, BEFORE_UPDATE, BEFORE_DELETE,
+    AFTER_CREATE, AFTER_READ, AFTER_UPDATE, AFTER_DELETE
+  };
+
+  public void onTrigger(TYPE iType, ORecord<?> iRecord);
+}
 ```
 
 ## The ORecordHookAbstract abstract class
@@ -21,17 +21,17 @@ A hook is an implementation of the interface [ORecordHook](http://code.google.co
 OrientDB comes with an abstract implementation of the [ORecordHook](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java) interface called [ORecordHookAbstract.java](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHookAbstract.java). It switches the callback event calling seperate methods for each one:
 
 ```java
-    public abstract class ORecordHookAbstract implements ORecordHook {
-      public void onRecordBeforeCreate(ORecord<?> iRecord){}
-      public void onRecordAfterCreate(ORecord<?> iRecord){}
-      public void onRecordBeforeRead(ORecord<?> iRecord){}
-      public void onRecordAfterRead(ORecord<?> iRecord){}
-      public void onRecordBeforeUpdate(ORecord<?> iRecord){}
-      public void onRecordAfterUpdate(ORecord<?> iRecord){}
-      public void onRecordBeforeDelete(ORecord<?> iRecord){}
-      public void onRecordAfterDelete(ORecord<?> iRecord){}
-      ...
-    }
+public abstract class ORecordHookAbstract implements ORecordHook {
+  public void onRecordBeforeCreate(ORecord<?> iRecord){}
+  public void onRecordAfterCreate(ORecord<?> iRecord){}
+  public void onRecordBeforeRead(ORecord<?> iRecord){}
+  public void onRecordAfterRead(ORecord<?> iRecord){}
+  public void onRecordBeforeUpdate(ORecord<?> iRecord){}
+  public void onRecordAfterUpdate(ORecord<?> iRecord){}
+  public void onRecordBeforeDelete(ORecord<?> iRecord){}
+  public void onRecordAfterDelete(ORecord<?> iRecord){}
+  ...
+}
 ```
 
 ## The ODocumentHookAbstract abstract class
@@ -73,36 +73,36 @@ for( String field : document.getDirtyFields() ) {
 Hooks could be installed only to certain database instances, but in most of the cases you'd need to register it for each instance. To do this programmatically you can intercept the `onOpen()` and `onCreate()` callbacks from OrientDB to install hooks. All you need is to implement the `ODatabaseLifecycleListener` interface. Example:
 
 ```java
-    public class MyHook extends ODocumentHookAbstract implements ODatabaseLifecycleListener {
-      public MyHook() {
-        // REGISTER MYSELF AS LISTENER TO THE DATABASE LIFECYCLE
-        Orient.instance().addDbLifecycleListener(this);
-      }
-      ...
-      @Override
-      public void onOpen(final ODatabase iDatabase) {
-        // REGISTER THE HOOK
-        ((ODatabaseComplex<?>)iDatabase).registerHook(this);
-      }
+public class MyHook extends ODocumentHookAbstract implements ODatabaseLifecycleListener {
+  public MyHook() {
+    // REGISTER MYSELF AS LISTENER TO THE DATABASE LIFECYCLE
+    Orient.instance().addDbLifecycleListener(this);
+  }
+  ...
+  @Override
+  public void onOpen(final ODatabase iDatabase) {
+    // REGISTER THE HOOK
+    ((ODatabaseComplex<?>)iDatabase).registerHook(this);
+  }
 
-      @Override
-      public void onCreate(final ODatabase iDatabase) {
-        // REGISTER THE HOOK
-        ((ODatabaseComplex<?>)iDatabase).registerHook(this);
-      }
+  @Override
+  public void onCreate(final ODatabase iDatabase) {
+    // REGISTER THE HOOK
+    ((ODatabaseComplex<?>)iDatabase).registerHook(this);
+  }
 
-      @Override
-      public void onClose(final ODatabase iDatabase) {
-        // REGISTER THE HOOK
-        ((ODatabaseComplex<?>)iDatabase).unregisterHook(this);
-      }
-      ...
-      public RESULT onRecordBeforeCreate(final ODocument iDocument) {
-        // DO SOMETHING BEFORE THE DOCUMENT IS CREATED
-        ...
-      }
-      ...
-    }
+  @Override
+  public void onClose(final ODatabase iDatabase) {
+    // REGISTER THE HOOK
+    ((ODatabaseComplex<?>)iDatabase).unregisterHook(this);
+  }
+  ...
+  public RESULT onRecordBeforeCreate(final ODocument iDocument) {
+    // DO SOMETHING BEFORE THE DOCUMENT IS CREATED
+    ...
+  }
+  ...
+}
 ```
 
 ## Hook example
@@ -112,53 +112,53 @@ In this example the events `before-create` and `after-delete` are called during 
 - `after-delete` is used to maintain the references valid
 
 ```java
-    public class HookTest extends ORecordHookAbstract {
-      public saveProfile(){
-        ODatabaseObjectTx database = new ODatabaseObjectTx("remote:localhost/demo");
-        database.open("writer", "writer");
-    
-        // REGISTER MYSELF AS HOOK
-        database.registerHook(this);
-    
-        ...
-        p = new Profile("Luca");
-        p.setAge(10000);
-        database.save(p);
-        ...
-      }
-    
-      /**
-       * Custom validation rules
-       */
-      @Override
-      public void onRecordBeforeCreate(ORecord<?> iRecord){
-        if( iRecord instanceof ODocument ){
-          ODocument doc = (ODocument) iRecord;
-          Integer age = doc .field( "age" );
-          if( age != null && age > 130 )
-            throw new OValidationException("Invalid age");
+public class HookTest extends ORecordHookAbstract {
+  public saveProfile(){
+    ODatabaseObjectTx database = new ODatabaseObjectTx("remote:localhost/demo");
+    database.open("writer", "writer");
+
+    // REGISTER MYSELF AS HOOK
+    database.registerHook(this);
+
+    ...
+    p = new Profile("Luca");
+    p.setAge(10000);
+    database.save(p);
+    ...
+  }
+
+  /**
+   * Custom validation rules
+   */
+  @Override
+  public void onRecordBeforeCreate(ORecord<?> iRecord){
+    if( iRecord instanceof ODocument ){
+      ODocument doc = (ODocument) iRecord;
+      Integer age = doc .field( "age" );
+      if( age != null && age > 130 )
+        throw new OValidationException("Invalid age");
+    }
+  }
+
+  /**
+   * On deletion removes the reference back.
+   */
+  @Override
+  public void onRecordAfterDelete(ORecord<?> iRecord){
+    if( iRecord instanceof ODocument ){
+      ODocument doc = (ODocument) iRecord;
+
+      Set<OIdentifiable> friends = doc.field( "friends" );
+      if( friends != null ){
+        for( OIdentifiable friend : friends ){
+          Set<OIdentifiable> otherFriends = ((ODocument)friend.getRecord()).field("friends");
+          if( friends != null )
+            friends.remove( iRecord );
         }
       }
-    
-      /**
-       * On deletion removes the reference back.
-       */
-      @Override
-      public void onRecordAfterDelete(ORecord<?> iRecord){
-        if( iRecord instanceof ODocument ){
-          ODocument doc = (ODocument) iRecord;
-    
-          Set<OIdentifiable> friends = doc.field( "friends" );
-          if( friends != null ){
-            for( OIdentifiable friend : friends ){
-              Set<OIdentifiable> otherFriends = ((ODocument)friend.getRecord()).field("friends");
-              if( friends != null )
-                friends.remove( iRecord );
-            }
-          }
-        }
-      }
-    }  
+    }
+  }
+}  
 ```
 
 
@@ -172,36 +172,36 @@ To let a hook to be executed in the Server space you've to register it in the se
 
 Example of a hook to execute custom validation rules:
 ```java
-    public class CustomValidationRules implements ORecordHook{
-      /**
-       * Apply custom validation rules
-       */
-      public boolean onTrigger(final TYPE iType, final ORecord<?> iRecord) {
-        if( iRecord instanceof ODocument ){
-          ODocument doc = (ODocument) iRecord;
-    
-          switch( iType ){
-            case BEFORE_CREATE:
-            case BEFORE_UPDATE: {
-              if( doc.getClassName().equals("Customer") ){
-                Integer age = doc .field( "age" );
-                if( age != null && age > 130 )
-                  throw new OValidationException("Invalid age");
-              }
-              break;
-            }
-    
-            case BEFORE_DELETE: {
-              if( doc.getClassName().equals("Customer") ){
-                final ODatabaseRecord db = ODatabaseRecordThreadLocal.INSTANCE.get();
-                if( !db.getUser().getName().equals( "admin" ) )
-                  throw new OSecurityException("Only admin can delete customers");
-              }
-              break;
-            }
+public class CustomValidationRules implements ORecordHook{
+  /**
+   * Apply custom validation rules
+   */
+  public boolean onTrigger(final TYPE iType, final ORecord<?> iRecord) {
+    if( iRecord instanceof ODocument ){
+      ODocument doc = (ODocument) iRecord;
+
+      switch( iType ){
+        case BEFORE_CREATE:
+        case BEFORE_UPDATE: {
+          if( doc.getClassName().equals("Customer") ){
+            Integer age = doc .field( "age" );
+            if( age != null && age > 130 )
+              throw new OValidationException("Invalid age");
+          }
+          break;
         }
-      }
+
+        case BEFORE_DELETE: {
+          if( doc.getClassName().equals("Customer") ){
+            final ODatabaseRecord db = ODatabaseRecordThreadLocal.INSTANCE.get();
+            if( !db.getUser().getName().equals( "admin" ) )
+              throw new OSecurityException("Only admin can delete customers");
+          }
+          break;
+        }
     }
+  }
+}
 ```
 
 ### Deploy the hook
