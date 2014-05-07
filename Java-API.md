@@ -49,7 +49,7 @@ Easy to switch from|Other GraphDBs like Neo4J or Titan. If you used TinkerPop st
 - [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
 - [[Document-Database|Document-Database]]
 - [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
-- [[Graph native implementation|Graph-Database-Raw]] (Deprecated)
+- [[Binary-Data]]
 - [[Traverse records|Java-Traverse]]
 - [[JDBC]]
 - [[Use it from Java Web Applications|Java-Web-Apps]]
@@ -59,6 +59,7 @@ Easy to switch from|Other GraphDBs like Neo4J or Titan. If you used TinkerPop st
 - [[Manage the Schema|Schema]]
 - [[Hooks - Triggers|Hook]]
 - [[Embed the Server|Embedded-Server]]
+- [[Graph native implementation|Graph-Database-Raw]] (Deprecated)
 - [[Troubleshooting Java API|Troubleshooting-Java]]
 
 ## Which library do I use?
