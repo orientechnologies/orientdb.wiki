@@ -13,6 +13,9 @@ SQL Batch supports all the OrientDB [SQL commands](SQL), plus the following:
  - arrays. Example: ```return [ $a, $b ]```
  - maps. Example: ```return { 'first' : $a, 'second' : $b }```
 
+## See also
+- [[Javascript-Command]]
+
 ## Optimistic transaction
 
 Example to create a new vertex in a [Transaction](Transactions) and attach it to an existent vertex by creating a new edge between them. If a concurrent modification occurs, repeat the transaction up to 100 times:
