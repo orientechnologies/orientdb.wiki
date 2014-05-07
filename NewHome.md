@@ -9,7 +9,7 @@
 |[[Troubleshooting]]: look here before to ask for help | [[Indexes]] | [[Backup and Restore]] | |
 | | [[Security]] | [[Export and Import]]  | |
 | | [[Functions]] | [[Distributed Architecture]] | |
-| [Enterprise Edition](Enterprise-Edition)  | | | 
+| [Enterprise Edition](Enterprise-Edition)  |[[ACID Transactions|Transactions]] | [[Network-Binary-Protocol|Network-Binary-Protocol]] | 
 
 Resources:
 - [User Group](http://www.orientechnologies.com/active-user-community/) - Have question, troubles, problems?
@@ -33,55 +33,11 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
 - [[Object Oriented Inheritance|Inheritance]]
 - [[Caching Levels|Caching]]
 - [[Logging Strategies|Logging]]
-- [[ACID Transactions|Transactions]]
 - [[Binary Data Management (BLOB)|Binary-Data]]
 
 ### API
-- [[Java|Java-API]]
-  - [JavaDoc (latest version)](http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
-  - [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
-  - [[Document-Database|Document-Database]]
-  - [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
-  - [[Graph native implementation|Graph-Database-Raw]] (Deprecated)
-  - [[Traverse records|Java-Traverse]]
-  - [[JDBC]]
-  - [[Use it from Java Web Applications|Java-Web-Apps]]
-  - [[Manage remote server instance via API|Server-Management-Java]]
-  - [[Multi Threading|Java-Multi-Threading]]
-  - [[Fetching-Strategies|Fetching-Strategies]]
-  - [[Manage the Schema|Schema]]
-  - [[Hooks - Triggers|Hook]]
-  - [[Embed the Server|Embedded-Server]]
-  - [[Troubleshooting Java API|Troubleshooting-Java]]
-- [[HTTP|OrientDB-REST]]
-- [[Javascript|Javascript-API]]
-- [PHP](https://github.com/AntonTerekhov/OrientDB-PHP)
-- [NodeJS](https://github.com/codemix/oriento)
-- [[Scala|Scala-Language]]
-- [[Drivers for other Languages|Programming-Language-Bindings]]
 
-### Query languages
-- [[SQL]]
-  - [[SQL expression syntax|SQL-Where]] - [[Operators|SQL-Where#operators]] - [[Functions|SQL-Where#functions]]
-  - [[Select|SQL-Query]] used as command and for queries
-  - [[Traverse|SQL-Traverse]] to cross records by relationships
-  - [[Insert|SQL-Insert]] to insert new records
-  - [[Update|SQL-Update]] to update one or more records
-  - [[Delete|SQL-Delete]] to delete one or more records
-  - [[Create Vertex|SQL-Create-Vertex]], [[Create Edge|SQL-Create-Edge]], [[Delete Edge|SQL-Delete-Edge]] and [[Delete Vertex|SQL-Delete-Vertex]] to work with graphs
-  - [[Truncate Class|SQL-Truncate-Class]], [[Truncate Cluster|SQL-Truncate-Cluster]], [[Truncate Record|SQL-Truncate-Record]]
-  - [[Grant|SQL-Grant]] and [[Revoke|SQL-Revoke]]
-  - [[Create Cluster|SQL-Create-Cluster]], [[Drop Cluster|SQL-Drop-Cluster]], [[Alter Cluster|SQL-Alter-Cluster]],
-  - [[Create Class|SQL-Create-Class]], [[Alter Class|SQL-Alter-Class]], [[Drop Class|SQL-Drop-Class]], [[Create Property|SQL-Create-Property]], [[Alter Property|SQL-Alter-Property]], [[Drop Property|SQL-Drop-Property]]
-  - [[Create Index|SQL-Create-Index]], [[Rebuild Index|SQL-Rebuild-Index]], [[Drop Index|SQL-Drop-Index]]
-  - [[Create Link|SQL-Create-Link]]
-  - [[Find References|SQL-Find-References]]
-  - [[Alter Database|SQL-Alter-Database]], [[Alter Cluster|SQL-Alter-Cluster]]
-  - [[Explain|SQL-Explain]]
-  - [[Pagination]]
-  - [[Pivoting-With-Query|Pivoting-With-Query]]
-  - [[SQL batch|SQL-batch]]
-  - [[Syntax|SQL-Syntax]]
+
 - [[Javascript|Javascript-Command]]
 - [[Gremlin]] Graph manipulation language
 
