@@ -59,18 +59,6 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
 - [[OrientDB Studio app|OrientDB-Studio]]
 - [[Gephi Graph Analysis Visual tool|Gephi]]
 - [[Rexster Support and configuration|Rexster]]
-- [[Console|Console-Commands]]
-  - [[Connect|Console-Command-Connect]], [[Disconnect|Console-Command-Disconnect]]
-  - Database: [[Create Database|Console-Command-Create-Db]], [[Drop Database|Console-Command-Drop-Db]]
-  - Information: [[Info|Console-Command-Info]], [[Clusters|Console-Command-Clusters]], [[Browse Cluster|Console-Command-Browse-Cluster]],
-  - [[Info Class|Console-Command-Info-Class]], [[Classes|Console-Command-Classes]], [[Browse Class|Console-Command-Browse-Class]]
-  - Transactions: [[Begin|Console-Command-Begin]], [[Commit|Console-Command-Commit]], [[Rollback|Console-Command-Rollback]]
-  - Dictionary: [[Dictionary Keys|Console-Command-Dictionary-Keys]], [[Dictionary Get|Console-Command-Dictionary-Get]], [[Dictionary Put|Console-Command-Dictionary-Put]], [[Dictionary Remove|Console-Command-Dictionary-Remove]]
-  - [[Load Record|Console-Command-Load-Record]], [[Reload Record|Console-Command-Reload-Record]], [[Display Record|Console-Command-Display-Record]], [[Export Record|Console-Command-Export-Record]]
-  - [[Backup database|Console-Command-Backup]], [[Restore database|Console-Command-Restore]], [[Export database|Console-Command-Export]], [[Import database|Console-Command-Import]]
-  - Config: [[Config|Console-Command-Config]], [[Config Get|Console-Command-Config-Get]], [[Config Set|Console-Command-Config-Set]]
-  - [[Console Command Profiler|Profiler]], [[Declare Intent|Console-Command-Declare-Intent]], [[Properties|Console-Command-Properties]], [[Get|Console-Command-Get]], [[Set|Console-Command-Set]]
-  - [[Freeze Database|Console-Command-Freeze-Db]], [[Release Database|Console-Command-Release-Db]]
 
 ### **Misc**
 - [Continuous integration] (http://helios.orientechnologies.com/)
