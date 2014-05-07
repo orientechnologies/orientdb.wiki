@@ -55,6 +55,7 @@ Available plugins:
 - [[JMX Plugin|JMX-Plugin]]
 - [[Distributed-Server-Manager|Distributed-Server-Manager]]
 - [[Server-side script interpreter|Javascript-Command#enable_server_side_scripting]]
+- [Write your own](Extend-Server)
 
 ### Protocols
 
