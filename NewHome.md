@@ -1,15 +1,32 @@
 ### Welcome to OrientDB Documentation
 
-|Getting Started	|Developers	|Operations	|Reference|
-|-----------------------|---------------|---------------|---------|
-|[Introduction to OrientDB](Introduction) | [[SQL]]| [[Configuration]] | [[Concepts]]
-|[[Installation]]  | [HTTP API](OrientDB-REST) | [[Performance Tuning|Performance tuning]]| [Console](Console-Commands)|
-|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Java API](Graph-Database-Tinkerpop)  | [[Upgrade]] | [Studio](https://github.com/orientechnologies/orientdb-studio/wiki) web tool|
-|| [Other APIs](Programming-Language-Bindings) | [Import from Relational DB](Import-From-RDBMS) | [Workbench](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html)  (Enterprise Edition) |
-|[[Troubleshooting]]: look here before to ask for help | [[Indexes]] | [[Backup and Restore]] | |
-| | [[Security]] | [[Export and Import]]  | |
-| | [[Functions]] | [[Distributed Architecture]] | |
-| [Enterprise Edition](Enterprise-Edition)  |[[ACID Transactions|Transactions]] | [[Network-Binary-Protocol|Network-Binary-Protocol]] | 
+|Getting Started	|Main Topics    |Developers   |
+|-----------------------|---------------|-------------|
+|[Introduction to OrientDB](Introduction) | [[Basic Concepts]]  | [[SQL]]|  |
+|[[Installation]] | [[Supported Data Types|Types]] | [HTTP API](OrientDB-REST) | 
+|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [[Object Oriented Inheritance|Inheritance]] | [Java API](Graph-Database-Tinkerpop)|
+|[[Troubleshooting]]: look here before to ask for help |[[Security]]|[[Javascript|Javascript-API]]|
+|[Enterprise Edition](Enterprise-Edition)| [[Indexes]] | [NodeJS](https://github.com/codemix/oriento)|
+| | [[ACID Transactions|Transactions]] | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP) |
+| | [[Functions]] |[[Scala|Scala-Language]] |
+| | [[Caching Levels|Caching]] | [Other Drivers](Programming-Language-Bindings)| 
+| | [[Common Use Cases|Use-Cases]] | |
+
+Operations:
+- [[Installation]] 
+- [[Upgrade]] 
+- [[Configuration]]
+- [[Distributed Architecture]] (replication, sharding and high-availability)
+- [[Performance Tuning|Performance tuning]]
+- [Import from Relational DB](Import-From-RDBMS)
+- [[Backup and Restore]]
+- [[Export and Import]]
+
+References:
+- [Console](Console-Commands)
+- [Studio](https://github.com/orientechnologies/orientdb-studio/wiki) web tool
+- [Workbench](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) (Enterprise Edition) 
+- [[Network-Binary-Protocol|Network-Binary-Protocol]] 
 
 Resources:
 - [User Group](http://www.orientechnologies.com/active-user-community/) - Have question, troubles, problems?
@@ -27,16 +44,9 @@ Handy manual forEasy to follow step-by-step instructions to understanding Orient
 ## Reference documentation
 
 ### General topics
-- [[Common Use Cases|Use-Cases]]
-  - [[Profiler]]
-- [[Supported Data Types|Types]]
-- [[Object Oriented Inheritance|Inheritance]]
-- [[Caching Levels|Caching]]
+- [[Profiler]]
 - [[Logging Strategies|Logging]]
 - [[Binary Data Management (BLOB)|Binary-Data]]
-
-### API
-
 
 - [[Javascript|Javascript-Command]]
 - [[Gremlin]] Graph manipulation language
