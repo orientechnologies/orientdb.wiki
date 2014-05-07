@@ -2,13 +2,12 @@ Starting from version 1.0, OrientDB supports server side scripting. All the [JVM
 
 Scripts can be executed client and server side. For the client side the user must have the privilege of READ against <code>database.command</code> resource. For the server side the server must [enable the scripting interpreter](#Enable_Server_side_scripting) that are disabled by default for security reason.
 
-# Usage
-
-# Via Java API
+## Usage
+### Via Java API
 
 Execute a command like SQL but using the class <code>OCommandScript</code> passing the language to use. JavaScript is installed by default. Example:
 ```java
-    db.command( new OCommandScript("Javascript", "print('hello world')") ).execute();
+db.command( new OCommandScript("Javascript", "print('hello world')") ).execute();
 ```
 ## Via console
 
@@ -21,8 +20,8 @@ Since the semicolon <code>;</code> character is used in both console and JavaScr
 OrientDB console uses a reserved keyword <code>end</code> to switch from the JavaScript mode to the console mode.
 
 Example:
-```xml
-    orientdb> connect remote:localhost/demo admin admin; js for( i = 0; i < 10; i++ ){ db.query('select from MapPoint') };end; exit
+```
+orientdb> connect remote:localhost/demo admin admin; js for( i = 0; i < 10; i++ ){ db.query('select from MapPoint') };end; exit
 ```
 
 This line connects to the remote server and executes 10 queries on the console. The <code>end</code> command switches the mode back to the OrientDB console and then executes the console <code>exit</code> command.
@@ -36,9 +35,9 @@ Below an example to display the result of a query server and client side.
 
 ### Interactive mode
 
-```java
+```
 $ ./console.sh
-OrientDB console v.1.0-SNAPSHOT (build 11761) www.orientechnologies.com
+OrientDB console v.1.5 www.orientechnologies.com
 Type 'help' to display all the commands supported.
 
 orientdb> connect remote:localhost/demo admin admin
@@ -77,32 +76,32 @@ Connecting to database [remote:localhost/demo] with user 'admin'...OK
 Script executed in 0,099000 sec(s). Returned 3 records
 ```
 
-# Examples of usage
+## Examples of usage
 
-## Insert 1000 records
+### Insert 1000 records
 
 ```xml
-    orientdb> js for( i = 0; i < 1000; i++ ){ db.query( 'insert into jstest (label) values ("test'+i+'")' ); }
+orientdb> js for( i = 0; i < 1000; i++ ){ db.query( 'insert into jstest (label) values ("test'+i+'")' ); }
 ```
 
-## Create documents using wrapped Java API
+### Create documents using wrapped Java API
 
-```java
-    orientdb> js new com.orientechnologies.orient.core.record.impl.ODocument('Profile').field('name', 'Luca').save()
+```
+orientdb> js new com.orientechnologies.orient.core.record.impl.ODocument('Profile').field('name', 'Luca').save()
     
-    Client side script executed in 0,426000 sec(s). Value returned is: Profile#11:52{name:Luca} v3
+Client side script executed in 0,426000 sec(s). Value returned is: Profile#11:52{name:Luca} v3
 ```
 
-# Enable Server side scripting
+## Enable Server side scripting
 
 For security reason server-side scripting is disabled by default on server. To enable it change the enable field to <code>true</code> in **orientdb-server-config.xml** file:
 ```xml
-    <!-- SERVER SIDE SCRIPT INTERPRETER. WARNING! THIS CAN BE A SECURITY HOLE: ENABLE IT ONLY IF CLIENTS ARE TRUSTED, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
-    <handler class="com.orientechnologies.orient.server.handler.OServerSideScriptInterpreter">
-      <parameters>
-        <parameter name="enabled" value="true" />
-      </parameters>
-    </handler>
+<!-- SERVER SIDE SCRIPT INTERPRETER. WARNING! THIS CAN BE A SECURITY HOLE: ENABLE IT ONLY IF CLIENTS ARE TRUSTED, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
+  <handler class="com.orientechnologies.orient.server.handler.OServerSideScriptInterpreter">
+    <parameters>
+      <parameter name="enabled" value="true" />
+    </parameters>
+  </handler>
 ```
 
 *NOTE: this will allow to clients to execute any code inside the server. Enable it only if clients are trusted.*
