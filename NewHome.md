@@ -8,7 +8,7 @@
 |[[Troubleshooting]] |[[Security]]| [Java API](Graph-Database-Tinkerpop)|
 |[Enterprise Edition](Enterprise-Edition)| [[Indexes]] | [NodeJS](https://github.com/codemix/oriento)|
 | | [[ACID Transactions|Transactions]] | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP) |
-| | [[Functions]] | [[Javascript|Javascript-API]]|
+| | [[Functions]] | [[Javascript|Javascript-Driver]]|
 | | [[Caching Levels|Caching]] | [[Scala|Scala-Language]] | 
 | | [[Common Use Cases|Use-Cases]] | [Other Drivers](Programming-Language-Bindings) |
 
