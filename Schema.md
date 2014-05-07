@@ -35,14 +35,14 @@ OClass account = database.getMetadata().getSchema().createClass("Account");
 
 To retrieve a persistent class use the <code>getClass(String)</code> method. If the class not exists NULL is returned.
 ```java
-    OClass account = database.getMetadata().getSchema().getClass("Account");
+OClass account = database.getMetadata().getSchema().getClass("Account");
 ```
 
 ### Drop a persistent class
 
 To drop a persistent class use the <code>OSchema.dropClass(String)</code> method.
 ```java
-    database.getMetadata().getSchema().dropClass("Account");
+database.getMetadata().getSchema().dropClass("Account");
 ```
 
 The records of the removed class will be not deleted unless you explicitly delete them before to drop the class. Example:
