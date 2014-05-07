@@ -2,12 +2,13 @@ OrientDB can be configured in several ways. To know the current settings use the
 
 ## Change settings
 
-By command line:
+### By command line
 You can pass settings via command line when the JVM is launched. This is typically stored inside server.sh (or server.bat on Windows):
 ```
 java -Dcache.size=10000 -Dstorage.keepOpen=true ...
 ```
-By server configuration:
+
+### By server configuration
 
 Put in the <code>&lt;properties&gt;</code> section of the file **orientdb-server-config.xml** (or orientdb-dserver-config.xml) the entries to configure. Example:
 ```xml
