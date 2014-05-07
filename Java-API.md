@@ -1,22 +1,5 @@
 OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter. 
 
-## Contents
-- [JavaDoc (latest version)](http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
-- [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
-- [[Document-Database|Document-Database]]
-- [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
-- [[Graph native implementation|Graph-Database-Raw]] (Deprecated)
-- [[Traverse records|Java-Traverse]]
-- [[JDBC]]
-- [[Use it from Java Web Applications|Java-Web-Apps]]
-- [[Manage remote server instance via API|Server-Management-Java]]
-- [[Multi Threading|Java-Multi-Threading]]
-- [[Fetching-Strategies|Fetching-Strategies]]
-- [[Manage the Schema|Schema]]
-- [[Hooks - Triggers|Hook]]
-- [[Embed the Server|Embedded-Server]]
-- [[Troubleshooting Java API|Troubleshooting-Java]]
-
 ## Architecture of components
 
 [[http://www.orientdb.org/images/orientdb-api-stack.png]]
@@ -61,9 +44,22 @@ Easy to switch from|Other GraphDBs like Neo4J or Titan. If you used TinkerPop st
 <code>*</code> Speed comparison for generic CRUD operations such as query, insertion, update and deletion. Larger is better. 100% is fastest. In general the price of a high level of abstraction is a speed penalty, but remember that Orient is orders of magnitude faster than the classic RDBMS. So using the Object Database gives you a high level of abstraction with much less code to develop and maintain.
 
 
-## JavaDoc
-
-Browse the [Orient DB API JavaDoc](http://www.orientechnologies.com/javadoc/latest/index.html).
+## Contents
+- [JavaDoc (latest version)](http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
+- [[Graph Database (100% compliant with TinkerPop Blueprints standard)|Graph-Database-Tinkerpop]]
+- [[Document-Database|Document-Database]]
+- [[Object-Database|Object-Database]] and [[Object to record Java binding|Object-2-Record-Java-Binding]]
+- [[Graph native implementation|Graph-Database-Raw]] (Deprecated)
+- [[Traverse records|Java-Traverse]]
+- [[JDBC]]
+- [[Use it from Java Web Applications|Java-Web-Apps]]
+- [[Manage remote server instance via API|Server-Management-Java]]
+- [[Multi Threading|Java-Multi-Threading]]
+- [[Fetching-Strategies|Fetching-Strategies]]
+- [[Manage the Schema|Schema]]
+- [[Hooks - Triggers|Hook]]
+- [[Embed the Server|Embedded-Server]]
+- [[Troubleshooting Java API|Troubleshooting-Java]]
 
 ## Which library do I use?
 
