@@ -16,60 +16,60 @@ In order to embed the server you need to include the following jar files in the 
 
 Even if most of the HTTP commands are auto registered assure to have all the commands you need. For example the static content must be registered. This is fundamental if you want to use OrientDB as Web Server providing static content like the Studio app:
 ```xml
-    <listener protocol="http" port-range="2480-2490" ip-address="0.0.0.0">
-      <commands>
-        <command implementation="com.orientechnologies.orient.server.network.protocol.http.command.get.OServerCommandGetStaticContent" pattern="GET|www GET|studio/ GET| GET|*.htm GET|*.html GET|*.xml GET|*.jpeg GET|*.jpg GET|*.png GET|*.gif GET|*.js GET|*.css GET|*.swf GET|*.ico GET|*.txt GET|*.otf GET|*.pjs GET|*.svg">
-          <parameters>
-            <entry value="Cache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache" name="http.cache:*.htm *.html"/>
-            <entry value="Cache-Control: max-age=120" name="http.cache:default"/>
-          </parameters>
-        </command>
-      </commands>
-    </listener>
+<listener protocol="http" port-range="2480-2490" ip-address="0.0.0.0">
+  <commands>
+    <command implementation="com.orientechnologies.orient.server.network.protocol.http.command.get.OServerCommandGetStaticContent" pattern="GET|www GET|studio/ GET| GET|*.htm GET|*.html GET|*.xml GET|*.jpeg GET|*.jpg GET|*.png GET|*.gif GET|*.js GET|*.css GET|*.swf GET|*.ico GET|*.txt GET|*.otf GET|*.pjs GET|*.svg">
+      <parameters>
+        <entry value="Cache-Control: no-cache, no-store, max-age=0, must-revalidate\r\nPragma: no-cache" name="http.cache:*.htm *.html"/>
+        <entry value="Cache-Control: max-age=120" name="http.cache:default"/>
+      </parameters>
+    </command>
+  </commands>
+</listener>
 ```
 
 ## Use an embedded configuration
 
 ```java
-    import com.orientechnologies.orient.server.OServerMain;
-    
-    public class OrientDBEmbeddable {
-    
-     public static void main(String[] args) throws Exception {
-      OServer server = OServerMain.create();
-      server.startup(
-       "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-       + "<orient-server>"
-       + "<network>"
-       + "<protocols>"
-       + "<protocol name=\"binary\" implementation=\"com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary\"/>"
-       + "<protocol name=\"http\" implementation=\"com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb\"/>"
-       + "</protocols>"
-       + "<listeners>"
-       + "<listener ip-address=\"0.0.0.0\" port-range=\"2424-2430\" protocol=\"binary\"/>"
-       + "<listener ip-address=\"0.0.0.0\" port-range=\"2480-2490\" protocol=\"http\"/>"
-       + "</listeners>"
-       + "</network>"
-       + "<users>"
-       + "<user name=\"root\" password=\"ThisIsA_TEST\" resources=\"*\"/>"
-       + "</users>"
-       + "<properties>"
-       + "<entry name=\"orientdb.www.path\" value=\"C:/work/dev/orientechnologies/orientdb/releases/1.0rc1-SNAPSHOT/www/\"/>"
-       + "<entry name=\"orientdb.config.file\" value=\"C:/work/dev/orientechnologies/orientdb/releases/1.0rc1-SNAPSHOT/config/orientdb-server-config.xml\"/>"
-       + "<entry name=\"server.cache.staticResources\" value=\"false\"/>"
-       + "<entry name=\"log.console.level\" value=\"info\"/>"
-       + "<entry name=\"log.file.level\" value=\"fine\"/>"
-       //The following is required to eliminate an error or warning "Error on resolving property: ORIENTDB_HOME"
-       + "<entry name=\"plugin.dynamic\" value=\"false\"/>"
-       + "</properties>" + "</orient-server>");
-      server.activate();
-    	}
-    }
+import com.orientechnologies.orient.server.OServerMain;
+
+public class OrientDBEmbeddable {
+
+ public static void main(String[] args) throws Exception {
+  OServer server = OServerMain.create();
+  server.startup(
+   "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   + "<orient-server>"
+   + "<network>"
+   + "<protocols>"
+   + "<protocol name=\"binary\" implementation=\"com.orientechnologies.orient.server.network.protocol.binary.ONetworkProtocolBinary\"/>"
+   + "<protocol name=\"http\" implementation=\"com.orientechnologies.orient.server.network.protocol.http.ONetworkProtocolHttpDb\"/>"
+   + "</protocols>"
+   + "<listeners>"
+   + "<listener ip-address=\"0.0.0.0\" port-range=\"2424-2430\" protocol=\"binary\"/>"
+   + "<listener ip-address=\"0.0.0.0\" port-range=\"2480-2490\" protocol=\"http\"/>"
+   + "</listeners>"
+   + "</network>"
+   + "<users>"
+   + "<user name=\"root\" password=\"ThisIsA_TEST\" resources=\"*\"/>"
+   + "</users>"
+   + "<properties>"
+   + "<entry name=\"orientdb.www.path\" value=\"C:/work/dev/orientechnologies/orientdb/releases/1.0rc1-SNAPSHOT/www/\"/>"
+   + "<entry name=\"orientdb.config.file\" value=\"C:/work/dev/orientechnologies/orientdb/releases/1.0rc1-SNAPSHOT/config/orientdb-server-config.xml\"/>"
+   + "<entry name=\"server.cache.staticResources\" value=\"false\"/>"
+   + "<entry name=\"log.console.level\" value=\"info\"/>"
+   + "<entry name=\"log.file.level\" value=\"fine\"/>"
+   //The following is required to eliminate an error or warning "Error on resolving property: ORIENTDB_HOME"
+   + "<entry name=\"plugin.dynamic\" value=\"false\"/>"
+   + "</properties>" + "</orient-server>");
+  server.activate();
+  }
+}
 ```
 Once the embedded server is running, clients can connect using the remote connection method.  For example in the console, you can connect with:
 ```
 connect remote:localhost:{port}/{db} {user} {password}
-where
+where:
   port     : the port that the binary server listens on 
              (first free port from 2424-2430 according to the configuration above)
   db       : the database name to connect to (defaults to "db" and can be set using <entry name="server.database.path" value="db"/> in the configuration
@@ -82,11 +82,11 @@ Use a regular `File`:
 ```java
 public class OrientDBEmbeddable {
     
-public static void main(String[] args) throws Exception {
-    OServer server = OServerMain.create();
-    server.startup(new File("/usr/local/temp/db.config"));
-    server.activate();
-}
+  public static void main(String[] args) throws Exception {
+      OServer server = OServerMain.create();
+      server.startup(new File("/usr/local/temp/db.config"));
+      server.activate();
+  }
 
 }
 ```
@@ -95,11 +95,11 @@ Or an `InputStream` from the class loader:
 ```java
 public class OrientDBEmbeddable {
     
-public static void main(String[] args) throws Exception {
-    OServer server = OServerMain.create();
-    server.startup(getClass().getResourceAsStream("db.config"));
-    server.activate();
-}
+  public static void main(String[] args) throws Exception {
+      OServer server = OServerMain.create();
+      server.startup(getClass().getResourceAsStream("db.config"));
+      server.activate();
+  }
 
 }
 ```
@@ -112,14 +112,12 @@ import com.orientechnologies.orient.server.OServerMain;
     
 public class OrientDBEmbeddable {
     
-public static void main(String[] args) throws Exception {
+  public static void main(String[] args) throws Exception {
     OServer server = OServerMain.create();
     server.startup(new File("/usr/local/temp/db.config"));
     server.activate();
     ...
     server.shutdown();
-}
-
+  }
 }
 ```
-
