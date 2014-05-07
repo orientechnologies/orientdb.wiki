@@ -42,16 +42,10 @@
 - [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
 Handy manual forEasy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 
-## Reference documentation
-
-### **Tools**
+### **Misc**
 - [OrientDB Server](DB-Server)
   - [[Network-Binary-Protocol|Network-Binary-Protocol]]
   - [[Wrapping-As-A-Windows-Service|Wrapping-As-A-Windows-Service]]
 - [[Gephi Graph Analysis Visual tool|Gephi]]
 - [[Rexster Support and configuration|Rexster]]
-
-### **Misc**
 - [Continuous integration] (http://helios.orientechnologies.com/)
-
-So many Open Source projects lack documentation. Please help us to improve it by writing to the [Group](http://groups.google.com/group/orient-database)!
