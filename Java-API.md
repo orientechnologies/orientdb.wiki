@@ -51,6 +51,7 @@ API: [[Object Database]]
 |----|----|----|----|
 |API|[[Graph API|Graph-Database-Tinkerpop]]|[[Document API|Document-Database]]|[[Object Database]]|
 |Use this if|You work with <b>graphs</b> and want your code to be <b>portable</b> across <b>TinkerPop Blueprints</b> implementations|Your domain fits better the Document Database use case with <b>schema-less structures</b>|If you need a full <b>Object Oriented</b> abstraction that binds all the database entities to <b>POJO</b> (Plain Old Java Object)|
+Easy to switch from|Other GraphDBs like Neo4J or Titan. If you used TinkerPop standard OrientDB is a drop-in replacement|Other DocumentDB like MongoDB and CouchDB|JPA applications|
 |Java class|<a href="https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java">OrientGraph</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html">ODatabaseDocumentTx</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/object/db/OObjectDatabaseTx.html">OObjectDatabaseTx</a>|
 |Query|Yes|Yes|Yes|
 |Schema Less|Yes|Yes|Yes
