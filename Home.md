@@ -36,11 +36,8 @@
 - [Events](http://www.orientechnologies.com/events/) - Follow OrientDB at the next event!
 - [[Team]] - Meet the team behind OrientDB
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
+- [Getting Started with OrientDB book](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book). Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB. Handy manual easy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 - [Who is using OrientDB?](http://www.orientechnologies.com/customers/) - Clients using OrientDB in production.
-
-### Books
-- [Getting Started with OrientDB](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book) - By Claudio Tesoriero. Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB
-Handy manual forEasy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 
 ### **Misc**
 - [OrientDB Server](DB-Server)
