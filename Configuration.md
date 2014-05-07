@@ -1,4 +1,3 @@
-# Settings #
 OrientDB can be configured in several ways. To know the current settings use the console with the [[config command|Console-Command-Config]].
 
 To dump the OrientDB configuration you can set a parameter at JVM launch:
