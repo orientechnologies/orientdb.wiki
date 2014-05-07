@@ -2,6 +2,9 @@ Starting from version 1.0, OrientDB supports server side scripting. All the [JVM
 
 Scripts can be executed client and server side. For the client side the user must have the privilege of READ against <code>database.command</code> resource. For the server side the server must [enable the scripting interpreter](#Enable_Server_side_scripting) that are disabled by default for security reason.
 
+## See also
+- [[SQL-batch]]
+
 ## Usage
 ### Via Java API
 
