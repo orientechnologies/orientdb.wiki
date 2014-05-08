@@ -14,13 +14,11 @@ OrientDB runs on every operating system that has an implementation of Java Virtu
 
 OrientDB requires Java SE 6 or superios to be installed in order to deploy the Server component. You can check which version of Java SE you have installed by typing "java -version" in a command shell (or a command prompt for Windows users):
 
-```java
     > java -version
     
     java version "1.6.0_20"
     Java(TM) SE Runtime Environment (build 1.6.0_20-b02)
     Java HotSpot(TM) Client VM (build 16.3-b01, mixed mode, sharing)
-```
 
 ## Install Regular distribution
 
@@ -45,17 +43,18 @@ Now all the files with extension *.sh, like the server.sh and console.sh can be 
 ### Contents of the archive
 
 The Orient distribution contains the following folders:
-<table><tbody>
-  <tr><th>Folder</th><th>Description</th></tr>
-  <tr><td> benchmarks </td><td> Set of performance tests </td></tr>
-  <tr><td> bin </td><td> Scripts to run Orient server and console </td></tr>
-  <tr><td> config </td><td> Configuration files </td></tr>
-  <tr><td> databases </td><td> Default place to store databases </td></tr>
-  <tr><td> lib </td><td> Compiled Java archives with OrientDB </td></tr>
-  <tr><td> log </td><td> Server log files </td></tr>
-  <tr><td> plugins </td><td> Additional plugins like [Studio web tool](https://github.com/orientechnologies/orientdb-studio/wiki) and [Lucene Indexes](https://github.com/orientechnologies/orientdb-lucene/wiki) </td></tr>
-  <tr><td> www </td><td> Web static contents </td></tr>
-</tbody></table>
+
+|Folder|Description|
+|------|-----------|
+| benchmarks | Set of performance tests |
+| bin | Scripts to run Orient server and console |
+| config | Configuration files |
+| databases | Default place to store databases |
+| lib | Compiled Java archives with OrientDB |
+| log | Server log files |
+| plugins | Additional plugins like [Studio web tool] (https://github.com/orientechnologies/orientdb-studio/wiki) and [Lucene Indexes](https://github.com/orientechnologies/orientdb-lucene/wiki) |
+| www | Web static contents |
+
 
 ### Starting the server
 
