@@ -12,7 +12,7 @@ OrientDB runs on every operating system that has an implementation of Java Virtu
 
 ## Java Runtime Environment
 
-OrientDB requires Java SE 6 to be installed in order to deploy the Server component. You can check which version of Java SE you have installed by typing "java -version" in a command shell (or a command prompt for Windows users):
+OrientDB requires Java SE 6 or superios to be installed in order to deploy the Server component. You can check which version of Java SE you have installed by typing "java -version" in a command shell (or a command prompt for Windows users):
 
 ```java
     > java -version
@@ -53,7 +53,8 @@ The Orient distribution contains the following folders:
   <tr><td> databases </td><td> Default place to store databases </td></tr>
   <tr><td> lib </td><td> Compiled Java archives with OrientDB </td></tr>
   <tr><td> log </td><td> Server log files </td></tr>
-  <tr><td> www </td><td> [[OrientDB-Studio]] application </td></tr>
+  <tr><td> plugins </td><td> Additional plugins like [Studio web tool](https://github.com/orientechnologies/orientdb-studio/wiki) and [Lucene Indexes](https://github.com/orientechnologies/orientdb-lucene/wiki) </td></tr>
+  <tr><td> www </td><td> Web static contents </td></tr>
 </tbody></table>
 
 ### Starting the server
