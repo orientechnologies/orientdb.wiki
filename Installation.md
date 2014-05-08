@@ -1,8 +1,4 @@
-# Installation guide
-
 Installation needs you have downloaded OrientDB before. If you haven't an OrientDB distribution goto [[Download]]. If you already have a database created with OrientDB read the [[Upgrade]] page.
-
-# Installation requirements
 
 ## Operating System
 
@@ -26,16 +22,16 @@ OrientDB requires Java SE 6 to be installed in order to deploy the Server compon
     Java HotSpot(TM) Client VM (build 16.3-b01, mixed mode, sharing)
 ```
 
-# Installation
+## Install Regular distribution
 
-## Regular distribution
-
-Orient is distributed in a ZIP file. You can download the latest version at the [[Download Page|Download]]. To install, just extract the contents of ZIP archive into a folder on your PC.
+OrientDB is distributed in both ZIP and TAR.GZ files. Both version can run on all the OSs, but usually Windows user prefer ZIP file, while Unix, Linux and MacOSX users prefer the .TAR.GZ distribution. You can download the latest version at the [[Download Page|Download]]. To install, just extract the contents of the downloaded archive into a folder on your computer.
 
 To know installation on specific environment please follow the guide below:
 - [Install on UBUNTU](http://famvdploeg.com/blog/2013/01/setting-up-an-orientdb-server-on-ubuntu/)
 - [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
 - [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
+- [Install as service on Unix, Linux and MacOSX](Unix Service)
+- [Install as service on Windows](Windows Service)
 
 If you've a Linux/Unix/MacOSX system assure you have the rights to execute the commands located in the "bin" directory. Just follow these simple steps:
 
