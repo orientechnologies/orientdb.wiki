@@ -1,5 +1,3 @@
-# Network BINARY protocol specification
-
 Current protocol version for 1.7rc2-SNAPSHOT: **20**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 - [Introduction](#Introduction)
