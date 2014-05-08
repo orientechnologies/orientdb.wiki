@@ -1,4 +1,4 @@
-OrientDB is shipped with the script $ORIENTDB_HOME/bin/orientdb.sh that can be used to run OrientDB like a daemon. It supports the following parameters:
+OrientDB is shipped with the script ***$ORIENTDB_HOME/bin/orientdb.sh*** that can be used to run OrientDB like a daemon. It supports the following parameters:
 - start
 - stop
 - status
