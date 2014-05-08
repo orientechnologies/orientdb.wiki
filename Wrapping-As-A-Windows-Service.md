@@ -1,9 +1,3 @@
-# How to wrap OrientDB as a Windows Service using Apache Commons Daemon
-
-Since OrientDB 1.0rc5
-
-## Introduction
-
 OrientDB and OrientDB Graph Edition, aka GraphEd, are Java server application. As most server applications, they have to perform several tasks before being able to shut down the Virtual Machine process hence they need a portable way to be notified of the imminent Virtual Machine shutdown.
 At the moment, the only way to properly shut down an OrientDB server instance (not embedded) is to execute the *shutdown.bat* (or *shutdown.sh*) script shipped with the OrientDB distribution but it's up to the user to take care of this. This implies that the server instance isn't  stopped correctly when the computer on which it is deployed is shutted down without executing the above script.
 
@@ -23,7 +17,8 @@ This tutorial is focused on Windows so you have to download *procrun*. [Procrun]
 1. Click on **commons-daemon-1.0.7-bin-windows.zip**. The download starts.
 1. Unzip the file in a directory of your choice.
 The content of the archive is depicted below:
-<pre>
+
+```
     commons-daemon-1.0.7-bin-windows
     |
     \---amd64
@@ -43,7 +38,8 @@ The content of the archive is depicted below:
     \---prunsrv.exe
     |
     \---RELEASE-NOTES.txt
-</pre>
+```
+
 **prunmgr** is a GUI application for monitoring and configuring Windows services wrapped with procrun. **prunsrv** is a service application for running applications as services. It can convert any application (not just Java applications) to run as a service. The directory **amd64** contains a version of **prunsrv** for x86-64 machines while the directory **ia64** contains a version of **prunsrv** for Itanium 64 machines.
 
 Once you downloaded the applications, you have to put them in a folder under the OrientDB installation folder.
@@ -53,14 +49,15 @@ Once you downloaded the applications, you have to put them in a folder under the
 1. Copy there the appropriate versions of **prunsrv** and **prunmgr** according to the architecture of your machine.
 
 
-# Configuration
+## Configuration
 
 In this section, we will show how to wrap OrientDB GraphEd 1.0rc5 as a Windows Service.
 In order to wrap OrientDB as a service, you have to execute a short script that uses the prunsrv application to configure a Windows Service.
 
 Before defining the Windows Service, you have to rename **prunsrv** and **prunmgr** according to the name of the service. Both applications require the name of the service to manage and monitor as parameter but you can avoid it by naming them with the name of the service. In this case, rename them respectively **OrientDBGraph** and **OrientDBGraphw** as *OrientDBGraph* is the name of the service that you are going to configure with the script below. If you want to use a difference service name, you have to rename both application respectively **myservicename** and **myservicenamew** (for example, if you are wrapping OrientDB and the name of the service is *OrientDB*, you could rename *prunsrv* as *OrientDB* and *prunmgr* as *OrientDBw*).
 After that, create the file **%ORIENTDB_HOME%\service\installService.bat** with the content depicted below:
-<pre>
+
+```
 :: OrientDB Windows Service Installation
 @echo off
 rem Remove surrounding quotes from the first parameter
@@ -103,7 +100,7 @@ goto printUsage
 echo usage:
 echo     installService JVM_DLL_location OrientDB_Home
 EXIT /B
-</pre>
+```
 
 The script requires two input parameters:
 
