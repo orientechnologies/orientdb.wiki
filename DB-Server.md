@@ -6,7 +6,7 @@ Starting from v1.7 OrientDB support [protected SSL connections](Using-SSL-with-O
 OrientDB Server is part of Community and Enterprise distributions. To install OrientDB as service follow the following guides
 
 - [Unix, Linux and MacOSX](Unix Service)
-- [Windows](Wrapping-As-A-Windows-Service)
+- [Windows](Windows Service)
 
 ## Start the server
 
