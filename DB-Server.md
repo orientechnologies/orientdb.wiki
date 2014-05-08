@@ -2,6 +2,12 @@ OrientDB Server (DB-Server from now) is a multi-threaded Java application that l
 
 Starting from v1.7 OrientDB support [protected SSL connections](Using-SSL-with-OrientDB).
 
+## Install as a service
+OrientDB Server is part of Community and Enterprise distributions. To install OrientDB as service follow the following guides
+
+- [Unix, Linux and MacOSX](Unix Service)
+- [Register OrientDB Server as service in Windows ](Wrapping-As-A-Windows-Service)
+
 ## Start the server
 
 To start the server, execute bin/orient-db.sh (or bin/orient-db.bat on Microsoft Windows systems). By default both the binary and http interfaces are active. If you want to disable one of these change the [Server configuration](#Configuration).
@@ -157,4 +163,3 @@ Passing these parameters:
 ```
 
 Changing the ORIENTDB_HOME according to your path.
-
