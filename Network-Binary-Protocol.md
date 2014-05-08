@@ -1,66 +1,63 @@
-<!-- MarkdownTOC depth=0 -->
-
-- [Introduction](#introduction)
-	- Connection
-	- Getting started
-	- Session-Id
-- Enable debug messages on protocol
-- Exchange
-- Network message format
-- Supported types
-- Record format
-- Request
-	- Operation types
-- Response
-	- Statuses
-	- Errors
-- Operations
-	- REQUEST_SHUTDOWN
-	- REQUEST_CONNECT
-	- REQUEST_DB_OPEN
-	- REQUEST_DB_CREATE
-	- REQUEST_DB_CLOSE
-	- REQUEST_DB_EXIST
-	- REQUEST_DB_RELOAD
-	- REQUEST_DB_DROP
-	- REQUEST_DB_SIZE
-	- REQUEST_DB_COUNTRECORDS
-	- REQUEST_DATACLUSTER_ADD
-	- REQUEST_DATACLUSTER_DROP
-	- REQUEST_DATACLUSTER_COUNT
-		- Example
-	- REQUEST_DATACLUSTER_DATARANGE
-		- Example
-	- REQUEST_DATASEGMENT_ADD
-	- REQUEST_DATASEGMENT_DROP
-	- REQUEST_RECORD_LOAD
-	- REQUEST_RECORD_CREATE
-	- REQUEST_RECORD_UPDATE
-	- REQUEST_RECORD_DELETE
-	- REQUEST_COMMAND
-		- SQL command payload
-		- SQL Script command payload
-	- REQUEST_TX_COMMIT
-- Special use of LINKSET types
-	- Tree node binary structure
-- History
-	- Version 20
-	- Version 19
-	- Version 18
-	- Version 17
-	- Version 16
-	- Version 15
-	- Version 14
-	- Version 13
-	- Version 12
-	- Version 11
-- Compatibility
-
-<!-- /MarkdownTOC -->
-
 Current protocol version for 1.7rc2-SNAPSHOT: **20**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
-# Introduction[introduction]
+# Table of content
+- [Introduction](#introduction)
+	- [Connection](#connection)
+	- [Getting started](#getting started)
+	- [Session-Id](#session-id)
+- [Enable debug messages on protocol](#enable debug messages on protocol)
+- [Exchange](#exchange)
+- [Network message format](#network message format)
+- [Supported types](#supported types)
+- [Record format](#record format)
+- [Request](#request)
+	- [Operation types](#operation types)
+- [Response](#response)
+	- [Statuses](#statuses)
+	- [Errors](#errors)
+- [Operations](#operations)
+	- [REQUEST_SHUTDOWN](#request_shutdown)
+	- [REQUEST_CONNECT](#request_connect)
+	- [REQUEST_DB_OPEN](#request_db_open)
+	- [REQUEST_DB_CREATE](#request_db_create)
+	- [REQUEST_DB_CLOSE](#request_db_close)
+	- [REQUEST_DB_EXIST](#request_db_exist)
+	- [REQUEST_DB_RELOAD](#request_db_reload)
+	- [REQUEST_DB_DROP](#request_db_drop)
+	- [REQUEST_DB_SIZE](#request_db_size)
+	- [REQUEST_DB_COUNTRECORDS](#request_db_countrecords)
+	- [REQUEST_DATACLUSTER_ADD](#request_datacluster_add)
+	- [REQUEST_DATACLUSTER_DROP](#request_datacluster_drop)
+	- [REQUEST_DATACLUSTER_COUNT](#request_datacluster_count)
+		- [Example](#example)
+	- [REQUEST_DATACLUSTER_DATARANGE](#request_datacluster_datarange)
+		- [Example](#example)
+	- [REQUEST_DATASEGMENT_ADD](#request_datasegment_add)
+	- [REQUEST_DATASEGMENT_DROP](#request_datasegment_drop)
+	- [REQUEST_RECORD_LOAD](#request_record_load)
+	- [REQUEST_RECORD_CREATE](#request_record_create)
+	- [REQUEST_RECORD_UPDATE](#request_record_update)
+	- [REQUEST_RECORD_DELETE](#request_record_delete)
+	- [REQUEST_COMMAND](#request_command)
+		- [SQL command payload](#sql command payload)
+		- [SQL Script command payload](#sql script command payload)
+	- [REQUEST_TX_COMMIT](#request_tx_commit)
+- [Special use of LINKSET types](#special use of linkset types)
+	- [Tree node binary structure](#tree node binary structure)
+- [History](#history)
+	- [Version 20](#version 20)
+	- [Version 19](#version 19)
+	- [Version 18](#version 18)
+	- [Version 17](#version 17)
+	- [Version 16](#version 16)
+	- [Version 15](#version 15)
+	- [Version 14](#version 14)
+	- [Version 13](#version 13)
+	- [Version 12](#version 12)
+	- [Version 11](#version 11)
+- [Compatibility](#compatibility)
+
+# Introduction
 
 The OrientDB binary protocol is the fastest way to interface a client application to an OrientDB Server instance. The aim of this page is to provide a starting point from which to build a language binding, maintaining high-performance.
 
