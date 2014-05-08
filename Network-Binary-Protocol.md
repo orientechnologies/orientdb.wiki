@@ -1,53 +1,66 @@
+<!-- MarkdownTOC depth=0 -->
+
+- [Introduction](#introduction)
+	- Connection
+	- Getting started
+	- Session-Id
+- Enable debug messages on protocol
+- Exchange
+- Network message format
+- Supported types
+- Record format
+- Request
+	- Operation types
+- Response
+	- Statuses
+	- Errors
+- Operations
+	- REQUEST_SHUTDOWN
+	- REQUEST_CONNECT
+	- REQUEST_DB_OPEN
+	- REQUEST_DB_CREATE
+	- REQUEST_DB_CLOSE
+	- REQUEST_DB_EXIST
+	- REQUEST_DB_RELOAD
+	- REQUEST_DB_DROP
+	- REQUEST_DB_SIZE
+	- REQUEST_DB_COUNTRECORDS
+	- REQUEST_DATACLUSTER_ADD
+	- REQUEST_DATACLUSTER_DROP
+	- REQUEST_DATACLUSTER_COUNT
+		- Example
+	- REQUEST_DATACLUSTER_DATARANGE
+		- Example
+	- REQUEST_DATASEGMENT_ADD
+	- REQUEST_DATASEGMENT_DROP
+	- REQUEST_RECORD_LOAD
+	- REQUEST_RECORD_CREATE
+	- REQUEST_RECORD_UPDATE
+	- REQUEST_RECORD_DELETE
+	- REQUEST_COMMAND
+		- SQL command payload
+		- SQL Script command payload
+	- REQUEST_TX_COMMIT
+- Special use of LINKSET types
+	- Tree node binary structure
+- History
+	- Version 20
+	- Version 19
+	- Version 18
+	- Version 17
+	- Version 16
+	- Version 15
+	- Version 14
+	- Version 13
+	- Version 12
+	- Version 11
+- Compatibility
+
+<!-- /MarkdownTOC -->
+
 Current protocol version for 1.7rc2-SNAPSHOT: **20**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
-- [Introduction](#Introduction)
-- [Connection](#Connection)
-- [Getting started](#Getting_started)
-- [Session-Id](#Session-Id)
-- [Enable debug messages on protocol](#Enable_debug_messages_on_protocol)
-- [Exchange](#Exchange)
-- [Network message format](#Network_message_format)
-- [Supported types](#Supported_types)
-- [Record format](#Record_format)
-- [Request](#Request)
-- [Operation types](#Operation_types)
-- [Response](#Response)
-- [Statuses](#Statuses)
-- [Errors](#Errors)
-- [Operations](#Operations)
-  - Server
-    - [Shutdown (REQUEST_SHUTDOWN)](#shutdown)
-    - [Connect (REQUEST_CONNECT)](#connect)
-    - [Command (REQUEST_COMMAND)](#command)
-    - [Commit (TX_COMMIT)](#tx_commit)
-  - Database
-    - [Open (REQUEST_DB_OPEN)](#db_open)
-    - [Add (REQUEST_DB_CREATE)](#db_create)
-    - [Exists (REQUEST_DB_EXIST)](#db_exist)
-    - [Delete (REQUEST_DB_DROP)](#db_drop)
-    - [Close (REQUEST_DB_CLOSE)](#db_close)
-    - [Size (REQUEST_DB_SIZE)](#db_size)
-    - [Count Records (REQUEST_DB_COUNTRECORDS)](#db_countrecords)
-    - [Reload Database (REQUEST_DB_RELOAD)](#db_reload)
-  - Data Cluster
-    - [Add (REQUEST_DATACLUSTER_ADD)](#datacluster_add)
-    - [Delete (REQUEST_DATACLUSTER_DROP)](#datacluster_drop)
-    - [Count (REQUEST_DATACLUSTER_COUNT)](#datacluster_count)
-    - [Data range (REQUEST_DATACLUSTER_DATARANGE)](#datacluster_datarange)
-  - Data Segment
-    - [Add (REQUEST_DATASEGMENT_ADD)](#datasegment_add)
-    - [Delete (REQUEST_DATASEGMENT_DROP](#datasegment_drop)
-  - Record
-    - [Load (REQUEST_RECORD_LOAD)](#record_load)
-    - [Add (REQUEST_RECORD_CREATE)](#record_create)
-    - [Update (REQUEST_RECORD_UPDATE)](#record_update)
-    - [Delete (REQUEST_RECORD_DELETE)](#record_delete)
-- [Special use of LINKSET types](#Special_use_of_LINKSET_types)
-- [Tree node binary structure](#Tree_node_binary_structure)
-- [Version History](#History)
-- [Compatibility](#Compatibility)
-
-# <a name="wiki-Introduction">Introduction</a>
+# Introduction[introduction]
 
 The OrientDB binary protocol is the fastest way to interface a client application to an OrientDB Server instance. The aim of this page is to provide a starting point from which to build a language binding, maintaining high-performance.
 
@@ -67,11 +80,11 @@ For more in-depth information please look at the Java classes:
 - Server side: [ONetworkProtocolBinary.java](https://github.com/nuvolabase/orientdb/tree/master/server/src/main/java/com/orientechnologies/orient/server/network/protocol/binary/ONetworkProtocolBinary.java)
 - Protocol constants: [OChannelBinaryProtocol.java](https://github.com/nuvolabase/orientdb/tree/master/enterprise/src/main/java/com/orientechnologies/orient/enterprise/channel/binary/OChannelBinaryProtocol.java)
 
-## <a name="wiki-Connection">Connection</a>
+## Connection
 
 *(Since 0.9.24-SNAPSHOT Nov 25th 2010)* Once connected, the server sends a short number (2 byte) containing the binary protocol number. The client should check that it supports that version of the protocol. Every time the protocol changes the version is incremented.
 
-## <a name="wiki-Getting_started">Getting started</a>
+## Getting started
 
 After the connection has been established, a client can <b>Connect</b> to the server or request the opening of a database <b>Database Open</b>. Currently, only TCP/IP raw sockets are supported. For this operation use socket APIs appropriate to the language you're using. After the <b>Connect</b> and <b>Database Open</b> all the client's requests are sent to the server until the client closes the socket. When the socket is closed, OrientDB Server instance frees resources the used for the connection.
 
@@ -81,7 +94,7 @@ The first operation following the socket-level connection must be one of:
 
 In both cases a [Session-Id](#Session-Id) is sent back to the client. The server assigns a unique Session-Id to the client. This value must be used for all further operations against the server. You may open a database after connecting to the server, using the same Session-Id
 
-## <a name="wiki-Session-Id">Session-Id</a>
+## Session-Id
 
 All the operations that follow the open/connect must contain, as the first parameter, the client **Session-Id** (as Integer, 4 bytes) and it will be sent back on completion of the request just after the result field.
 
@@ -89,7 +102,7 @@ All the operations that follow the open/connect must contain, as the first param
 
 This **Session-Id** can be used into the client to keep track of the requests if it handles multiple session bound to the same connection. In this way the client can implement a sharing policy to save resources. This requires that the client implementation handle the response returned and dispatch it to the correct caller thread.
 
-# <a name="wiki-Enable_debug_messages_on_protocol">Enable debug messages on protocol</a>
+# Enable debug messages on protocol
 
 To make the development of a new client easier it's strongly suggested to activate debug mode on the binary channel. To activate this, edit the file orientdb-server-config.xml and configure the new parameter "network.binary.debug" on the "binary" or "distributed" listener. E.g.:
 
@@ -107,7 +120,7 @@ ip-address="127.0.0.1">
 In the log file (or the console if you have configured the orientdb-server-log.properties file)
 all the packets received will be printed.
 
-# <a name="wiki-Exchange">Exchange</a>
+# Exchange
 
 This is the typical exchange of messages between client and server sides:
 ```
@@ -131,12 +144,12 @@ This is the typical exchange of messages between client and server sides:
 | TCP/IP Socket close |
 +-------------------------->|
 ```
-# <a name="wiki-Network_message_format">Network message format</a>
+# Network message format
 
 In explaining the network messages these conventions will be used:
 - fields are bracketed by parenthesis and contain the name and the type separated by ':'. E.g. <code>(length:int)</code>
 
-# <a name="wiki-Supported_types">Supported types</a>
+# Supported types
 
 The network protocol supports different types of information:
 <table>
@@ -154,7 +167,7 @@ The network protocol supports different types of information:
 </tbody>
 </table>
 
-# <a name="wiki-Record_format">Record format</a>
+# Record format
 
 Documents are exchanged with the server component in a proprietary format (as a string) derived from JSON, but more compact. The string retrieved from the storage could be filled with spaces. This is due to the oversize feature if it is set. Just ignore the tailing spaces.
 
@@ -210,14 +223,14 @@ ORole@name:"reader",inheritedRole:,mode:0,rules:{"database":2,"database.cluster.
 "database.hook.record":2}
 ```
 
-# <a name="wiki-Request">Request</a>
+# Request
 
 Each request has own format depending of the operation requested. The operation requested is indicated in the first byte:
 - *1 byte* for the operation. See [Operation types](#Operation_types) for the list
 - **4 bytes** for the [Session-Id](#Session-Id) number as Integer
 - **N bytes** = message content based on the operation type
 
-## <a name="wiki-Operation_types">Operation types</a>
+## Operation types
 
 <table>
 <tr><th>Command</th><th>Value as byte</th><th>Description</th><th>Async</th><th>Since</th></tr>
@@ -279,14 +292,14 @@ Each request has own format depending of the operation requested. The operation 
 <tr><td>REQUEST_RIDBAG_GET_SIZE<td>114</td><td>Rid-bag specific operation. Send but does not save changes of rid bag. Retrieves computed size of rid bag.</td><td>no</td><td>1.7rc1</td></tr>
 </table>
 
-# <a name="wiki-Response">Response</a>
+# Response
 
 Every request has a response unless the command supports the asynchronous mode (look at the table above).
 - **1 byte**: Success status of the request if succeeded or failed (0=OK, 1=ERROR)
 - **4 bytes**: [Session-Id](#Session-Id) (Integer)
 - **N bytes**: Message content depending on the operation requested
 
-## <a name="wiki-Statuses">Statuses</a>
+## Statuses
 
 Every time the client sends a request, and the command is not in asynchronous mode (look at the table above), client must read the one-byte response status that indicates OK or ERROR. The rest of response bytes depends on this first byte.
 ```
@@ -297,7 +310,7 @@ Every time the client sends a request, and the command is not in asynchronous mo
 
 **OK response bytes are depends for every request type. ERROR response bytes sequence described below.**
 
-## <a name="wiki-Errors">Errors</a>
+## Errors
 
 The format is: `[(1)(exception-class:string)(exception-message:string)]*(0)(serialized-exception:bytes)`
 
@@ -315,11 +328,11 @@ Example of 2 depth-levels exception:
 Since 1.6.1 we also send serialized version of exception thrown on server side. This allows to preserve full 
 stack trace of server exception on client side but this feature can be used by Java clients only.
 
-# <a name="wiki-Operations">Operations</a>
+# Operations
 
 This section explains the *request* and *response* messages of all suported operations.
 
-## <a name="wiki-shutdown">REQUEST_SHUTDOWN</a>
+## REQUEST_SHUTDOWN
 
 Shut down the server. Requires "shutdown" permission to be set in *orientdb-server-config.xml* file.
 
@@ -328,7 +341,7 @@ Request: (user-name:string)(user-password:string)
 Response: empty
 ```
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases.
-## <a name="wiki-connect">REQUEST_CONNECT</a>
+## REQUEST_CONNECT
 
 This is the first operation requested by the client when it needs to work with the server instance. It returns the session id of the client.
 
@@ -345,7 +358,7 @@ Where:
 - *user-password* as string. Example: "kdsjkkasjad"
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
 
-## <a name="wiki-db_open">REQUEST_DB_OPEN</a>
+## REQUEST_DB_OPEN
 
 This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [[clusters|Concepts#wiki-Cluster]].
 
@@ -365,7 +378,7 @@ Where:
 - **cluster-config** is always null unless you're running in a server clustered configuration.
 - **orientdb-release** as string. Contains version of OrientDB release deployed on server and optionally build number. Example: "1.4.0-SNAPSHOT (build 13)"
 
-## <a name="wiki-DB_CREATE">REQUEST_DB_CREATE</a>
+## REQUEST_DB_CREATE
 
 Creates a database in the remote OrientDB server instance
 
@@ -382,7 +395,7 @@ Where:
 
 NB. It doesn't make sense to use "remote" in this context
 
-## <a name="wiki-DB_CLOSE">REQUEST_DB_CLOSE</a>
+## REQUEST_DB_CLOSE
 
 Closes the database and the network connection to the OrientDB Server instance. No return is expected. The socket is also closed.
 
@@ -391,7 +404,7 @@ Request: empty
 Response: no response, the socket is just closed at server side
 ```
 
-## <a name="wiki-DB_EXIST">REQUEST_DB_EXIST</a>
+## REQUEST_DB_EXIST
 
 Asks if a database exists in the OrientDB Server instance. It returns true (non-zero) or false (zero).
 
@@ -406,7 +419,7 @@ Where:
 - memory, as a volatile database
 
 
-## <a name="wiki-DB_RELOAD">REQUEST_DB_RELOAD</a>
+## REQUEST_DB_RELOAD
 
 Reloads database information. Available since 1.0rc4.
 
@@ -415,7 +428,7 @@ Request: empty
 Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)]
 ```
 
-## <a name="wiki-DB_DROP">REQUEST_DB_DROP</a>
+## REQUEST_DB_DROP
 
 Removes a database from the OrientDB Server instance. It returns nothing if the database has been deleted or throws a OStorageException if the database doesn't exists.
 
@@ -429,7 +442,7 @@ Where:
 - local or plocal as a persistent database
 - memory, as a volatile database
 
-## <a name="wiki-DB_SIZE">REQUEST_DB_SIZE</a>
+## REQUEST_DB_SIZE
 
 Asks for the size of a database in the OrientDB Server instance.
 
@@ -438,7 +451,7 @@ Request: empty
 Response: (size:long)
 ```
 
-## <a name="wiki-DB_COUNTRECORDS">REQUEST_DB_COUNTRECORDS</a>
+## REQUEST_DB_COUNTRECORDS
 
 Asks for the number of records in a database in the OrientDB Server instance.
 
@@ -447,7 +460,7 @@ Request: empty
 Response: (count:long)
 ```
 
-## <a name="wiki-DATACLUSTER_ADD">REQUEST_DATACLUSTER_ADD</a>
+## REQUEST_DATACLUSTER_ADD
 
 Add a new data cluster.
 ```
@@ -457,7 +470,7 @@ Response: (new-cluster:short)
 Where: type is one of "PHYSICAL" or "MEMORY".
 If cluster-id is -1 (recommended value) new cluster id will be generated.
 
-## <a name="wiki-DATACLUSTER_DROP">REQUEST_DATACLUSTER_DROP</a>
+## REQUEST_DATACLUSTER_DROP
 
 Remove a cluster.
 ```
@@ -468,7 +481,7 @@ Response: (delete-on-clientside:byte)
 Where:
 - **delete-on-clientside** can be 1 if the cluster has been successfully removed and the client has to remove too, otherwise 0
 
-## <a name="wiki-DATACLUSTER_COUNT">REQUEST_DATACLUSTER_COUNT</a>
+## REQUEST_DATACLUSTER_COUNT
 
 Returns the number of records in one or more clusters.
 ```
@@ -481,7 +494,7 @@ Where:
 - **count-tombstones** the flag which indicates whether deleted records should be taken in account. It is applicable for autosharded storage only, otherwise it is ignored. 
 - **records-in-clusters** is the total number of records found in the requested clusters
 
-### <a name="wiki-DATACLUSTER_COUNT-Example">Example</a>
+### Example
 
 Request the record count for clusters 5, 6 and 7. Note the "03" at the beginning to tell you're passing 3 cluster ids (as short each). 1,000 as long (8 bytes) is the answer.
 ```
@@ -489,14 +502,14 @@ Request: 03050607
 Response: 00001000
 ```
 
-## <a name="wiki-DATACLUSTER_DATARANGE">REQUEST_DATACLUSTER_DATARANGE</a>
+## REQUEST_DATACLUSTER_DATARANGE
 
 Returns the range of record ids for a cluster.
 ```
 Request: (cluster-number:short)
 Response: (begin:long)(end:long)
 ```
-### <a name="wiki-DATACLUSTER_DATARANGE-Example">Example</a>
+### Example
 
 Request the range for cluster 7. The range 0-1,000 is returned in the response as 2 longs (8 bytes each).
 ```
@@ -504,7 +517,7 @@ Request: 07
 Response: 0000000000001000
 ```
 
-## <a name="wiki-DATASEGMENT_ADD">REQUEST_DATASEGMENT_ADD</a>
+## REQUEST_DATASEGMENT_ADD
 
 Add a new data segment.
 ```
@@ -512,7 +525,7 @@ Request: (name:string)(location:string)
 Response: (new-datasegment-id:int)
 ```
 
-## <a name="wiki-DATASEGMENT_DROP">REQUEST_DATASEGMENT_DROP</a>
+## REQUEST_DATASEGMENT_DROP
 
 Drop a data segment.
 ```
@@ -522,7 +535,7 @@ Response: (succeeded:boolean)
 Where:
 - **succeeded** is true if the data segment has been removed, otherwise false
 
-## <a name="wiki-RECORD_LOAD">REQUEST_RECORD_LOAD</a>
+## REQUEST_RECORD_LOAD
 
 Load a record by [[RecordID|Concepts#RecordID]], according to a [[fetch plan|Fetching-Strategies]]
 
@@ -543,7 +556,7 @@ Where:
 - 'f': flat data
 - 'd': document
 
-## <a name="wiki-RECORD_CREATE">REQUEST_RECORD_CREATE</a>
+## REQUEST_RECORD_CREATE
 
 Create a new record. Returns the position in the cluster of the new record. New records can have version > 0 (since v1.0) in case the RID has been recycled.
 
@@ -564,7 +577,7 @@ and **mode** is:
 
 The last part of response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
 
-## <a name="wiki-RECORD_UPDATE">REQUEST_RECORD_UPDATE</a>
+## REQUEST_RECORD_UPDATE
 
 Update a record. Returns the new record's version.
 ```
@@ -588,7 +601,7 @@ and **mode** is:
 
 The last part of response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
 
-## <a name="wiki-RECORD_DELETE">REQUEST_RECORD_DELETE</a>
+## REQUEST_RECORD_DELETE
 
 Delete a record by its [[RecordID|Concepts#RecordID]]. During the optimistic transaction the record will be deleted only if the versions match. Returns true if has been deleted otherwise false.
 
@@ -603,7 +616,7 @@ Where:
 - 1 = asynchronous (don't need an answer)
 - **payload-status** returns 1 if the record has been deleted, otherwise 0. If the record didn't exist 0 is returned.
 
-## <a name="wiki-COMMAND">REQUEST_COMMAND</a>
+## REQUEST_COMMAND
 
 Executes remote commands:
 
@@ -642,7 +655,7 @@ Response is different for synchronous and asynchronous request:
 - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
 - **asynch-result-content**, can only be a record
 
-### <a name="wiki-SQL_command_payload">SQL command payload</a>
+### SQL command payload
 
 Payload is:
 ```
@@ -654,7 +667,7 @@ Payload is:
 - **fetchplan**: used only for select queries, otherwise empty
 - **serialized-params**: used to parametrise query. Send 0:int to disable
 
-### <a name="wiki-SQL_Script_command_payload">SQL Script command payload</a>
+### SQL Script command payload
 
 Payload is:
 ```
@@ -667,7 +680,7 @@ Payload is:
 - **fetchplan**: used only for select queries, otherwise empty
 - **serialized-params**: used to parametrise query. Send 0:int to disable
 
-## <a name="wiki-TX_COMMIT">REQUEST_TX_COMMIT</a>
+## REQUEST_TX_COMMIT
 
 Commits a transaction. This operation flushes all the pending changes to the server side.
 ```
@@ -693,7 +706,7 @@ Look at [[Optimistic Transaction|Transactions#wiki-Optimistic_Transaction]] to k
 
 The last part or response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
 
-# <a name="wiki-Special_use_of_LINKSET_types">Special use of LINKSET types</a>
+# Special use of LINKSET types
 > NOTE. Since 1.7rc1 this feature is deprecated. Usage of RidBag is preferable.
 
 Starting from 1.0rc8-SNAPSHOT OrientDB can transform collections of links from the classic mode:
@@ -715,7 +728,7 @@ You can disable this behaviour by setting
 
 Where *mvrbtree.ridBinaryThreshold* is the threshold where OrientDB will use the tree instead of plain collection (as before). -1 means "hey, never use the new mode but leave all as before".
 
-## <a name="wiki-Tree_node_binary_structure">Tree node binary structure</a>
+## Tree node binary structure
 
 To improve performance this structure is managed in binary form. Below how is made:
 ```
@@ -738,42 +751,42 @@ Where:
 
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
-# <a name="wiki-History">History</a>
-## <a name="wiki-Version_20">Version 20</a>
+# History
+## Version 20
 - Rid bag commands were introduced.
 - Save/commit was adapted to support client notifications about changes of collection pointers
 
-## <a name="wiki-Version_19">Version 19</a>
+## Version 19
 - Serialized version of server exception is sent to the client.
 
-## <a name="wiki-Version_18">Version 18</a>
+## Version 18
 - Ability to set cluster id during cluster creation was added.
 
-## <a name="wiki-Version_17">Version 17</a>
+## Version 17
 - Synchronous commands can send fetched records like asynchronous one.
 
-## <a name="wiki-Version_16">Version 16</a>
+## Version 16
 - Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, REQUEST_DB_DROP, REQUEST_DB_EXIST commands.
 - This is required to support both local and plocal storages.
 
-## <a name="wiki-Version_15">Version 15</a>
+## Version 15
 - SET types are stored in different way then LIST. Before rel. 15 both were stored between squared braces [] while now SET are stored between <>
 
-## <a name="wiki-Version_14">Version 14</a>
+## Version 14
 - DB_OPEN returns information about version of OrientDB deployed on server.
 
-## <a name="wiki-Version_13">Version 13</a>
+## Version 13
 - To support upcoming auto-sharding support feature following changes were done
   - RECORD_LOAD flag to support ability to load tombstones was added.
   - DATACLUSTER_COUNT flag to support ability to count tombstones in cluster was added.
 
-## <a name="wiki-Version_12">Version 12</a>
+## Version 12
 - DB_OPEN returns the dataSegmentId foreach cluster
 
-## <a name="wiki-Version_11">Version 11</a>
+## Version 11
 - RECORD_CREATE always returns the record version. This was necessary because new records could have version > 0 to avoid MVCC problems on RID recycle
 
-# <a name="wiki-Compatibility">Compatibility</a>
+# Compatibility
 
 Current release of OrientDB server supports older client versions.
 - version 20: 100% compatible 1.7rc1-SNAPSHOT
