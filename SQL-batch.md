@@ -75,8 +75,21 @@ Remember to put one command per line (postfix it with \n) or use the semicolon (
 
 ## HTTP REST API
 
-And via HTTP REST interface (https://github.com/orientechnologies/orientdb/issues/2056). Execute a POST against /batch URL by sending this payload:
+And via HTTP REST interface (https://github.com/orientechnologies/orientdb/issues/2056). Execute a POST against /batch URL by sending a payload in this format:
 
+```json
+{ "transaction" : false, 
+  "operations" : [ 
+    {
+      "type" : "script",
+      "language" : "sql",
+      "script" : <text>
+    }
+  ]
+}
+```
+
+To separate commands use semicolon (;) or linefeed (\n). Starting from release 1.7 the "script" property can be an array of strings to put each command on separate item, example:
 ```json
 { "transaction" : false, 
   "operations" : [ 
