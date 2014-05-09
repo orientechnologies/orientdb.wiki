@@ -89,6 +89,20 @@ And via HTTP REST interface (https://github.com/orientechnologies/orientdb/issue
 }
 ```
 
+Example:
+
+```json
+{ "transaction" : false, 
+  "operations" : [ 
+    {
+      "type" : "script",
+      "language" : "sql",
+      "script" : [ "begin;let account = create vertex Account set name = 'Luke';let city =select from City where name = 'London';create edge Lives from $account to $city;commit retry 100" ]
+    }
+  ]
+}
+```
+
 To separate commands use semicolon (;) or linefeed (\n). Starting from release 1.7 the "script" property can be an array of strings to put each command on separate item, example:
 ```json
 { "transaction" : false, 
