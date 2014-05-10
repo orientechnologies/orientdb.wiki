@@ -6,7 +6,8 @@ Update one or more records into the current database. Remember that OrientDB can
 UPDATE <class>|cluster:<cluster>|<recordID> 
   [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <JSON>]
   [LOCK default|record] [UPSERT] [WHERE <conditions>]
-  [LIMIT <max-records>] [TIMEOUT <timeout>] [RETURN <returning> [<returning-expression>]] 
+  [LIMIT <max-records>] [TIMEOUT <timeout>]
+  [RETURN <returning> [<returning-expression>]] 
 ```
 
 Where:
