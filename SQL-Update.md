@@ -5,8 +5,8 @@ Update one or more records into the current database. Remember that OrientDB can
 ```sql
 UPDATE <class>|cluster:<cluster>|<recordID> 
   [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <JSON>]
-  [LOCK default|record] [UPSERT] [RETURN <returning>] [WHERE <conditions>]
-  [LIMIT <max-records>] [TIMEOUT <timeout>]
+  [LOCK default|record] [UPSERT] [WHERE <conditions>]
+  [LIMIT <max-records>] [TIMEOUT <timeout>] [RETURN <returning> []] 
 ```
 
 Where:
@@ -21,7 +21,7 @@ Where:
  - *DEFAULT*, no lock. In case of concurrent update, the MVCC throws an exception
  - *RECORD*, locks the record during the update
 - **UPSERT** updates a record if it already exists, or inserts a new record if it does not, all in a single statement. This avoid to execute 2 commands, one for query and conditional insert/update. UPSERT requires a WHERE clause and a class target
-- **RETURN** specifies what to return. It can be a value between:
+- **RETURN** specifies what to return as ```<returning>```. If ```<expression>``` is specified (optional) and returning is BEFORE or AFTER, then the expression value is returned instead of record. ```<returning>``` can be a value between:
  - **COUNT**, the default, returns the number of updated records
  - **BEFORE**, returns the records before the update
  - **AFTER**, returns the records after the update
@@ -89,5 +89,17 @@ Update command can take a JSON as value to update:
 ```sql
     > UPDATE Counter INCREMENT viewes = 1 LOCK RECORD WHERE page='/downloads/'
 ```
+### Example 11: Usage of RETURN keyword
+
+```sql
+UPDATE ♯7:0 SET gender='male' RETURN AFTER @rid
+UPDATE ♯7:0 SET gender='male' RETURN AFTER @version
+UPDATE ♯7:0 SET gender='male' RETURN AFTER @this
+UPDATE ♯7:0 INCREMENT Counter = 123 RETURN BEFORE $current.Counter
+UPDATE ♯7:0 SET gender='male' RETURN AFTER $current.exclude("really_big_field")
+UPDATE ♯7:0 ADD out_Edge = ♯12:1 RETURN AFTER $current.outE("Edge")
+```
+
+In case when single field is returned, the result is wrapped in a record storing value in "result" field (Just to avoid introducing new serialization – there is no primitive-values collection serialization in binary protocol). Additionally to that useful fields like version and rid of original record is provided in corresponding fields. New syntax will allow to optimize client-server network traffic.
 
 To know more about the SQL syntax used in Orient take a look to: [[SQL-Query|SQL-Query]].
