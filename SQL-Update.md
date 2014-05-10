@@ -6,7 +6,7 @@ Update one or more records into the current database. Remember that OrientDB can
 UPDATE <class>|cluster:<cluster>|<recordID> 
   [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <JSON>]
   [LOCK default|record] [UPSERT] [WHERE <conditions>]
-  [LIMIT <max-records>] [TIMEOUT <timeout>] [RETURN <returning> []] 
+  [LIMIT <max-records>] [TIMEOUT <timeout>] [RETURN <returning> [<returning-expression>]] 
 ```
 
 Where:
@@ -21,7 +21,7 @@ Where:
  - *DEFAULT*, no lock. In case of concurrent update, the MVCC throws an exception
  - *RECORD*, locks the record during the update
 - **UPSERT** updates a record if it already exists, or inserts a new record if it does not, all in a single statement. This avoid to execute 2 commands, one for query and conditional insert/update. UPSERT requires a WHERE clause and a class target
-- **RETURN** specifies what to return as ```<returning>```. If ```<expression>``` is specified (optional) and returning is BEFORE or AFTER, then the expression value is returned instead of record. ```<returning>``` can be a value between:
+- **RETURN** specifies what to return as ```<returning>```. If ```<returning-expression>``` is specified (optional) and returning is BEFORE or AFTER, then the expression value is returned instead of record. ```<returning>``` can be a value between:
  - **COUNT**, the default, returns the number of updated records
  - **BEFORE**, returns the records before the update
  - **AFTER**, returns the records after the update
