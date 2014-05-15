@@ -9,7 +9,8 @@ Indexes can be:
 ## Syntax
 
 ```sql
-CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>] METADATA [{<json-metadata>}]
+CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
+             METADATA [{<json-metadata>}]
 ```
 Where:
 
