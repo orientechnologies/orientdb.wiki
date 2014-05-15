@@ -9,7 +9,7 @@ Indexes can be:
 ## Syntax
 
 ```xml
-    CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
+    CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>] METADATA [{<json-metadata>}]
 ```
 Where:
 
@@ -49,6 +49,16 @@ Composite index example:
     CREATE PROPERTY Book.title STRING
     CREATE PROPERTY Book.publicationYears EMBEDDEDLIST INTEGER
     CREATE INDEX books ON Book (author, title, publicationYears) UNIQUE
+```
+### Null values
+
+Indexes by default ignore null values. For such reason queries against NULL value that use indexes return no entries.
+
+If you want to index also null values set ```{ ignoreNullValues : false }``` as metadata. Example:
+
+```sql
+CREATE INDEX addresses ON Employee (address) notunique 
+             METADATA {ignoreNullValues : false}
 ```
 
 For complete index guide look at [[Index guide|Indexes]].
