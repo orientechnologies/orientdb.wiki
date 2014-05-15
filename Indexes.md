@@ -212,10 +212,11 @@ delete from index:dictionary
 
 Indexes by default ignore null values. For such reason queries against NULL value that use indexes return no entries.
 
-If you want to index also null values set ```{"ignoreNullValues" : false}``` as metadata. Example:
+If you want to index also null values set ```{ ignoreNullValues : false }``` as metadata. Example:
 
 ```sql
-CREATE INDEX addresses ON Employee (address) notunique METADATA {"ignoreNullValues" : false}
+CREATE INDEX addresses ON Employee (address) notunique 
+             METADATA {ignoreNullValues : false}
 ```
 
 ## Composite keys
