@@ -8,8 +8,8 @@ Indexes can be:
 
 ## Syntax
 
-```xml
-    CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>] METADATA [{<json-metadata>}]
+```sql
+CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>] METADATA [{<json-metadata>}]
 ```
 Where:
 
