@@ -381,29 +381,7 @@ The boolean parameter works the same as with the detach() method.
     animal = database.detachAll(animal,true);
 ```
 
-# Execute a query
-
-Orient supports two kinds of queries:
-- Native
-- SQL
-
-## Native query
-
-Native queries are written in Java code. They are pretty fast since the JVM compiles it as for the rest of application.
-
-Example:
-```xml
-    List<ODocument> result = db.getUnderlying().command(
-      new ONativeSynchQuery<ODocument, OQueryContextNativeSchema<ODocument>>("Person",
-    						new OQueryContextNativeSchema<ODocument>()) {
-        @Override
-        public boolean filter(OQueryContextNativeSchema<ODocument> iRecord) {
-          return iRecord.field("city").field("name").eq("Rome").and().field("name").like("G%").go();
-        };
-      }).execute();
-```
-
-## SQL query
+## Execute a query
 
 Although OrientDB is part of NoSQL databases, supports the SQL engine, or at least a subset of it with such extensions to work with objects and graphs.
 
