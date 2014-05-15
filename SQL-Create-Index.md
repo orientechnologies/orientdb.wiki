@@ -26,29 +26,29 @@ List of key types can be used for creation manual composite indexes, but such in
 ## Examples
 
 Examples of non-automatic index to store dates manually:
-```java
-    CREATE INDEX mostRecentRecords unique date
+```sql
+CREATE INDEX mostRecentRecords unique date
 ```
 
 Examples of automatic index bound to the property "id" of class "User":
-```java
-    CREATE PROPERTY User.id BINARY
-    CREATE INDEX User.id UNIQUE
+```sql
+CREATE PROPERTY User.id BINARY
+CREATE INDEX User.id UNIQUE
 ```
 
 Examples of index for "thumbs" property of class "Movie".   
-```java
-    CREATE INDEX thumbsAuthor ON Movie (thumbs) unique;
-    CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique; 
-    CREATE INDEX thumbsValue ON Movie (thumbs by value) unique; 
+```sql
+CREATE INDEX thumbsAuthor ON Movie (thumbs) unique;
+CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique; 
+CREATE INDEX thumbsValue ON Movie (thumbs by value) unique; 
 ```
 
 Composite index example:
-```java
-    CREATE PROPERTY Book.author STRING
-    CREATE PROPERTY Book.title STRING
-    CREATE PROPERTY Book.publicationYears EMBEDDEDLIST INTEGER
-    CREATE INDEX books ON Book (author, title, publicationYears) UNIQUE
+```sql
+CREATE PROPERTY Book.author STRING
+CREATE PROPERTY Book.title STRING
+CREATE PROPERTY Book.publicationYears EMBEDDEDLIST INTEGER
+CREATE INDEX books ON Book (author, title, publicationYears) UNIQUE
 ```
 ### Null values
 
