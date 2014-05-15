@@ -5,7 +5,7 @@ OrientDB supports 3 kinds of indexes:
 |[SBTree](Supported-Indexing-Algorithms#sbtree-index)|**YES**|**YES**|**YES**|Good mix of all|
 |[HashIndex](Supported-Indexing-Algorithms#hash-index)|not yet|not yet|no|Super fast lookup, very light on disk|
 |[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
-|MVRB-Tree|no|**YES**|**YES**|In some use cases could be faster than SBTree|
+|MVRB-Tree|no|**YES**|**YES**|Deprecated since v1.6|
 
 To know more about the differences between those algorithms look at [[Supported Indexing Algorithms]].
 
@@ -46,7 +46,7 @@ Creates a new index. To create an automatic index bound to a schema property use
 
 Syntax:
 ```sql
-CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
+CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>] [METADATA {<metadata>}]
 ```
 Where:
 
@@ -63,6 +63,7 @@ Where:
  - **fulltext_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
  - **dictionary_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
 - **key-type**, is the type of key (Optional). On automatic indexes is auto-determined by reading the target schema property where the index is created. If not specified for manual indexes, at run-time during the first insertion the type will be auto determined by reading the type of the class.
+- **metadata** is a json representing all the additional metadata as key/value
 
 Examples of custom index:
 ```sql
@@ -207,6 +208,16 @@ Example:
 ```sql
 delete from index:dictionary
 ```
+## Null values
+
+Indexes by default ignore null values. For such reason queries against NULL value that use indexes return no entries.
+
+If you want to index also null values set ```{"ignoreNullValues" : false}``` as metadata. Example:
+
+```sql
+CREATE INDEX addresses ON Employee (address) notunique METADATA {"ignoreNullValues" : false}
+```
+
 ## Composite keys
 
 You can do the same operations with composite indexes. 
