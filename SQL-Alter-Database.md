@@ -32,7 +32,7 @@ Where: **attribute-value** attribute's value to set and **attribute-name** betwe
 ### Change the database type to "graph"
 
 ```sql
-    ALTER DATABASE TYPE graph
+ALTER DATABASE TYPE graph
 ```
 
 ### Use GraphDB created with releases before 1.4
