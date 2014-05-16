@@ -6,6 +6,11 @@ Indexes can be:
 - **NOTUNIQUE**, allows duplicates
 - **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator [[CONTAINSTEXT|SQL-Where#operators]]
 
+## See also
+- [[SQL Drop Index]]
+- [[Indexes]]
+- [[SQL commands|SQL]]
+
 ## Syntax
 
 ```sql
@@ -61,7 +66,3 @@ If you want to index also null values set ```{ ignoreNullValues : false }``` as 
 CREATE INDEX addresses ON Employee (address) notunique 
              METADATA {ignoreNullValues : false}
 ```
-
-For complete index guide look at [[Index guide|Indexes]].
-
-To know more about other SQL commands look at [[SQL commands|SQL]].
