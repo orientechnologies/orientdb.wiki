@@ -1,7 +1,3 @@
-# command: DROP DATABASE
-
-# Drop Database
-
 The **Drop Database** command definitely deletes a database. If a database is open and no database name is used, then the current database will be deleted. *NOTE: Unless you've made backups there is no way to restore a deleted database.*
 
 ## Syntax
@@ -21,6 +17,10 @@ Where:
 - **database-name** is the name of database. If not specified means the current database if it's opened
 - **server-username** is the name of the server's user with privileges to drop the database
 - **server-userpassword** is the password of the server's user
+
+## See also
+- [[Console Command Create Db]]
+- [[SQL Alter Database]]
 
 ## Examples
 
