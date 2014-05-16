@@ -3,14 +3,14 @@ The **Drop Database** command definitely deletes a database. If a database is op
 ## Syntax
 
 For database opened using "local" protocol:
-```java
-    DROP DATABASE
+```sql
+DROP DATABASE
 ```
 
 To remove a database hosted in a remote OrientDB Server you need the credential to do it at the target OrientDB server:
 
-```xml
-    DROP DATABASE <database-name> <server-username> <server-userpassword>
+```sql
+DROP DATABASE <database-name> <server-username> <server-userpassword>
 ```
 
 Where:
@@ -32,8 +32,8 @@ Delete the current local database:
 
 Delete the remote database "demo" hosted on localhost:
 
-```java
-    DROP DATABASE remote:localhost/demo root 5B1A917B20C78ECAA219E37CFDDA6598D4D62CE68DD82E5B05D4949758A66828
+```sql
+DROP DATABASE remote:localhost/demo root 5B1A917B20C78ECAA219E37CFDDA6598D4D62CE68DD82E5B05D4949758A66828
 ```
 
 To create a new database use the [[Create Database|Console-Command-Create-Db]] command.
