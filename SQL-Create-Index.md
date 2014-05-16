@@ -6,11 +6,6 @@ Indexes can be:
 - **NOTUNIQUE**, allows duplicates
 - **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator [[CONTAINSTEXT|SQL-Where#operators]]
 
-## See also
-- [[SQL Drop Index]]
-- [[Indexes]]
-- [[SQL commands|SQL]]
-
 ## Syntax
 
 ```sql
@@ -24,10 +19,17 @@ Where:
 - **prop-names** comma-separated list of properties that this automatic index is created for. Property with such name must already exist in schema. If property belongs to one of the Map types (LINKMAP, EMBEDDEDMAP) you can specify will be keys or values used for index generation. Use "by key" or "by value" expressions for that, if nothing will be specified keys will be used during index creation.
 - **type**, between 'unique', 'notunique' and 'fulltext'
 - **key-type**, is the type of key (Optional). On automatic indexes is auto-determined by reading the target schema property where the index is created. If not specified for manual indexes, at run-time during the first insertion the type will be auto determined by reading the type of the class. In case of creation composite index it is a comma separated list of types.
+- **metadata** is a json representing all the additional metadata as key/value
 
 If "**ON**" and **key-type** sections both exist database validate types of specified properties. And if types of properties not equals to types specified in **key-type** list, exception will be thrown.
 
 List of key types can be used for creation manual composite indexes, but such indexes don't have fully support yet.
+
+
+## See also
+- [[SQL Drop Index]]
+- [[Indexes]]
+- [[SQL commands|SQL]]
 
 ## Examples
 
