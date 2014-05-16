@@ -46,7 +46,8 @@ Creates a new index. To create an automatic index bound to a schema property use
 
 Syntax:
 ```sql
-CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>] [METADATA {<metadata>}]
+CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
+                    [METADATA {<metadata>}]
 ```
 Where:
 
