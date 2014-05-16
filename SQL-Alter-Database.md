@@ -20,9 +20,12 @@ Where: **attribute-value** attribute's value to set and **attribute-name** betwe
  - **default**, uses always the Class's ```defaultClusterId``` property. This was the default before 1.7
  - **round-robin**, put the Class's configured clusters in a ring and returns a different cluster every time restarting from the first when the ring is completed
  - **balanced**, checks the records in all the clusters and returns the smaller cluster. This allows the cluster to have all the underlying clusters balanced on size. On adding a new cluster to an existent class, the new empty cluster will be filled before the others because more empty then the others. In distributed configuration when configure clusters on different servers this setting allows to keep the server balanced with the same amount of data. Calculation of cluster size is made every 5 or more seconds to avoid to slow down insertion
-- **minimumclusters**, as the minimum number of clusters to create automatically when a new class is created. By default is 1, but on multi CPU/core having multiple clusters/files improves read/write performance
+- **MINIMUMCLUSTERS**, as the minimum number of clusters to create automatically when a new class is created. By default is 1, but on multi CPU/core having multiple clusters/files improves read/write performance
 - **CUSTOM** sets custom properties
 
+## See also
+- [[SQL Create Database]]
+- [[SQL Drop Database]]
 
 ## Examples
 
@@ -40,4 +43,6 @@ alter database custom useClassForVertexLabel=false
 alter database custom useVertexFieldsForEdgeLabels=false
 ```
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+## History
+
+- v1.7: added **CLUSTERSELECTION** and **MINIMUMCLUSTERS**
