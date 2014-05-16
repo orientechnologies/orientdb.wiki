@@ -6,9 +6,7 @@ The **SQL Alter Database** command update database settings.
 ALTER DATABASE <attribute-name> <attribute-value>
 ```
 
-Where:
-**attribute-value** attribute's value to set
-**attribute-name** between those supported:
+Where: **attribute-value** attribute's value to set and **attribute-name** between those supported:
 - **STATUS** database's status between:
 - **IMPORTING** to set importing status
 - **DEFAULTCLUSTERID** to set the default cluster. By default is 2 = "default" - **TYPE** to change the database type. This makes only sense when you want to switch from any database to a graph specifying "graph"
