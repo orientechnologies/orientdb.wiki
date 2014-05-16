@@ -2,23 +2,26 @@ The **SQL Rebuild Index** command rebuilds an automatic index.
 
 ## Syntax
 
-```
+```sql
 REBUILD INDEX <index-name>
 ```
 
 Where:
 - **index-name** name of the index. Use * to rebuild all the automatic indices
 
+## See also
+- [[SQL Create Index]]
+- [[SQL Drop Index]]
+- [[Indexes]]
+- [[SQL commands|SQL]]
+
+
 ## Examples
 
-```java
-    REBUILD INDEX Profile.nick
+```sql
+REBUILD INDEX Profile.nick
 ```
 
-```java
-    REBUILD INDEX *
+```sql
+REBUILD INDEX *
 ```
-
-For complete index guide look at [[Index guide|Indexes]].
-
-To know more about other SQL commands look at [[SQL commands|SQL]].
