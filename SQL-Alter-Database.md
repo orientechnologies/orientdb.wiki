@@ -24,8 +24,8 @@ Where: **attribute-value** attribute's value to set and **attribute-name** betwe
 - **CUSTOM** sets custom properties
 
 ## See also
-- [[Console Command Create Db]]
-- [[Console Command Drop Db]]
+- [[Console Command Create Database]]
+- [[Console Command Drop Database]]
 
 ## Examples
 
