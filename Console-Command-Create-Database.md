@@ -1,6 +1,8 @@
 ## Syntax
 
-`create database <database-url> <user> <password> <storage-type> [<db-type>]`
+```sql
+create database <database-url> <user> <password> <storage-type> [<db-type>]
+```
 
 Where:
 
@@ -9,6 +11,10 @@ Where:
 - *password*       with local database is the server's password, ('admin' by default) in remote database is the Server's administrator password
 - *storage-type*   The type of the storage between 'plocal' or 'local' for disk-based database and 'memory' for in memory only database. Look at [Storage types](Concepts#storage).
 - *db-type*        Optional, is the database type between "graph" (the default) and "document"
+
+## See also
+- [[Console Command Drop Database]]
+- [[SQL Alter Database]]
 
 ## Example: create a local database
 
