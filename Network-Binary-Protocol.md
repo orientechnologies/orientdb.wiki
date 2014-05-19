@@ -1,4 +1,4 @@
-Current protocol version for 1.7rc2-SNAPSHOT: **20**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.7-SNAPSHOT: **21**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
 - [Introduction](#introduction)
@@ -618,7 +618,7 @@ Where:
 Executes remote commands:
 
 ```
-Request: (mode:byte)(class-length:int)(class-name:string)(command-payload-length:int)(command-payload)
+Request: (mode:byte)(class-name:string)(command-payload-length:int)(command-payload)
 Response:
 - synchronous commands: [(synch-result-type:byte)[(synch-result-content:?)]]+
 - asynchronous commands: [(asynch-result-type:byte)[(asynch-result-content:?)]*](pre-fetched-record-size)[(pre-fetched-record)]*+
@@ -626,7 +626,6 @@ Response:
 
 Where the request:
 - **mode** can be 'a' for asynchronous mode and 's' for synchronous mode
-- **class-length** is the class name length in bytes, as integer (4 bytes)
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
 - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
 - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
@@ -750,9 +749,12 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # History
+## Version 21
+- REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR now gets "pageSize" as int as last argument.
+
 ## Version 20
 - Rid bag commands were introduced.
-- Save/commit was adapted to support client notifications about changes of collection pointers
+- Save/commit was adapted to support client notifications about changes of collection pointers.
 
 ## Version 19
 - Serialized version of server exception is sent to the client.
@@ -787,6 +789,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 # Compatibility
 
 Current release of OrientDB server supports older client versions.
+- version 21: 100% compatible 1.7-SNAPSHOT
 - version 20: 100% compatible 1.7rc1-SNAPSHOT
 - version 19: 100% compatible 1.6.1-SNAPSHOT
 - version 18: 100% compatible 1.6-SNAPSHOT
