@@ -2,7 +2,7 @@ OrientDB supports pagination natively. Pagination doesn't consume server side re
 
 There are 2 ways to achieve pagination.
 
-# Use the SKIP-LIMIT
+## Use the SKIP-LIMIT
 
 The first and simpler way to do pagination is to using the `SKIP`/`LIMIT` approach. This is the slower way because OrientDB repeats the query and just skip the first X records from the result.
 Syntax:
@@ -14,7 +14,7 @@ Where:
 - **max-records** is the maximum number of records returned by the query
 
 Example
-# Use the RID-LIMIT
+## Use the RID-LIMIT
 
 This method is faster than the `SKIP`-`LIMIT` because OrientDB will begin the scan from the starting RID. OrientDB can seek the first record in about O(1) time. The cons is that is more complex to use.
 
@@ -31,7 +31,7 @@ Where:
 
 In this way OrientDB will start to scan the cluster from the given position **lower-rid** + 1. After the first call the **lower-rid** will be the rid of the last record returned by the previous call. To scan cluster form beginning use `#-1:-1` as **lower-rid** .
 
-## Handle it by hand
+### Handle it by hand
 
 ```java
 database.open("admin", "admin");
@@ -47,7 +47,7 @@ while (!resultset.isEmpty()) {
 database.close();
 ```
 
-## Automatic management
+### Automatic management
 
 In order to simplify the pagination the `OSQLSynchQuery` object (usually used in queries) keeps track of the current page and if executed multiple times it advances by page to page automatically without using the `>` operator.
 
@@ -60,7 +60,7 @@ for (List<ODocument> resultset = database.query(query); !resultset.isEmpty(); re
 }
 ```
 
-# Usage of indexes
+## Usage of indexes
 
 This is the faster way to achieve pagination with large clusters.
 
