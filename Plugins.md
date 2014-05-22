@@ -1,5 +1,3 @@
-# List of 3rd party plug-ins available for OrientDB
-
 If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bindings|Programming-Language-Bindings]].
 
 
