@@ -287,3 +287,21 @@ This section contains all the available server's resources. Each user can declar
 ## SSL Secure connections
 
 Starting from v1.7 OrientDB support [secure SSL connections](Using-SSL-with-OrientDB).
+
+## Restore admin user
+
+If the class OUser has been dropped or the "admin" user has been deleted, you can follow this procedure to restore your database:
+- open the database from OrientDB Server (put the database under its $ORIENTDB_HOME/databases/ folder)
+- login into the database using "root" and the password contained in file $ORIENTDB_HOME/config/orientdb-server-config.xml
+- open the Console or Studio and execute this query:
+ - ´´´select from OUser where name = 'admin'```:
+  - if the class OUser doesn't exist, create it by executing: ```create class OUser extends OIdentity```
+  - if the class OIdentity doesn't exist, create it by executing: ```create class OIdentity``` and then retry to create the class OUser
+ - Now execute: ´´´select from ORole where name = 'admin'```:
+  - if the class ORole doesn't exist, create it by executing: ```create class ORole extends OIdentity```
+ - if the role "admin" doesn't exist, create it by executing the following command: ```insert into ORole set name = 'admin', mode = 1, rules = {"database.bypassrestricted":15}```
+ - if the user "admin" doesn't exist, create it by executing the following command: ```insert into OUser set name = 'admin', password = 'admin', status = 'ACTIVE', roles = (select from ORole where name = 'admin')```
+
+```sql
+insert into OUser set name = 'admin', password = 'admin', status = 'ACTIVE', roles = (select from ORole where name = 'admin')
+```
