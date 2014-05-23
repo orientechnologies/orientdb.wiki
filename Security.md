@@ -292,42 +292,43 @@ Starting from v1.7 OrientDB support [secure SSL connections](Using-SSL-with-Orie
 
 If the class OUser has been dropped or the "admin" user has been deleted, you can follow this procedure to restore your database:
 
-1) Open the database from OrientDB Server (put the database under its $ORIENTDB_HOME/databases/ folder)
+1) Assure the database is under the OrientDB Server's databases directory ($ORIENTDB_HOME/databases/ folder)
 
-2) Login into the database using "root" and the password contained in file $ORIENTDB_HOME/config/orientdb-server-config.xml
+2) Open the Console or Studio and login into the database using "root" and the password contained in file $ORIENTDB_HOME/config/orientdb-server-config.xml
 
-3) Open the Console or Studio
- 
-4) Execute this query:
-´´´sql
+3) Execute this query:
+```sql
 select from OUser where name = 'admin'
 ```
-5) If the class OUser doesn't exist, create it by executing:
+
+4) If the class OUser doesn't exist, create it by executing:
 ```sql
 create class OUser extends OIdentity
 ```
-6) If the class OIdentity doesn't exist, create it by executing:
+
+5) If the class OIdentity doesn't exist, create it by executing:
 ```sql
 create class OIdentity
 ```
 And then retry to create the class OUser (5)
 
-7) Now execute:
-´´´sql
+6) Now execute:
+
+```sql
 select from ORole where name = 'admin'
 ```
 
-8) If the class ORole doesn't exist, create it by executing:
+7) If the class ORole doesn't exist, create it by executing:
 ```sql
 create class ORole extends OIdentity
 ```
 
-9) If the role "admin" doesn't exist, create it by executing the following command:
+8) If the role "admin" doesn't exist, create it by executing the following command:
 ```sql
 insert into ORole set name = 'admin', mode = 1, rules = {"database.bypassrestricted":15}
 ```
 
-10) If the user "admin" doesn't exist, create it by executing the following command:
+9) If the user "admin" doesn't exist, create it by executing the following command:
 ```sql
 insert into OUser set name = 'admin', password = 'admin', status = 'ACTIVE',
                       roles = (select from ORole where name = 'admin')
