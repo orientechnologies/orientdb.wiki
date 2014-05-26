@@ -1,4 +1,6 @@
-SQL Functions are all the functions bundled with OrientDB [SQL engine](SQL). You can create your own [Database Functions](Functions) in any language supported by JVM. SQL Functions can work in 2 ways based on the fact that receive 1 or more parameters:
+SQL Functions are all the functions bundled with OrientDB [SQL engine](SQL). You can create your own [Database Functions](Functions) in any language supported by JVM. Look also to [SQL Methods](SQL-Methods).
+
+SQL Functions can work in 2 ways based on the fact that receive 1 or more parameters:
 
 ## Aggregated mode
 
