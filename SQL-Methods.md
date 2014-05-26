@@ -239,6 +239,28 @@ select salary.format("%-011d") from Employee
 
 ---
 
+### .hash()
+
+Returns the hash of the field. Supports all the algorithms available in the JVM.
+
+Syntax: ```<value>```.hash([<algorithm>])```
+
+Applies to the following types:
+- string
+
+#### Example
+
+Get the SHA-512 of the field "password" in the class User:
+
+```sql
+SELECT password.hash('SHA-512') from User
+```
+#### History
+- 1.7: First version
+
+---
+
+
 ### .indexOf()
 Returns the position of the 'string-to-search' inside the value. It returns -1 if no occurrences are found. 'begin-position' is the optional position where to start, otherwise the beginning of the string is taken (=0).
 
@@ -403,20 +425,33 @@ Applies to the following types:
 ```sql
 select name.trim() == 'Luke' from Actors
 ```
+
 #### History
 
 - 0.9.7: First version
 
 ---
 
+### .toJSON()
+Returns the record in JSON format.
 
-|record|.toJSON()|returns the record in JSON format|select @this.**toJson()** as json from Profile|0.9.8|
+Syntax: ```<value>.toJSON([<format>])```
 
-### 
-Syntax: ```<value>```
+Where:
+- **format** optional, allows custom formatting rules. Rules are the following:
+ - **type** to include the fields' types in the "@fieldTypes" attribute
+ - **rid** to include records's RIDs as attribute "@rid"
+ - **version** to include records' versions in the attribute "@version"
+ - **class** to include the class name in the attribute "@class"
+ - **attribSameRow** put all the attributes in the same row
+ - **indent** is the indent level as integer. By Default no ident is used
+ - **fetchPlan** is the [FetchPlan](Fetching-Strategies) to use while fetching linked records
+ - **alwaysFetchEmbedded** to always fetch embedded records (without considering the fetch plan)
+ - **dateAsLong** to return dates (Date and Datetime types) as long numers
+ - **prettyPrint** indent the returning JSON in readeable (pretty) way
 
 Applies to the following types:
-- 
+- record
 
 #### Examples
 ```sql
@@ -428,102 +463,75 @@ Applies to the following types:
 ---
 
 
-|string|.toUpperCase()|returns the string in upper case|name.**toUpperCase()** == 'LUKE'|0.9.7|
+### .toUpperCase()
+Returns the string in upper case.
 
-### 
-Syntax: ```<value>```
-
-Applies to the following types:
-- 
-
-#### Examples
-```sql
-
-```
-#### History
-- 0.9.7: First version
----
-
-
-|string|.toLowerCase()|returns the string in lower case|name.**toLowerCase()** == 'luke'|0.9.7|
-
-### 
-Syntax: ```<value>```
-
-Applies to the following types:
-- 
-
-#### Examples
-```sql
-
-```
-#### History
-- 0.9.7: First version
----
-
-
-|maps|.values()|Returns the map's values as a separate collection. Useful to use in conjunction with CONTAINS and CONTAINSALL operators|map.**values()** CONTAINSALL ( name is not null)|1.0rc1|
-
-### 
-Syntax: ```<value>```
-
-Applies to the following types:
-- 
-
-#### Examples
-```sql
-
-```
-#### History
-- 1.0rc1: First version
----
-
-|string|.normalize( [<form>] [,<pattern-matching>] )|form can be NDF, NFD, NFKC, NFKD. Default is NDF. pattern-matching if not defined is "\\p{InCombiningDiacriticalMarks}+". For more information look at <a href="http://www.unicode.org/reports/tr15/tr15-23.html">Unicode Standard</a>|name.normalize() and name.normalize('NFD')|1.4.0|
-
-### 
-Syntax: ```<value>```
-
-Applies to the following types:
-- 
-
-#### Examples
-```sql
-
-```
-#### History
-- 1.4.0: First version
----
-
-
-### .hash()
-
-Returns the hash of the field. Supports all the algorithms available in the JVM.
-
-Syntax: ```<value>```.hash([<algorithm>])```
+Syntax: ```<value>.toUpperCase()```
 
 Applies to the following types:
 - string
 
-#### Example
-
-Get the SHA-512 of the field "password" in the class User:
-
+#### Examples
 ```sql
-SELECT password.hash('SHA-512') from User
+select name.toUpperCase() == 'LUKE' from Actors
 ```
-#### History
-- 1.7: First version
+
+#### History
+- 0.9.7: First version
 
 ---
 
 
+### .toLowerCase()
+Returns the string in lower case.
 
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.toLowerCase()```
+
+Applies to the following types:
+- string
+
 #### Examples
 ```sql
+select name.toLowerCase() == 'luke' from Actors
+```
 
+#### History
+- 0.9.7: First version
+---
+
+### .values()
+Returns the map's values as a separate collection. Useful to use in conjunction with CONTAINS and CONTAINSALL operators.
+
+Syntax: ```<value>.values()```
+
+Applies to the following types:
+- maps
+
+#### Examples
+```sql
+select from Clients where map.values() CONTAINSALL ( name is not null)
 ```
 #### History
-- 
+
+- 1.0rc1: First version
+---
+
+||1.4.0|
+
+### .normalize()
+Form can be NDF, NFD, NFKC, NFKD. Default is NDF. pattern-matching if not defined is "\\p{InCombiningDiacriticalMarks}+". For more information look at <a href="http://www.unicode.org/reports/tr15/tr15-23.html">Unicode Standard</a>.
+
+Syntax: ```<value>.normalize( [<form>] [,<pattern-matching>] )```
+
+Applies to the following types:
+- string
+
+#### Examples
+```sql
+select from V where name.normalize() and name.normalize('NFD')
+```
+#### History
+
+- 1.4.0: First version
+---
 
