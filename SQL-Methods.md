@@ -88,9 +88,9 @@ select from Users where online.asBoolean() = true
 - 0.9.15: First version
 ---
 
-||.asDate()|Transforms the field into a Date type|time.**asDate()** -> time is stored as long type measuring milliseconds since a particular day|0.9.14|
-
 ### .asDate()
+Transforms the field into a Date type.
+
 Syntax: ```<value>.asDate()```
 
 Applies to the following types:
@@ -98,111 +98,144 @@ Applies to the following types:
 - long
 
 #### Examples
-```sql
+Time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010:
 
+```sql
+select from Log where time.asDateTime() < '01-01-2010 00:00:00' 
 ```
 #### History
 - 0.9.14: First version
+
 ---
 
-|string, long|.asDateTime()|Transforms the field into a Date type but parsing also the time information|time.**asDateTime()** < '01-01-2010 00:00:00' -> time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010|0.9.14|
+### .asDateTime()
+Transforms the field into a Date type but parsing also the time information.
 
-### 
-Syntax: ```<value>```
-
-Applies to the following types:
-- 
-
-#### Examples
-```sql
-
-```
-#### History
-- 0.9.14: First version
----
-
-
-|any|.asFloat()|Transforms the field into a float type|ray.**asFloat()** > 3.14|0.9.14|
-|any|.asInteger()|Transforms the field into an integer type|value.left(3).**asInteger()** -> Converts the first 3 chars of 'value' field in an integer|0.9.14|
-
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.asDateTime()```
 
 Applies to the following types:
-- 
+- string,
+- long
 
 #### Examples
-```sql
+Time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010:
 
+```sql
+select from Log where time.asDateTime() < '01-01-2010 00:00:00' 
 ```
+
 #### History
 - 0.9.14: First version
 ---
 
 
-|any|.asString()|Transforms the field into a string type|salary.**asString()**.indexof('.') > -1 -> True if the salary has decimal|0.9.14|
+### .asFloat()
+Transforms the field into a float type.
 
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.asFloat()```
 
 Applies to the following types:
-- 
+- any
 
 #### Examples
-```sql
 
+```sql
+selct ray.asFloat() > 3.14
+```
+
+#### History
+- 0.9.14: First version
+---
+
+
+### .asInteger()
+Transforms the field into an integer type.
+
+Syntax: ```<value>.asInteger()```
+
+Applies to the following types:
+- any
+
+#### Examples
+
+Converts the first 3 chars of 'value' field in an integer:
+```sql
+selct value.left(3).asInteger() from Log
 ```
 #### History
 - 0.9.14: First version
 ---
 
 
-|string|.charAt(&lt;pos&gt;)|returns the character of the original string contained in the position 'pos'. 'pos' starts from 0 to string length -1|name.**charAt( 0 )** = 'L'|0.9.7|
+### .asString()
+Transforms the field into a string type.
 
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.asString()```
 
 Applies to the following types:
-- 
+- any
 
 #### Examples
-```sql
 
+Get all the salaries with decimals:
+```sql
+select salary.asString().indexof('.') > -1
+```
+
+#### History
+- 0.9.14: First version
+---
+
+### 
+Returns the character of the string contained in the position 'position'. 'position' starts from 0 to string length.
+
+Syntax: ```<value>.charAt(<position>)```
+
+Applies to the following types:
+- string
+
+#### Examples
+Get the first character of the users' name:
+```sql
+select from User where name.charAt( 0 ) = 'L'
 ```
 #### History
 - 0.9.7: First version
 ---
 
 
-|any|.format('&lt;frmt&gt;')|returns the value formatted using the common "printf" syntax. For the complete reference goto [Java Formatter JavaDoc](http://java.sun.com/j2se/1.5.0/docs/api/java/util/Formatter.html#syntax). (Available since v0.9.5)|salary.**format("%04d")** -> formats a number with 4 digits filling with 0|0.9.8|
+### .format()
+Returns the value formatted using the common "printf" syntax. For the complete reference goto [Java Formatter JavaDoc](http://java.sun.com/j2se/1.5.0/docs/api/java/util/Formatter.html#syntax). 
 
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.format(<format>)```
 
 Applies to the following types:
-- 
+- any
 
 #### Examples
-```sql
+Formats salaries as number with 11 digits filling with 0 at left:
 
+```sql
+select salary.format("%-011d") from Employee
 ```
+
 #### History
 - 0.9.8: First version
 
 ---
 
+### .indexOf()
+Returns the position of the 'string-to-search' inside the value. It returns -1 if no occurrences are found. 'begin-position' is the optional position where to start, otherwise the beginning of the string is taken (=0).
 
-|string|.indexOf('&lt;string&gt;' [&lt;begin&gt; ](,)) |returns the position of the &lt;string&gt; inside the item. It returns -1 if no occurrences are found|name.**indexOf( 'street' )** > -1|0.9.10|
-
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.indexOf(<string-to-search> [, <begin-position>)```
 
 Applies to the following types:
-- 
+- string
 
 #### Examples
+Returns all the UK numbers:
 ```sql
-
+select from Contact where phone.indexOf('+44') > -1
 ```
 #### History
 - 0.9.10: First version
