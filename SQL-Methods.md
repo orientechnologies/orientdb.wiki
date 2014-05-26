@@ -50,6 +50,7 @@ select from tags[0-9] from Posts
 #### History
 
 - 1.0rc5: First version
+
 ---
 
 ### .append()
@@ -69,6 +70,7 @@ select name.append(' ').append(surname) from Employee
 #### History
 
 - 1.0rc1: First version
+
 ---
 
 ### .asBoolean()
@@ -91,6 +93,7 @@ select from Users where online.asBoolean() = true
 #### History
 
 - 0.9.15: First version
+
 ---
 
 ### .asDate()
@@ -135,6 +138,7 @@ select from Log where time.asDateTime() < '01-01-2010 00:00:00'
 #### History
 
 - 0.9.14: First version
+
 ---
 
 
@@ -155,6 +159,7 @@ selct ray.asFloat() > 3.14
 #### History
 
 - 0.9.14: First version
+
 ---
 
 
@@ -175,6 +180,7 @@ selct value.left(3).asInteger() from Log
 #### History
 
 - 0.9.14: First version
+
 ---
 
 
@@ -196,6 +202,7 @@ select salary.asString().indexof('.') > -1
 #### History
 
 - 0.9.14: First version
+
 ---
 
 ### 
@@ -215,6 +222,7 @@ select from User where name.charAt( 0 ) = 'L'
 #### History
 
 - 0.9.7: First version
+
 ---
 
 
@@ -333,18 +341,17 @@ Applies to the following types:
 
 ---
 
+### .prefix()
+Prefixes a string to another one.
 
-|string|.prefix('&lt;string&gt;')|Prefixes a string to another one|select name.**prefix('Mr. ')** from Profile|1.0rc1|
-
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.prefix('<string>')```
 
 Applies to the following types:
-- 
+- string
 
 #### Examples
 ```sql
-
+select name.prefix('Mr. ') from Profile
 ```
 #### History
 - 1.0rc1: First version
