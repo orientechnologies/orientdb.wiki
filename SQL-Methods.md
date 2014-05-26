@@ -16,13 +16,57 @@ As you can see the method is executed against a field/value. Methods can receive
 ## Bundled functions
 
 ### Functions by category
+| conversions |       |       |       |       |       
+|-------|-------|-------|-------|-------|
+|[\[\]](SQL-Methods#)|
+|[append()](SQL-Methods#.append)|
+|[asBoolean()](SQL-Methods#.asBoolean)|
+|[asDate()](SQL-Methods#.asDate)|
+|[asDatetime()](SQL-Methods#.asDatetime)|
+|[asDecimal()](SQL-Methods#.asDecimal)|
+|[asFloat()](SQL-Methods#.asFloat)|
+|[asInteger()](SQL-Methods#.asInteger)|
+|[asList()](SQL-Methods#.asList)|
+|[asLong()](SQL-Methods#.asLong)|
+|[asMap()](SQL-Methods#.asMap)|
+|[asSet()](SQL-Methods#.asSet)|
+|[asString()](SQL-Methods#.asString)|
+|[charAt()](SQL-Methods#.charAt)|
+|[convert()](SQL-Methods#.convert)|
+|[exclude()](SQL-Methods#.exclude)|
+|[format()](SQL-Methods#.format)|
+|[hash()](SQL-Methods#.hash)|
+|[include()](SQL-Methods#.include)|
+|[indexOf()](SQL-Methods#.indexOf)|
+|[javaType()](SQL-Methods#.javaType)|
+|[keys()](SQL-Methods#.keys)|
+|[left()](SQL-Methods#.left)|
+|[length()](SQL-Methods#.length)|
+|[normalize()](SQL-Methods#.normalize)|
+|[prefix()](SQL-Methods#.prefix)|
+|[remove()](SQL-Methods#.remove)|
+|[removeAll()](SQL-Methods#.removeAll)|
+|[replace()](SQL-Methods#.replace)|
+|[right()](SQL-Methods#.right)|
+|[size()](SQL-Methods#.size)|
+|[subString()](SQL-Methods#.subString)|
+|[trim()](SQL-Methods#.trim)|
+|[toJSON()](SQL-Methods#.toJSON)|
+|[toLowerCase()](SQL-Methods#.toLowerCase)|
+|[toUpperCase()](SQL-Methods#.toUpperCase)|
+|[type()](SQL-Methods#.type)|
+|[values()](SQL-Methods#.values)|
 
 ### Functions by name
 |       |       |       |       |       |       
 |-------|-------|-------|-------|-------|
-|[\[\]](SQL-Methods#)|
-|[append()](SQL-Methods#.append)|
-|[hash()](SQL-Methods#.hash)|
+|[\[\]](SQL-Methods#)|[append()](SQL-Methods#.append)||asBoolean()](SQL-Methods#.asBoolean)||asDate()](SQL-Methods#.asDate)||asDatetime()](SQL-Methods#.asDatetime)|
+|asDecimal()](SQL-Methods#.asDecimal)||asFloat()](SQL-Methods#.asFloat)||asInteger()](SQL-Methods#.asInteger)||asList()](SQL-Methods#.asList)||asLong()](SQL-Methods#.asLong)||asMap()](SQL-Methods#.asMap)|
+|asSet()](SQL-Methods#.asSet)||asString()](SQL-Methods#.asString)||charAt()](SQL-Methods#.charAt)||convert()](SQL-Methods#.convert)||exclude()](SQL-Methods#.exclude)||format()](SQL-Methods#.format)|
+|hash()](SQL-Methods#.hash)||include()](SQL-Methods#.include)||indexOf()](SQL-Methods#.indexOf)||javaType()](SQL-Methods#.javaType)||keys()](SQL-Methods#.keys)||left()](SQL-Methods#.left)|
+|length()](SQL-Methods#.length)||normalize()](SQL-Methods#.normalize)||prefix()](SQL-Methods#.prefix)||remove()](SQL-Methods#.remove)||removeAll()](SQL-Methods#.removeAll)||replace()](SQL-Methods#.replace)|
+|right()](SQL-Methods#.right)||size()](SQL-Methods#.size)||subString()](SQL-Methods#.subString)||trim()](SQL-Methods#.trim)||toJSON()](SQL-Methods#.toJSON)||toLowerCase()](SQL-Methods#.toLowerCase)|
+|toUpperCase()](SQL-Methods#.toUpperCase)||type()](SQL-Methods#.type)||values()](SQL-Methods#.values)|
 
 ### []
 Execute an expression against the item. An item can be a multi-value object like a map, a list, an array or a document. For document and maps the item must be a string, for lists and arrays is the index as number.
@@ -141,6 +185,24 @@ select from Log where time.asDateTime() < '01-01-2010 00:00:00'
 
 ---
 
+### .asDecimal()
+Transforms the field into an Decimal type. Use Decimal type when treat currencies.
+
+Syntax: ```<value>.asDecimal()```
+
+Applies to the following types:
+- any
+
+#### Examples
+
+```sql
+selct salary.asDecimal() from Employee
+```
+#### History
+
+- 1.0rc1: First version
+
+---
 
 ### .asFloat()
 Transforms the field into a float type.
@@ -184,6 +246,83 @@ selct value.left(3).asInteger() from Log
 ---
 
 
+### .asList()
+Transforms the value in a List. If it's a single item, a new list is created.
+
+Syntax: ```<value>.asList()```
+
+Applies to the following types:
+- any
+
+#### Examples
+
+```sql
+selct tags.asList() from Friend
+```
+#### History
+
+- 1.0rc2: First version
+
+---
+
+
+### .asLong()
+Transforms the field into a Long type.
+
+Syntax: ```<value>.asLong()```
+
+Applies to the following types:
+- any
+
+#### Examples
+
+```sql
+selct date.asLong() from Log
+```
+#### History
+
+- 1.0rc1: First version
+
+---
+
+### .asMap()
+Transforms the value in a Map where even items are the keys and odd items are values.
+
+Syntax: ```<value>.asMap()```
+
+Applies to the following types:
+- collections
+
+#### Examples
+
+```sql
+selct tags.asMap() from Friend
+```
+#### History
+
+- 1.0rc2: First version
+
+---
+
+### .asSet()
+Transforms the value in a Set. If it's a single item, a new set is created. Sets doesn't allow duplicates.
+
+Syntax: ```<value>.asSet()```
+
+Applies to the following types:
+- any
+
+#### Examples
+
+```sql
+selct tags.asSet() from Friend
+```
+#### History
+
+- 1.0rc2: First version
+
+---
+
 ### .asString()
 Transforms the field into a string type.
 
@@ -225,6 +364,40 @@ select from User where name.charAt( 0 ) = 'L'
 
 ---
 
+### .convert()
+Convert a value to another type.
+
+Syntax: ```<value>.convert(<type>)```
+
+Applies to the following types:
+- any
+
+#### Examples
+
+```sql
+select dob.convert( 'date' ) from User
+```
+#### History
+
+- 1.0rc2: First version
+
+---
+
+### .exclude()
+Excludes some properties in the resulting document.
+
+Syntax: ```<value>.exclude(<field-name>[,]*)```
+
+Applies to the following types:
+- document record
+
+#### Examples
+
+```sql
+select @this.exclude( 'userPassword' ) from User
+```
+
+---
 
 ### .format()
 Returns the value formatted using the common "printf" syntax. For the complete reference goto [Java Formatter JavaDoc](http://java.sun.com/j2se/1.5.0/docs/api/java/util/Formatter.html#syntax). 
@@ -268,6 +441,25 @@ SELECT password.hash('SHA-512') from User
 
 ---
 
+### .include()
+Include only some properties in the resulting document.
+
+Syntax: ```<value>.include(<field-name>[,]*)```
+
+Applies to the following types:
+- document record
+
+#### Examples
+
+```sql
+select @this.include( 'userName' ) from User
+```
+
+#### History
+
+- 1.0rc2: First version
+
+---
 
 ### .indexOf()
 Returns the position of the 'string-to-search' inside the value. It returns -1 if no occurrences are found. 'begin-position' is the optional position where to start, otherwise the beginning of the string is taken (=0).
@@ -285,6 +477,25 @@ select from Contact where phone.indexOf('+44') > -1
 #### History
 
 - 0.9.10: First version
+
+---
+
+### .javaType()
+Returns the corresponding Java Type.
+
+Syntax: ```<value>.javaType()```
+
+Applies to the following types:
+- any
+
+#### Examples
+Prints the Java type used to store dates:
+```sql
+select from date.javaType() from Events
+```
+#### History
+
+- 1.0rc1: First version
 
 ---
 
@@ -324,22 +535,42 @@ select from Actors where name.left( 4 ) = 'Luke'
 
 ---
 
-|string|.length()|returns the length of the string. If the string is null 0 will be returned|name.**length()** > 0|0.9.7|
+### .length()
+Returns the length of the string. If the string is null 0 will be returned.
 
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.length()```
 
 Applies to the following types:
-- 
+- string
 
 #### Examples
 ```sql
-
+select from Providers where name.length() > 0
 ```
 #### History
 - 0.9.7: First version
 
 ---
+
+
+### .normalize()
+Form can be NDF, NFD, NFKC, NFKD. Default is NDF. pattern-matching if not defined is "\\p{InCombiningDiacriticalMarks}+". For more information look at <a href="http://www.unicode.org/reports/tr15/tr15-23.html">Unicode Standard</a>.
+
+Syntax: ```<value>.normalize( [<form>] [,<pattern-matching>] )```
+
+Applies to the following types:
+- string
+
+#### Examples
+```sql
+select from V where name.normalize() and name.normalize('NFD')
+```
+#### History
+
+- 1.4.0: First version
+---
+
+
 
 ### .prefix()
 Prefixes a string to another one.
@@ -358,10 +589,70 @@ select name.prefix('Mr. ') from Profile
 
 ---
 
+### .remove()
+Removes the first occurrence of the passed items.
 
-Returns a substring of the original cutting from the end of the string 'lenght' characters.
+Syntax: ```<value>.remove(<item>*)```
+
+Applies to the following types:
+- collection
+
+#### Examples
+
+```sql
+select out().in().remove( @this ) from V
+```
+
+#### History
+
+- 1.0rc1: First version
+
+---
+
+### .removeAll()
+Removes all the occurrences of the passed items.
+
+Syntax: ```<value>.removeAll(<item>*)```
+
+Applies to the following types:
+- collection
+
+#### Examples
+
+```sql
+select out().in().removeAll( @this ) from V
+```
+
+#### History
+
+- 1.0rc1: First version
+
+---
+
+### .replace()
+Replace a string with another one.
+
+Syntax: ```<value>.replace(<to-find>, <to-replace>)```
+
+Applies to the following types:
+- string
+
+#### Examples
+
+```sql
+select name.replace('Mr.', 'Ms.') from User
+```
+
+#### History
+
+- 1.0rc1: First version
+
+---
+
 
 ### .right()
+Returns a substring of the original cutting from the end of the string 'lenght' characters.
+
 Syntax: ```<value>.right(<length>)```
 
 Applies to the following types:
@@ -470,6 +761,24 @@ Applies to the following types:
 ---
 
 
+### .toLowerCase()
+Returns the string in lower case.
+
+Syntax: ```<value>.toLowerCase()```
+
+Applies to the following types:
+- string
+
+#### Examples
+```sql
+select name.toLowerCase() == 'luke' from Actors
+```
+
+#### History
+- 0.9.7: First version
+---
+
+
 ### .toUpperCase()
 Returns the string in upper case.
 
@@ -488,23 +797,25 @@ select name.toUpperCase() == 'LUKE' from Actors
 
 ---
 
+### .type()
+Returns the value's OrientDB Type.
 
-### .toLowerCase()
-Returns the string in lower case.
-
-Syntax: ```<value>.toLowerCase()```
+Syntax: ```<value>.type()```
 
 Applies to the following types:
-- string
+- any
 
 #### Examples
+Prints the type used to store dates:
 ```sql
-select name.toLowerCase() == 'luke' from Actors
+select from date.type() from Events
 ```
-
 #### History
-- 0.9.7: First version
+
+- 1.0rc1: First version
+
 ---
+
 
 ### .values()
 Returns the map's values as a separate collection. Useful to use in conjunction with IN, CONTAINS and CONTAINSALL operators.
@@ -522,23 +833,3 @@ select from Clients where map.values() CONTAINSALL ( name is not null)
 
 - 1.0rc1: First version
 ---
-
-||1.4.0|
-
-### .normalize()
-Form can be NDF, NFD, NFKC, NFKD. Default is NDF. pattern-matching if not defined is "\\p{InCombiningDiacriticalMarks}+". For more information look at <a href="http://www.unicode.org/reports/tr15/tr15-23.html">Unicode Standard</a>.
-
-Syntax: ```<value>.normalize( [<form>] [,<pattern-matching>] )```
-
-Applies to the following types:
-- string
-
-#### Examples
-```sql
-select from V where name.normalize() and name.normalize('NFD')
-```
-#### History
-
-- 1.4.0: First version
----
-
