@@ -13,8 +13,16 @@ select from salary.toJSON() from employee
 As you can see the method is executed against a field/value. Methods can receive parameters, like functions. You can concatenate N operators in sequence. *Note: operators are case-insensitive.*
 
 
-|Apply to|Operator|Description|Example|Available since|
-|--------|---------------|-----------|-------------------|----|
+## Bundled functions
+
+### Functions by category
+
+### Functions by name
+|       |       |       |       |       |       
+|-------|-------|-------|-------|-------|
+|[\[\]](SQL-Methods#[])|
+|[append()](SQL-Methods#append)|
+|[hash()](SQL-Methods#hash)|
 
 ### []
 Execute an expression against the item. An item can be a multi-value object like a map, a list, an array or a document. For document and maps the item must be a string, for lists and arrays is the index as number.
@@ -102,16 +110,6 @@ select name.append(' ').append(surname) from Employee
 |maps|.values()|Returns the map's values as a separate collection. Useful to use in conjunction with CONTAINS and CONTAINSALL operators|map.**values()** CONTAINSALL ( name is not null)|1.0rc1|
 
 |string|.normalize( [<form>] [,<pattern-matching>] )|form can be NDF, NFD, NFKC, NFKD. Default is NDF. pattern-matching if not defined is "\\p{InCombiningDiacriticalMarks}+". For more information look at <a href="http://www.unicode.org/reports/tr15/tr15-23.html">Unicode Standard</a>|name.normalize() and name.normalize('NFD')|1.4.0|
-
-## Bundled functions
-
-### Functions by category
-
-### Functions by name
-
-|       |       |       |       |       |       
-|-------|-------|-------|-------|-------|
-|[hash()](SQL-Methods#hash)|
 
 ### hash()
 
