@@ -1,4 +1,4 @@
-Current protocol version for 1.7-SNAPSHOT: **21**. Look at [compatibility](Network-Binary-Protocol#compatibility) for retro-compatibility and [history](Network-Binary-Protocol#history) to see what's changed.
+Current protocol version for 1.7-SNAPSHOT: **21**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
 - [Introduction](#introduction)
@@ -702,6 +702,63 @@ This response contains two parts: a map of 'temporary' client-generated record i
 Look at [[Optimistic Transaction|Transactions#wiki-Optimistic_Transaction]] to know how temporary [[RecordID|Concepts#RecordID]]s are managed.
 
 The last part or response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
+
+### REQUEST_CREATE_SBTREE_BONSAI
+```
+Request: (clusterId:int)
+Response: (collectionPointer)
+```
+See: [[serialization of collection pointer|RidBag#serialization-of-collection-pointer]]
+
+Creates an sb-tree bonsai on the remote server.
+
+### REQUEST_SBTREE_BONSAI_GET
+```
+Request: (collectionPointer)(key:binary)
+Response: (valueSerializerId:byte)(value:binary)
+```
+See: [[serialization of collection pointer|RidBag#serialization-of-collection-pointer]]
+
+Get value by key from sb-tree bonsai.
+
+Key and value are serialized according to format of tree serializer. 
+If the operation is used by RidBag key is always a RID and value can be null or integer.
+
+
+### REQUEST_SBTREE_BONSAI_FIRST_KEY
+```
+Request: (collectionPointer)
+Response: (keySerializerId:byte)(key:binary)
+```
+See: [[serialization of collection pointer|RidBag#serialization-of-collection-pointer]]
+
+Get first key from sb-tree bonsai. Null if tree is empty.
+
+Key are serialized according to format of tree serializer. 
+If the operation is used by RidBag key is null or RID.
+
+### REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR
+```
+Request: (collectionPointer)(key:binary)(inclusive:boolean)(pageSize:int)
+Response: (count:int)[(key:binary)(value:binary)]*
+```
+See: [[serialization of collection pointer|RidBag#serialization-of-collection-pointer]]
+
+Gets the portion of entries major than specified one. If returns 0 entries than the specified entry is the largest.
+
+Keys and values are serialized according to format of tree serializer. 
+If the operation is used by RidBag key is always a RID and value is integer.
+
+Default pageSize is 128.
+
+### REQUEST_RIDBAG_GET_SIZE
+```
+Request: (collectionPointer)(collectionChanges)
+Response: (size:int)
+```
+See: [[serialization of collection pointer|RidBag#serialization-of-collection-pointer]], [[serialization of collection changes|RidBag#serialization-of-rid-bag-changes]]
+
+Rid-bag specific operation. Send but does not save changes of rid bag. Retrieves computed size of rid bag.
 
 # Special use of LINKSET types
 > NOTE. Since 1.7rc1 this feature is deprecated. Usage of RidBag is preferable.
