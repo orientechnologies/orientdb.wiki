@@ -750,7 +750,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 # History
 ## Version 21
-- REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR now gets "pageSize" as int as last argument.
+- REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR (which is used to iterate through SBTree) now gets "pageSize" as int as last argument. Version 20 had a fixed pageSize=5. The new version provides configurable pageSize by client. Default pageSize value for protocol=20 has been changed to 128.
 
 ## Version 20
 - Rid bag commands were introduced.
