@@ -85,37 +85,9 @@ Starting from v1.4 OrientDB supports the `eval()` function to execute complex op
 select eval( "amount * 120 / 100 - discount" ) as finalPrice from Order
 ```
 
-## Field Operators
+## Methods
 
-These operators apply directly to the fields. They are beyond the SQL standard but you can use it in your queries. You can concatenate N operators in sequence. *Note: operators are case-insensitive.*
-
-
-|Apply to|Operator|Description|Example|Available since|
-|--------|---------------|-----------|-------------------|----|
-|document, map, list, array|[an item from a multi-value object like a map, a list, an array or a document. For document and maps the item must be a string, for lists and arrays the index as number|select from Profile where contacts[phone](&lt;string&gt;]|Get).left(3) = '+39'|1.0rc5|
-|string|.append('&lt;string&gt;')|Appends a string to another one|select name.**append(' ')**.**append(surname)** from Profile|1.0rc1|
-|string, short, int, long|.asBoolean()|Transforms the field into a Boolean type. If the origin type is a string, then "true" and "false" is checked. If it's a number then 1 means TRUE while 0 means FALSE|online.**asBoolean()** = true|0.9.15|
-|string, long|.asDate()|Transforms the field into a Date type|time.**asDate()** -> time is stored as long type measuring milliseconds since a particular day|0.9.14|
-|string, long|.asDateTime()|Transforms the field into a Date type but parsing also the time information|time.**asDateTime()** < '01-01-2010 00:00:00' -> time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010|0.9.14|
-|any|.asFloat()|Transforms the field into a float type|ray.**asFloat()** > 3.14|0.9.14|
-|any|.asInteger()|Transforms the field into an integer type|value.left(3).**asInteger()** -> Converts the first 3 chars of 'value' field in an integer|0.9.14|
-|any|.asString()|Transforms the field into a string type|salary.**asString()**.indexof('.') > -1 -> True if the salary has decimal|0.9.14|
-|string|.charAt(&lt;pos&gt;)|returns the character of the original string contained in the position 'pos'. 'pos' starts from 0 to string length -1|name.**charAt( 0 )** = 'L'|0.9.7|
-|any|.format('&lt;frmt&gt;')|returns the value formatted using the common "printf" syntax. For the complete reference goto [Java Formatter JavaDoc](http://java.sun.com/j2se/1.5.0/docs/api/java/util/Formatter.html#syntax). (Available since v0.9.5)|salary.**format("%04d")** -> formats a number with 4 digits filling with 0|0.9.8|
-|string|.indexOf('&lt;string&gt;' [&lt;begin&gt; ](,)) |returns the position of the &lt;string&gt; inside the item. It returns -1 if no occurrences are found|name.**indexOf( 'street' )** > -1|0.9.10|
-|maps|.keys()|Returns the map's keys as a separate set. Useful to use in conjunction with CONTAINS and CONTAINSALL operators|map.**keys()** CONTAINS 'Luke'|1.0rc1|
-|string|.left(&lt;len&gt;)|returns a substring of the original cutting from the begin and getting 'len' characters.|name.**left( 4 )** = 'Luke'|0.9.7|
-|string|.length()|returns the length of the string. If the string is null 0 will be returned|name.**length()** > 0|0.9.7|
-|string|.prefix('&lt;string&gt;')|Prefixes a string to another one|select name.**prefix('Mr. ')** from Profile|1.0rc1|
-|string|.right(&lt;len&gt;)|returns a substring of the original cutting from the end of the string 'len' characters.|name.**right( 2 )** = 'ke'|0.9.7|
-|collection|.size()|returns the size of the collection|children.**size()** > 0|0.9.7|
-|string|.subString(&lt;begin&gt; [&lt;len&gt;](,) )|returns a substring of the original cutting from 'begin' and getting 'len' characters. 'begin' starts from 0 to string length -1|name.**substring( 0,1 )** = 'L'|0.9.7|
-|string|.trim()|returns the original string removing white spaces from the begin and the end|name.**trim()** == 'luke'|0.9.7|
-|record|.toJSON()|returns the record in JSON format|select @this.**toJson()** as json from Profile|0.9.8|
-|string|.toUpperCase()|returns the string in upper case|name.**toUpperCase()** == 'LUKE'|0.9.7|
-|string|.toLowerCase()|returns the string in lower case|name.**toLowerCase()** == 'luke'|0.9.7|
-|maps|.values()|Returns the map's values as a separate collection. Useful to use in conjunction with CONTAINS and CONTAINSALL operators|map.**values()** CONTAINSALL ( name is not null)|1.0rc1|
-|string|.normalize( [<form>] [,<pattern-matching>] )|form can be NDF, NFD, NFKC, NFKD. Default is NDF. pattern-matching if not defined is "\\p{InCombiningDiacriticalMarks}+". For more information look at <a href="http://www.unicode.org/reports/tr15/tr15-23.html">Unicode Standard</a>|name.normalize() and name.normalize('NFD')|1.4.0|
+Also called "Field Operators", are [are treated on a separate page](SQL-Methods).
 
 # Functions
 
