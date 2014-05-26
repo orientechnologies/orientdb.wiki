@@ -36,6 +36,7 @@ Applies to the following types:
 - array
 
 #### Examples
+
 Get the item with key "phone" in a map:
 ```sql
 select from Profile where contacts[phone].left(3) = '+39'
@@ -47,6 +48,7 @@ select from tags[0-9] from Posts
 ```
 
 #### History
+
 - 1.0rc5: First version
 ---
 
@@ -65,6 +67,7 @@ select name.append(' ').append(surname) from Employee
 ```
 
 #### History
+
 - 1.0rc1: First version
 ---
 
@@ -80,11 +83,13 @@ Applies to the following types:
 - long
 
 #### Examples
+
 ```sql
 select from Users where online.asBoolean() = true
 ```
 
 #### History
+
 - 0.9.15: First version
 ---
 
@@ -98,12 +103,14 @@ Applies to the following types:
 - long
 
 #### Examples
+
 Time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010:
 
 ```sql
 select from Log where time.asDateTime() < '01-01-2010 00:00:00' 
 ```
 #### History
+
 - 0.9.14: First version
 
 ---
@@ -118,6 +125,7 @@ Applies to the following types:
 - long
 
 #### Examples
+
 Time is stored as long type measuring milliseconds since a particular day. Returns all the records where time is before the year 2010:
 
 ```sql
@@ -125,6 +133,7 @@ select from Log where time.asDateTime() < '01-01-2010 00:00:00'
 ```
 
 #### History
+
 - 0.9.14: First version
 ---
 
@@ -144,6 +153,7 @@ selct ray.asFloat() > 3.14
 ```
 
 #### History
+
 - 0.9.14: First version
 ---
 
@@ -163,6 +173,7 @@ Converts the first 3 chars of 'value' field in an integer:
 selct value.left(3).asInteger() from Log
 ```
 #### History
+
 - 0.9.14: First version
 ---
 
@@ -183,6 +194,7 @@ select salary.asString().indexof('.') > -1
 ```
 
 #### History
+
 - 0.9.14: First version
 ---
 
@@ -195,11 +207,13 @@ Applies to the following types:
 - string
 
 #### Examples
+
 Get the first character of the users' name:
 ```sql
 select from User where name.charAt( 0 ) = 'L'
 ```
 #### History
+
 - 0.9.7: First version
 ---
 
@@ -220,6 +234,7 @@ select salary.format("%-011d") from Employee
 ```
 
 #### History
+
 - 0.9.8: First version
 
 ---
@@ -238,6 +253,7 @@ Returns all the UK numbers:
 select from Contact where phone.indexOf('+44') > -1
 ```
 #### History
+
 - 0.9.10: First version
 
 ---
@@ -314,72 +330,81 @@ Applies to the following types:
 ---
 
 
-|string|.right(&lt;len&gt;)|returns a substring of the original cutting from the end of the string 'len' characters.|name.**right( 2 )** = 'ke'|0.9.7|
+Returns a substring of the original cutting from the end of the string 'lenght' characters.
 
-### 
-Syntax: ```<value>```
+### .right()
+Syntax: ```<value>.right(<length>)```
 
 Applies to the following types:
-- 
+- string
 
 #### Examples
-```sql
 
+Returns all the vertices where the name ends by "ke".
+```sql
+select from V where name.right( 2 ) = 'ke'
+```
+
+#### History
+
+- 0.9.7: First version
+
+---
+
+### .size()
+Returns the size of the collection.
+
+Syntax: ```<value>.size()```
+
+Applies to the following types:
+- collection
+
+#### Examples
+
+Returns all the item in a tree with children:
+```sql
+select from TreeItem where children.size() > 0
+```
+
+#### History
+
+- 0.9.7: First version
+
+---
+
+### .subString()
+Returns a substring of the original cutting from 'begin' and getting 'length' characters. 'begin' starts from 0 to string length - 1.
+
+Syntax: ```<value>.subString(<begin> [,<length>] )```
+
+Applies to the following types:
+- string
+
+#### Examples
+
+Get all the item where the name begins by "L":
+```sql
+select name.substring( 0, 1 ) = 'L' from StockItems
 ```
 #### History
 - 0.9.7: First version
 
 ---
 
+### .trim()
+Returns the original string removing white spaces from the begin and the end.
 
-|collection|.size()|returns the size of the collection|children.**size()** > 0|0.9.7|
-
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.trim()```
 
 Applies to the following types:
-- 
+- string
 
 #### Examples
 ```sql
-
+select name.trim() == 'Luke' from Actors
 ```
 #### History
-- 0.9.7: First version
 
----
-
-
-|string|.subString(&lt;begin&gt; [&lt;len&gt;](,) )|returns a substring of the original cutting from 'begin' and getting 'len' characters. 'begin' starts from 0 to string length -1|name.**substring( 0,1 )** = 'L'|0.9.7|
-
-### 
-Syntax: ```<value>```
-
-Applies to the following types:
-- 
-
-#### Examples
-```sql
-
-```
-#### History
-- 0.9.7: First version
-
----
-
-|string|.trim()|returns the original string removing white spaces from the begin and the end|name.**trim()** == 'luke'|0.9.7|
-
-### 
-Syntax: ```<value>```
-
-Applies to the following types:
-- 
-
-#### Examples
-```sql
-
-```
-#### History
 - 0.9.7: First version
 
 ---
