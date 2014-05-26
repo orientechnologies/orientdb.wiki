@@ -205,7 +205,7 @@ select salary.asString().indexof('.') > -1
 
 ---
 
-### 
+### .charAt()
 Returns the character of the string contained in the position 'position'. 'position' starts from 0 to string length.
 
 Syntax: ```<value>.charAt(<position>)```
@@ -288,18 +288,17 @@ select from Contact where phone.indexOf('+44') > -1
 
 ---
 
+### .keys()
+Returns the map's keys as a separate set. Useful to use in conjunction with IN, CONTAINS and CONTAINSALL operators.
 
-|maps|.keys()|Returns the map's keys as a separate set. Useful to use in conjunction with CONTAINS and CONTAINSALL operators|map.**keys()** CONTAINS 'Luke'|1.0rc1|
-
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.keys()```
 
 Applies to the following types:
-- 
+- maps
 
 #### Examples
 ```sql
-
+select from Actor where 'Luke' IN map.keys()
 ```
 #### History
 - 1.0rc1: First version
@@ -307,18 +306,19 @@ Applies to the following types:
 ---
 
 
-|string|.left(&lt;len&gt;)|returns a substring of the original cutting from the begin and getting 'len' characters.|name.**left( 4 )** = 'Luke'|0.9.7|
+### .left()
+Returns a substring of the original cutting from the begin and getting 'len' characters.
 
-### 
-Syntax: ```<value>```
+Syntax: ```<value>.left(<length>)```
 
 Applies to the following types:
-- 
+- string
 
 #### Examples
 ```sql
-
+select from Actors where name.left( 4 ) = 'Luke'
 ```
+
 #### History
 - 0.9.7: First version
 
@@ -507,7 +507,7 @@ select name.toLowerCase() == 'luke' from Actors
 ---
 
 ### .values()
-Returns the map's values as a separate collection. Useful to use in conjunction with CONTAINS and CONTAINSALL operators.
+Returns the map's values as a separate collection. Useful to use in conjunction with IN, CONTAINS and CONTAINSALL operators.
 
 Syntax: ```<value>.values()```
 
