@@ -1,4 +1,4 @@
-Current protocol version for 1.7-SNAPSHOT: **21**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.7-SNAPSHOT: **21**. Look at [compatibility](Network-Binary-Protocol#compatibility) for retro-compatibility and [history](Network-Binary-Protocol#history) to see what's changed.
 
 # Table of content
 - [Introduction](#introduction)
