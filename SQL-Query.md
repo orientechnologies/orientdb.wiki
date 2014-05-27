@@ -11,6 +11,7 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
     [FETCHPLAN <FetchPlan>]
     [TIMEOUT <Timeout> [<STRATEGY>]
     [LOCK default|record]
+    [PARALLEL]
 ```
 
 - **[[Projections|SQL-Query#projections]]**, optionals, are what you want to extract from the query as result set. Look at [[Projections|SQL-Query#projections]]. Available since 0.9.25.
@@ -26,6 +27,7 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
  - `RETURN`, truncate the result set returning the data collected till the timeout
  - `EXCEPTION`, default one, throws an exception if the timeout has been reached
 - **LOCK** manage the locking strategy. By default is "default", that means release the lock once the record is read, while "record" means to keep the record locked in exclusive mode in current transaction till the transaction has been finished by a commit or rollback operation.
+- **PARALLEL** execute the query against X concurrent threads, where X is the number of processors/core found on the os where the query is running (since 1.7). PARALLEL execution is useful on long running query or query that involve multiple clusters. On simple query using PARALLEL could cause a slow down because the overhead on using multiple threads
 
 *NOTE: Starting from 1.0rc7 the `RANGE` keyword has been removed. To execute range queries use the `BETWEEN` operator against `@rid` as explained  in [[Pagination]].*
 
