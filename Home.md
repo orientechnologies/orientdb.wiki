@@ -11,6 +11,7 @@
 | | [[Functions]] | [[Javascript|Javascript-Driver]]|
 | | [[Caching Levels|Caching]] | [[Scala|Scala-Language]] | 
 | | [[Common Use Cases|Use-Cases]] | [Other Drivers](Programming-Language-Bindings) |
+| | | [[Network-Binary-Protocol|Network-Binary-Protocol]] |
 
 ### Operations
 - [[Installation]] 
@@ -27,7 +28,11 @@
 - [Console](Console-Commands)
 - [Studio](https://github.com/orientechnologies/orientdb-studio/wiki) web tool
 - [Workbench](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) (Enterprise Edition) 
+- [OrientDB Server](DB-Server)
 - [[Network-Binary-Protocol|Network-Binary-Protocol]] 
+- [[Gephi Graph Analysis Visual tool|Gephi]]
+- [[Rexster Support and configuration|Rexster]]
+- [Continuous integration] (http://helios.orientechnologies.com/)
 
 ### Resources
 - [User Group](http://www.orientechnologies.com/active-user-community/) - Have question, troubles, problems?
@@ -38,11 +43,3 @@
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
 - [Getting Started with OrientDB book](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book). Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB. Handy manual easy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 - [Who is using OrientDB?](http://www.orientechnologies.com/customers/) - Clients using OrientDB in production.
-
-### **Misc**
-- [OrientDB Server](DB-Server)
-  - [[Network-Binary-Protocol|Network-Binary-Protocol]]
-  - [[Wrapping-As-A-Windows-Service|Wrapping-As-A-Windows-Service]]
-- [[Gephi Graph Analysis Visual tool|Gephi]]
-- [[Rexster Support and configuration|Rexster]]
-- [Continuous integration] (http://helios.orientechnologies.com/)
