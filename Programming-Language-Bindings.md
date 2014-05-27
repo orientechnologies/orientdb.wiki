@@ -185,9 +185,9 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="1">
         <center><a href="https://github.com/a8wright/plorient"><img src="http://www.webgranth.com/wp-content/uploads/2013/02/perl.jpg" alt="Android" height="50px"/></a></center>
     </td>
-    <td><a href="http://wuman.github.com/orientdb-android">OrientDB Perl binary driver</a></td>
-    <td></td>
-    <td></td>
+    <td><a href="https://github.com/a8wright/plorient">OrientDB Perl driver</a></td>
+    <td>Binary</td>
+    <td>PlOrient is a Perl binary interface for OrientDB</td>
 </tr>
 
 </table>
