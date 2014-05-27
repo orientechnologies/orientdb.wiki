@@ -180,6 +180,16 @@ This is the list of the known drivers to use OrientDB through different language
     <td></td>
     <td>OrientDB-Android is a port/fork of OrientDB for the Android platform by <a href="http://blog.wu-man.com/">David Wu</a> </td>
 </tr>
+
+<tr>
+    <td rowspan="1">
+        <center><a href="https://github.com/a8wright/plorient"><img src="http://www.webgranth.com/wp-content/uploads/2013/02/perl.jpg" alt="Android" height="50px"/></a></center>
+    </td>
+    <td><a href="http://wuman.github.com/orientdb-android">OrientDB Perl binary driver</a></td>
+    <td></td>
+    <td></td>
+</tr>
+
 </table>
 
 
