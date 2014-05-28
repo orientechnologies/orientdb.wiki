@@ -17,8 +17,10 @@ File **orientdb-dserver-config.xml**:
     <!-- NODE-NAME. IF NOT SET IS AUTO GENERATED THE FIRST TIME THE SERVER RUN -->
     <!-- <parameter name="nodeName" value="europe1" /> -->
     <parameter name="enabled" value="true" />
-    <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
-    <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
+    <parameter name="configuration.db.default"
+               value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
+    <parameter name="configuration.hazelcast"
+               value="${ORIENTDB_HOME}/config/hazelcast.xml" />
   </parameters>
 </handler>
 ```
