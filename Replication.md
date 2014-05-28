@@ -9,7 +9,7 @@ In Distributed Architecture the replicated database must have he same name. When
 
 _NOTE: In Distributed Architecture assure to avoid conflict with database names, otherwise 2 different databases could start replication with the chance to get corrupted._
 
-If the database configuration has the setting ```"autoDeploy" : true```, then the databases are automatically deployed across the network to the other nodes as soon as they join the cluster.
+If the [database configuration](https://github.com/orientechnologies/orientdb/wiki/Distributed-Configuration#default-distributed-db-configjson) has the setting ```"autoDeploy" : true```, then the databases are automatically deployed across the network to the other nodes as soon as they join the cluster.
 
 [[http://www.orientdb.org/images/distributed-db-autodeploy.png]]
 
