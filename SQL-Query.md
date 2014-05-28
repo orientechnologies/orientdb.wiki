@@ -194,7 +194,6 @@ WHERE $city.name like '%Saint%"' and
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
-# History
-## 1.7
-
-Added **PARALLEL** keyword to execute the query against X concurrent threads, where X is the number of processors/core found on the os where the query is running (since 1.7). PARALLEL execution is useful on long running query or query that involve multiple clusters. On simple query using PARALLEL could cause a slow down because the overhead on using multiple threads
+## History
+### 1.7
+- Added **PARALLEL** keyword to execute the query against X concurrent threads, where X is the number of processors/core found on the os where the query is running (since 1.7). PARALLEL execution is useful on long running query or query that involve multiple clusters. On simple query using PARALLEL could cause a slow down because the overhead on using multiple threads
