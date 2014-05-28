@@ -36,7 +36,7 @@ For more information look at [Hazelcast documentation about configuring network]
 
 #### Security
 
-To join a cluster the Server Node has to configure the cluster group name and password in hazelcast.xml file:
+To join a cluster the Server Node has to configure the cluster group name and password in hazelcast.xml file. By default these information aren't encrypted. If you wan to encrypt all the distributed messages, configure it in hazelcast.xml file:
 
 ```xml
 <hazelcast>
@@ -72,14 +72,26 @@ To join a cluster the Server Node has to configure the cluster group name and pa
 </hazelcast>
 ```
 
-[[http://www.orientdb.org/images/cluster-security.png]]
+All the nodes in the distributed cluster must have the same settings.
 
+[[http://www.orientdb.org/images/cluster-security.png]]
 
 For more information look at: [Hazelcast Encryption](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#encryption).
 
 #### Join to an existent cluster
 
-You can have multiple OrientDB clusters in the same network, what identifies a cluster is it’s name that must be unique in the network. In this case Server #2 joins the existent cluster.
+You can have multiple OrientDB clusters in the same network, what identifies a cluster is it’s name that must be unique in the network. By default OrientDB uses "orientdb", but for security reasons change it to a different name and password. All the nodes in the distributed cluster must have the same settings.
+
+```xml
+<hazelcast>
+  <group>
+    <name>orientdb</name>
+    <password>orientdb</password>
+  </group>
+</hazelcast>
+```
+
+In this case Server #2 joins the existent cluster.
 
 [[http://www.orientdb.org/images/cluster-join.png]]
 
