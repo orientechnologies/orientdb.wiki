@@ -17,6 +17,22 @@ At startup each Server Node sends an IP Multicast message in broadcast to discov
 
 [[http://www.orientdb.org/images/cluster-autodiscovering.png]]
 
+This is the default configuration contained in ```config/hazelcast.xml``` file. Below the multicast configuration fragment:
+
+```xml
+<join>
+  <multicast enabled="true">
+    <multicast-group>235.1.1.1</multicast-group>
+    <multicast-port>2434</multicast-port>
+  </multicast>
+</join>
+```
+
+If multicast is not available (typical on Cloud environments), you can use:
+- [Direct IPs](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#configuring-tcpip-cluster)
+- [Amazon EC2 Discovering](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#ec2-auto-discovery)
+
+For more information look at [Hazelcast documentation about configuring network](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#network-configuration)
 #### Security
 
 To join a cluster the Server Node has to configure the cluster name and password. Broadcast messages are encrypted using the password. Password doesn't cross the network: it's stored in the configuration file.
