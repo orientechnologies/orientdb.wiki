@@ -20,12 +20,17 @@ At startup each Server Node sends an IP Multicast message in broadcast to discov
 This is the default configuration contained in ```config/hazelcast.xml``` file. Below the multicast configuration fragment:
 
 ```xml
-<join>
-  <multicast enabled="true">
-    <multicast-group>235.1.1.1</multicast-group>
-    <multicast-port>2434</multicast-port>
-  </multicast>
-</join>
+<hazelcast>
+  <network>
+    <port auto-increment="true">2434</port>
+      <join>
+        <multicast enabled="true">
+          <multicast-group>235.1.1.1</multicast-group>
+          <multicast-port>2434</multicast-port>
+       </multicast>
+     </join>
+  </network>
+</hazelcast>
 ```
 
 If multicast is not available (typical on Cloud environments), you can use:
