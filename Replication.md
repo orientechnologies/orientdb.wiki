@@ -17,5 +17,4 @@ If the database configuration has the setting ```"autoDeploy" : true```, then th
 
 Continue with:
 - [[Distributed-Architecture|Distributed-Architecture]]
-- [[Distributed-Routing|Distributed-Routing]] in the cluster
 - [[Distributed database configuration|Distributed-Configuration]]
