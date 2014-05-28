@@ -59,6 +59,7 @@ The flow of save/commit commands:
 
 Save and load operations are performed during save/load of owner of RidBag. Other operations are performed separately and have its own commands in binary protocol.
 
+To get definitive syntax of each network command see [[Network Binary Protocol]]
 ##Serialization during save and load
 The bag is serialized in a binary format. If it is serialized into document by CSV serializer it's encoded with base64.
 
@@ -110,9 +111,12 @@ __Response:__
 ##Iteration over tree-based RidBag
 Iteration over tree-based RidBag could be implemented with **REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR** and **REQUEST_SBTREE_BONSAI_FIRST_KEY**.
 
-The iterator implementation should apply changes to the result before returning result to the user.
+Server doesn't know anything about client changes. So iterator implementation should apply changes to the result before returning result to the user.
 
-**TODO**
+The algorithm of fetching records from server is following:
+1. Get the _first key_ from SB-tree.
+2. Fetch portion of data with _getEtriesMajor_ operation.
+3. Repeat __step 2__ while _getEtriesMajor_ returns any result.
 
 ##Serialization of rid bag changes
 ```
