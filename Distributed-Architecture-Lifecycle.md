@@ -124,3 +124,4 @@ After the Server #2 left the Cluster the updated configuration is sent again to 
 Continue with:
 - [[Distributed Architecture]]
 - [[Replication]]
+- [Tutorial to setup a distributed database](wiki/Tutorial:-setup-a-distributed-database)
