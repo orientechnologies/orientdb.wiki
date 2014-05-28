@@ -44,5 +44,6 @@ alter database custom useVertexFieldsForEdgeLabels=false
 ```
 
 ## History
-
-- v1.7: added **CLUSTERSELECTION** and **MINIMUMCLUSTERS**
+### 1.7
+- Added support for CLUSTERSELECTION that sets the strategy used on selecting the cluster where to create new records
+- Added **MINIMUMCLUSTERS** to pre-create X clusters every time a new class is created
