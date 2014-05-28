@@ -32,12 +32,50 @@ If multicast is not available (typical on Cloud environments), you can use:
 - [Direct IPs](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#configuring-tcpip-cluster)
 - [Amazon EC2 Discovering](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#ec2-auto-discovery)
 
-For more information look at [Hazelcast documentation about configuring network](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#network-configuration)
+For more information look at [Hazelcast documentation about configuring network](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#network-configuration).
+
 #### Security
 
-To join a cluster the Server Node has to configure the cluster name and password. Broadcast messages are encrypted using the password. Password doesn't cross the network: it's stored in the configuration file.
+To join a cluster the Server Node has to configure the cluster group name and password in hazelcast.xml file:
+
+```xml
+<hazelcast>
+    ...
+    <network>
+        ...
+        <!--
+            Make sure to set enabled=true
+            Make sure this configuration is exactly the same on
+            all members
+        -->
+        <symmetric-encryption enabled="true">
+            <!--
+               encryption algorithm such as
+               DES/ECB/PKCS5Padding,
+               PBEWithMD5AndDES,
+               Blowfish,
+               DESede
+            -->
+            <algorithm>PBEWithMD5AndDES</algorithm>
+
+            <!-- salt value to use when generating the secret key -->
+            <salt>thesalt</salt>
+
+            <!-- pass phrase to use when generating the secret key -->
+            <password>thepass</password>
+
+            <!-- iteration count to use when generating the secret key -->
+            <iteration-count>19</iteration-count>
+        </symmetric-encryption>
+    </network>
+    ...
+</hazelcast>
+```
 
 [[http://www.orientdb.org/images/cluster-security.png]]
+
+
+For more information look at: [Hazelcast Encryption](http://www.hazelcast.org/docs/latest/manual/html-single/hazelcast-documentation.html#encryption).
 
 #### Join to an existent cluster
 
