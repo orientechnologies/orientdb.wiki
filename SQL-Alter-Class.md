@@ -67,3 +67,8 @@ CREATE CLUSTER Employee_1
 ALTER CLASS ADDCLUSTER Employee_1 
 ALTER CLASS CLUSTERSELECTION balanced
 ```
+
+# History
+## 1.7
+
+- Added support for CLUSTERSELECTION that sets the strategy used on selecting the cluster where to create new records
