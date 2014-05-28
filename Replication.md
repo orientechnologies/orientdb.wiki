@@ -13,7 +13,11 @@ If the [database configuration](https://github.com/orientechnologies/orientdb/wi
 
 [[http://www.orientdb.org/images/distributed-db-autodeploy.png]]
 
-# Further readings
+## How replication works?
+
+## Sharding
+
+## Further readings
 
 Continue with:
 - [[Distributed-Architecture|Distributed-Architecture]]
