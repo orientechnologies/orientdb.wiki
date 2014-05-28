@@ -19,9 +19,6 @@ File **orientdb-dserver-config.xml**:
     <parameter name="enabled" value="true" />
     <parameter name="configuration.db.default" value="${ORIENTDB_HOME}/config/default-distributed-db-config.json" />
     <parameter name="configuration.hazelcast" value="${ORIENTDB_HOME}/config/hazelcast.xml" />
-				
-    <!-- PARTITIONING STRATEGIES -->
-    <parameter name="sharding.strategy.round-robin" value="com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy" />
   </parameters>
 </handler>
 ```
@@ -33,7 +30,6 @@ Where:
 |nodeName|An optional alias identifying the current node within the cluster. When omitted, a default value is generated as node<random-long-number>, example: "node239233932932". By default is commented, so it's automatic generated|
 |configuration.db.default|Path of default [distributed database configuration](#default-distributed-db-configjson). By default is <code>${ORIENTDB_HOME}/config/default-distributed-db-config.json</code>|
 |configuration.hazelcast|Path of [Hazelcast](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html) configuration file|<code>${ORIENTDB_HOME}/config/hazelcast.xml</code>|
-|sharding.strategy.<algorithm>|Partition sharding strategies where <code>algorithm</code> is the name of the algorithm to use. By default [round-robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) is provided. [Round-Robin](http://en.wikipedia.org/wiki/Round-robin_scheduling) means that in case of multiple partitions all the partitions are assigned in circular order. Round robin implementation is: <code>com.orientechnologies.orient.server.hazelcast.sharding.strategy.ORoundRobinPartitioninStrategy</code>. You can provide your own strategy by implementing interface com.orientechnologies.orient.server.distributed.ODistributedPartitioningStrategy and registering it with your name. Multiple strategies can be configured.|
 
 ## default-distributed-db-config.json
 
@@ -42,30 +38,19 @@ This is the JSON file containing the default configuration for distributed datab
 Default **default-distributed-db-config.json** file content:
 ```json
 {
-    "replication": true,
     "autoDeploy": true,
-    "hotAlignment": true,
-    "resyncEvery": 15,
+    "hotAlignment": false,
+    "readQuorum": 1,
+    "writeQuorum": 2,
+    "failureAvailableNodesLessQuorum": false,
+    "readYourWrites": true,
     "clusters": {
         "internal": {
-            "replication": false
         },
         "index": {
-            "replication": false
         },
         "*": {
-            "replication": true,
-            "readQuorum": 1,
-            "writeQuorum": 2,
-            "failureAvailableNodesLessQuorum": false,
-            "readYourWrites": true,
-            "partitioning": {
-                "strategy": "round-robin",
-                "default": 0,
-                "partitions": [
-                    [ "<NEW_NODE>" ]
-                ]
-            }
+            "servers" : [ "<NEW_NODE>" ]
         }
     }
 }
@@ -75,37 +60,32 @@ Where:
 
 |Parameter|Description|Default value|
 |---------|-----------|-------------|
-|**replication**|Replication is active for current database. It can be <code>true</code> or <code>false</code>|<code>true</code>|
 |**autoDeploy**|Auto deploy the database in case the joining node hasn't it. It can be <code>true</code> or <code>false</code>|<code>true</code>|
 |**hotAlignment**|In case a node left the cluster <code>hotAlignment</code> the synchronization queue is left or not for hot alignment when the node will join the cluster again. It can be <code>true</code> or <code>false</code>|<code>true</code>|
-|**resyncEvery**|Time in seconds to send a resynchronization message. This avoid that under massive operations the slowest nodes remain with a growing queue generating timeouts|15|
+|**readQuorum**|On "read" operation (record read, query and traverse) is the number of responses to be coherent before to send the response to the client. Set to 1 if you don't want this check at read time|<code>1</code>|
+|**writeQuorum**|On "write" operation (any write on database) is the number of responses to be coherent before to send the response to the client. Set to 1 if you don't want this check at write time. Suggested value is N/2+1 where N is the number of replicas. In this way the quorum is reached only if the majority of nodes are coherent|<code>2</code>|
+|**failureAvailableNodesLessQuorum**|Decide to return error when the available nodes are less then quorum. Can be <code>true</code> or <code>false</code>|<code>false</code>|
+|**readYourWrites**|The write quorum is satisfied only when also the local node responded. This assure current the node can read its writes. Disable it to improve replication performance if such consistency is not important. Can be <code>true</code> or <code>false</code>|<code>true</code>|
 |**clusters**|if the object containing the clusters' configuration as map <code>cluster-name</code> : <code>cluster-configuration</code>. <code>*</code> means all the clusters and is the cluster's default configuration|-|
 
-The **cluster** configuration is:
+The **cluster** configuration inherits database configuration, so if you declare "writeQuorum" at database level, all the clusters will inherit that setting unless they define your own. Settings can be:
 
 |Parameter|Description|Default value|
 |---------|-----------|-------------|
-|**replication**|Replication is active for current cluster. It can be <code>true</code> or <code>false</code>|<code>true</code>|
-|**readQuorum**|Minimum number of nodes to report a distributed read operation as valid. Leave 1 if you don't want to check the database is aligned on reads. Local node is always preferred if own the requested record|1|
-|**writeQuorum**|Minimum number of nodes to report a distributed write operation as valid. To assure consistency set it to the <code>N/2+1</code> where N is the number of nodes. Set to 1 if you want all the writes to be asynchronous|2|
-|**failureAvailableNodesLessQuorum**|Raise the exception of Not-reached-quorum even is the available running nodes are less then quorum settings|false|
-|**readYourWrites**|When is enabled it assures that a node can read own writes on further operations. Disable it to improve replication performance if such consistency is not important|true|
-|**partitioning**|the partitioning settings|-|
+|**readQuorum**|On "read" operation (record read, query and traverse) is the number of responses to be coherent before to send the response to the client. Set to 1 if you don't want this check at read time|<code>1</code>|
+|**writeQuorum**|On "write" operation (any write on database) is the number of responses to be coherent before to send the response to the client. Set to 1 if you don't want this check at write time. Suggested value is N/2+1 where N is the number of replicas. In this way the quorum is reached only if the majority of nodes are coherent|<code>2</code>|
+|**failureAvailableNodesLessQuorum**|Decide to return error when the available nodes are less then quorum. Can be <code>true</code> or <code>false</code>|<code>false</code>|
+|**readYourWrites**|The write quorum is satisfied only when also the local node responded. This assure current the node can read its writes. Disable it to improve replication performance if such consistency is not important. Can be <code>true</code> or <code>false</code>|<code>true</code>|
+|**servers**|Is the array of servers where to store the records of cluster|empty for internal and index clusters and ```[ "<NEW_NODE>" ]``` for cluster * representing any cluster|
 
-The **partitioning** configuration is:
-
-|Parameter|Description|Default value|
-|---------|-----------|-------------|
-|**strategy**|Strategy used on selecting partition|[round-robin](#orientdb-dserver-configxml)|
-|**partitions**|Partition array containing the node names that are part of the partition (see below)|One partition shared between any node that joins the cluster: ```[ [ "<NEW_NODE>" ] ]```
-|**default**|Default partition to use. 0 is the first one|
+```"<NEW_NODE>"``` is a special tag that put any new joining node name in the array.
 
 ### Default configuration
 
-In the default configuration all the record clusters are replicated but <code>internal</code>, <code>index</code> because all the changes remain locally to each node (indexing is per node). Every node that joins the cluster shares all the rest of the clusters ("*" settings). Since "readQuorum" is 1 all the reads are executed on the first available node where the local node is preferred if own the requested record. "writeQuorum" to 2 means that all the changes are in at least 2 nodes.
+In the default configuration all the record clusters are replicated but <code>internal</code>, <code>index</code>, because all the changes remain locally to each node (indexing is per node). Every node that joins the cluster shares all the rest of the clusters ("*" settings). Since "readQuorum" is 1 all the reads are executed on the first available node where the local node is preferred if own the requested record. "writeQuorum" to 2 means that all the changes are in at least 2 nodes. If available nodes are less then 2, no error is given because "failureAvailableNodesLessQuorum" is false.
 
 ### 100% asynchronous writes
-By default writeQuorum is 2. This means that it waits and checks the answer from at least 2 nodes before to send the ACK to the client. You could just set this to 1, so all the writes will be asynchronous.
+By default writeQuorum is 2. This means that it waits and checks the answer from at least 2 nodes before to send the ACK to the client. If you've more then 2 nodes configured, then starting from the 3rd node the response will be managed asynchronously. You could also set this to 1 to have all the writes asynchronous.
 
 ### Distributed 2nd Level cache
 
