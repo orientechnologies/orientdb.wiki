@@ -2,7 +2,14 @@ OrientDB supports the [Multi Master replication](http://en.wikipedia.org/wiki/Mu
 
 Replication works only in the [[Distributed-Architecture|Distributed-Architecture]].
 
-# How does it work?
+## Sharing of database
+In Distributed Architecture the replicated database must have he same name. When a OrientDB Server is starting, sends the list of current databases (all the databases located under ```$ORIENTDB_HOME/databases``` directory) to all the nodes in the cluster. If other nodes have databases with the same name, a replication is automatically set.
+
+_NOTE: In Distributed Architecture assure to avoid conflict with database names, otherwise 2 different databases could start replication with the chance to get corrupted._
+
+If the database configuration has the setting ```"autoDeploy" : true```, then the databases are automatically deployed across the network to the other nodes as soon as they join the cluster.
+
+[[http://www.orientdb.org/images/replication-autodeploy.png]]
 
 ## Operation Log
 
