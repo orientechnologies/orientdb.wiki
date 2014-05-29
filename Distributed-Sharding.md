@@ -96,7 +96,12 @@ OrientDB supports [Map/Reduce](http://en.wikipedia.org/wiki/MapReduce) by using 
 select max(amount), count(*), sum(amount) from Client
 ```
 
+[[http://www.orientdb.org/images/distributed-query-map.png]]
+
 In this case the query is executed across all the 3 nodes and then filtered again on starting node.
+
+[[http://www.orientdb.org/images/distributed-query-reduce.png]]
+
 
 ### Limitation
 
