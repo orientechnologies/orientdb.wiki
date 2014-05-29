@@ -15,6 +15,21 @@ If the [database configuration](https://github.com/orientechnologies/orientdb/wi
 
 ## How replication works?
 
+## Server unreachable
+
+In case a server becomes unreachable, the node is removed by [database configuration](https://github.com/orientechnologies/orientdb/wiki/Distributed-Configuration#default-distributed-db-configjson) unless the setting ```"hotAlignment" : true```. In this case all the new synchronization messages are kept in a distributed queue.
+
+[[http://www.orientdb.org/images/distributed-srv-unreacheable.png]]
+
+As soon as the Server becomes online again, it starts the synchronization phase (status=SYNCHRONIZING) by polling all the synchronization messages in the queue.
+
+[[http://www.orientdb.org/images/distributed-srv-backonline.png]]
+
+Once the alignment is finished, the node becomes online (status=ONLINE) and the replication continues like at the beginning.
+
+[[http://www.orientdb.org/images/distributed-srv-restored.png]]
+
+
 ## Sharding
 
 ## Further readings
