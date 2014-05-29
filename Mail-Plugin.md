@@ -4,11 +4,11 @@ Java class implementation:
 ```
 Available since: **v. 1.2.0**.
 
-# Introduction
+## Introduction
 
 Allows to send (and in future read) emails.
 
-# Configuration
+## Configuration
 
 This plugin is configured as a [[Server handler|DB-Server#handlers]]. The plugin can be configured in easy way by changing parameters:
 
@@ -45,7 +45,7 @@ Default configuration in orientdb-server-config.xml. Example:
     </handler>
 ```
 
-# Usage
+## Usage
 
 The message is managed as a map of properties containing all the fields those are part of the message.
 
@@ -62,13 +62,13 @@ Supported message's properties:
   <tr><td>attachments</td><td>The files to attach</td><td>No</td><td>attachments : ["tmp/2.eml"]("tmp/1.pdf",)</td><td>1.2.0</td></tr>
 </tbody></table>
 
-# From Server-Side Functions
+## From Server-Side Functions
 
 The Email plugin install a new variable in the server-side function's context: "mail". "profile" attribute is the profile name in [configuration](#Configuration).
 
 Example to send an email writing a function in JS:
 ```javascript
-    mail.send({
+mail.send({
       profile : "default",
       to: "orientdb@ruletheworld.com",
       cc: "yoda@starwars.com",
@@ -78,7 +78,20 @@ Example to send an email writing a function in JS:
     });
 ```
 
-# From Java
+On Nashorn (>= Java8) the mapping of JSON to Map is not implicit. Use this:
+
+```javascript
+mail.send( new java.util.HashMap{
+      profile : "default",
+      to: "orientdb@ruletheworld.com",
+      cc: "yoda@starwars.com",
+      bcc: "darthvader@starwars.com",
+      subject: "The EMail plugin works",
+      message : "Sending email from OrientDB Server is so powerful to build real web applications!"
+  });
+```
+
+## From Java
 
 ```java
     OMailPlugin plugin = OServerMain.server().getPlugin("mail");
