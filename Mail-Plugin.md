@@ -20,6 +20,7 @@ This plugin is configured as a [[Server handler|DB-Server#handlers]]. The plugin
   <tr><td><code>profile.&lt;name&gt;.mail.smtp.auth</code></td><td>Authenticate in SMTP</td><td>boolean</td><td>true</td><td>1.2.0</td></tr>
   <tr><td><code>profile.&lt;name&gt;.mail.smtp.starttls.enable</code></td><td>Enable the starttls</td><td>boolean</td><td>true</td><td>1.2.0</td></tr>
   <tr><td><code>profile.&lt;name&gt;.mail.smtp.user</code></td><td>The SMTP username</td><td>string</td><td>yoda@starwars.com</td><td>1.2.0</td></tr>
+  <tr><td><code>profile.&lt;name&gt;.mail.from</code></td><td>The source's email address</td><td>string</td><td>yoda@starwars.com</td><td>1.7</td></tr>
   <tr><td><code>profile.&lt;name&gt;.mail.smtp.password</code></td><td>The SMTP password</td><td>string</td><td>UseTh3F0rc3</td><td>1.2.0</td></tr>
   <tr><td><code>profile.&lt;name&gt;.mail.date.format</code></td><td>The date format to use, default is "yyyy-MM-dd HH:mm:ss"</td><td>string</td><td>yyyy-MM-dd HH:mm:ss</td><td>1.2.0</td></tr>
 </table>
@@ -36,6 +37,7 @@ Default configuration in orientdb-server-config.xml. Example:
         <parameter name="profile.default.mail.smtp.port" value="587" />
         <parameter name="profile.default.mail.smtp.auth" value="true" />
         <parameter name="profile.default.mail.smtp.starttls.enable" value="true" />
+        <parameter name="profile.default.mail.from" value="test@gmail.com" />
         <parameter name="profile.default.mail.smtp.user" value="test@gmail.com" />
         <parameter name="profile.default.mail.smtp.password" value="mypassword" />
         <parameter name="profile.default.mail.date.format" value="yyyy-MM-dd HH:mm:ss" />
@@ -50,6 +52,7 @@ The message is managed as a map of properties containing all the fields those ar
 Supported message's properties:
 <table><tbody>
   <tr><th>Name</th><th>Description</th><th>Mandatory</th><th>Example</th><th>Since</th></tr>
+  <tr><td>from</td><td>source email address</td><td>No</td><td>to : "first@mail.com", "second@mail.com"</td><td>1.7</td></tr>
   <tr><td>to</td><td>destination addresses separated by commas</td><td>Yes</td><td>to : "first@mail.com", "second@mail.com"</td><td>1.2.0</td></tr>
   <tr><td>cc</td><td>Carbon copy addresses separated by commas</td><td>No</td><td>cc: "first@mail.com", "second@mail.com"</td><td>1.2.0</td></tr>
   <tr><td>bcc</td><td>Blind Carbon Copy addresses separated by commas</td><td>No</td><td>bcc : "first@mail.com", "second@mail.com"</td><td>1.2.0</td></tr>
@@ -83,7 +86,7 @@ Example to send an email writing a function in JS:
     Map<String, Object> message = new HashMap<String, Object>();
     message.put("profile", "default");
     message.put("to",      "orientdb@ruletheworld.com");
-    message.put("cc",      "yoda@starts.com");
+    message.put("cc",      "yoda@starts.com,yoda-beach@starts.com");
     message.put("bcc",     "darthvader@starwars.com");
     message.put("subject", "The EMail plugin works");
     message.put("message", "Sending email from OrientDB Server is so powerful to build real web applications!");
