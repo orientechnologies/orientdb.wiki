@@ -5,7 +5,7 @@
 |[Introduction to OrientDB](Introduction) | [[Basic Concepts|Concepts]]  | [[SQL]]|  |
 |[[Installation]] | [[Supported Data Types|Types]] | [[Gremlin]] | 
 |[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [[Inheritance]] | [HTTP API](OrientDB-REST) |
-|[[Troubleshooting]] |[[Security]]| [Java API](Graph-Database-Tinkerpop)|
+|[[Troubleshooting]] |[[Security]]| [[Java API]]|
 |[Enterprise Edition](Enterprise-Edition)| [[Indexes]] | [NodeJS](https://github.com/codemix/oriento)|
 | | [[ACID Transactions|Transactions]] | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP) |
 | | [[Functions]] | [[Javascript|Javascript-Driver]]|
