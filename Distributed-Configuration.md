@@ -1,6 +1,6 @@
 **Topic: / [[Distributed-Architecture]] / Distributed Configuration**
 
-This page is referring to OrientDB v1.6.* distributed configuration. Look also at [[Replication]] and pages.
+This page is referring to OrientDB v1.7 distributed configuration. Look also at [[Replication]] and pages.
 
 The distributed configuration is made of 3 files under the **config/** directory:
 - [orientdb-dserver-config.xml](Distributed-Configuration#orientdb-dserver-configxml)
@@ -253,3 +253,9 @@ or via Java code:
 ```java
 OGlobalConfiguration.NETWORK_BINARY_DNS_LOADBALANCING_ENABLED.setValue(true);
 ```
+
+## History
+### 1.7
+Simplified configuration by moving. Removed some flags (replication:boolean, now it’s deducted by the presence of “servers” field) and settings now are global (autoDeploy, hotAlignment, offlineMsgQueueSize, readQuorum, writeQuorum, failureAvailableNodesLessQuorum, readYourWrites), but you can overwrite them per-cluster.
+
+For more information look at [News in 1.7](http://www.orientechnologies.com/distributed-architecture-sharding/).
