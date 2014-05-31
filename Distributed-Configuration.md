@@ -1,3 +1,5 @@
+**Topic: / [[Distributed-Architecture]] / Distributed Configuration**
+
 This page is referring to OrientDB v1.6.* distributed configuration. Look also at [[Replication]] and pages.
 
 The distributed configuration is made of 3 files under the **config/** directory:
