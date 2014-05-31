@@ -1,4 +1,4 @@
-[[Distributed-Architecture]] / Distributed Architecture Lifecycle
+**Topic: [[Distributed-Architecture]] / Distributed Architecture Lifecycle**
 
 In OrientDB Distributed Architecture all the nodes are masters (Multi-Master), while in most DBMS the replication works in Master-Slave mode where there is only one Master node and N Slaves that are use only for reads or when the Master is down.
 
