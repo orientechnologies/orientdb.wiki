@@ -3,15 +3,17 @@ The **SQL Create Function** command creates a new [Server-Side function](Functio
 ## Syntax
 
 ```sql
-CREATE FUNCTION <name> <code> [PARAMETERS [<comma-separated list of parameters' name>]]
-                [IDEMPOTENT true|false] [LANGUAGE <language>]
+CREATE FUNCTION <name> <code>
+                [PARAMETERS [<comma-separated list of parameters' name>]]
+                [IDEMPOTENT true|false]
+                [LANGUAGE <language>]
 ```
 
 Where:
 - **name** is the function name as string
 - **code** is the function code as string
 - **PARAMETERS**, optional, are the function parameters bound to the execution heap
-- **IDEMPOTENT**optional, means the function doesn't change the database status. This is useful because IDEMPOTENT functions can be called by HTTP GET, otherwise HTTP POST. By default is FALSE.
+- **IDEMPOTENT**, optional, means the function doesn't change the database status. This is useful because IDEMPOTENT functions can be called by HTTP GET, otherwise HTTP POST. By default is FALSE.
 - **language**, optional, is the language. By default is "Javascript".
 
 ## See also
