@@ -81,9 +81,9 @@ CREATE INDEX indexForId ON User (id) unique
 ```
 Examples of index for "thumbs" property of class "Movie".   
 ```sql
-CREATE INDEX thumbsAuthor ON Movie (thumbs) unique;
-CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique; 
-CREATE INDEX thumbsValue ON Movie (thumbs by value) unique; 
+CREATE INDEX thumbsAuthor ON Movie (thumbs) unique
+CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique
+CREATE INDEX thumbsValue ON Movie (thumbs by value) unique
 ```
 Example of composite index
 ```sql
