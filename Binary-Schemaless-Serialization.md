@@ -1,5 +1,3 @@
-# Binary Schemaless Serialization Spec
-
 The binary schemaless serialization is an attempt to define a serialization format that can serialize a document containing all the information about the structure and the data, with no need of a external schema definition and with support for partial serialization/deserialization.
 
 The whole record is structured in three main segments
