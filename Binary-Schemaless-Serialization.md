@@ -76,14 +76,17 @@ The string are stored as binary structure with UTF-8 encoding
     +-------------+----------------+
     | size:varInt | string:byte[]  |
     +-------------+----------------+
+
 **size** the number of the bytes in the string stored(not the length of the string) as variable size integer
 **string** the bytes of the string in UTF-8 encodings
 
 ### BINARY
 The BINARY store bytes in a row way on the storage
+
     +--------------+----------------+
     | size:varInt  | bytes:byte[]   |
     +--------------+----------------+
+
 **size** the number of the bytes to store
 **bytes** the row bytes
 
@@ -98,9 +101,9 @@ The BINARY store bytes in a row way on the storage
 ### LINK
 The link is stored as two 64 bit integer
 
-+--------------+--------------+
-|cluster:64int | record:64Int |
-+--------------+--------------+
+    +--------------+--------------+
+    |cluster:64int | record:64Int |
+    +--------------+--------------+
 
 **cluster** orientdb cluster id
 **record** orientdb record id
