@@ -49,12 +49,12 @@ data structure
 
 ### SHORT,INTEGER,LONG,BYTE
 The Integer numbers will be serialized as variable size integer
-the serialization of variable size integer is implemented in the same way of [UTF-8](https://en.wikipedia.org/wiki/UTF-8)
--64 < value < 64 1 byte
--8192 < value <  8192 2 byte
--1048576 < value < 1048576 3 byte
--134217728 < value < 134217728 4 byte
--17179869184 < value < 17179869184 5 byte
+the serialization of variable size integer is implemented in the same way of [UTF-8](https://en.wikipedia.org/wiki/UTF-8)  
+-64 < value < 64 1 byte  
+-8192 < value <  8192 2 byte  
+-1048576 < value < 1048576 3 byte  
+-134217728 < value < 134217728 4 byte  
+-17179869184 < value < 17179869184 5 byte  
 
 all the negative value are translated to positive using the ZigZag encoding
 
@@ -66,9 +66,22 @@ The boolean is serialized as a byte:
 0 = false
 1 = true
 
-### FLOAT, DOUBLE
+### FLOAT
+This is stored as flat byte array copying the memory from the float memory
+     +---------------+
+     | float:byte[4] |
+     +---------------+
+
+### DOUBLE
+This is stored as flat byte array copying the memory from the double memory
+     +---------------+
+     | float:byte[8] |
+     +---------------+
+
 
 ### DATETIME
+
+The date is converted to millisecond unix epoch and stored as the type LONG
 
 ### STRING
 The string are stored as binary structure with UTF-8 encoding
@@ -91,10 +104,17 @@ The BINARY store bytes in a row way on the storage
 **bytes** the row bytes
 
 ### EMBEDDED
+The  embedded document is  serialized calling the document serializer in recursive fashion.
 
-### EMBEDDEDLIST
+### EMBEDDEDLIST, EMBEDDEDSET
 
-### EMBEDDEDSET
+The embedded collections is stored as an array of bytes that contain the serialized document in the embedded mode.
+
+    +-------------+------------------------------+
+    |size:varInt  | documents:embeddedDocument[] |
+    +-------------+------------------------------+
+the embeddedDucument is the content of the Document serialized using the EMBEDDED serializer
+
 
 ### EMBEDDEDMAP
 
@@ -108,14 +128,29 @@ The link is stored as two 64 bit integer
 **cluster** orientdb cluster id
 **record** orientdb record id
 
-### LINKLIST
+### LINKLIST, LINKSET
+    +-------------+---------------------+
+    | size:varint | collection:LINK[] |
+    +-------------+---------------------+
 
-### LINKSET
+**size** the number of links in the collection
+**collection** an array of LINK each element is serialized as LINK type.
 
 ### LINKMAP
+The link map allow to have as key the types:
+STRING,SHORT,INTEGER,LONG,BYTE,DATE,DECIMAL,DATETIME,DATA,FLOAT,DOUBLE
+the serialization of the map is divided in a header and a values
+
+    +---------------------------+-------------------------+
+    | header:headerStructure    | values:valueStructure   |
+    +---------------------------+-------------------------+
 
 ### DATE
 
+The date is converted to second unix epoch,divided by 3600(seconds in a day) and stored as the type LONG
+
 ### DECIMAL
+
+The Decimal is serialized as string following the java string serialization
 
 ### LINKBAG
