@@ -47,7 +47,7 @@ data structure
 
 ## field_data serialization by type
 
-### SHORT,INTEGER,LONG,BYTE
+### SHORT,INTEGER,LONG
 The Integer numbers will be serialized as variable size integer
 the serialization of variable size integer is implemented in the same way of [UTF-8](https://en.wikipedia.org/wiki/UTF-8)  
 -64 < value < 64 1 byte  
@@ -60,6 +60,9 @@ all the negative value are translated to positive using the ZigZag encoding
 
 the algorithm can be also extended for longer values!
 
+### BYTE
+
+The byte is stored as byte 
 
 ### BOOLEAN
 The boolean is serialized as a byte:
@@ -68,15 +71,16 @@ The boolean is serialized as a byte:
 
 ### FLOAT
 This is stored as flat byte array copying the memory from the float memory
-     +---------------+
-     | float:byte[4] |
-     +---------------+
 
+    +---------------+
+    | float:byte[4] |
+    +---------------+
 ### DOUBLE
 This is stored as flat byte array copying the memory from the double memory
-     +---------------+
-     | float:byte[8] |
-     +---------------+
+
+    +---------------+
+    | float:byte[8] |
+    +---------------+
 
 
 ### DATETIME
@@ -100,23 +104,60 @@ The BINARY store bytes in a row way on the storage
     | size:varInt  | bytes:byte[]   |
     +--------------+----------------+
 
-**size** the number of the bytes to store
-**bytes** the row bytes
+**size** the number of the bytes to store  
+**bytes** the row bytes  
 
 ### EMBEDDED
-The  embedded document is  serialized calling the document serializer in recursive fashion.
+The  embedded document is serialized calling the document serializer in recursive fashion, in the following structure
+
+embedded document
+
+    +---------------+-----------------------------+
+    | size:varint   | serialized_document:bytes[] |
+    +---------------+-----------------------------+
+
+**size** the number of bytes of the document  
+**serialized_document the bytes of the serialized document  
 
 ### EMBEDDEDLIST, EMBEDDEDSET
 
 The embedded collections is stored as an array of bytes that contain the serialized document in the embedded mode.
 
-    +-------------+------------------------------+
-    |size:varInt  | documents:embeddedDocument[] |
-    +-------------+------------------------------+
-the embeddedDucument is the content of the Document serialized using the EMBEDDED serializer
+    +-------------+------------+-------------------+
+    |size:varInt  | type:Otype | items:item_data[] |
+    +-------------+------------+-------------------+
 
+**size** the number of items in the list  
+**type** the type of the types in the list or ANY if the type is unknown  
+**items** an array of value serialized by type or if the type is ANY the item will have it's own structure.  
 
 ### EMBEDDEDMAP
+
+The link map allow to have as key the types:
+STRING,SHORT,INTEGER,LONG,BYTE,DATE,DECIMAL,DATETIME,DATA,FLOAT,DOUBLE
+the serialization of the map is divided in a header and a values
+
+    +---------------------------+-------------------------+
+    | header:headerStructure    | values:valueStructure   |
+    +---------------------------+-------------------------+
+
+header structure
+
+    +--------------+------------------+
+    | keyType:byte | keyValue:byte[]  |
+    +--------------+------------------+
+
+**keyType** is the type of the key, can be only one of the listed type.  
+**keyValue** the value of the key serialized with the serializer of the type  
+
+value structure
+
+    +---------------+---------------+
+    |valueType:byte | value:byte[]  |
+    +---------------+---------------+
+
+**valueType** the OType of the stored value  
+**value** the value serialized with the serializer selected by OType  
 
 ### LINK
 The link is stored as two 64 bit integer
@@ -125,16 +166,17 @@ The link is stored as two 64 bit integer
     |cluster:64int | record:64Int |
     +--------------+--------------+
 
-**cluster** orientdb cluster id
-**record** orientdb record id
+**cluster** orientdb cluster id  
+**record** orientdb record id  
 
 ### LINKLIST, LINKSET
+
     +-------------+---------------------+
     | size:varint | collection:LINK[] |
     +-------------+---------------------+
 
-**size** the number of links in the collection
-**collection** an array of LINK each element is serialized as LINK type.
+**size** the number of links in the collection  
+**collection** an array of LINK each element is serialized as LINK type.  
 
 ### LINKMAP
 The link map allow to have as key the types:
@@ -144,6 +186,23 @@ the serialization of the map is divided in a header and a values
     +---------------------------+-------------------------+
     | header:headerStructure    | values:valueStructure   |
     +---------------------------+-------------------------+
+
+header structure
+
+    +--------------+------------------+
+    | keyType:byte | keyValue:byte[]  |
+    +--------------+------------------+
+
+**keyType** is the type of the key, can be only one of the listed type.  
+**keyValue** the value of the key serialized with the serializer of the type  
+
+value structure
+
+    +-------------+
+    |links:LINK[] |
+    +-------------+
+
+**links** array of link serialized with the format of LINK type
 
 ### DATE
 
