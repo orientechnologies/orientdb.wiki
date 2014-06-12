@@ -20,13 +20,14 @@ The header contains the list of fields names of the current record with the asso
 
 field definition 
 
-    +-------------------------+-----------------------+-------------------------------+
-    | field_name_length:short | field_name:byte_array | pointer_to_data_structure:int |
-    +-------------------------+-----------------------+-------------------------------+
+    +--------------------------+-------------------+---------------------------------+----------------+
+    | field_name_length:varint | field_name:byte[] | pointer_to_data_structure:short | data_type:byte |
+    +--------------------------+-------------------+---------------------------------+----------------+
 
-**field_name_length** length of the field name.  
+**field_name_length** length of the field name, for determinate the end of the header will be stored 0 in this field and not appended any other datal
 **field_name** the field name  
 **pointer_to_data** a pointer to the data structure in the data segment that contains the field value or 0 if the field is null  
+**data_type** the type of the content of the current field the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/metadata/schema/OType.java)  
 
 ## Data
 The data segment is where the data is stored is composed by an array of data structure
@@ -35,15 +36,7 @@ The data segment is where the data is stored is composed by an array of data str
     | data:data_structure[]  |  
     +------------------------+  
 
-data structure 
-
-
-    +-----------------+-------------------+
-    | data_type:byte  | field_data:byte[] |
-    +-----------------+-------------------+
-
-**data_type** the type of the content of the current field the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/metadata/schema/OType.java)  
-**field_data** the serialized value, each type can have is custom serialization so the content depends on the field type  
+each data structures content is depended to the field type, each type have it's own serialization structure
 
 ## field_data serialization by type
 
