@@ -30,16 +30,11 @@ To avoid pauses on backups, you could use Copy On Write (COS) feature some File 
 
 1. ```cd $ORIENT_DB/bin```
 1. ```./console.sh "connect plocal:../databases/demo admin admin;freeze;"```
-1. ```lvcreate -L592M -s -n dbbackup /dev/ops/databases```
-1. ```mkdir /mnt/ops/dbbackup```
-1. ```mount /dev/ops/dbbackup /mnt/ops/dbbackup```
-1. ```tar -cf /dev/rmt0 /mnt/ops/dbbackup ```
-1. ```umount /mnt/ops/dbbackup```
-1. ```lvremove /dev/ops/dbbackup```
+1. Execute the copy on write
+1. ```tar czvf demo.tar.gz <directory>```
 1. ```./console.sh "connect plocal:../databases/demo admin admin;release;"```
-1. ```tar czvf demo.tar.gz /mnt/demo```
 
-For more information look at: http://www.tldp.org/HOWTO/LVM-HOWTO/snapshots_backup.html
+For more information look at: [LVM snapshot backup](http://www.tldp.org/HOWTO/LVM-HOWTO/snapshots_backup.html)
 
 ## See also
 - [Restore Database](Console-command-Restore)
