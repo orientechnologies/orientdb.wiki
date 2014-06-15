@@ -2,9 +2,8 @@ OrientDB natively handles binary data, namely BLOB. However, there are some cons
 
 Sometimes it's better to store binary records in a different path then default database directory to benefit of faster HD (like a SSD) or just to go in parallel if the OS and HW configuration allow this.
 
-In this case create a new [[data-segment|Concepts#data_segment]] and [[cluster|Concepts#cluster]] in a different path (available since v1.0):
+In this case create a new [[cluster|Concepts#cluster]] in a different path:
 ```java
-db.addDataSegment("binary", "/mnt/ssd");
 db.addCluster("physical", "binary", "/mnt/ssd", "binary" );
 ```
 
@@ -18,7 +17,7 @@ This is the simpler way to handle binary data: store them to the file system and
 
 Example:
 ```java
-ODocument doc = new ODocument(db);
+ODocument doc = new ODocument();
 doc.field("binary", "/usr/local/orientdb/binary/test.pdf");
 doc.save();
 ```
@@ -34,7 +33,7 @@ Cons:
 
 ODocument class is able to manage binary data in form of `byte[]` (byte array). Example:
 ```java
-ODocument doc = new ODocument(db);
+ODocument doc = new ODocument();
 doc.field("binary", "Binary data".getBytes());
 doc.save();
 ```
@@ -57,15 +56,15 @@ The `ORecordBytes` class is a record implementation able to store binary content
 
 Example:
 ```java
-ORecordBytes record = new ORecordBytes(db, "Binary data".getBytes());
+ORecordBytes record = new ORecordBytes("Binary data".getBytes());
 record.save();
 ```
 
 Since this is a separate record, the best way to reference it is to link it to a Document record. Example:
 ```java
-ORecordBytes record = new ORecordBytes(db, "Binary data".getBytes());
+ORecordBytes record = new ORecordBytes("Binary data".getBytes());
 
-ODocument doc = new ODocument(db);
+ODocument doc = new ODocument();
 doc.field("id", 12345);
 doc.field("binary", record);
 doc.save();
@@ -97,7 +96,7 @@ record.save();
 
 `ORecordBytes` class can work with Java Streams:
 ```java
-ORecordBytes record = new ORecordBytes(db).fromInputStream(in);
+ORecordBytes record = new ORecordBytes().fromInputStream(in);
 record.toOutputStream(out);
 ```
 
