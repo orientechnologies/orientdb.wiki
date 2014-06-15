@@ -25,6 +25,22 @@ orientdb> restore database /backups/mydb.zip
 Restore executed in 6,33 seconds
 ```
 
+## Backup with no pauses
+To avoid pauses on backups, you could use Copy On Write (COS) feature some File Systems support.
+
+1. ```cd $ORIENT_DB/bin```
+1. ```./console.sh "connect plocal:../databases/demo admin admin;freeze;"```
+1. ```lvcreate -L592M -s -n dbbackup /dev/ops/databases```
+1. ```mkdir /mnt/ops/dbbackup```
+1. ```mount /dev/ops/dbbackup /mnt/ops/dbbackup```
+1. ```tar -cf /dev/rmt0 /mnt/ops/dbbackup ```
+1. ```umount /mnt/ops/dbbackup```
+1. ```lvremove /dev/ops/dbbackup```
+1. ```./console.sh "connect plocal:../databases/demo admin admin;release;"```
+1. ```tar czvf demo.tar.gz /mnt/demo```
+
+For more information look at: http://www.tldp.org/HOWTO/LVM-HOWTO/snapshots_backup.html
+
 ## See also
 - [Restore Database](Console-command-Restore)
 - [Export Database](Console-command-Export)
