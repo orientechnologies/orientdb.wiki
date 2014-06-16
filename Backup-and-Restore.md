@@ -34,7 +34,9 @@ To avoid pauses on backups, you could use Copy On Write (COS) feature some File 
 1. ```tar czvf demo.tar.gz <directory>```
 1. ```./console.sh "connect plocal:../databases/demo admin admin;release;"```
 
-For more information look at: [LVM snapshot backup](http://www.tldp.org/HOWTO/LVM-HOWTO/snapshots_backup.html)
+For more information look at:
+- [File system snapshots with LVM](http://arstechnica.com/information-technology/2004/10/linux-20041013/)
+- [LVM snapshot backup](http://www.tldp.org/HOWTO/LVM-HOWTO/snapshots_backup.html)
 
 ## See also
 - [Restore Database](Console-command-Restore)
