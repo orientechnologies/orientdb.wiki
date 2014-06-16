@@ -1,4 +1,4 @@
-[Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select)     -      [[Next (Working with Graphs)|Tutorial:-Working-with-graphs]]
+[Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL)     -      [[Next (Working with Graphs)|Tutorial:-Working-with-graphs]]
 
 The most important feature of a **graph** database is the management of **relationships**. Many users come to OrientDB from [MongoDB](http://www.mongodb.org) or other document databases because they lack efficient support for relationships.
 
@@ -59,4 +59,4 @@ What about 1-to-N relationships? Well, it's handled as a collection of [[RIDs|Tu
 - **LINKLIST**, to point to several records. Like Java Lists, they are ordered and can contain duplicates
 - **LINKMAP**, to point to several records with a key stored in the source record. The Map values are the RIDs. Works like the Java `Map<?,Record>`.
 
-[Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL-select)     -      [[Next (Working with Graphs)|Tutorial:-Working-with-graphs]]
+[Previous (SQL select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL)     -      [[Next (Working with Graphs)|Tutorial:-Working-with-graphs]]
