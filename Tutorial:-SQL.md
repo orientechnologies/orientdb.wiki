@@ -1,4 +1,4 @@
-[Previous (RecordID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID) - [Next (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)
+[[Previous (RecordID)|Tutorial:-Record-ID]] - [[Next (Relationships)|Tutorial:-Relationships]]
 
 Most NoSQL products have a custom query language. OrientDB, instead of inventing "Yet Another Query Language", started from plain SQL and extended it to support more complex concepts like Trees and Graphs. Why SQL? Because SQL is so already ubiquitous in the database developer world. Furthermore SQL is much more readable and concise than Map Reduce scripts.
 
@@ -44,4 +44,5 @@ select from Employee where gender = 'male' skip 40 limit 20
 ```
 Now that we have the basic skills to execute queries, let's see how to manage relationships.
 
-[Previous (RecordID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID) - [Next (Relationships)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Relationships)
+
+[[Previous (RecordID)|Tutorial:-Record-ID]] - [[Next (Relationships)|Tutorial:-Relationships]]
