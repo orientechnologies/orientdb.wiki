@@ -31,7 +31,7 @@ Default configuration in orientdb-server-config.xml
     <parameter name="enabled" value="false" />
     <parameter name="delay" value="4h" />
     <parameter name="target.directory" value="backup" />
-    <parameter name="target.fileName" value="${DBNAME}-${DATE:yyyyMMddHHmmss}.json" /><!-- ${DBNAME} AND ${DATE:} VARIABLES ARE SUPPORTED -->
+    <parameter name="target.fileName" value="${DBNAME}-${DATE:yyyyMMddHHmmss}.zip" /><!-- ${DBNAME} AND ${DATE:} VARIABLES ARE SUPPORTED -->
     <parameter name="db.include" value="" /><!-- DEFAULT: NO ONE, THAT MEANS ALL DATABASES. USE COMMA TO SEPARATE MULTIPLE DATABASE NAMES -->
     <parameter name="db.exclude" value="" /><!-- USE COMMA TO SEPARATE MULTIPLE DATABASE NAMES -->
     <parameter name="compressionLevel" value="9"/>
