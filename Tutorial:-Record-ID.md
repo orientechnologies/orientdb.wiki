@@ -1,4 +1,4 @@
-[Previous (Clusters)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters) - [Next (SQL Select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL)
+[Previous (Clusters)](Tutorial:-Clusters) - [Next (SQL Select)](Tutorial:-SQL)
 
 Each record in OrientDB has its own self-assigned unique ID within the database, called [[Record ID|Concepts#wiki-RecordID]] or RID. It is composed of two parts:
 
@@ -34,4 +34,4 @@ The [`load record`](Console-Command-Load-Record) command returns some useful inf
 - We have different field types: "salary" and "salary2" are floats, "employees" and "id" are integers, "name" is a string, "initialized" and "checkpoint" are booleans, and "created" is a date-time
 - The field "addresses" has been NOT LOADED and it's a LINK to another record #19:159. This is a [[relationship|Concepts#wiki-Relationships]] (explained later)!
 
-[Previous (Clusters)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Clusters) - [Next (SQL Select)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-SQL)
+[Previous (Clusters)](Tutorial:-Clusters) - [Next (SQL Select)](Tutorial:-SQL)
