@@ -4,13 +4,11 @@ We talked about classes, which is a logical concept in OrientDB. Another importa
 
 ###What is a cluster?
 
-A [cluster](Concepts#cluster) is a place where a group of records are stored. Perhaps the best equivalent in the relational world would be a *Table*, but a cluster can store heterogeneous records (i.e., records of different type/structure). For example, we may decide to store all Customers and Providers together in the same cluster. We may also use multiple clusters for the same type. For example, we may decide to store "new Orders received today" in a separate cluster from the other Orders. 
-
-By default, OrientDB will use one cluster per class. All the records of a class go in the same cluster which has the same name as the class.
+A [cluster](Concepts#cluster) is a place where a group of records are stored. Perhaps the best equivalent in the relational world would be a *Table*. By default, OrientDB will create one cluster per class. All the records of a class go in the same cluster which has the same name as the class.
 
 Understanding the concepts of class and clusters allows you to take advantage of the power of clusters while you're designing your new database.
 
-Even though the default strategy is that each class maps to one cluster, a class can rely on multiple clusters. This is because you can spawn records physically in multiple places. For example:
+Even though the default strategy is that each class maps to one cluster, a class can rely on multiple clusters. This is because you can spawn records physically in multiple places creating multiple clusters. For example:
 
 ![Class-Custer](http://www.orientdb.org/images/class-clusters.png)
 
@@ -35,7 +33,7 @@ The pros of using different physical places to store records are:
 - good partitioning allows you to reduce/remove the usage of indexes
 - parallel queries if on multiple disks
 
-There are three types of clusters:
+There are two types of clusters:
 - **Physical cluster** (or **local**), which is persistent because it writes directly to the file system. 
 - **Memory Cluster** where everything is volatile, and therefore will be lost to the termination of the process, or the server if the database is remote
 
