@@ -2,6 +2,8 @@
 
 Most NoSQL products have a custom query language. OrientDB, instead of inventing "Yet Another Query Language", started from plain SQL and extended it to support more complex concepts like Trees and Graphs. Why SQL? Because SQL is so already ubiquitous in the database developer world. Furthermore SQL is much more readable and concise than Map Reduce scripts.
 
+### Select
+
 To start, let's write a query that returns the same result as the previous `browse cluster ouser` and `browse class ouser`:
 ```sql
 select from OUser
@@ -43,6 +45,42 @@ select from Employee where gender = 'male' skip 20 limit 20
 select from Employee where gender = 'male' skip 40 limit 20
 ```
 Now that we have the basic skills to execute queries, let's see how to manage relationships.
+
+### Insert 
+OrientDB supports ANSI-92 syntax:
+```sql
+insert into Employee (name, surname, gender) values ('Jay', 'Miner', 'M')
+```
+
+And the simplified:
+```sql
+insert into Employee set name = 'Jay', surname = 'Miner', gender = 'M'
+```
+
+But since OrientDB was born for the web, can natively ingest a JSON:
+```sql
+insert into Employee content {name : 'Jay', surname : 'Miner', gender : 'M'}
+```
+
+### Update
+The ANSI-92 syntax is supported, example:
+```sql
+update Employee set local = true where city = 'London'
+```
+
+But also using JSON with the "merge" keyword to merge the input JSON with current record:
+
+```sql
+update Employee merge { local : true } where city = 'London'
+```
+### Delete
+This also respects the ANSI-92 compliant syntax:
+```sql
+delete Employee where city <> 'London'
+```
+
+### Other commands
+
 
 
 [[Previous (RecordID)|Tutorial:-Record-ID]] - [[Next (Relationships)|Tutorial:-Relationships]]
