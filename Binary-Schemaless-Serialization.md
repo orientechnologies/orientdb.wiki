@@ -124,6 +124,13 @@ The embedded collections is stored as an array of bytes that contain the seriali
 **type** the type of the types in the list or ANY if the type is unknown  
 **items** an array of value serialized by type or if the type is ANY the item will have it's own structure.  
 
+the item_data structure is:
+    +------------------+--------------+
+    | data_type:OType  | data:byte[]  |
+    +------------------+--------------+
+**data_type** the type of the data stored in the item.
+**data** the data stored with the format choose by the OType.
+
 ### EMBEDDEDMAP
 
 The link map allow to have as key the types:
@@ -199,7 +206,7 @@ value structure
 
 ### DATE
 
-The date is converted to second unix epoch,divided by 3600(seconds in a day) and stored as the type LONG
+The date is converted to second unix epoch,sum by 3600(epoch start at 1am) divided by 86400(seconds in a day) and stored as the type LONG
 
 ### DECIMAL
 
