@@ -2,10 +2,8 @@ OrientDB has several caching mechanisms that act at different levels. Look at th
 
 [[http://www.orientdb.org/images/caching.png]]
 
-- **Level-1 cache** is one per database instance (and per thread in multi-thread environment)
-- **Level-2 cache** is one per storage. This means that is shared by all database instances
-- **[[Storage|Concepts#storage]]**, depending by the implementation could cache. This is the case for the *Local Storage* (disk based) that caches file reads to reduce I/O requests
-- **OS File** Operative System caches I/O when using Memory Mapping techniques
+- **Local cache** is one per database instance (and per thread in multi-thread environment)
+- **[[Storage|Concepts#storage]]**, depending by the implementation could cache. This is the case for the **Local Storage** (disk based) that caches file reads to reduce I/O requests
 
 # How cache works?
 
@@ -15,8 +13,7 @@ OrientDB has several caching mechanisms that act at different levels. Look at th
 
 When the client application asks for a record OrientDB checks:
 - if a **transaction** is begun searches it inside the transaction changed records and returns it if found
-- if the **Level-1** cache is enabled and contains the requested record then return it
-- if the **Level-2** cache is enabled and contains the requested record then move the record inside the Level-1 cache (if enabled) and return it. In this case the record will be inside Level-1 cache until the database is closed when all the not dirty records will be re-moved to the Level-2 cache to be used by other database instances
+- if the **Local cache** cache is enabled and contains the requested record then return it
 - at this point the record is not in cache, then ask it to the **Storage** (disk, memory)
 
 ## Client-Server Mode (remote database) 
@@ -25,115 +22,37 @@ When the client application asks for a record OrientDB checks:
 
 When the client application asks for a record OrientDB checks:
 - if a **transaction** is begun searches it inside the transaction changed records and returns it if found
-- if the **Level-1** cache is enabled and contains the requested record then return it
-- if the **Level-2** cache is enabled and contains the requested record then move the record inside the Level-1 cache (if enabled) and return it. In this case the record will be inside Level-1 cache until the database is closed when all the not dirty records will be re-moved to the Level-2 cache to be used by other database instances
+- if the **Local cache** cache is enabled and contains the requested record then return it
 - at this point the record is not in cache, then ask it to the **Server** through a TCP/IP call
-- in the server if the **Level-1** cache is enabled and contains the requested record then return it
-- in the server if the **Level-2** cache is enabled and contains the requested record then move the record inside the Level-1 cache (if enabled) and return it. In this case the record will be inside Level-1 cache until the database is closed when all the not dirty records will be re-moved to the Level-2 cache to be used by other database instances
+- in the server if the **Local cache** cache is enabled and contains the requested record then return it
 - at this point the record is not in cache in the server too, then ask it to the **Storage** (disk, memory)
-
-# Concurrency
-
-In concurrent environment caching could throw problems when you need the freshest version of a record:
-- if you have only one JVM and one thread Caches can't be unaligned so always leave them on to improve performance
-- if you have only one JVM but multiple threads each thread owns a database instance with its Level-1 cache. Different Level-1 caches could contain different version of the same record. For this reason if you always need the last version of a record you can:
-    - completely [Disable Level-1 cache](#Disable_Level-1_cache)
-    - or unpin the record you don't want reside in cache using the [Manual control](#Manual_control)
-    - or, in Java, reload the record by using the API <code>record.reload()</code>
-- if you have multiple JVMs also Level-2 cache could be unaligned. For this reason if you always need the last version of a record you can:
-    - completely [Disable Level-1 cache](#Disable_Level-1_cache) and [Disable Level-2 cache](#Disable_Level-2_cache)
-    - or unpin the record you don't want reside in cache using the [Manual control](#Manual_control)
-    - or, in Java, reload the record by using the API <code>record.reload()</code>
-
-# Manual control
-
-You can manually control which records are cached. By default all records are cachable but by calling the <code>ORecord.unpin()</code> method you avoid the record to be parked in any cache.
-
-Example:
-```java
-// SAVE AND AUTO-CACHE IT FOLLOWING THE CONFIGURED STRATEGY
-new ODocument("Country").field("name", "Austria").save();
-
-// SAVE AND LEAVE IT IN CACHE
-new ODocument("Country").field("name", "Germany").save().pin();
-
-// SAVE AND FORGET IT
-new ODocument("Country").field("name", "Italy").save().unpin();
-```
 
 # Record cache
 
-## Level 1
+## Local cache
 
-Level-1 cache acts at database level. Each database instance has a Level-1 cache enabled by default. This cache keeps the used records.
+Local cache acts at database level. Each database instance has a Local cache cache enabled by default. This cache keeps the used records. Records will be removed from heap if 2 conditions will be satisfied:
 
-## Empty Level-1 cache
+1. There are no links to these records from outside of database.
+2. Java Virtual Machine has no enough memory to allocate for new data.
 
-To remove all the records in Level-1 cache you can invoke the <code>invalidate()</code> method:
+## Empty Local cache
+
+To remove all the records in Local cache you can invoke the <code>invalidate()</code> method:
 ```java
-db.getLevel1Cache().invalidate();
+db.getLocalCache().invalidate();
 ```
 
-### Disable Level-1 cache
+### Disable Local cache
 
-To disable it use the system property <code>cache.level1.enabled</code> by setting it at startup:
-```java
-java ... -Dcache.level1.enabled=false ...
-```
-or via code before to open the database:
-```java
-OGlobalConfiguration.CACHE_LEVEL1_ENABLED.setValue(false);
-```
-### Change size
+Disabling of local cache may lead to situation when 2 different instances of the same record will be loaded
+and OConcurrentModificationException may be thrown during record update even in single thread mode.
 
-Level-1 cache size is in terms of record entries. Default size is set to -1 that means no limit, but when the free Memory Heap is low then cache entries are freed automatically.
-
-To change the default size use the system property <code>cache.level1.size</code> by setting it at startup:
+To disable it use the system property <code>cache.local.enabled</code> by setting it at startup:
 ```java
-java ... -Dcache.level1.size=100 ...
+java ... -Dcache.local.enabled=false ...
 ```
 or via code before to open the database:
 ```java
-OGlobalConfiguration.CACHE_LEVEL1_SIZE.setValue(100);
-```
-
-## Level 2
-
-Level-2 cache acts at storage level and it's shared by all the database instances. Level-2 cache is enabled by default. This cache keeps the used records of all the database instances.
-### Strategy
-
-The Level2 cache strategy means what it does when a record is retrieved. It can be:
-- 0 = **pop** the record, the default
-- 1 = **copy** the record
-
-So by default the record is moved (pop) from Level2 cache to Level1 cache till the database close. In the case of "copy" (value=1) the record remains in Level2 cache for further concurrent threads. On high concurrency environment the "copy" strategy could improve performance at the cost of copy in terms of CPU + RAM.
-
-To change default strategy act globally changing the global parameter. Look at [[all the parameters|Performance-Tuning#parameters]] for more information.
-
-You can also set it per database cache via Java API calling:
-```java
-database.getLevel2Cache().setStrategy(STRATEGY.COPY_RECORD);
-```
-
-### Disable Level-2 cache
-
-To disable it use the system property <code>cache.level2.enabled</code> by setting it at startup:
-```java
-java ... -Dcache.level2.enabled=false ...
-```
-or via code before to open the database:
-```java
-OGlobalConfiguration.CACHE_LEVEL2_ENABLED.setValue(false);
-```
-### Change size
-
-Level-2 cache size is in terms of record entries. Default size is set to -1 that means no limit, but when the free Memory Heap is low then cache entries are freed automatically.
-
-To change the default size use the system property <code>cache.level2.size</code> by setting it at startup:
-```java
-java ... -Dcache.level2.size=100 ...
-```
-or via code before to open the database:
-```java
-OGlobalConfiguration.CACHE_LEVEL2_SIZE.setValue(100);
+OGlobalConfiguration.CACHE_LOCAL_ENABLED.setValue(false);
 ```
