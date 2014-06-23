@@ -20,7 +20,7 @@ a self signed cert. Use of CA signed certs is outside the scope of this document
 
     ```keytool -genkey -alias console -keystore orientdb-console.ks -keyalg RSA -keysize 2048 -validity 3650```
 
-4. Create a trust-store for the client, and import the broker's certificate. This establishes that the client "trusts" the broker:
+4. Create a trust-store for the client, and import the server's certificate. This establishes that the client "trusts" the server:
 
     ```keytool -import -alias server -keystore orientdb-console.ts -file orientdb.cert```
 
@@ -90,6 +90,12 @@ Properties:
 Use steps 3 and 4 from the "Setting up the Key and Trust Stores" section to create client certificates and trust of the server. Paths to the 
 stores will be client specific and do not need to be the same as the server.
 
+If you would like to use key and/or truststores other that the default JVM they should use instead:
+
+- ```client.ssl.keyStore```: Path to key store
+- ```client.ssl.keyStorePass```: Key store password
+- ```client.ssl.trustStore```: Path to trust store
+- ```client.ssl.trustStorePass```: Trust store password
 
 Example Java Command Line:
 
