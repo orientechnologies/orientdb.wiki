@@ -89,6 +89,7 @@ OrientDB always binds a special variable "orient" to use OrientDB services from 
 - **orient.getDatabase()**, returns the current [document database](http://www.orientechnologies.com/javadoc/latest/com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html) instance
 
 ### Execute a query
+Query is an idempotent command. To execute a query use the ```query()```method. Example:
 
 ```javascript
 return orient.getDatabase().query("select name from ouser");
@@ -101,7 +102,17 @@ Create a new function with name "getyUserRoles" with the parameter "user". Then 
 return orient.getDatabase().query("select roles from ouser where name = ?", name );
 ```
 
-The name parameter is bound as variable in Javascript! You can use this variable to build your query.
+The name parameter is bound as variable in Javascript. You can use this variable to build your query.
+
+### Execute a command
+
+Commands can be written in any language supported by JVM. By default OrientDB supports "SQL" and "Javascript".
+
+#### SQL Command
+```javascript
+var gdb = orient.getGraph();
+var results = gdb.command( "sql", "select from Employee where company = ?", [ "Orient Technologies" ] );
+```
 
 ## Write your own repository classes
 
