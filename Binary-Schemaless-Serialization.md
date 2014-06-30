@@ -3,12 +3,14 @@ The binary schemaless serialization is an attempt to define a serialization form
 The whole record is structured in three main segments
 
 
-    +---------------+---------------+-------------+
-    | version:byte  | header:byte[] | data:byte[] |
-    +---------------+---------------+-------------+
+    +---------------+------------------+---------------+-------------+
+    | version:byte  | className:string | header:byte[] | data:byte[] |
+    +---------------+------------------+---------------+-------------+
 
 ## Version
 1 byte that contain the version of the current record serialization, to allow progressive serialization upgrade
+## Class Name
+A String containing the name of the class of the record, if the record has no class will be just an empty string, the serialization of the string is the same of the String value
 
 ## Header
 The header contains the list of fields names of the current record with the association to the data location
@@ -80,6 +82,10 @@ This is stored as flat byte array copying the memory from the double memory
 
 The date is converted to millisecond unix epoch and stored as the type LONG
 
+### DATE
+
+The date is converted to second unix epoch,sum by 3600(epoch start at 1am) divided by 86400(seconds in a day) and stored as the type LONG
+
 ### STRING
 The string are stored as binary structure with UTF-8 encoding
 
@@ -105,11 +111,10 @@ The  embedded document is serialized calling the document serializer in recursiv
 
 embedded document
 
-    +---------------+-----------------------------+
-    | size:varint   | serialized_document:bytes[] |
-    +---------------+-----------------------------+
+    +-----------------------------+
+    | serialized_document:bytes[] |
+    +-----------------------------+
 
-**size** the number of bytes of the document  
 **serialized_document the bytes of the serialized document  
 
 ### EMBEDDEDLIST, EMBEDDEDSET
@@ -147,6 +152,7 @@ header structure
     | keyType:byte | keyValue:byte[]  |
     +--------------+------------------+
 
+**_Current implementation convert all the keys to string_**  
 **keyType** is the type of the key, can be only one of the listed type.  
 **keyValue** the value of the key serialized with the serializer of the type  
 
@@ -181,35 +187,32 @@ The link is stored as two 64 bit integer
 ### LINKMAP
 The link map allow to have as key the types:
 STRING,SHORT,INTEGER,LONG,BYTE,DATE,DECIMAL,DATETIME,DATA,FLOAT,DOUBLE
-the serialization of the map is divided in a header and a values
+the serialization of the linkmap is a list of entry
 
-    +---------------------------+-------------------------+
-    | header:headerStructure    | values:valueStructure   |
-    +---------------------------+-------------------------+
+    +----------------------------+
+    | values:link_map_entry[]    |
+    +----------------------------+
 
-header structure
+link_map_entry structure
 
-    +--------------+------------------+
-    | keyType:byte | keyValue:byte[]  |
-    +--------------+------------------+
+    +--------------+------------------+------------+
+    | keyType:byte | keyValue:byte[]  | link:LINK  |
+    +--------------+------------------+------------+
 
 **keyType** is the type of the key, can be only one of the listed type.  
 **keyValue** the value of the key serialized with the serializer of the type  
-
-value structure
-
-    +-------------+
-    |links:LINK[] |
-    +-------------+
-
-**links** array of link serialized with the format of LINK type
-
-### DATE
-
-The date is converted to second unix epoch,sum by 3600(epoch start at 1am) divided by 86400(seconds in a day) and stored as the type LONG
+**link** the link value store with the formant of a LINK
 
 ### DECIMAL
 
-The Decimal is serialized as string following the java string serialization
+The Decimal is converted to an integer and stored as scale and value (example "10234.546" is stored as scale "3" and value as:"10234546")
+
+    +---------------+-------------------+--------------+
+    | scale:byte[4] | valueSize:byte[4] | value:byte[] | 
+    +---------------+-------------------+--------------+
+
+**scale** an 4 byte integer that represent the scale of the value  
+**valueSize** the length of the value bytes  
+**value** the bytes that represent the value of the decimal in big-endian order.
 
 ### LINKBAG
