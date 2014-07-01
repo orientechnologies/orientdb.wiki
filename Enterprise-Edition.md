@@ -36,6 +36,9 @@ _NOTE: OrientDB Enterprise Plugin and OrientDB Server must be of the same versio
 
 ### Download
 Download the right OrientDB Workbench distribution, using the same Agent version:
+- Workbench Web Application v. **1.7.4**:
+ - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.7.4.zip/-/-)
+ - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.7.4.tar.gz/-/-)
 - Workbench Web Application v. **1.6.2**:
  - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.2.zip/-/-)
  - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.2.tar.gz/-/-)
