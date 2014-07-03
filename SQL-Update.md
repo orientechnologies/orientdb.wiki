@@ -5,7 +5,8 @@ Update one or more records into the current database. Remember that OrientDB can
 ```sql
 UPDATE <class>|cluster:<cluster>|<recordID> 
   [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <JSON>]
-  [LOCK default|record] [UPSERT] [WHERE <conditions>]
+  [UPSERT] [WHERE <conditions>]
+  [LOCK default|record] 
   [LIMIT <max-records>] [TIMEOUT <timeout>]
   [RETURN <returning> [<returning-expression>]] 
 ```
@@ -88,7 +89,7 @@ Update command can take a JSON as value to update:
 
 ### Example 10: Update a web counter, avoiding concurrent accesses
 ```sql
-    > UPDATE Counter INCREMENT viewes = 1 LOCK RECORD WHERE page='/downloads/'
+    > UPDATE Counter INCREMENT viewes = 1 WHERE page='/downloads/' LOCK RECORD
 ```
 ### Example 11: Usage of RETURN keyword
 
