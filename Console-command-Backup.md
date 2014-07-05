@@ -12,7 +12,21 @@ Where:
 - **bufferSize** the compression buffer size. Default is 1MB. Since v1.7.
 
 ## Backup API
-Backup command can be used in Java and any language on top of the JVM by using the class [ODatabaseExport](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java). Example:
+Backup can be executed in Java and any language on top of the JVM by using the method backup() against the database:
+
+```java
+db.backup(out, options, callable, listener, compressionLevel, bufferSize);
+```
+
+Where:
+- **out**: OutputStream used to write the backup content. Use a FileOutputStream to make the backup persistent on disk
+- **options**: Backup options as Map<String, Object> object
+- **callable**: Callback to execute when the database is locked
+iListener: Listener called for backup messages
+- **compressionLevel**: ZIP Compression level between 1 (the minimum) and 9 (maximum). The bigger is the compression, the smaller will be the final backup content, but will consume more CPU and time to execute
+- **bufferSize**: Buffer size in bytes, the bigger is the buffer, the more efficient will be the compression
+
+Example:
 
 ```java
 ODatabaseDocumentTx db = new ODatabaseDocumentTx("plocal:/temp/mydb");
@@ -25,9 +39,8 @@ try{
     }
   };
 
-  ODatabaseExport export = new ODatabaseExport(db, "/temp/export", listener);
-  export.exportDatabase
-  export.close();
+  OutputStream out = new FileOutputStream("/temp/mydb.zip");
+  db.backup(out,null,null,listener,9,2048);
 } finally {
    db.close();
 }
