@@ -22,6 +22,7 @@ Where:
 - [Backup Database](Console-Command-Backup)
 - [Restore Database](Console-Command-Restore)
 - [[Console-Commands|Console-Commands]]
+- [ODatabaseImport Java class](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseImport.java)
 
 ## Example
 
@@ -63,4 +64,27 @@ To fix it just drop the ORIDs class before to import the database:
 ```
 orientdb> drop class ORIDs
 orientdb> import database ...
+```
+
+
+## Import API
+Import command can be used in Java and any language on top of the JVM by using the class [ODatabaseImport](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseImport.java). Example:
+
+```java
+ODatabaseDocumentTx db = new ODatabaseDocumentTx("plocal:/temp/mydb");
+db.open("admin", "admin");
+try{
+  OCommandOutputListener listener = new OCommandOutputListener() {
+    @Override
+    public void onMessage(String iText) {
+      System.out.print(iText);
+    }
+  };
+
+  ODatabaseImport import = new ODatabaseImport(db, "/temp/export/export.json.gz", listener);
+  import.importDatabase();
+  import.close();
+} finally {
+   db.close();
+}
 ```
