@@ -66,7 +66,9 @@ try{
 - [Import Database](Console-Command-Import)
 - [Backup Database](Console-Command-Backup)
 - [Restore Database](Console-Command-Restore)
-- [[Console-Commands|Console-Commands]]
+- [[Console Commands|Console-Commands]]
+- [ODatabaseExport Java class](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java)
+
 
 ## Examples ##
 
