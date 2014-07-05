@@ -8,15 +8,22 @@ Once exported, use the [[Import|Console-Command-Import]] to restore it. The data
 By default the export command exports the full database, but there are some flags to disable some parts.
 
 ```
-    export database <output-file> [-excludeAll] [-includeClass <class-name>*] [-excludeClass <class-name>*]
-      [-includeCluster <cluster-name>*] [-excludeCluster <cluster-name>*]
-      [-includeInfo <true|false>] [-includeClusterDefinitions <true|false>] [-includeSchema <true|false>]
-      [-includeSecurity <true|false>] [-includeRecords <true|false>]
-      [-includeIndexDefinitions <true|false>] [-includeManualIndexes <true|false>]
+export database <output-file> [-excludeAll] 
+      [-includeClass <class-name>*]
+      [-excludeClass <class-name>*]
+      [-includeCluster <cluster-name>*]
+      [-excludeCluster <cluster-name>*]
+      [-includeInfo <true|false>] 
+      [-includeClusterDefinitions <true|false>]
+      [-includeSchema <true|false>]
+      [-includeSecurity <true|false>]
+      [-includeRecords <true|false>]
+      [-includeIndexDefinitions <true|false>]
+      [-includeManualIndexes <true|false>]
 ```
 
 Where:
-- *output-file* is the output file path
+- **output-file* is the output file path
 - *-excludeAll* exclude everything. This is useful to export only few things. Instead of exclude all the feature it's much easier exclude all, and include what you're interested. Example: "-excludeAll -includeSchema" to export the schema only. Available since v1.7.
 - *-includeClass* includes few classes to export. Class names must be separated by spaces
 - *-excludeClass* excludes few classes to export. Class names must be separated by spaces
@@ -29,6 +36,29 @@ Where:
 - *-includeRecords* includes or not record contents
 - *-includeIndexDefinitions* includes or not database's index definition
 - *-includeManualIndexes* includes or not manual index contents
+
+
+## Export API
+Export command can be used in Java and any language on top of the JVM by using the class [ODatabaseExport](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java). Example:
+
+```java
+ODatabaseDocumentTx db = new ODatabaseDocumentTx("plocal:/temp/mydb");
+db.open("admin", "admin");
+try{
+  OCommandOutputListener listener = new OCommandOutputListener() {
+    @Override
+    public void onMessage(String iText) {
+      System.out.print(iText);
+    }
+  };
+
+  ODatabaseExport export = new ODatabaseExport(db, "/temp/export", listener);
+  export.exportDatabase
+  export.close();
+} finally {
+   db.close();
+}
+```
 
 ## See also
 - [[Export File Format|Export-Format]]
@@ -65,6 +95,10 @@ Export of database completed.
 ```
 ### Export the database's functions only ###
 ```
-orientdb> export database functions.gz -includeClass=OFunction -includeInfo=false -includeClusterDefinitions=false -includeSchema=false 
-                                       -includeIndexDefinitions=false -includeManualIndexes=false
+orientdb> export database functions.gz -includeClass=OFunction 
+                 -includeInfo=false 
+                 -includeClusterDefinitions=false
+                 -includeSchema=false 
+                 -includeIndexDefinitions=false
+                 -includeManualIndexes=false
 ```
