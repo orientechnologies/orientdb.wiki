@@ -9,6 +9,13 @@ restore database <backup-file>
 Where:
 - *backup-file* is the backup input file path to restore
 
+## Example
+
+```
+orientdb> restore database /backups/mydb.zip
+
+Restore executed in 6,33 seconds
+```
 
 ## Restore API
 Restore can be executed in Java and any language on top of the JVM by using the method restore() against the database instance:
@@ -50,11 +57,3 @@ try{
 - [Export Database](Console-command-Export)
 - [Import Database](Console-command-Import)
 - [[Console-Commands|Console-Commands]]
-
-## Example
-
-```
-orientdb> restore database /backups/mydb.zip
-
-Restore executed in 6,33 seconds
-```
