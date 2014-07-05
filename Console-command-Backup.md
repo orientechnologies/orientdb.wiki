@@ -11,6 +11,17 @@ Where:
 - **compressionLevel** the compression level between 0 and 9. Default is 9. Since v1.7.
 - **bufferSize** the compression buffer size. Default is 1MB. Since v1.7.
 
+
+## Example ##
+
+```sql
+orientdb> backup database /backups/mydb.zip
+
+Backuping current database to: database mydb.zip...
+
+Backup executed in 0,52 seconds
+```
+
 ## Backup API
 Backup can be executed in Java and any language on top of the JVM by using the method backup() against the database instance:
 
@@ -52,13 +63,3 @@ try{
 - [Import Database](Console-command-Import)
 - [[Console-Commands|Console-Commands]]
 - [ODatabaseExport Java class](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java)
-
-## Example ##
-
-```sql
-orientdb> backup database /backups/mydb.zip
-
-Backuping current database to: database mydb.zip...
-
-Backup executed in 0,52 seconds
-```
