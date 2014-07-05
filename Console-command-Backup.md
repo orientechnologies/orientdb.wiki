@@ -12,7 +12,7 @@ Where:
 - **bufferSize** the compression buffer size. Default is 1MB. Since v1.7.
 
 ## Backup API
-Backup can be executed in Java and any language on top of the JVM by using the method backup() against the database:
+Backup can be executed in Java and any language on top of the JVM by using the method backup() against the database instance:
 
 ```java
 db.backup(out, options, callable, listener, compressionLevel, bufferSize);
@@ -23,7 +23,7 @@ Where:
 - **options**: Backup options as Map<String, Object> object
 - **callable**: Callback to execute when the database is locked
 iListener: Listener called for backup messages
-- **compressionLevel**: ZIP Compression level between 1 (the minimum) and 9 (maximum). The bigger is the compression, the smaller will be the final backup content, but will consume more CPU and time to execute
+- **compressionLevel**: ZIP Compression level between 0 (no compression) and 9 (maximum). The bigger is the compression, the smaller will be the final backup content, but will consume more CPU and time to execute
 - **bufferSize**: Buffer size in bytes, the bigger is the buffer, the more efficient will be the compression
 
 Example:
