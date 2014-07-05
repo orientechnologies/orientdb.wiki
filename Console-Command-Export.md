@@ -90,10 +90,10 @@ try{
   };
 
   ODatabaseExport export = new ODatabaseExport(db, "/temp/export", listener);
-  export.exportDatabase
+  export.exportDatabase();
   export.close();
 } finally {
-   db.close();
+  db.close();
 }
 ```
 
