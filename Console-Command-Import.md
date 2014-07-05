@@ -85,6 +85,6 @@ try{
   import.importDatabase();
   import.close();
 } finally {
-   db.close();
+  db.close();
 }
 ```
