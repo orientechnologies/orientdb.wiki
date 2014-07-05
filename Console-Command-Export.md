@@ -39,37 +39,6 @@ Where:
 - **-includeManualIndexes** includes or not manual index contents
 
 
-## Export API
-Export command can be used in Java and any language on top of the JVM by using the class [ODatabaseExport](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java). Example:
-
-```java
-ODatabaseDocumentTx db = new ODatabaseDocumentTx("plocal:/temp/mydb");
-db.open("admin", "admin");
-try{
-  OCommandOutputListener listener = new OCommandOutputListener() {
-    @Override
-    public void onMessage(String iText) {
-      System.out.print(iText);
-    }
-  };
-
-  ODatabaseExport export = new ODatabaseExport(db, "/temp/export", listener);
-  export.exportDatabase
-  export.close();
-} finally {
-   db.close();
-}
-```
-
-## See also
-- [[Export File Format|Export-Format]]
-- [Import Database](Console-Command-Import)
-- [Backup Database](Console-Command-Backup)
-- [Restore Database](Console-Command-Restore)
-- [[Console Commands|Console-Commands]]
-- [ODatabaseExport Java class](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java)
-
-
 ## Examples ##
 
 ### Export the entire database ###
@@ -105,3 +74,33 @@ orientdb> export database functions.gz -includeClass=OFunction
                  -includeIndexDefinitions=false
                  -includeManualIndexes=false
 ```
+
+## Export API
+Export command can be used in Java and any language on top of the JVM by using the class [ODatabaseExport](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java). Example:
+
+```java
+ODatabaseDocumentTx db = new ODatabaseDocumentTx("plocal:/temp/mydb");
+db.open("admin", "admin");
+try{
+  OCommandOutputListener listener = new OCommandOutputListener() {
+    @Override
+    public void onMessage(String iText) {
+      System.out.print(iText);
+    }
+  };
+
+  ODatabaseExport export = new ODatabaseExport(db, "/temp/export", listener);
+  export.exportDatabase
+  export.close();
+} finally {
+   db.close();
+}
+```
+
+## See also
+- [[Export File Format|Export-Format]]
+- [Import Database](Console-Command-Import)
+- [Backup Database](Console-Command-Backup)
+- [Restore Database](Console-Command-Restore)
+- [[Console Commands|Console-Commands]]
+- [ODatabaseExport Java class](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java)
