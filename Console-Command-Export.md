@@ -8,7 +8,8 @@ Once exported, use the [[Import|Console-Command-Import]] to restore it. The data
 By default the export command exports the full database, but there are some flags to disable some parts.
 
 ```
-export database <output-file> [-excludeAll] 
+export database <output-file> 
+      [-excludeAll] 
       [-includeClass <class-name>*]
       [-excludeClass <class-name>*]
       [-includeCluster <cluster-name>*]
@@ -23,19 +24,19 @@ export database <output-file> [-excludeAll]
 ```
 
 Where:
-- **output-file* is the output file path
-- *-excludeAll* exclude everything. This is useful to export only few things. Instead of exclude all the feature it's much easier exclude all, and include what you're interested. Example: "-excludeAll -includeSchema" to export the schema only. Available since v1.7.
-- *-includeClass* includes few classes to export. Class names must be separated by spaces
-- *-excludeClass* excludes few classes to export. Class names must be separated by spaces
-- *-includeCluster* includes few clusters to export. Cluster names must be separated by spaces
-- *-excludeCluster* excludes few clusters to export. Cluster names must be separated by spaces
-- *-includeInfo* includes or not database's information
-- *-includeClusterDefinitions* includes or not definitions of clusters
-- *-includeSchema* includes or not the database's schema
-- *-includeSecurity* includes or not database's security
-- *-includeRecords* includes or not record contents
-- *-includeIndexDefinitions* includes or not database's index definition
-- *-includeManualIndexes* includes or not manual index contents
+- **output-file** is the output file path
+- **-excludeAll** exclude everything. This is useful to export only few things. Instead of exclude all the feature it's much easier exclude all, and include what you're interested. Example: "-excludeAll -includeSchema" to export the schema only. Available since v1.7.
+- **-includeClass** includes few classes to export. Class names must be separated by spaces
+- **-excludeClass** excludes few classes to export. Class names must be separated by spaces
+- **-includeCluster** includes few clusters to export. Cluster names must be separated by spaces
+- **-excludeCluster** excludes few clusters to export. Cluster names must be separated by spaces
+- **-includeInfo** includes or not database's information
+- **-includeClusterDefinitions** includes or not definitions of clusters
+- **-includeSchema** includes or not the database's schema
+- **-includeSecurity** includes or not database's security
+- **-includeRecords** includes or not record contents
+- **-includeIndexDefinitions** includes or not database's index definition
+- **-includeManualIndexes** includes or not manual index contents
 
 
 ## Export API
