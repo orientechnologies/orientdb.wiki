@@ -64,7 +64,7 @@ Create the property 'friends' of type 'EMBEDDEDMAP' in class 'Profile'. The link
 CREATE PROPERTY profile.friends EMBEDDEDMAP Profile
 ```
 
-To remove a property use the [SQLRemoveProperty Remove Property](<linked-type>|<linked-class>]}}}) command.
+To remove a property use the [[SQL Remove Property]] command.
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
