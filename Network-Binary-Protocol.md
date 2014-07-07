@@ -343,7 +343,7 @@ Typically the credentials are those of the OrientDB server administrator. This i
 This is the first operation requested by the client when it needs to work with the server instance. It returns the session id of the client.
 
 ```
-Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(user-name:string)(user-password:string)
+Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(user-name:string)(user-password:string)
 Response: (session-id:int)
 ```
 Where:
@@ -351,6 +351,7 @@ Where:
 - client's *driver-version* as string. Example: "1.0rc8-SNAPSHOT"
 - client's *protocol-version* as short. Example: 7
 - client's *client-id* as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
+- client's *serialization-impl* the serialization format required by the client.
 - *user-name* as string. Example: "root"
 - *user-password* as string. Example: "kdsjkkasjad"
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
@@ -360,7 +361,7 @@ Typically the credentials are those of the OrientDB server administrator. This i
 This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [[clusters|Concepts#wiki-Cluster]].
 
 ```
-Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
+Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
 Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)](cluster-config:bytes)(orientdb-release:string)
 ```
 Where:
@@ -368,6 +369,7 @@ Where:
 - client's **driver-version** as string. Example: "1.0rc8-SNAPSHOT"
 - client's **protocol-version** as short. Example: 7
 - client's **client-id** as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
+- client's *serialization-impl* the serialization format required by the client.
 - **database-name** as string. Example: "demo"
 - **database-type** as string, can be 'document' or 'graph' (since version 8). Example: "document"
 - **user-name** as string. Example: "admin"
@@ -806,6 +808,9 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # History
+## Version 22
+ - REQUEST_CONNECT and REQUEST_OPEN now send the document serialization format that the client require
+
 ## Version 21
 - REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR (which is used to iterate through SBTree) now gets "pageSize" as int as last argument. Version 20 had a fixed pageSize=5. The new version provides configurable pageSize by client. Default pageSize value for protocol=20 has been changed to 128.
 
@@ -846,6 +851,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 # Compatibility
 
 Current release of OrientDB server supports older client versions.
+- version 22: 100% compatible 2.0-SNAPSHOT
 - version 21: 100% compatible 1.7-SNAPSHOT
 - version 20: 100% compatible 1.7rc1-SNAPSHOT
 - version 19: 100% compatible 1.6.1-SNAPSHOT
