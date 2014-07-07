@@ -84,7 +84,7 @@ The date is converted to millisecond unix epoch and stored as the type LONG
 
 ### DATE
 
-The date is converted to second unix epoch,sum by 3600(epoch start at 1am) divided by 86400(seconds in a day) and stored as the type LONG
+The date is converted to second unix epoch,moved at midnight UTC+0, divided by 86400(seconds in a day) and stored as the type LONG
 
 ### STRING
 The string are stored as binary structure with UTF-8 encoding
