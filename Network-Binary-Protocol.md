@@ -1,4 +1,4 @@
-Current protocol version for 1.7-SNAPSHOT: **21**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 1.7-SNAPSHOT: **22**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
 - [Introduction](#introduction)
