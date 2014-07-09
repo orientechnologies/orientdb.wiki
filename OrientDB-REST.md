@@ -43,13 +43,13 @@ Results are always in [JSON](http://en.wikipedia.org/wiki/JSON) format. Support 
 Example:
 
 ```json
-    {
-      "@type"  : "d"
-      "Name"   : "Test",
-      "Data"   : { "@type": "d",
-                   "value": 0 },
-      "@class" : "SimpleEntity"
-    }
+{
+  "@type"  : "d"
+  "Name"   : "Test",
+  "Data"   : { "@type": "d",
+               "value": 0 },
+  "@class" : "SimpleEntity"
+}
 ```
 
 [JSONP](http://en.wikipedia.org/wiki/JSONP) is also supported by adding a *callback* parameter to the request (containing the callback function name).
@@ -76,7 +76,8 @@ Since OrientDB supports also schema-less/hybrid modes how to manage types? JSON 
 
 The answer is using the special field **"@fieldTypes"** as string containing all the field types separated by comma. Example:
 ```json
-    { "@class":"Account", "date": 1350426789, "amount": 100.34, "@fieldTypes": "date=t,amount=c" }
+{ "@class":"Account", "date": 1350426789, "amount": 100.34,
+  "@fieldTypes": "date=t,amount=c" }
 ```
 
 The supported special types are:
@@ -102,7 +103,7 @@ Syntax: `http://<server>:[<port>]/connect/<database>`
 #### Example ###
 
 HTTP GET request: `http://localhost:2480/connect/demo`
-HTTP response: 200 if ok, otherwise 401.
+HTTP response: 204 if ok, otherwise 401.
 
 ## Database ##
 
@@ -110,21 +111,21 @@ HTTP response: 200 if ok, otherwise 401.
 HTTP GET request: `http://localhost:2480/database/demo`
 HTTP response:
 ```json
-    {
-        "server": {
-            "version": "1.1.0-SNAPSHOT",
-            "osName": "Windows 7",
-            "osVersion": "6.1",
-            "osArch": "amd64",
-            "javaVendor": "Oracle Corporation",
-            "javaVersion": "23.0-b21"
-        }, "classes": [
-        {
-          "id": 0, 
-          "name": "ORole", 
-          "clusters": [3], 
-          "defaultCluster": 3, "records": 0}, 
-    ...
+{
+  "server": {
+    "version": "1.1.0-SNAPSHOT",
+    "osName": "Windows 7",
+    "osVersion": "6.1",
+    "osArch": "amd64",
+    "javaVendor": "Oracle Corporation",
+    "javaVersion": "23.0-b21"
+  }, "classes": [
+  {
+    "id": 0, 
+    "name": "ORole", 
+    "clusters": [3], 
+    "defaultCluster": 3, "records": 0}, 
+...
 ```
 
 ## Class ##
@@ -137,19 +138,19 @@ Syntax: `http://<server>:[<port>]/class/<database>/<class-name>`
 
 HTTP response:
 ```json
-    { "class": {
-        "name": "<class-name>"
-        "properties": [
-          { "name": <property-name>,
-            "type": <property-type>,
-            "mandatory": <mandatory>,
-            "notNull": <not-null>,
-            "min": <min>,
-            "max": <max>
-          }
-        ]
+{ "class": {
+    "name": "<class-name>"
+    "properties": [
+      { "name": <property-name>,
+        "type": <property-type>,
+        "mandatory": <mandatory>,
+        "notNull": <not-null>,
+        "min": <min>,
+        "max": <max>
       }
-    }
+    ]
+  }
+}
 ```
 For more information about properties look at the [[supported types|Types]], or see the [[SQL Create property|SQL-Create-Property]] page for text values to be used when getting or posting class commands 
 
@@ -159,69 +160,69 @@ HTTP GET request: `http://localhost:2480/class/demo/OFunction`
 HTTP response:
 ```json
 {
-    "name": "OFunction",
-    "superClass": "",
-    "alias": null,
-    "abstract": false,
-    "strictmode": false,
-    "clusters": [
-        7
-    ],
-    "defaultCluster": 7,
-    "records": 0,
-    "properties": [
-        {
-            "name": "language",
-            "type": "STRING",
-            "mandatory": false,
-            "readonly": false,
-            "notNull": false,
-            "min": null,
-            "max": null,
-            "collate": "default"
-        },
-        {
-            "name": "name",
-            "type": "STRING",
-            "mandatory": false,
-            "readonly": false,
-            "notNull": false,
-            "min": null,
-            "max": null,
-            "collate": "default"
-        },
-        {
-            "name": "idempotent",
-            "type": "BOOLEAN",
-            "mandatory": false,
-            "readonly": false,
-            "notNull": false,
-            "min": null,
-            "max": null,
-            "collate": "default"
-        },
-        {
-            "name": "code",
-            "type": "STRING",
-            "mandatory": false,
-            "readonly": false,
-            "notNull": false,
-            "min": null,
-            "max": null,
-            "collate": "default"
-        },
-        {
-            "name": "parameters",
-            "linkedType": "STRING",
-            "type": "EMBEDDEDLIST",
-            "mandatory": false,
-            "readonly": false,
-            "notNull": false,
-            "min": null,
-            "max": null,
-            "collate": "default"
-        }
-    ]
+  "name": "OFunction",
+  "superClass": "",
+  "alias": null,
+  "abstract": false,
+  "strictmode": false,
+  "clusters": [
+    7
+  ],
+  "defaultCluster": 7,
+  "records": 0,
+  "properties": [
+    {
+      "name": "language",
+      "type": "STRING",
+      "mandatory": false,
+      "readonly": false,
+      "notNull": false,
+      "min": null,
+      "max": null,
+      "collate": "default"
+    },
+    {
+      "name": "name",
+      "type": "STRING",
+      "mandatory": false,
+      "readonly": false,
+      "notNull": false,
+      "min": null,
+      "max": null,
+      "collate": "default"
+    },
+    {
+      "name": "idempotent",
+      "type": "BOOLEAN",
+      "mandatory": false,
+      "readonly": false,
+      "notNull": false,
+      "min": null,
+      "max": null,
+      "collate": "default"
+    },
+    {
+      "name": "code",
+      "type": "STRING",
+      "mandatory": false,
+      "readonly": false,
+      "notNull": false,
+      "min": null,
+      "max": null,
+      "collate": "default"
+    },
+    {
+      "name": "parameters",
+      "linkedType": "STRING",
+      "type": "EMBEDDEDLIST",
+      "mandatory": false,
+      "readonly": false,
+      "notNull": false,
+      "min": null,
+      "max": null,
+      "collate": "default"
+    }
+  ]
 }
 ```
 ### POST - Class ###
@@ -252,23 +253,23 @@ Syntax: `http://<server>:[<port>]/property/<database>/<class-name>/`
 
 *Requires a JSON document post request content*:
 ```json
-    {
-        "fieldName": {
-            "propertyType": "<property-type>"
-        },
-        "fieldName": {
-            "propertyType": "LINK",
-            "linkedClass": "<linked-class>"
-        },
-        "fieldName": {
-            "propertyType": "<LINKMAP|LINKLIST|LINKSET>",
-            "linkedClass": "<linked-class>"
-        },
-        "fieldName": {
-            "propertyType": "<LINKMAP|LINKLIST|LINKSET>",
-            "linkedType": "<linked-type>"
-        }
-    }
+{
+  "fieldName": {
+      "propertyType": "<property-type>"
+  },
+  "fieldName": {
+      "propertyType": "LINK",
+      "linkedClass": "<linked-class>"
+  },
+  "fieldName": {
+      "propertyType": "<LINKMAP|LINKLIST|LINKSET>",
+      "linkedClass": "<linked-class>"
+  },
+  "fieldName": {
+      "propertyType": "<LINKMAP|LINKLIST|LINKSET>",
+      "linkedType": "<linked-type>"
+  }
+}
 ```
 
 #### Example ##
@@ -292,31 +293,31 @@ HTTP response: `1`
 HTTP POST request: `http://localhost:2480/class/demo/`
 HTTP POST content:
 ```json
-    {
-        "name": {
-            "propertyType": "STRING"
-        },
-        "father": {
-            "propertyType": "LINK",
-            "linkedClass": "Person"
-        },
-        "addresses": {
-            "propertyType": "LINKMAP",
-            "linkedClass": "Address"
-        },
-        "examsRatings": {
-            "propertyType": "LINKMAP",
-            "linkedType": "INTEGER"
-        }
-        "events": {
-            "propertyType": "LINKLIST",
-            "linkedType": "DATE"
-        }
-        "family": {
-            "propertyType": "LINKLIST",
-            "linkedClass": "Person"
-        }
-    ...
+{
+  "name": {
+      "propertyType": "STRING"
+  },
+  "father": {
+      "propertyType": "LINK",
+      "linkedClass": "Person"
+  },
+  "addresses": {
+      "propertyType": "LINKMAP",
+      "linkedClass": "Address"
+  },
+  "examsRatings": {
+      "propertyType": "LINKMAP",
+      "linkedType": "INTEGER"
+  }
+  "events": {
+      "propertyType": "LINKLIST",
+      "linkedType": "DATE"
+  }
+  "family": {
+      "propertyType": "LINKLIST",
+      "linkedClass": "Person"
+  }
+...
 ```
 HTTP response: `6`
 
@@ -336,19 +337,19 @@ HTTP GET request: `http://localhost:2480/cluster/demo/Address`
 
 HTTP response:
 ```json
-    { "schema": {
-        "id": 5, 
-        "name": "Address"
-      }, 
-      "result": [{
-          "_id": "11:0", 
-          "_ver": 0, 
-          "@class": "Address", 
-          "type": "Residence", 
-          "street": "Piazza Navona, 1", 
-          "city": "12:0"
-        }
-    ...
+{ "schema": {
+    "id": 5, 
+    "name": "Address"
+  }, 
+  "result": [{
+      "_id": "11:0", 
+      "_ver": 0, 
+      "@class": "Address", 
+      "type": "Residence", 
+      "street": "Piazza Navona, 1", 
+      "city": "12:0"
+    }
+...
 ```
 
 ## Command ##
@@ -496,19 +497,19 @@ HTTP GET request: `http://localhost:2480/database/demo`
 
 HTTP response:
 ```json
-    {"classes": [
-        {
-          "id": 0, 
-          "name": "ORole", 
-          "clusters": [3], 
-          "defaultCluster": 3, "records": 0}, 
-        {
-          "id": 1, 
-          "name": "OUser", 
-          "clusters": [4], 
-          "defaultCluster": 4, "records": 0}, 
-        {
-    ...
+{"classes": [
+  {
+    "id": 0, 
+    "name": "ORole", 
+    "clusters": [3], 
+    "defaultCluster": 3, "records": 0}, 
+  {
+    "id": 1, 
+    "name": "OUser", 
+    "clusters": [4], 
+    "defaultCluster": 4, "records": 0}, 
+  {
+...
 ```
 ### POST - Database ###
 
@@ -525,19 +526,19 @@ Syntax for the url `http://<server>:
 HTTP POST request: `http://localhost:2480/database/demo2/local`
 HTTP response:
 ```json
-    {"classes": [
-        {
-          "id": 0, 
-          "name": "ORole", 
-          "clusters": [3], 
-          "defaultCluster": 3, "records": 0}, 
-        {
-          "id": 1, 
-          "name": "OUser", 
-          "clusters": [4], 
-          "defaultCluster": 4, "records": 0}, 
-        {
-    ...
+{ "classes": [
+  {
+    "id": 0, 
+    "name": "ORole", 
+    "clusters": [3], 
+    "defaultCluster": 3, "records": 0}, 
+  {
+    "id": 1, 
+    "name": "OUser", 
+    "clusters": [4], 
+    "defaultCluster": 4, "records": 0}, 
+  {
+...
 ```
 ### DELETE - Database ###
 
@@ -580,16 +581,16 @@ HTTP POST request: `http://localhost:2480/import/`
 HTTP response: returns a JSON object containing the result text
 *Success*:
 ```json
-    {
-    "responseText": "Database imported correctly"
-    }
+{
+  "responseText": "Database imported correctly"
+}
 ```
 
 _Fail::
 ```json
-    {
-    "responseText": "Error message"
-    }
+{
+  "responseText": "Error message"
+}
 ```
 <a name="disconnect"/>
 
@@ -613,10 +614,10 @@ a15b5e6bb7d06bd5d6c35db97e51400b
 HTTP GET request: `http://localhost:2480/listDatabases`
 HTTP response:
 ```json
-    {
-      "@type": "d", "@version": 0, 
-        "databases": ["demo", "temp"]
-          }
+{
+  "@type": "d", "@version": 0, 
+    "databases": ["demo", "temp"]
+      }
 ```
 
 ## Disconnect
@@ -649,20 +650,20 @@ HTTP GET request: `http://localhost:2480/document/demo/9:0`
 HTTP response can be:
 - HTTP Code 200, with the document in JSON format in the payload, such as:
 ```json
-    {
-      "_id": "9:0", 
-      "_ver": 2, 
-      "@class": "Profile", 
-      "nick": "GGaribaldi", 
-      "followings": [], 
-      "followers": [], 
-      "name": "Giuseppe", 
-      "surname": "Garibaldi", 
-      "location": "11:0", 
-      "invitedBy": null, 
-      "sex": "male", 
-      "online": true
-    }
+{
+  "_id": "9:0", 
+  "_ver": 2, 
+  "@class": "Profile", 
+  "nick": "GGaribaldi", 
+  "followings": [], 
+  "followers": [], 
+  "name": "Giuseppe", 
+  "surname": "Garibaldi", 
+  "location": "11:0", 
+  "invitedBy": null, 
+  "sex": "male", 
+  "online": true
+}
 ```
 - HTTP Code 404, if the document was not found
 
@@ -697,19 +698,19 @@ Syntax: `http://<server>:[<port>]/document/<database>`
 
 HTTP POST request: `http://localhost:2480/document/demo`
 ```json
-    content: 
-    {
-      "@class": "Profile", 
-      "nick": "GGaribaldi", 
-      "followings": [], 
-      "followers": [], 
-      "name": "Giuseppe", 
-      "surname": "Garibaldi", 
-      "location": "11:0", 
-      "invitedBy": null, 
-      "sex": "male", 
-      "online": true
-    }
+  content: 
+  {
+    "@class": "Profile", 
+    "nick": "GGaribaldi", 
+    "followings": [], 
+    "followers": [], 
+    "name": "Giuseppe", 
+    "surname": "Garibaldi", 
+    "location": "11:0", 
+    "invitedBy": null, 
+    "sex": "male", 
+    "online": true
+  }
 ```
 HTTP response, as the document created with the assigned [[RecordID|Concepts#wiki-recordID]] as @rid:
 ```
@@ -740,29 +741,29 @@ Where:
 
 HTTP PUT request: `http://localhost:2480/document/demo/9:0`
 ```json
-    content: 
-    {
-      "@class": "Profile", 
-      "@version": 3, 
-      "nick": "GGaribaldi", 
-      "followings": [], 
-      "followers": [], 
-      "name": "Giuseppe", 
-      "online": true
-    }
+content: 
+{
+  "@class": "Profile", 
+  "@version": 3, 
+  "nick": "GGaribaldi", 
+  "followings": [], 
+  "followers": [], 
+  "name": "Giuseppe", 
+  "online": true
+}
 ```
 HTTP response, as the updated document with the updated @version field (Since v1.6):
 ```json
-    content: 
-    {
-      "@class": "Profile", 
-      "@version": 4, 
-      "nick": "GGaribaldi", 
-      "followings": [], 
-      "followers": [], 
-      "name": "Giuseppe", 
-      "online": true
-    }
+content: 
+{
+  "@class": "Profile", 
+  "@version": 4, 
+  "nick": "GGaribaldi", 
+  "followings": [], 
+  "followers": [], 
+  "name": "Giuseppe", 
+  "online": true
+}
 ```
 ### DELETE - Document ###
 
@@ -796,20 +797,20 @@ HTTP GET request: `http://localhost:2480/documentbyclass/demo/Profile/0`
 
 HTTP response:
 ```json
-    {
-      "_id": "9:0", 
-      "_ver": 2, 
-      "@class": "Profile", 
-      "nick": "GGaribaldi", 
-      "followings": [], 
-      "followers": [], 
-      "name": "Giuseppe", 
-      "surname": "Garibaldi", 
-      "location": "11:0", 
-      "invitedBy": null, 
-      "sex": "male", 
-      "online": true
-    }
+{
+  "_id": "9:0", 
+  "_ver": 2, 
+  "@class": "Profile", 
+  "nick": "GGaribaldi", 
+  "followings": [], 
+  "followers": [], 
+  "name": "Giuseppe", 
+  "surname": "Garibaldi", 
+  "location": "11:0", 
+  "invitedBy": null, 
+  "sex": "male", 
+  "online": true
+}
 ```
 
 
@@ -873,10 +874,10 @@ Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 HTTP GET request: `http://localhost:2480/dictionary/test`
 HTTP response:
 ```json
-    {
-      "name" : "Jay",
-      "surname" : "Miner"
-    }
+{
+  "name" : "Jay",
+  "surname" : "Miner"
+}
 ```
 
 ### PUT - Index ###
@@ -932,23 +933,23 @@ HTTP GET request: `http://localhost:2480/query/demo/sql/select from Profile`
 
 HTTP response:
 ```json
-    { "result": [
-    {
-      "_id": "-3:1", 
-      "_ver": 0, 
-      "@class": "Address", 
-      "type": "Residence", 
-      "street": "Piazza di Spagna", 
-      "city": "-4:0"
-    },
-    {
-      "_id": "-3:2", 
-      "_ver": 0, 
-      "@class": "Address", 
-      "type": "Residence", 
-      "street": "test", 
-      "city": "-4:1"
-    }] }
+{ "result": [
+{
+  "_id": "-3:1", 
+  "_ver": 0, 
+  "@class": "Address", 
+  "type": "Residence", 
+  "street": "Piazza di Spagna", 
+  "city": "-4:0"
+},
+{
+  "_id": "-3:2", 
+  "_ver": 0, 
+  "@class": "Address", 
+  "type": "Residence", 
+  "street": "test", 
+  "city": "-4:1"
+}] }
 ```
 
 The same query with the limit to maximum 20 results using the fetch plan *:-1 that means load all recursively:
@@ -968,23 +969,23 @@ Syntax: `http://<server>:[<port>]/server`
 HTTP GET request: `http://localhost:2480/server`
 HTTP response:
 ```json
-    {
-      "connections": [{
-        "id": "4", 
-        "id": "4", 
-        "remoteAddress": "0:0:0:0:0:0:0:1:52504", 
-        "db": "-", 
-        "user": "-", 
-        "protocol": "HTTP-DB", 
-        "totalRequests": "1", 
-        "commandInfo": "Server status", 
-        "commandDetail": "-", 
-        "lastCommandOn": "2010-05-26 05:08:58", 
-        "lastCommandInfo": "-", 
-        "lastCommandDetail": "-", 
-        "lastExecutionTime": "0", 
-        "totalWorkingTime": "0", 
-    ...
+{
+  "connections": [{
+    "id": "4", 
+    "id": "4", 
+    "remoteAddress": "0:0:0:0:0:0:0:1:52504", 
+    "db": "-", 
+    "user": "-", 
+    "protocol": "HTTP-DB", 
+    "totalRequests": "1", 
+    "commandInfo": "Server status", 
+    "commandDetail": "-", 
+    "lastCommandOn": "2010-05-26 05:08:58", 
+    "lastCommandInfo": "-", 
+    "lastCommandDetail": "-", 
+    "lastExecutionTime": "0", 
+    "totalWorkingTime": "0", 
+...
 ```
 
 ## Connection ##
