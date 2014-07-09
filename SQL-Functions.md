@@ -71,9 +71,9 @@ Get all the outgoing vertices from all the Vehicle vertices:
 SELECT out() from V
 ```
 
-Get all the outgoing vertices of type Car ad Moto from all the Vehicle vertices:
+Get all the incoming vertices connected with edges with label (class) "Eats" and "Favorited" from all the Restaurant vertices in Rome:
 ```sql
-SELECT out('Car','Moto') from Vehicle
+SELECT out('Eats','Favorited') from Restaurant where city = 'Rome'
 ```
 ---
 ### in()
@@ -92,9 +92,9 @@ Get all the incoming vertices from all the Vehicle vertices:
 SELECT in() from V
 ```
 
-Get all the incoming vertices of type Car ad Moto from all the Vehicle vertices:
+Get all the incoming vertices connected with edges with label (class) "Friend" and "Brother":
 ```sql
-SELECT in('Car','Moto') from Vehicle
+SELECT in('Friend','Brother') from V
 ```
 ---
 ### both()
@@ -113,10 +113,10 @@ Get all the incoming and outgoing vertices from vertex with rid #13:33:
 SELECT both() from #13:33
 ```
 
-Get all the incoming and outgoing vertices of type Car and Moto from vertex with rid #13:33:
+Get all the incoming and outgoing vertices connected with edges with label (class) "Friend" and "Brother":
 
 ```sql
-SELECT both('Car','Moto') from Vehicle
+SELECT both('Friend','Brother') from V
 ```
 ---
 ### outE()
@@ -134,9 +134,9 @@ Get all the outgoing edges from all the vertices:
 SELECT outE() from V
 ```
 
-Get all the outgoing edges of type Car ad Moto from all the Vehicle vertices:
+Get all the outgoing edges of type "Eats" from all the SocialNetworkProfile vertices:
 ```sql
-SELECT outE('Car','Moto') from Vehicle
+SELECT outE('Eats') from SocialNetworkProfile
 ```
 ---
 ### inE()
@@ -153,9 +153,9 @@ Get all the incoming edges from all the vertices:
 SELECT inE() from V
 ```
 
-Get all the incoming edges of type Car ad Moto from all the Vehicle vertices:
+Get all the incoming edges of type "Eats" from the Restaurant 'Bella Napoli':
 ```sql
-SELECT inE('Car','Moto') from Vehicle
+SELECT inE('Eats') from Restaurant where name = 'Bella Napoli'
 ```
 ---
 ### bothE()
@@ -167,14 +167,15 @@ Syntax: ```bothE([<label1>][,<label-n>]*)```
 Available since: 1.4.0
 
 #### Example
-Get both incoming and outgoingedges from all the vertices:
+Get both incoming and outgoing edges from all the vertices:
 ```sql
 SELECT bothE() from V
 ```
 
-Get both incoming and outgoing edges of type Car ad Moto from all the Vehicle vertices:
+Get all the incoming and outgoing edges of type "Friend" from the Profile with nick 'Jay'
+
 ```sql
-SELECT bothE('Car','Moto') from Vehicle
+SELECT bothE('Friend') from Profile where nick = 'Jay'
 ```
 
 ### outV()
