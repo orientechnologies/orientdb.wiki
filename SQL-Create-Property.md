@@ -8,41 +8,41 @@ CREATE PROPERTY <class>.<property> <type> [<linked-type>|<linked-class>]
 
 Where:
 
-- *class* is the class of the schema
-- *property*, is the property created into the *class*
-- *type*, the type of the property. See [[Types]]. It can be:
-    - *boolean*
-    - *integer*
-    - *short*
-    - *long*
-    - *float*
-    - *double*
-    - *date*
-    - *string*
-    - *binary*
-    - *embedded*
-    - *embeddedlist*, this is an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
-    - *embeddedset*, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
-    - *embeddedmap*, this is a map of key/value entries. Optionally accepts the parameter *linked-type* or *linked-class* to specify the map's value content
-    - *link*
-    - *linklist*, this is an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
-    - *linkset*, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
-    - *linkmap*, this is a map of key/<record> entries. Optionally accepts the parameter *linked-class* to specify the map's value record class
-    - *byte*
-- *linked-type*, the contained type in containers (see above). See 3d11e4af2d6dd98c88aa01bf659bdb85. It can be:
-    - *boolean*
-    - *integer*
-    - *short*
-    - *long*
-    - *float*
-    - *double*
-    - *date*
-    - *string*
-    - *binary*
-    - *embedded*
-    - *link*
-    - *byte*
-- *linked-class*, the contained class in containers (see above).
+- **class** is the class of the schema
+- **property**, is the property created into the **class**
+- **type**, the type of the property. See [[Types]]. It can be:
+    - **boolean**
+    - **integer**
+    - **short**
+    - **long**
+    - **float**
+    - **double**
+    - **date**
+    - **string**
+    - **binary**
+    - **embedded**
+    - **embeddedlist**, this is an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
+    - **embeddedset**, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
+    - **embeddedmap**, this is a map of key/value entries. Optionally accepts the parameter *linked-type* or *linked-class* to specify the map's value content
+    - **link**
+    - **linklist**, this is an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
+    - **linkset**, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
+    - **linkmap**, this is a map of key/<record> entries. Optionally accepts the parameter *linked-class* to specify the map's value record class
+    - **byte**
+- **linked-type**, the contained type in containers (see above). It can be:
+    - **boolean**
+    - **integer**
+    - **short**
+    - **long**
+    - **float**
+    - **double**
+    - **date**
+    - **string**
+    - **binary**
+    - **embedded**
+    - **link**
+    - **byte**
+- **linked-class**, the contained class in containers (see above).
 
 ## Examples
 
