@@ -29,7 +29,7 @@ Where:
     - **linkset**, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
     - **linkmap**, this is a map of key/<record> entries. Optionally accepts the parameter *linked-class* to specify the map's value record class
     - **byte**
-- **linked-type**, the contained type in containers (see above). It can be:
+- **linked-type**, the contained type in EMBEDDEDSET, EMBEDDEDLIST and EMBEDDEDMAP types (see above). See also [[Types]]. It can be:
     - **boolean**
     - **integer**
     - **short**
