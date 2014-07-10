@@ -21,13 +21,13 @@ Where:
     - *string*
     - *binary*
     - *embedded*
-    - *embeddedlist*, this is a container and needs the parameter *linked-type* or *linked-class*
-    - *embeddedset*, this is a container and needs the parameter *linked-type* or *linked-class*
-    - *embeddedmap*, this is a container and needs the parameter *linked-type* or *linked-class*
+    - *embeddedlist*, this is an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
+    - *embeddedset*, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
+    - *embeddedmap*, this is a map of key/value entries. Optionally accepts the parameter *linked-type* or *linked-class* to specify the map's value content
     - *link*
-    - *linklist*, this is a container and needs the parameter *linked-type* or *linked-class*
-    - *linkset*, this is a container and needs the parameter *linked-type* or *linked-class*
-    - *linkmap*, this is a container and needs the parameter *linked-type* or *linked-class*
+    - *linklist*, this is an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
+    - *linkset*, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
+    - *linkmap*, this is a map of key/<record> entries. Optionally accepts the parameter *linked-class* to specify the map's value record class
     - *byte*
 - *linked-type*, the contained type in containers (see above). See 3d11e4af2d6dd98c88aa01bf659bdb85. It can be:
     - *boolean*
