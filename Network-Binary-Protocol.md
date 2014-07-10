@@ -1,4 +1,4 @@
-Current protocol version for 1.7-SNAPSHOT: **22**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 2.0-SNAPSHOT: **23**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
 - [Introduction](#introduction)
@@ -580,7 +580,7 @@ The last part of response is referred to [[RidBag]] management. Take a look at [
 
 Update a record. Returns the new record's version.
 ```
-Request: (cluster-id:short)(cluster-position:long)(record-content:bytes)(record-version:int)(record-type:byte)(mode:byte)
+Request: (cluster-id:short)(cluster-position:long)(update-content:boolean)(record-content:bytes)(record-version:int)(record-type:byte)(mode:byte)
 Response: (record-version:int)(count-of-collection-changes)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
 Where **record-type** is:
@@ -597,6 +597,10 @@ and **record-version** **policy** is:
 and **mode** is:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
+
+and **update-content** is:
+- true - content of record has been changed and content should be updated in storage
+- false - the record was modified but its own content has not been changed. So related collections (e.g. rig-bags) have to be updated, but record version and content should not be.
 
 The last part of response is referred to [[RidBag]] management. Take a look at [the main page](RidBag) for more details.
 
@@ -683,7 +687,14 @@ Payload is:
 
 Commits a transaction. This operation flushes all the pending changes to the server side.
 ```
-Request: (tx-id:int)(using-tx-log:byte)[(operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)<record-content>]*(0-byte indicating end-of-records)
+Request: (tx-id:int)(using-tx-log:byte)(tx-entry)*(0-byte indicating end-of-records)
+
+  tx-entry: (operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)(entry-content)
+
+    entry-content for CREATE: (record-content:bytes)
+    entry-content for UPDATE: (version:record-version)(content-changed:boolean)(record-content:bytes)
+    entry-content for DELETE: (version:record-version)
+
 Response: (created-record-count:int)[(client-specified-cluster-id:short)(client-specified-cluster-position:long)(created-cluster-id:short)(created-cluster-position:long)]*(updated-record-count:int)[(updated-cluster-id:short)(updated-cluster-position:long)(new-record-version:int)]*(count-of-collection-changes:int)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
 
@@ -808,6 +819,9 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # History
+## Version 23
+ - Add support of `updateContent` flag to UPDATE_RECORD and COMMIT
+
 ## Version 22
  - REQUEST_CONNECT and REQUEST_OPEN now send the document serialization format that the client require
 
@@ -851,6 +865,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 # Compatibility
 
 Current release of OrientDB server supports older client versions.
+- version 22: 100% compatible 2.0-SNAPSHOT
 - version 22: 100% compatible 2.0-SNAPSHOT
 - version 21: 100% compatible 1.7-SNAPSHOT
 - version 20: 100% compatible 1.7rc1-SNAPSHOT
