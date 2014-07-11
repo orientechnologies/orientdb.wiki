@@ -59,7 +59,7 @@ Applies to the following types:
 
 Get the item with key "phone" in a map:
 ```sql
-select from Profile where contacts[phone].left(3) = '+39'
+select from Profile where '+39' IN contacts[phone].left(3)
 ```
 
 Get the first 10 tags of posts:
