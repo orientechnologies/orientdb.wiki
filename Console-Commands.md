@@ -30,6 +30,11 @@ In batch mode you can ignore errors to let the script to continue the execution 
 
     orientdb> set ignoreErrors true
 
+## Enable echo
+When you run console commands in pipeline, you could need to display them. Enable "echo" of commands by setting it as property at the beginning:
+
+    orientdb> set echo true
+
 ## Console commands
 
 To know all the commands supported by the Orient console open it and type **help** or **?**.
