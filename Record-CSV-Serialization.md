@@ -53,3 +53,31 @@ ORole@name:"reader",inheritedRole:,mode:0,rules:{"database":2,"database.cluster.
 "database.class.*":2,"database.cluster.*":2,"database.query":2,"database.command":2,
 "database.hook.record":2}
 ```
+
+
+# Serialization
+
+Below the serialization of types in JSON and Binary format (always refers to latest version of the protocol).
+
+|Type|JSON format|Binary descriptor |
+|----|-----------|------------------|
+|String|0|Value ends with 'b'. Example: 23b|
+|Short|10000|Value ends with 's'. Example: 23s|
+|Integer|1000000|Just the value. Example: 234392|
+|Long|1000000000|Value ends with 'l'. Example: 23439223l|
+|Float|100000.33333|Value ends with 'f'. Example: 234392.23f|
+|Double|100.33|Value ends with 'd'. Example: 10020.2302d|
+|Decimal|1000.3333|Value ends with 'c'. Example: 234.923c|
+|Boolean|true|'true' or 'false'. Example: true|
+|Date|1002020303|Value in milliseconds ends with 'a'. Example: 1002020303a|
+|Datetime|1002020303|Value in milliseconds ends with 't'. Example: 1002020303t|
+|Binary|base64 encoded binary, like: "A3ERjRFdc0023Kc"|Bytes surrounded with `_` characters. Example: `_`2332322`_`|
+|Link|#10:3|Just the RID. Example: #10:232|
+|Link list|<code>[#10:3, #10:4]</code>|Collections values separated by commas and surrounded by brackets "[ ]". Example: [#10:3, #10:6]|
+|Link set|Example: <code>[#10:3, #10:6]</code>|Example: <code><#10:3, #10:4></code>|
+|Link map|Example: <code>{ "name" : "#10:3" }</code>|Map entries separated by commas and surrounded by curly braces "{ }". Example: <code>{"Jay":#10:3,"Mike":#10:6}</code>|
+|Embedded|<code>{"Jay":"#10:3","Mike":"#10:6"}</code>|Embedded document serialized surrounded by parenthesis "( )". Example: <code>({"Jay":#10:3,"Mike":#10:6})</code>|
+|Embedded list|Example: <code>[20, 30]</code>|Collections of values separated by commas and surrounded by brackets "[ ]". Example: <code>[20, 30]</code>|
+|Embedded set|<code>['is', 'a', 'test']</code>|Collections of values separated by commas and surrounded by minor and major "<>". Example: <code><20, 30></code>|
+|Embedded map|<code>{ "name" : "Luca" }</code>|Map of values separated by commas and surrounded by curly braces "{ }". Example: <code>{"key1":23,"key2":2332}</code>|
+|Custom|base64 encoded binary, like: "A3ERjRFdc0023Kc"|-|
