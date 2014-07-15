@@ -39,7 +39,8 @@ Where:
 - **-includeRecords** includes or not record contents
 - **-includeIndexDefinitions** includes or not database's index definition
 - **-includeManualIndexes** includes or not manual index contents
-
+- **-compressionLevel** set the compression level between 0 (=no compression) and 9 (maximum compression). Default is 1 (since 1.7.6)
+- **-compressionBuffer** Set the buffer size in bytes used by compression. By default is 16Kb (since 1.7.6)
 
 ## Examples ##
 
