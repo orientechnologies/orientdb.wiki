@@ -165,60 +165,12 @@ The network protocol supports different types of information:
 </table>
 
 # Record format
+The record format is choose during the [CONNECT](#request_connect) or [DB_OPEN](#request_db_open) request, the formats available are:
 
-Documents are exchanged with the server component in a proprietary format (as a string) derived from JSON, but more compact. The string retrieved from the storage could be filled with spaces. This is due to the oversize feature if it is set. Just ignore the tailing spaces.
+[CSV](https://github.com/orientechnologies/orientdb/wiki/Record-CSV-Serialization) (serialization-impl value "ORecordDocument2csv")  
+[Binary](https://github.com/orientechnologies/orientdb/wiki/Record-Schemaless-Binary-Serialization) (serialization-impl value "ORecordSerializerBinary")  
 
-To know more about types look at [[Supported types|Types]].
-
-These are the rules:
-- Any string content must escape some characters:
-- <code>" -&gt; \"</code>
-- <code>\ -&gt; \\</code>
-- The **class**, if present, is at the begin and must end with <code>@</code>. E.g. <code>Customer@</code>
-- Each **Field** must be present with its name and value separated by <code>:</code>. E.g.<code>name:"Barack"</code>
-- **Fields** must be separated by <code>,</code>. E.g. <code>name:"Barack",surname:"Obama"</code>
-- All **Strings** must be enclosed by <code>"</code> character. E.g. <code>city:"Rome"</code>
-- All **Binary** content (like byte[must be encoded in Base64 and enclosed by underscore <code>_</code> character. E.g. <code>buffer:_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGx_</code>. Since v1.0rc7
-- *Numbers* (integer, long, short, byte, floats, double) are formatted as strings as ouput by the Java toString() method. No thousands separator must be used. The decimal separator is always <code>.</code> Starting from version 0.9.25, if the type is not integer, a suffix is used to distinguish the right type when unmarshalled: b=byte, s=short, l=long, f=float, d=double, c=BigDecimal (since 1.0rc8). E.g. <code>salary:120.3f</code> or <code>code:124b</code>.
-- Output of [Floats](http://docs.oracle.com/javase/6/docs/api/java/lang/Float.html#toString%28float%29)
-- Output of [Doubles](http://docs.oracle.com/javase/6/docs/api/java/lang/Double.html#toString%28double%29)
-- Output of [BigDecimal](http://docs.oracle.com/javase/6/docs/api/java/math/BigDecimal.html#toPlainString%28%29)
-- **Booleans** are expressed as <code>true</code> and <code>false</code> always in lower-case. They are recognized as boolean since the text has no double quote as is the case with strings
-- **Dates** must be in the POSIX format (also called UNIX format: http://en.wikipedia.org/wiki/Unix_time). Are always stored as longs but end with:
-- the 't' character when it's DATETIME type (default in schema-less mode when a Date object is used). Datetime handles the maximum precision up to milliseconds. E.g. <code>lastUpdate:1296279468000t</code> is read as 2011-01-29 05:37:48
-- the 'a' character when it's DATE type. Date handles up to day as precision. E.g. <code>lastUpdate:1306281600000a</code> is read as 2011-05-25 00:00:00 (Available since 1.0rc2)
-- **[[RecordID|Concepts#wiki-RecordID]]** (link) must be prefixed by <code>#</code>. A Record Id always has the format <code>&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>. E.g. <code>location:#3:2</code>
-- **Embedded** documents are enclosed by parenthesis <code>(</code> and <code>)</code> characters. E.g. <code>(name:"rules")</code>. *Note: before SVN revision 2007 (0.9.24-snapshot) only <code>*</code> characters were used to begin and end the embedded document.*
-- **Lists** (array and list) must be enclosed by `[` and `]` characters. E.g. `[1,2,3]`, `[#10:3,#10:4]` and `[(name:"Luca")]`. Before rel.15 SET type was stored as a list, but now it uses own format (see below)
-- **Sets** (collections without duplicates) must be enclosed by `<` and `>` characters. E.g. `<1,2,3>`, `<#10:3,#10:4>` and `<(name:"Luca")>`. There is a special case when use LINKSET type reported in detail in [Special use of LINKSET types](#Special_use_of_LINKSET_types) section. Before rel.15 SET type was stored as a list (see upon).
-- **Maps** (as a collection of entries with key/value) must be enclosed in `{` and `}` characters. E.g. `rules:{"database":2,"database.cluster.internal":2</code>}` (NB. to set a value part of a key/value pair, set it to the text "null", without quotation marks. Eg. `rules:{"database_name":"fred","database_alias":null}`)
-- **RidBags** a special collection for link management. Represented as `%(content:binary);` where the content is binary data encoded in base64. Take a look at [the main page](RidBag) for more details.
-- **Null** fields have an empty value part of the field. E.g. `salary_cloned:,salary:`
-
-```
-[<class>@][,][<field-name>:<field-value>]*
-```
-
-Simple example (line breaks introduced so it's visible on this page):
-```
-Profile@nick:"ThePresident",follows:[],followers:[#10:5,#10:6],name:"Barack",surname:"Obama",
-location:#3:2,invitedBy:,salary_cloned:,salary:120.3f
-```
-
-Complex example used in schema (line breaks introduced so it's visible on this page):
-```
-name:"ORole",id:0,defaultClusterId:3,clusterIds:[3],properties:[(name:"mode",type:17,offset:0,
-mandatory:false,notNull:false,min:,max:,linkedClass:,
-linkedType:,index:),(name:"rules",type:12,offset:1,mandatory:false,notNull:false,min:,
-max:,linkedClass:,linkedType:17,index:)]
-```
-
-Other example of ORole that uses a map (line breaks introduced so it's visible on this page):
-```
-ORole@name:"reader",inheritedRole:,mode:0,rules:{"database":2,"database.cluster.internal":2,"database.cluster.orole":2,"database.cluster.ouser":2,
-"database.class.*":2,"database.cluster.*":2,"database.query":2,"database.command":2,
-"database.hook.record":2}
-```
+The CSV format is the default for all the versions 0.* and 1.* or for any client with Network Protocol Version < 22
 
 # Request
 
@@ -233,45 +185,45 @@ Each request has own format depending of the operation requested. The operation 
 <tr><th>Command</th><th>Value as byte</th><th>Description</th><th>Async</th><th>Since</th></tr>
 
 <tr><td colspan="5"><h3>Server <i>(CONNECT Operations)</i></h3></td></tr>
-<tr><td><a href="#shutdown">REQUEST_SHUTDOWN</a></td><td>1</td><td>Shut down server.</td><td>no</td><td></td></tr>
-<tr><td><a href="#connect">REQUEST_CONNECT</a></td><td>2</td><td>Required initial operation</b> to access to server commands.</td><td>no</td><td></td></tr>
-<tr><td><a href="#db_open">REQUEST_DB_OPEN</a></td><td>3</td><td><b>Required initial operation</b> to access to the database.</td><td>no</td><td></td></tr>
-<tr><td><a href="#db_create">REQUEST_DB_CREATE</a></td><td>4</td><td>Add a new database.</td><td>no</td><td></td></tr>
-<tr><td><a href="#db_exist">REQUEST_DB_EXIST</a></td><td>6</td><td>Check if database exists.</td><td>no</td><td></td></tr>
-<tr><td><a href="#db_drop">REQUEST_DB_DROP</a></td><td>7</td><td>Delete database.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_shutdown">REQUEST_SHUTDOWN</a></td><td>1</td><td>Shut down server.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_connect">REQUEST_CONNECT</a></td><td>2</td><td>Required initial operation</b> to access to server commands.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_db_open">REQUEST_DB_OPEN</a></td><td>3</td><td><b>Required initial operation</b> to access to the database.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_db_create">REQUEST_DB_CREATE</a></td><td>4</td><td>Add a new database.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_db_exist">REQUEST_DB_EXIST</a></td><td>6</td><td>Check if database exists.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_db_drop">REQUEST_DB_DROP</a></td><td>7</td><td>Delete database.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_CONFIG_GET</td><td>70</td><td>Get a configuration property.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_CONFIG_SET</td><td>71</td><td>Set a configuration property.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_CONFIG_LIST</td><td>72</td><td>Get a list of configuration properties.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_DB_LIST<td>74</td><td>Get a list of databases.</td><td>no</td><td>1.0rc6</td></tr>
 
 <tr><td colspan="5"><h3>Database <i>(DB_OPEN Operations)</i></h3></td></tr>
-<tr><td><a href="#db_close">REQUEST_DB_CLOSE</a></td><td>5</td><td>Close a database.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_db_close">REQUEST_DB_CLOSE</a></td><td>5</td><td>Close a database.</td><td>no</td><td></td></tr>
 
-<tr><td><a href="#db_size">REQUEST_DB_SIZE</a></td><td>8</td><td>Get the size of a database (in bytes).</td><td>no</td><td>0.9.25</td></tr>
-<tr><td><a href="#db_countrecords">REQUEST_DB_COUNTRECORDS</a></td><td>9</td><td>Get total number of records in a database.</td><td>no</td><td>0.9.25</td></tr>
-<tr><td><a href="#datacluster_add">REQUEST_DATACLUSTER_ADD</a></td><td>10</td><td>Add a data cluster.</td><td>no</td><td></td></tr>
-<tr><td><a href="#datacluster_drop">REQUEST_DATACLUSTER_DROP</a><td>11</td><td>Delete a data cluster.</td><td>no</td><td></td></tr>
-<tr><td><a href="#datacluster_count">REQUEST_DATACLUSTER_COUNT</a></td><td>12</td><td>Get the total number of data clusters.</td><td>no</td><td></td></tr>
-<tr><td><a href="#datacluster_datarange">REQUEST_DATACLUSTER_DATARANGE</a></td><td>13</td><td>Get the data range of data clusters.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_db_size">REQUEST_DB_SIZE</a></td><td>8</td><td>Get the size of a database (in bytes).</td><td>no</td><td>0.9.25</td></tr>
+<tr><td><a href="#request_db_countrecords">REQUEST_DB_COUNTRECORDS</a></td><td>9</td><td>Get total number of records in a database.</td><td>no</td><td>0.9.25</td></tr>
+<tr><td><a href="#request_datacluster_add">REQUEST_DATACLUSTER_ADD</a></td><td>10</td><td>Add a data cluster.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_datacluster_drop">REQUEST_DATACLUSTER_DROP</a><td>11</td><td>Delete a data cluster.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_datacluster_count">REQUEST_DATACLUSTER_COUNT</a></td><td>12</td><td>Get the total number of data clusters.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_datacluster_datarange">REQUEST_DATACLUSTER_DATARANGE</a></td><td>13</td><td>Get the data range of data clusters.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_DATACLUSTER_COPY</td><td>14</td><td>Copy a data cluster.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_DATACLUSTER_LH_CLUSTER_IS_USED</td><td>16</td><td></td><td>no</td><td>1.2.0</td></tr>
-<tr><td><a href="#datasegment_add">REQUEST_DATASEGMENT_ADD</a></td><td>20</td><td>Add a data segment.</td><td>no</td><td></td></tr>
-<tr><td><a href="#datasegment_drop">REQUEST_DATASEGMENT_DROP</a></td><td>21</td><td>Delete a data segment.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_datasegment_add">REQUEST_DATASEGMENT_ADD</a></td><td>20</td><td>Add a data segment.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_datasegment_drop">REQUEST_DATASEGMENT_DROP</a></td><td>21</td><td>Delete a data segment.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_RECORD_METADATA</td><td>29</td><td>Get metadata from a record.</td><td>no</td><td>1.4.0</td></tr>
-<tr><td><a href="#record_load">REQUEST_RECORD_LOAD</a></td><td>30</td><td>Load a record.</td><td>no</td><td></td></tr>
-<tr><td><a href="#record_create">REQUEST_RECORD_CREATE</a></td><td>31</td><td>Add a record.</td><td>yes</td><td></td></tr>
-<tr><td><a href="#record_update">REQUEST_RECORD_UPDATE</a></td><td>32</td><td><Update a record./td><td>yes</td><td></td></tr>
-<tr><td><a href="#record_delete">REQUEST_RECORD_DELETE</a></td><td>33</td><td>Delete a record.</td><td>yes</td><td></td></tr>
+<tr><td><a href="#request_record_load">REQUEST_RECORD_LOAD</a></td><td>30</td><td>Load a record.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_record_create">REQUEST_RECORD_CREATE</a></td><td>31</td><td>Add a record.</td><td>yes</td><td></td></tr>
+<tr><td><a href="#request_record_update">REQUEST_RECORD_UPDATE</a></td><td>32</td><td><Update a record./td><td>yes</td><td></td></tr>
+<tr><td><a href="#request_record_delete">REQUEST_RECORD_DELETE</a></td><td>33</td><td>Delete a record.</td><td>yes</td><td></td></tr>
 <tr><td>REQUEST_RECORD_COPY</td><td>34</td><td>Copy a record.</td><td>yes</td><td></td></tr>
 <tr><td>REQUEST_POSITIONS_HIGHER</td><td>36</td><td>Get a record above the current record.</td><td>yes</td><td>1.3.0</td></tr>
 <tr><td>REQUEST_POSITIONS_LOWER</td><td>37</td><td>Get the record below the current record.</td><td>yes</td><td>1.3.0</td></tr>
 <tr><td>REQUEST_RECORD_CLEAN_OUT</td><td>38</td><td>Clean out record.</td><td>yes</td><td>1.3.0</td></tr>
 <tr><td>REQUEST_POSITIONS_FLOOR</td><td>39</td><td>Get the last record.</td><td>yes</td><td>1.3.0</td></tr>
 <tr><td>REQUEST_COUNT <i>(DEPRECATED)</i></td><td>40</td><td>See REQUEST_DATACLUSTER_COUNT</td><td>no</td><td></td></tr>
-<tr><td><a href="#command">REQUEST_COMMAND</a></td><td>41</td><td>Execute a command.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_command">REQUEST_COMMAND</a></td><td>41</td><td>Execute a command.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_POSITIONS_CEILING</td><td>42</td><td>Get the first record.</td><td>no</td><td>1.3.0</td></tr>
-<tr><td><a href="#tx_commit">REQUEST_TX_COMMIT</a></td><td>60</td><td>Commit transaction.</td><td>no</td><td></td></tr>
-<tr><td><a href="#db_reload">REQUEST_DB_RELOAD</a></td><td>73</td><td>Reload database.</td><td>no</td><td>1.0rc4</td></tr>
+<tr><td><a href="#request_tx_commit">REQUEST_TX_COMMIT</a></td><td>60</td><td>Commit transaction.</td><td>no</td><td></td></tr>
+<tr><td><a href="#request_db_reload">REQUEST_DB_RELOAD</a></td><td>73</td><td>Reload database.</td><td>no</td><td>1.0rc4</td></tr>
 <tr><td>REQUEST_PUSH_RECORD<td>79</td><td></td><td>no</td><td>1.0rc6</td></tr>
 <tr><td>REQUEST_PUSH_DISTRIB_CONFIG<td>80</td><td></td><td>no</td><td>1.0rc6</td></tr>
 <tr><td>REQUEST_DB_COPY<td>90</td><td></td><td>no</td><td>1.0rc8</td></tr>
@@ -351,7 +303,7 @@ Where:
 - client's *driver-version* as string. Example: "1.0rc8-SNAPSHOT"
 - client's *protocol-version* as short. Example: 7
 - client's *client-id* as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
-- client's *serialization-impl* the serialization format required by the client.
+- client's *serialization-impl* the [serialization format](#record-format) required by the client.
 - *user-name* as string. Example: "root"
 - *user-password* as string. Example: "kdsjkkasjad"
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
@@ -369,7 +321,7 @@ Where:
 - client's **driver-version** as string. Example: "1.0rc8-SNAPSHOT"
 - client's **protocol-version** as short. Example: 7
 - client's **client-id** as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
-- client's *serialization-impl* the serialization format required by the client.
+- client's *serialization-impl* the [serialization format](#record-format) required by the client.
 - **database-name** as string. Example: "demo"
 - **database-type** as string, can be 'document' or 'graph' (since version 8). Example: "document"
 - **user-name** as string. Example: "admin"
