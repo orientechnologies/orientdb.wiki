@@ -21,6 +21,8 @@ export database <output-file>
       [-includeRecords <true|false>]
       [-includeIndexDefinitions <true|false>]
       [-includeManualIndexes <true|false>]
+      [-compressionLevel <0-9>]
+      [-compressionBuffer <bufferSize>]
 ```
 
 Where:
