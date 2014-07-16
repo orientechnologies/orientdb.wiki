@@ -22,9 +22,9 @@ The header contains the list of fields names of the current record with the asso
 
 field definition 
 
-    +--------------------------+-------------------+---------------------------------+----------------+
-    | field_name_length:varint | field_name:byte[] | pointer_to_data_structure:short | data_type:byte |
-    +--------------------------+-------------------+---------------------------------+----------------+
+    +--------------------------+-------------------+-------------------------------+----------------+
+    | field_name_length:varint | field_name:byte[] | pointer_to_data_structure:int | data_type:byte |
+    +--------------------------+-------------------+-------------------------------+----------------+
 
 **field_name_length** length of the field name, for determinate the end of the header will be stored 0 in this field and not appended any other data  
 **field_name** the field name  
