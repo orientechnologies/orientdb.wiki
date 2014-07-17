@@ -341,7 +341,7 @@ Where:
 - **database-name** as string. Example: "demo"
 - **database-type** as string, can be 'document' or 'graph' (since version 8). Example: "document"
 - **storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
-- local, as a persistent database
+- plocal, as a persistent database
 - memory, as a volatile database
 
 NB. It doesn't make sense to use "remote" in this context
@@ -366,7 +366,7 @@ Response: (result:byte)
 
 Where:
 - **server-storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
-- local or plocal as a persistent database
+- plocal as a persistent database
 - memory, as a volatile database
 
 
@@ -390,7 +390,7 @@ Response: empty
 
 Where:
 - **server-storage-type** can be one of the [[supported types|Concepts#wiki-Database_URL]]:
-- local or plocal as a persistent database
+- plocal as a persistent database
 - memory, as a volatile database
 
 ## REQUEST_DB_SIZE
@@ -783,7 +783,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 ## Version 16
 - Storage type is required for REQUEST_DB_FREEZE, REQUEST_DB_RELEASE, REQUEST_DB_DROP, REQUEST_DB_EXIST commands.
-- This is required to support both local and plocal storages.
+- This is required to support plocal storage.
 
 ## Version 15
 - SET types are stored in different way then LIST. Before rel. 15 both were stored between squared braces [] while now SET are stored between <>
