@@ -1,4 +1,4 @@
-Current protocol version for 2.0-SNAPSHOT: **23**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 2.0-SNAPSHOT: **24**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
 - [Introduction](#introduction)
@@ -32,8 +32,6 @@ Current protocol version for 2.0-SNAPSHOT: **23**. Look at [compatibility](#Comp
 		- [Example](#example)
 	- [REQUEST_DATACLUSTER_DATARANGE](#request_datacluster_datarange)
 		- [Example](#example)
-	- [REQUEST_DATASEGMENT_ADD](#request_datasegment_add)
-	- [REQUEST_DATASEGMENT_DROP](#request_datasegment_drop)
 	- [REQUEST_RECORD_LOAD](#request_record_load)
 	- [REQUEST_RECORD_CREATE](#request_record_create)
 	- [REQUEST_RECORD_UPDATE](#request_record_update)
@@ -45,6 +43,10 @@ Current protocol version for 2.0-SNAPSHOT: **23**. Look at [compatibility](#Comp
 - [Special use of LINKSET types](#special-use-of-linkset-types)
 	- [Tree node binary structure](#tree-node-binary-structure)
 - [History](#history)
+	- [Version 24](#version-24)
+	- [Version 23](#version-23)
+	- [Version 22](#version-22)
+	- [Version 21](#version-21)
 	- [Version 20](#version-20)
 	- [Version 19](#version-19)
 	- [Version 18](#version-18)
@@ -207,8 +209,6 @@ Each request has own format depending of the operation requested. The operation 
 <tr><td><a href="#request_datacluster_datarange">REQUEST_DATACLUSTER_DATARANGE</a></td><td>13</td><td>Get the data range of data clusters.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_DATACLUSTER_COPY</td><td>14</td><td>Copy a data cluster.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_DATACLUSTER_LH_CLUSTER_IS_USED</td><td>16</td><td></td><td>no</td><td>1.2.0</td></tr>
-<tr><td><a href="#request_datasegment_add">REQUEST_DATASEGMENT_ADD</a></td><td>20</td><td>Add a data segment.</td><td>no</td><td></td></tr>
-<tr><td><a href="#request_datasegment_drop">REQUEST_DATASEGMENT_DROP</a></td><td>21</td><td>Delete a data segment.</td><td>no</td><td></td></tr>
 <tr><td>REQUEST_RECORD_METADATA</td><td>29</td><td>Get metadata from a record.</td><td>no</td><td>1.4.0</td></tr>
 <tr><td><a href="#request_record_load">REQUEST_RECORD_LOAD</a></td><td>30</td><td>Load a record.</td><td>no</td><td></td></tr>
 <tr><td><a href="#request_record_create">REQUEST_RECORD_CREATE</a></td><td>31</td><td>Add a record.</td><td>yes</td><td></td></tr>
@@ -314,7 +314,7 @@ This is the first operation the client should call. It opens a database on the r
 
 ```
 Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
-Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)](cluster-config:bytes)(orientdb-release:string)
+Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)](cluster-config:bytes)(orientdb-release:string)
 ```
 Where:
 - client's **driver-name** as string. Example: "OrientDB Java client"
@@ -376,7 +376,7 @@ Reloads database information. Available since 1.0rc4.
 
 ```
 Request: empty
-Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)(cluster-type:string)(cluster-dataSegmentId:short)]
+Response:(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)]
 ```
 
 ## REQUEST_DB_DROP
@@ -415,7 +415,7 @@ Response: (count:long)
 
 Add a new data cluster.
 ```
-Request: (type:string)(name:string)(location:string)(datasegment-name:string)(cluster-id:short - since 1.6 snapshot)
+Request: (name:string)(cluster-id:short - since 1.6 snapshot)
 Response: (new-cluster:short)
 ```
 Where: type is one of "PHYSICAL" or "MEMORY".
@@ -467,25 +467,6 @@ Request the range for cluster 7. The range 0-1,000 is returned in the response a
 Request: 07
 Response: 0000000000001000
 ```
-
-## REQUEST_DATASEGMENT_ADD
-
-Add a new data segment.
-```
-Request: (name:string)(location:string)
-Response: (new-datasegment-id:int)
-```
-
-## REQUEST_DATASEGMENT_DROP
-
-Drop a data segment.
-```
-Request: (name:string)
-Response: (succeeded:boolean)
-```
-Where:
-- **succeeded** is true if the data segment has been removed, otherwise false
-
 ## REQUEST_RECORD_LOAD
 
 Load a record by [[RecordID|Concepts#RecordID]], according to a [[fetch plan|Fetching-Strategies]]
@@ -512,11 +493,11 @@ Where:
 Create a new record. Returns the position in the cluster of the new record. New records can have version > 0 (since v1.0) in case the RID has been recycled.
 
 ```
-Request: (datasegment-id:int)(cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
+Request: (cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
 Response: (cluster-position:long)(record-version:int)(count-of-collection-changes)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
 Where:
-- **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one.
+- **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one. Removed since 2.0 
 - **record-type** is:
 - 'b': raw bytes
 - 'f': flat data
@@ -771,6 +752,13 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # History
+## Version 24
+ - cluster-type and cluster-dataSegmentId parameters were removed from response for REQUEST_DB_OPEN, REQUEST_DB_RELOAD requests.
+ - datasegment-id parameter was removed from REQUEST_RECORD_CREATE request.
+ - type, location and datasegment-name parameters were removed from REQUEST_DATACLUSTER_ADD request.
+ - REQUEST_DATASEGMENT_ADD  request was removed.
+ - REQUEST_DATASEGMENT_DROP request was removed.
+
 ## Version 23
  - Add support of `updateContent` flag to UPDATE_RECORD and COMMIT
 
@@ -817,6 +805,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 # Compatibility
 
 Current release of OrientDB server supports older client versions.
+- version 23: 100% compatible 2.0-SNAPSHOT
 - version 22: 100% compatible 2.0-SNAPSHOT
 - version 22: 100% compatible 2.0-SNAPSHOT
 - version 21: 100% compatible 1.7-SNAPSHOT
