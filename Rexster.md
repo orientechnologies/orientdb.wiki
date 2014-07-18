@@ -93,4 +93,4 @@ We assume that:
     [INFO] WebServer - Dog House Server running on: [http://localhost:8183]
     [INFO] ShutdownManager$ShutdownSocketListener - Bound shutdown socket to /127.0.0.1:8184. Starting listener thread for shutdown requests.
 ```
-1. Now you can use [Rexster REST API](https://github.com/tinkerpop/rexster/wiki/Basic-REST-API) and [The Dog House web application](https://github.com/tinkerpop/rexster/wiki/The-Dog-House) to retrieve and modify the data stored in the OrientDB graph.
+- Now you can use [Rexster REST API](https://github.com/tinkerpop/rexster/wiki/Basic-REST-API) and [The Dog House web application](https://github.com/tinkerpop/rexster/wiki/The-Dog-House) to retrieve and modify the data stored in the OrientDB graph.
