@@ -1,19 +1,10 @@
-# How to Rexster-ify an OrientDB Blueprints-compliant Graph DB
-
-## Introduction
-
-### Rexster
-
 [Rexster](https://github.com/tinkerpop/rexster/wiki/) provides a RESTful shell to any Blueprints-complaint graph database. This HTTP web service provides: a set of standard low-level GET, POST, and DELETE methods, a flexible extension model which allows plug-in like development for external services (such as ad-hoc graph queries through Gremlin), and a browser-based interface called The Dog House.
 
-### OrientDB GraphEd
-
-The OrientDB Graph Edition, aka "Graph(Ed)", contains [OrientDB](http://www.orientdb.org/) server integrated with latest release of the [TinkerPop](http://www.tinkerpop.com) Open Source technology stack as explained in [GraphEd Tutorial](Graph-Ed-Tutorial). A graph database hosted in the GraphEd OrientDB server can be configured in Rexster and then accessed using the standard RESTful interface powered by the Rexster web server.
-
+A graph database hosted in the OrientDB can be configured in Rexster and then accessed using the standard RESTful interface powered by the Rexster web server.
 
 ## Installation
 
-You can get the latest stable release of Rexster from it's [Download Page](https://github.com/tinkerpop/rexster/downloads).  The latest stable release when this page was last updated was *2.2.0*.
+You can get the latest stable release of Rexster from it's [Download Page](https://github.com/tinkerpop/rexster/downloads).  The latest stable release when this page was last updated was *2.5.0*.
 
 Or you can build a snapshot by executing the following [Git](http://git-scm.com/) and [Maven](http://maven.apache.org/) commands:
 ```java
@@ -24,7 +15,7 @@ Or you can build a snapshot by executing the following [Git](http://git-scm.com/
 
 Rexster is distributed as a zip file (also the building process creates a zip file) hence the installation consist of unzipping the archive in a directory of your choice. In the following sections, this directory is referred to as _$REXSTER_HOME_.
 
-After unzipping the archive, you should copy *orient-client.jar* and *orient-enterprise.jar* in _$REXSTER_HOME/ext_.  Make sure you use the same version of OrientDB as those used by Rexster.  For example Rexster 2.2.0 uses OrientDB 1.2.0.
+After unzipping the archive, you should copy *orient-client.jar* and *orient-enterprise.jar* in _$REXSTER_HOME/ext_.  Make sure you use the same version of OrientDB as those used by Rexster.  For example Rexster 2.5.0 uses OrientDB 1.7.6.
 
 You can find more details about Rexster installation at the [Getting Started page](https://github.com/tinkerpop/rexster/wiki/Getting-Started).
 
@@ -32,8 +23,6 @@ You can find more details about Rexster installation at the [Getting Started pag
 ## Configuration
 
 Refer to Rexster's [Configuration page](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration) and [graph-specific configuration page](https://github.com/tinkerpop/rexster/wiki/Specific-Graph-Configurations) for the latest details.
-
-**NOTE**: Rexster does **NOT** officially support remote connections to OrientDB and does not appear to be working in Rexster 2.2.0.
 
 ### Synopsis
 
@@ -64,7 +53,7 @@ In the configuration file, there could be a sample `graph` element for an Orient
 The `<graph-name>` element must be unique within the list of configured graphs and reports the name used to identify your graph.
 The `<graph-enabled>` element states whether the graph should be loaded and managed by Rexster. Setting its contents to `false` will prevent that graph from loading to Rexster; setting explicitly to `true` the graph will be loaded.
 The `<graph-type>` element reports the type of graph by using an identifier (`orientgraph` for an OrientDB Graph instance) or the full name of the class that implements the [GraphConfiguration interface](https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/config/GraphConfiguration.java)
-([com.tinkerpop.rexster.config.OrientGraphConfiguration](https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/config/OrientGraphConfiguration.java) for an OrientDB Graph).
+([com.tinkerpop.rexster.OrientGraphConfiguration](https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/config/OrientGraphConfiguration.java) for an OrientDB Graph).
 
 The `<graph-file>` element reports the URL to the OrientDB database Rexster is expected to connect to:
 - `local:*path-to-db*`, if the graph can be accessed over the file system (e.g. `local:/tmp/graph/db`)
