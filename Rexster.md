@@ -53,11 +53,11 @@ In the configuration file, there could be a sample `graph` element for an Orient
 The `<graph-name>` element must be unique within the list of configured graphs and reports the name used to identify your graph.
 The `<graph-enabled>` element states whether the graph should be loaded and managed by Rexster. Setting its contents to `false` will prevent that graph from loading to Rexster; setting explicitly to `true` the graph will be loaded.
 The `<graph-type>` element reports the type of graph by using an identifier (`orientgraph` for an OrientDB Graph instance) or the full name of the class that implements the [GraphConfiguration interface](https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/config/GraphConfiguration.java)
-([com.tinkerpop.rexster.OrientGraphConfiguration](https://github.com/tinkerpop/rexster/blob/master/src/main/java/com/tinkerpop/rexster/config/OrientGraphConfiguration.java) for an OrientDB Graph).
+([com.tinkerpop.rexster.OrientGraphConfiguration](https://github.com/orientechnologies/orientdb/blob/master/graphdb/src/main/java/com/tinkerpop/rexster/OrientGraphConfiguration.java) for an OrientDB Graph).
 
 The `<graph-file>` element reports the URL to the OrientDB database Rexster is expected to connect to:
-- `local:*path-to-db*`, if the graph can be accessed over the file system (e.g. `local:/tmp/graph/db`)
-- `remote:*url-to-db*`, if the graph can be accessed over the network and/or if you want to enable multiple accesses to the graph (e.g. `remote:db-host/db`) **NOT OFFICIALLY SUPPORTED, NOT WORKING IN 2.2.0**
+- `plocal:*path-to-db*`, if the graph can be accessed over the file system (e.g. `plocal:/tmp/graph/db`)
+- `remote:*url-to-db*`, if the graph can be accessed over the network and/or if you want to enable multiple accesses to the graph (e.g. `remote:localhost/mydb`)
 - `memory:*db-name*`, if the graph resides in memory only. Updates to this kind of graph are never persistent and when the OrientDB server ends the graph is lost
  
 The `<username>` and `<password>` elements reports the credentials to access the graph (e.g. `admin` `admin`).
