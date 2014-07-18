@@ -22,7 +22,7 @@ You can find more details about Rexster installation at the [Getting Started pag
 
 ## Configuration
 
-Refer to Rexster's [Configuration page](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration) and [graph-specific configuration page](https://github.com/tinkerpop/rexster/wiki/Specific-Graph-Configurations) for the latest details.
+Refer to Rexster's [Configuration page](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration) and [OrientDB specific configuration page](https://github.com/tinkerpop/rexster/wiki/Specific-Graph-Configurations#orientdb) for the latest details.
 
 ### Synopsis
 
