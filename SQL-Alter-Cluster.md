@@ -13,6 +13,8 @@ Where:
  - **NAME** cluster's name
  - **DATASEGMENT** [[data-segment|Concepts#data_segment]] to use for this cluster
  - **COMPRESSION** compression used between: nothing, snappy, gzip and any other compression registered in OCompressionFactory class
+ - **USE_WAL** use the Journal (Write Ahead Log) when OrientDB operates against the cluster
+ - **RECORD_GROW_FACTOR** grow factor to save more space on record creation. This is useful when you plan to update the record with additional information. Bigger record avoids defragmentation because OrientDB has not to find a new space in case of update with more data
 - **attribute-value** attribute's value to set
 
 
