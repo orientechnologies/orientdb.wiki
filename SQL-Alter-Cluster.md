@@ -12,6 +12,7 @@ Where:
 - **attribute-name** between those supported:
  - **NAME** cluster's name
  - **DATASEGMENT** [[data-segment|Concepts#data_segment]] to use for this cluster
+ - **COMPRESSION** compression used between: nothing, snappy, gzip and any other compression registered in OCompressionFactory class
 - **attribute-value** attribute's value to set
 
 
