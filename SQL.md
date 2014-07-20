@@ -20,12 +20,11 @@
 |[[Insert|SQL-Insert]]| [[Rebuild Index|SQL-Rebuild-Index]]| [[Revoke|SQL-Revoke]]| [[Select|SQL-Query]]| [[Traverse|SQL-Traverse]]| [[Truncate Class|SQL-Truncate-Class]]| [[Truncate Cluster|SQL-Truncate-Cluster]]
 | [[Truncate Record|SQL-Truncate-Record]]| [[Update|SQL-Update]] | | | | | |
 
-
 ## Introduction
 
-Although OrientDB is a NoSQL DBMS, it supports using SQL to execute queries and commands. Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by Orient DB.  This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
+Although OrientDB is a NoSQL DBMS, it supports using SQL to execute queries and commands. Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by Orient DB. This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
 
-Many SQL commands share the [[WHERE conditions|SQL-Where]]. Keywords and class names in OrientDB SQL are case insensitive.  Field names and values are case sensitive.  In these examples the keywords are in uppercase but this is not required.
+Many SQL commands share the [[WHERE conditions|SQL-Where]]. Keywords and class names in OrientDB SQL are case insensitive. Field names and values are case sensitive. In these examples the keywords are in uppercase but this is not required.
 
 For example, if you have a class `MyClass` with a field named `id`, then the following SQL statements are equivalent:
 ```sql
@@ -35,6 +34,13 @@ select from myclass where id = 1
 The following is NOT equivalent.  Notice that the field name 'ID' is not the same as 'id'.
 ```sql
 SELECT FROM MyClass WHERE ID = 1
+```
+
+## Automatic usage of indexes
+OrientDB SQL automatically recognizes if any indexes can be used to speed up execution. You can also query directly any indexes by using index:<index-name> as target, example:
+
+```sql
+select from index:myIndex where key = 'Jay'
 ```
 
 ## Extra resources
