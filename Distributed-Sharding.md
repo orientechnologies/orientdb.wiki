@@ -1,10 +1,13 @@
-Many NoSQL do sharding against an hashed key (see MongoDB or any DHT system like DynamoDB). This wouldn’t work well in a Graph Database where traversing relationships means jumping from a node to another one with very high probability.
+Many NoSQL products do sharding against an hashed key (see MongoDB or any DHT system like DynamoDB). This wouldn’t work well in a Graph Database where traversing relationships means jumping from a node to another one with very high probability.
 
 So the sharding strategy is in charge to the developer/dba. How? By defining multiple [clusters](Concepts#cluster) per [class](Concepts#class). Example of splitting the [class](Concepts#class) “Client” in 3 [clusters](Concepts#cluster):
 
 [Class](Concepts#class) **Client** -> [Clusters](Concepts#cluster) [ **client_0**, **client_1**, **client_2** ]
  
 This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)).
+
+## Indexes
+All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a distributed query (Map/Reduce like) each server will use own indexes.
 
 ## Configuration
 
