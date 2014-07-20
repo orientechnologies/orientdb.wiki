@@ -15,6 +15,9 @@ Below is list of plocal storage components and short description of each of them
 5. **Index Containers** to store values of single entries of not unique index (Index RID Set). It uses files with extension **.irs**.
 6. **File mapping**, maps between file names and file ids (used internally). It's a single file with name: **name_id_map.cm**.
 
+## Path
+Since PLOCAL is bases on disk, all the pages are flushed to physical files. You can specify any mounted partitions on your machine, backed by Disks, SSD, Flash Disks or DRAM.
+
 ## Cluster
 
 **Cluster** is logical piece of disk space where storage stores records data. Each cluster is split in pages. **Page** is a single atomic unit, which is used by cluster.
@@ -24,6 +27,9 @@ Each page contains system information and records data. System information inclu
 Each cluster has 2 sub components: 
 - data file, with extension .pcl
 - mapping between physical position of record in data file and cluster position, with extension .cpm
+
+### File System
+To speed up the access to the most requested clusters it's recommended to use the cluster files to a SSD or any faster support than disk. To do that, move the files to the mounted partitions and create symbolic links to them on original path. OrientDB will follow symbolic links and will open cluster files everywhere are reachable.
 
 ### Cluster pointers
 The mapping between data file and physical position is managed with a list, where each entry of this list is a fixed size element which is the pointer to the physical position of record in data file.
@@ -63,7 +69,7 @@ It's strongly recommended to store WAL records on separate disk than the disk us
 ### How Indexes use WAL?
 Indexes can work with WAL in 2 modes:
 - **ROLLBACK_ONLY** (default mode) and
-- **FULL**.
+- **FULL**
 
 In ROLLBACK_ONLY mode only data are needed to rollback transactions are stored. WAL records can not be used to restore index content after crash, in such case automatic indexes are rebuild. In FULL mode indexes can be restored after DB crash without rebuild. You can change index durability mode by setting the property **index.txMode**.
 
