@@ -3,8 +3,8 @@ The OrientDB development team is very active so if you've started learning Orien
 
 |Release |Status|Suggested for|Maven Repository|GIT branch|
 |--------|-----|-------|------|----------|----|----|
-|1.6.1-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=10&state=open)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/1.6.1-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[hotfix-1.6.1](https://github.com/orientechnologies/orientdb/tree/hotfix-1.6.1)
-|1.6.0|[Production](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Production|  [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-stable)|[master](https://github.com/orientechnologies/orientdb)
+|2.0-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=10&state=open)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/2.0-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[hotfix-1.6.1](https://github.com/orientechnologies/orientdb/tree/hotfix-1.6.1)
+|1.7.6|[Production](https://github.com/orientechnologies/orientdb/issues?milestone=8&state=closed)|Production|  [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-stable)|[master](https://github.com/orientechnologies/orientdb)
 
 
 For older release or more information go to the official [download page](http://www.orientdb.org/download.htm).
@@ -63,45 +63,29 @@ Add this snippet in your pom.xml file:
     </build>
 ```
 
-## Maven repository for stables ##
-
-Starting from 1.0rc9 the repository is the official Sonatype Maven repository, so you don't have to configure it in your pom.xml file.
-
 ### Last stable
 
 ```xml
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.6</version>
+      <version>1.7.6</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.6</version>
+      <version>1.7.6</version>
       <type>bundle</type>
     </dependency>
     <!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.6</version>
+      <version>1.7.6</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
-    
-    <repository>
-      <id>oss.sonatype.org</id>
-      <name>OrientDB Maven2 Repository</name>
-      <url>https://oss.sonatype.org/content/groups/public/</url>
-      <releases>
-        <enabled>true</enabled>
-      </releases>
-      <snapshots>
-        <enabled>true</enabled>
-      </snapshots>
-    </repository>
 ```
 ## Last snapshot (compiles and pass all the test cases) ##
 
@@ -110,13 +94,13 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orient-commons</artifactId>
-      <version>1.6.1-SNAPSHOT</version>
+      <version>2.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-core</artifactId>
-      <version>1.6.1-SNAPSHOT</version>
+      <version>2.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     
@@ -124,7 +108,7 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.orientechnologies</groupId>
       <artifactId>orientdb-client</artifactId>
-      <version>1.6.1-SNAPSHOT</version>
+      <version>2.0-SNAPSHOT</version>
       <type>bundle</type>
     </dependency>
     <!-- END REMOTE ENGINE DEPENDENCY -->
@@ -133,7 +117,7 @@ Snapshots are hosted on official Maven Sonatype.org repository.
     <dependency>
       <groupId>com.tinkerpop.blueprints</groupId>
       <artifactId>blueprints-orient-graph</artifactId>
-      <version>2.5.0-SNAPSHOT</version>
+      <version>2.5.0</version>
       <type>bundle</type>
     </dependency>
     <!-- END BLUEPRINTS DEPENDENCY -->
@@ -152,25 +136,25 @@ The OrientDB development team is very active, so if your in the middle of the de
 
 Then follow these simple steps:
 ```
-> git clone --branch hotfix-1.6.1 https://github.com/orientechnologies/orientdb.git
+> git clone --branch develop https://github.com/orientechnologies/orientdb.git
 > cd orientdb
-> ant clean installg
+> ant clean install
 ```
 
-At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-community-1.6.1-SNAPSHOT. Use it as a normal OrientDB distribution directory.
+At the end of the build you will have a brand new distribution under the path: ../releases/orientdb-community-2.0-SNAPSHOT. Use it as a normal OrientDB distribution directory.
 
 Every time you want to update your distribution with last changes do:
 
 ```
-> git pull origin hotfix-1.6.1
-> ant clean installg
+> git pull origin develop
+> ant clean install
 ```
-At the end of the build your distribution (../releases/orientdb-community-1.6.1-SNAPSHOT) will be updated with last OrientDB libraries.
+At the end of the build your distribution (../releases/orientdb-community-2.0-SNAPSHOT) will be updated with last OrientDB libraries.
 
 Every time you compile a new version, assure to have the permissions to execute the .sh files under the "bin" directory:
 
 ```
-> cd ../releases/orientdb-community-1.6.1-SNAPSHOT/bin
+> cd ../releases/orientdb-community-2.0-SNAPSHOT/bin
 > chmod u+x *.sh
 ```
 
