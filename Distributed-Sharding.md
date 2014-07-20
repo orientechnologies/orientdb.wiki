@@ -7,7 +7,7 @@ So the sharding strategy is in charge to the developer/dba. How? By defining mul
 This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)).
 
 ## Indexes
-All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a distributed query (Map/Reduce like) each server will use own indexes.
+All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a [distributed query (Map/Reduce like)](Distributed-Sharding#mapreduce) each server will use own indexes.
 
 ## Configuration
 
