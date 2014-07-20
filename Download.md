@@ -40,7 +40,7 @@ Download the [last snapshot](https://oss.sonatype.org/content/repositories/snaps
 
 ## From continuous integration ##
 
-This is the place where you can always find the last version automatically compiled from the SVN trunk:  http://datastorm.com.ua
+This is the place where you can always find the last version automatically compiled from Git at every change:  http://helios.orientechnologies.com
 
 ## Via MAVEN repository ##
 
