@@ -15,7 +15,7 @@ Below is list of plocal storage components and short description of each of them
 5. **Index Containers** to store values of single entries of not unique index (Index RID Set). It uses files with extension **.irs**.
 6. **File mapping**, maps between file names and file ids (used internally). It's a single file with name: **name_id_map.cm**.
 
-## Path
+## File System
 Since PLOCAL is bases on disk, all the pages are flushed to physical files. You can specify any mounted partitions on your machine, backed by Disks, SSD, Flash Disks or DRAM.
 
 ## Cluster
