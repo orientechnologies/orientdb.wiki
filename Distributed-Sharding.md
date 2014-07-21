@@ -13,9 +13,16 @@ This means that OrientDB will consider any record/document/graph element in any 
 ## Multiple servers per cluster
 You can assign each [cluster](Concepts#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID) stands for Disks.
 
+This is an example of configuration where the Client [class](Concepts#class) has been split in the 3 [clusters](Concepts#cluster) client_0, client_1 and client_2, each one with different configuration:
+- **client_0**, will write to “europe” and “usa” nodes
+- **client_1**, only to “usa” node
+- **client_2**, to all the nodes (it would be equivalent as writing “<NEW_NODE>”, see cluster ‘*’, the default one)
+
+[[http://www.orientdb.org/images/distributed-sharding-replica-class.png]]
+
 ## Configuration
 In order to keep things simple, the entire OrientDB Distributed Configuration is stored on a single JSON file. 
-Example of [distributed database configuration](Distributed-Configuration#default-distributed-db-configjson):
+Example of [distributed database configuration](Distributed-Configuration#default-distributed-db-configjson) for (Multiple servers per cluster)[Distributed-Sharding#Multiple-servers-per-cluster] use case:
 
 ```json
 {
@@ -45,15 +52,6 @@ Example of [distributed database configuration](Distributed-Configuration#defaul
   }
 }
 ```
-
-In this case the Client [class](Concepts#class) has been split in the 3 [clusters](Concepts#cluster) client_0, client_1 and client_2, each one with different configuration:
-
-- **client_0**, will write to “europe” and “usa” nodes
-- **client_1**, only to “usa” node
-- **client_2**, to all the nodes (it would be equivalent as writing “<NEW_NODE>”, see cluster ‘*’, the default one)
-
-[[http://www.orientdb.org/images/distributed-sharding-replica-class.png]]
-
 
 ## Autosharding
 
