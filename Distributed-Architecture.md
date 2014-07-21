@@ -9,8 +9,8 @@ OrientDB uses the [Hazelcast Open Source project](http://www.hazelcast.com) to m
 - [[Distributed Architecture Lifecycle]]
 - [[Configure the Cluster of servers|Distributed-Configuration]]
 - [[Replication]] of databases
-- [[Distributed Sharding]]
-- [[Distributed-Cache]]
+- [Sharding](Distributed-Sharding)
+- [[Distributed Cache]]
 
 
 ## Distributed transactions
