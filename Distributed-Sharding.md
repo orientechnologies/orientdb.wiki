@@ -5,14 +5,17 @@ Many NoSQL products do sharding against an hashed key (see MongoDB or any DHT sy
 So the sharding strategy is in charge to the developer/dba. How? By defining multiple [clusters](Concepts#cluster) per [class](Concepts#class). Example of splitting the [class](Concepts#class) “Client” in 3 [clusters](Concepts#cluster):
 
 [Class](Concepts#class) **Client** -> [Clusters](Concepts#cluster) [ **client_0**, **client_1**, **client_2** ]
- 
-[[http://www.orientdb.org/images/distributed-sharding-class.png]]
 
 This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)). In [[Distributed-Architecture]] each cluster can be assigned to one or multiple server nodes.
 
-## Configuration
+[[http://www.orientdb.org/images/distributed-sharding-class.png]]
 
-Now you can assign each [cluster](Concepts#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. Example of [distributed database configuration](Distributed-Configuration#default-distributed-db-configjson):
+## Multiple servers per cluster
+You can assign each [cluster](Concepts#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID) stands for Disks.
+
+## Configuration
+In order to keep things simple, the entire OrientDB Distributed Configuration is stored on a single JSON file. 
+Example of [distributed database configuration](Distributed-Configuration#default-distributed-db-configjson):
 
 ```json
 {
@@ -48,6 +51,9 @@ In this case the Client [class](Concepts#class) has been split in the 3 [cluster
 - **client_0**, will write to “europe” and “usa” nodes
 - **client_1**, only to “usa” node
 - **client_2**, to all the nodes (it would be equivalent as writing “<NEW_NODE>”, see cluster ‘*’, the default one)
+
+[[http://www.orientdb.org/images/distributed-sharding-replica-class.png]]
+
 
 ## Autosharding
 
