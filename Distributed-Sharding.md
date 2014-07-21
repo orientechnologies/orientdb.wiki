@@ -6,6 +6,8 @@ So the sharding strategy is in charge to the developer/dba. How? By defining mul
 
 [Class](Concepts#class) **Client** -> [Clusters](Concepts#cluster) [ **client_0**, **client_1**, **client_2** ]
  
+[[http://www.orientdb.org/images/distributed-sharding-class.png]]
+
 This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)). In [[Distributed-Architecture]] each cluster can be assigned to one or multiple server nodes.
 
 ## Configuration
