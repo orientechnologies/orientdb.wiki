@@ -67,9 +67,6 @@ create class Garden
 
 By default each class has the [ROUND_ROBIN](SQL-Create-Class#cluster-selection-strategy) strategy, where each cluster is used in turn on insertion. This works generally well when you pre-create multiple clusters, but if you add further clusters at existent class, they will be 0 records at the beginning. In this case you can use the [BALANCED](SQL-Create-Class#cluster-selection-strategy) strategy to privilege the most empty cluster to be filled faster than others.
 
-### Hot management of distributed configuration
-This feature is available only in [Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise). With Community Edition the distributed configuration cannot be changed at run-time but you have to stop and restart all the nodes.
-
 ## Define the target cluster/shard
 The application can decide where to insert a new Client. To insert it into the first [cluster](Concepts#cluster) the cluster name must be specified.
 
@@ -135,3 +132,10 @@ In this case the query is executed across all the 3 nodes and then filtered agai
 
 ## Indexes
 All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a [distributed query (Map/Reduce like)](Distributed-Sharding#mapreduce) each server will use own indexes.
+
+## Hot management of distributed configuration
+This feature is available only in [Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise). With Community Edition the distributed configuration cannot be changed at run-time but you have to stop and restart all the nodes.
+
+By using Enterprise Edition and the Workbench, you can deploy the database to the new server and defining the cluster to assign to it. In this example a new server "usa2" is created where only the cluster "client_1" will be copied. After the deployment, cluster "client_1" will be replicated against nodes "usa" and "usa2".
+
+[[http://www.orientdb.org/images/distributed-sharding-addserver.png]]
