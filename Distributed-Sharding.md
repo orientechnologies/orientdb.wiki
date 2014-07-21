@@ -50,6 +50,20 @@ In this case the Client [class](Concepts#class) has been split in the 3 [cluster
 - **client_1**, only to “usa” node
 - **client_2**, to all the nodes (it would be equivalent as writing “<NEW_NODE>”, see cluster ‘*’, the default one)
 
+## Autosharding
+
+To enable autosharding, create one cluster per server for all the classes you want to automatic shard. This can be done automatically by OrientDB every time a new class is created by executing this command:
+```sql
+alter database minimumclusters 4
+```
+This will create 4 clusters per every new created class, so the following command will create the "Garden" class with 4 clusters (garden_0, garden_1, garden_2, garden_3):
+
+```sql
+create class Garden
+```
+
+By default each class has the ROUND_ROBIN strategy, where each cluster is used in turn on insertion. This works generally well when you pre-create multiple clusters, but if you add further clusters at existent class, they will be 0 records at the beginning. In this case you can use the BALANCED strategy to privilege the most empty cluster to be filled faster than others.
+
 ## Define the target cluster/shard
 The application can decide where to insert a new Client. To insert it into the first [cluster](Concepts#cluster) the cluster name must be specified.
 
