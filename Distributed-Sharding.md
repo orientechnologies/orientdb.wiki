@@ -61,7 +61,7 @@ create class Garden
 
 By default each class has the [ROUND_ROBIN](SQL-Create-Class#cluster-selection-strategy) strategy, where each cluster is used in turn on insertion. This works generally well when you pre-create multiple clusters, but if you add further clusters at existent class, they will be 0 records at the beginning. In this case you can use the [BALANCED](SQL-Create-Class#cluster-selection-strategy) strategy to privilege the most empty cluster to be filled faster than others.
 
-### Hot manage of distributed configuration
+### Hot management of distributed configuration
 This feature is available only in [Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise). With Community Edition the distributed configuration cannot be changed at run-time but you have to stop and restart all the nodes.
 
 ## Define the target cluster/shard
