@@ -91,21 +91,6 @@ In the default configuration all the record clusters are replicated but <code>in
 ### 100% asynchronous writes
 By default writeQuorum is 2. This means that it waits and checks the answer from at least 2 nodes before to send the ACK to the client. If you've more then 2 nodes configured, then starting from the 3rd node the response will be managed asynchronously. You could also set this to 1 to have all the writes asynchronous.
 
-### Distributed 2nd Level cache
-
-To enable the 2nd level cache using the distributed intra-JVM cache, set the <code>cache.level2.impl</code> parameter to <code>com.orientechnologies.orient.server.hazelcast.OHazelcastCache</code>.
-
-Note that this will slow down massive insertion but will improve query and lookup operations.
-
-Example in **orientdb-dserver-config.xml** file:
-```xml
-    ...
-    <properties>
-      <!-- Uses the Hazelcast distributed cache as 2nd level cache -->
-      <entry name="cache.level2.impl" value="com.orientechnologies.orient.server.hazelcast.OHazelcastCache" />
-    </properties>
-```
-
 ## hazelcast.xml
 
 A OrientDB cluster is composed by two or more servers that are the **nodes** of the cluster. All the server nodes that want to be part of the same cluster must to define the same [Cluster Group](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14.html). By default "orientdb" is the group name. Look at the default **config/hazelcast.xml** configuration file reported below:
