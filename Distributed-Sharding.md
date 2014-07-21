@@ -8,9 +8,6 @@ So the sharding strategy is in charge to the developer/dba. How? By defining mul
  
 This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)).
 
-## Indexes
-All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a [distributed query (Map/Reduce like)](Distributed-Sharding#mapreduce) each server will use own indexes.
-
 ## Configuration
 
 Now you can assign each [cluster](Concepts#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. Example of [distributed database configuration](Distributed-Configuration#default-distributed-db-configjson):
@@ -62,7 +59,7 @@ This will create 4 clusters per every new created class, so the following comman
 create class Garden
 ```
 
-By default each class has the ROUND_ROBIN strategy, where each cluster is used in turn on insertion. This works generally well when you pre-create multiple clusters, but if you add further clusters at existent class, they will be 0 records at the beginning. In this case you can use the BALANCED strategy to privilege the most empty cluster to be filled faster than others.
+By default each class has the [ROUND_ROBIN](SQL-Create-Class#cluster-selection-strategy) strategy, where each cluster is used in turn on insertion. This works generally well when you pre-create multiple clusters, but if you add further clusters at existent class, they will be 0 records at the beginning. In this case you can use the [BALANCED](SQL-Create-Class#cluster-selection-strategy) strategy to privilege the most empty cluster to be filled faster than others.
 
 ## Define the target cluster/shard
 The application can decide where to insert a new Client. To insert it into the first [cluster](Concepts#cluster) the cluster name must be specified.
@@ -121,8 +118,11 @@ In this case the query is executed across all the 3 nodes and then filtered agai
 
 [[http://www.orientdb.org/images/distributed-query-reduce.png]]
 
-
 ### Limitation
 
 1. Hot change of distributed configuration not available. This will be introduced at release 2.0 via command line and in visual way in the Workbench of the Enterprise Edition (commercial licensed).
 1. Not complete merging of results for all the projections. Some functions like AVG() doesn’t work on map/reduce
+
+
+## Indexes
+All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a [distributed query (Map/Reduce like)](Distributed-Sharding#mapreduce) each server will use own indexes.
