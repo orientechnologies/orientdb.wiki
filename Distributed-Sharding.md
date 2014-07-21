@@ -136,6 +136,6 @@ All the indexes are managed locally to a server. This means that if a class is s
 ## Hot management of distributed configuration
 This feature is available only in [Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise). With Community Edition the distributed configuration cannot be changed at run-time but you have to stop and restart all the nodes.
 
-By using Enterprise Edition and the Workbench, you can deploy the database to the new server and defining the cluster to assign to it. In this example a new server "usa2" is created where only the cluster "client_1" will be copied. After the deployment, cluster "client_1" will be replicated against nodes "usa" and "usa2".
+By using Enterprise Edition and the [Workbench](http://www.orientechnologies.com/enterprise/last/clustermgmt.html), you can deploy the database to the new server and defining the cluster to assign to it. In this example a new server "usa2" is created where only the cluster "client_1" will be copied. After the deployment, cluster "client_1" will be replicated against nodes "usa" and "usa2".
 
 [[http://www.orientdb.org/images/distributed-sharding-addserver.png]]
