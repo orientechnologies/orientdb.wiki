@@ -39,10 +39,11 @@ Download the right OrientDB Workbench distribution, using the same Agent version
 - Workbench Web Application v. **1.7.4**:
  - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.7.4.zip/-/-)
  - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.7.4.tar.gz/-/-)
+ - [[Help|http://www.orientechnologies.com/enterprise/1.7.4/index.html]]
 - Workbench Web Application v. **1.6.2**:
  - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.2.zip/-/-)
  - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.2.tar.gz/-/-)
- - [[Help|http://www.orientechnologies.com/enterprise/1.6.2/userguide.html]]
+ - [[Help|http://www.orientechnologies.com/enterprise/1.6.2/index.html]]
 - Workbench Web Application v. **1.6.1**:
  - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.1.zip/-/-)
  - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.1.tar.gz/-/-)
