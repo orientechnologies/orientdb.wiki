@@ -15,7 +15,7 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 ```
 
 - **[[Projections|SQL-Query#projections]]**, optionals, are what you want to extract from the query as result set. Look at [[Projections|SQL-Query#projections]]. Available since 0.9.25.
-- **Target** can be a class, a cluster, a single [[RID|Concepts#recordid]] or a set of [[RID|Concepts#recordid]]s. **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Use one or more [[RID|Concepts#recordid]]s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
+- **Target** can be a class, a cluster,  single [[RID|Concepts#recordid]], set of [[RID|Concepts#recordid]]s or index values sorted by ascending or descending key order (index values are added since 1.7.7). **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Also you can fetch records not from cluster but from index using following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. In case of  usage of `indexvalues:` or `indexvaluesasc:` prefixes records will be sorted according to ascending order of index keys in case of usage of `indexvaluesdesc:` prefix records will be sorted by descending order of index keys. Use one or more [[RID|Concepts#recordid]]s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
 - **[[WHERE|SQL-Where]]** condition is common to the other SQL commands and it's described apart.
 - **[[LET|SQL-Query#let-block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
@@ -195,5 +195,7 @@ WHERE $city.name like '%Saint%"' and
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
 ## History
+### 1.7.7
+New targets `indexvalues:`, `indexvaluesasc:`, `indexvaluesdesc:` are added.
 ### 1.7
 - Added **PARALLEL** keyword to execute the query against X concurrent threads, where X is the number of processors/core found on the os where the query is running (since 1.7). PARALLEL execution is useful on long running query or query that involve multiple clusters. On simple query using PARALLEL could cause a slow down because the overhead on using multiple threads
