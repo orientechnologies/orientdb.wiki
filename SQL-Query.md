@@ -66,9 +66,6 @@ By using the dollar (`$`) as prefix you can access to the context variables. Eve
 ```sql
 SELECT $path, $depth FROM ( TRAVERSE * FROM Movie WHERE $depth <= 5 )
 ```
-
-Projections are available since 0.9.25.
-
 # Examples
 
 Get all the records of type `Person` where the name starts with `Luk`:
@@ -139,6 +136,11 @@ select nick, followings, followers from Profile
 Select the `name` field in upper-case and the `country name` of the linked city of the address:
 ```sql
 select name.toUppercase(), address.city.country.name from Profile
+```
+
+Order by record creation. Starting from 1.7.7, using the expression "order by @rid desc", let OrientDB to open a Inverse cursor against clusters. This is extremely fast and doesn't require classic ordering resources (RAM and CPU):
+```sql
+select from Profile order by @rid desc
 ```
 
 ## LET block
