@@ -1,4 +1,6 @@
-### Welcome to OrientDB Documentation
+Welcome to **OrientDB** - the Open Source NoSQL DBMS with the features of both Document and Graph DBMSs.
+
+## Quick Navigation
 
 |Getting Started	|Main Topics    |Developers   |
 |-----------------------|---------------|-------------|
