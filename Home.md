@@ -47,3 +47,6 @@ This wiki is the main source of documentation for developers working with (or co
 - [[Contribute|Contribute-to-OrientDB]] - Contribute to the project.
 - [Getting Started with OrientDB book](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book). Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB. Handy manual easy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects.
 - [Who is using OrientDB?](http://www.orientechnologies.com/customers/) - Clients using OrientDB in production.
+
+## Questions or need help?
+Check out our [[Keep-In-Touch]] to us page for different ways of getting in touch.
