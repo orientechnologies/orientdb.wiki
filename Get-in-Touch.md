@@ -6,7 +6,7 @@ We want to make it super-easy for OrientDB users and contributors to talk to us 
 The [OrientDB Google Group](https://groups.google.com/forum/#!forum/orient-database) (aka Community Group) is a good first stop for a general inquiry about OrientDB or a specific support issue (e.g. trouble setting OrientDB up). It's also a good forum for discussions about the roadmap or potential new functionality.
 
 ## Gitter.io
-https://gitter.im/orientechnologies/orientdb
+[![Gitter chat](https://badges.gitter.im/orientechnologies/orientdb.png)](https://gitter.im/orientechnologies/orientdb)
 
 The best Web Chat, where we have an open channel. Use this is you have a question about OrientDB.
 
