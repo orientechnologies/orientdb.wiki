@@ -49,4 +49,4 @@ This wiki is the main source of documentation for developers working with (or co
 - [Who is using OrientDB?](http://www.orientechnologies.com/customers/) - Clients using OrientDB in production.
 
 ## Questions or need help?
-Check out our [[Keep-In-Touch]] to us page for different ways of getting in touch.
+Check out our [[Get in Touch]] page for different ways of getting in touch with us.
