@@ -228,7 +228,7 @@ These methods are specially useful if you've declared constraints in the schema,
 
 ## Use indices
 
-The first rule to speed up queries is to setup indexes on the key properties you use in query. For example if you have a query that is looking for all the vertices with the name 'OrientDB' you do:
+OrientDB allow to execute queries against any field of vertices and edges, indexed and not-indexed. The first rule to speed up queries is to setup indexes on the key properties you use in query. For example if you have a query that is looking for all the vertices with the name 'OrientDB' you do:
 ```java
 graph.getVertices("name", "OrientDB");
 ```
