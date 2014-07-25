@@ -11,9 +11,9 @@ https://gitter.im/orientechnologies/orientdb
 The best Web Chat, where we have an open channel. Use this is you have a question about OrientDB.
 
 ## IRC
-```#orientdb```
+`#orientdb`
 
-We're big fans of IRC here at OrientDB. We have a #orientdb channel on Freenode - stop by and say hi, you can even use [Freenode](http://webchat.freenode.net/)'s webchat service so don't need to install anything to access it. 
+We're big fans of IRC here at OrientDB. We have a #orientdb channel on Freenode - stop by and say hi, you can even use [Freenode's webchat service](http://webchat.freenode.net/) so don't need to install anything to access it. 
 
 ## Twitter
 [@orientechno](https://twitter.com/orientechno)
