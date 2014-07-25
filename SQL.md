@@ -37,7 +37,7 @@ SELECT FROM MyClass WHERE ID = 1
 ```
 
 ## Automatic usage of indexes
-OrientDB SQL automatically recognizes if any indexes can be used to speed up execution. You can also query directly any indexes by using index:<index-name> as target, example:
+OrientDB allow to execute queries against any field, indexed and not-indexed. The SQL engine automatically recognizes if any indexes can be used to speed up execution. You can also query directly any indexes by using index:<index-name> as target, example:
 
 ```sql
 select from index:myIndex where key = 'Jay'
