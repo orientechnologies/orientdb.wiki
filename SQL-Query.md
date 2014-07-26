@@ -19,7 +19,7 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 - **[[WHERE|SQL-Where]]** condition is common to the other SQL commands and it's described apart.
 - **[[LET|SQL-Query#let-block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
-- **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending)
+- **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending). Make sure whatever field you are using to sort, that field should be in projections or simply don't use projections to retrieve all the fields.
 - **SKIP** skips `<SkipRecords>` records from the result set. This is useful in [[Pagination|Pagination]] together with `LIMIT`.
 - **LIMIT** sets the maximum record the query can return to `<MaxRecords>`. This is useful in [[Pagination|Pagination]] together with SKIP.
 - **FETCHPLAN** sets the [fetchplan](Fetching-Strategies). Example: `FETCHPLAN out:3` to pre-fetch up to 3rd level under `out` field. Since v1.5.
