@@ -1,13 +1,13 @@
 ## Commands by category
-| CRUD     | Graph | Schema | Indexes | Security | Database | Utility |
-|----------|-------|--------|---------|---------|-----------|---------|
-| [[Select|SQL-Query]] | [[Create Vertex|SQL-Create-Vertex]] | [[Create Class|SQL-Create-Class]] | [[Create Index|SQL-Create-Index]]| [[Grant|SQL-Grant]] | [[Create Cluster|SQL-Create-Cluster]] | [[Create Link|SQL-Create-Link]] |
-| [[Insert|SQL-Insert]] | [[Create Edge|SQL-Create-Edge]] |[[Alter Class|SQL-Alter-Class]] |[[Rebuild Index|SQL-Rebuild-Index]]  | [[Revoke|SQL-Revoke]] |[[Alter Cluster|SQL-Alter-Cluster]] |[[Find References|SQL-Find-References]] |
-| [[Update|SQL-Update]] | [[Delete Vertex|SQL-Delete-Vertex]] |[[Drop Class|SQL-Drop-Class]] |[[Drop Index|SQL-Drop-Index]] | | [[Drop Cluster|SQL-Drop-Cluster]] | [[Explain|SQL-Explain]] |
-| [[Delete|SQL-Delete]] | [[Delete Edge|SQL-Delete-Edge]] | [[Create Property|SQL-Create-Property]] | | | [[Alter Database|SQL-Alter-Database]]| |
-| [[Traverse|SQL-Traverse]] | |  [[Alter Property|SQL-Alter-Property]] | | | [Create Database (console only)](Console Command Create Database) |
-| [[Truncate Class|SQL-Truncate-Class]] | | [[Drop Property|SQL-Drop-Property]] | | | [Drop Database (console only)](Console Command Drop Database) |
-| [[Truncate Cluster|SQL-Truncate-Cluster]] | | | | | [Create function](SQL-Create-Function) |
+| CRUD     | Graph | Schema | Indexes | Database | Utility |
+|----------|-------|--------|---------|-----------|---------|
+| [[Select|SQL-Query]] | [[Create Vertex|SQL-Create-Vertex]] | [[Create Class|SQL-Create-Class]] | [[Create Index|SQL-Create-Index]]| [[Create Cluster|SQL-Create-Cluster]] | [[Create Link|SQL-Create-Link]] |
+| [[Insert|SQL-Insert]] | [[Create Edge|SQL-Create-Edge]] |[[Alter Class|SQL-Alter-Class]] |[[Rebuild Index|SQL-Rebuild-Index]]  |[[Alter Cluster|SQL-Alter-Cluster]] |[[Find References|SQL-Find-References]] |
+| [[Update|SQL-Update]] | [[Delete Vertex|SQL-Delete-Vertex]] |[[Drop Class|SQL-Drop-Class]] |[[Drop Index|SQL-Drop-Index]] | [[Drop Cluster|SQL-Drop-Cluster]] | [[Explain|SQL-Explain]] |
+| [[Delete|SQL-Delete]] | [[Delete Edge|SQL-Delete-Edge]] | [[Create Property|SQL-Create-Property]] | | [[Alter Database|SQL-Alter-Database]]|  [[Grant|SQL-Grant]] |
+| [[Traverse|SQL-Traverse]] | |  [[Alter Property|SQL-Alter-Property]] | | [Create Database (console only)](Console Command Create Database) | [[Revoke|SQL-Revoke]] |
+| [[Truncate Class|SQL-Truncate-Class]] | | [[Drop Property|SQL-Drop-Property]] | | [Drop Database (console only)](Console Command Drop Database) |[Create function](SQL-Create-Function)|
+| [[Truncate Cluster|SQL-Truncate-Cluster]] | | | |  |
 | [[Truncate Record|SQL-Truncate-Record]] |
 
 ## Commands by name
