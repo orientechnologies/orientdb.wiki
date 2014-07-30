@@ -36,7 +36,7 @@ Delete the remote database "demo" hosted on localhost:
 DROP DATABASE remote:localhost/demo root 5B1A917B20C78ECAA219E37CFDDA6598D4D62CE68DD82E5B05D4949758A66828
 ```
 
-To create a new database use the [[Create Database|Console-Command-Create-Db]] command.
+To create a new database use the [[Create Database|Console Command Create Database]] command.
 
 To know more about other SQL commands look at [[SQL commands|SQL]].
 
