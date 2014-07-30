@@ -19,7 +19,7 @@ Where:
 - **server-userpassword** is the password of the server's user
 
 ## See also
-- [[Console Command Create Db]]
+- [[Console Command Create Database]]
 - [[SQL Alter Database]]
 
 ## Examples
