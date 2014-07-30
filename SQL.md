@@ -6,8 +6,8 @@
 | [[Update|SQL-Update]] | [[Delete Vertex|SQL-Delete-Vertex]] |[[Drop Class|SQL-Drop-Class]] |[[Drop Index|SQL-Drop-Index]] | | [[Drop Cluster|SQL-Drop-Cluster]] | [[Explain|SQL-Explain]] |
 | [[Delete|SQL-Delete]] | [[Delete Edge|SQL-Delete-Edge]] | [[Create Property|SQL-Create-Property]] | | | |  [[Alter Database|SQL-Alter-Database]]|
 | [[Traverse|SQL-Traverse]] | |  [[Alter Property|SQL-Alter-Property]] | | | [Create Database (console only)](Console Command Create Database) |
-| [[Truncate Class|SQL-Truncate-Class]] | | [[Drop Property|SQL-Drop-Property]] | 
-| [[Truncate Cluster|SQL-Truncate-Cluster]] |
+| [[Truncate Class|SQL-Truncate-Class]] | | [[Drop Property|SQL-Drop-Property]] | | [Drop Database (console only)](Console Command Drop Database) |
+| [[Truncate Cluster|SQL-Truncate-Cluster]] | | | [Create function](SQL-Create-Function) |
 | [[Truncate Record|SQL-Truncate-Record]] |
 
 ## Commands by name
