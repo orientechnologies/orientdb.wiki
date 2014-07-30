@@ -4,7 +4,7 @@
 | [[Select|SQL-Query]] | [[Create Vertex|SQL-Create-Vertex]] | [[Create Class|SQL-Create-Class]] | [[Create Index|SQL-Create-Index]]| [[Grant|SQL-Grant]] | [[Create Cluster|SQL-Create-Cluster]] | [[Create Link|SQL-Create-Link]] |
 | [[Insert|SQL-Insert]] | [[Create Edge|SQL-Create-Edge]] |[[Alter Class|SQL-Alter-Class]] |[[Rebuild Index|SQL-Rebuild-Index]]  | [[Revoke|SQL-Revoke]] |[[Alter Cluster|SQL-Alter-Cluster]] |[[Find References|SQL-Find-References]] |
 | [[Update|SQL-Update]] | [[Delete Vertex|SQL-Delete-Vertex]] |[[Drop Class|SQL-Drop-Class]] |[[Drop Index|SQL-Drop-Index]] | | [[Drop Cluster|SQL-Drop-Cluster]] | [[Explain|SQL-Explain]] |
-| [[Delete|SQL-Delete]] | [[Delete Edge|SQL-Delete-Edge]] | [[Create Property|SQL-Create-Property]] | | | |  [[Alter Database|SQL-Alter-Database]]|
+| [[Delete|SQL-Delete]] | [[Delete Edge|SQL-Delete-Edge]] | [[Create Property|SQL-Create-Property]] | | | [[Alter Database|SQL-Alter-Database]]| |
 | [[Traverse|SQL-Traverse]] | |  [[Alter Property|SQL-Alter-Property]] | | | [Create Database (console only)](Console Command Create Database) |
 | [[Truncate Class|SQL-Truncate-Class]] | | [[Drop Property|SQL-Drop-Property]] | | | [Drop Database (console only)](Console Command Drop Database) |
 | [[Truncate Cluster|SQL-Truncate-Cluster]] | | | | | [Create function](SQL-Create-Function) |
@@ -14,7 +14,7 @@
 
 |  |  |  |  |  |  |  |
 |---|---|---|---|---|---|---|
-|[[Alter Class|SQL-Alter-Class]]|[[Alter Cluster|SQL-Alter-Cluster]]|[[Alter Database|SQL-Alter-Database]]|[[Alter Property|SQL-Alter-Property]]|[[Create Class|SQL-Create-Class]]| [[Create Cluster|SQL-Create-Cluster]]| [[Create Edge|SQL-Create-Edge]]|
+|[[Alter Class|SQL-Alter-Class]]|[[Alter Cluster|SQL-Alter-Cluster]]|[[Alter Database|SQL-Alter-Database]]|[[Alter Property|SQL-Alter-Property]]|[[Create Class|SQL-Create-Class]]| [[Create Cluster|SQL-Create-Cluster]]| [[Create Edge|SQL-Create-Edge]]| [Create function](SQL-Create-Function)|
 | [[Create Index|SQL-Create-Index]]| [[Create Link|SQL-Create-Link]]| [[Create Property|SQL-Create-Property]]| [[Create Vertex|SQL-Create-Vertex]]| [[Delete|SQL-Delete]]| [[Delete Edge|SQL-Delete-Edge]]| [[Delete Vertex|SQL-Delete-Vertex]]
 | [[Drop Class|SQL-Drop-Class]]| [[Drop Cluster|SQL-Drop-Cluster]]| [[Drop Index|SQL-Drop-Index]]| [[Drop Property|SQL-Drop-Property]]|[[Explain|SQL-Explain]]| [[Find References|SQL-Find-References]]| [[Grant|SQL-Grant]]
 |[[Insert|SQL-Insert]]| [[Rebuild Index|SQL-Rebuild-Index]]| [[Revoke|SQL-Revoke]]| [[Select|SQL-Query]]| [[Traverse|SQL-Traverse]]| [[Truncate Class|SQL-Truncate-Class]]| [[Truncate Cluster|SQL-Truncate-Cluster]]
