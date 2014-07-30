@@ -12,13 +12,16 @@
 
 ## Commands by name
 
-|  |  |  |  |  |  |  |
-|---|---|---|---|---|---|---|
-|[[Alter Class|SQL-Alter-Class]]|[[Alter Cluster|SQL-Alter-Cluster]]|[[Alter Database|SQL-Alter-Database]]|[[Alter Property|SQL-Alter-Property]]|[[Create Class|SQL-Create-Class]]| [[Create Cluster|SQL-Create-Cluster]]| [[Create Edge|SQL-Create-Edge]]| [Create function](SQL-Create-Function)|
-| [[Create Index|SQL-Create-Index]]| [[Create Link|SQL-Create-Link]]| [[Create Property|SQL-Create-Property]]| [[Create Vertex|SQL-Create-Vertex]]| [[Delete|SQL-Delete]]| [[Delete Edge|SQL-Delete-Edge]]| [[Delete Vertex|SQL-Delete-Vertex]]
-| [[Drop Class|SQL-Drop-Class]]| [[Drop Cluster|SQL-Drop-Cluster]]| [[Drop Index|SQL-Drop-Index]]| [[Drop Property|SQL-Drop-Property]]|[[Explain|SQL-Explain]]| [[Find References|SQL-Find-References]]| [[Grant|SQL-Grant]]
-|[[Insert|SQL-Insert]]| [[Rebuild Index|SQL-Rebuild-Index]]| [[Revoke|SQL-Revoke]]| [[Select|SQL-Query]]| [[Traverse|SQL-Traverse]]| [[Truncate Class|SQL-Truncate-Class]]| [[Truncate Cluster|SQL-Truncate-Cluster]]
-| [[Truncate Record|SQL-Truncate-Record]]| [[Update|SQL-Update]] | | | | | |
+|  |  |  |  | 
+|---|---|---|---|
+|[[Alter Class|SQL-Alter-Class]]|[[Alter Cluster|SQL-Alter-Cluster]]|[[Alter Database|SQL-Alter-Database]]|[[Alter Property|SQL-Alter-Property]]|
+| [[Create Class|SQL-Create-Class]]| [[Create Cluster|SQL-Create-Cluster]]| [Create Database (console only)](Console Command Create Database)|[[Create Edge|SQL-Create-Edge]]|
+| [Create function](SQL-Create-Function)| [[Create Index|SQL-Create-Index]]| [[Create Link|SQL-Create-Link]]| [[Create Property|SQL-Create-Property]]|
+| [[Create Vertex|SQL-Create-Vertex]]| [[Delete|SQL-Delete]]| [[Delete Edge|SQL-Delete-Edge]]| [[Delete Vertex|SQL-Delete-Vertex]] |
+| [[Drop Class|SQL-Drop-Class]]| [[Drop Cluster|SQL-Drop-Cluster]]|[Drop Database (console only)](Console Command Drop Database)| [[Drop Index|SQL-Drop-Index]]| 
+[[Drop Property|SQL-Drop-Property]]|[[Explain|SQL-Explain]]| [[Find References|SQL-Find-References]]| [[Grant|SQL-Grant]] |[[Insert|SQL-Insert]]|
+| [[Rebuild Index|SQL-Rebuild-Index]]| [[Revoke|SQL-Revoke]]| [[Select|SQL-Query]]| [[Traverse|SQL-Traverse]]| 
+| [[Truncate Class|SQL-Truncate-Class]]| [[Truncate Cluster|SQL-Truncate-Cluster]] | [[Truncate Record|SQL-Truncate-Record]]| [[Update|SQL-Update]] |
 
 ## Introduction
 
