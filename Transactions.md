@@ -128,7 +128,9 @@ Calls to <code>begin()</code>,  <code>commit()</code> and  <code>rollback()</cod
 
 ### Optimistic Transaction
 
-This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it.
+This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it. 
+
+With [Graph API](Graph-Database-Tinkerpop#transactions) transaction begins automatically, with Document API is explicit by using the **begin()** method. Example with Document API:
 
 ```java
     db.open("remote:localhost:7777/petshop");
