@@ -9,6 +9,8 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 [Frames-OrientDB Plugin Play Framework 2.x](https://github.com/sgougi/play21-frames-orientdb-plugin) Frames-OrientDB plugin is a Java O/G mapper for the OrientDB with the Play! framework 2. It is used with the TinkerPop Frames for O/G mapping.<br/>
 <br/>
 
+<a href="https://github.com/xvik/guice-persist-orient">Guice module</a>
+
 <a href="http://vertx.io/"><img src="http://vertx.io/logo-white-big.png" width="200"></a><br>
 
 Vert.x is a lightweight, high performance application platform for the JVM that's designed for modern mobile, web, and enterprise applications.
