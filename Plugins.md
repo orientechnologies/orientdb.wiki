@@ -9,7 +9,17 @@ If you're looking for drivers or JDBC connector go to  [[Programming-Language-Bi
 [Frames-OrientDB Plugin Play Framework 2.x](https://github.com/sgougi/play21-frames-orientdb-plugin) Frames-OrientDB plugin is a Java O/G mapper for the OrientDB with the Play! framework 2. It is used with the TinkerPop Frames for O/G mapping.<br/>
 <br/>
 
-<a href="https://github.com/xvik/guice-persist-orient"><img src="http://www.jaritimonen.com/wp-content/uploads/2012/06/Guice.jpg"</img></a>
+<a href="https://github.com/google/guice"><img src="http://www.jaritimonen.com/wp-content/uploads/2012/06/Guice.jpg"</img></a>
+
+Guice (pronounced 'juice') is a lightweight dependency injection framework for Java 6 and above, brought to you by Google. 
+[OrientDB Guice plugin](https://github.com/xvik/guice-persist-orient) allows to integrate OrientDB inside Guice. Features:
+- Integration through guice-persist (UnitOfWork, PersistService, @Transactional, dynamic finders supported)
+- Support for document, object and graph databases
+- Database types support according to classpath (object and graph db support activated by adding jars to classpath)
+- Auto mapping entities in package to db scheme or using classpath scanning to map annotated entities
+- Auto db creation
+- Hooks for schema migration and data initialization extensions
+- All three database types may be used in single unit of work (but each type will use its own transaction)
 
 <a href="http://vertx.io/"><img src="http://vertx.io/logo-white-big.png" width="200"></a><br>
 
