@@ -468,7 +468,7 @@ Executes a server-side function against the database. Returns the result of the 
 
 The difference between GET and POST method calls are if the function has been declared as idempotent. In this case can be called also by GET, otherwise only POST is accepted.
 
-Syntax: `http://<server>:[<port>]/function/<database>/<name>[/<argument>*]<server>
+Syntax: `http://<server>:[<port>]/function/<database>/<name>[/<argument>*]<server>`
 
 Where
 - *`<name>`* is the name of the function
