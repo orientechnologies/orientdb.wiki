@@ -31,7 +31,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="2">
         <center><a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" alt="JavaScript" height="50px"/></a></center>
     </td>
-    <td>[[Javascript&nbsp;Driver|Javascript-API]]</td>
+    <td>[[Javascript&nbsp;Driver|Javascript-Driver]]</td>
     <td>HTTP</td>
     <td>This driver is the simpler way to use OrientDB from JS</td>
 </tr>
