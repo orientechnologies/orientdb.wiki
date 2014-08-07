@@ -32,7 +32,7 @@ To avoid pauses on backups, you could use Copy On Write (COS) feature some File 
 1. ```./console.sh "connect plocal:../databases/demo admin admin;freeze database;"```
 1. Execute the copy on write snapshot and mount it in a new directory
 1. ```./console.sh "connect plocal:../databases/demo admin admin;release database;"```
-1. ```zip -r demo.tar.gz <new_directory>```
+1. ```zip -r demo.zip <new_directory>```
 1. unmount and delete the snapshot
 
 
