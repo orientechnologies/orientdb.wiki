@@ -29,10 +29,12 @@ Restore executed in 6,33 seconds
 To avoid pauses on backups, you could use Copy On Write (COS) feature some File Systems support.
 
 1. ```cd $ORIENT_DB/bin```
-1. ```./console.sh "connect plocal:../databases/demo admin admin;freeze;"```
-1. Execute the copy on write
-1. ```tar czvf demo.tar.gz <directory>```
-1. ```./console.sh "connect plocal:../databases/demo admin admin;release;"```
+1. ```./console.sh "connect plocal:../databases/demo admin admin;freeze database;"```
+1. Execute the copy on write snapshot and mount it in a new directory
+1. ```./console.sh "connect plocal:../databases/demo admin admin;release database;"```
+1. ```zip -r demo.tar.gz <new_directory>```
+1. unmount and delete the snapshot
+
 
 For more information look at:
 - [File system snapshots with LVM](http://arstechnica.com/information-technology/2004/10/linux-20041013/)
