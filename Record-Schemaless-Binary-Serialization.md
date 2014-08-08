@@ -29,7 +29,7 @@ field definition
 **field_name_length** length of the field name, for determinate the end of the header will be stored 0 in this field and not appended any other data  
 **field_name** the field name  
 **pointer_to_data** a pointer to the data structure in the data segment that contains the field value or 0 if the field is null  
-**data_type** the type of the content of the current field the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/metadata/schema/OType.java)  
+**data_type** the field type id, the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/wiki/Types)  
 
 ## Data
 The data segment is where the data is stored is composed by an array of data structure
