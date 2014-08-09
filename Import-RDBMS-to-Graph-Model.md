@@ -96,7 +96,7 @@ For persistent databases you can choose to create it in a remote server or local
     create database plocal:/tmp/db/blog admin admin plocal document
 ```
 
-This [[will create a new database|Console-Command-Create-Db]] under the directory "/tmp/db/blog".
+This [[will create a new database|Console-Command-Create-Database]] under the directory "/tmp/db/blog".
 
 #### Use the remote mode
 
