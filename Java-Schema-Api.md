@@ -65,7 +65,7 @@ Once the class has been created, you can define fields (properties). Below an ex
     account.createProperty("id", OType.INTEGER);
     account.createProperty("birthDate", OType.DATE);
 
-Please note that each field must belong to one of [Types supported types].
+Please note that each field must belong to one of [Types](https://github.com/orientechnologies/orientdb/wiki/Types).
 
 ## Drop the Class property
 To drop a persistent class property use the ``OClass.dropProperty(String)`` method.
