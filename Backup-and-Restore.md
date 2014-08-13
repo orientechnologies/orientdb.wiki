@@ -7,40 +7,61 @@ Backup does a consistent copy of database, all further write operations are lock
 
 Export, instead, doesn't lock the database and allow concurrent writes during the export process. This means the exported database could have changes executed during the export.
 
-## Backup Example
-
-```sql
-orientdb> backup database /backups/mydb.zip
-
-Backuping current database to: database mydb.zip...
-
-Backup executed in 0,52 seconds
-```
-
-## Restore Example
+## Backup database
+Starting from v1.7.8, OrientDB comes with the script "backup.sh" under the "bin" directory. This script executes the backup by using the console. Syntax:
 
 ```
-orientdb> restore database /backups/mydb.zip
-
-Restore executed in 6,33 seconds
+./backup.sh <dburl> <user> <password> <destination> [<type>]
 ```
 
-## Backup with no pauses
-To avoid pauses on backups, you could use Copy On Write (COS) feature some File Systems support.
+Where:
+- **dburl**: database URL
+- **user**: database user allowed to run the backup
+- **password**: database password for the specified user
+- **destination**: destination file path (use .zip as extension) where the backup is created
+- **type**: optional backup type, supported types are:
+ - **default**, locks the database during the backup
+ - **lvm**, uses LVM copy-on-write snapshot to execute in background
 
-1. ```cd $ORIENT_DB/bin```
-1. ```./console.sh "connect plocal:../databases/demo admin admin;freeze database;"```
-1. Execute the copy on write snapshot and mount it in a new directory
-1. ```./console.sh "connect plocal:../databases/demo admin admin;release database;"```
-1. ```zip -r demo.zip <new_directory>```
-1. unmount and delete the snapshot
+Example of backup against a database open with "plocal":
+```
+./backup.sh plocal:../database/testdb admin admin /dest/folder/backup.zip
+```
 
+### Non-Blocking Backup
+backup.sh script supports non-blocking backup if the OS supports [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux)). Example:
 
-For more information look at:
+```
+./backup.sh plocal:../database/testdb admin admin /dest/folder/backup.zip lvm
+```
+
+Same example like before, but against a remote database hosted on localhost:
+```
+./backup.sh remote:localhost/testdb root rootpwd /dest/folder/backup.zip lvm
+```
+
+For more information about [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux)) and Copy On Write (COS) look at:
 - [File system snapshots with LVM](http://arstechnica.com/information-technology/2004/10/linux-20041013/)
 - [LVM snapshot backup](http://www.tldp.org/HOWTO/LVM-HOWTO/snapshots_backup.html)
 
+### Using the console
+You can also use the [console](Console-command-Backup) to execute a backup. Below the same backup like before, but using the console.
+```sql
+orientdb> connect plocal:../database/testdb admin admin
+orientdb> backup database /dest/folder/backup.zip
+Backup executed in 0,52 seconds
+```
+
+## Restore database
+Use the [console](Console-command-Restore) to restore a database. Example:
+
+```
+orientdb> restore database /backups/mydb.zip
+Restore executed in 6,33 seconds
+```
+
 ## See also
+- [Backup Database](Console-command-Backup)
 - [Restore Database](Console-command-Restore)
 - [Export Database](Console-command-Export)
 - [Import Database](Console-command-Import)
