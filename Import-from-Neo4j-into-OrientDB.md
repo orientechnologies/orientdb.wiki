@@ -50,4 +50,4 @@ gremlin> quit
 Congratulations! The database has been imported into OrientDB. 
 
 -----
-*Neo4j, is registered trademarks of Neo Technology Inc.
+*Neo4j is a registered trademark of Neo Technology Inc.
