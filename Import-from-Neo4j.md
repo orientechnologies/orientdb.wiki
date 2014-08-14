@@ -26,8 +26,8 @@ Wrote to GraphML-file /tmp/out.graphml 0. 100%: nodes = 302 rels = 834 propertie
 
 ## 3) Import the database in OrientDB
 To import the GraphML file into OrientDB follow the following steps:
-- execute the Gremlin console located in $ORIENTDB_HOME/bin
-- create a new graph with "plocal" url, specifying the path of your new OrientDB Graph Database
+- execute the Gremlin console located in `$ORIENTDB_HOME/bin`
+- create a new graph with the command `g = new OrientGraph("plocal:/tmp/db/test");` specifying the path of your new OrientDB Graph Database, `/tmp/db/test` in this case
 - execute the command `g.loadGraphML('/tmp/out.graphml');` where `/tmp/out.graphml` is the path of the exported file
 
 Example:
