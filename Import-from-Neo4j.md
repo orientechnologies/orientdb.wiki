@@ -1,12 +1,12 @@
-This guide explain how to export a graph from Neo4j* and import it in OrientDB in 5 easy steps.
+This guide explain how to export a graph from Neo4j* and import it in OrientDB in 3 easy steps.
 
-## Download Neo4j Shell Tools plugin
+## 1) Download Neo4j Shell Tools plugin
 In order to export the database in GraphML format, you need the additional [neo4j-shell-tools](https://github.com/jexp/neo4j-shell-tools) plugin:
 - [Download it](http://dist.neo4j.org/jexp/shell/neo4j-shell-tools-2.0.zip)
 - Extract the ZIP content inside Neo4j lib folder
 
-## Export the database to file
-Now launch the Neo4j-Shell tool located in "bin" directory and execute the following command:
+## 2) Export the Neo4j graph to a file
+Now launch the [Neo4j-Shell](http://docs.neo4j.org/chunked/stable/shell.html) tool located in "bin" directory and execute the following command:
 ```
 export-graphml -o /tmp/out.graphml
 ```
@@ -14,6 +14,7 @@ export-graphml -o /tmp/out.graphml
 Where `/tmp/out.graphml` is the location where to save the file in GraphML format.
 
 Example:
+
 ```
 $ bin/neo4j-shell
 Welcome to the Neo4j Shell! Enter 'help' for a list of commands
@@ -23,7 +24,7 @@ neo4j-sh (0)$ export-graphml -o /tmp/out.graphml
 Wrote to GraphML-file /tmp/out.graphml 0. 100%: nodes = 302 rels = 834 properties = 4221 time 59 sec total 59 sec
 ```
 
-## Import the database in OrientDB
+## 3) Import the database in OrientDB
 To import the GraphML file into OrientDB follow the following steps:
 - execute the Gremlin console located in $ORIENTDB_HOME/bin
 - create a new graph with "plocal" url, specifying the path of your new OrientDB Graph Database
