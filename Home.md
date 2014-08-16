@@ -18,7 +18,7 @@ This wiki is the main source of documentation for developers working with (or co
 | | | [Network Binary Protocol](Network-Binary-Protocol) |
 
 ### Operations
-- [[Installation]] 
+- [Installation](Tutorial-Installation)
 - [3rdy party Plugins](Plugins)
 - [[Upgrade]] 
 - [[Configuration]]
