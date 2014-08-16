@@ -1,7 +1,7 @@
 OrientDB supports 3 kinds of indexes:
 - **SBTree**, the default one is durable and transactional
-- **HashIndex**, works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000) and it's neither transactional nor durable yet (waiting for [Issue #1605](https://github.com/orientechnologies/orientdb/issues/1605))
-- **MVRB-Tree**, is a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and fast lookup. It's not durable but it's transactional.
+- **HashIndex**, works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000)
+- **MVRB-Tree**, deprecated since 1.6, is a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and fast lookup. It's not durable but it's transactional
 
 |Index type|Durable|Transactional|Range queries|Best features|
 |----------|-------|-------------|-------------|-------------|
