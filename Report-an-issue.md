@@ -4,9 +4,9 @@ So please add more information about your issue:
 
 1. OrientDB **release**? (If you're using a SNAPSHOT please attach also the build number found in "build.number" file)
 2. What **steps** will reproduce the problem?
- 1.
- 2.
- 3.
+ 1.   
+ 2.   
+ 3.   
 3. **Settings**. If you're using custom settings please provide them below (to dump all the settings run the application using the JVM argument -Denvironment.dumpCfgAtStartup=true)
 4. What is the **expected behavior** or output? What do you get or see instead?
 5. If you're describing a performance or memory problem the **profiler** dump can be very useful (to dump it run the application using the JVM arguments -Dprofiler.autoDump.reset=true -Dprofiler.autoDump.interval=10 -Dprofiler.enabled=true)
