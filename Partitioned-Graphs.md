@@ -6,7 +6,7 @@ This tutorial explains step-by-step how to create partitioned graphs using the [
 
 Requirements:
 - OrientDB 1.2.0-SNAPSHOT or major
-- !TinkerPop Blueprints 2.2.0 or major.
+- TinkerPop Blueprints 2.2.0 or major.
 
 **Index of contents**
 <wiki:toc max_depth="4" />
@@ -140,7 +140,7 @@ Created edge '[E#10:1{out:#9:2,in:#9:3,label:drive,_allow:[1]} v1]' in 0,002000 
 Now check the graph just created:
 ```java
     orientdb> select from v
-    
+
     ---+---------+--------------------+--------------------+--------------------+--------------------
       #| RID     |label               |name                |_allow              |out
     ---+---------+--------------------+--------------------+--------------------+--------------------

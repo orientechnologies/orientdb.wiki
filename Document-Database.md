@@ -1,3 +1,5 @@
+# Document API
+
 To use the Document Database interface you must include these jars in your classpath:
 ```
     orient-commons-*.jar
@@ -18,7 +20,7 @@ The Orient Document DB is the base of higher-level implementation like [Object-D
 - supports [queries](#Query)
 - supports [traverse](#Traverse)
 - very flexible: can be used in schema-full, schema-less or schema-hybrid mode.
- 
+
 This is an example to store 2 linked documents in the database:
 ```java
 // OPEN THE DATABASE
@@ -29,7 +31,7 @@ ODocument doc = new ODocument("Person");
 doc.field( "name", "Luke" );
 doc.field( "surname", "Skywalker" );
 doc.field( "city", new ODocument("City").field("name","Rome").field("country", "Italy") );
-              
+
 // SAVE THE DOCUMENT
 doc.save();
 
@@ -77,7 +79,7 @@ new OServerAdmin("remote:dbhost")
     .createDatabase("dbname","document","local").close();
 ```
 
-To create a graph database replace "document" with "graph". 
+To create a graph database replace "document" with "graph".
 
 To store the database in memory replace "local" with "memory".
 
@@ -200,7 +202,7 @@ database.command(
 
 Asynchronous queries are useful to manage big result sets because don't allocate memory to collect results.
 
-### Prepared query 
+### Prepared query
 
 Prepared query are quite similar to the Prepared Statement of JDBC. Prepared queries are pre-parsed so on multiple execution of the same query are faster than classic SQL queries. Furthermore the pre-parsing doesn't allow SQL Injection.
 Note: prepared queries (parameter substition) only works with select statements (but not select statements within other types of queries such as "create vertex").
@@ -218,7 +220,7 @@ List<ODocument> result = database.command(query).execute("Barack", "Obama");
 ```
 Example of named parameters:
 ```java
-OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<ODocument>("select from Profile where name = :name and 
+OSQLSynchQuery<ODocument> query = new OSQLSynchQuery<ODocument>("select from Profile where name = :name and
   surname = :surname");
 Map<String,Object> params = new HashMap<String,Object>();
 params.put("name", "Barack");

@@ -1,3 +1,5 @@
+# Schema
+
 Although OrientDB can work in schema-less mode, sometimes you need to enforce your data model using a schema. OrientDB supports schema-full or schema-hybrid solutions where the second one means to set such constraints only for certain fields and leave the user to add custom fields to the records. This mode is at class level, so you can have the "Employee" class as schema-full and "EmployeeInformation" class as schema-less.
 
 - **Schema-Full**: enable the strict-mode at class level and set all the fields as mandatory
@@ -29,7 +31,7 @@ Example of creation of Account class. By default a new [Concepts#Physical_Cluste
 
 To create a new Vertex or Edge type you've to extend respectively the "V" and "E" classes. Example:
 
-    OClass person = database.getMetadata().getSchema().createClass("Account", 
+    OClass person = database.getMetadata().getSchema().createClass("Account",
            database.getMetadata().getSchema().getClass("V"));
 
 Look at [Graph Schema](Graph Schema) for more information.
@@ -132,7 +134,7 @@ Embedded records, instead, are contained inside the record that embeds them. It'
       Record A     <>---------->   Record B
     CLASS=Account               CLASS=Address
       RID=5:23                     NO RID!
-    
+
 *Record A* will contain the entire *Record B* in the property called "address". *Record B* can be reached only by traversing the container record.
 
 Example:
@@ -162,7 +164,7 @@ Example of a 1-N relationship between the class Order and OrderItem:
     OClass orderItem = db.getMetadata().getSchema().createClass("OrderItem");
     orderItem.createProperty("id", OType.INTEGER);
     orderItem.createProperty("animal", OType.LINK, animal);
-    
+
     OClass order = db.getMetadata().getSchema().createClass("Order");
     order.createProperty("id", OType.INTEGER);
     order.createProperty("date", OType.DATE);

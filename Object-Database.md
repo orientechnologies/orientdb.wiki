@@ -1,3 +1,5 @@
+# Object API
+
 *Note: The object database has been refactored since the release 1.0. If you use the previous one look at: [Old Implementation ODatabaseObjectTx](#Old_Implementation_ODatabaseObjectTx).*
 
 # Requirements
@@ -171,7 +173,7 @@ The best practice to create a Java object is to use the OObjectDatabase.newInsta
 public class Person {
   private String name;
   private String surname;
-  
+
   public Person(){
   }
 
@@ -309,7 +311,7 @@ public class JavaCascadeDeleteTestClass {
 }
 ```
 
-so calling 
+so calling
 
 ```java
     database.delete(testClass);
@@ -340,7 +342,7 @@ database.attach(animal);
 database.save(animal);
 ```
 
-in this way all changes done within the object without using setters will 
+in this way all changes done within the object without using setters will
 be copied to the document.
 
 There's also an attachAndSave(Object) methods that after attaching data saves the object.
@@ -468,7 +470,7 @@ class Foo could look like, generating one field with an Integer and ignoring the
 ```java
 public class Foo {
   private transient String field1; // ignore this field
-  private Integer field2; // create a Integer  
+  private Integer field2; // create a Integer
 }
 ```
 

@@ -1,3 +1,5 @@
+# Object Binding
+
 The ObjectDatabase implementation makes things easier for the Java developer since the binding between Objects to Records is transparent.
 
 ## How it works?
@@ -68,19 +70,19 @@ Example:
 public class MyClass{
    // CORRECT
    protected List<MyElement> correctList;
-   
+
    // WRONG: WILL THROW A ClassCastException
    protected ArrayList<MyElement> wrongList;
 
    // CORRECT
    protected Set<MyElement> correctSet;
-   
+
    // WRONG: WILL THROW A ClassCastException
    protected TreeSet<MyElement> wrongSet;
 
    // CORRECT
    protected Map<String,MyElement> correctMap;
-   
+
    // WRONG: WILL THROW A ClassCastException
    protected HashMap<String,MyElement> wrongMap;
 }
@@ -105,7 +107,7 @@ Field '<code>String name</code>' -> <code>getName()</code> and <code>setName(Str
 
 ## Custom binding
 
-Since v1.2 Orient provides the possibility of custom binding extending the OObjectMethodFilter class and registering it to the wanted class. 
+Since v1.2 Orient provides the possibility of custom binding extending the OObjectMethodFilter class and registering it to the wanted class.
 - The custom implementation must provide the <code>public boolean isHandled(Method m)</code> to let Orient know what methods will be managed by the ProxyHandler and what methods won't.
 - The custom implementation must provide the <code>public String getFieldName(Method m)</code> to let orient know how to parse a field name starting from the accessing method name.
 In the case those two methods are not provided the [default binding](Object-2-Record-Java-Binding#default_binding) will be used
@@ -140,7 +142,7 @@ Method filter example:
           }
           return super.isHandled(m);
         }
-    
+
         @Override
         public String getFieldName(Method m) {
           if (m.getName().startsWith("get")) {
@@ -304,7 +306,7 @@ Example:
 ```java
 public class Customer{
   @Id
-  private Object id; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
+  private Object id; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION,
                   // UNLESS IT'S NEEDED
 
   private String name;
@@ -330,7 +332,7 @@ OrientDB will save the [Record Identity](Concepts#recordid) in the **id** proper
 
 If you work with transactions you also need to store the Record Version in the POJO to allow MVCC. Use the [JPA](http://java.sun.com/developer/technicalArticles/J2EE/jpa) **[@Version](http://download.oracle.com/javaee/5/api/javax/persistence/Version.html)** annotation above the property interested. You can declare it as:
 - **java.lang.Object** (suggested) - a **com.orientechnologies.orient.core.version.OSimpleVersion** is used
-- **java.lang.Long**  
+- **java.lang.Long**
 - **java.lang.String**
 
 Example:
@@ -338,11 +340,11 @@ Example:
 ```java
 public class Customer{
   @Id
-  private Object id; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
+  private Object id; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION,
                   // UNLESS IT'S NEEDED
 
   @Version
-  private Object version; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
+  private Object version; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION,
                        // UNLESS IT'S NEEDED
 
   private String name;
@@ -408,7 +410,7 @@ All your classes must have an empty constructor to let to OrientDB to create ins
 
 All the POJO attributes will be read/stored from/into the record except for fields with the *transient* modifier. OrientDB uses Java reflection but the discovery of POJO classes is made only the first time at startup. Java Reflection information is inspected only the first time to speed up the access to the fields/methods.
 
-There are 2 kinds of binding: 
+There are 2 kinds of binding:
 - Default binding and
 - Raw binding
 
