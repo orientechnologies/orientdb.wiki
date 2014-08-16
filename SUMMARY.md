@@ -29,6 +29,8 @@
    * [SB-Tree](SB-Tree-index.md)
    * [Hash](Hash-Index.md)
    * [Full Text](FullTextIndex.md)
+   * [Lucene Full Text](lucene-fulltextindex.md)
+   * [Lucene Spatial](lucene-spatialindex.md)
 * [Security](Security.md)
    * [SSL](Using-SSL-with-OrientDB.md)
 * [Caching](Caching.md)
