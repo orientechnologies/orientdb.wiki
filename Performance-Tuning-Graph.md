@@ -72,23 +72,23 @@ You can avoid the creation of a new ODocument for each new vertex by reusing it 
 
 Example:
 ```java
-    db.declareIntent( new OIntentMassiveInsert() );
-    
-    ODocument doc = db.createVertex("myVertex");
-    for( int i = 0; i < 1000000; ++i ){
-      doc.reset();
-      doc.setClassName("myVertex");
-      doc.field("id", i);
-      doc.field("name", "Jason");
-      doc.save();
-    }
-    
-    db.declareIntent( null );
+db.declareIntent( new OIntentMassiveInsert() );
+
+ODocument doc = db.createVertex("myVertex");
+for( int i = 0; i < 1000000; ++i ){
+  doc.reset();
+  doc.setClassName("myVertex");
+  doc.field("id", i);
+  doc.field("name", "Jason");
+  doc.save();
+}
+
+db.declareIntent( null );
 ```
 
 ## Cache management
 
 Graph Database, by default, caches the most used elements. For massive insertion is strongly suggested to disable cache to avoid to keep all the element in memory. [Massive Insert Intent](Performance-Tuning#use_the_massive_insert_intent) automatically sets it to false.
 ```java
-    graph.setRetainObjects(false);
+graph.setRetainObjects(false);
 ```

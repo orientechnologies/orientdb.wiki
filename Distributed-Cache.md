@@ -10,9 +10,9 @@ Note that this will slow down massive insertion but will improve query and looku
 
 Example in **[orientdb-dserver-config.xml](Distributed-Configuration#orientdb-dserver-configxml)** file:
 ```xml
-    ...
-    <properties>
-      <!-- Uses the Hazelcast distributed cache as 2nd level cache -->
-      <entry name="cache.level2.impl" value="com.orientechnologies.orient.server.hazelcast.OHazelcastCache" />
-    </properties>
+...
+<properties>
+  <!-- Uses the Hazelcast distributed cache as 2nd level cache -->
+  <entry name="cache.level2.impl" value="com.orientechnologies.orient.server.hazelcast.OHazelcastCache" />
+</properties>
 ```

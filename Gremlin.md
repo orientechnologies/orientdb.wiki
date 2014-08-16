@@ -10,11 +10,11 @@ To know more about [Gremlin](http://gremlindocs.com) and [TinkerPop](http://www.
 
 Launch the **gremlin.sh** (or gremlin.bat on Windows OS) console script located in **bin** directory:
 ```java
-    > gremlin.bat
-    
-             \,,,/
-             (o o)
-    -----oOOo-(_)-oOOo-----
+> gremlin.bat
+
+         \,,,/
+         (o o)
+-----oOOo-(_)-oOOo-----
 ```
 
 # Open the graph database
@@ -27,8 +27,8 @@ Once created the **[OrientGraph](Graph-Database-Tinkerpop#work_with_graphdb)** i
 
 Example with a local database (see below for more information about it):
 ```java
-    gremlin> g = new OrientGraph("local:/home/gremlin/db/demo");
-    ==>orientgraph[local:/home/gremlin/db/demo]
+gremlin> g = new OrientGraph("local:/home/gremlin/db/demo");
+==>orientgraph[local:/home/gremlin/db/demo]
 ```
 
 Some useful links:
@@ -39,24 +39,24 @@ Some useful links:
 
 This is the most used mode. The console opens and locks the database for exclusive use. Doesn't require to start a OrientDB Server.
 ```java
-    gremlin> g = new OrientGraph("local:/home/gremlin/db/demo");
-    ==>orientgraph[local:/home/gremlin/db/demo]
+gremlin> g = new OrientGraph("local:/home/gremlin/db/demo");
+==>orientgraph[local:/home/gremlin/db/demo]
 ```
 
 ## Working with remote database
 
 Open a database on a remote server. Assure the server is up and running. To start the server just launch **server.sh** (or server.bat on Windows OS) script. For more information look at [OrientDB Server](DB-Server)
 ```java
-    gremlin> g = new OrientGraph("remote:localhost/demo");
-    ==>orientgraph[remote:localhost/demo]
+gremlin> g = new OrientGraph("remote:localhost/demo");
+==>orientgraph[remote:localhost/demo]
 ```
 
 ## Working with in-memory database
 
 In this mode the database is volatile and all the changes will be not persistent. Use this in cluster configuration (the database life is assured by the cluster itself) or just for test.
 ```java
-    gremlin> g = new OrientGraph("memory:demo");
-    ==>orientgraph[memory:demo]
+gremlin> g = new OrientGraph("memory:demo");
+==>orientgraph[memory:demo]
 ```
 
 ## Use the security
@@ -64,16 +64,16 @@ In this mode the database is volatile and all the changes will be not persistent
 OrientDB supports the security by creating multiple users and roles to associate privileges. To know more look at [Security](Security). To open the graph database with a different user than default pass user and password as additional parameters:
 
 ```java
-    gremlin> g = new OrientGraph("memory:demo", "reader", "reader");
-    ==>orientgraph[memory:demo]
+gremlin> g = new OrientGraph("memory:demo", "reader", "reader");
+==>orientgraph[memory:demo]
 ```
 
 # Create a new Vertex
 
 To create a new vertex use the **addVertex()** method. The vertex will be created and the unique id will be displayed as return value.
 ```java
-    g.addVertex();
-    ==>v[#5:0]
+g.addVertex();
+==>v[#5:0]
 ```
 
 # Create an edge =
@@ -82,53 +82,53 @@ To create a new edge between two vertices use the **addEdge(v1, v2, label)** met
 
 In the example below 2 vertices are created and assigned to a variable (Gremlin is based on Groovy), then an edge is created between them.
 ```java
-    gremlin> v1 = g.addVertex();
-    ==>v[#5:0]
-    
-    gremlin> v2 = g.addVertex();
-    ==>v[#5:1]
-    
-    gremlin> e = g.addEdge(v1, v2, 'friend');
-    ==>e[#6:0][#5:0-friend->#5:1]
+gremlin> v1 = g.addVertex();
+==>v[#5:0]
+
+gremlin> v2 = g.addVertex();
+==>v[#5:1]
+
+gremlin> e = g.addEdge(v1, v2, 'friend');
+==>e[#6:0][#5:0-friend->#5:1]
 ```
 
 # Save changes
 OrientDB assigns a temporary identifier to each vertex and edge that is created. For saving them to the database stopTransaction(SUCCESS) should be called
 ```groovy
-    gremlin> g.stopTransaction(SUCCESS) 
+gremlin> g.stopTransaction(SUCCESS) 
 ```
 
 # Retrieve a vertex
 
 To retrieve a vertex by its ID, use the **v(id)** method passing the [RecordId](Concepts#recordid) as argument (with or without the prefix '#'). This example retrieves the first vertex created in the upon example.
 ```java
-    gremlin> g.v('5:0')
-    ==>v[#5:0]
+gremlin> g.v('5:0')
+==>v[#5:0]
 ```
 
 ## Get all the vertices
 
 To retrieve all the vertices in the opened graph use **.V** (V in upper-case):
 ```java
-    gremlin> g.V
-    ==>v[#5:0]
-    ==>v[#5:1]
+gremlin> g.V
+==>v[#5:0]
+==>v[#5:1]
 ```
 
 # Retrieve an edge
 
 Retrieving an edge it's very similar to [use the *e(id)* method passing the [Concepts#RecordId RecordId](Retrieve_a_vertex],) as argument (with or without the prefix '#'). This example retrieves the first edge created in the upon example.
 ```java
-    gremlin> g.e('6:0')
-    ==>e[#6:0][#5:0-friend->#5:1]
+gremlin> g.e('6:0')
+==>e[#6:0][#5:0-friend->#5:1]
 ```
 
 ## Get all the edges
 
 To retrieve all the edges in the opened graph use **.E** (E in upper-case):
 ```java
-    gremlin> g.E
-    ==>e[#6:0][#5:0-friend->#5:1]
+gremlin> g.E
+==>e[#6:0][#5:0-friend->#5:1]
 ```
 
 
@@ -140,14 +140,14 @@ The power of Gremlin is on traversal. Once you have a graph loaded in your datab
 
 To display all the outgoing edges of the first vertex just created postpone the **.outE** at the vertex. Example:
 ```java
-    gremlin> v1.outE
-    ==>e[#6:0][#5:0-friend->#5:1]
+gremlin> v1.outE
+==>e[#6:0][#5:0-friend->#5:1]
 ```
 
 And to display all the incoming edges of the second vertex created in the previous examples postpone the **.inE** at the vertex. Example:
 ```java
-    gremlin> v2.inE
-    ==>e[#6:0][#5:0-friend->#5:1]
+gremlin> v2.inE
+==>e[#6:0][#5:0-friend->#5:1]
 ```
 
 In this case the edge is the same because it's the outgoing of 5:0 and the goes up to 5:1 where is the incoming edge.
@@ -158,16 +158,16 @@ For more information look at the [Basic Traversal with Gremlin](https://github.c
 
 This examples returns all the outgoing edges of all the vertices with label equals to 'friend'.
 ```java
-    gremlin> g.V.outE('friend')
-    ==>e[#6:0][#5:0-friend->#5:1]
+gremlin> g.V.outE('friend')
+==>e[#6:0][#5:0-friend->#5:1]
 ```
 
 # Close the database =
 
 To close a graph use the **shutdown()** method:
 ```java
-    gremlin> g.shutdown()
-    ==>null
+gremlin> g.shutdown()
+==>null
 ```
 This is not strictly necessary because OrientDB always closes the database when the [Gremlin](http://gremlindocs.com) console quits.
 
@@ -175,22 +175,22 @@ This is not strictly necessary because OrientDB always closes the database when 
 
 [Gremlin](http://gremlindocs.com) allows to concatenate expressions to create more complex traversal in a single line:
 ```java
-    v1.outE.inV
+v1.outE.inV
 ```
 
 Of course this could be much more complex. Below an examples with the graph taken from the official documentation:
 ```java
-    g = new OrientGraph('memory:test')
-    
-    // calculate basic collaborative filtering for vertex 1
-    m = [:]
-    g.v(1).out('likes').in('likes').out('likes').groupCount(m)
-    m.sort{a,b -> a.value <=> b.value}
-    
-    // calculate the primary eigenvector (eigenvector centrality) of a graph
-    m = [:]; c = 0;
-    g.V.out.groupCount(m).loop(2){c++ < 1000}
-    m.sort{a,b -> a.value <=> b.value}
+g = new OrientGraph('memory:test')
+
+// calculate basic collaborative filtering for vertex 1
+m = [:]
+g.v(1).out('likes').in('likes').out('likes').groupCount(m)
+m.sort{a,b -> a.value <=> b.value}
+
+// calculate the primary eigenvector (eigenvector centrality) of a graph
+m = [:]; c = 0;
+g.V.out.groupCount(m).loop(2){c++ < 1000}
+m.sort{a,b -> a.value <=> b.value}
 ```
 
 # Passing input parameters
@@ -202,12 +202,12 @@ pass variables to a [Gremlin](http://gremlindocs.com) pipeline declared in a com
 described below:
 
 ```java
-    Map<String, Object> params = new HashMap<String, Object>();
-    params.put("map1", new HashMap());
-    params.put("map2", new HashMap());
-    db.command(new OCommandSQL("select gremlin('
-    current.as('id').outE.label.groupCount(map1).optional('id').sideEffect{map2=it.map();map2+=map1;}
-    ')")).execute(params);
+Map<String, Object> params = new HashMap<String, Object>();
+params.put("map1", new HashMap());
+params.put("map2", new HashMap());
+db.command(new OCommandSQL("select gremlin('
+current.as('id').outE.label.groupCount(map1).optional('id').sideEffect{map2=it.map();map2+=map1;}
+')")).execute(params);
 ```
 ## GremlinPipeline
 
@@ -231,13 +231,13 @@ it is possible to instruct the Gremlin engine to consider any of the
 input variables as output. This can be declared as:
 
 ```java
-    Map<String, Object> params = new HashMap<String, Object>();
-    params.put("map1", new HashMap());
-    params.put("map2", new HashMap());
-    params.put("output", "map2");
-    db.command(new OCommandSQL("select gremlin('
-    current.as('id').outE.label.groupCount(map1).optional('id').sideEffect{map2=it.map();map2+=map1;}
-    ')")).execute(params);
+Map<String, Object> params = new HashMap<String, Object>();
+params.put("map1", new HashMap());
+params.put("map2", new HashMap());
+params.put("output", "map2");
+db.command(new OCommandSQL("select gremlin('
+current.as('id').outE.label.groupCount(map1).optional('id').sideEffect{map2=it.map();map2+=map1;}
+')")).execute(params);
 ```
 There are more possibilities to define the output in [Gremlin](http://gremlindocs.com) pipelines
 so this mechanism is expected to be extended in the future. Please,

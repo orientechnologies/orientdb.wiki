@@ -47,27 +47,27 @@ To know more about conditions look at [WHERE conditions](SQL-Where).
 
 ### Example 2: Remove a field from all the records
 ```sql
-    > UPDATE Profile REMOVE nick
+> UPDATE Profile REMOVE nick
 ```
 
 ### Example 3: Add a value into a collection
 ```sql
-    > UPDATE Account ADD addresses=#12:0
+> UPDATE Account ADD addresses=#12:0
 ```
 
 ### Example 4: Remove a value from a collection
 ```sql
-    > UPDATE Account REMOVE addresses=#12:0
+> UPDATE Account REMOVE addresses=#12:0
 ```
 
 ### Example 5: Put a map entry into a map
 ```sql
-    > UPDATE Account PUT addresses='Luca', #12:0
+> UPDATE Account PUT addresses='Luca', #12:0
 ```
 
 ### Example 6: Remove a value from a map
 ```sql
-    > UPDATE Account REMOVE addresses='Luca'
+> UPDATE Account REMOVE addresses='Luca'
 ```
 
 ### Example 7: Update an embedded document
@@ -75,22 +75,22 @@ To know more about conditions look at [WHERE conditions](SQL-Where).
 Update command can take a JSON as value to update:
 
 ```sql
-    > UPDATE Account SET address={"street":"Melrose Avenue", "city":{"name":"Beverly Hills"}}
+> UPDATE Account SET address={"street":"Melrose Avenue", "city":{"name":"Beverly Hills"}}
 ```
 
 ### Example 8: Update the first 20 records that satisfy a condition
 ```sql
-    > UPDATE Profile SET nick='Luca' WHERE nick IS NULL LIMIT 20
+> UPDATE Profile SET nick='Luca' WHERE nick IS NULL LIMIT 20
 ```
 
 ### Example 9: Update a record or insert if it does not already exist
 ```sql
-    > UPDATE Profile SET nick='Luca' UPSERT WHERE nick='Luca'
+> UPDATE Profile SET nick='Luca' UPSERT WHERE nick='Luca'
 ```
 
 ### Example 10: Update a web counter, avoiding concurrent accesses
 ```sql
-    > UPDATE Counter INCREMENT viewes = 1 WHERE page='/downloads/' LOCK RECORD
+> UPDATE Counter INCREMENT viewes = 1 WHERE page='/downloads/' LOCK RECORD
 ```
 ### Example 11: Usage of RETURN keyword
 

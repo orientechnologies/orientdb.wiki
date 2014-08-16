@@ -73,11 +73,11 @@ public class GuiceServletConfig extends GuiceServletContextListener {
 
 ##Native example
 ```java
-    // OPEN THE DATABASE
-    OObjectDatabaseTx db = new OObjectDatabaseTx ("remote:localhost/petshop").open("admin", "admin");
-    
-    // REGISTER THE CLASS ONLY ONCE AFTER THE DB IS OPEN/CREATED
-    db.getEntityManager().registerEntityClasses("foo.domain");
+// OPEN THE DATABASE
+OObjectDatabaseTx db = new OObjectDatabaseTx ("remote:localhost/petshop").open("admin", "admin");
+
+// REGISTER THE CLASS ONLY ONCE AFTER THE DB IS OPEN/CREATED
+db.getEntityManager().registerEntityClasses("foo.domain");
 ```
 
 DB properties, that were passed programmatically, will overwrite parsed from XML ones

@@ -264,9 +264,9 @@ if( roles == null || roles.length == 0 ){
 
 Refer to this object as "util". Example:
 ```java
-    if( util.exists(year) ){
-      print("\nYes, the year was passed!");
-    }
+if( util.exists(year) ){
+  print("\nYes, the year was passed!");
+}
 ```
 
 |Method signature|Description|Return type|

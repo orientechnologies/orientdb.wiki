@@ -271,28 +271,28 @@ Below an example to handle SHA-256 data as binary keys without using a STRING to
 ### Create your own type
 
 ```java
-    public static class ComparableBinary implements Comparable<ComparableBinary> {
-      private byte[]	value;
-    
-      public ComparableBinary(byte[] buffer) {
-        value = buffer;
-      }
-    
-      public int compareTo(ComparableBinary o) {
-        final int size = value.length;
-        for (int i = 0; i < size; ++i) {
-          if (value[i] > o.value[i])
-    	return 1;
-          else if (value[i] < o.value[i])
-            return -1;
-        }
-        return 0;
-      }
-    
-      public byte[] toByteArray() {
-        return value;
-      }
+public static class ComparableBinary implements Comparable<ComparableBinary> {
+  private byte[]	value;
+
+  public ComparableBinary(byte[] buffer) {
+    value = buffer;
+  }
+
+  public int compareTo(ComparableBinary o) {
+    final int size = value.length;
+    for (int i = 0; i < size; ++i) {
+      if (value[i] > o.value[i])
+	return 1;
+      else if (value[i] < o.value[i])
+        return -1;
     }
+    return 0;
+  }
+
+  public byte[] toByteArray() {
+    return value;
+  }
+}
 ```
 
 ### Create your own binary serializer

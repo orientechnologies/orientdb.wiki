@@ -1,6 +1,6 @@
 Java class implementation:
 ```java
-    com.orientechnologies.orient.server.plugin.mail.OMailPlugin
+com.orientechnologies.orient.server.plugin.mail.OMailPlugin
 ```
 Available since: **v. 1.2.0**.
 
@@ -27,22 +27,22 @@ This plugin is configured as a [Server handler](DB-Server#handlers). The plugin 
 
 Default configuration in orientdb-server-config.xml. Example:
 ```xml
-    <!-- MAIL, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
-    <handler 
-    class="com.orientechnologies.orient.server.plugin.mail.OMailPlugin">
-      <parameters>
-        <parameter name="enabled" value="true" />
-        <!-- CREATE MULTIPLE PROFILES WITH profile.<name>... -->
-        <parameter name="profile.default.mail.smtp.host" value="smtp.gmail.com"/>
-        <parameter name="profile.default.mail.smtp.port" value="587" />
-        <parameter name="profile.default.mail.smtp.auth" value="true" />
-        <parameter name="profile.default.mail.smtp.starttls.enable" value="true" />
-        <parameter name="profile.default.mail.from" value="test@gmail.com" />
-        <parameter name="profile.default.mail.smtp.user" value="test@gmail.com" />
-        <parameter name="profile.default.mail.smtp.password" value="mypassword" />
-        <parameter name="profile.default.mail.date.format" value="yyyy-MM-dd HH:mm:ss" />
-      </parameters>
-    </handler>
+<!-- MAIL, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
+<handler 
+class="com.orientechnologies.orient.server.plugin.mail.OMailPlugin">
+  <parameters>
+    <parameter name="enabled" value="true" />
+    <!-- CREATE MULTIPLE PROFILES WITH profile.<name>... -->
+    <parameter name="profile.default.mail.smtp.host" value="smtp.gmail.com"/>
+    <parameter name="profile.default.mail.smtp.port" value="587" />
+    <parameter name="profile.default.mail.smtp.auth" value="true" />
+    <parameter name="profile.default.mail.smtp.starttls.enable" value="true" />
+    <parameter name="profile.default.mail.from" value="test@gmail.com" />
+    <parameter name="profile.default.mail.smtp.user" value="test@gmail.com" />
+    <parameter name="profile.default.mail.smtp.password" value="mypassword" />
+    <parameter name="profile.default.mail.date.format" value="yyyy-MM-dd HH:mm:ss" />
+  </parameters>
+</handler>
 ```
 
 ## Usage
@@ -94,15 +94,15 @@ mail.send( new java.util.HashMap{
 ## From Java
 
 ```java
-    OMailPlugin plugin = OServerMain.server().getPlugin("mail");
-    
-    Map<String, Object> message = new HashMap<String, Object>();
-    message.put("profile", "default");
-    message.put("to",      "orientdb@ruletheworld.com");
-    message.put("cc",      "yoda@starts.com,yoda-beach@starts.com");
-    message.put("bcc",     "darthvader@starwars.com");
-    message.put("subject", "The EMail plugin works");
-    message.put("message", "Sending email from OrientDB Server is so powerful to build real web applications!");
-    
-    plugin.send(message);
+OMailPlugin plugin = OServerMain.server().getPlugin("mail");
+
+Map<String, Object> message = new HashMap<String, Object>();
+message.put("profile", "default");
+message.put("to",      "orientdb@ruletheworld.com");
+message.put("cc",      "yoda@starts.com,yoda-beach@starts.com");
+message.put("bcc",     "darthvader@starwars.com");
+message.put("subject", "The EMail plugin works");
+message.put("message", "Sending email from OrientDB Server is so powerful to build real web applications!");
+
+plugin.send(message);
 ```

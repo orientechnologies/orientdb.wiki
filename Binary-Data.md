@@ -118,29 +118,29 @@ To avoid OrientDB caches in memory large records use the massive insert intent a
 
 Example to store in OrientDB the file content:
 ```java
-    database.declareIntent( new OIntentMassiveInsert() );
-    
-    List<ORID> chunks = new ArrayList<ORID>();
-    InputStream in = new BufferedInputStream( new FileInputStream( file ) );
-    while ( in.available() > 0 ) {
-      final ORecordBytes chunk = new ORecordBytes();
-    
-      // READ REMAINING DATA, BUT NOT MORE THAN 8K
-      chunk.fromInputStream( in, 8192 );
-    
-      // SAVE THE CHUNK TO GET THE REFERENCE (IDENTITY) AND FREE FROM THE MEMORY
-      database.save( chunk );
-    
-      // SAVE ITS REFERENCE INTO THE COLLECTION
-      chunks.add( chunk.getIdentity() );
-    }
-    
-    // SAVE THE COLLECTION OF REFERENCES IN A NEW DOCUMENT
-    ODocument record = new ODocument();
-    record.field( "data", chunks );
-    database.save( record );
-    
-    database.declareIntent( null );
+database.declareIntent( new OIntentMassiveInsert() );
+
+List<ORID> chunks = new ArrayList<ORID>();
+InputStream in = new BufferedInputStream( new FileInputStream( file ) );
+while ( in.available() > 0 ) {
+  final ORecordBytes chunk = new ORecordBytes();
+
+  // READ REMAINING DATA, BUT NOT MORE THAN 8K
+  chunk.fromInputStream( in, 8192 );
+
+  // SAVE THE CHUNK TO GET THE REFERENCE (IDENTITY) AND FREE FROM THE MEMORY
+  database.save( chunk );
+
+  // SAVE ITS REFERENCE INTO THE COLLECTION
+  chunks.add( chunk.getIdentity() );
+}
+
+// SAVE THE COLLECTION OF REFERENCES IN A NEW DOCUMENT
+ODocument record = new ODocument();
+record.field( "data", chunks );
+database.save( record );
+
+database.declareIntent( null );
 ```
 
 Example to read back the file content:

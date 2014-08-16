@@ -13,14 +13,14 @@ export record <format>
 ## Example
 
 ```java
-    > export record json
-    {
-      'parent': null,
-      'children': [5:5, 5:6],
-      'name': 'Barack',
-      'surname': 'Obama',
-      'city': -6:2
-    }
+> export record json
+{
+  'parent': null,
+  'children': [5:5, 5:6],
+  'name': 'Barack',
+  'surname': 'Obama',
+  'city': -6:2
+}
 ```
 
 

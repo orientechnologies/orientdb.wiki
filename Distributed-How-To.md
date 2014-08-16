@@ -3,19 +3,19 @@
 
 Before to start the replication between two server nodes assure that both server are in the same [Clustering](Clustering). To know the cluster configuration type in a OrientDB console:
 ```java
-    > cluster status
-    
-    Cluster status:
-    {"demo":{
-        "nodes": [{
-          "id": "192.168.1.101:2434", 
-          "mode": "synch"
-          }, {
-          "id": "192.168.1.101:2435", 
-          "mode": "synch"
-          }]
-      }
-    }
+> cluster status
+
+Cluster status:
+{"demo":{
+    "nodes": [{
+      "id": "192.168.1.101:2434", 
+      "mode": "synch"
+      }, {
+      "id": "192.168.1.101:2435", 
+      "mode": "synch"
+      }]
+  }
+}
 ```
 
 If the remote server doesn't have yet the database you must copy it before to start the replication. To copy a database you can:
@@ -30,7 +30,7 @@ If the remote server doesn't have yet the database you must copy it before to st
 To execute a hot-copy across the network use the <code>copy database</code> console command.
 Syntax:
 ```xml
-    > copy database <database-name> <server-name>:<server-port> <database-type>
+> copy database <database-name> <server-name>:<server-port> <database-type>
 ```
 Where:
 - <code>&lt;database-name&gt;</code> is the database name
@@ -40,14 +40,14 @@ Where:
 
 Example to copy the demo database to another server using it as a persistent (local) database:
 ```java
-    > copy database demo localhost:2435 local
+> copy database demo localhost:2435 local
 ```
 
 ## Start the replication
 
 Syntax:
 ```xml
-    > replication start <database-name> <server-name>:<server-port>
+> replication start <database-name> <server-name>:<server-port>
 ```
 Where:
 - <code>&lt;database-name&gt;</code> is the database name
@@ -56,14 +56,14 @@ Where:
 
 Example to start the replication against the database copied in the previous example:
 ```java
-    > replication start demo localhost:2435
+> replication start demo localhost:2435
 ```
 
 ## Stop the replication
 
 Syntax:
 ```xml
-    > replication stop <database-name> <server-name>:<server-port>
+> replication stop <database-name> <server-name>:<server-port>
 ```
 Where:
 - <code>&lt;database-name&gt;</code> is the database name
@@ -72,7 +72,7 @@ Where:
 
 Example to stop the replication against the one started in the previous example:
 ```java
-    > replication stop demo localhost:2435
+> replication stop demo localhost:2435
 ```
 
 ## Align a database
@@ -80,7 +80,7 @@ Example to stop the replication against the one started in the previous example:
 Copies only the record changed to the target remote database.
 Syntax:
 ```xml
-    > replication align <database-name> <server-name>:<server-port>
+> replication align <database-name> <server-name>:<server-port>
 ```
 Where:
 - <code>&lt;database-name&gt;</code> is the database name
@@ -89,7 +89,7 @@ Where:
 
 Example to align the database replicated above:
 ```java
-    > replication align demo localhost:2435
+> replication align demo localhost:2435
 ```
 # Work with the Journal
 
@@ -98,7 +98,7 @@ Example to align the database replicated above:
 To retrieve the replication journaluse this command.
 Syntax:
 ```xml
-    > replication get journal <database-name> <server-name>:<server-port>
+> replication get journal <database-name> <server-name>:<server-port>
 ```
 Where:
 - <code>&lt;database-name&gt;</code> is the database name
@@ -107,15 +107,15 @@ Where:
 
 Example to display the replication journal against the one started in the previous example:
 ```java
-    > replication get journal demo localhost:2435
-    
-    Replication journal for database 'demo'
-    
-    +-----------+--------+---------------+-------------------------+
-    | SERIAL    | TYPE   | RECORD ID     | WHEN                    |
-    +-----------+--------+---------------+-------------------------+
-    | 0         | CREATE | #5:1470       | 2012-05-09 02:46:42.645 |
-    +-----------+--------+---------------+-------------------------+
+> replication get journal demo localhost:2435
+
+Replication journal for database 'demo'
+
++-----------+--------+---------------+-------------------------+
+| SERIAL    | TYPE   | RECORD ID     | WHEN                    |
++-----------+--------+---------------+-------------------------+
+| 0         | CREATE | #5:1470       | 2012-05-09 02:46:42.645 |
++-----------+--------+---------------+-------------------------+
 ```
 
 ## Reset the replication journal
@@ -123,7 +123,7 @@ Example to display the replication journal against the one started in the previo
 This command is to reset the replication journal.
 Syntax:
 ```xml
-    > replication reset journal <database-name> <server-name>:<server-port>
+> replication reset journal <database-name> <server-name>:<server-port>
 ```
 Where:
 - <code>&lt;database-name&gt;</code> is the database name
@@ -132,9 +132,9 @@ Where:
 
 Example to reset the replication against the one started in the previous example:
 ```java
-    > replication reset journal demo localhost:2435
-    
-    Reset replication journal for database 'demo': removed 342 entries.
+> replication reset journal demo localhost:2435
+
+Reset replication journal for database 'demo': removed 342 entries.
 ```
 
 ## Display replication conflicts
@@ -142,13 +142,13 @@ Example to reset the replication against the one started in the previous example
 This command displays the replication conflicts against a database. The conflicts are related to the connected server where the command is fired.
 Syntax:
 ```xml
-    > replication get conflicts <database-name>
+> replication get conflicts <database-name>
 ```
 Where:
 - <code>&lt;database-name&gt;</code> is the database name
 
 Example to retrieve the replication conflicts:
 ```java
-    > replication get conflicts demo
-    
+> replication get conflicts demo
+
 ```

@@ -38,9 +38,9 @@ Below how to traverse using different approaches.
 
 The simpler available way to execute a traversal is using the [SQL Traverse command](SQL-Traverse). Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
 ```java
-    for (OIdentifiable id : new OSQLSynchQuery<ODocument>("traverse in, out from Movie while $depth <= 5")) {
-      System.out.println(id);
-    }
+for (OIdentifiable id : new OSQLSynchQuery<ODocument>("traverse in, out from Movie while $depth <= 5")) {
+  System.out.println(id);
+}
 ```
 
 Look at the [command syntax](SQL-Traverse) for more information.
@@ -71,42 +71,42 @@ In the traverse command context iContext you can read/put any variable. Traverse
 ### Example using an anonymous OCommandPredicate as predicate
 
 ```java
-    for (OIdentifiable id : new OTraverse()
-                  .field("in").field("out")
-                  .target( database.browseClass("Movie").iterator() )
-                  .predicate(new OCommandPredicate() {
-    
-        public boolean evaluate(ORecord<?> iRecord, OCommandContext iContext) {
-          return ((Integer) iContext.getVariable("depth")) <= 5;
-        }
-      })) {
-    
-      System.out.println(id);
+for (OIdentifiable id : new OTraverse()
+              .field("in").field("out")
+              .target( database.browseClass("Movie").iterator() )
+              .predicate(new OCommandPredicate() {
+
+    public boolean evaluate(ORecord<?> iRecord, OCommandContext iContext) {
+      return ((Integer) iContext.getVariable("depth")) <= 5;
     }
+  })) {
+
+  System.out.println(id);
+}
 ```
 
 ### Example using the OSQLPredicate as predicate
 
 ```java
-    for (OIdentifiable id : new OTraverse()
-                  .field("in").field("out")
-                  .target(database.browseClass("Movie").iterator())
-                  .predicate( new OSQLPredicate("$depth <= 5"))) {
-    
-      System.out.println(id);
-    }
+for (OIdentifiable id : new OTraverse()
+              .field("in").field("out")
+              .target(database.browseClass("Movie").iterator())
+              .predicate( new OSQLPredicate("$depth <= 5"))) {
+
+  System.out.println(id);
+}
 ```
 
 ### Other examples
 
 OTraverse gets any Iterable, Iterator and Single/Multi OIdentifiable. There's also the limit() clause. To specify multiple fields use fields(). Full example:
 ```java
-    for (OIdentifiable id : new OTraverse()
-                  .target(new ORecordId("#6:0"), new ORecordId("#6:1"))
-                  .fields("out", "int")
-                  .limit(100)
-                  .predicate( new OSQLPredicate("$depth <= 10"))) {
-    
-      System.out.println( id);
-    }
+for (OIdentifiable id : new OTraverse()
+              .target(new ORecordId("#6:0"), new ORecordId("#6:1"))
+              .fields("out", "int")
+              .limit(100)
+              .predicate( new OSQLPredicate("$depth <= 10"))) {
+
+  System.out.println( id);
+}
 ```

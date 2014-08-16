@@ -7,7 +7,7 @@ Declare an intent on current database. Intents are a way to tell to OrientDB wha
 ## Syntax
 
 ```xml
-    declare intent <intent-name>
+declare intent <intent-name>
 ```
 
 Where:
@@ -19,7 +19,7 @@ Where:
 ## Example
 
 ```java
-    > declare intent massiveinsert
+> declare intent massiveinsert
 ```
 
 This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

@@ -13,9 +13,9 @@ disconnect
 ## Example
 
 ```java
-    > disconnect
-    
-    Disconnecting from the database [../databases/petshop/petshop]...OK
+> disconnect
+
+Disconnecting from the database [../databases/petshop/petshop]...OK
 ```
 
 

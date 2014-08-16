@@ -35,7 +35,7 @@ _NOTE: If the sum of maximum heap and disk cache buffer is too high, could cause
 ## JVM settings
 JVM settings are encoded in server.sh (and server.bat) batch files. You can change them to tune the JVM according to your usage and hw/sw settings. We found these setting work well on most configurations:
 ```java
-    -server -XX:+AggressiveOpts -XX:CompileThreshold=200
+-server -XX:+AggressiveOpts -XX:CompileThreshold=200
 ```
 
 ### High concurrent updates
@@ -101,11 +101,11 @@ If all the pool connections are busy, then the client thread will wait for the f
 
 Example of configuration by using database properties:
 ```java
-    database = new ODatabaseDocumentTx("remote:localhost/demo");
-    database.setProperty("minPool", 2);
-    database.setProperty("maxPool", 5);
-    
-    database.open("admin", "admin");
+database = new ODatabaseDocumentTx("remote:localhost/demo");
+database.setProperty("minPool", 2);
+database.setProperty("maxPool", 5);
+
+database.open("admin", "admin");
 ```
 
 ### Enlarge timeouts
@@ -124,30 +124,30 @@ means that probably default timeouts are too low and server side operation need 
 
 The first improvement to speed up queries is to create [Indexes](Indexes) against the fields used in WHERE conditions. For example this query:
 ```sql
-    SELECT FROM Profile WHERE name = 'Jay' 
+SELECT FROM Profile WHERE name = 'Jay' 
 ```
 Browses the entire "profile" cluster looking for records that satisfy the conditions. The solution is to create an index against the 'name' property with:
 ```sql
-    CREATE INDEX profile.name UNIQUE
+CREATE INDEX profile.name UNIQUE
 ```
 
 Use NOTUNIQUE instead of UNIQUE if the value is not unique.
 
 For more complex queries like
 ```sql
-    select * from testClass where prop1 = ? and prop2 = ?
+select * from testClass where prop1 = ? and prop2 = ?
 ```
 Composite index should be used
 ```sql
-    CREATE INDEX compositeIndex ON testClass (prop1, prop2) UNIQUE
+CREATE INDEX compositeIndex ON testClass (prop1, prop2) UNIQUE
 ```
 or via Java API:
 ```java
-    oClass.createIndex("compositeIndex", OClass.INDEX_TYPE.UNIQUE, "prop1", "prop2");
+oClass.createIndex("compositeIndex", OClass.INDEX_TYPE.UNIQUE, "prop1", "prop2");
 ```
 Moreover, because of partial match searching, this index will be used for optimizing query like 
 ```sql
-    select * from testClass where prop1 = ?
+select * from testClass where prop1 = ?
 ```
 
 For deep understanding of query optimization look at the unit test:
@@ -163,19 +163,19 @@ Using **@rid** in where conditions slow down queries. Much better to use the [Re
 
 Change this:
 ```sql
-    SELECT FROM Profile WHERE @rid = #10:44
+SELECT FROM Profile WHERE @rid = #10:44
 ```
 With this:
 ```sql
-    SELECT FROM #10:44
+SELECT FROM #10:44
 ```
 Also 
 ```sql
-    SELECT FROM Profile WHERE @rid IN [#10:44, #10:45]
+SELECT FROM Profile WHERE @rid IN [#10:44, #10:45]
 ```
 With this:
 ```sql
-    SELECT FROM [#10:44, #10:45]
+SELECT FROM [#10:44, #10:45]
 ```
 
 ## Massive Insertion
@@ -186,11 +186,11 @@ Intents suggest to OrientDB what you're going to do. In this case you're telling
 
 Example:
 ```java
-    db.declareIntent( new OIntentMassiveInsert() );
-    
-    // YOUR MASSIVE INSERTION
-    
-    db.declareIntent( null );
+db.declareIntent( new OIntentMassiveInsert() );
+
+// YOUR MASSIVE INSERTION
+
+db.declareIntent( null );
 ```
 
 ### Disable Journal
@@ -229,7 +229,7 @@ Via JVM configuration:
 ```
 or via API:
 ```java
-    OGlobalConfiguration.TX_USE_LOG.setValue(false);
+OGlobalConfiguration.TX_USE_LOG.setValue(false);
 ```
 
 *NOTE: Please note that in case of crash of the JVM the pending transaction OrientDB could not be able to rollback it.*

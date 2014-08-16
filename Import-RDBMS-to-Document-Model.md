@@ -48,32 +48,32 @@ Most of Relational DBMSs provide a way to export a database in SQL format. What 
 
 At this point you should have a <code>.sql</code> file containing the Relational database exported in SQL format like this:
 ```sql
-    DROP TABLE IF EXISTS post;
-    CREATE TABLE post (
-    id int(11) NOT NULL auto_increment,
-    title varchar(128),
-    PRIMARY KEY (id)
-    );
-    
-    DROP TABLE IF EXISTS comment;
-    CREATE TABLE comment (
-    id int(11) NOT NULL auto_increment,
-    postId int(11),
-    text text,
-    PRIMARY KEY (id),
-    CONSTRAINT `fk_comments`
-        FOREIGN KEY (`postId` )
-        REFERENCES `post` (`id` )
-    );
-    
-    INSERT INTO POST (id, title) VALUES( 10, 'NoSQL movement' );
-    INSERT INTO POST (id, title) VALUES( 20, 'New OrientDB' );
-    
-    INSERT INTO COMMENT (id, postId, text) VALUES( 0, 10, 'First' );
-    INSERT INTO COMMENT (id, postId, text) VALUES( 1, 10, 'Second' );
-    INSERT INTO COMMENT (id, postId, text) VALUES( 21, 10, 'Another' );
-    INSERT INTO COMMENT (id, postId, text) VALUES( 41, 20, 'First again' );
-    INSERT INTO COMMENT (id, postId, text) VALUES( 82, 20, 'Second Again' );
+DROP TABLE IF EXISTS post;
+CREATE TABLE post (
+id int(11) NOT NULL auto_increment,
+title varchar(128),
+PRIMARY KEY (id)
+);
+
+DROP TABLE IF EXISTS comment;
+CREATE TABLE comment (
+id int(11) NOT NULL auto_increment,
+postId int(11),
+text text,
+PRIMARY KEY (id),
+CONSTRAINT `fk_comments`
+    FOREIGN KEY (`postId` )
+    REFERENCES `post` (`id` )
+);
+
+INSERT INTO POST (id, title) VALUES( 10, 'NoSQL movement' );
+INSERT INTO POST (id, title) VALUES( 20, 'New OrientDB' );
+
+INSERT INTO COMMENT (id, postId, text) VALUES( 0, 10, 'First' );
+INSERT INTO COMMENT (id, postId, text) VALUES( 1, 10, 'Second' );
+INSERT INTO COMMENT (id, postId, text) VALUES( 21, 10, 'Another' );
+INSERT INTO COMMENT (id, postId, text) VALUES( 41, 20, 'First again' );
+INSERT INTO COMMENT (id, postId, text) VALUES( 82, 20, 'Second Again' );
 ```
 
 # Modify the SQL script
@@ -91,7 +91,7 @@ For persistent databases you can choose to create it in a remote server or local
 #### Use the embedded mode
 
 ```sql
-    create database plocal:/tmp/db/blog admin admin plocal document
+create database plocal:/tmp/db/blog admin admin plocal document
 ```
 
 This [will create a new database](Console-Command-Create-Db) under the directory "/tmp/db/blog".
@@ -100,7 +100,7 @@ This [will create a new database](Console-Command-Create-Db) under the directory
 
 Or start a OrientDB server and create a database using the "remote" protocol in the connection URL. Example:
 ```sql
-    create database remote:localhost/blog root dkdf383dhdsj plocal document
+create database remote:localhost/blog root dkdf383dhdsj plocal document
 ```
 
 *NOTE: When you create a remote database you need the server's credentials to do it. Use the user "root" and the password stored in <code>config/orientdb-server-config.xml</code> file.*
@@ -111,12 +111,12 @@ Or start a OrientDB server and create a database using the "remote" protocol in 
 
 If you already have a database where to import, just open it:
 ```sql
-    connect plocal:/tmp/db/blog admin admin
+connect plocal:/tmp/db/blog admin admin
 ```
 #### Use the remote mode
 
 ```sql
-    connect remote:localhost/blog admin admin
+connect remote:localhost/blog admin admin
 ```
 ## Declare the 'massive insert' intent
 
@@ -124,14 +124,14 @@ In order to obtain the maximum of performance you can tell to OrientDB what you'
 
 Add the following line:
 ```sql
-    DECLARE INTENT massiveinsert
+DECLARE INTENT massiveinsert
 ```
 ## Create the classes, one for tables
 
 Since the Relational Model hasn't Object Oriented concepts you can create a class per table. Change the <code>CREATE TABLE ...</code> statements with <code>CREATE CLASS</code>:
 ```sql
-    CREATE CLASS POST
-    CREATE CLASS COMMENT
+CREATE CLASS POST
+CREATE CLASS COMMENT
 ```
 
 ### Pseudo Object Oriented database
@@ -152,38 +152,38 @@ Using OrientDB, instead, you have direct relationship as in your object model. S
 
 Execute:
 ```sql
-    CREATE LINK comments TYPE linkset FROM comment.postId To post.id INVERSE
+CREATE LINK comments TYPE linkset FROM comment.postId To post.id INVERSE
 ```
 
 ## Remove old constraints
 
 This is an optional step. Now you've direct links the field 'postId' has no more sense, so remove it:
 ```sql
-    UPDATE comment REMOVE postId
+UPDATE comment REMOVE postId
 ```
 
 ## Expected output
 
 After these steps the expected output should be similar to that below:
 ```sql
-    CONNECT plocal:/tmp/db/blog admin admin
-    
-    DECLARE INTENT massiveinsert
-    
-    CREATE CLASS POST
-    CREATE CLASS COMMENT
-    
-    INSERT INTO POST (id, title) VALUES( 10, 'NoSQL movement' );
-    INSERT INTO POST (id, title) VALUES( 20, 'New OrientDB' );
-    
-    INSERT INTO COMMENT (id, postId, text) VALUES( 0, 10, 'First' );
-    INSERT INTO COMMENT (id, postId, text) VALUES( 1, 10, 'Second' );
-    INSERT INTO COMMENT (id, postId, text) VALUES( 21, 10, 'Another' );
-    INSERT INTO COMMENT (id, postId, text) VALUES( 41, 20, 'First again' );
-    INSERT INTO COMMENT (id, postId, text) VALUES( 82, 20, 'Second Again' );
-    
-    CREATE LINK comments TYPE linkset FROM comment.postId To post.id INVERSE
-    UPDATE comment REMOVE postId
+CONNECT plocal:/tmp/db/blog admin admin
+
+DECLARE INTENT massiveinsert
+
+CREATE CLASS POST
+CREATE CLASS COMMENT
+
+INSERT INTO POST (id, title) VALUES( 10, 'NoSQL movement' );
+INSERT INTO POST (id, title) VALUES( 20, 'New OrientDB' );
+
+INSERT INTO COMMENT (id, postId, text) VALUES( 0, 10, 'First' );
+INSERT INTO COMMENT (id, postId, text) VALUES( 1, 10, 'Second' );
+INSERT INTO COMMENT (id, postId, text) VALUES( 21, 10, 'Another' );
+INSERT INTO COMMENT (id, postId, text) VALUES( 41, 20, 'First again' );
+INSERT INTO COMMENT (id, postId, text) VALUES( 82, 20, 'Second Again' );
+
+CREATE LINK comments TYPE linkset FROM comment.postId To post.id INVERSE
+UPDATE comment REMOVE postId
 ```
 
 # Import the records
@@ -201,17 +201,17 @@ Now enjoy with your new document-graph database and the following queries:
 
 Select all the post with comments:
 ```sql
-    orientdb> select * from post where comments.size() > 0
+orientdb> select * from post where comments.size() > 0
 ```
 
 Select all the posts where comments contain the word 'flame' in the text property (before as column):
 ```sql
-    orientdb> select * from post where comments contains ( text like '%flame%' )
+orientdb> select * from post where comments contains ( text like '%flame%' )
 ```
 
 Select all the posts commented today. In this case we're assuming a property "date" is present in Comment class:
 ```sql
-    orientdb> select * from post where comments contains ( date > '2011-04-14 00:00:00' )
+orientdb> select * from post where comments contains ( date > '2011-04-14 00:00:00' )
 ```
 
 

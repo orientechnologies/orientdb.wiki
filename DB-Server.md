@@ -148,7 +148,7 @@ To extend the server's features look at [Extends the server](Extend-Server).
 
 To debug the server configure your IDE to execute the class OServerMain:
 ```java
-    com.orientechnologies.orient.server.OServerMain
+com.orientechnologies.orient.server.OServerMain
 ```
 
 Passing these parameters:

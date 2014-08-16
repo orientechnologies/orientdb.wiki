@@ -6,14 +6,14 @@ _**Starting from v 1.4.x this API has been deprecated in favor of [Graph Databas
 
 To use the Graph Database interface you must include these jars in your classpath:
 ```java
-    orient-commons-*.jar
-    orientdb-core-*.jar
+orient-commons-*.jar
+orientdb-core-*.jar
 ```
 
 If you're using the Graph Database interface connected to a remote server (not local/embedded mode) include also:
 ```java
-    orientdb-client-*.jar
-    orientdb-enterprise-*.jar
+orientdb-client-*.jar
+orientdb-enterprise-*.jar
 ```
 
 # Introduction
@@ -28,13 +28,13 @@ Main graph classes:
 In order to recycle database instance use the OGraphDatabasePool class. Remember to close ALWAYS the database instance when you've finished by using a try/finally block. Example:
 
 ```java
-    database = OGraphDatabasePool.global().acquire("plocal:/tmp/graphdb", "admin", "admin");
-    
-    try{
-      ...
-    } finally{
-      database.close();
-    }
+database = OGraphDatabasePool.global().acquire("plocal:/tmp/graphdb", "admin", "admin");
+
+try{
+  ...
+} finally{
+  database.close();
+}
 ```
 
 # First example
@@ -43,7 +43,7 @@ In order to recycle database instance use the OGraphDatabasePool class. Remember
 
 Launch the [console](Console-Commands) and type:
 ```java
-    > create database plocal:C:/temp/graph/graph admin admin local
+> create database plocal:C:/temp/graph/graph admin admin local
 ```
 
 *If you're using Linux, MacOsX or any other Operative System change the location of the database to adhere to its file system.*
@@ -52,20 +52,20 @@ Launch the [console](Console-Commands) and type:
 
 This example creates a graph of 1,000 vertex. The root node will be bound to the database to get accessed for further uses (such as read). The graph has only one edge, so the deep level is of 1,000!
 ```java
-    OGraphDatabase database = new OGraphDatabase("plocal:C:/temp/graph/graph");
-    database.open("admin", "admin");
-    
-    ODocument rootNode = database.createVertex().field("id", 0);
-    ODocument currentNode = rootNode;
-    
-    for (int i = 1; i < 1000; ++i) {
-      ODocument newNode = database.createVertex().field("id", i);
-      database.createEdge( currentNode, newNode).save();
-      currentNode = newNode;
-    }
-    database.setRoot("graph", rootNode);
-    
-    database.close();
+OGraphDatabase database = new OGraphDatabase("plocal:C:/temp/graph/graph");
+database.open("admin", "admin");
+
+ODocument rootNode = database.createVertex().field("id", 0);
+ODocument currentNode = rootNode;
+
+for (int i = 1; i < 1000; ++i) {
+  ODocument newNode = database.createVertex().field("id", i);
+  database.createEdge( currentNode, newNode).save();
+  currentNode = newNode;
+}
+database.setRoot("graph", rootNode);
+
+database.close();
 ```
 
 The main points of the code above are:
@@ -77,22 +77,22 @@ The main points of the code above are:
 ## Browse the entire graph
 
 ```java
-    public static void main(String[] args) {
-      OGraphDatabase database = new OGraphDatabase("plocal:C:/temp/graph/graph");
-      database.open("admin", "admin");
-    
-      ODocument rootNode = database.getRoot("graph");
-    
-      readAllTheGraph( rootNode );
-    
-      database.setRoot("graph", rootNode);
-    }
-    
-    private void readAllTheGraph(final ODocument iNode) {
-      for (ODocument edge: database.getOutEdges(iNode)) {
-        readAllTheGraph( database.getInVertex( edge ) );
-      }
-    }
+public static void main(String[] args) {
+  OGraphDatabase database = new OGraphDatabase("plocal:C:/temp/graph/graph");
+  database.open("admin", "admin");
+
+  ODocument rootNode = database.getRoot("graph");
+
+  readAllTheGraph( rootNode );
+
+  database.setRoot("graph", rootNode);
+}
+
+private void readAllTheGraph(final ODocument iNode) {
+  for (ODocument edge: database.getOutEdges(iNode)) {
+    readAllTheGraph( database.getInVertex( edge ) );
+  }
+}
 ```
 
 The main points of the code above are:
@@ -108,10 +108,10 @@ To build a graph you have to create vertexes and connect them with edges.
 
 To create a new vertex:
 ```java
-    ODocument vertex = database.createVertex();
-    vertex.field("type", "TV");
-    vertex.field("brand", "Samsung");
-    vertex.save();
+ODocument vertex = database.createVertex();
+vertex.field("type", "TV");
+vertex.field("brand", "Samsung");
+vertex.save();
 ```
 
 To make the graph elements persistent, remember to call always the save() method against the new vertex.
@@ -120,17 +120,17 @@ To make the graph elements persistent, remember to call always the save() method
 
 Use the <code>database.createEdge( sourceVertex, destinationVertex )</code> to create a new edge between two vertexes. name of the edge to use. Example:
 ```java
-    ODocument vertex1 = database.createVertex();
-    vertex1.field("name", "Jay");
-    vertex1.field("surname", "Miner");
-    
-    ODocument vertex2 = database.createVertex();
-    vertex2.field("name", "Amiga");
-    vertex2.field("type", "Computer");
-    
-    ODocument edge = database.createEdge( vertex1, vertex2 );
-    edge.field("on", "1985");
-    edge.save();
+ODocument vertex1 = database.createVertex();
+vertex1.field("name", "Jay");
+vertex1.field("surname", "Miner");
+
+ODocument vertex2 = database.createVertex();
+vertex2.field("name", "Amiga");
+vertex2.field("type", "Computer");
+
+ODocument edge = database.createEdge( vertex1, vertex2 );
+edge.field("on", "1985");
+edge.save();
 ```
 
 Remember to call the save() method against the new edge or any of the vertexes connected. save() is viral and save recursively all the dirty elements.
@@ -139,11 +139,11 @@ Remember to call the save() method against the new edge or any of the vertexes c
 
 [TinkerPop Blueprints](http://code.google.com/p/orient/wiki/GraphDatabaseTinkerpop) model supports the concept of "label". You can label vertexes and edges. In OrientDB a label is just a field as any others. To create an edge with a label you can use:
 ```java
-    database.createEdge( vertex1, vertex2 ).field( "label", "ciao" );
+database.createEdge( vertex1, vertex2 ).field( "label", "ciao" );
 ```
 Or you could use the constant:
 ```java
-    database.createEdge( vertex1, vertex2 ).field( OGraphDatabase.LABEL, "ciao" );
+database.createEdge( vertex1, vertex2 ).field( OGraphDatabase.LABEL, "ciao" );
 ```
 ## Remove edges
 
@@ -183,37 +183,37 @@ When you extends classes (or types, is the same concepts) you inherit all the fi
 
 Example of class inheritance schema:
 ```java
-               OGraphVertex
-                    |
-                 Vehicle
-                    |
-                   / \
-                  /   \
-                Car  Motocycle
+           OGraphVertex
+                |
+             Vehicle
+                |
+               / \
+              /   \
+            Car  Motocycle
 ```
 
 This is the simple code that creates the classes:
 ```java
-    OClass vehicleClass = database.createVertexType("GraphVehicle");
-    database.createVertexType("GraphCar", vehicleClass );
-    database.createVertexType("GraphMotocycle", vehicleClass );
+OClass vehicleClass = database.createVertexType("GraphVehicle");
+database.createVertexType("GraphCar", vehicleClass );
+database.createVertexType("GraphMotocycle", vehicleClass );
 ```
 
 Create vertexes of custom type:
 ```java
-      ODocument carNode = database.createVertex("GraphCar").field("brand", "Hyundai").field("model", "Coupe").field("year", 2003).save();
-      ODocument motoNode = database.createVertex("GraphMotocycle").field("brand", "Yamaha").field("model", "X-City 250").field("year", 2009).save();
+  ODocument carNode = database.createVertex("GraphCar").field("brand", "Hyundai").field("model", "Coupe").field("year", 2003).save();
+  ODocument motoNode = database.createVertex("GraphMotocycle").field("brand", "Yamaha").field("model", "X-City 250").field("year", 2009).save();
 ```
 
 Execute polymorphic queries against custom types:
 ```xml
-      List<ODocument> result = database.query(new OSQLSynchQuery<ODocument>("select from GraphVehicle"));
-      Assert.assertEquals(result.size(), 2);
-      for (ODocument v : result) {
-        Assert.assertTrue(v.getSchemaClass().isSubClassOf(vehicleClass));
-      }
-    
-      database.close();
+  List<ODocument> result = database.query(new OSQLSynchQuery<ODocument>("select from GraphVehicle"));
+  Assert.assertEquals(result.size(), 2);
+  for (ODocument v : result) {
+    Assert.assertTrue(v.getSchemaClass().isSubClassOf(vehicleClass));
+  }
+
+  database.close();
 ```
 
 # Concurrency

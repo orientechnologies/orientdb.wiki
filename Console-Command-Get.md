@@ -17,9 +17,9 @@ Where:
 ## Example
 
 ```java
-    > get limit
-    
-    limit = 20
+> get limit
+
+limit = 20
 ```
 
 ## See also

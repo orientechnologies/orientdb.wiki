@@ -18,11 +18,11 @@ Where:
 ## Example
 
 ```java
-    > set limit 100
-    
-    Previous value was: 20
-    
-    limit = 100
+> set limit 100
+
+Previous value was: 20
+
+limit = 100
 ```
 
 ## See also

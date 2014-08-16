@@ -13,13 +13,13 @@ dictionary keys
 ## Example
 
 ```java
-    > dictionary keys
-    
-    Found 4 keys:
-    #0: key-148
-    #1: key-147
-    #2: key-146
-    #3: key-145
+> dictionary keys
+
+Found 4 keys:
+#0: key-148
+#1: key-147
+#2: key-146
+#3: key-145
 ```
 
 To load the associated record use the [dictionary get](Console-Command-Dictionary-Get) <code>&lt;key&gt;</code>.

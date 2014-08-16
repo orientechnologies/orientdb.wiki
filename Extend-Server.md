@@ -22,32 +22,32 @@ A Handler must implements the **[OServerHandler](http://www.google.com/codesearc
 
 Below an example of a handler that print every 5 seconds a message if the "log" parameters has been configured to be "true":
 ```java
-    package orientdb.test;
-    
-    public class PrinterHandler extends OServerHandlerAbstract {
-      private boolean	log = false;
-    
-      @Override
-      public void config(OServer oServer, OServerParameterConfiguration[] iParams) {
-        for (OServerParameterConfiguration p : iParams) {
-          if (p.name.equalsIgnoreCase("log"))
-            log = true;
-        }
-    
-        Orient.getTimer().schedule( new TimerTask() {
-          @Override
-          public void run() {
-            if( log )
-              System.out.println("It's the PrinterHandler!");
-          }
-        }, 5000, 5000);
-      }
-    
-      @Override
-      public String getName() {
-        return "PrinterHandler";
-      }
+package orientdb.test;
+
+public class PrinterHandler extends OServerHandlerAbstract {
+  private boolean	log = false;
+
+  @Override
+  public void config(OServer oServer, OServerParameterConfiguration[] iParams) {
+    for (OServerParameterConfiguration p : iParams) {
+      if (p.name.equalsIgnoreCase("log"))
+        log = true;
     }
+
+    Orient.getTimer().schedule( new TimerTask() {
+      @Override
+      public void run() {
+        if( log )
+          System.out.println("It's the PrinterHandler!");
+      }
+    }, 5000, 5000);
+  }
+
+  @Override
+  public String getName() {
+    return "PrinterHandler";
+  }
+}
 ```
 
 ## Register the handler
@@ -55,15 +55,15 @@ Below an example of a handler that print every 5 seconds a message if the "log" 
 Once created register it to the server configuration in **orientdb-server-config.xml** file:
 
 ```xml
-    <orient-server>
-      <handlers>
-        <handler class="orientdb.test.DistributedRecordHook">
-          <parameters>
-            <parameter name="log" value="true"/>
-          </parameters>
-        </handler>
-      </handlers>
-      ...
+<orient-server>
+  <handlers>
+    <handler class="orientdb.test.DistributedRecordHook">
+      <parameters>
+        <parameter name="log" value="true"/>
+      </parameters>
+    </handler>
+  </handlers>
+  ...
 ```
 
 Note that you can specify arbitrary parameters in form of name and value. Those parameters can be read by the **config()** method. In this example a parameter "log" is read. Look upon to the example of handler to know how to read parameters specified in configuration.
@@ -73,43 +73,43 @@ Note that you can specify arbitrary parameters in form of name and value. Those 
 As more complete example let's create a distributed record manager by installing hooks to all the server's databases and push these changes to the remote client caches.
 
 ```java
-    public class DistributedRecordHook extends OServerHandlerAbstract implements ORecordHook {
-      private boolean log = false;
-    
-      @Override
-      public void config(OServer oServer, OServerParameterConfiguration[] iParams) {
-        for (OServerParameterConfiguration p : iParams) {
-          if (p.name.equalsIgnoreCase("log"))
-            log = true;
-        }
-      }
-    
-      @Override
-      public void onAfterClientRequest(final OClientConnection iConnection, final byte iRequestType) {
-        if (iRequestType == OChannelBinaryProtocol.REQUEST_DB_OPEN)
-          iConnection.database.registerHook(this);
-        else if (iRequestType == OChannelBinaryProtocol.REQUEST_DB_CLOSE)
-          iConnection.database.unregisterHook(this);
-      }
-    
-      @Override
-      public boolean onTrigger(TYPE iType, ORecord<?> iRecord) {
-        try {
-          if (log)
-            System.out.println("Broadcasting record: " + iRecord + "...");
-    
-          OClientConnectionManager.instance().broadcastRecord2Clients((ORecordInternal<?>) iRecord, null);
-        } catch (Exception e) {
-          e.printStackTrace();
-        }
-        return false;
-      }
-    
-      @Override
-      public String getName() {
-        return "DistributedRecordHook";
-      }
+public class DistributedRecordHook extends OServerHandlerAbstract implements ORecordHook {
+  private boolean log = false;
+
+  @Override
+  public void config(OServer oServer, OServerParameterConfiguration[] iParams) {
+    for (OServerParameterConfiguration p : iParams) {
+      if (p.name.equalsIgnoreCase("log"))
+        log = true;
     }
+  }
+
+  @Override
+  public void onAfterClientRequest(final OClientConnection iConnection, final byte iRequestType) {
+    if (iRequestType == OChannelBinaryProtocol.REQUEST_DB_OPEN)
+      iConnection.database.registerHook(this);
+    else if (iRequestType == OChannelBinaryProtocol.REQUEST_DB_CLOSE)
+      iConnection.database.unregisterHook(this);
+  }
+
+  @Override
+  public boolean onTrigger(TYPE iType, ORecord<?> iRecord) {
+    try {
+      if (log)
+        System.out.println("Broadcasting record: " + iRecord + "...");
+
+      OClientConnectionManager.instance().broadcastRecord2Clients((ORecordInternal<?>) iRecord, null);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+    return false;
+  }
+
+  @Override
+  public String getName() {
+    return "DistributedRecordHook";
+  }
+}
 ```
 
 # Custom commands
@@ -135,60 +135,60 @@ In our case the class name will be "OServerCommandGetHello". We want that the us
 
 Furthermore we'd like to receive via configuration if we must display the text in Italic or not, so for this purpose we'll declare a parameter named "italic" of type boolean (true or false).
 ```java
-    package org.example;
-    
-    public class OServerCommandGetHello extends OServerCommandAuthenticatedDbAbstract {  
-      // DECLARE THE PARAMETERS
-      private boolean italic = false;
-    
-      public OServerCommandGetHello (final OServerCommandConfiguration iConfiguration) {
-        super(iConfiguration.pattern);
-      
-        // PARSE PARAMETERS ON STARTUP  
-        for (OServerEntryConfiguration par : iConfiguration.parameters) {
-          if (par.name.equals("italic"))
-            italic = Boolean.parseBoolean( par.value );
-        }
-      }
-    
-      @Override
-      public boolean execute(final OHttpRequest iRequest) throws Exception {
-        // CHECK THE SYNTAX. 3 IS THE NUMBER OF MANDATORY PARAMETERS
-        String[] urlParts = checkSyntax( iRequest.url, 3,
-                       "Syntax error: hello/<database>/<name>");
-    
-        // GET THE PARAMETERS
-        String name = urlParts[2];
-    
-        // TELLS TO THE SERVER WHAT I'M DOING (IT'S FOR THE PROFILER)
-        iRequest.data.commandInfo = "Salutation";
-        iRequest.data.commandDetail = result;
-    
-        // CREATE THE RESULT
-        String result = "Hello " + name;
-        if( italic )
-          result = "<i>" + result + "</i>";
-    
-        // SEND BACK THE RESPONSE AS TEXT
-        sendTextContent(iRequest, OHttpUtils.STATUS_OK_CODE, "OK", null, OHttpUtils.CONTENT_TEXT_PLAIN, result);
-    
-        // RETURN ALWAYS FALSE, UNLESS YOU WANT TO EXECUTE COMMANDS IN CHAIN
-        return false;
-      }
+package org.example;
+
+public class OServerCommandGetHello extends OServerCommandAuthenticatedDbAbstract {  
+  // DECLARE THE PARAMETERS
+  private boolean italic = false;
+
+  public OServerCommandGetHello (final OServerCommandConfiguration iConfiguration) {
+    super(iConfiguration.pattern);
+  
+    // PARSE PARAMETERS ON STARTUP  
+    for (OServerEntryConfiguration par : iConfiguration.parameters) {
+      if (par.name.equals("italic"))
+        italic = Boolean.parseBoolean( par.value );
+    }
+  }
+
+  @Override
+  public boolean execute(final OHttpRequest iRequest) throws Exception {
+    // CHECK THE SYNTAX. 3 IS THE NUMBER OF MANDATORY PARAMETERS
+    String[] urlParts = checkSyntax( iRequest.url, 3,
+                   "Syntax error: hello/<database>/<name>");
+
+    // GET THE PARAMETERS
+    String name = urlParts[2];
+
+    // TELLS TO THE SERVER WHAT I'M DOING (IT'S FOR THE PROFILER)
+    iRequest.data.commandInfo = "Salutation";
+    iRequest.data.commandDetail = result;
+
+    // CREATE THE RESULT
+    String result = "Hello " + name;
+    if( italic )
+      result = "<i>" + result + "</i>";
+
+    // SEND BACK THE RESPONSE AS TEXT
+    sendTextContent(iRequest, OHttpUtils.STATUS_OK_CODE, "OK", null, OHttpUtils.CONTENT_TEXT_PLAIN, result);
+
+    // RETURN ALWAYS FALSE, UNLESS YOU WANT TO EXECUTE COMMANDS IN CHAIN
+    return false;
+  }
 ```
 
 Once created the command you need to register them through the **orientdb-server-config.xml** file. Put a new tag <code>&lt;command&gt;</code> under the tag <code>commands</code> of <code>&lt;listener&gt;</code> with attribute <code>protocol="http"</code>:
 ```java
-      ...
-      <listener protocol="http" port-range="2480-2490" ip-address="0.0.0.0">
-        <commands>
-          <command implementation="org.example.OServerCommandGetHello" pattern="GET|hello/*">
-            <parameters>
-              <entry name="italic" value="true"/>
-            </parameters>
-          </command>
-        </commands>
-      </listener>
+  ...
+  <listener protocol="http" port-range="2480-2490" ip-address="0.0.0.0">
+    <commands>
+      <command implementation="org.example.OServerCommandGetHello" pattern="GET|hello/*">
+        <parameters>
+          <entry name="italic" value="true"/>
+        </parameters>
+      </command>
+    </commands>
+  </listener>
 ```
 
 Where:
@@ -199,56 +199,56 @@ Where:
 
 To test it open a browser at this address:
 ```java
-    http://localhost/hello/demo/Luca
+http://localhost/hello/demo/Luca
 ```
 
 You will see:
 ```java
-    Hello Luca
+Hello Luca
 ```
 
 ## Complete example
 
 Below a more complex example taken by official distribution. It is the command that executes queries via HTTP. Note how to get a database instance to execute operation against the database:
 ```java
-    public class OServerCommandGetQuery extends OServerCommandAuthenticatedDbAbstract {
-      private static final String[]	NAMES = { "GET|query/*" };
-    
-      @Override
-      public boolean execute(final OHttpRequest iRequest) throws Exception {
-        String[] urlParts = checkSyntax( iRequest.url, 4, 
-                              "Syntax error: query/<database>/sql/<query-text>[/<limit>][/<fetchPlan>].<br/>Limit is optional and is setted to 20 by default. Set expressely to 0 to have no limits.");
-    
-        int limit = urlParts.length > 4 ? Integer.parseInt(urlParts[4]) : 20;
-        String fetchPlan = urlParts.length > 5 ? urlParts[5] : null;
-        String text = urlParts[3];
-    
-        iRequest.data.commandInfo = "Query";
-        iRequest.data.commandDetail = text;
-    
-        ODatabaseDocumentTx db = null;
-    
-        List<OIdentifiable> response;
-    
-        try {
-          db = getProfiledDatabaseInstance(iRequest);
-          response = (List<OIdentifiable>) db.command(new OSQLSynchQuery<ORecordSchemaAware<?>>(text, limit)
-                      .setFetchPlan(fetchPlan)).execute();
-    
-        } finally {
-          if (db != null)
-            OSharedDocumentDatabase.release(db);
-        }
-    
-        sendRecordsContent(iRequest, response, fetchPlan);
-        return false;
-      }
-    
-      @Override
-      public String[] getNames() {
-        return NAMES;
-      }
+public class OServerCommandGetQuery extends OServerCommandAuthenticatedDbAbstract {
+  private static final String[]	NAMES = { "GET|query/*" };
+
+  @Override
+  public boolean execute(final OHttpRequest iRequest) throws Exception {
+    String[] urlParts = checkSyntax( iRequest.url, 4, 
+                          "Syntax error: query/<database>/sql/<query-text>[/<limit>][/<fetchPlan>].<br/>Limit is optional and is setted to 20 by default. Set expressely to 0 to have no limits.");
+
+    int limit = urlParts.length > 4 ? Integer.parseInt(urlParts[4]) : 20;
+    String fetchPlan = urlParts.length > 5 ? urlParts[5] : null;
+    String text = urlParts[3];
+
+    iRequest.data.commandInfo = "Query";
+    iRequest.data.commandDetail = text;
+
+    ODatabaseDocumentTx db = null;
+
+    List<OIdentifiable> response;
+
+    try {
+      db = getProfiledDatabaseInstance(iRequest);
+      response = (List<OIdentifiable>) db.command(new OSQLSynchQuery<ORecordSchemaAware<?>>(text, limit)
+                  .setFetchPlan(fetchPlan)).execute();
+
+    } finally {
+      if (db != null)
+        OSharedDocumentDatabase.release(db);
     }
+
+    sendRecordsContent(iRequest, response, fetchPlan);
+    return false;
+  }
+
+  @Override
+  public String[] getNames() {
+    return NAMES;
+  }
+}
 ```
 
 # Include JARS in the classpath

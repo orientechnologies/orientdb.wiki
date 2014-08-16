@@ -67,15 +67,15 @@ OrientDB handles circular dependencies avoid any loop while fetches linked recor
 ### Execute a query with a custom fetch plan
 
 ```java
-    List<ODocument> resultset = database.query(new OSQLSynchQuery<ODocument>("select * from Profile").setFetchPlan("*:-1"));
+List<ODocument> resultset = database.query(new OSQLSynchQuery<ODocument>("select * from Profile").setFetchPlan("*:-1"));
 ```
 
 ### Browse objects using a custom fetch plan
 
 ```java
-    for (Account a : database.browseClass(Account.class).setFetchPlan("*:0 addresses:-1")) {
-      System.out.println( a.getName() );
-    }
+for (Account a : database.browseClass(Account.class).setFetchPlan("*:0 addresses:-1")) {
+  System.out.println( a.getName() );
+}
 ```
 **Important:** fetching Object will mean their presence inside your domain entities. So if you load an object using fetchplan **:0 all LINK** type references won't be loaded.
 

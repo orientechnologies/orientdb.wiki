@@ -5,7 +5,7 @@ This is not the way to create links in general, but a way to convert two values 
 Consider this example where the class "Post" has a relationship 1-N to "Comment":
 
 ```java
-    Post 1 ---> * Comment
+Post 1 ---> * Comment
 ```
 
 In a Relational database you'll have something like that:
@@ -49,7 +49,7 @@ Where:
 ## Examples
 
 ```sql
-    CREATE LINK comments TYPE LINKSET FROM comments.PostId TO posts.Id INVERSE
+CREATE LINK comments TYPE LINKSET FROM comments.PostId TO posts.Id INVERSE
 ```
 
 To know more about other SQL commands look at [SQL](SQL).

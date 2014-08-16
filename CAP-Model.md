@@ -41,7 +41,7 @@ For this reason Orient permits to change this policy.
 By default is false.
 
 ```java
-    database.getStorage().getConfiguration().txSegment.setSynchRecord(true);
+database.getStorage().getConfiguration().txSegment.setSynchRecord(true);
 ```
 
 ## Synchronize all changes to the disk when a transaction is committed
@@ -49,5 +49,5 @@ By default is false.
 By default is true.
 
 ```java
-    database.getStorage().getConfiguration().txSegment.setSynchTx(true);
+database.getStorage().getConfiguration().txSegment.setSynchTx(true);
 ```

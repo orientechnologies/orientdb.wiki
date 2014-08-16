@@ -19,7 +19,7 @@ Main graph classes:
 
 Launch the [console](Console-Commands) and type:
 ```java
-    > create database local:C:/temp/graph/graph admin admin local
+> create database local:C:/temp/graph/graph admin admin local
 ```
 
 *If you're using Linux, MacOsX or any other Operative System change the location of the database to adhere to its file system.*
@@ -28,20 +28,20 @@ Launch the [console](Console-Commands) and type:
 
 This example creates a graph of 1,000 vertex. The root node will be bound to the database to get accessed for further uses (such as read). The graph has only one edge, so the deep level is of 1,000!
 ```java
-    ODatabaseGraphTx database = new ODatabaseGraphTx("local:C:/temp/graph/graph");
-    database.open("admin", "admin");
-    
-    OGraphVertex rootNode = database.createVertex().set("id", 0);
-    OGraphVertex currentNode = rootNode;
-    
-    for (int i = 1; i < 1000; ++i) {
-      OGraphVertex newNode = database.createVertex().set("id", i);
-      currentNode.link(newNode);
-      currentNode = newNode;
-    }
-    database.setRoot("graph", rootNode);
-    
-    database.close();
+ODatabaseGraphTx database = new ODatabaseGraphTx("local:C:/temp/graph/graph");
+database.open("admin", "admin");
+
+OGraphVertex rootNode = database.createVertex().set("id", 0);
+OGraphVertex currentNode = rootNode;
+
+for (int i = 1; i < 1000; ++i) {
+  OGraphVertex newNode = database.createVertex().set("id", i);
+  currentNode.link(newNode);
+  currentNode = newNode;
+}
+database.setRoot("graph", rootNode);
+
+database.close();
 ```
 
 The main points of the code above are:
@@ -53,22 +53,22 @@ The main points of the code above are:
 ## Browse the entire graph
 
 ```java
-    public static void main(String[] args) {
-      ODatabaseGraphTx database = new ODatabaseGraphTx("local:C:/temp/graph/graph");
-      database.open("admin", "admin");
-    
-      OGraphVertex rootNode = database.getRoot("graph");
-    
-      readAllTheGraph( rootNode );
-    
-      database.setRoot("graph", rootNode);
-    }
-    
-    private void readAllTheGraph(final OGraphVertex iNode) {
-      for (OGraphVertex node : iNode.browseEdgeDestinations()) {
-        readAllTheGraph(node);
-      }
-    }
+public static void main(String[] args) {
+  ODatabaseGraphTx database = new ODatabaseGraphTx("local:C:/temp/graph/graph");
+  database.open("admin", "admin");
+
+  OGraphVertex rootNode = database.getRoot("graph");
+
+  readAllTheGraph( rootNode );
+
+  database.setRoot("graph", rootNode);
+}
+
+private void readAllTheGraph(final OGraphVertex iNode) {
+  for (OGraphVertex node : iNode.browseEdgeDestinations()) {
+    readAllTheGraph(node);
+  }
+}
 ```
 
 The main points of the code above are:
@@ -83,10 +83,10 @@ To build a graph you have to create vertexes and connect them with edges.
 
 To create a new vertex:
 ```java
-    OGraphVertex vertex = new OGraphVertex(db);
-    vertex.set("type", "TV");
-    vertex.set("brand", "Samsung");
-    vertex.save();
+OGraphVertex vertex = new OGraphVertex(db);
+vertex.set("type", "TV");
+vertex.set("brand", "Samsung");
+vertex.save();
 ```
 
 To make the graph elements persistent, remember to call always the save() method against the new vertex.
@@ -95,17 +95,17 @@ To make the graph elements persistent, remember to call always the save() method
 
 Use the <code>OGraphVertex.link( otherVertex )</code> to create a new edge between two vertexes. Use the method <code>OGraphVertex.link( otherVertex, class )</code> to specify also the class name of the edge to use. Example:
 ```java
-    OGraphVertex vertex1 = new OGraphVertex(db);
-    vertex1.set("name", "Jay");
-    vertex1.set("surname", "Miner");
-    
-    OGraphVertex vertex2 = new OGraphVertex(db);
-    vertex2.set("name", "Amiga");
-    vertex2.set("type", "Computer");
-    
-    OGraphEdge edge = vertex1.link( vertex2 );
-    edge.set("on", "1985");
-    edge.save();
+OGraphVertex vertex1 = new OGraphVertex(db);
+vertex1.set("name", "Jay");
+vertex1.set("surname", "Miner");
+
+OGraphVertex vertex2 = new OGraphVertex(db);
+vertex2.set("name", "Amiga");
+vertex2.set("type", "Computer");
+
+OGraphEdge edge = vertex1.link( vertex2 );
+edge.set("on", "1985");
+edge.save();
 ```
 
 Remember to call the save() method against the new edge or any of the vertexes connected. save() is viral and save recursively all the dirty elements.
@@ -165,37 +165,37 @@ When you extends classes (or types, is the same concepts) you inherit all the fi
 
 Example of class inheritance schema:
 ```java
-               OGraphVertex
-                    |
-                 Vehicle
-                    |
-                   / \
-                  /   \
-                Car  Motocycle
+           OGraphVertex
+                |
+             Vehicle
+                |
+               / \
+              /   \
+            Car  Motocycle
 ```
 
 This is the simple code that creates the classes:
 ```java
-      OClass vehicleClass = database.getMetadata().getSchema().createClass("GraphVehicle").setSuperClass(database.getMetadata().getSchema().getClass(OGraphVertex.class));
-    
-      database.getMetadata().getSchema().createClass("GraphCar").setSuperClass(vehicleClass);
-      database.getMetadata().getSchema().createClass("GraphMotocycle").setSuperClass(vehicleClass);
-      database.getMetadata().getSchema().save();
+  OClass vehicleClass = database.getMetadata().getSchema().createClass("GraphVehicle").setSuperClass(database.getMetadata().getSchema().getClass(OGraphVertex.class));
+
+  database.getMetadata().getSchema().createClass("GraphCar").setSuperClass(vehicleClass);
+  database.getMetadata().getSchema().createClass("GraphMotocycle").setSuperClass(vehicleClass);
+  database.getMetadata().getSchema().save();
 ```
 
 Create vertexes of custom type:
 ```java
-      OGraphVertex carNode = database.createVertex("GraphCar").set("brand", "Hyundai").set("model", "Coupe").set("year", 2003).save();
-      OGraphVertex motoNode = database.createVertex("GraphMotocycle").set("brand", "Yamaha").set("model", "X-City 250").set("year", 2009).save();
+  OGraphVertex carNode = database.createVertex("GraphCar").set("brand", "Hyundai").set("model", "Coupe").set("year", 2003).save();
+  OGraphVertex motoNode = database.createVertex("GraphMotocycle").set("brand", "Yamaha").set("model", "X-City 250").set("year", 2009).save();
 ```
 
 Execute polymorphic queries against custom types:
 ```xml
-      List<OGraphVertex> result = database.query(new OSQLSynchQuery<OGraphVertex>("select from GraphVehicle"));
-      Assert.assertEquals(result.size(), 2);
-      for (OGraphVertex v : result) {
-        Assert.assertTrue(v.getDocument().getSchemaClass().isSubClassOf(vehicleClass));
-      }
-    
-      database.close();
+  List<OGraphVertex> result = database.query(new OSQLSynchQuery<OGraphVertex>("select from GraphVehicle"));
+  Assert.assertEquals(result.size(), 2);
+  for (OGraphVertex v : result) {
+    Assert.assertTrue(v.getDocument().getSchemaClass().isSubClassOf(vehicleClass));
+  }
+
+  database.close();
 ```

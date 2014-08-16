@@ -58,7 +58,7 @@ Try to enable automatic flush of index nodes. Via API:
 ```
 or via configuration:
 ```java
-    java ... -Dmvrbtree.optimizeThreshold=-1 ...
+java ... -Dmvrbtree.optimizeThreshold=-1 ...
 ```
 
 ### Error: com.orientechnologies.orient.core.db.record.ORecordLazySet cannot be cast to com.orientechnologies.orient.core.db.record.OIdentifiable

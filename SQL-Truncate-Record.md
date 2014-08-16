@@ -17,12 +17,12 @@ The number of records truncated.
 
 Truncates the record **#20:3**:
 ```java
-    TRUNCATE RECORD 20:3
+TRUNCATE RECORD 20:3
 ```
 
 Truncates 3 records all together:
 ```java
-    TRUNCATE RECORD [20:0, 20:1, 20:2]
+TRUNCATE RECORD [20:0, 20:1, 20:2]
 ```
 
 

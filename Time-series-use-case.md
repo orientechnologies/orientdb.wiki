@@ -5,11 +5,11 @@ So when you've millions of record the best way to scale up linearly is avoid usi
 A typical log record has some information about the event and a date. Follows the Log record to use in our example. We're going to use the JSON format to simplify reading:
 
 ```json
-    {
-      "date" : 12293289328932,
-      "priority" : "critical",
-      "note" : "System reboot"
-    }
+{
+  "date" : 12293289328932,
+  "priority" : "critical",
+  "note" : "System reboot"
+}
 ```
 
 Now let's create a tree (that is a directed, non cyclic graph) to group the Log records based on the granularity we need. Example:
@@ -20,19 +20,19 @@ Where Year, Month, Day and Hour are vertex classes. Each Vertex links the other 
 
 Create the classes:
 ```sql
-    create class Year
-    create class Month
-    create class Day
-    create class Hour
+create class Year
+create class Month
+create class Day
+create class Hour
 
-    create property Year.month linkmap Month
-    create property Month.day linkmap Day
-    create property Day.hour linkmap Hour
+create property Year.month linkmap Month
+create property Month.day linkmap Day
+create property Day.hour linkmap Hour
 ```
 
 Example to retrieve the vertex relative to the date March 2012, 20th at 10am (2012/03/20 10:00:00):
 ```sql
-    select month[3].day[20].hour[10].logs from Year where year = "2012"
+select month[3].day[20].hour[10].logs from Year where year = "2012"
 ```
 If you need more granularity than the Hour you can go ahead until the Time unit you need:
 
@@ -45,14 +45,14 @@ Now connect the record to the right Calendar vertex. If the usual way to retriev
 The "log" property connects the Time Unit to the Log records. So to retrieve all the log of March 2012, 20th at 10am:
 
 ```sql
-    select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
+select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
 ```
 That could be used as starting point to retrieve only a sub-set of logs that satisfy certain rules. Example:
 
 ```sql
-    select from ( 
-      select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
-    ) where priority = 'critical'
+select from ( 
+  select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
+) where priority = 'critical'
 ```
 That retrieves all the CRITICAL logs of March 2012, 20th at 10am.
 
@@ -60,58 +60,58 @@ That retrieves all the CRITICAL logs of March 2012, 20th at 10am.
 
 If you need multiple hours/days/months as result set you can use the UNION function to create a unique result set:
 ```sql
-    select flatten( records ) from (
-      select union( month[3].day[20].hour[10].logs, month[3].day[20].hour[11].logs ) as records
-      from Year where year = "2012"
-    )
+select flatten( records ) from (
+  select union( month[3].day[20].hour[10].logs, month[3].day[20].hour[11].logs ) as records
+  from Year where year = "2012"
+)
 ```
 In this example we create a union between the 10th and 11th hours. But what about extracting all the hours of a day without writing a huge query? The shortest way is using the Traverse. Below the Traverse to get all the hours of one day:
 
 ```sql
-    traverse hour from (
-      select flatten( month[3].day[20] ) from Year where year = "2012"
-    )
+traverse hour from (
+  select flatten( month[3].day[20] ) from Year where year = "2012"
+)
 ```
 
 So putting all together this query will extract all the logs of all the hours in a day:
 
 ```sql
-    select flatten( logs ) from (
-      select union( logs ) as logs from (
-        traverse hour from (
-         select flatten( month[3].day[20] ) from Year where year = "2012"
-        )
-      )
+select flatten( logs ) from (
+  select union( logs ) as logs from (
+    traverse hour from (
+     select flatten( month[3].day[20] ) from Year where year = "2012"
     )
+  )
+)
 ```
 
 # Aggregate #
 
 Once you built up a Calendar in form of a Graph you can use it to store aggregated values and link them to the right Time Unit. Example: store all the winning ticket of Online Games. The record structure in our example is:
 ```json
-    {
-      "date" : 12293289328932,
-      "win" : 10.34,
-      "machine" : "AKDJKD7673JJSH",
-    }
+{
+  "date" : 12293289328932,
+  "win" : 10.34,
+  "machine" : "AKDJKD7673JJSH",
+}
 ```
 
 You can link this records to the closest Time Unit like the example above, but you could sum all the records in the same Day and put link it to the Day vertex. Example:
 
 Create a new class to store the aggregated daily records:
 ```sql
-    create class DailyLog
+create class DailyLog
 ```
 Create the new record from an aggregation of the hour:
 ```sql
-    insert into DailyLog
-    set win = ( 
-      select sum(win) as win from Hour where date between '2012-03-20 10:00:00' and '2012-03-20 11:00:00'
-    )
+insert into DailyLog
+set win = ( 
+  select sum(win) as win from Hour where date between '2012-03-20 10:00:00' and '2012-03-20 11:00:00'
+)
 ```
 Link it in the Calendar graph assuming the previous command returned #23:45 as the RecordId of the brand new DailyLog record:
 ```sql
-    update ( 
-      select flatten( month[3].day[20] ) from Year where year = "2012"
-    ) add logs = #23:45
+update ( 
+  select flatten( month[3].day[20] ) from Year where year = "2012"
+) add logs = #23:45
 ```

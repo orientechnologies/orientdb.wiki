@@ -33,18 +33,18 @@ On one hand, according to the requirements of the ORDER BY clause, we are forced
 
 A more elegant solution can be achieved by using the nested query technique, as shown below:
 ```sql
-    SELECT                                                              -- outer query
-      in[label='city'].out.name AS name,
-      in[label='city'].out.out[label='city'].size() AS city_count,
-      CityLat,
-      CityLong,
-      distance(CityLat, CityLong, 51.513363, -0.089178) AS distance     -- order by parameter
-    FROM (                                                              -- inner query
-      SELECT flatten( in[label='region'].out.out[label='city'].in )
-      FROM CountryType WHERE id IN '0032'
-    )
-    WHERE CityLat <> '' AND CityLong  <> ''
-    ORDER BY distance
+SELECT                                                              -- outer query
+  in[label='city'].out.name AS name,
+  in[label='city'].out.out[label='city'].size() AS city_count,
+  CityLat,
+  CityLong,
+  distance(CityLat, CityLong, 51.513363, -0.089178) AS distance     -- order by parameter
+FROM (                                                              -- inner query
+  SELECT flatten( in[label='region'].out.out[label='city'].in )
+  FROM CountryType WHERE id IN '0032'
+)
+WHERE CityLat <> '' AND CityLong  <> ''
+ORDER BY distance
 ```
 
 This nested query represents a two-fold operation, taking the best of both worlds. The inner query uses the `CountryType` class which has lower multiplicity as pivot class, so the number of required loops is smaller, and as a result delivers better performance. The set of vertices resulting from the inner query is taken as pivot class for the outer query. The `flatten()` function is required to expose items from the inner query as a flat structure to the outer query. The higher the multiplicity and number of irrelevant records in the class with the parameter to order by, the more convenient using this approach becomes.

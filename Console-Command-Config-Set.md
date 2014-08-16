@@ -18,9 +18,9 @@ Where:
 ## Example
 
 ```java
-    > config set db.cache.enabled false
-    
-    Remote configuration value changed correctly
+> config set db.cache.enabled false
+
+Remote configuration value changed correctly
 ```
 
 ## See also

@@ -18,7 +18,7 @@ Returns a list of document containing 2 fields:
 Get all the records that contains a link to 5:0
 
 ```sql
-    find references 5:0
+find references 5:0
 ```
 
 Result example:

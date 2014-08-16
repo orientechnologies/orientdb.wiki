@@ -14,7 +14,7 @@ Where:
 Remove all the records in the cluster "Profile":
 
 ```java
-    TRUNCATE CLUSTER Profile
+TRUNCATE CLUSTER Profile
 ```
 
 See also [SQL Delete Command](SQL-Delete) and [SQL Truncate Class](SQL-Truncate-Class) commands.

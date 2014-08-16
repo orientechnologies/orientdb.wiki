@@ -8,18 +8,18 @@ This exception happens because you're running in a Multi Version Control Check (
 
 If you want to leave the MVCC and write code concurrency proof:
 ```java
-    for (int retry = 0; retry < maxRetries; ++retry) {
-      try {
-        // APPLY CHANGES
-        document.field(name, "Luca");
-    
-        document.save();
-        break;
-      } catch(ONeedRetryException e) {
-        // RELOAD IT TO GET LAST VERSION
-        document.reload();
-      }
-    }
+for (int retry = 0; retry < maxRetries; ++retry) {
+  try {
+    // APPLY CHANGES
+    document.field(name, "Luca");
+
+    document.save();
+    break;
+  } catch(ONeedRetryException e) {
+    // RELOAD IT TO GET LAST VERSION
+    document.reload();
+  }
+}
 ```
 
 The same in transactions:
@@ -56,29 +56,29 @@ OrientDB uses [ServiceRegistry](http://docs.oracle.com/javase/1.4.2/docs/api/jav
 
 One solution is to set the TCCL so that the [ServiceRegistry](http://docs.oracle.com/javase/1.4.2/docs/api/javax/imageio/spi/ServiceRegistry.html) lookup works inside of osgi:
 ```java
-    ODatabaseObjectTx db = null;
-    ClassLoader origClassLoader = Thread.currentThread().getContextClassLoader();
-    try {
-      ClassLoader orientClassLoader = OIndexes.class.getClassLoader();
-      Thread.currentThread().setContextClassLoader(orientClassLoader);
-      db = objectConnectionPool.acquire(dbUrl, username, password);
-    } finally {
-      Thread.currentThread().setContextClassLoader(origClassLoader);
-    }
+ODatabaseObjectTx db = null;
+ClassLoader origClassLoader = Thread.currentThread().getContextClassLoader();
+try {
+  ClassLoader orientClassLoader = OIndexes.class.getClassLoader();
+  Thread.currentThread().setContextClassLoader(orientClassLoader);
+  db = objectConnectionPool.acquire(dbUrl, username, password);
+} finally {
+  Thread.currentThread().setContextClassLoader(origClassLoader);
+}
 ```
 Because the [ServiceLoader](http://docs.oracle.com/javase/6/docs/api/java/util/ServiceLoader.html) uses the thread context classloader, you can configure it to use the classloader of the OrientDB bundle so that it finds the entries in META-INF/services.
 
 Another way is to embed the dependencies in configuration in the Maven pom.xml file under plugin(maven-bundle-plugin)/configuration/instructions:
 
 ```xml
-    <Embed-Dependency>
-      orientdb-client,
-      orient-commons,
-      orientdb-core,
-      orientdb-enterprise,
-      orientdb-object,
-      javassist
-    </Embed-Dependency>
+<Embed-Dependency>
+  orientdb-client,
+  orient-commons,
+  orientdb-core,
+  orientdb-enterprise,
+  orientdb-object,
+  javassist
+</Embed-Dependency>
 ```
 
 Including only the jars you need. Look at [Which library do I use?](Java-API#which_library_do_i_use?)

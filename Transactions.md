@@ -100,23 +100,23 @@ If you have a reliable IO system such as RAID hardware device this is not a prob
 
 Via JVM configuration:
 ```java
-    java ... -Dtx.log.synch=true ...
+java ... -Dtx.log.synch=true ...
 ```
 
 or via API:
 ```java
-    OGlobalConfiguration.TX_LOG_SYNCH.setValue(true);
+OGlobalConfiguration.TX_LOG_SYNCH.setValue(true);
 ```
 
 You can also execute a synch against every single database file once transaction commit is completed.
 
 Via JVM configuration:
 ```java
-    java ... -Dtx.commit.synch=true ...
+java ... -Dtx.commit.synch=true ...
 ```
 or via API:
 ```java
-    OGlobalConfiguration.TX_COMMIT_SYNCH.setValue(true);
+OGlobalConfiguration.TX_COMMIT_SYNCH.setValue(true);
 ```
 
 ## Transaction types
@@ -133,19 +133,19 @@ This mode uses the well known [Multi Version Control System (MVCC)](http://en.wi
 With [Graph API](Graph-Database-Tinkerpop#transactions) transaction begins automatically, with Document API is explicit by using the **begin()** method. Example with Document API:
 
 ```java
-    db.open("remote:localhost:7777/petshop");
-    
-    try{
-      db.begin(TXTYPE.OPTIMISTIC);
-      ...
-      // WRITE HERE YOUR TRANSACTION LOGIC
-      ...
-      db.commit();
-    }catch( Exception e ){
-      db.rollback();
-    } finally{
-      db.close();
-    }
+db.open("remote:localhost:7777/petshop");
+
+try{
+  db.begin(TXTYPE.OPTIMISTIC);
+  ...
+  // WRITE HERE YOUR TRANSACTION LOGIC
+  ...
+  db.commit();
+}catch( Exception e ){
+  db.rollback();
+} finally{
+  db.close();
+}
 ```
 
 In Optimistic transaction new records take temporary [RecordID](Concepts#recordid)s to avoid to ask to the server a new [RecordID](Concepts#recordid) every time. Temporary [RecordID](Concepts#recordid)s have Cluster Id -1 and Cluster Position < -1. When a new transaction begun the counter is reset to -1:-2. So if you create 3 new records you'll have:

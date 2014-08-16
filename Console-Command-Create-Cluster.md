@@ -21,10 +21,10 @@ Where:
 ## Example
 
 ```java
-    orientdb> create cluster documents physical default default append
-    
-    Creating cluster [documents] of type 'physical' in database demo as last one...
-    PHYSICAL cluster created correctly with id #68
+orientdb> create cluster documents physical default default append
+
+Creating cluster [documents] of type 'physical' in database demo as last one...
+PHYSICAL cluster created correctly with id #68
 ```
 
 ## See also

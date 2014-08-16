@@ -21,29 +21,29 @@ The user status is stored in the field "status" and can be: "SUSPENDED" and "ACT
 
 To browse all the database's users use:
 ```sql
-    select from ouser
+select from ouser
 ```
 
 To create a new user use the SQL INSERT remembering to assign the status 'ACTIVE' and a valid role as in this example:
 ```sql
-    insert into ouser set name = 'jay', password = 'JaY', status = 'ACTIVE', roles = (select from ORole where name = 'reader')
+insert into ouser set name = 'jay', password = 'JaY', status = 'ACTIVE', roles = (select from ORole where name = 'reader')
 ```
 
 To change the user name use:
 ```sql
-    update ouser set name = 'jay' where name = 'reader'
+update ouser set name = 'jay' where name = 'reader'
 ```
 
 In the same way to change the user password use:
 ```sql
-    update ouser set password = 'hello' where name = 'reader'
+update ouser set password = 'hello' where name = 'reader'
 ```
 
 The password will be saved in hash format using the algorithm SHA-256. The trigger "OUserTrigger" will encrypt the password transparently before the record is saved.
 
 To disable a user change the status from 'ACTIVE' to 'SUSPENDED'. In this example we disable all the users but "admin":
 ```sql
-    update ouser set status= 'SUSPENDED' where name <> 'admin'
+update ouser set status= 'SUSPENDED' where name <> 'admin'
 ```
 
 ## Roles
@@ -56,14 +56,14 @@ A role decides if it's allowed to execute an operation against a resource. Mainl
 
 To create a new role use the SQL INSERT remembering to assign the status 'ACTIVE' and a valid role as in this example:
 ```sql
-    insert into orole set name = 'developer', mode = 0
+insert into orole set name = 'developer', mode = 0
 ```
 
 #### Inherited roles
 Roles can inherit permissions from other roles in a Object Oriented fashion. To let a role extend another one add the parent role in the "inheritedRole" attribute. Example to let "appuser" role to inherit the "writer" role settings:
 
 ```sql
-    update orole set inheritedRole = (select from orole where name = 'writer') where name = 'appuser'
+update orole set inheritedRole = (select from orole where name = 'writer') where name = 'appuser'
 ```
 
 #### Working modes
@@ -123,8 +123,8 @@ Example:
 
 Enable to the role "motorcyclist" the access to all the classes but the "Car" class:
 ```sql
-    update orole put rules = "database.class.*", 15 where name = "motorcyclist"
-    update orole put rules = "database.class.Car", 0 where name = "motorcyclist"
+update orole put rules = "database.class.*", 15 where name = "motorcyclist"
+update orole put rules = "database.class.Car", 0 where name = "motorcyclist"
 ```
 _Note: resources are case sensitive_
 
@@ -159,12 +159,12 @@ By default everytime someone creates a Restricted record (when its class extends
 
 Example to avoid the user can delete a new post:
 ```sql
-    orientdb> alter class Post custom onCreate.fields=_allowRead,_allowUpdate
+orientdb> alter class Post custom onCreate.fields=_allowRead,_allowUpdate
 ```
 
 Example to assign its role instead of user to the new Post instances created:
 ```sql
-    orientdb> alter class Post custom onCreate.identityType=role
+orientdb> alter class Post custom onCreate.identityType=role
 ```
 
 ### Bypass security constraints
@@ -177,80 +177,80 @@ This permission is not inheritable, so if you need to give such high privilege t
 You want to enable this security in a BLOG like application. First create the document class, like "Post" that extends "ORestricted". Then if the user "Luke" creates a new post and the user "Steve" make the same each user can't access the Post instances created by each other.
 
 ```sql
-    orientdb> connect remote:localhost/blog admin admin
-    orientdb> create class Post extends ORestricted
-    Class 'Post' created successfully
+orientdb> connect remote:localhost/blog admin admin
+orientdb> create class Post extends ORestricted
+Class 'Post' created successfully
 ```
 
 The user "Luke", registered as OUser "luke" having RID #5:5, logs in and create a new Post:
 ```sql
-    orientdb> connect remote:localhost/blog luke luke
-    orientdb> insert into Post set title = "Yesterday in Italy"
-    Created document #18:0
-    
-    orientdb> select from Post
-    +-----+--------------+-----------------------+
-    | RID | _allow       | title                 |
-    +-----+--------------+-----------------------+
-    |#18:0| [#5:5]       | Yesterday in Italy    |
-    +-----+--------------+-----------------------+
+orientdb> connect remote:localhost/blog luke luke
+orientdb> insert into Post set title = "Yesterday in Italy"
+Created document #18:0
+
+orientdb> select from Post
++-----+--------------+-----------------------+
+| RID | _allow       | title                 |
++-----+--------------+-----------------------+
+|#18:0| [#5:5]       | Yesterday in Italy    |
++-----+--------------+-----------------------+
 ```
 
 Then the user Steve, registered as OUser "steve" having RID #5:6, logs in too and create a new Post:
 ```sql
-    orientdb> connect remote:localhost/blog steve steve
-    orientdb> insert into Post set title = "My Nutella cake"
-    Created document #18:1
-    
-    orientdb> select from Post
-    +-----+--------------+-----------------------+
-    | RID | _allow       | title                 |
-    +-----+--------------+-----------------------+
-    |#18:1| [#5:6]       | My Nutella cake       |
-    +-----+--------------+-----------------------+
+orientdb> connect remote:localhost/blog steve steve
+orientdb> insert into Post set title = "My Nutella cake"
+Created document #18:1
+
+orientdb> select from Post
++-----+--------------+-----------------------+
+| RID | _allow       | title                 |
++-----+--------------+-----------------------+
+|#18:1| [#5:6]       | My Nutella cake       |
++-----+--------------+-----------------------+
 ```
 
 Each user can see only the record where they have access. Now try to allow the user Steve (rid #5:6) to access to the first Luke's post adding the Steve's RID in the **<code>_allow</code>** field:
 
 ```sql
-    orientdb> connect remote:localhost/blog luke luke
-    orientdb> update #18:0 add _allow = #5:6
+orientdb> connect remote:localhost/blog luke luke
+orientdb> update #18:0 add _allow = #5:6
 ```
 
 Now if Steve executes the same query as before, the result changes:
 ```sql
-    orientdb> connect remote:localhost/blog steve steve
-    orientdb> select from Post
-    +-----+--------------+-----------------------+
-    | RID | _allow       | title                 |
-    +-----+--------------+-----------------------+
-    |#18:0| [#5:5]       | Yesterday in Italy    |
-    |#18:1| [#5:6]       | My Nutella cake       |
-    +-----+--------------+-----------------------+
+orientdb> connect remote:localhost/blog steve steve
+orientdb> select from Post
++-----+--------------+-----------------------+
+| RID | _allow       | title                 |
++-----+--------------+-----------------------+
+|#18:0| [#5:5]       | Yesterday in Italy    |
+|#18:1| [#5:6]       | My Nutella cake       |
++-----+--------------+-----------------------+
 ```
 
 Now we would like to let to Steve to only read posts by Luke but not to modify them. So we're going to remove Steve from the generic "_allow" field to insert into the "_allowRead":
 
 ```sql
-    orientdb> connect remote:localhost/blog luke luke
-    orientdb> update #18:0 remove _allow = #5:6
-    orientdb> update #18:0 add _allowRead = #5:6
+orientdb> connect remote:localhost/blog luke luke
+orientdb> update #18:0 remove _allow = #5:6
+orientdb> update #18:0 add _allowRead = #5:6
 ```
 
 Now if Steve connects and displays all the Post instances he will continue to display the Luke's post but can't update or delete them.
 
 ```sql
-    orientdb> connect remote:localhost/blog steve steve
-    orientdb> select from Post
-    +-----+--------------+-----------------------+
-    | RID | _allow       | title                 |
-    +-----+--------------+-----------------------+
-    |#18:0| [#5:5]       | Yesterday in Italy    |
-    |#18:1| [#5:6]       | My Nutella cake       |
-    +-----+--------------+-----------------------+
-    
-    orientdb> delete from #18:0
-    !Error: Cannot delete record #18:0 because the access to the resource is restricted
+orientdb> connect remote:localhost/blog steve steve
+orientdb> select from Post
++-----+--------------+-----------------------+
+| RID | _allow       | title                 |
++-----+--------------+-----------------------+
+|#18:0| [#5:5]       | Yesterday in Italy    |
+|#18:1| [#5:6]       | My Nutella cake       |
++-----+--------------+-----------------------+
+
+orientdb> delete from #18:0
+!Error: Cannot delete record #18:0 because the access to the resource is restricted
 ```
 
 You can enable this feature even on graphs. Follow this tutorial to look how to create a [partitioned graph](Partitioned-Graphs).

@@ -27,7 +27,7 @@ Where:
 Delete the current local database:
 
 ```java
-    DROP DATABASE
+DROP DATABASE
 ```
 
 Delete the remote database "demo" hosted on localhost:

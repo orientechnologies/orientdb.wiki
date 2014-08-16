@@ -1,6 +1,6 @@
 Java class implementation:
 ```java
-    com.orientechnologies.orient.server.handler.OAutomaticBackup
+com.orientechnologies.orient.server.handler.OAutomaticBackup
 ```
 
 # Introduction

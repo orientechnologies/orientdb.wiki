@@ -51,16 +51,16 @@ Add this snippet in your pom.xml file:
 ## Add "bundle" artifact type to the list of Maven types
 
 ```xml
-    <build>
-      <plugins>
-        <plugin>
-          <groupId>org.apache.felix</groupId>
-          <artifactId>maven-bundle-plugin</artifactId>
-          <version>2.3.6</version>
-          <extensions>true</extensions>
-        </plugin>
-      </plugins>
-    </build>
+<build>
+  <plugins>
+    <plugin>
+      <groupId>org.apache.felix</groupId>
+      <artifactId>maven-bundle-plugin</artifactId>
+      <version>2.3.6</version>
+      <extensions>true</extensions>
+    </plugin>
+  </plugins>
+</build>
 ```
 
 ### Last stable
@@ -91,42 +91,42 @@ Add this snippet in your pom.xml file:
 
 Snapshots are hosted on official Maven Sonatype.org repository.
 ```xml
-    <dependency>
-      <groupId>com.orientechnologies</groupId>
-      <artifactId>orient-commons</artifactId>
-      <version>2.0-SNAPSHOT</version>
-      <type>bundle</type>
-    </dependency>
-    <dependency>
-      <groupId>com.orientechnologies</groupId>
-      <artifactId>orientdb-core</artifactId>
-      <version>2.0-SNAPSHOT</version>
-      <type>bundle</type>
-    </dependency>
-    
-    <!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
-    <dependency>
-      <groupId>com.orientechnologies</groupId>
-      <artifactId>orientdb-client</artifactId>
-      <version>2.0-SNAPSHOT</version>
-      <type>bundle</type>
-    </dependency>
-    <!-- END REMOTE ENGINE DEPENDENCY -->
-    
-    <!-- INCLUDE THIS IF YOU'RE USING THE TINKERPOP'S BLUEPRINTS API -->
-    <dependency>
-      <groupId>com.tinkerpop.blueprints</groupId>
-      <artifactId>blueprints-orient-graph</artifactId>
-      <version>2.5.0</version>
-      <type>bundle</type>
-    </dependency>
-    <!-- END BLUEPRINTS DEPENDENCY -->
-    
-    <repository>
-      <id>sonatype-nexus-releases</id>
-      <name>Sonatype Nexus Snapshots</name>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-    </repository>
+<dependency>
+  <groupId>com.orientechnologies</groupId>
+  <artifactId>orient-commons</artifactId>
+  <version>2.0-SNAPSHOT</version>
+  <type>bundle</type>
+</dependency>
+<dependency>
+  <groupId>com.orientechnologies</groupId>
+  <artifactId>orientdb-core</artifactId>
+  <version>2.0-SNAPSHOT</version>
+  <type>bundle</type>
+</dependency>
+
+<!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
+<dependency>
+  <groupId>com.orientechnologies</groupId>
+  <artifactId>orientdb-client</artifactId>
+  <version>2.0-SNAPSHOT</version>
+  <type>bundle</type>
+</dependency>
+<!-- END REMOTE ENGINE DEPENDENCY -->
+
+<!-- INCLUDE THIS IF YOU'RE USING THE TINKERPOP'S BLUEPRINTS API -->
+<dependency>
+  <groupId>com.tinkerpop.blueprints</groupId>
+  <artifactId>blueprints-orient-graph</artifactId>
+  <version>2.5.0</version>
+  <type>bundle</type>
+</dependency>
+<!-- END BLUEPRINTS DEPENDENCY -->
+
+<repository>
+  <id>sonatype-nexus-releases</id>
+  <name>Sonatype Nexus Snapshots</name>
+  <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+</repository>
 ```
 ## Compile it by your own ##
 The OrientDB development team is very active, so if your in the middle of the development of your application we suggest to use last SNAPSHOT from the git source repository. All you need is:

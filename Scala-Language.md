@@ -19,42 +19,42 @@ You can only use java collections when define pojos. If you use scala collection
 
 This's not a problem, if you imported:
 ```java
-    import scala.collection.JavaConverters._
-    import scala.collection.JavaConversions._
+import scala.collection.JavaConverters._
+import scala.collection.JavaConversions._
 ```
 You don't need to convert Java and Scala collections manually (even don't need to invoke `.asJava` or `.asScala`) You can treat these java collections as scala's.
 
 ## models.scala
 
 ```java
-    package models
-    
-    import javax.persistence.{Version, Id}
-    
-    class User {
-    	@Id var id: String = _
-    	var name: String = _
-    	var addresses: java.util.List[Address] = new java.util.ArrayList()
-    	@Version var version: String = _
-    
-    	override def toString = "User: " + this.id + ", name: " + this.name + ", addresses: " + this.addresses
-    }
-    
-    class Address {
-    	var city: String = _
-    	var street: String = _
-    
-    	override def toString = "Address: " + this.city + ", " + this.street
-    }
-    
-    class Question {
-    	@Id var id: String = _
-    	var title: String = _
-    	var user: User = _
-    	@Version var version: String = _
-    
-    	override def toString = "Question: " + this.id + ", title: " + this.title + ", belongs: " + user.name
-    }
+package models
+
+import javax.persistence.{Version, Id}
+
+class User {
+	@Id var id: String = _
+	var name: String = _
+	var addresses: java.util.List[Address] = new java.util.ArrayList()
+	@Version var version: String = _
+
+	override def toString = "User: " + this.id + ", name: " + this.name + ", addresses: " + this.addresses
+}
+
+class Address {
+	var city: String = _
+	var street: String = _
+
+	override def toString = "Address: " + this.city + ", " + this.street
+}
+
+class Question {
+	@Id var id: String = _
+	var title: String = _
+	var user: User = _
+	@Version var version: String = _
+
+	override def toString = "Question: " + this.id + ", title: " + this.title + ", belongs: " + user.name
+}
 ```
 ## test.scala
 

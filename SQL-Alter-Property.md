@@ -4,7 +4,7 @@ The **SQL Alter Property** command alters a class's property in the schema.
 ## Syntax
 
 ```xml
-    ALTER PROPERTY <class>.<property> <attribute-name> <attribute-value>
+ALTER PROPERTY <class>.<property> <attribute-name> <attribute-value>
 ```
 
 Where:
@@ -30,26 +30,26 @@ Supported attribute names are:
 ### Change the name of the property 'age' in class 'Account' in 'born'
 
 ```java
-    ALTER PROPERTY Account.age NAME born
+ALTER PROPERTY Account.age NAME born
 ```
 
 ### Set a property as mandatory
 
 ```java
-    ALTER PROPERTY Account.age MANDATORY true
+ALTER PROPERTY Account.age MANDATORY true
 ```
 
 ### Set a regexp
 
 ```java
-    ALTER PROPERTY Account.gender REGEXP [M|F]
+ALTER PROPERTY Account.gender REGEXP [M|F]
 ```
 
 
 ### Set a custom field on property
 
 ```java
-    alter property Foo.bar1 custom stereotype = visible
+alter property Foo.bar1 custom stereotype = visible
 ```
 
 To create a property use the [Create Property](SQL-Create-Property) command, to remove a property use the [Drop Property](SQLRemoveProperty) command.

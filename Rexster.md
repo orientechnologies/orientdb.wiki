@@ -8,9 +8,9 @@ You can get the latest stable release of Rexster from it's [Download Page](https
 
 Or you can build a snapshot by executing the following [Git](http://git-scm.com/) and [Maven](http://maven.apache.org/) commands:
 ```java
-    git clone https://github.com/tinkerpop/rexster.git
-    cd rexster
-    mvn clean install
+git clone https://github.com/tinkerpop/rexster.git
+cd rexster
+mvn clean install
 ```
 
 Rexster is distributed as a zip file (also the building process creates a zip file) hence the installation consist of unzipping the archive in a directory of your choice. In the following sections, this directory is referred to as _$REXSTER_HOME_.
@@ -30,23 +30,23 @@ The Rexster configuration file *rexster.xml* is used to configure parameters suc
 
 In order to configure Rexster to connect to your OrientDB graph, locate the *rexster.xml* in the Rexster directory and add the following snippet of code:
 ```xml
-    <rexster>
-      ...
-      <graphs>
-        ...
-        <graph>
-          <graph-enabled>true</graph-enabled>
-          <graph-name>my-orient-graph</graph-name>
-          <graph-type>orientgraph</graph-type>
-          <graph-file>url-to-your-db</graph-file>
-          <properties>
-            <username>user</username>
-            <password>pwd</password>
-          </properties>
-        </graph>
-      ...
-      </graphs>
-    </rexster>
+<rexster>
+  ...
+  <graphs>
+    ...
+    <graph>
+      <graph-enabled>true</graph-enabled>
+      <graph-name>my-orient-graph</graph-name>
+      <graph-type>orientgraph</graph-type>
+      <graph-file>url-to-your-db</graph-file>
+      <properties>
+        <username>user</username>
+        <password>pwd</password>
+      </properties>
+    </graph>
+  ...
+  </graphs>
+</rexster>
 ```
 In the configuration file, there could be a sample `graph` element for an OrientDB instance (`<graph-name>orientdbsample<graph-name>`): you might edit it according to your needs.
 
@@ -74,23 +74,23 @@ We assume that:
 1. Execute the startup script (_$REXSTER_HOME/bin/rexster.bat_ or _$REXSTER_HOME/bin/rexster.sh_)
 1. The shell console appears and you should see the following log message (line 10 states that the OrientDB graph instance has been loaded):
 ```java
-    [INFO] WebServer - .:Welcome to Rexster:.
-    [INFO] GraphConfigurationContainer - Graph emptygraph - tinkergraph[vertices:0 edges:0] loaded
-    [INFO] RexsterApplicationGraph - Graph [tinkergraph] - configured with allowable namespace [tp:gremlin]
-    [INFO] GraphConfigurationContainer - Graph tinkergraph - tinkergraph[vertices:6 edges:6] loaded
-    [INFO] RexsterApplicationGraph - Graph [tinkergraph-readonly] - configured with allowable namespace [tp:gremlin]
-    [INFO] GraphConfigurationContainer - Graph tinkergraph-readonly - (readonly)tinkergraph[vertices:6 edges:6] loaded
-    [INFO] RexsterApplicationGraph - Graph [gratefulgraph] - configured with allowable namespace [tp:gremlin]
-    [INFO] GraphConfigurationContainer - Graph gratefulgraph - tinkergraph[vertices:809 edges:8049] loaded
-    [INFO] GraphConfigurationContainer - Graph sailgraph - sailgraph[memorystore] loaded
-    [INFO] GraphConfigurationContainer - Graph my-orient-graph - orientgraph[remote:orienthost/orientGraph] loaded
-    [INFO] GraphConfigurationContainer - Graph neo4jsample -  not enabled and not loaded.
-    [INFO] GraphConfigurationContainer - Graph dexsample -  not enabled and not loaded.
-    [INFO] MapResultObjectCache - Cache constructed with a maximum size of 1000
-    [INFO] WebServer - Web Server configured with com..sun..jersey..config..property..packages: com.tinkerpop.rexster
-    [INFO] WebServer - No servlet initialization parameters passed for configuration: admin-server-configuration
-    [INFO] WebServer - Rexster Server running on: [http://localhost:8182]
-    [INFO] WebServer - Dog House Server running on: [http://localhost:8183]
-    [INFO] ShutdownManager$ShutdownSocketListener - Bound shutdown socket to /127.0.0.1:8184. Starting listener thread for shutdown requests.
+[INFO] WebServer - .:Welcome to Rexster:.
+[INFO] GraphConfigurationContainer - Graph emptygraph - tinkergraph[vertices:0 edges:0] loaded
+[INFO] RexsterApplicationGraph - Graph [tinkergraph] - configured with allowable namespace [tp:gremlin]
+[INFO] GraphConfigurationContainer - Graph tinkergraph - tinkergraph[vertices:6 edges:6] loaded
+[INFO] RexsterApplicationGraph - Graph [tinkergraph-readonly] - configured with allowable namespace [tp:gremlin]
+[INFO] GraphConfigurationContainer - Graph tinkergraph-readonly - (readonly)tinkergraph[vertices:6 edges:6] loaded
+[INFO] RexsterApplicationGraph - Graph [gratefulgraph] - configured with allowable namespace [tp:gremlin]
+[INFO] GraphConfigurationContainer - Graph gratefulgraph - tinkergraph[vertices:809 edges:8049] loaded
+[INFO] GraphConfigurationContainer - Graph sailgraph - sailgraph[memorystore] loaded
+[INFO] GraphConfigurationContainer - Graph my-orient-graph - orientgraph[remote:orienthost/orientGraph] loaded
+[INFO] GraphConfigurationContainer - Graph neo4jsample -  not enabled and not loaded.
+[INFO] GraphConfigurationContainer - Graph dexsample -  not enabled and not loaded.
+[INFO] MapResultObjectCache - Cache constructed with a maximum size of 1000
+[INFO] WebServer - Web Server configured with com..sun..jersey..config..property..packages: com.tinkerpop.rexster
+[INFO] WebServer - No servlet initialization parameters passed for configuration: admin-server-configuration
+[INFO] WebServer - Rexster Server running on: [http://localhost:8182]
+[INFO] WebServer - Dog House Server running on: [http://localhost:8183]
+[INFO] ShutdownManager$ShutdownSocketListener - Bound shutdown socket to /127.0.0.1:8184. Starting listener thread for shutdown requests.
 ```
 - Now you can use [Rexster REST API](https://github.com/tinkerpop/rexster/wiki/Basic-REST-API) and [The Dog House web application](https://github.com/tinkerpop/rexster/wiki/The-Dog-House) to retrieve and modify the data stored in the OrientDB graph.

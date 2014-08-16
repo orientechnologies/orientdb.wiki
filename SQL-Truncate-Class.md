@@ -13,7 +13,7 @@ Where:
 
 Remove all the record of class "Profile":
 ```java
-    TRUNCATE CLASS Profile
+TRUNCATE CLASS Profile
 ```
 
 See also [SQL Delete Command](SQL-Delete) and [SQL Truncate Class](SQL-Truncate-Class) commands. To create a new class use the [Create Class](SQL-Create-Class) command.

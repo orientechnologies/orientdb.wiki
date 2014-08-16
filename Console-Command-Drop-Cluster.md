@@ -8,7 +8,7 @@ The **Drop Cluster** command definitely deletes a cluster. This will delete the 
 ## Syntax
 
 ```xml
-    DROP CLUSTER <cluster-name>
+DROP CLUSTER <cluster-name>
 ```
 
 Where:
@@ -19,7 +19,7 @@ Where:
 Delete the current local database:
 
 ```java
-    DROP CLUSTER Person
+DROP CLUSTER Person
 ```
 
 deletes the cluster named 'Person' with all Person records.

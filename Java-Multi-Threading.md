@@ -3,9 +3,9 @@ OrientDB supports multi-threads access to the database. <code>ODatabase*</code> 
 Multiple database instances points to the same storage by using the same URL. In this case Storage is thread-save and orchestrates requests from different <code>ODatabase*</code> instances.
 
 ```java
-    ODatabaseDocument1------+
-                            +----> OStorageLocal (url=local:/temp/db)
-    ODatabaseDocument2------+
+ODatabaseDocument1------+
+                        +----> OStorageLocal (url=local:/temp/db)
+ODatabaseDocument2------+
 ```
 
 Database instances share the following objects:
@@ -19,14 +19,14 @@ The current database is always reset for all common operations like load, save, 
 
 Example of using two database in the same thread:
 ```java
-    ODocument rec1 = database1.newInstance();
-    ODocument rec2 = database2.newInstance();
-    
-    rec1.field("name", "Luca");
-    database1.save(rec1); // force saving in database1 no matter where the record came from
-    
-    rec2.field("name", "Luke");
-    database2.save(rec2); // force saving in database2 no matter where the record came from
+ODocument rec1 = database1.newInstance();
+ODocument rec2 = database2.newInstance();
+
+rec1.field("name", "Luca");
+database1.save(rec1); // force saving in database1 no matter where the record came from
+
+rec2.field("name", "Luke");
+database2.save(rec2); // force saving in database2 no matter where the record came from
 ```
 
 # Get current database
@@ -34,7 +34,7 @@ Example of using two database in the same thread:
 To get the current database from the [ThreadLocal](http://download.oracle.com/javase/6/docs/api/java/lang/ThreadLocal.html) use:
 
 ```java
-    ODatabaseDocument database = (ODatabaseDocument) ODatabaseRecordThreadLocal.INSTANCE.get();
+ODatabaseDocument database = (ODatabaseDocument) ODatabaseRecordThreadLocal.INSTANCE.get();
 ```
 
 # Manual control
@@ -42,22 +42,22 @@ To get the current database from the [ThreadLocal](http://download.oracle.com/ja
 Beware when you reuse database instances from different threads or then a thread handle multiple databases. In this case you can override the current database by calling this manually:
 
 ```java
-    ODatabaseRecordThreadLocal.INSTANCE.set( database );
+ODatabaseRecordThreadLocal.INSTANCE.set( database );
 ```
 
 Where database is the current database instance. Example:
 
 ```java
-    ODocument rec1 = database1.newInstance();
-    ODocument rec2 = database2.newInstance();
-    
-    ODatabaseRecordThreadLocal.INSTANCE.set( database1 );
-    rec1.field("name", "Luca");
-    rec1.save();
-    
-    ODatabaseRecordThreadLocal.INSTANCE.set( database2 );
-    rec2.field("name", "Luke");
-    rec2.save();
+ODocument rec1 = database1.newInstance();
+ODocument rec2 = database2.newInstance();
+
+ODatabaseRecordThreadLocal.INSTANCE.set( database1 );
+rec1.field("name", "Luca");
+rec1.save();
+
+ODatabaseRecordThreadLocal.INSTANCE.set( database2 );
+rec2.field("name", "Luke");
+rec2.save();
 ```
 
 # Custom database factory
@@ -65,26 +65,26 @@ Where database is the current database instance. Example:
 Since v1.2 Orient provides an interface to manage custom database management in MultiThreading cases:
 
 ```java
-    public interface ODatabaseThreadLocalFactory {
-      public ODatabaseRecord getThreadDatabase();
-    }
+public interface ODatabaseThreadLocalFactory {
+  public ODatabaseRecord getThreadDatabase();
+}
 ```
 
 Examples:
 ```java
-    public class MyCustomRecordFactory implements ODatabaseThreadLocalFactory {
-    
-      public ODatabaseRecord getDb(){
-       return ODatabaseDocumentPool.global().acquire(url, "admin", "admin");
-      }
-    }
-    
-    
-    public class MyCustomObjectFactory implements ODatabaseThreadLocalFactory {     
-      public ODatabaseRecord getThreadDatabase(){
-       return OObjectDatabasePool.global().acquire(url, "admin", "admin").getUnderlying().getUnderlying();
-      }    
-    }
+public class MyCustomRecordFactory implements ODatabaseThreadLocalFactory {
+
+  public ODatabaseRecord getDb(){
+   return ODatabaseDocumentPool.global().acquire(url, "admin", "admin");
+  }
+}
+
+
+public class MyCustomObjectFactory implements ODatabaseThreadLocalFactory {     
+  public ODatabaseRecord getThreadDatabase(){
+   return OObjectDatabasePool.global().acquire(url, "admin", "admin").getUnderlying().getUnderlying();
+  }    
+}
 ```
 
 Registering the factory:
@@ -100,15 +100,15 @@ When a database is not found in current thread it will be called the factory get
 
 What happens if you are working with two databases and close one? The Thread Local isn't a stack, so you loose the previous database in use. Example:
 ```java
-    ODatabaseDocumentTx db1 = new ODatabaseDocumentTx("local:/temo/db1").create();
-    ODatabaseDocumentTx db2 = new ODatabaseDocumentTx("local:/temo/db2").create();
-    ...
-    
-    db2.close();
-    
-    // NOW NO DATABASE IS SET IN THREAD LOCAL. TO WORK WITH DB1 SET IT IN THE THREAD LOCAL
-    ODatabaseRecordThreadLocal.INSTANCE.set( db1 );
-    ...
+ODatabaseDocumentTx db1 = new ODatabaseDocumentTx("local:/temo/db1").create();
+ODatabaseDocumentTx db2 = new ODatabaseDocumentTx("local:/temo/db2").create();
+...
+
+db2.close();
+
+// NOW NO DATABASE IS SET IN THREAD LOCAL. TO WORK WITH DB1 SET IT IN THE THREAD LOCAL
+ODatabaseRecordThreadLocal.INSTANCE.set( db1 );
+...
 ```
 
 # Multi Version Concurrency Control 
@@ -125,18 +125,18 @@ To fix this problem you can:
 
 If you want to leave the MVCC and write code concurrency proof:
 ```java
-    for( int retry = 0; retry < maxRetries; ++retry ) {
-      try{
-        // APPLY CHANGES
-        document.field( name, "Luca" );
-    
-        document.save();
-        break;
-      } catch( ONeedRetryException e ) {
-        // RELOAD IT TO GET LAST VERSION
-        document.reload();
-      }
-    }
+for( int retry = 0; retry < maxRetries; ++retry ) {
+  try{
+    // APPLY CHANGES
+    document.field( name, "Luca" );
+
+    document.save();
+    break;
+  } catch( ONeedRetryException e ) {
+    // RELOAD IT TO GET LAST VERSION
+    document.reload();
+  }
+}
 ```
 
 The same in transactions:
@@ -171,19 +171,19 @@ Transactions are bound to a database, so if you change the current database whil
 
 Example:
 ```java
-    ODatabaseDocumentTx db1 = new ODatabaseDocumentTx("local:/temo/db1").create();
-    
-    db1.begin();
-    
-    ODocument doc1 = new ODocument("Customer");
-    doc1.field("name", "Luca");
-    doc1.save(); // NOW IT'S BOUND TO DB1'S TX
-    
-    ODatabaseDocumentTx db2 = new ODatabaseDocumentTx("local:/temo/db2").create(); // THE CURRENT DB NOW IS DB2
-    
-    ODocument doc2 = new ODocument("Provider");
-    doc2.field("name", "Chuck");
-    doc2.save(); // THIS IS BOUND TO DB2 BECAUSE IT'S THE CURRENT ONE
-    
-    db1.commit(); // WILL COMMIT DOC1 ONLY
+ODatabaseDocumentTx db1 = new ODatabaseDocumentTx("local:/temo/db1").create();
+
+db1.begin();
+
+ODocument doc1 = new ODocument("Customer");
+doc1.field("name", "Luca");
+doc1.save(); // NOW IT'S BOUND TO DB1'S TX
+
+ODatabaseDocumentTx db2 = new ODatabaseDocumentTx("local:/temo/db2").create(); // THE CURRENT DB NOW IS DB2
+
+ODocument doc2 = new ODocument("Provider");
+doc2.field("name", "Chuck");
+doc2.save(); // THIS IS BOUND TO DB2 BECAUSE IT'S THE CURRENT ONE
+
+db1.commit(); // WILL COMMIT DOC1 ONLY
 ```

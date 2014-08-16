@@ -14,7 +14,7 @@ So the Object Database class works as wrapper of the underlying [Document-Databa
 
 Before to use persistent POJOs OrientDB needs to know which classes are persistent (between thousands in your classpath) by registering the persistent packages and/or classes. Example:
 ```java
-    database.getEntityManager().registerEntityClasses("com.orientechnologies.orient.test.domain");
+database.getEntityManager().registerEntityClasses("com.orientechnologies.orient.test.domain");
 ```
 This must be done only right after the database is created or opened.
 
@@ -34,29 +34,29 @@ All your classes must have [getters and setters](http://en.wikipedia.org/wiki/Mu
 [Getters and Setters](http://en.wikipedia.org/wiki/Mutator_method#Java_example) also need to be named same as the declaring field:
 Example:
 ```java
-    public class Test {
-    
-      private String textField;
-      private int intField;
-    
-      public String getTextField() {
-        return textField;
-      }
-    
-      public void setTextField( String iTextField ) {
-        textField = iTextField;
-      }
-    
-      // THIS DECLARATION WON'T WORK, ORIENTDB WON'T BE ABLE TO RECOGNIZE THE REAL FIELD NAME
-      public int getInt(){
-        return intField;
-      }
-    
-      // THIS DECLARATION WON'T WORK, ORIENTDB WON'T BE ABLE TO RECOGNIZE THE REAL FIELD NAME
-      public void setInt(int iInt){
-        intField = iInt;
-      }
-    }
+public class Test {
+
+  private String textField;
+  private int intField;
+
+  public String getTextField() {
+    return textField;
+  }
+
+  public void setTextField( String iTextField ) {
+    textField = iTextField;
+  }
+
+  // THIS DECLARATION WON'T WORK, ORIENTDB WON'T BE ABLE TO RECOGNIZE THE REAL FIELD NAME
+  public int getInt(){
+    return intField;
+  }
+
+  // THIS DECLARATION WON'T WORK, ORIENTDB WON'T BE ABLE TO RECOGNIZE THE REAL FIELD NAME
+  public void setInt(int iInt){
+    intField = iInt;
+  }
+}
 ```
 
 ## Collections and Maps
@@ -65,25 +65,25 @@ To avoid ClassCastExecption when the Java classes have Collections and Maps, the
 
 Example:
 ```java
-    public class MyClass{
-       // CORRECT
-       protected List<MyElement> correctList;
-       
-       // WRONG: WILL THROW A ClassCastException
-       protected ArrayList<MyElement> wrongList;
-    
-       // CORRECT
-       protected Set<MyElement> correctSet;
-       
-       // WRONG: WILL THROW A ClassCastException
-       protected TreeSet<MyElement> wrongSet;
-    
-       // CORRECT
-       protected Map<String,MyElement> correctMap;
-       
-       // WRONG: WILL THROW A ClassCastException
-       protected HashMap<String,MyElement> wrongMap;
-    }
+public class MyClass{
+   // CORRECT
+   protected List<MyElement> correctList;
+   
+   // WRONG: WILL THROW A ClassCastException
+   protected ArrayList<MyElement> wrongList;
+
+   // CORRECT
+   protected Set<MyElement> correctSet;
+   
+   // WRONG: WILL THROW A ClassCastException
+   protected TreeSet<MyElement> wrongSet;
+
+   // CORRECT
+   protected Map<String,MyElement> correctMap;
+   
+   // WRONG: WILL THROW A ClassCastException
+   protected HashMap<String,MyElement> wrongMap;
+}
 ```
 
 # POJO binding
@@ -114,19 +114,18 @@ The custom MethodFilter can be registered by calling <code>OObjectEntityEnhancer
 
 Domain class example:
 ```java
-    
-    public class CustomMethodFilterTestClass {
-    
-      protected String standardField;
-    
-      protected String UPPERCASEFIELD;
-    
-      protected String transientNotDefinedField;
-    
-      // GETTERS AND SETTERS
-      ...
-    
-    }
+public class CustomMethodFilterTestClass {
+
+  protected String standardField;
+
+  protected String UPPERCASEFIELD;
+
+  protected String transientNotDefinedField;
+
+  // GETTERS AND SETTERS
+  ...
+
+}
 ```
 
 Method filter example:
@@ -162,7 +161,7 @@ Method filter example:
 
 Method filter registration example:
 ```java
-    OObjectEntityEnhancer.getInstance().registerClassMethodFilter(CustomMethodFilterTestClass.class, new CustomMethodFilter());
+OObjectEntityEnhancer.getInstance().registerClassMethodFilter(CustomMethodFilterTestClass.class, new CustomMethodFilter());
 ```
 
 # Read a POJO
@@ -192,7 +191,7 @@ Example to manage an enumeration as custom type:
 
 **Enum declaration**
 ```java
-    public enum SecurityRole {
+public enum SecurityRole {
 	ADMIN("administrador"), LOGIN("login");
 	private String	id;
 
@@ -221,26 +220,26 @@ Example to manage an enumeration as custom type:
 	public static SecurityRole[] toArray() {
 		return new SecurityRole[] { ADMIN, LOGIN };
 	}
-    }
+}
 ```
 **Custom type management**
 ```java
-      OObjectSerializerContext serializerContext = new OObjectSerializerContext();
-      serializerContext.bind(new OObjectSerializer<SecurityRole, String>() {
+  OObjectSerializerContext serializerContext = new OObjectSerializerContext();
+  serializerContext.bind(new OObjectSerializer<SecurityRole, String>() {
 
-        public Object serializeFieldValue(Class<?> type, SecurityRole role) {
-          return role.name();
-        }
+    public Object serializeFieldValue(Class<?> type, SecurityRole role) {
+      return role.name();
+    }
 
-        public Object unserializeFieldValue(Class<?> type, String str) {
-          return SecurityRole.getByName(str);
-        }
-      });
+    public Object unserializeFieldValue(Class<?> type, String str) {
+      return SecurityRole.getByName(str);
+    }
+  });
 
-      OObjectSerializerHelper.bindSerializerContext(null, serializerContext);
-    
-    // NOW YOU CAN REGISTER YOUR DOMAIN CLASSES
-    database.getEntityManager().registerEntityClass(User.class);
+  OObjectSerializerHelper.bindSerializerContext(null, serializerContext);
+
+// NOW YOU CAN REGISTER YOUR DOMAIN CLASSES
+database.getEntityManager().registerEntityClass(User.class);
 ```
 
 OrientDB will use that custom serializer to marshall and unmarshall special types.
@@ -268,20 +267,20 @@ Each POJO read from the database is created and tracked by [ODatabaseObjectTx](h
 This works with POJOs that belong to the same [ODatabaseObjectTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/object/ODatabaseObjectTx.java) instance. For example:
 
 ```java
-    ODatabaseObjectTx db = new ODatabaseObjectTx("remote:localhost/demo");
-    db.open("admin", "admin");
-    
-    try{
-      List<Customer> result = db.query( new OSQLSynchQuery<Customer>(db, "select from customer") );
-      for( Customer c : result ){
-        c.setAge( 100 );
-        db.save( c ); // <- AT THIS POINT THE POJO WILL BE RECOGNIZED AS KNOWN BECAUSE IS
-                     // ALWAYS LOADED WITH THIS DB INSTANCE
-      }
-    
-    } finally {
-      db.close;
-    }
+ODatabaseObjectTx db = new ODatabaseObjectTx("remote:localhost/demo");
+db.open("admin", "admin");
+
+try{
+  List<Customer> result = db.query( new OSQLSynchQuery<Customer>(db, "select from customer") );
+  for( Customer c : result ){
+    c.setAge( 100 );
+    db.save( c ); // <- AT THIS POINT THE POJO WILL BE RECOGNIZED AS KNOWN BECAUSE IS
+                 // ALWAYS LOADED WITH THIS DB INSTANCE
+  }
+
+} finally {
+  db.close;
+}
 ```
 
 
@@ -303,28 +302,28 @@ To save the [Record Identity](Concepts#recordid) you can use the [JPA](http://ja
 Example:
 
 ```java
-    public class Customer{
-      @Id
-      private Object id; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
-                      // UNLESS IT'S NEEDED
-    
-      private String name;
-      private String surname;
-    
-      public String getName(){
-        return name;
-      }
-      public void setName(String name){
-        this.name = name;
-      }
-    
-      public String getSurname(){
-        return name;
-      }
-      public void setSurname(String surname){
-        this.surname = surname;
-      }
-    }
+public class Customer{
+  @Id
+  private Object id; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
+                  // UNLESS IT'S NEEDED
+
+  private String name;
+  private String surname;
+
+  public String getName(){
+    return name;
+  }
+  public void setName(String name){
+    this.name = name;
+  }
+
+  public String getSurname(){
+    return name;
+  }
+  public void setSurname(String surname){
+    this.surname = surname;
+  }
+}
 ```
 
 OrientDB will save the [Record Identity](Concepts#recordid) in the **id** property even if getter/setter methods are not created.
@@ -337,32 +336,32 @@ If you work with transactions you also need to store the Record Version in the P
 Example:
 
 ```java
-    public class Customer{
-      @Id
-      private Object id; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
-                      // UNLESS IT'S NEEDED
-    
-      @Version
-      private Object version; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
-                           // UNLESS IT'S NEEDED
-    
-      private String name;
-      private String surname;
-    
-      public String getName(){
-        return name;
-      }
-      public void setName(String name){
-        this.name = name;
-      }
-    
-      public String getSurname(){
-        return name;
-      }
-      public void setSurname(String surname){
-        this.surname = surname;
-      }
-    }
+public class Customer{
+  @Id
+  private Object id; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
+                  // UNLESS IT'S NEEDED
+
+  @Version
+  private Object version; // DON'T CREATE GETTER/SETTER FOR IT TO PREVENT THE CHANGING BY THE USER APPLICATION, 
+                       // UNLESS IT'S NEEDED
+
+  private String name;
+  private String surname;
+
+  public String getName(){
+    return name;
+  }
+  public void setName(String name){
+    this.name = name;
+  }
+
+  public String getSurname(){
+    return name;
+  }
+  public void setSurname(String surname){
+    this.surname = surname;
+  }
+}
 ```
 
 ### Save Mode
@@ -370,22 +369,22 @@ Example:
 Since OrientDB doesn't know what object is changed in a tree of connected objects, by default it saves all the objects. This could be very expensive for big trees. This is the reason why you can control manually what is changed or not via a setting in the ODatabaseObjectTx instance:
 
 ```java
-    db.setSaveOnlyDirty(true);
+db.setSaveOnlyDirty(true);
 ```
 
 or by setting a global parameter (see [Parameters](http://code.google.com/p/orient/wiki/PerformanceTuning#Parameters)):
 ```java
-    OGlobalConfiguration.OBJECT_SAVE_ONLY_DIRTY.setValue(true);
+OGlobalConfiguration.OBJECT_SAVE_ONLY_DIRTY.setValue(true);
 ```
 
 To track what object is dirty use:
 ```java
-    db.setDirty(pojo);
+db.setDirty(pojo);
 ```
 
 To unset the dirty status of an object use:
 ```java
-    db.unsetDirty(pojo);
+db.unsetDirty(pojo);
 ```
 
 Dirty mode doesn't affect in memory state of POJOs, so if you change an object without marking it as dirty, OrientDB doesn't know that the object is changed. Furthermore if you load the same changed object using the same database instance, the modified object is returned.
@@ -396,7 +395,7 @@ Dirty mode doesn't affect in memory state of POJOs, so if you change an object w
 
 In order to know which classes are persistent (between thousands in your classpath), you need to tell OrientDB. Using the Java API is:
 ```java
-    database.getEntityManager().registerEntityClasses("com.orientechnologies.orient.test.domain");
+database.getEntityManager().registerEntityClasses("com.orientechnologies.orient.test.domain");
 ```
 
 OrientDB saves only the final part of the class name without the package. For example if you're using the class <code>Account</code> in the package <code>com.orientechnologies.demo</code>, the persistent class will be only "Account" and not the entire <code>com.orientechnologies.demo.Account</code>. This means that class names, in the database, are always unique and can't exist two class with the same name even if declared in different packages.
@@ -427,19 +426,19 @@ This mode acts at raw level by accessing the field directly. If the field signat
 To force this behaviour, use the [JPA 2](http://java.sun.com/developer/technicalArticles/J2EE/jpa) **[@AccessType](http://download.oracle.com/javaee/6/api/javax/persistence/AccessType.html)** annotation above the relevant property. For example:
 
 ```java
-    public class Customer{
-      @AccessType(FIELD)
-      private String name;
-    
-      private String surname;
-    
-      public String getSurname(){
-        return name;
-      }
-      public void setSurname(String surname){
-        this.surname = surname;
-      }
-    }
+public class Customer{
+  @AccessType(FIELD)
+  private String name;
+
+  private String surname;
+
+  public String getSurname(){
+    return name;
+  }
+  public void setSurname(String surname){
+    this.surname = surname;
+  }
+}
 ```
 
 ## Read a POJO
@@ -458,15 +457,15 @@ You can define some methods in the POJO class that are called as callbacks befor
 
 Example:
 ```java
-    public class Account{
-      private String name;
-      transient private String status;
-    
-      @OAfterDeserialization
-      public void init(){
-        status = "Loaded";
-      }
-    }
+public class Account{
+  private String name;
+  transient private String status;
+
+  @OAfterDeserialization
+  public void init(){
+    status = "Loaded";
+  }
+}
 ```
 
 Callbacks are useful to initialize transient fields.
@@ -483,15 +482,15 @@ You can define in the POJO class some methods called as callback before the reco
 
 Example:
 ```java
-    public class Account{
-      private String name;
-      transient private Socket s;
-    
-      @OAfterSerialization
-      public void free(){
-        s.close();
-      }
-    }
+public class Account{
+  private String name;
+  transient private Socket s;
+
+  @OAfterSerialization
+  public void free(){
+    s.close();
+  }
+}
 ```
 
 Callbacks are useful to free transient resources.
@@ -505,22 +504,22 @@ Starting from release 0.9.20, OrientDB supports [Fetching-Strategies](Fetching-S
 To let OrientDB use not supported types use the custom types. Register them before to register domain classes. Example to manage a BigInteger (that it's not natively supported):
 
 ```java
-    OObjectSerializerContext serializerContext = new OObjectSerializerContext();
-    serializerContext.bind(new OObjectSerializer<BigInteger, Integer>() {
-    
-      public Integer serializeFieldValue(Class<?> itype,  BigInteger iFieldValue) {
-        return iFieldValue.intValue();
-      }
-    
-      public  BigInteger unserializeFieldValue(Class<?> itype,  Integer iFieldValue) {
-        return new  BigInteger(iFieldValue);
-      }
-    
-    });
-    OObjectSerializerHelper.bindSerializerContext(null, serializerContext);
-    
-    // NOW YOU CAN REGISTER YOUR DOMAIN CLASSES
-    database.getEntityManager().registerEntityClass(Customer.class);
+OObjectSerializerContext serializerContext = new OObjectSerializerContext();
+serializerContext.bind(new OObjectSerializer<BigInteger, Integer>() {
+
+  public Integer serializeFieldValue(Class<?> itype,  BigInteger iFieldValue) {
+    return iFieldValue.intValue();
+  }
+
+  public  BigInteger unserializeFieldValue(Class<?> itype,  Integer iFieldValue) {
+    return new  BigInteger(iFieldValue);
+  }
+
+});
+OObjectSerializerHelper.bindSerializerContext(null, serializerContext);
+
+// NOW YOU CAN REGISTER YOUR DOMAIN CLASSES
+database.getEntityManager().registerEntityClass(Customer.class);
 ```
 
 OrientDB will use that custom serializer to marshall and unmarshall special types.

@@ -12,7 +12,7 @@ Indexes can be:
 ## Syntax
 
 ```xml
-    CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
+CREATE INDEX <name> [ON <class-name> (prop-names)] <type> [<key-type>]
 ```
 Where:
 
@@ -25,7 +25,7 @@ Where:
 ## Examples
 
 ```java
-    CREATE INDEX users.Id unique
+CREATE INDEX users.Id unique
 ```
 
 For more information look at [Create index command](SQL-Create-Index).

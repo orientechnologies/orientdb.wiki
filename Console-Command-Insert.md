@@ -15,22 +15,22 @@ insert into <class|cluster:<cluster>> (<field-name>*) values ( <field-value> )
 nsert a new record with name 'Jay' and surname 'Miner':
 
 ```java
-    > insert into Profile (name, surname) values ('Jay', 'Miner' )
-    
-    Inserted record in 0,060000 sec(s).
+> insert into Profile (name, surname) values ('Jay', 'Miner' )
+
+Inserted record in 0,060000 sec(s).
 ```
 
 
 Insert a new record adding a relationship:
 
 ```java
-    insert into Employee (name, boss) values ('jack', 11:99 )
+insert into Employee (name, boss) values ('jack', 11:99 )
 ```
 
 Insert a new record adding a collection of relationship:
 
 ```java
-    insert into Profile (name, friends) values ('Luca', [10:3, 10:4] )
+insert into Profile (name, friends) values ('Luca', [10:3, 10:4] )
 ```
 
 To know more about the SQL syntax used in Orient take a look to: [SQL-Query](SQL-Query).

@@ -13,9 +13,9 @@ delete from <class|cluster:<cluster>> [<conditions>](where)
 ## Example
 
 ```java
-    > delete from Profile where nick is null
-    
-    Deleted 123 record(s) in 0,012000 sec(s).
+> delete from Profile where nick is null
+
+Deleted 123 record(s) in 0,012000 sec(s).
 ```
 
 To know more about the SQL syntax used in Orient take a look to: [SQL-Query](SQL-Query).

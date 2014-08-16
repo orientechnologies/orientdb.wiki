@@ -3,7 +3,7 @@ The **SQL Drop Property** command removes a property from the schema. This doesn
 ## Syntax
 
 ```xml
-    DROP PROPERTY <class>.<property>
+DROP PROPERTY <class>.<property>
 ```
 
 Where:
@@ -15,7 +15,7 @@ Where:
 Remove the property 'name' in class 'User':
 
 ```java
-    DROP PROPERTY user.name
+DROP PROPERTY user.name
 ```
 
 To create a new property use the [Create Property](SQL-Create-Property) command.

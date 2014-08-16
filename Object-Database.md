@@ -4,15 +4,15 @@
 
 To use the Object Database interface you must include these jars in your classpath:
 ```java
-    orient-commons-*.jar
-    orientdb-core-*.jar
-    orientdb-object-*.jar
+orient-commons-*.jar
+orientdb-core-*.jar
+orientdb-object-*.jar
 ```
 
 If you're using the Object Database interface connected to a remote server (not local/embedded mode) include also:
 ```java
-    orientdb-client-*.jar
-    orientdb-enterprise-*.jar
+orientdb-client-*.jar
+orientdb-enterprise-*.jar
 ```
 
 # Introduction
@@ -30,49 +30,49 @@ Read more about the [Binding between Java Objects and Records](Object-2-Record-J
 
 Quick example of usage:
 ```java
-    // OPEN THE DATABASE
-    OObjectDatabaseTx db = new OObjectDatabaseTx ("remote:localhost/petshop").open("admin", "admin");
-    
-    // REGISTER THE CLASS ONLY ONCE AFTER THE DB IS OPEN/CREATED
-    db.getEntityManager().registerEntityClasses("foo.domain");
-    
-    // CREATE A NEW PROXIED OBJECT AND FILL IT
-    Account account = db.newInstance(Account.class);
-    account.setName( "Luke" );
-    account.setSurname( "Skywalker" );
-    
-    City rome =  db.newInstance(City.class,"Rome",  db.newInstance(Country.class,"Italy"));
-    account.getAddresses().add(new Address("Residence", rome, "Piazza Navona, 1"));
-    
-    db.save( account );
-    
-    // CREATE A NEW OBJECT AND FILL IT
-    Account account = new Account();
-    account.setName( "Luke" );
-    account.setSurname( "Skywalker" );
-    
-    City rome = new City("Rome", new Country("Italy"));
-    account.getAddresses().add(new Address("Residence", rome, "Piazza Navona, 1"));
-    
-    // SAVE THE ACCOUNT: THE DATABASE WILL SERIALIZE THE OBJECT AND GIVE THE PROXIED INSTANCE
-    account = db.save( account );
+// OPEN THE DATABASE
+OObjectDatabaseTx db = new OObjectDatabaseTx ("remote:localhost/petshop").open("admin", "admin");
+
+// REGISTER THE CLASS ONLY ONCE AFTER THE DB IS OPEN/CREATED
+db.getEntityManager().registerEntityClasses("foo.domain");
+
+// CREATE A NEW PROXIED OBJECT AND FILL IT
+Account account = db.newInstance(Account.class);
+account.setName( "Luke" );
+account.setSurname( "Skywalker" );
+
+City rome =  db.newInstance(City.class,"Rome",  db.newInstance(Country.class,"Italy"));
+account.getAddresses().add(new Address("Residence", rome, "Piazza Navona, 1"));
+
+db.save( account );
+
+// CREATE A NEW OBJECT AND FILL IT
+Account account = new Account();
+account.setName( "Luke" );
+account.setSurname( "Skywalker" );
+
+City rome = new City("Rome", new Country("Italy"));
+account.getAddresses().add(new Address("Residence", rome, "Piazza Navona, 1"));
+
+// SAVE THE ACCOUNT: THE DATABASE WILL SERIALIZE THE OBJECT AND GIVE THE PROXIED INSTANCE
+account = db.save( account );
 ```
 
 ## Connection Pool
 
 One of most common use case is to reuse the database avoiding to create it every time. It's also the typical scenario of the Web applications.
 ```java
-    // OPEN THE DATABASE
-    OObjectDatabaseTx db= OObjectDatabasePool.global().acquire("remote:localhost/petshop", "admin", "admin");
-    
-    // REGISTER THE CLASS ONLY ONCE AFTER THE DB IS OPEN/CREATED
-    db.getEntityManager().registerEntityClass("org.petshop.domain");
-    
-    try {
-      ...
-    } finally {
-      db.close();
-    }
+// OPEN THE DATABASE
+OObjectDatabaseTx db= OObjectDatabasePool.global().acquire("remote:localhost/petshop", "admin", "admin");
+
+// REGISTER THE CLASS ONLY ONCE AFTER THE DB IS OPEN/CREATED
+db.getEntityManager().registerEntityClass("org.petshop.domain");
+
+try {
+  ...
+} finally {
+  db.close();
+}
 ```
 
 The close() method doesn't close the database but release it to the owner pool. It could be reused in the future.
@@ -95,20 +95,20 @@ When registering a new class Orient will also generate the correct inheritance s
 
 Example:
 ```java
-    public class Account {
-      private String name;
-    // getters and setters
-    }
-    
-    public class Company extends Account {
-      private int employees;
-    // getters and setters
-    }
+public class Account {
+  private String name;
+// getters and setters
+}
+
+public class Company extends Account {
+  private int employees;
+// getters and setters
+}
 ```
 
 When you save a Company object, OrientDB will save the object as unique Document in the cluster specified for Company class. When you search between all the Account instances with:
 ```java
-    SELECT FROM account
+SELECT FROM account
 ```
 
 The search will find all the Account and Company documents that satisfy the query.
@@ -117,23 +117,23 @@ The search will find all the Account and Company documents that satisfy the quer
 
 Before to use a database you need to open or create it:
 ```java
-    // CREATE AN IN MEMORY DATABASE
-    OObjectDatabase db1 = new OObjectDatabaseTx("memory:petshop").create();
-    
-    // OPEN A REMOTE DATABASE
-    OObjectDatabase db2 = new OObjectDatabaseTx("remote:localhost/petshop").open("admin", "admin");
+// CREATE AN IN MEMORY DATABASE
+OObjectDatabase db1 = new OObjectDatabaseTx("memory:petshop").create();
+
+// OPEN A REMOTE DATABASE
+OObjectDatabase db2 = new OObjectDatabaseTx("remote:localhost/petshop").open("admin", "admin");
 ```
 
 The database instance will share the connection versus the storage. if it's a local storage, then all the database instances will be synchronized on it. If it's a remote storage then the network connection will be shared among all the database instances.
 
 To get the reference to the current user use:
 ```java
-    OUser user = db.getUser();
+OUser user = db.getUser();
 ```
 
 Once finished remember to close the database to free precious resources.
 ```java
-    db.close();
+db.close();
 ```
 
 # Working with POJO
@@ -145,16 +145,16 @@ Please read the [POJO binding guide](Object-2-Record-Java-Binding) containing al
 The Object Database can be used totally in schema-less mode as long as the [POJO binding guide](Object-2-Record-Java-Binding) requirements are followed. Schema less means that the class must be created but even without properties. Take a look to this example:
 
 ```java
-    OObjectDatabase db = new OObjectDatabaseTx("remote:localhost/petshop").open("admin", "admin");
-    db.getEntityManager().registerEntityClass(Person.class);
-    
-    Person p = db.newInstance(Person.class);
-    p.setName( "Luca" );
-    p.setSurname( "Garulli" );
-    p.setCity( new City( "Rome", "Italy" ) );
-    
-    db.save( p );
-    db.close();
+OObjectDatabase db = new OObjectDatabaseTx("remote:localhost/petshop").open("admin", "admin");
+db.getEntityManager().registerEntityClass(Person.class);
+
+Person p = db.newInstance(Person.class);
+p.setName( "Luca" );
+p.setSurname( "Garulli" );
+p.setCity( new City( "Rome", "Italy" ) );
+
+db.save( p );
+db.close();
 ```
 
 This is the very first example. While the code it's pretty clear and easy to understand please note that we didn't declared "Person" structure before now. However Orient has been able to recognize the new object and save it in persistent way.
@@ -168,53 +168,53 @@ In the schema-full mode you need to declare the classes you're using. Each class
 The best practice to create a Java object is to use the OObjectDatabase.newInstance() API:
 
 ```java
-    public class Person {
-      private String name;
-      private String surname;
-      
-      public Person(){
-      }
-    
-      public Person(String name){
-       this.name = name;
-      }
-    
-      public Person(String name, String surname){
-       this.name = name;
-       this.surname = surname;
-      }
-    // getters and setters
-    }
-    
-    OObjectDatabase db = new OObjectDatabaseTx("remote:localhost/petshop").open("admin", "admin");
-    db.getEntityManager().registerEntityClass(Person.class);
-    
-    // CREATES A NEW PERSON FROM THE EMPTY CONSTRUCTOR
-    Person person = db.newInstance(Person.class);
-    animal.setName( "Antoni" );
-    animal.setSurname( "Gaudi" );
-    db.save( person );
-    
-    // CREATES A NEW PERSON FROM A PARAMETRIZED CONSTRUCTOR
-    Person person = db.newInstance(Person.class,  "Antoni");
-    animal.setSurname( "Gaudi" );
-    db.save( person );
-    
-    // CREATES A NEW PERSON FROM A PARAMETRIZED CONSTRUCTOR
-    Person person = db.newInstance(Person.class,"Antoni","Gaudi");
-    db.save( person );
+public class Person {
+  private String name;
+  private String surname;
+  
+  public Person(){
+  }
+
+  public Person(String name){
+   this.name = name;
+  }
+
+  public Person(String name, String surname){
+   this.name = name;
+   this.surname = surname;
+  }
+// getters and setters
+}
+
+OObjectDatabase db = new OObjectDatabaseTx("remote:localhost/petshop").open("admin", "admin");
+db.getEntityManager().registerEntityClass(Person.class);
+
+// CREATES A NEW PERSON FROM THE EMPTY CONSTRUCTOR
+Person person = db.newInstance(Person.class);
+animal.setName( "Antoni" );
+animal.setSurname( "Gaudi" );
+db.save( person );
+
+// CREATES A NEW PERSON FROM A PARAMETRIZED CONSTRUCTOR
+Person person = db.newInstance(Person.class,  "Antoni");
+animal.setSurname( "Gaudi" );
+db.save( person );
+
+// CREATES A NEW PERSON FROM A PARAMETRIZED CONSTRUCTOR
+Person person = db.newInstance(Person.class,"Antoni","Gaudi");
+db.save( person );
 ```
 
 However any Java object can be saved by calling the db.save() method, if not created with the database API will be serialized and saved. In this case the user have to assign the result of the db.save() method in order to get the proxied instance, if not the database will always treat the object as a new one.
 Example:
 ```java
-    // REGISTER THE CLASS ONLY ONCE AFTER THE DB IS OPEN/CREATED
-    db.getEntityManager().registerEntityClass(Animal.class);
-    
-    Animal animal = new Animal();
-    animal.setName( "Gaudi" );
-    animal.setLocation( "Madrid" );
-    animal = db.save( animal );
+// REGISTER THE CLASS ONLY ONCE AFTER THE DB IS OPEN/CREATED
+db.getEntityManager().registerEntityClass(Animal.class);
+
+Animal animal = new Animal();
+animal.setName( "Gaudi" );
+animal.setLocation( "Madrid" );
+animal = db.save( animal );
 ```
 
 Note that the behaviour depends by the transaction begun if any. See [Transactions](Transactions)
@@ -222,27 +222,27 @@ Note that the behaviour depends by the transaction begun if any. See [Transactio
 ## Browse all the records in a cluster
 
 ```java
-    for (Object o : database.browseCluster("CityCars")) {
-      System.out.println( ((Car) o).getModel() );
+for (Object o : database.browseCluster("CityCars")) {
+  System.out.println( ((Car) o).getModel() );
 ```
 
 ## Browse all the records of a class
 
 ```java
-    for (Animal animal : database.browseClass(Animal.class)) {
-      System.out.println( animal.getName() );
+for (Animal animal : database.browseClass(Animal.class)) {
+  System.out.println( animal.getName() );
 ```
 
 ## Count records of a class
 
 ```java
-    long cars = database.countClass("Car");
+long cars = database.countClass("Car");
 ```
 
 ## Count records of a cluster
 
 ```java
-    long cityCars = database.countCluster("CityCar");
+long cityCars = database.countCluster("CityCar");
 ```
 
 ## Update an object
@@ -250,8 +250,8 @@ Note that the behaviour depends by the transaction begun if any. See [Transactio
 Any proxied object can be updated using the Java language and then calling the db.save() method to synchronize the changes to the repository. Behaviour depends by the transaction begun if any. See [Transactions](Transactions).
 
 ```java
-    animal.setLocation( "Nairobi" );
-    db.save( animal );
+animal.setLocation( "Nairobi" );
+db.save( animal );
 ```
 
 Orient will update only the fields really changed.
@@ -259,10 +259,10 @@ Orient will update only the fields really changed.
 Example of how to update the price of all the animals by 5% more:
 
 ```java
-    for (Animal animal : database.browseClass(Animal.class)) {
-      animal.setPrice(animal.getPrice() * 105 / 100);
-      database.save(animal);
-    }
+for (Animal animal : database.browseClass(Animal.class)) {
+  animal.setPrice(animal.getPrice() * 105 / 100);
+  database.save(animal);
+}
 ```
 
 If the db.save() method is called with a non-proxied object the database will create a new document, even if said object were already saved
@@ -272,14 +272,14 @@ If the db.save() method is called with a non-proxied object the database will cr
 To delete an object call the db.delete() method on a proxied object. If called on a non-proxied object the database won't do anything. Behaviour also depends by the transaction begun if any. See [Transactions](Transactions).
 
 ```java
-    db.delete( animal );
+db.delete( animal );
 ```
 
 Example of deletion of all the objects of class "Animal".
 
 ```java
-    for (Animal animal : database.browseClass(Animal.class))
-      database.delete(animal);
+for (Animal animal : database.browseClass(Animal.class))
+  database.delete(animal);
 ```
 
 ### Cascade deleting
@@ -289,25 +289,24 @@ The first mode works only with @OneToOne and @OneToMany annotations, the Cascade
 
 Example:
 ```java
-    
-    public class JavaCascadeDeleteTestClass {
-      ...
-    
-      @OneToOne(orphanRemoval = true)
-      private JavaSimpleTestClass  simpleClass;
-    
-      @ManyToMany(cascade = { CascadeType.REMOVE })
-      private Map<String, Child>   children	= new HashMap<String, Child>();
-    
-      @OneToMany(orphanRemoval = true)
-      private List<Child>          list = new ArrayList<Child>();
-    
-      @OneToMany(orphanRemoval = true)
-      private Set<Child> set = new HashSet<Child>();
-      ...
-    
-      // GETTERS AND SETTERS
-    }
+public class JavaCascadeDeleteTestClass {
+  ...
+
+  @OneToOne(orphanRemoval = true)
+  private JavaSimpleTestClass  simpleClass;
+
+  @ManyToMany(cascade = { CascadeType.REMOVE })
+  private Map<String, Child>   children	= new HashMap<String, Child>();
+
+  @OneToMany(orphanRemoval = true)
+  private List<Child>          list = new ArrayList<Child>();
+
+  @OneToMany(orphanRemoval = true)
+  private Set<Child> set = new HashSet<Child>();
+  ...
+
+  // GETTERS AND SETTERS
+}
 ```
 
 so calling 
@@ -334,11 +333,11 @@ Since version 1.1.0 the Object Database provides attach(Object) and detach(Objec
 With the attach method all data contained in the object will be copied in the associated document, overwriting all existing informations.
 
 ```java
-    Animal animal = database.newInstance(Animal.class);
-    animal.name = "Gaudi" ;
-    animal.location = "Madrid";
-    database.attach(animal);
-    database.save(animal);
+Animal animal = database.newInstance(Animal.class);
+animal.name = "Gaudi" ;
+animal.location = "Madrid";
+database.attach(animal);
+database.save(animal);
 ```
 
 in this way all changes done within the object without using setters will 
@@ -347,10 +346,10 @@ be copied to the document.
 There's also an attachAndSave(Object) methods that after attaching data saves the object.
 
 ```java
-    Animal animal = database.newInstance(Animal.class);
-    animal.name = "Gaudi" ;
-    animal.location = "Madrid";
-    database.attachAndSave(animal);
+Animal animal = database.newInstance(Animal.class);
+animal.name = "Gaudi" ;
+animal.location = "Madrid";
+database.attachAndSave(animal);
 ```
 
 This will do the same as the example before
@@ -360,15 +359,15 @@ This will do the same as the example before
 With the detach method all data contained in the document will be copied in the associated object, overwriting all existing informations. The detach(Object) method returns a proxied object, if there's a need to get a non proxied detached instance the detach(Object,boolean) can be used.
 
 ```java
-    Animal animal = database.load(rid);
-    database.detach(animal);
+Animal animal = database.load(rid);
+database.detach(animal);
 ```
 
 this will copy all the loaded document information in the object, without needing to call all getters. This methods returns a proxied instance
 
 ```java
-    Animal animal = database.load(rid);
-    animal = database.detach(animal,true);
+Animal animal = database.load(rid);
+animal = database.detach(animal,true);
 ```
 
 this example does the same as before but in this case the detach will return a non proxied instance.
@@ -377,8 +376,8 @@ Since version 1.2 there's also the detachAll(Object, boolean) method that detach
 The boolean parameter works the same as with the detach() method.
 
 ```java
-    Animal animal = database.load(rid);
-    animal = database.detachAll(animal,true);
+Animal animal = database.load(rid);
+animal = database.detachAll(animal,true);
 ```
 
 ## Execute a query
@@ -390,8 +389,8 @@ To know more about the SQL syntax supported go to: [SQL-Query](SQL-Query).
 Example:
 
 ```xml
-    List<Animal> result = db.query(
-      new OSQLSynchQuery<Animal>("select * from Animal where ID = 10 and name like 'G%'"));
+List<Animal> result = db.query(
+  new OSQLSynchQuery<Animal>("select * from Animal where ID = 10 and name like 'G%'"));
 ```
 
 ### Right usage of the graph
@@ -403,8 +402,8 @@ OrientDB is a graph database. This means that traversing is very efficient. You 
 To execute SQL commands use the <code>command()</code> method passing a OCommandSQL object:
 
 ```java
-    int recordsUpdated = db.command(
-      new OCommandSQL("update Animal set sold = false")).execute();
+int recordsUpdated = db.command(
+  new OCommandSQL("update Animal set sold = false")).execute();
 ```
 
 See all the [SQL Commands](SQL).
@@ -415,7 +414,7 @@ See all the [SQL Commands](SQL).
 The OObjectDatabase implementation has APIs to get a document from its referencing object:
 
 ```java
-    ODocument doc = db.getRecordByUserObject( animal );
+ODocument doc = db.getRecordByUserObject( animal );
 ```
 
 In case of non-proxied objects the document will be a new generated one with all object field serialized in it.
@@ -425,7 +424,7 @@ In case of non-proxied objects the document will be a new generated one with all
 The Object Database can also create an Object from a record.
 
 ```java
-    Object pojo = db.getUserObjectByRecord(record);
+Object pojo = db.getUserObjectByRecord(record);
 ```
 ## Schema Generation
 
@@ -444,14 +443,14 @@ Schema can be generated manually for single classes or entire packages:
 
 *Version 1.6*
 ```java
-    db.getMetadata().getSchema().generateSchema(Foo.class); // Generates the schema for Foo class
-    db.getMetadata().getSchema().generateSchema("com.mycompany.myapp.mydomainpackage");  // Generates the schema for all classes contained in the given package
+db.getMetadata().getSchema().generateSchema(Foo.class); // Generates the schema for Foo class
+db.getMetadata().getSchema().generateSchema("com.mycompany.myapp.mydomainpackage");  // Generates the schema for all classes contained in the given package
 ```
 
 *Version 1.5*
 ```java
-    db.generateSchema(Foo.class); // Generates the schema for Foo class
-    db.generateSchema("com.mycompany.myapp.mydomainpackage"); // Generates the schema for all classes contained in the given package
+db.generateSchema(Foo.class); // Generates the schema for Foo class
+db.generateSchema("com.mycompany.myapp.mydomainpackage"); // Generates the schema for all classes contained in the given package
 ```
 
 ### Automatic Schema Generation
@@ -459,9 +458,9 @@ Schema can be generated manually for single classes or entire packages:
 By setting the "automaticSchemaGeneration" property to true the schema will be generated automatically on every class [declaration](Object-2-Record-Java-Binding#declare-persistent-classes).
 
 ```java
-    db.setAutomaticSchemaGeneration(true);
-    db.getEntityManager().registerClass(Foo.class); // Generates the schema for Foo class after registering.
-    db.getEntityManager().registerEntityClasses("com.mycompany.myapp.mydomainpackage"); // Generates the schema for all classes contained in the given package after registering.
+db.setAutomaticSchemaGeneration(true);
+db.getEntityManager().registerClass(Foo.class); // Generates the schema for Foo class after registering.
+db.getEntityManager().registerEntityClasses("com.mycompany.myapp.mydomainpackage"); // Generates the schema for all classes contained in the given package after registering.
 ```
 
 class Foo could look like, generating one field with an Integer and ignoring the String field.
@@ -489,12 +488,12 @@ schema generation will create "text", "reference" and "number" properties as res
 
 The default schema management API equivalent would be
 ```java
-    OClass foo = db.getMetadata().getSchema().getClass(Foo.class);
-    OClass child = db.getMetadata().getSchema().getClass(Child.class)
-    foo.createProperty("text",OType.STRING);
-    foo.createProperty("number",OType.INTEGER);
-    foo.createProperty("text",OType.LINK, child);
-    db.getMetadata().getSchema().save();
+OClass foo = db.getMetadata().getSchema().getClass(Foo.class);
+OClass child = db.getMetadata().getSchema().getClass(Child.class)
+foo.createProperty("text",OType.STRING);
+foo.createProperty("number",OType.INTEGER);
+foo.createProperty("text",OType.LINK, child);
+db.getMetadata().getSchema().save();
 ```
 
 ### Schema synchronizing
@@ -502,7 +501,7 @@ The default schema management API equivalent would be
 Since version 1.6 there's an API to synchronize schema of all registered entities.
 
 ```java
-    db.getMetadata().getSchema().synchronizeSchema();
+db.getMetadata().getSchema().synchronizeSchema();
 ```
 By calling this API the ObjectDatabase will check all registered entities and generate the schema if not generated yet. This management is useful on multi-database enviroments
 
@@ -521,31 +520,31 @@ Read more about the [Binding between Java Objects and Records](Object-2-Record-J
 
 Quick example of usage:
 ```java
-    // OPEN THE DATABASE
-    ODatabaseObjectTx db = new ODatabaseObjectTx ("remote:localhost/petshop").open("admin", "admin");
-    
-    db.getEntityManager().registerEntityClasses("foo.domain");
-    
-    // CREATE A NEW ACCOUNT OBJECT AND FILL IT
-    Account account = new Account()
-    account.setName( "Luke" );
-    account.setSurname( "Skywalker" );
-    
-    City rome = new City("Rome", new Country("Italy"));
-    account.getAddresses().add(new Address("Residence", rome, "Piazza Navona, 1"));
-    
-    db.save( account );
+// OPEN THE DATABASE
+ODatabaseObjectTx db = new ODatabaseObjectTx ("remote:localhost/petshop").open("admin", "admin");
+
+db.getEntityManager().registerEntityClasses("foo.domain");
+
+// CREATE A NEW ACCOUNT OBJECT AND FILL IT
+Account account = new Account()
+account.setName( "Luke" );
+account.setSurname( "Skywalker" );
+
+City rome = new City("Rome", new Country("Italy"));
+account.getAddresses().add(new Address("Residence", rome, "Piazza Navona, 1"));
+
+db.save( account );
 ```
 ## Connection Pool
 
 One of most common use case is to reuse the database avoiding to create it every time. It's also the typical scenario of the Web applications.
 ```java
-    // OPEN THE DATABASE
-    ODatabaseObjectTx db= ODatabaseObjectPool.global().acquire("remote:localhost/petshop", "admin", "admin");
-    
-    ...
-    
-    db.close();
+// OPEN THE DATABASE
+ODatabaseObjectTx db= ODatabaseObjectPool.global().acquire("remote:localhost/petshop", "admin", "admin");
+
+...
+
+db.close();
 ```
 
 The close() method doesn't close the database but release it to the owner pool. It could be reused in the future.
@@ -556,18 +555,18 @@ Starting from the release 0.9.19 OrientDB supports the [Inheritance](Inheritance
 
 Example:
 ```java
-    public class Account {
-      private String name;
-    }
-    
-    public class Company extends Account {
-      private int employees;
-    }
+public class Account {
+  private String name;
+}
+
+public class Company extends Account {
+  private int employees;
+}
 ```
 
 When you save a Company object, OrientDB will save the object as unique Document in the cluster specified for Company class. When you search between all the Account instances with:
 ```java
-    SELECT FROM account
+SELECT FROM account
 ```
 
 The search will find all the Account and Company documents that satisfy the query.
