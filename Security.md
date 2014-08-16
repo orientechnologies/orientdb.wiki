@@ -1,3 +1,5 @@
+# Security
+
 The security model of OrientDB is based on well known concepts built on users and roles. A database has **"users"**. Each [User](#User) has one or more **"roles"**. [Role](#Role) is compound by the mode of working (more later) and the set of permission rules.
 
 # Database security

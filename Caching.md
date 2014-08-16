@@ -1,3 +1,5 @@
+# Caching
+
 OrientDB has several caching mechanisms that act at different levels. Look at this picture:
 
 ![image](http://www.orientdb.org/images/caching.png)
@@ -7,7 +9,7 @@ OrientDB has several caching mechanisms that act at different levels. Look at th
 
 # How cache works?
 
-## Local Mode (embedded database) 
+## Local Mode (embedded database)
 
 ![image](http://www.orientdb.org/images/cache-flow.png)
 
@@ -16,7 +18,7 @@ When the client application asks for a record OrientDB checks:
 - if the **Local cache** cache is enabled and contains the requested record then return it
 - at this point the record is not in cache, then ask it to the **Storage** (disk, memory)
 
-## Client-Server Mode (remote database) 
+## Client-Server Mode (remote database)
 
 ![image](http://www.orientdb.org/images/cache_flow_client_server.png)
 

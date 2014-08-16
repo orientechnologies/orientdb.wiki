@@ -1,11 +1,13 @@
-A transaction comprises a unit of work performed within a database management system (or similar system) against a database, and treated in a coherent and reliable way independent of other transactions. Transactions in a database environment have two main purposes: 
+# Transactions
+
+A transaction comprises a unit of work performed within a database management system (or similar system) against a database, and treated in a coherent and reliable way independent of other transactions. Transactions in a database environment have two main purposes:
  - to provide reliable units of work that allow correct recovery from failures and keep a database consistent even in cases of system failure, when execution stops (completely or partially) and many operations upon a database remain uncompleted, with unclear status
  - to provide isolation between programs accessing a database concurrently. If this isolation is not provided, the program's outcome are possibly erroneous.
 
 A database transaction, by definition, must be [atomic](Transactions#Atomicity), [consistent](Transactions#Consistency), [isolated](Transactions#Isolation) and [durable](Transactions#Durability). Database practitioners often refer to these properties of database transactions using the acronym [ACID](Transactions#acid-properties).
 --- [Wikipedia](http://en.wikipedia.org/wiki/Database_transaction)
 
-OrientDB is an [ACID](/Transactions#acid-properties) compliant DBMS. 
+OrientDB is an [ACID](/Transactions#acid-properties) compliant DBMS.
 
 ## ACID properties
 ### Atomicity
@@ -36,29 +38,29 @@ OrientDB has different level of isolation based on the configuration. By using "
 
 Look at this examples:
 
-|Sequence| Client/Thread 1 | Client/Thread 2 | 
+|Sequence| Client/Thread 1 | Client/Thread 2 |
 |-----|-----|-------|------|
 |1| Begin of Transaction |  |
-|2| read(x) |  | 
-|3|  | Begin of Transaction | 
-|4|  | read(x) | 
-|5|  |  write(x) |  
-|6|  |  commit |  
-|7| read(x)  |  |  
-|8| commit |  | 
+|2| read(x) |  |
+|3|  | Begin of Transaction |
+|4|  | read(x) |
+|5|  |  write(x) |
+|6|  |  commit |
+|7| read(x)  |  |
+|8| commit |  |
 
 At operation 7 the client 1 continues to read the same version of x read in operation 2.
 
-|Sequence| Client/Thread 1 | Client/Thread 2 | 
+|Sequence| Client/Thread 1 | Client/Thread 2 |
 |-----|-----|-------|------|
-|1| Begin of Transaction |  | 
-|2| read(x) |  | 
-|3|  | Begin of Transaction | 
-|4|  | read(y) | 
-|5|  |  write(y) | 
-|6|  |  commit |  
-|7| read(y)  |  |  
-|8| commit |  | 
+|1| Begin of Transaction |  |
+|2| read(x) |  |
+|3|  | Begin of Transaction |
+|4|  | read(y) |
+|5|  |  write(y) |
+|6|  |  commit |
+|7| read(y)  |  |
+|8| commit |  |
 
 At operation 7 the client 1 reads the version of y which was written at operation 6 by client 2. This is because it never reads y before.
 
@@ -128,7 +130,7 @@ Calls to <code>begin()</code>,  <code>commit()</code> and  <code>rollback()</cod
 
 ### Optimistic Transaction
 
-This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it. 
+This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it.
 
 With [Graph API](Graph-Database-Tinkerpop#transactions) transaction begins automatically, with Document API is explicit by using the **begin()** method. Example with Document API:
 

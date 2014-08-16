@@ -1,3 +1,5 @@
+# Transaction Propagation
+
 During application development there are situations when transaction started in one method should be propagated to other method.
 
 Lets suppose we have 2 methods.
@@ -55,7 +57,7 @@ But when we commit outer transaction all changes will be rolled back and ORollba
 So what instances of database should we use to get advantage of transaction propagation feature:
 
 1. The same instance of database should be used between methods.
-2. Database pool can be used, in such case all methods which asks for db connection in same 
+2. Database pool can be used, in such case all methods which asks for db connection in same
 thread will have the same the same database instance.
 
 

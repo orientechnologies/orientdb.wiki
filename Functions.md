@@ -1,3 +1,5 @@
+# Functions
+
 OrientDB introduced support for **Functions** in version 1.2.0. A **Function** is an executable unit of code that can take parameters and return a result. Using Functions you can perform [Functional programming](http://en.wikipedia.org/wiki/Functional_programming) where logic and data are all together in a central place. Functions are similar to the [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure) of RDBMS.
 
 _NOTE: This guide refers to the last available release of OrientDB. For past revisions look at [Compatibility](Functions#wiki-compatibility)._
@@ -18,7 +20,7 @@ To start using Functions the simplest way is using the [Studio](https://github.c
 return a + b;
 ```
 
-Click on the "Save" button. Your function has been saved and will appear on the left between the available functions. 
+Click on the "Save" button. Your function has been saved and will appear on the left between the available functions.
 
 Now let's go to test it. On the bottom you will find 2 empty boxes. This is where you can insert the parameters when invoking the function. Write 3 and 5 as parameters and click "Execute" to see the result. "8.0" will appear in the output box below.
 
@@ -34,7 +36,7 @@ Functions are saved in the database using the **OFunction** class and the follow
 
 ### Concurrent editing
 
-Since OrientDB uses 1 record per function, the [MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) mechanism is used to protect against concurrent record updates. 
+Since OrientDB uses 1 record per function, the [MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) mechanism is used to protect against concurrent record updates.
 
 ## Usage
 
@@ -118,7 +120,7 @@ var results = gdb.command( "sql", "select from Employee where company = ?", [ "O
 
 Functions are the perfect place where to write the logic for your application to access to the database. You could adopt a [DDD](http://en.wikipedia.org/wiki/Domain-driven_design) approach letting to the function to work as [Repositories](http://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks_of_DDD) or [DAO](http://en.wikipedia.org/wiki/Data_access_object).
 
-This mechanism provides a thin (or thick if you prefer) layer of encapsulation which may protect you from database changes.  
+This mechanism provides a thin (or thick if you prefer) layer of encapsulation which may protect you from database changes.
 
 Furthermore each function is published and reachable via HTTP REST protocol allowing the automatic creation of a RESTful service.
 
@@ -147,11 +149,11 @@ return user_getByName("admin");
 **function user_create( name, role ){**
 ```javascript
 var db = orient.getDatabase();
-var role = db.query("select from ORole where name = ?", roleName); 
+var role = db.query("select from ORole where name = ?", roleName);
 if( role == null ){
   response.send(404, "Role name not found", "text/plain", "Error: role name not found" );
 } else {
-  
+
   db.begin();
   try{
     var result = db.save({ "@class" : "OUser", name : "Luca", password : "Luc4", roles : role});
@@ -217,11 +219,11 @@ var params = request.getParameters();
 Refer to this object as "response". Example:
 ```javascript
 var db = orient.getDatabase();
-var roles = db.query("select from ORole where name = ?", roleName); 
+var roles = db.query("select from ORole where name = ?", roleName);
 if( roles == null || roles.length == 0 ){
   response.send(404, "Role name not found", "text/plain", "Error: role name not found" );
 } else {
-  
+
   db.begin();
   try{
     var result = db.save({ "@class" : "OUser", name : "Luca", password : "Luc4", "roles" : roles});
