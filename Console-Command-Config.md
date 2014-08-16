@@ -1,6 +1,4 @@
-# Console command: config
-
-# Config
+# Console - CONFIG
 
 Displays the configuration where the opened database is located (local or remote)
 

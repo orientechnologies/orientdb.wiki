@@ -1,8 +1,6 @@
-# Console command: classes
+# Console - CLASSES
 
-## Classes
-
-Display all the classes configured in the current database.
+Displays all the classes configured in the current database.
 
 ## Syntax
 

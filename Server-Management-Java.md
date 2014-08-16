@@ -1,4 +1,4 @@
-# Java API to manage a remote server instance
+# Manage a remote Server instance
 
 ## Introduction
 

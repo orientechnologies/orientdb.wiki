@@ -1,6 +1,4 @@
-# Console command: reload record
-
-# Reload record
+# Console - RELOAD RECORD
 
 Reloads a record by its record-id from the current database ignoring the cache. This is useful when external applications change the record and you need to see latest update.
 

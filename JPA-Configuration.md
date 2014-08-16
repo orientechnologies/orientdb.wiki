@@ -1,4 +1,6 @@
-There are two ways to configure OrientDB JPA 
+# JPA
+
+There are two ways to configure OrientDB JPA
 
 #XML
 The first - do it through /META-INF/persistence.xml
@@ -24,7 +26,7 @@ Example:
 			<property name="javax.persistence.jdbc.url" value="remote:localhost/test.odb" />
 			<property name="javax.persistence.jdbc.user" value="admin" />
 			<property name="javax.persistence.jdbc.password" value="admin" />
-			<!-- Register whole package. 
+			<!-- Register whole package.
                              See com.orientechnologies.orient.core.entity.OEntityManager.registerEntityClasses(String) for more details -->
 			<property name="com.orientdb.entityClasses" value="com.example.domains" />
 		</properties>
@@ -51,7 +53,7 @@ public class GuiceServletConfig extends GuiceServletContextListener {
 	protected Injector getInjector() {
 		return Guice.createInjector(
                         new JpaPersistModule("appJpaUnit").properties(orientDBProp),
-                        new ConfigFactoryModule(), 
+                        new ConfigFactoryModule(),
                         servletModule);
 	}
 

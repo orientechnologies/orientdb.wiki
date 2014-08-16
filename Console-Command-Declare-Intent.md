@@ -1,8 +1,6 @@
-# Console command: declare intent
+# Console - DECLARE INTENT
 
-# Declare intent
-
-Declare an intent on current database. Intents are a way to tell to OrientDB what you're going to do.
+Declares an intent on current database. Intents are a way to tell to OrientDB what you're going to do.
 
 ## Syntax
 

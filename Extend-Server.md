@@ -1,3 +1,5 @@
+# OrientDB Plugins
+
 The OrientDB Server is a customizable platform to build powerful server component and applications.
 
 Since the OrientDB server contains an integrated Web Server what about creating server side applications without the need to have a J2EE and Servlet container? By extending the server you can benefit of the best performance because you don't have many layers but the database and the application reside on the same JVM without the cost of the network and serialization of requests.
@@ -131,20 +133,20 @@ Where:
 - **method** is the HTTP method and can be: GET, POST, PUT, DELETE
 - **name** is the command name
 
-In our case the class name will be "OServerCommandGetHello". We want that the use must be authenticated against the database to execute it as any user. 
+In our case the class name will be "OServerCommandGetHello". We want that the use must be authenticated against the database to execute it as any user.
 
 Furthermore we'd like to receive via configuration if we must display the text in Italic or not, so for this purpose we'll declare a parameter named "italic" of type boolean (true or false).
 ```java
 package org.example;
 
-public class OServerCommandGetHello extends OServerCommandAuthenticatedDbAbstract {  
+public class OServerCommandGetHello extends OServerCommandAuthenticatedDbAbstract {
   // DECLARE THE PARAMETERS
   private boolean italic = false;
 
   public OServerCommandGetHello (final OServerCommandConfiguration iConfiguration) {
     super(iConfiguration.pattern);
-  
-    // PARSE PARAMETERS ON STARTUP  
+
+    // PARSE PARAMETERS ON STARTUP
     for (OServerEntryConfiguration par : iConfiguration.parameters) {
       if (par.name.equals("italic"))
         italic = Boolean.parseBoolean( par.value );
@@ -216,7 +218,7 @@ public class OServerCommandGetQuery extends OServerCommandAuthenticatedDbAbstrac
 
   @Override
   public boolean execute(final OHttpRequest iRequest) throws Exception {
-    String[] urlParts = checkSyntax( iRequest.url, 4, 
+    String[] urlParts = checkSyntax( iRequest.url, 4,
                           "Syntax error: query/<database>/sql/<query-text>[/<limit>][/<fetchPlan>].<br/>Limit is optional and is setted to 20 by default. Set expressely to 0 to have no limits.");
 
     int limit = urlParts.length > 4 ? Integer.parseInt(urlParts[4]) : 20;

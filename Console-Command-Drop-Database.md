@@ -1,3 +1,5 @@
+# Console - DROP DATABASE
+
 The **Drop Database** command definitely deletes a database. If a database is open and no database name is used, then the current database will be deleted. *NOTE: Unless you've made backups there is no way to restore a deleted database.*
 
 ## Syntax

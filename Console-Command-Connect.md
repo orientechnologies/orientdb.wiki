@@ -1,4 +1,6 @@
-Open a database using a URL.
+# Console - CONNECT
+
+Opens a database using a URL.
 
 ## Syntax
 

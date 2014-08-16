@@ -1,3 +1,5 @@
+# Embed the Server
+
 Embedding an OrientDB Server inside a Java application has several advantages and interesting features:
 - Java application that runs embedded with the server can bypass the remote connection and use the database directly with [local mode](https://github.com/nuvolabase/orientdb/wiki/Concepts#wiki-Database_URL). local and remote connections against the same database can work in concurrency: OrientDB will synchronize the access.
 - You can use the [Console](https://github.com/nuvolabase/orientdb/wiki/Console-Commands) to control it
@@ -70,7 +72,7 @@ Once the embedded server is running, clients can connect using the remote connec
 ```
 connect remote:localhost:{port}/{db} {user} {password}
 where:
-  port     : the port that the binary server listens on 
+  port     : the port that the binary server listens on
              (first free port from 2424-2430 according to the configuration above)
   db       : the database name to connect to (defaults to "db" and can be set using <entry name="server.database.path" value="db"/> in the configuration
   user     : the user to connect with (this is NOT the same as root user in the configuration)
@@ -81,7 +83,7 @@ where:
 Use a regular `File`:
 ```java
 public class OrientDBEmbeddable {
-    
+
   public static void main(String[] args) throws Exception {
       OServer server = OServerMain.create();
       server.startup(new File("/usr/local/temp/db.config"));
@@ -94,7 +96,7 @@ public class OrientDBEmbeddable {
 Or an `InputStream` from the class loader:
 ```java
 public class OrientDBEmbeddable {
-    
+
   public static void main(String[] args) throws Exception {
       OServer server = OServerMain.create();
       server.startup(getClass().getResourceAsStream("db.config"));
@@ -109,9 +111,9 @@ public class OrientDBEmbeddable {
 OrientDB Server creates some threads internally as non-daemon threads, so they runs even if the main application exists. Use the `OServer.shutdown()` method to shutdown the server in soft way:
 ```java
 import com.orientechnologies.orient.server.OServerMain;
-    
+
 public class OrientDBEmbeddable {
-    
+
   public static void main(String[] args) throws Exception {
     OServer server = OServerMain.create();
     server.startup(new File("/usr/local/temp/db.config"));

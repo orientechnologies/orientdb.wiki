@@ -1,8 +1,6 @@
-# Console command: export record
+# Console - EXPORT RECORD
 
-# Export record
-
-This command export the current record in the format requested. The format must be between the supported ones. In case of error the supported format list will be displayed.
+This command exports the current record in the format requested. The format must be between the supported ones. In case of error the supported format list will be displayed.
 
 ## Syntax
 

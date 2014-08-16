@@ -1,3 +1,5 @@
+# Console - CREATE DATABASE
+
 Creates a new database.
 
 ## Syntax
@@ -40,7 +42,7 @@ Creating database [remote:localhost/trick ]...
 Connecting to database [remote:localhost/trick ]...OK
 Database created successfully.
 
-Current database is: remote:localhost/trick 
+Current database is: remote:localhost/trick
 ```
 
 ## Create a static database into the server configuration

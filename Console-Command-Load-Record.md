@@ -1,8 +1,6 @@
-# Console command: load record
+# Console - LOAD RECORD
 
-# Load record
-
-Load a record by its record-id from the current database.
+Loads a record by its record-id from the current database.
 
 ## Syntax
 

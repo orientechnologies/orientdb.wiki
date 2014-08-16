@@ -1,8 +1,6 @@
-# command: DROP CLUSTER
+# Console - DROP CLUSTER
 
-# Drop Cluster
-
-The **Drop Cluster** command definitely deletes a cluster. This will delete the cluster, all its records and will clear all caches. 
+The **Drop Cluster** command definitely deletes a cluster. This will delete the cluster, all its records and will clear all caches.
 *NOTE: Unless you've made backups there is no way to restore a deleted cluster.*
 
 ## Syntax

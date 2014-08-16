@@ -1,3 +1,5 @@
+# Console - BEGIN
+
 OrientDB supports [Transactions](Transactions). To begin a new transaction use the **begin** command. Once a transaction is begun to make persistent the changes you have to call the [commit](Console-Command-Commit) command. To abort the changes call [rollback](Console-Command-Rollback) command instead.
 
 ## Syntax
@@ -18,16 +20,16 @@ begin
 ```
 orientdb> begin
 Transaction 1 is running
-    
+
 orientdb> begin
 Error: an active transaction is currently open (id=1). Commit or rollback before starting a new one.
-    
+
 orientdb> insert into account (name) values ('tx test')
-    
+
 Inserted record 'Account#9:-2{name:tx test} v0' in 0,004000 sec(s).
-    
+
 orientdb> select from account where name like 'tx%'
-    
+
 ---+---------+--------------------
   #| RID     |name
 ---+---------+--------------------

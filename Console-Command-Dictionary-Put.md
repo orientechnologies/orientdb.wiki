@@ -1,13 +1,11 @@
-# Console command: dictionary put
+# Console - DISCTIONARY PUT
 
-# Dictionary put
-
-Associate in the database dictionary a record to a key to be found later using a [dictionary get](Console-Command-Dictionary-Get) command.
+Associates in the database dictionary a record to a key to be found later using a [dictionary get](Console-Command-Dictionary-Get) command.
 
 ## Syntax
 
 ```
-dictionary put <key> <record-id> 
+dictionary put <key> <record-id>
 ```
 
 Where:

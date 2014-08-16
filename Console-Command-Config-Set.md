@@ -1,8 +1,6 @@
-# Console command: config set
+# Console - CONFIG SET
 
-# Config Set
-
-Change the value of a property.
+Changes the value of a property.
 
 ## Syntax
 

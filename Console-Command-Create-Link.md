@@ -1,6 +1,4 @@
-# Console command: CREATE LINK
-
-# Create Link
+# Console - CREATE LINK
 
 The **Create Link** command creates links between two or more records of type Document. This is very useful when you're importing data from a Relational database. In facts in the Relational world relationships are resolved as foreign keys.
 
@@ -37,7 +35,11 @@ Using OrientDB, instead, you have direct relationship as in your object model. S
 
 ## Syntax
 
-{{{CREATE LINK <link-name> FROM <source-class>.<source-property> TO <destination-class>.<destination-property> [Where:
+```sql
+CREATE LINK <link-name> FROM <source-class>.<source-property> TO <destination-class>.<destination-property>
+```
+
+Where:
 - *link-name* is the name of the property for the link. If not expressed will be overwritten the *destination-property* field
 - *source-class*, is the source class
 - *source-property*, is the source property

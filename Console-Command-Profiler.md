@@ -1,4 +1,6 @@
-Control the [Profiler](Profiler).
+# Console - PROFILER
+
+Controls the [Profiler](Profiler).
 
 ## Syntax
 

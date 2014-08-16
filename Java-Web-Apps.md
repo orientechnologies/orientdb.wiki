@@ -1,7 +1,4 @@
-# One-sentence summary of this page.
-
-
-# Introduction
+# Web Applications
 
 The database instances are not thread-safe, so each thread needs a own instance. All the database instances will share the same connection to the storage for the same URL. For more information look at [Java Multi threads and databases](Java-Multi-Threading).
 
@@ -11,7 +8,7 @@ There are mainly 2 solutions:
 - Manual control of the database instances from **Servlets** (or any other server-side technology like Apache Struts Actions, Spring MVC, etc.)
 - Automatic control using **Servlet Filters**
 
-# Manual control
+## Manual control
 
 ```java
 package com.orientechnologies.test;
@@ -30,11 +27,12 @@ public class Example extends HttpServlet {
 
     } finally {
       database.close();
-    }    
+    }
   }
 }
 ```
-# Automatic control using Servlet Filters
+
+## Automatic control using Servlet Filters
 
 Servlets are the best way to automatise database control inside WebApps. The trick is to create a Filter that get a database from the pool and binds it in current ThreadLocal before to execute the Servlet code. Once returned the ThreadLocal is cleared and database released to the pool.
 
@@ -87,26 +85,26 @@ public class OrientDBFilter implements Filter {
 }
 ```
 
-## Register the filter
+### Register the filter
 
 Now we've create the filter class it needs to be registered in the **web.xml** file:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="http://java.sun.com/xml/ns/j2ee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee 
+         xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee
          http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd"
-         version="2.4">  
-  <filter>     
-    <filter-name>OrientDB</filter-name>   
-    <filter-class>com.orientechnologies.test.OrientDBFilter</filter-class>  
-  </filter> 
-    <filter-mapping>   
-      <filter-name>OrientDB</filter-name>   
-      <url-pattern>/*</url-pattern>   
-    </filter-mapping> 
-    <session-config>   
-      <session-timeout>30</session-timeout>   
-    </session-config> 
+         version="2.4">
+  <filter>
+    <filter-name>OrientDB</filter-name>
+    <filter-class>com.orientechnologies.test.OrientDBFilter</filter-class>
+  </filter>
+    <filter-mapping>
+      <filter-name>OrientDB</filter-name>
+      <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <session-config>
+      <session-timeout>30</session-timeout>
+    </session-config>
 </web-app>
 ```

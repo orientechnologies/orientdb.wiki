@@ -1,8 +1,6 @@
-# Console command: create cluster
+# Console - CREATE CLUSTER
 
-# Create cluster
-
-Create a new cluster in the current database. The cluster can be "physical" or "memory".
+Creates a new cluster in the current database. The cluster can be "physical" or "memory".
 
 ## Syntax
 

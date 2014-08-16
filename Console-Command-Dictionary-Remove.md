@@ -1,8 +1,6 @@
-# Console command: dictionary remove
+# Console - DICTIONARY REMOVE
 
-# Dictionary remove
-
-Remove the association from the database dictionary. 
+Removes the association from the database dictionary.
 
 ## Syntax
 

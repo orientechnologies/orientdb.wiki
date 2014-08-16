@@ -1,8 +1,6 @@
-# Console command: info class
+# Console - INFO CLASS
 
-# Info class
-
-Display all the information about the selected class
+Displays all the information about the selected class
 
 ## Syntax
 

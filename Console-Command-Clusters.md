@@ -1,8 +1,6 @@
-# Console command: clusters
+# Console - CLUSTERS
 
-# Clusters
-
-Display all the clusters configured in the current database.
+Displays all the clusters configured in the current database.
 
 ## Syntax
 

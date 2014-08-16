@@ -1,4 +1,6 @@
-Exports the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [Export-Format](Export-Format). By default the file is compressed using the GZIP algorithm. The Export/[Import](Console-Command-Import) commands allow to migrate the database between different releases of OrientDB without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database. 
+# Console - EXPORT
+
+Exports the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [Export-Format](Export-Format). By default the file is compressed using the GZIP algorithm. The Export/[Import](Console-Command-Import) commands allow to migrate the database between different releases of OrientDB without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
 
 Export doesn't lock your database, but browses it. This means that concurrent operation can be executed during the export, but the exported database couldn't be the exact replica when you issued the command because concurrent updates could occurs. If you need a snapshot of database at a point in a time, please use [Backup](Console-Command-Backup).
 
@@ -8,13 +10,13 @@ Once exported, use the [Import](Console-Command-Import) to restore it. The datab
 By default the export command exports the full database, but there are some flags to disable some parts.
 
 ```
-export database <output-file> 
-      [-excludeAll] 
+export database <output-file>
+      [-excludeAll]
       [-includeClass <class-name>*]
       [-excludeClass <class-name>*]
       [-includeCluster <cluster-name>*]
       [-excludeCluster <cluster-name>*]
-      [-includeInfo <true|false>] 
+      [-includeInfo <true|false>]
       [-includeClusterDefinitions <true|false>]
       [-includeSchema <true|false>]
       [-includeSecurity <true|false>]
@@ -70,10 +72,10 @@ Export of database completed.
 ```
 ### Export the database's functions only ###
 ```
-orientdb> export database functions.gz -includeClass=OFunction 
-                 -includeInfo=false 
+orientdb> export database functions.gz -includeClass=OFunction
+                 -includeInfo=false
                  -includeClusterDefinitions=false
-                 -includeSchema=false 
+                 -includeSchema=false
                  -includeIndexDefinitions=false
                  -includeManualIndexes=false
 ```

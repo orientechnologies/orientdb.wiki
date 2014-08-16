@@ -1,8 +1,6 @@
-# Console command: browse class
+# Console - BROWSE CLASS
 
-# Browse class
-
-This command display all the records of a class.
+This command displays all the records of a class.
 
 ## Syntax
 

@@ -1,6 +1,4 @@
-# Console command config get
-
-# Config Get
+# Console - CONFIG GET
 
 Returns the value of the requested configuration value.
 

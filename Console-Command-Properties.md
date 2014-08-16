@@ -1,8 +1,6 @@
-# Console command: properties
+# Console - PROPERTIES
 
-# Properties
-
-Return all the properties setted.
+Returns all the properties setted.
 
 ## Syntax
 

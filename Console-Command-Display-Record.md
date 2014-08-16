@@ -1,13 +1,11 @@
-# Console command: display record
+# Console - DISPLAYS RECORD
 
-# Display record
-
-Display the details of the record of the last result set returned. This command needs the relative position of the record in the result set.
+Displays the details of the record of the last result set returned. This command needs the relative position of the record in the result set.
 
 ## Syntax
 
 ```
- display [<number>](<number>)record])
+display [<number>](<number>)record])
 ```
 
 Where:

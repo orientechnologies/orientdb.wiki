@@ -1,3 +1,5 @@
+# Console - RESTORE
+
 Executes a restore of current opened database. The backup file is created using the [Backup Database command](Console-Command-Backup). Look also to [Export Database](Console-Command-Export) and [Import Database](Console-Command-Import) commands.
 
 ## Syntax

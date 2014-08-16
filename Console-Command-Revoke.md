@@ -1,8 +1,6 @@
-# Console command: REVOKE
+# Console - REVOKE
 
-# Revoke
-
-The **SQL Revoke** command change the permission of a role revoking the access to one or more resources.
+The **SQL Revoke** command changes the permission of a role revoking the access to one or more resources.
 
 ## Syntax
 

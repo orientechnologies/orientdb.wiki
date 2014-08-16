@@ -1,8 +1,6 @@
-# Console command: CREATE INDEX
+# Console - CREATE INDEX
 
-# Create Index
-
-The **SQL Create Index** command creates an index on a property defined in the schema. 
+The **SQL Create Index** command creates an index on a property defined in the schema.
 
 Indexes can be:
 - **unique**, doesn't allow duplicated

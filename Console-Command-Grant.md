@@ -1,8 +1,6 @@
-# Console command: GRANT
+# Console - GRANT
 
-# Grant
-
-The **SQL Grant** command change the permission of a role granting the access to one or more resources.
+The **SQL Grant** command changes the permission of a role granting the access to one or more resources.
 
 ## Syntax
 

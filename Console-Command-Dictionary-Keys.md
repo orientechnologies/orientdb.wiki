@@ -1,8 +1,6 @@
-# Console command: dictionary keys
+# Console - DICTIONARY KEYS
 
-# Dictionary keys
-
-Display all the keys stored in the database dictionary.
+Displays all the keys stored in the database dictionary.
 
 ## Syntax
 

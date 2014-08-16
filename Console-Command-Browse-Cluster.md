@@ -1,8 +1,6 @@
-# Console command: browse cluster
+# Console - BROWSE CLUSTER
 
-# Browse cluster
-
-This command display all the records of a cluster.
+This command displays all the records of a cluster.
 
 ## Syntax
 

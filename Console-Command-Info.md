@@ -1,8 +1,6 @@
-# Console command: info
+# Console - INFO
 
-# Info
-
-Display all the information about the current database.
+Displays all the information about the current database.
 
 ## Syntax
 

@@ -1,3 +1,5 @@
+# Multi-Threading
+
 OrientDB supports multi-threads access to the database. <code>ODatabase*</code> instances are not thread-safe, so you've to get *an instance per thread* and each database instance can be used *only in one thread per time*.
 
 Multiple database instances points to the same storage by using the same URL. In this case Storage is thread-save and orchestrates requests from different <code>ODatabase*</code> instances.
@@ -80,10 +82,10 @@ public class MyCustomRecordFactory implements ODatabaseThreadLocalFactory {
 }
 
 
-public class MyCustomObjectFactory implements ODatabaseThreadLocalFactory {     
+public class MyCustomObjectFactory implements ODatabaseThreadLocalFactory {
   public ODatabaseRecord getThreadDatabase(){
    return OObjectDatabasePool.global().acquire(url, "admin", "admin").getUnderlying().getUnderlying();
-  }    
+  }
 }
 ```
 
@@ -111,7 +113,7 @@ ODatabaseRecordThreadLocal.INSTANCE.set( db1 );
 ...
 ```
 
-# Multi Version Concurrency Control 
+# Multi Version Concurrency Control
 
 If two threads update the same record, then the last one receive the following exception:
 "OConcurrentModificationException: Cannot update record #X:Y in storage 'Z' because the version is not the latest. Probably you are updating an old record or it has been modified by another user (db=vA your=vB)"

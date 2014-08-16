@@ -1,8 +1,6 @@
-# Console command get
+# Console - GET
 
-# Get
-
-Return the value of the requested property
+Returns the value of the requested property
 
 ## Syntax
 

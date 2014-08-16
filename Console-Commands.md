@@ -1,3 +1,5 @@
+# OrientDB Console
+
 The OrientDB Console is a Java Application made to work against OrientDB databases and Server instances.
 
 ## Interactive mode
@@ -129,9 +131,9 @@ So, for example, if you want to create the brand new "move cluster" command:
 public void moveCluster(
   @ConsoleParameter(name = "cluster-name", description = "The name or the id of the cluster to remove") String iClusterName,
   @ConsoleParameter(name = "target-path", description = "path of the new position where to move the cluster files") String iNewPath ) {
-   
+
   checkCurrentDatabase(); // THE DB MUST BE OPENED
-    
+
   System.out.println("Moving cluster '" + iClusterName + "' to path " + iNewPath + "...");
 }
 ```
@@ -143,7 +145,7 @@ Your new command will appear. And now try:
 
 ```
 orientdb> move cluster foo /temp
-    
+
 Moving cluster 'foo' to path /temp...
 ```
 

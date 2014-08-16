@@ -1,13 +1,15 @@
+# Javascript API
+
 This driver wraps the most common use cases in database usage. All parameters required by methods or constructor are Strings. This library works on top of [HTTP RESTful protocol](OrientDB_REST).
 
 *Note: Due to cross-domain XMLHttpRequest restriction this API works, for now, only placed in the server deployment. To use it with cross-site look at [Cross-site scripting ]( Javascript-Driver#cross-site-scripting).*
 
 The full source code is available here: **[oriendb-api.js](https://github.com/nuvolabase/orientdb/blob/master/server/src/site/js/orientdb-api.js)**.
 
-## See also
+## See also
 - [Javascript-Command](Javascript-Command)
 
-## Example
+## Example
 ```javascript
 var database = new ODatabase('http://localhost:2480/demo');
 databaseInfo = database.open();
@@ -517,7 +519,7 @@ Return Example:
       "type": "STRING",
     }
   ]
-} 
+}
 ```
 
 ### Security

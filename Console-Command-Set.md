@@ -1,8 +1,6 @@
-# Console command: set
+# Console - SET
 
-# Set
-
-Change the value of a property.
+Changes the value of a property.
 
 ## Syntax
 

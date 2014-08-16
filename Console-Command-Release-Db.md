@@ -1,4 +1,6 @@
-Switches database from "frozen" state (where only read operations are allowed) to normal mode. 
+# Console - RELEASE DATABASE
+
+Switches database from "[frozen](Console-Command-Freeze-Db)" state (where only read operations are allowed) to normal mode.
 
 Execution of this command requires presence of server administration rights.
 

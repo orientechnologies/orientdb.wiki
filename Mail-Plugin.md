@@ -1,3 +1,5 @@
+# Mail Plugin
+
 Java class implementation:
 ```java
 com.orientechnologies.orient.server.plugin.mail.OMailPlugin
@@ -28,7 +30,7 @@ This plugin is configured as a [Server handler](DB-Server#handlers). The plugin 
 Default configuration in orientdb-server-config.xml. Example:
 ```xml
 <!-- MAIL, TO TURN ON SET THE 'ENABLED' PARAMETER TO 'true' -->
-<handler 
+<handler
 class="com.orientechnologies.orient.server.plugin.mail.OMailPlugin">
   <parameters>
     <parameter name="enabled" value="true" />

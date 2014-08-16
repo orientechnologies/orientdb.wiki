@@ -1,8 +1,6 @@
-# Console command: dictionary get
+# Console - DICTIONARY GET
 
-# Dictionary get
-
-Display the value of the requested key loaded from the database dictionary.
+Displays the value of the requested key loaded from the database dictionary.
 
 ## Syntax
 

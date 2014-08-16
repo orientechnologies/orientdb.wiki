@@ -1,3 +1,5 @@
+# Console - COMMIT
+
 OrientDB supports [Transactions](Transactions). To begin a new transaction use the **begin** command. Once a transaction is begun to make persistent the changes you have to call the [commit](Console-Command-Commit) command. To abort the changes call [rollback](Console-Command-Rollback) command instead.
 
 ## Syntax

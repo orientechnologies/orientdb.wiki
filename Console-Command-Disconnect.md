@@ -1,8 +1,6 @@
-# Console command: disconnect
+# Console - DISCONNECT
 
-## Disconnect
-
-Close the current opened database.
+Closes the current opened database.
 
 ## Syntax
 
