@@ -1,9 +1,11 @@
+# Fetching Strategies
+
 OrientDB supports fetching strategies by using the **Fetch Plans**. Fetch Plans are used to customize how OrientDB must load linked records.
 
 Example:
 ```
     Invoice
-     3:100 
+     3:100
        |
        | customer
        +---------> Customer

@@ -1,3 +1,5 @@
+# Time Series Use Case
+
 Managing records related to historical information is pretty common. When you've millions of records indexes show their limitation because the cost to find the records is O(logN). This is also the main reason why Relational DBMS are so slow with huge database.
 
 So when you've millions of record the best way to scale up linearly is avoid using indexes at all or as much as you can. But how to retrieve records in short time without indexes? Should OrientDB scan the entire database at every query? No. You should use the Graph properties of OrientDB. Let's look at a simple example where the domain are logs.
@@ -50,7 +52,7 @@ select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
 That could be used as starting point to retrieve only a sub-set of logs that satisfy certain rules. Example:
 
 ```sql
-select from ( 
+select from (
   select flatten( month[3].day[20].hour[10].logs ) from Year where year = "2012"
 ) where priority = 'critical'
 ```
@@ -105,13 +107,13 @@ create class DailyLog
 Create the new record from an aggregation of the hour:
 ```sql
 insert into DailyLog
-set win = ( 
+set win = (
   select sum(win) as win from Hour where date between '2012-03-20 10:00:00' and '2012-03-20 11:00:00'
 )
 ```
 Link it in the Calendar graph assuming the previous command returned #23:45 as the RecordId of the brand new DailyLog record:
 ```sql
-update ( 
+update (
   select flatten( month[3].day[20] ) from Year where year = "2012"
 ) add logs = #23:45
 ```

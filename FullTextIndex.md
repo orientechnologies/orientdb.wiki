@@ -1,10 +1,12 @@
+# Full Text
+
 Full Text indexes allow to index text as single word and its radix. Full text indexes are like a search engine on your database.
 
 ###Create a FullText Index
 
 Example:
 ```sql
-create index City.name on City (name) FULLTEXT 
+create index City.name on City (name) FULLTEXT
 ```
 
 This will create a FullText index on the property name of the class City,

@@ -1,4 +1,4 @@
-# SBTree index
+# SB-Tree index
 
 This index is based on B-Tree index with several optimizations related to data insertion and range queries. As any other tree based indexes they have log(N) complexity but base of this logarithm is about 500.
 

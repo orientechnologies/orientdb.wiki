@@ -1,3 +1,5 @@
+# Basic Concepts
+
 - [Storage](#storage)
 - [Cluster](#cluster)
 - [Record](#record)
@@ -26,11 +28,11 @@ Any OrientDB database relies on a Storage. OrientDB supports 4 storage types:
 - **[memory](Memory-storage)**, all data remains in memory
 - **[local](Local Storage)**, deprecated, it's the first version of disk based storage, but has been replaced by **plocal**
 
-A Storage is composed of multiple [Clusters](#Cluster). 
+A Storage is composed of multiple [Clusters](#Cluster).
 
 # <a name="wiki-Cluster">Cluster</a>
 
-OrientDB uses **clusters** to store links to the data. A cluster is a generic way to group records. It is a concept that does not exist in the Relational world, so it is something that readers from the relational world should pay particular attention to. 
+OrientDB uses **clusters** to store links to the data. A cluster is a generic way to group records. It is a concept that does not exist in the Relational world, so it is something that readers from the relational world should pay particular attention to.
 
 You can use a cluster to group all the records of a certain type, or by a specific value. Here are some examples of how clusters may be used:
 - Use the cluster "Person" to group all the records of type "Person". This may at first look very similar to the RDBMS tables, but be aware that the concept is quite different.
@@ -40,7 +42,7 @@ You can use a cluster to group all the records of a certain type, or by a specif
 
 If you have a background from the RDBMS world, you may benefit to think of a cluster as a table (at least in the beginning). OrientDB uses a cluster per "class" by default, so the similarities may be striking at first. However, as you get more advanced, we strongly recommend that you spend some time understanding clustering and how it differs from RDBMS tables.
 
-A cluster can be local (physical) or in-memory. 
+A cluster can be local (physical) or in-memory.
 
 **Note: If you used an earlier version of OrientDB. The concept of "Logical Clusters" are not supported after the introduction of version 1.0.**
 
@@ -119,7 +121,7 @@ When you create a new class by default a new [physical cluster](#Physical_Cluste
 If you know Object-Orientation you already know what is an abstract class. For all the rest:
 - http://en.wikipedia.org/wiki/Abstract_type
 - http://docs.oracle.com/javase/tutorial/java/IandI/abstract.html
-For our purpose, we can sum up an abstract class as: 
+For our purpose, we can sum up an abstract class as:
 - A class that can't have instances
 - A class used as a foundation for defining other classes (eventually, concrete classes)
 
@@ -130,7 +132,7 @@ _NOTE: available since 1.2.0_
 
 ## <a name="wiki-When_to_use_class_or_cluster_in_queries">When to use class or cluster in queries?</a>
 
-Let's use an example: Let's assume you created a class "Invoice" and 2 clusters "invoice2011" and "invoice2012". 
+Let's use an example: Let's assume you created a class "Invoice" and 2 clusters "invoice2011" and "invoice2012".
 
 You can now query all the invoices by using the class as target in SQL select:
 ```
@@ -162,7 +164,7 @@ Example:
     CLASS=Invoice                 CLASS=Customer
       RID=5:23                       RID=10:2
 ```
-  
+
 <b>Record A</b> will contain the *reference* to **Record B** in the property called "customer". Note that both records are reachable by other records since they have a [RecordID](#RecordID).
 
 ### <a name="wiki-1-1_and_N-1_referenced_relationships">1-1 and N-1 referenced relationships</a>
