@@ -1,4 +1,4 @@
-**Topic: / [Distributed-Architecture](Distributed-Architecture) / Distributed Configuration**
+# Distributed Configuration
 
 This page is referring to OrientDB v1.7 distributed configuration. Look also at [Replication](Replication) and pages.
 
