@@ -1,14 +1,16 @@
+# SQL - UPDATE
+
 Update one or more records into the current database. Remember that OrientDB can work also in schema-less mode, so you can create any field on-the-fly. Furthermore OrientDB works on collection. This is the reason why the SQL has some extension to handle collections.
 
 ## Syntax
 
 ```sql
-UPDATE <class>|cluster:<cluster>|<recordID> 
+UPDATE <class>|cluster:<cluster>|<recordID>
   [SET|INCREMENT|ADD|REMOVE|PUT <field-name> = <field-value>[,]*]|[CONTENT|MERGE <JSON>]
   [UPSERT]
-  [RETURN <returning> [<returning-expression>]] 
+  [RETURN <returning> [<returning-expression>]]
   [WHERE <conditions>]
-  [LOCK default|record] 
+  [LOCK default|record]
   [LIMIT <max-records>] [TIMEOUT <timeout>]
 ```
 
@@ -41,7 +43,7 @@ To know more about conditions look at [WHERE conditions](SQL-Where).
 ### Example 1: Change the value of a field
 ```sql
     > UPDATE Profile SET nick='Luca' WHERE nick IS NULL
-    
+
     Updated 2 record(s) in 0,008000 sec(s).
 ```
 

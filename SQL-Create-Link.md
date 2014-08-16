@@ -1,3 +1,5 @@
+# SQL - CREATE LINK
+
 The **Create Link** transform two simple values in a link. This is very useful when you're importing data from a Relational database. In facts in the Relational world relationships are resolved as foreign keys.
 
 This is not the way to create links in general, but a way to convert two values in two different classes in a link. To create a link in OrientDB look at [Relationships](Concepts#Relationships). For more information about importing a Relational Database into OrientDB look at [Import from RDBMS to Document Model](Import-RDBMS-to-Document-Model).
@@ -18,7 +20,7 @@ In a Relational database you'll have something like that:
     | 10 | NoSQL movement |
     | 20 | New OrientDB   |
     +----+----------------+
-    
+
     Table Comment
     +----+--------+--------------+
     | Id | PostId | Text         |

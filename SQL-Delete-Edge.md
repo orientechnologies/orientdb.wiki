@@ -1,3 +1,5 @@
+# SQL - DELETE EDGE
+
 This command deletes one or more edges from the database. Use this command if you work against graphs. The "Delete edge" command takes care to remove all the cross references to the edge in both "in" and "out" vertices.
 
 ## Syntax
@@ -31,7 +33,7 @@ DELETE EDGE Owns WHERE date < "2011-11"
 
 Deletes edges where in.price shows the condition on 'to vertex' for the edge
 ```sql
-DELETE EDGE Owns WHERE date < "2011-11" and in.price >= 202.43      
+DELETE EDGE Owns WHERE date < "2011-11" and in.price >= 202.43
 ```
 
 #Deleting Edge using Java Code:

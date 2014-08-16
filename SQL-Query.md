@@ -1,3 +1,5 @@
+# SQL - SELECT
+
 Orient supports the SQL language to execute queries against the engine. Look at the [operators](SQL-Where#operators) and [Functions](SQL-Where#functions). To know the main difference with SQL-92 standard look at: [OrientDB SQL](SQL).
 
 # Syntax
@@ -120,7 +122,7 @@ select sum(*) from Account group by city
 Traverse record starting from a root node:
 
 ```sql
-select from 11:4 where any() traverse(0,10) (address.city = 'Rome') 
+select from 11:4 where any() traverse(0,10) (address.city = 'Rome')
 ```
 
 Query only a set of records:
@@ -160,7 +162,7 @@ WHERE address.city.name like '%Saint%"' and
 
 Using LET becomes shorter and faster, because the relationships are traversed only once:
 ```sql
-SELECT FROM Profile 
+SELECT FROM Profile
 LET $city = address.city
 WHERE $city.name like '%Saint%"' and
     ( $city.country.name = 'Italy' or $city.country.name = 'France' )
@@ -172,12 +174,12 @@ In this case the path till `address.city` is traversed only once.
 
 LET block allows also to assign to a context variable the result of a sub-query. Example:
 ```sql
-select from Document  
+select from Document
 let $temp = (
-    select @rid, $depth from ( 
+    select @rid, $depth from (
         traverse V.out, E.in from $parent.current
-    ) 
-    where @class = 'Concept' and (id = 'first concept' or id = 'second concept' ) 
+    )
+    where @class = 'Concept' and (id = 'first concept' or id = 'second concept' )
 )
 where $temp.size() > 0
 ```
@@ -186,7 +188,7 @@ where $temp.size() > 0
 
 Context variables can be part of result set using them in [Projections](#Projections). The example below displays the city name of the previous example:
 ```sql
-SELECT $temp.name FROM Profile 
+SELECT $temp.name FROM Profile
 LET $temp = address.city
 WHERE $city.name like '%Saint%"' and
     ( $city.country.name = 'Italy' or $city.country.name = 'France' )

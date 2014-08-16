@@ -1,3 +1,5 @@
+# SQL - CREATE INDEX
+
 Creates a new index. To create an automatic index bound to a schema property use section "**ON**" of create index command or use as name the <**class.property**> notation. But assure to have created the schema for it before the index. See the example below.
 
 Indexes can be:
@@ -44,11 +46,11 @@ CREATE PROPERTY User.id BINARY
 CREATE INDEX User.id UNIQUE
 ```
 
-### Examples of index for "thumbs" property of class "Movie".   
+### Examples of index for "thumbs" property of class "Movie".
 ```sql
 CREATE INDEX thumbsAuthor ON Movie (thumbs) unique;
-CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique; 
-CREATE INDEX thumbsValue ON Movie (thumbs by value) unique; 
+CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique;
+CREATE INDEX thumbsValue ON Movie (thumbs by value) unique;
 ```
 
 ### Composite index example:
@@ -73,18 +75,18 @@ CREATE INDEX Has.started_ended ON Has (started, ended) NOTUNIQUE
 And then you can retrieve all the edge that existed in 2014:
 
 ```sql
-SELECT FROM Has Where started >= '2014-01-01 00:00:00.000' and ended < '2015-01-01 00:00:00.000' 
+SELECT FROM Has Where started >= '2014-01-01 00:00:00.000' and ended < '2015-01-01 00:00:00.000'
 ```
 
 To have the connected parent File:
 
 ```sql
-SELECT outV() FROM Has Where started >= '2014-01-01 00:00:00.000' and ended < '2015-01-01 00:00:00.000' 
+SELECT outV() FROM Has Where started >= '2014-01-01 00:00:00.000' and ended < '2015-01-01 00:00:00.000'
 ```
 To have the connected children Files:
 
 ```sql
-SELECT inV() FROM Has Where started >= '2014-01-01 00:00:00.000' and ended < '2015-01-01 00:00:00.000' 
+SELECT inV() FROM Has Where started >= '2014-01-01 00:00:00.000' and ended < '2015-01-01 00:00:00.000'
 ```
 
 
@@ -95,6 +97,6 @@ Indexes by default ignore null values. For such reason queries against NULL valu
 If you want to index also null values set ```{ ignoreNullValues : false }``` as metadata. Example:
 
 ```sql
-CREATE INDEX addresses ON Employee (address) notunique 
+CREATE INDEX addresses ON Employee (address) notunique
              METADATA {ignoreNullValues : false}
 ```

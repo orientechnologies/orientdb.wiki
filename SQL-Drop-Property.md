@@ -1,4 +1,6 @@
-The **SQL Drop Property** command removes a property from the schema. This doesn't remove the property values in records, but just change the schema information. Records will continue to have the property values if any.
+# SQL - DROP PROPERTY
+
+The **Drop Property** command removes a property from the schema. This doesn't remove the property values in records, but just change the schema information. Records will continue to have the property values if any.
 
 ## Syntax
 

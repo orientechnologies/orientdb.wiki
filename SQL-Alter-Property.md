@@ -1,5 +1,6 @@
-# SQL Alter Property
-The **SQL Alter Property** command alters a class's property in the schema.
+# SQL - ALTER PROPERTY
+
+The **Alter Property** command alters a class's property in the schema.
 
 ## Syntax
 

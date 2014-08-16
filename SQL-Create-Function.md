@@ -1,5 +1,6 @@
-# SQL Create Function
-The **SQL Create Function** command creates a new [Server-Side function](Functions). [Functions](Functions) can be executed from SQL, HTTP and Java.
+# SQL - CREATE FUNCTION
+
+The **Create Function** command creates a new [Server-Side function](Functions). [Functions](Functions) can be executed from SQL, HTTP and Java.
 
 ## Syntax
 

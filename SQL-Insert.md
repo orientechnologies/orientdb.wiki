@@ -1,4 +1,7 @@
-The **SQL Insert** command creates a new record into the database. Records can be schema-less.
+# SQL - INSERT
+
+
+The **Insert** command creates a new record into the database. Records can be schema-less.
 
 ## Syntax
 

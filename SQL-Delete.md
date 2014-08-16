@@ -1,4 +1,6 @@
-The **SQL Delete** command deletes one or more records from the database. The set of records involved are taken by the [WHERE](SQL-Where) clause.
+# SQL - DELETE
+
+The **Delete** command deletes one or more records from the database. The set of records involved are taken by the [WHERE](SQL-Where) clause.
 
 _NOTE: Don't use SQL DELETE to remove Vertices or Edges but use the DELETE VERTEX and DELETE EDGE commands that assure the integrity of the graph._
 
@@ -14,7 +16,7 @@ Where:
  - *DEFAULT*, no lock. In case of concurrent delete, the MVCC throws an exception
  - *RECORD*, locks the record during the delete
 - **RETURN** specifies what to return. It can be a value between:
- - **COUNT**, the default, returns the number of deleted records 
+ - **COUNT**, the default, returns the number of deleted records
  - **BEFORE**, returns the records before the delete
 - WHERE, [SQL-Where](SQL-Where) condition to select records to update
 - LIMIT, sets the maximum number of records to update

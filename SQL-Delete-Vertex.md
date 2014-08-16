@@ -1,3 +1,5 @@
+# SQL - DELETE VERTEX
+
 This command deletes one or more vertices from the database. Use this command if you work against graphs. The "Delete Vertex" (like the [Delete Edge](SQL-Delete-Edge)) command takes care to remove all the cross references to the vertices in all the edges involved.
 
 ## Syntax

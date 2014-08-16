@@ -1,4 +1,6 @@
-The **SQL Grant** command change the permission of a role granting the access to one or more resources.
+# SQL - GRANT
+
+The **Grant** command changes the permission of a role granting the access to one or more resources.
 
 ## Syntax
 

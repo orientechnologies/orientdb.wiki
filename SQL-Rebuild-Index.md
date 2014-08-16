@@ -1,4 +1,6 @@
-The **SQL Rebuild Index** command rebuilds an automatic index.
+# SQL - REBUILD INDEXES
+
+The **Rebuild Index** command rebuilds an automatic index.
 
 ## Syntax
 

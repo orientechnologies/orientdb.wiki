@@ -1,6 +1,6 @@
 # SQL - TRUNCATE RECORD
 
-The **SQL Truncate Record** command truncates a record without loading it. Useful when the record is dirty in any way and can't be loaded correctly.
+The **Truncate Record** command truncates a record without loading it. Useful when the record is dirty in any way and can't be loaded correctly.
 
 ## Syntax
 

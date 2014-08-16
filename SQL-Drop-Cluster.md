@@ -1,4 +1,6 @@
-The **SQL Drop Cluster** command removes a cluster and all its content. This operation cannot be rollbacked.
+# SQL - DROP CLUSTER
+
+The **Drop Cluster** command removes a cluster and all its content. This operation cannot be rollbacked.
 
 ## Syntax
 

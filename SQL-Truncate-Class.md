@@ -1,4 +1,6 @@
-The **SQL Truncate Class** command deletes the records of all the clusters defined as part of the class. By default every class has one cluster associated with the same name. This command acts at lower level then [SQL Delete Command](SQL-Delete).
+# SQL - TRUNCATE CLASS
+
+The **Truncate Class** command deletes the records of all the clusters defined as part of the class. By default every class has one cluster associated with the same name. This command acts at lower level then [SQL Delete Command](SQL-Delete).
 
 ## Syntax
 
