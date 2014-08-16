@@ -1,6 +1,4 @@
-# CAP model
-
-# Introduction
+# CAP Theorem
 
 Large distributed systems run into a problem which smaller systems don’t usually have to worry about. “Brewers CAP Theorem” defines this problem in a very simple way. It states, that though its desirable to have Consistency, High-Availability and Partition-tolerance in every system, unfortunately no system can achieve all three at the same time.
 

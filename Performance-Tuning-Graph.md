@@ -1,3 +1,4 @@
+# Tuning the Graph API
 This guide is specific for the [TinkerPop Blueprints Graph Database](Graph-Database-Tinkerpop). Please be sure to read the generic guide to the [Performance-Tuning](Performance-Tuning).
 
 ## Connect to the database locally
@@ -18,9 +19,9 @@ It's even faster if you set properties directly on creation of vertices and edge
 See [Generic improvement on massive insertion](Performance-Tuning#massive_insertion). To access to the underlying database use:
 
     database.getRawGraph().declareIntent( new OIntentMassiveInsert() );
-  
+
     // YOUR MASSIVE INSERTION
- 
+
     database.getRawGraph().declareIntent( null );
 
 ## Avoid transactions if you can

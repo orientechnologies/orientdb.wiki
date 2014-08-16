@@ -1,3 +1,5 @@
+# Import from RDBMS to Graph Model
+
 This guide is to import an exported relational database into OrientDB using the Graph Model. If you're using the Document Model, look at [Import into Document Model](Import-RDBMS-to-Document-Model).
 
 OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward. You can import a database using the API, the [OrientDB Studio visual tool](OrientDB_Studio) or the [Console](Console-Commands). In this guide the console is used.
@@ -16,7 +18,7 @@ Where the relationship is between Post and comment as One-2-Many.
     | 10 | NoSQL movement |
     | 20 | New OrientDB   |
     +----+----------------+
-    
+
     TABLE COMMENT:
     +----+--------+--------------+
     | id | postId | text         |
@@ -185,7 +187,7 @@ INSERT INTO COMMENT (id, postId, text) VALUES ( 21, 10, 'Another' );
 INSERT INTO COMMENT (id, postId, text) VALUES ( 41, 20, 'First again' );
 INSERT INTO COMMENT (id, postId, text) VALUES ( 82, 20, 'Second Again' );
 
-CREATE EDGE E TRANSFORM comment.postId TO post.id INVERSE 
+CREATE EDGE E TRANSFORM comment.postId TO post.id INVERSE
 UPDATE comment REMOVE postId
 ```
 

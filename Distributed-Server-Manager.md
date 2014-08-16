@@ -1,8 +1,8 @@
-## Distributed Architecture Plugin
+# Distributed Architecture Plugin
 
 Java class: <code>com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin</code>
 
-# Introduction
+## Introduction
 
 This is part of [Distributed Architecture](Distributed-Architecture). Configure a distributed clustered architecture. This task is configured as a [Server handler](DB-Server#handlers). The task can be configured easily by changing these parameters:
 - **enabled**: Enable the plugin: `true` to enable, `false` to disable it.

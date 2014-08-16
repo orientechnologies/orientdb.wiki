@@ -1,3 +1,5 @@
+# Performance Tuning
+
 This guide contains the general tips to optimize your application that use the OrientDB. Below you can find links for the specific guides different per database type used. Look at the specific guides based on the database type you're using:
 
 - [TinkerPop Blueprints Graph Database performance tuning](Performance-Tuning-Blueprints)
@@ -112,7 +114,7 @@ database.open("admin", "admin");
 
 If you see a lot of messages like:
 ```
-    WARNING: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level 
+    WARNING: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level
 ```
 means that probably default timeouts are too low and server side operation need more time to complete. It's strongly suggested you enlarge your timeout only after tried to enlarge the [Network Connection Pool](#Network_Connection_Pool). The timeout parameters to tune are:
 - <code>network.lockTimeout</code>, the timeout in ms to acquire a lock against a channel. The default is 15 seconds.
@@ -124,7 +126,7 @@ means that probably default timeouts are too low and server side operation need 
 
 The first improvement to speed up queries is to create [Indexes](Indexes) against the fields used in WHERE conditions. For example this query:
 ```sql
-SELECT FROM Profile WHERE name = 'Jay' 
+SELECT FROM Profile WHERE name = 'Jay'
 ```
 Browses the entire "profile" cluster looking for records that satisfy the conditions. The solution is to create an index against the 'name' property with:
 ```sql
@@ -145,7 +147,7 @@ or via Java API:
 ```java
 oClass.createIndex("compositeIndex", OClass.INDEX_TYPE.UNIQUE, "prop1", "prop2");
 ```
-Moreover, because of partial match searching, this index will be used for optimizing query like 
+Moreover, because of partial match searching, this index will be used for optimizing query like
 ```sql
 select * from testClass where prop1 = ?
 ```
@@ -169,7 +171,7 @@ With this:
 ```sql
 SELECT FROM #10:44
 ```
-Also 
+Also
 ```sql
 SELECT FROM Profile WHERE @rid IN [#10:44, #10:45]
 ```

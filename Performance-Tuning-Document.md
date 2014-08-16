@@ -1,14 +1,12 @@
-# Guide to improve performance of Document Database
-
-<wiki:toc max_depth="4" />
+# Tuning the Document API
 
 This guide is specific for the Document Database. Please be sure to read the generic guide to the [Performance-Tuning](Performance-Tuning).
 
-# Massive Insertion
+## Massive Insertion
 
 See [Generic improvement on massive insertion](Performance-Tuning#massive_insertion).
 
-## Avoid document creation
+### Avoid document creation
 
 You can avoid the creation of a new ODocument for each insertion by using the ODocument.reset() method that clears the instance making it ready for a new insert operation. Bear in mind that you will need to assign the document with the proper class after resetting as it is done in the code below.
 

@@ -1,4 +1,4 @@
-**Topic: [Distributed-Architecture](Distributed-Architecture) / Distributed Sharding**
+# Sharding
 
 Many NoSQL products do sharding against an hashed key (see MongoDB or any DHT system like DynamoDB). This wouldn’t work well in a Graph Database where traversing relationships means jumping from a node to another one with very high probability.
 
@@ -23,7 +23,7 @@ This is an example of configuration where the Client [class](Concepts#class) has
 ![image](http://www.orientdb.org/images/distributed-sharding-replica-class.png)
 
 ## Configuration
-In order to keep things simple, the entire OrientDB Distributed Configuration is stored on a single JSON file. 
+In order to keep things simple, the entire OrientDB Distributed Configuration is stored on a single JSON file.
 Example of [distributed database configuration](Distributed-Configuration#default-distributed-db-configjson) for (Multiple servers per cluster)[Distributed-Sharding#Multiple-servers-per-cluster] use case:
 
 ```json
@@ -76,14 +76,14 @@ The application can decide where to insert a new Client. To insert it into the f
 
 ```sql
 INSERT INTO Client CLUSTER:client_0 SET name = 'Jay'
-``` 
+```
 
 ### Java Graph API
 
 ```java
 OrientVertex v = graph.addVertex("class:Client,cluster:client_0");
 v.setProperty("name", "Jay");
-``` 
+```
 
 ### Java Document API
 
@@ -91,7 +91,7 @@ v.setProperty("name", "Jay");
 ODocument doc = new ODocument("Client");
 doc.field("name", "Jay");
 doc.save( "client_0" );
-``` 
+```
 
 ## Retrieve records
 ### Against a shard

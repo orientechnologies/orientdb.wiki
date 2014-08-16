@@ -1,3 +1,5 @@
+# Global Configuration
+
 OrientDB can be configured in several ways. To know the current settings use the console with the [config command](Console-Command-Config).
 
 ## Change settings

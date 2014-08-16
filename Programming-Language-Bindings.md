@@ -21,7 +21,7 @@ This is the list of the known drivers to use OrientDB through different language
     </td>
     <td>[Java&nbsp;(native)&nbsp;API](Java-API)</td>
     <td>Native</td>
-    <td></td>
+    <td>Native implementation.</td>
 </tr>
 <tr>
     <td> <a href="https://github.com/robfrank/orientdb-jdbc">JDBC driver</a> </td>
