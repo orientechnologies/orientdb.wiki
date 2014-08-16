@@ -1,3 +1,5 @@
+# SQL - EXPLAIN
+
 Profiles any command and returns back result of execution. This is useful to know why a query is slow. Use EXPLAIN as keyword before the command you want to profile.
 
 # Syntax
@@ -29,7 +31,7 @@ Returns a document containing all the profiled metrics:
 ```java
 orientdb> explain select from account
 
-Profiled command 
+Profiled command
 '{documentReads:1126,documentReadsCompatibleClass:1126,recordReads:1126,elapsed:209,resultType:collection,resultSize:1126}' in 0,212000 sec(s).
 ```
 ## Indexed query
