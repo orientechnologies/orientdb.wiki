@@ -1,3 +1,5 @@
+# Indexes
+
 OrientDB supports 3 kinds of indexes:
 
 |Index type|Durable|Transactional|Range queries|Best features|Description|
@@ -75,7 +77,7 @@ Another index for "id" property of class "User":
 ```sql
 CREATE INDEX indexForId ON User (id) unique
 ```
-Examples of index for "thumbs" property of class "Movie".   
+Examples of index for "thumbs" property of class "Movie".
 ```sql
 CREATE INDEX thumbsAuthor ON Movie (thumbs) unique
 CREATE INDEX thumbsAuthor ON Movie (thumbs by key) unique
@@ -136,7 +138,7 @@ select from index:coordinates where key between 10.3 and 10.7
 ```
 ### Remove entries by key
 
-Deletes all the entries with the requested *key*. 
+Deletes all the entries with the requested *key*.
 ```sql
 delete from index:<index-name> where key = <key>
 ```
@@ -212,13 +214,13 @@ Indexes by default ignore null values. For such reason queries against NULL valu
 If you want to index also null values set ```{ ignoreNullValues : false }``` as metadata. Example:
 
 ```sql
-CREATE INDEX addresses ON Employee (address) notunique 
+CREATE INDEX addresses ON Employee (address) notunique
              METADATA {ignoreNullValues : false}
 ```
 
 ## Composite keys
 
-You can do the same operations with composite indexes. 
+You can do the same operations with composite indexes.
 
 A composite key is a collection of values by its nature, so syntactically it is defined as a collection.
 For example, if we have class book, indexed by its three fields:
@@ -299,33 +301,33 @@ public static class ComparableBinary implements Comparable<ComparableBinary> {
 
 ```java
     public static class OHash256Serializer implements OBinarySerializer<ComparableBinary> {
-    
+
       public static final OBinaryTypeSerializer INSTANCE = new OBinaryTypeSerializer();
       public static final byte ID = 100;
       public static final int LENGTH = 32;
-    
+
       public int getObjectSize(final int length) {
         return length;
       }
-    
+
       public int getObjectSize(final ComparableBinary object) {
         return object.toByteArray().length;
       }
-    
+
       public void serialize(final ComparableBinary object, final byte[] stream, final int startPosition) {
         final byte[] buffer = object.toByteArray();
         System.arraycopy(buffer, 0, stream, startPosition, buffer.length);
       }
-    
+
       public ComparableBinary deserialize(final byte[] stream, final int startPosition) {
         final byte[] buffer = Arrays.copyOfRange(stream, startPosition, startPosition + LENGTH);
         return new ComparableBinary(buffer);
       }
-    
+
       public int getObjectSize(byte[] stream, int startPosition) {
         return LENGTH;
       }
-    
+
       public byte getId() {
         return ID;
       }
@@ -363,7 +365,7 @@ select flatten(indexes) from cluster:0
 
 Before OrientDB 1.0:
 ```sql
-select flatten(indexes) from #0:2 
+select flatten(indexes) from #0:2
 ```
 
 ## Create your index engine

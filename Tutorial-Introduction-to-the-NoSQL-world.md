@@ -6,7 +6,7 @@ Alternatives to relational database management systems have existed for a long t
 
 So what are the reasons which drive many companies to leave the comfort of the well-understood relational world and solve their problems with a different approach? It can be summarized by several key areas: performance, scalability (often extreme), small footprint, productivity and schema flexibility. Most of these areas are also requirements of modern web applications. A few years ago, developers designed systems which could handle hundreds of concurrent users. Today, it is not uncommon to have a potential target of thousands or millions of users connected and served at the same time.
 
-These assumptions have been taken into account on the application front by creating frameworks, introducing standards, or leveraging best practices. However, in the database world, the situation has remained more or less the same for over 30 years. From the 1970s until recently, relational DBMSs have played the leading role. The languages ​​have evolved as well as the methodologies, but the concept of data persistence and DBMS have remained mostly unchanged: tables, records and joins.
+These assumptions have been taken into account on the application front by creating frameworks, introducing standards, or leveraging best practices. However, in the database world, the situation has remained more or less the same for over 30 years. From the 1970s until recently, relational DBMSs have played the leading role. The languages have evolved as well as the methodologies, but the concept of data persistence and DBMS have remained mostly unchanged: tables, records and joins.
 
 ## NoSQL categories
 

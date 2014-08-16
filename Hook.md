@@ -1,3 +1,5 @@
+# Hooks (Triggers)
+
 Hook works like a trigger. Hook lets to the user application to intercept internal events before and after each CRUD operation against records. You can use to write custom validation rules, to enforce security or even to orchestrate external events like the replication against a Relational DBMS.
 
 ## The ORecordHook interface
@@ -158,7 +160,7 @@ public class HookTest extends ORecordHookAbstract {
       }
     }
   }
-}  
+}
 ```
 
 
@@ -166,7 +168,7 @@ For more information take a look to the [HookTest.java](http://code.google.com/p
 
 ## Install server-side hooks
 
-To let a hook to be executed in the Server space you've to register it in the server `orientdb-server-config.xml` configuration file. 
+To let a hook to be executed in the Server space you've to register it in the server `orientdb-server-config.xml` configuration file.
 
 ### Write your hook
 

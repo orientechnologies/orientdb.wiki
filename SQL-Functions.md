@@ -1,3 +1,5 @@
+# SQL - Functions
+
 SQL Functions are all the functions bundled with OrientDB [SQL engine](SQL). You can create your own [Database Functions](Functions) in any language supported by JVM. Look also to [SQL Methods](SQL-Methods).
 
 SQL Functions can work in 2 ways based on the fact that receive 1 or more parameters:
@@ -46,7 +48,7 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 ### Functions by name
 
-|       |       |       |       |       |       
+|       |       |       |       |       |
 |-------|-------|-------|-------|-------|
 |[avg()](SQL-Functions#avg)|[both()](SQL-Functions#both)|[bothE()](SQL-Functions#bothE)|[coalescence()](SQL-Functions#coalescence)|[count()](SQL-Functions#count)
 |[date()](SQL-Functions#date)|[difference()](SQL-Functions#difference)|[dijkstra()](SQL-Functions#dijkstra)|[distance()](SQL-Functions#distance)|[distinct()](SQL-Functions#distinct)
@@ -670,7 +672,7 @@ Before to use them in your queries you need to register:
 
 ```java
 // REGISTER 'BIGGER' FUNCTION WITH FIXED 2 PARAMETERS (MIN/MAX=2)
-OSQLEngine.getInstance().registerFunction("bigger", 
+OSQLEngine.getInstance().registerFunction("bigger",
                                           new OSQLFunctionAbstract("bigger", 2, 2) {
   public String getSyntax() {
     return "bigger(<first>, <second>)";

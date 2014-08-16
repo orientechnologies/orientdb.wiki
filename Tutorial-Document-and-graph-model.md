@@ -2,7 +2,7 @@
 
 OrientDB supports both document and graph data models that provide an extended set of features that can be used to solve several different scenarios.
 
-### Document model
+## Document model
 
 The data in this model is stored inside documents. A document is a set of key/value pairs (also called fields or properties) where the key allows access to its value. Values can hold, for instance, primitive data types, embedded documents, or arrays of other values. Documents are not typically forced to have a schema and therefore are flexible and easy to change. Also, documents are stored into collections in order to group different kinds of data. OrientDB uses the concepts of "classes" and "clusters" instead of "collections" for grouping documents, providing several benefits that will be discussed later on. In the table below, you can find a comparison between the document model, the classic relational model and the OrientDB document model:
 
@@ -13,7 +13,7 @@ The data in this model is stored inside documents. A document is a set of key/va
 | Columns          | Key/value pairs  | Key/value pairs         |
 | Joins            | not available    | Links                   |
 
-### Graph model
+## Graph model
 
 A graph represents a network-like structure consisting of vertices (also known as nodes) interconnected by edges (also known as relationships). OrientDB's graph model is represented by the concept of a property graph, which defines the following:
 

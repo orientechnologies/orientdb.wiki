@@ -1,3 +1,5 @@
+# Supported Types
+
 OrientDB supports several types natively. Below is the complete table.
 
 |#id|Type|Description|Java type|Minimum<br>Maximum|Auto-conversion from/to|

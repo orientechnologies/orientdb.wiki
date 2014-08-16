@@ -1,3 +1,5 @@
+# Javascript
+
 Starting from version 1.0, OrientDB supports server side scripting. All the [JVM languages](http://en.wikipedia.org/wiki/List_of_JVM_languages) are supported. By default [JavaScript](http://en.wikipedia.org/wiki/JavaScript) is installed.
 
 Scripts can be executed client and server side. For the client side the user must have the privilege of READ against <code>database.command</code> resource. For the server side the server must [enable the scripting interpreter](#Enable_Server_side_scripting) that are disabled by default for security reason.
@@ -91,7 +93,7 @@ orientdb> js for( i = 0; i < 1000; i++ ){ db.query( 'insert into jstest (label) 
 
 ```
 orientdb> js new com.orientechnologies.orient.core.record.impl.ODocument('Profile').field('name', 'Luca').save()
-    
+
 Client side script executed in 0,426000 sec(s). Value returned is: Profile#11:52{name:Luca} v3
 ```
 

@@ -1,3 +1,5 @@
+# SQL - Filtering
+
 The Where condition is shared among many SQL commands.
 
 # Syntax

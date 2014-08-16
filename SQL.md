@@ -1,4 +1,4 @@
-## SQL
+# SQL
 
 Although OrientDB is a NoSQL DBMS, it supports using SQL to execute queries and commands. Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by Orient DB. This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
 
