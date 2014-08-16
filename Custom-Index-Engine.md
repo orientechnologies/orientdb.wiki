@@ -1,6 +1,8 @@
-**Since OrientDB v 1.7**
+# Custom Index Engine
 
-# Entry Points 
+(Since OrientDB v 1.7)
+
+# Entry Points
 
 The entry points for creating a new Index Engine are two:
 

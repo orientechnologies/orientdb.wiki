@@ -1,6 +1,8 @@
+# RidBag
+
 **RidBag** is a data structure that manages multiple RIDs. It is a collection without an order that could contain duplication. Actually the bag (or multi-set) is similar to set, but could hold several instances of the same object.
 
-**RidBag** is designed to efficiently manage edges in graph database, however it could be used directly in document level. 
+**RidBag** is designed to efficiently manage edges in graph database, however it could be used directly in document level.
 
 ## Why it doesn't implement java java.util.Collection
 The first goal of RidBag is to be able efficiently manage billions of entries. In the same time it should be possible to use such collection in the remote. The main restriction of such case is amount of data that should be sent over the network.
@@ -12,8 +14,8 @@ RidBag has 2 modes:
 + **Embedded** - has list-like representation and serialize its content right in document
 + **Tree-based** - uses external tree-based data structure to manages its content. Has some overhead over embedded one, but much more efficient for many records.
 
-By default newly created RidBags are embedded and they are automatically converted to tree-based after reaching a threshold. 
-The automatic conversion in opposite direction is disabled by default due to an issues in remote mode. However you can use it if you are using OrientDB embedded and don't use remote connections. 
+By default newly created RidBags are embedded and they are automatically converted to tree-based after reaching a threshold.
+The automatic conversion in opposite direction is disabled by default due to an issues in remote mode. However you can use it if you are using OrientDB embedded and don't use remote connections.
 
 The conversion is **always** done on server and never on client. Firstly it allows to avoid a lot of issues related to simultaneous conversions. Secondly it allows to simplify the clients.
 
@@ -27,7 +29,7 @@ RidBag could be configured with OGlobalConfiguration.
 
 As been said rid bag could be represented in two ways: _embedded_ and _tree-based_. The first implementation serializes its entries right into stream of its owner. The second one serializes only a special pointer to an external data structure.
 
-In the same time the server could automatically convert the bag from embedded to tree-based during save/commit. So client should be aware of such conversion because it can hold an instance of rid bag. 
+In the same time the server could automatically convert the bag from embedded to tree-based during save/commit. So client should be aware of such conversion because it can hold an instance of rid bag.
 
 To "listen" for such changes client should assign a temporary collection id to bag.
 
@@ -36,20 +38,20 @@ The flow of save/commit commands:
              Client                                                         Server
                |                                                              |
                V                                                              |
-          /---------\      Record content [that contain bag with uuid]        | 
+          /---------\      Record content [that contain bag with uuid]        |
          |           |------------------------------------------------------->|
          |   Send    |                                                        | Convert to tree
          |  command  |                                                        | and save to disk
-         | to server |   Response with changes (A new collection pointer)     | 
+         | to server |   Response with changes (A new collection pointer)     |
          |           |<-------------------------------------------------------/
-          \---------/        the target of new identity assignment  
+          \---------/        the target of new identity assignment
                |                  identified by temporary id
                |
                V
  /-----------------------------\
  | Update a collection pointer |
  | to be able perform actions  |
- | with remote tree            | 
+ | with remote tree            |
  \-----------------------------/
 ```
 
@@ -71,7 +73,7 @@ The first byte is reserved for configuration. The bits of config byte define the
 1. 1st: 1 if bag is embedded. 0 if tree-based.
 2. 2nd: 1 if uuid is assigned, 0 otherwise. Used to prevent storing of UUID to disk.
 
-If bag is embedded content has following 
+If bag is embedded content has following
 ```
 (size:int)(link:rid)*
 ```
@@ -87,7 +89,7 @@ The cached size value is also saved to stream. It don't have to be recalculated 
 The _changes_ part is used by client to send changes to server. In all other cases _size_ of cahnges is 0
 
 ##Size of rid bag
-Calculation of size for embedded rid bag is straight forward. But what about tree-based bag. 
+Calculation of size for embedded rid bag is straight forward. But what about tree-based bag.
 
 The issue there that we probably have some changes on client that have not been send to the server. On the other hand we probably have billions of records in bag on server. So we can't just calculate size on server because we don't know how to apply changes readjust that size regarding to changes on client. And in the same time calculation of size on client is inefficient because we had to iterate over big amount of records over the network.
 
@@ -124,7 +126,7 @@ The algorithm of fetching records from server is following:
 ```
 changes could be 2 types:
 - **Diff** - value defines how the number of entries is changed for specific link.
-- **Absolute** - sets the number of entries of specified link. The number defined by value field. 
+- **Absolute** - sets the number of entries of specified link. The number defined by value field.
 
 ##Serialization of collection pointer
 ```

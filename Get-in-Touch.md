@@ -1,3 +1,5 @@
+# Get in touch
+
 We want to make it super-easy for OrientDB users and contributors to talk to us and connect with each other, to share ideas, solve problems and help make OrientDB awesome. Here are the main channels we're running currently, we'd love to hear from you on one of them:
 
 ## Google Group
@@ -13,7 +15,7 @@ The best Web Chat, where we have an open channel. Use this is you have a questio
 ## IRC
 `#orientdb`
 
-We're big fans of IRC here at OrientDB. We have a #orientdb channel on Freenode - stop by and say hi, you can even use [Freenode's webchat service](http://webchat.freenode.net/) so don't need to install anything to access it. 
+We're big fans of IRC here at OrientDB. We have a #orientdb channel on Freenode - stop by and say hi, you can even use [Freenode's webchat service](http://webchat.freenode.net/) so don't need to install anything to access it.
 
 ## Twitter
 [@orientechno](https://twitter.com/orientechno)

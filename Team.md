@@ -1,3 +1,5 @@
+# The Team
+
 If you want to contribute to the project, follow the [Contributor rules](https://github.com/orientechnologies/orientdb/wiki/Contribute-to-OrientDB).
 
 # Committers
@@ -20,7 +22,7 @@ Committers have reached the <a href="http://orientechnologies.com/certification.
 
 ## Andrey Lomakin
 <img src="http://www.orientdb.org/team/AndreyLomakin.png" width="150" align="right" style="padding: 0 0 10px 10px;" />
-**Description** Committer since 2012 and contributor since 2011. He started diving into indexes, composite indexes and many other was introduced.<br/> 
+**Description** Committer since 2012 and contributor since 2011. He started diving into indexes, composite indexes and many other was introduced.<br/>
 He is:
 
 1. Author of disk based storage system in OrientDB (plocal) which provides such features as durability and thread safety. Durability is achieved using write-ahead logging approach.
