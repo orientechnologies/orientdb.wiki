@@ -1,4 +1,4 @@
-[[Previous (RecordID)|Tutorial:-Record-ID]] - [[Next (Relationships)|Tutorial:-Relationships]]
+# SQL
 
 Most NoSQL products have a custom query language. OrientDB, instead of inventing "Yet Another Query Language", started from plain SQL and extended it to support more complex concepts like Trees and Graphs. Why SQL? Because SQL is so already ubiquitous in the database developer world. Furthermore SQL is much more readable and concise than Map Reduce scripts.
 
@@ -34,7 +34,7 @@ This will return all the Employees who live in Rome ordered by surname and name 
 ```sql
 select sum(salary) from Employee where age < 40 group by job
 ```
-This returns the sum of the salaries of all the employees with age under 40 grouped by job type. To limit the result set you can use the `LIMIT` keyword. For example, to limit the result set to maximum of 20 items: 
+This returns the sum of the salaries of all the employees with age under 40 grouped by job type. To limit the result set you can use the `LIMIT` keyword. For example, to limit the result set to maximum of 20 items:
 ```sql
 select from Employee where gender = 'male' limit 20
 ```
@@ -46,7 +46,7 @@ select from Employee where gender = 'male' skip 40 limit 20
 ```
 Now that we have the basic skills to execute queries, let's see how to manage relationships.
 
-### Insert 
+### Insert
 OrientDB supports ANSI-92 syntax:
 ```sql
 insert into Employee (name, surname, gender) values ('Jay', 'Miner', 'M')
@@ -79,8 +79,3 @@ This also respects the ANSI-92 compliant syntax:
 delete Employee where city <> 'London'
 ```
 
-### Other commands
-
-
-
-[[Previous (RecordID)|Tutorial:-Record-ID]] - [[Next (Relationships)|Tutorial:-Relationships]]

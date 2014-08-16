@@ -1,3 +1,4 @@
+# SQL Create Function
 The **SQL Create Function** command creates a new [Server-Side function](Functions). [Functions](Functions) can be executed from SQL, HTTP and Java.
 
 ## Syntax
@@ -25,7 +26,7 @@ Where:
 
 Create function 'test' in Javascript with no parameters:
 ```sql
-CREATE FUNCTION test "print('\nTest!')" 
+CREATE FUNCTION test "print('\nTest!')"
 ```
 
 Create function 'allUsersButAdmin' in SQL with no parameters:

@@ -1,4 +1,4 @@
-[Previous (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation) - [Next (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)
+# Run the server
 
 After you have downloaded the binary distribution of OrientDB and unpacked it, you may now start the server by executing the `server.sh` (or `server.bat` on Windows) located in `bin` directory:
 
@@ -7,31 +7,31 @@ After you have downloaded the binary distribution of OrientDB and unpacked it, y
 
 You should now see the following output:
 
-               .                                              
-              .`        `                                     
-              ,      `:.                                      
-             `,`    ,:`                                       
-             .,.   :,,                                        
-             .,,  ,,,                                         
-        .    .,.:::::  ````                                   
-        ,`   .::,,,,::.,,,,,,`;;                      .:      
-        `,.  ::,,,,,,,:.,,.`  `                       .:      
-         ,,:,:,,,,,,,,::.   `        `         ``     .:      
-          ,,:.,,,,,,,,,: `::, ,,   ::,::`   : :,::`  ::::     
-           ,:,,,,,,,,,,::,:   ,,  :.    :   ::    :   .:      
-            :,,,,,,,,,,:,::   ,,  :      :  :     :   .:      
-      `     :,,,,,,,,,,:,::,  ,, .::::::::  :     :   .:      
-      `,...,,:,,,,,,,,,: .:,. ,, ,,         :     :   .:      
-        .,,,,::,,,,,,,:  `: , ,,  :     `   :     :   .:      
-          ...,::,,,,::.. `:  .,,  :,    :   :     :   .:      
-               ,::::,,,. `:   ,,   :::::    :     :   .:      
-               ,,:` `,,.                                      
-              ,,,    .,`                                      
-             ,,.     `,                      S E R V E R        
-           ``        `.                                       
-                     ``                                       
-                     `                                        
-    
+               .
+              .`        `
+              ,      `:.
+             `,`    ,:`
+             .,.   :,,
+             .,,  ,,,
+        .    .,.:::::  ````
+        ,`   .::,,,,::.,,,,,,`;;                      .:
+        `,.  ::,,,,,,,:.,,.`  `                       .:
+         ,,:,:,,,,,,,,::.   `        `         ``     .:
+          ,,:.,,,,,,,,,: `::, ,,   ::,::`   : :,::`  ::::
+           ,:,,,,,,,,,,::,:   ,,  :.    :   ::    :   .:
+            :,,,,,,,,,,:,::   ,,  :      :  :     :   .:
+      `     :,,,,,,,,,,:,::,  ,, .::::::::  :     :   .:
+      `,...,,:,,,,,,,,,: .:,. ,, ,,         :     :   .:
+        .,,,,::,,,,,,,:  `: , ,,  :     `   :     :   .:
+          ...,::,,,,::.. `:  .,,  :,    :   :     :   .:
+               ,::::,,,. `:   ,,   :::::    :     :   .:
+               ,,:` `,,.
+              ,,,    .,`
+             ,,.     `,                      S E R V E R
+           ``        `.
+                     ``
+                     `
+
     2012-12-28 01:25:46:319 INFO Loading configuration from: config/orientdb-server-config.xml... [OServerConfigurationLoaderXml]
     2012-12-28 01:25:46:625 INFO OrientDB Server v1.6 is starting up... [OServer]
     2012-12-28 01:25:47:142 INFO -> Loaded memory database 'temp' [OServer]
@@ -50,4 +50,3 @@ OrientDB server listens, by default, on 2 different ports that are dedicated to 
 - **binary** port is used by the console and clients/drivers which support the [network binary protocol](Network-Binary-Protocol)
 - **HTTP** port is used by [OrientDB Studio web tool](OrientDB_Studio) and clients/drivers which support the [HTTP/REST protocol](OrientDB_REST) or tools like [CURL](http://en.wikipedia.org/wiki/CURL)
 
-[Previous (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation) - [Next (Run the console)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Run-the-console)

@@ -1,3 +1,5 @@
+# SQL Batch
+
 OrientDB allowed to execute arbitrary script written in Javascript or any scripting language installed in the JVM. Starting from v 1.7 OrientDB support a minimal SQL engine to allow batch of commands.
 
 Batch of commands are very useful when you have to execute multiple things at the server side avoiding the network roundtrip for each command.
@@ -78,8 +80,8 @@ Remember to put one command per line (postfix it with \n) or use the semicolon (
 And via HTTP REST interface (https://github.com/orientechnologies/orientdb/issues/2056). Execute a POST against /batch URL by sending a payload in this format:
 
 ```json
-{ "transaction" : false, 
-  "operations" : [ 
+{ "transaction" : false,
+  "operations" : [
     {
       "type" : "script",
       "language" : "sql",
@@ -92,8 +94,8 @@ And via HTTP REST interface (https://github.com/orientechnologies/orientdb/issue
 Example:
 
 ```json
-{ "transaction" : false, 
-  "operations" : [ 
+{ "transaction" : false,
+  "operations" : [
     {
       "type" : "script",
       "language" : "sql",
@@ -105,8 +107,8 @@ Example:
 
 To separate commands use semicolon (;) or linefeed (\n). Starting from release 1.7 the "script" property can be an array of strings to put each command on separate item, example:
 ```json
-{ "transaction" : false, 
-  "operations" : [ 
+{ "transaction" : false,
+  "operations" : [
     {
       "type" : "script",
       "language" : "sql",

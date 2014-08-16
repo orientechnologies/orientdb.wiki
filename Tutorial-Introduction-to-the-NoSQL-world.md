@@ -1,4 +1,4 @@
-[Previous (Quick-Start)](Quick-Start) - [Next (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model)
+# Getting Started
 
 In the last few years we have witnessed an explosion of several NoSQL solutions and products. The meaning of this word is probably best described by the following: it's not a campaign against the SQL language, but rather a movement to open the minds of developers (and others) to new possibilities beyond the classic relational approach to data persistence.
 
@@ -17,5 +17,3 @@ NoSQL-based solutions in general provide a powerful, scalable, and flexible way 
 - **Graph databases**: the domain model consists of vertices interconnected by edges which creates a rich graph structure. Examples of this group are for example OrientDB, Neo4J and Titan.
 
 Each of these categories has its own peculiarities and limitations. There is not a single solutions which is better than all the others, however certain types of databases are better at solving specific problems. This leads to the motto of NoSQL: choose the best tool for your specific case. In the following parts of this tutorial we will look closely at **OrientDB**, an open-source NoSQL product of new generation.
-
-[Previous (Quick-Start)](Quick-Start) - [Next (Document and graph model)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Document-and-graph-model)

@@ -1,3 +1,5 @@
+# SQL Create Class
+
 The **SQL Create Class** command creates a new class in the schema. *NOTE: If a cluster with the same name exists in the database will be used as default cluster.*
 
 ## Syntax

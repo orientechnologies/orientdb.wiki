@@ -1,4 +1,4 @@
-[Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)
+# Document and Graph models
 
 OrientDB supports both document and graph data models that provide an extended set of features that can be used to solve several different scenarios.
 
@@ -9,7 +9,7 @@ The data in this model is stored inside documents. A document is a set of key/va
 | Relational model | Document model   | OrientDB document model |
 |------------------|------------------|-------------------------|
 | Tables           | Collections      | Classes and clusters    |
-| Rows             | Documents        | Documents               |         
+| Rows             | Documents        | Documents               |
 | Columns          | Key/value pairs  | Key/value pairs         |
 | Joins            | not available    | Links                   |
 
@@ -32,9 +32,8 @@ Mandatory properties aside, each vertex or edge can also hold a set of custom pr
 | Relational model | Graph model            | OrientDB graph    model                  |
 |------------------|------------------------|------------------------------------------|
 | Tables           | Vertices and Edges set | Vertices and Edges set + sub-types sets  |
-| Rows             | Vertices               | Vertices                                 |         
+| Rows             | Vertices               | Vertices                                 |
 | Columns          | Key/value pairs        | Key/value pairs                          |
 | Joins            | Edges                  | Edges                                    |
 
 
-[Previous (Introduction to the NoSQL world)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Introduction-to-the-NoSQL-world) - [Next (Installation)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Installation)

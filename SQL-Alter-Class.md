@@ -1,3 +1,5 @@
+# SQL Alter Class
+
 The **SQL Alter Class** command alters a class in the schema.
 
 ## Syntax
@@ -63,8 +65,8 @@ ALTER CLASS Post CUSTOM onCreate.identityType=role
 Create a new cluster to the class and set the cluster-selection strategy as "balanced":
 
 ```sql
-CREATE CLUSTER Employee_1 
-ALTER CLASS ADDCLUSTER Employee_1 
+CREATE CLUSTER Employee_1
+ALTER CLASS ADDCLUSTER Employee_1
 ALTER CLASS CLUSTERSELECTION balanced
 ```
 

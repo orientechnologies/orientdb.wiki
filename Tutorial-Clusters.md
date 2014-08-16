@@ -1,4 +1,4 @@
-[Previous (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes) - [Next (Record ID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID)
+# Clusters
 
 We talked about classes, which is a logical concept in OrientDB. Another important concept in OrientDB is clusters. Records (or documents/vertices) are stored in [clusters](Concepts#cluster).
 
@@ -34,7 +34,7 @@ The pros of using different physical places to store records are:
 - parallel queries if on multiple disks
 
 There are two types of clusters:
-- **Physical cluster** (or **local**), which is persistent because it writes directly to the file system. 
+- **Physical cluster** (or **local**), which is persistent because it writes directly to the file system.
 - **Memory Cluster** where everything is volatile, and therefore will be lost to the termination of the process, or the server if the database is remote
 
 For most cases, the physical clusters are preferred because the database must be persistent. The good news is that by default OrientDB creates physical clusters, so for now don't worry too much about it.
@@ -62,13 +62,11 @@ Since by default each class has own cluster, we can query the database's users b
     orientdb> browse cluster OUser
 
     ---+---------+--------------------+--------------------+--------------------+--------------------
-      #| RID     |name                |password            |status              |roles               
+      #| RID     |name                |password            |status              |roles
     ---+---------+--------------------+--------------------+--------------------+--------------------
-      0|     #5:0|admin               |{SHA-256}8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918|ACTIVE              |[1]                 
-      1|     #5:1|reader              |{SHA-256}3D0941964AA3EBDCB00CCEF58B1BB399F9F898465E9886D5AEC7F31090A0FB30|ACTIVE              |[1]                 
-      2|     #5:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]                 
+      0|     #5:0|admin               |{SHA-256}8C6976E5B5410415BDE908BD4DEE15DFB167A9C873FC4BB8A81F6F2AB448A918|ACTIVE              |[1]
+      1|     #5:1|reader              |{SHA-256}3D0941964AA3EBDCB00CCEF58B1BB399F9F898465E9886D5AEC7F31090A0FB30|ACTIVE              |[1]
+      2|     #5:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]
     ---+---------+--------------------+--------------------+--------------------+--------------------
 
 The result is identical to `browse class ouser` executed before.
-
-[Previous (Classes)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Classes) - [Next (Record ID)](https://github.com/nuvolabase/orientdb/wiki/Tutorial:-Record-ID)

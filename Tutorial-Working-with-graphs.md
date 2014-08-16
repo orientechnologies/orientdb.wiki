@@ -1,4 +1,4 @@
-[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]
+# Working with Graphs
 
 
 We already met the [[Graph Model|Tutorial:-Document-and-graph-model#graph-model]] a few pages ago. Now we have all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation. It contains the concerts performed by the "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead)" band.
@@ -12,14 +12,14 @@ OrientDB comes with a generic Vertex persistent class called "V" (OGraphVertex i
 
 In effect, the GraphDB model works on top of the underlying Document model, so all the stuff you have learned until now (Records, Relationships, etc.) remains valid. But in order to simplify the management of the graph we've created special commands, so don't use the SQL Insert command anymore to create a new vertex. Instead, use the ad-hoc "create vertex" command:
 
-    orientdb> create vertex V set name = 'Jay'  
+    orientdb> create vertex V set name = 'Jay'
     create vertex with RID #9:1
 
 By using graph commands, OrientDB takes care of ensuring that the graph remains always consistent. All the Graph commands are:
-- [[create vertex|SQL-Create-Vertex]]
-- [[delete vertex|SQL-Delete-Vertex]]
-- [[create edge|SQL-Create-Edge]]
-- [[delete edge|SQL-Delete-Edge]]
+- [create vertex](SQL-Create-Vertex)
+- [delete vertex](SQL-Delete-Vertex)
+- [create edge](SQL-Create-Edge)
+- [delete edge](SQL-Delete-Edge)
 
 ### Create custom Vertices and Edges classes
 
@@ -114,16 +114,16 @@ In this case I've passed the Edge's class "Friend" as argument of the `both()` f
 
 Now let's make things more complicated. Get all the restaurants where Luca's friends go.
 
-    orientdb> select expand( both('Friend').out('Eat') ) from Person where name = 'Luca'
+```sql
+orientdb> select expand( both('Friend').out('Eat') ) from Person where name = 'Luca'
 
-    +-------+-------------+-------------+-------------+---------+
-    | @RID  | @CLASS      | Name        | Type        | in_Eat  |
-    +-------+-------------+-------------+-------------+---------+
-    | #12:1 | Restaurant  | Charlie     | French      | #11:2   |
-    +-------+-------------+-------------+-------------+---------+
++-------+-------------+-------------+-------------+---------+
+| @RID  | @CLASS      | Name        | Type        | in_Eat  |
++-------+-------------+-------------+-------------+---------+
+| #12:1 | Restaurant  | Charlie     | French      | #11:2   |
++-------+-------------+-------------+-------------+---------+
+```
 
 Cool, isn't it?
 
 For more information look at [Graph API](Graph-Database-Tinkerpop).
-
-[[Previous (Relationships)|Tutorial:-Relationships]]     -      [[Next - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]

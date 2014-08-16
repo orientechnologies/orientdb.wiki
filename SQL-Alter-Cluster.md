@@ -1,3 +1,5 @@
+# SQL Alter Cluster
+
 The **SQL Alter Cluster** command update a cluster.
 
 ## Syntax

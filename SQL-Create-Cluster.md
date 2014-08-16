@@ -1,3 +1,5 @@
+# SQL Create Cluster
+
 The **SQL Create Cluster** command creates a new cluster.
 
 ## Syntax

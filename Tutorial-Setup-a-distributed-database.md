@@ -1,6 +1,5 @@
-[[Previous - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]      -      [[Next - (Working with distributed Graph Database)|Tutorial:-Working-With-Distributed-Graph-Database]]
-
-OrientDB can run in a [[Distributed Architecture|Distributed-Architecture]] by sharing a database across multiple server instances. 
+# Setup a Distributed Database
+OrientDB can run in a [[Distributed Architecture|Distributed-Architecture]] by sharing a database across multiple server instances.
 
 For the purpose of this tutorial we're going to run 2 servers. There are 2 ways to share the same database across multiple nodes:
 - Prior to startup, the database directory must be copied to all the servers. Copy & Paste-ing the database directory under the "databases" folder is enough.
@@ -59,7 +58,7 @@ INFO updated distributed configuration for database: GratefulDeadConcerts:
 }
 ```
 
-By reading the last piece of log we should notice that by default the `nodeId` is empty in `config/orientdb-dserver-config.xml`, so it's automatically assigned to random value: "node1383734730415" in this case. You should set a more familiar name like "europe0" or "production1". 
+By reading the last piece of log we should notice that by default the `nodeId` is empty in `config/orientdb-dserver-config.xml`, so it's automatically assigned to random value: "node1383734730415" in this case. You should set a more familiar name like "europe0" or "production1".
 
 Upon starting, OrientDB loads all the databases in the "databases" directory and configures them to run in distributed mode. For this reason, on the first load the default distributed configuration contained in `config/default-distributed-db-config.json` is copied into the database's directory. On subsequent starts, the file `databases/GratefulDeadConcerts/default-distributed-db-config.json` will be used instead of default configuration. This is because the shape of the cluster of servers changes every time nodes join or leave, and the configuration is kept updated by OrientDB on each server node.
 
@@ -123,4 +122,3 @@ INFO OrientDB Server v1.6.1-SNAPSHOT is active. [OServer]
 This means that the database "GratefulDeadConcerts" has been correctly installed from the first node (node1383734730415) through the network.
 
 
-[[Previous - (Using schema with Graphs)|Tutorial:-Using-schema-with-graphs]]      -      [[Next - (Working with distributed Graph Database)|Tutorial:-Working-With-Distributed-Graph-Database]]
