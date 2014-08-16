@@ -60,7 +60,7 @@ This is the list of the known drivers to use OrientDB through different language
 
 <tr>
     <td rowspan="3">
-        <center><a href="https://en.wikipedia.org/wiki/Scala_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/en/8/85/Scala_logo.png" alt="Scala" height="50px"/></a></center>
+        <center><a href="https://en.wikipedia.org/wiki/Scala_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/en/8/85/Scala_logo.png" alt="Scala" height="30px"/></a></center>
     </td>
     <td>Any&nbsp;Java&nbsp;driver</td>
     <td>Native</td>
