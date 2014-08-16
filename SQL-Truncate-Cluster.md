@@ -1,4 +1,4 @@
-The **SQL Truncate Cluster** command deletes all the records of a cluster. This command acts at lower level then [[SQL Delete Command|SQL-Delete]].
+The **SQL Truncate Cluster** command deletes all the records of a cluster. This command acts at lower level then [SQL Delete Command](SQL-Delete).
 
 ## Syntax
 
@@ -17,8 +17,8 @@ Remove all the records in the cluster "Profile":
     TRUNCATE CLUSTER Profile
 ```
 
-See also [[SQL Delete Command|SQL-Delete]] and [[SQL Truncate Class|SQL-Truncate-Class]] commands.
+See also [SQL Delete Command](SQL-Delete) and [SQL Truncate Class](SQL-Truncate-Class) commands.
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

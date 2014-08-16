@@ -75,7 +75,7 @@ This is the output:
 
 ## GREMLIN language
 
-To use the powerful GREMLIN language to retrieve the graph or a portion of it use **<code>gremlin</code>** as language. For more information look at the [[GREMLIN syntax|Gremlin]].
+To use the powerful GREMLIN language to retrieve the graph or a portion of it use **<code>gremlin</code>** as language. For more information look at the [GREMLIN syntax](Gremlin).
 
 For example, to return the first 100 vertices:
 ```

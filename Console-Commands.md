@@ -56,27 +56,27 @@ To know all the commands supported by the Orient console open it and type **help
 |[[Console Command Compare Databases|compare database]]|Compare 2 databases|
 |[[config|Console-Command-Config]]|Displays the configuration where the opened database is located (local or remote)|
 |[[config get|Console-Command-Config-Get]]|Returns a configuration value|
-|[[config set|Console-Command-Config-Set]]|Set a configuration value|
-|[[connect|Console-Command-Connect]]|Connects to a database|
-|[[create class|SQL Create Class]]|Creates a new class|
-|[[create cluster|Console-Command-Create-Cluster]]|Creates a new cluster inside a database|
-|[[create cluster|Console-Command-Create-Cluster]]|Creates a new record cluster|
-|[[create database|Console-Command-Create-Db]]|Creates a new database|
-|[[Console Command Create Data Segment|create datasegment]]|Creates a new data-segment|
-|[[create edge|SQL-Create-Edge]]|Create a new edge connecting two vertices|
-|[[create index|SQL-Create-Index]]|Create a new index|
-|[[create link|SQL-Create-Link]]|Create a link reading a RDBMS JOIN|
-|[[create vertex|SQL-Create-Vertex]]|Create a new vertex|
-|[[declare intent|Console-Command-Declare-Intent]]|Declares an intent|
-|[[delete|Console-Command-Delete]]|Deletes a record from the database using the SQL syntax. To know more about the [[SQL syntax go here|SQL-Query]]|
-|[[dictionary keys|Console-Command-Dictionary-Keys]]|Displays all the keys in the database dictionary|
-|[[dictionary get|Console-Command-Dictionary-Get]]|Loookups for a record using the dictionary. If found set it as the current record|
-|[[dictionary put|Console-Command-Dictionary-Put]]|Inserts or modify an entry in the database dictionary. The entry is composed by key=String, value=record-id|
-|[[dictionary remove|Console-Command-Dictionary-Remove]]|Removes the association in the dictionary|
-|[[disconnect|Console-Command-Disconnect]]|Disconnects from the current database|
-|[[display record|Console-Command-Display-Record]]|Displays current record's attributes|
-|[[Console Command Display Raw Record|display raw record]]|Displays current record's raw format|
-|[[drop class|SQL-Drop-Class]]|Drop a class|
+|[config set](Console-Command-Config-Set)|Set a configuration value|
+|[connect](Console-Command-Connect)|Connects to a database|
+|[create class](SQL Create Class)|Creates a new class|
+|[create cluster](Console-Command-Create-Cluster)|Creates a new cluster inside a database|
+|[create cluster](Console-Command-Create-Cluster)|Creates a new record cluster|
+|[create database](Console-Command-Create-Db)|Creates a new database|
+|[Console Command Create Data Segment](create datasegment)|Creates a new data-segment|
+|[create edge](SQL-Create-Edge)|Create a new edge connecting two vertices|
+|[create index](SQL-Create-Index)|Create a new index|
+|[create link](SQL-Create-Link)|Create a link reading a RDBMS JOIN|
+|[create vertex](SQL-Create-Vertex)|Create a new vertex|
+|[declare intent](Console-Command-Declare-Intent)|Declares an intent|
+|[delete](Console-Command-Delete)|Deletes a record from the database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query)|
+|[dictionary keys](Console-Command-Dictionary-Keys)|Displays all the keys in the database dictionary|
+|[dictionary get](Console-Command-Dictionary-Get)|Loookups for a record using the dictionary. If found set it as the current record|
+|[dictionary put](Console-Command-Dictionary-Put)|Inserts or modify an entry in the database dictionary. The entry is composed by key=String, value=record-id|
+|[dictionary remove](Console-Command-Dictionary-Remove)|Removes the association in the dictionary|
+|[disconnect](Console-Command-Disconnect)|Disconnects from the current database|
+|[display record](Console-Command-Display-Record)|Displays current record's attributes|
+|[Console Command Display Raw Record](display raw record)|Displays current record's raw format|
+|[drop class](SQL-Drop-Class)|Drop a class|
 |[drop cluster](SQLDropCluster)|Drop a cluster|
 |[[drop database|Console-Command-Drop-Db]]|Drop a database|
 |[[drop index|SQL-Drop-Index]]|Drop an index|

@@ -384,7 +384,7 @@ Return Example:
 ### Server Information
 
 Method that retrieves server informations, it returns the server informations in JSON format.<br/>
-*Note: Server information needs [[root|Security#orientdb_server_security]] username and password.*
+*Note: Server information needs [root](Security#orientdb_server_security) username and password.*
 
 Syntax: <code>&lt;databaseInstance&gt;.serverInfo()</code>
 

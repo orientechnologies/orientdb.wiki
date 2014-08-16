@@ -1,4 +1,4 @@
-**Topic: [[Distributed-Architecture]] / Distributed Architecture Lifecycle**
+**Topic: [Distributed-Architecture](Distributed-Architecture) / Distributed Architecture Lifecycle**
 
 In OrientDB Distributed Architecture all the nodes are masters (Multi-Master), while in most DBMS the replication works in Master-Slave mode where there is only one Master node and N Slaves that are use only for reads or when the Master is down.
 
@@ -128,6 +128,6 @@ After the Server #2 left the Cluster the updated configuration is sent again to 
 [[http://www.orientdb.org/images/cluster-recfg.png]]
 
 Continue with:
-- [[Distributed Architecture]]
-- [[Replication]]
+- [Distributed Architecture](Distributed Architecture)
+- [Replication](Replication)
 - [Tutorial to setup a distributed database](wiki/Tutorial:-setup-a-distributed-database)

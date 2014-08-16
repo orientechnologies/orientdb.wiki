@@ -1,1 +1,1 @@
-Moved to: [[Paginated-Local-Storage]]
+Moved to: [Paginated-Local-Storage](Paginated-Local-Storage)

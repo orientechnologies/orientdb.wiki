@@ -5,7 +5,7 @@ Java class implementation:
 
 # Introduction
 
-Configure an automatic backup of databases. This task is configured as a [[Server handler|DB-Server#handlers]]. The task can be configured in easy way by changing parameters:
+Configure an automatic backup of databases. This task is configured as a [Server handler](DB-Server#handlers). The task can be configured in easy way by changing parameters:
 * **enabled**: true to turn on, false (default) is turned off
 * **delay**: delay time. You can use different suffixes to specify different measures:
   * **ms** for milliseconds. Example 10000ms means 10 seconds

@@ -12,27 +12,27 @@ OrientDB provides 3 different Java APIs to work with OrientDB. Each one has pros
 
 Use OrientDB as a Graph Database working with Vertices and Edges. Graph API is 100% compliant with <a href="http://www.tinkerpop.com">TinkerPop</a> standard.
 
-API: [[Graph API|Graph-Database-Tinkerpop]]
+API: [Graph API](Graph-Database-Tinkerpop)
 
 ### Document API
 
 Handles records as documents. Documents are comprised of fields. Fields can be any of the types supported. Does not need a Java domain POJO, as required for the Object Database. Can be used as schema-less or schema-base modes.
 
-API: [[Document API|Document-Database]]
+API: [Document API](Document-Database)
 
 
 ### Object API
 
 It's the JPA like interface where POJO are automatically bound to the database as documents. Can be used in schema-less or schema-based modes.
 
-API: [[Object Database]]
+API: [Object Database](Object Database)
 
 
 ## What to use? Feature Matrix
 
 |    | Graph | Document | Object |
 |----|----|----|----|
-|API|[[Graph API|Graph-Database-Tinkerpop]]|[[Document API|Document-Database]]|[[Object Database]]|
+|API|[Graph API](Graph-Database-Tinkerpop)|[[Document API|Document-Database]]|[[Object Database]]|
 |Use this if|You work with <b>graphs</b> and want your code to be <b>portable</b> across <b>TinkerPop Blueprints</b> implementations|Your domain fits better the Document Database use case with <b>schema-less structures</b>|If you need a full <b>Object Oriented</b> abstraction that binds all the database entities to <b>POJO</b> (Plain Old Java Object)|
 Easy to switch from|Other GraphDBs like Neo4J or Titan. If you used TinkerPop standard OrientDB is a drop-in replacement|Other DocumentDB like MongoDB and CouchDB|JPA applications|
 |Java class|<a href="https://github.com/orientechnologies/orientdb/blob/master/graphdb/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java">OrientGraph</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html">ODatabaseDocumentTx</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/object/db/OObjectDatabaseTx.html">OObjectDatabaseTx</a>|

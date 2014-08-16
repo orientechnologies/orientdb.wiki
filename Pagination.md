@@ -1,4 +1,4 @@
-OrientDB supports pagination natively. Pagination doesn't consume server side resources because no cursors are used but only [[RecordIDs|Concepts#recordid]] as pointers to the physical position in the cluster. 
+OrientDB supports pagination natively. Pagination doesn't consume server side resources because no cursors are used but only [RecordIDs](Concepts#recordid) as pointers to the physical position in the cluster. 
 
 There are 2 ways to achieve pagination.
 

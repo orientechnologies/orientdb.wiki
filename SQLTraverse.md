@@ -4,7 +4,7 @@
 
 Traverse is a special command that retrieves the connected records crossing the relationships. This command works not only with graph API but at document level. This means you can traverse relationships between invoice and customers without the need to model the domain using the Graph API.
 
-To know more look at [[Java Traverse|Java Traverse]] page.
+To know more look at [Java Traverse](Java Traverse) page.
 
 # Syntax
 

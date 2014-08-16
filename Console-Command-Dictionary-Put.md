@@ -2,7 +2,7 @@
 
 # Dictionary put
 
-Associate in the database dictionary a record to a key to be found later using a [[dictionary get|Console-Command-Dictionary-Get]] command.
+Associate in the database dictionary a record to a key to be found later using a [dictionary get](Console-Command-Dictionary-Get) command.
 
 ## Syntax
 

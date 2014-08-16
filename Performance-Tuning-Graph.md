@@ -1,21 +1,21 @@
-This guide is specific for the [[TinkerPop Blueprints Graph Database|Graph-Database-Tinkerpop]]. Please be sure to read the generic guide to the [[Performance-Tuning|Performance-Tuning]].
+This guide is specific for the [TinkerPop Blueprints Graph Database](Graph-Database-Tinkerpop). Please be sure to read the generic guide to the [Performance-Tuning](Performance-Tuning).
 
 ## Connect to the database locally
 
-Local connection is much faster than remote. So use "plocal" based on the storage engine used on database creation. If you need to connect to the database from the network you can use the [["Embed the server technique"|Embedded-Server]].
+Local connection is much faster than remote. So use "plocal" based on the storage engine used on database creation. If you need to connect to the database from the network you can use the ["Embed the server technique"](Embedded-Server).
 
 ## Avoid putting properties on edges
 Even though supports properties on edges, this is much expensive because it creates a new record per edge. So if you need them you've to know that the database will be bigger and insertion time will be much longer.
 
 ## Set properties all together
-It's much lighter to set properties in block than one by one. Look at this paragraph: [[Graph-Database-Tinkerpop#setting-multiple-properties]].
+It's much lighter to set properties in block than one by one. Look at this paragraph: [Graph-Database-Tinkerpop#setting-multiple-properties](Graph-Database-Tinkerpop#setting-multiple-properties).
 
 ## Set properties on vertex and edge creation
-It's even faster if you set properties directly on creation of vertices and edges. Look at this paragraph: [[Graph-Database-Tinkerpop#create-element-and-properties]].
+It's even faster if you set properties directly on creation of vertices and edges. Look at this paragraph: [Graph-Database-Tinkerpop#create-element-and-properties](Graph-Database-Tinkerpop#create-element-and-properties).
 
 ## Massive Insertion
 
-See [[Generic improvement on massive insertion|Performance-Tuning#massive_insertion]]. To access to the underlying database use:
+See [Generic improvement on massive insertion](Performance-Tuning#massive_insertion). To access to the underlying database use:
 
     database.getRawGraph().declareIntent( new OIntentMassiveInsert() );
   
@@ -31,7 +31,7 @@ Use the OrientGraphNoTx implementation that doesn't use transaction at all. Orie
 
 ## Use the schema
 
-Even if you can model your graph with only the entities (V)ertex and (E)dge it's much better to use schema for your types extending Vertex and Edge classes. In this way traversing will be faster and vertices and edges will be split on different files. For more information look at: [[Graph Schema]].
+Even if you can model your graph with only the entities (V)ertex and (E)dge it's much better to use schema for your types extending Vertex and Edge classes. In this way traversing will be faster and vertices and edges will be split on different files. For more information look at: [Graph Schema](Graph Schema).
 
 Example:
 
@@ -88,7 +88,7 @@ Example:
 
 ## Cache management
 
-Graph Database, by default, caches the most used elements. For massive insertion is strongly suggested to disable cache to avoid to keep all the element in memory. [[Massive Insert Intent|Performance-Tuning#use_the_massive_insert_intent]] automatically sets it to false.
+Graph Database, by default, caches the most used elements. For massive insertion is strongly suggested to disable cache to avoid to keep all the element in memory. [Massive Insert Intent](Performance-Tuning#use_the_massive_insert_intent) automatically sets it to false.
 ```java
     graph.setRetainObjects(false);
 ```

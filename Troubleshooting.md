@@ -1,7 +1,7 @@
 This page aims to link all the guides to Problems and Troubleshooting.
 
 ## Sub sections
-- [[Troubleshooting Java API|Troubleshooting-Java]]
+- [Troubleshooting Java API](Troubleshooting-Java)
 
 ## Topics
 

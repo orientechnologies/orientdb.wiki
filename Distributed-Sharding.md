@@ -1,4 +1,4 @@
-**Topic: [[Distributed-Architecture]] / Distributed Sharding**
+**Topic: [Distributed-Architecture](Distributed-Architecture) / Distributed Sharding**
 
 Many NoSQL products do sharding against an hashed key (see MongoDB or any DHT system like DynamoDB). This wouldn’t work well in a Graph Database where traversing relationships means jumping from a node to another one with very high probability.
 

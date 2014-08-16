@@ -38,6 +38,6 @@ TOTAL                                                  2807 |
 
 ## See also
 
-To create a new cluster in the current database use the command [[create cluster|Console-Command-Create-Cluster]].
+To create a new cluster in the current database use the command [create cluster](Console-Command-Create-Cluster).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

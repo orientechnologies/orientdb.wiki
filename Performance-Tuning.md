@@ -1,15 +1,15 @@
 This guide contains the general tips to optimize your application that use the OrientDB. Below you can find links for the specific guides different per database type used. Look at the specific guides based on the database type you're using:
 
-- [[TinkerPop Blueprints Graph Database performance tuning|Performance-Tuning-Blueprints]]
-- [[Document Database performance tuning|Performance-Tuning-Document]]
-- [[Object Database performance tuning|Performance-Tuning-Object]]
-- [[Native Graph Database performance tuning|Performance-Tuning-Graph]] (Deprecated)
+- [TinkerPop Blueprints Graph Database performance tuning](Performance-Tuning-Blueprints)
+- [Document Database performance tuning](Performance-Tuning-Document)
+- [Object Database performance tuning](Performance-Tuning-Object)
+- [Native Graph Database performance tuning](Performance-Tuning-Graph) (Deprecated)
 
 ## Configuration
-To tune OrientDB look at the [[Configuration]] settings.
+To tune OrientDB look at the [Configuration](Configuration) settings.
 
 ## Platforms
-- [[Performance analysis on ZFS|http://carloprad.blogspot.it/2014/03/orientdb-on-zfs-performance-analysis.html]]
+- [Performance analysis on ZFS](http://carloprad.blogspot.it/2014/03/orientdb-on-zfs-performance-analysis.html)
 
 ## Memory settings
 ### Server and Embedded settings

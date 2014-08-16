@@ -3,7 +3,7 @@ OrientDB has several caching mechanisms that act at different levels. Look at th
 [[http://www.orientdb.org/images/caching.png]]
 
 - **Local cache** is one per database instance (and per thread in multi-thread environment)
-- **[[Storage|Concepts#storage]]**, depending by the implementation could cache. This is the case for the **Local Storage** (disk based) that caches file reads to reduce I/O requests
+- **[Storage](Concepts#storage)**, depending by the implementation could cache. This is the case for the **Local Storage** (disk based) that caches file reads to reduce I/O requests
 
 # How cache works?
 

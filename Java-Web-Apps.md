@@ -3,7 +3,7 @@
 
 # Introduction
 
-The database instances are not thread-safe, so each thread needs a own instance. All the database instances will share the same connection to the storage for the same URL. For more information look at [[Java Multi threads and databases|Java-Multi-Threading]].
+The database instances are not thread-safe, so each thread needs a own instance. All the database instances will share the same connection to the storage for the same URL. For more information look at [Java Multi threads and databases](Java-Multi-Threading).
 
 Java WebApp runs inside a Servlet container with a pool of threads that work the requests.
 

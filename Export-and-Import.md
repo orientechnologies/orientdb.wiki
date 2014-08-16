@@ -65,7 +65,7 @@ Importing records...
 
 
 ## See also
-- [[Export-Format]]
+- [Export-Format](Export-Format)
 - [Restore Database](Console-command-Restore)
 - [Export Database](Console-command-Export)
 - [Import Database](Console-command-Import)

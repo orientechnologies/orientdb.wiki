@@ -24,6 +24,6 @@ Where:
 
 ## See also
 
-To know all the properties setted use the [[properties|Console-Command-Properties]].
+To know all the properties setted use the [properties](Console-Command-Properties).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

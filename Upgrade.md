@@ -12,7 +12,7 @@ So between PATCH versions the compatibility is assured (example 1.4.0 -> 1.4.1).
 
 | FROM |TO | Guide | Blueprints | Database |Binary Protocol|HTTP Protocol|
 |-----|----|------------|----------|--------|-----------|-----------|----------|----------|---|
-| 1.6.x | 1.7.x | [[Migration-from-1.6.x-to-1.7.x]] | Final v2.5.0 | [Automatic](Backward-compatibility) | 20, 21 |10|
+| 1.6.x | 1.7.x | [Migration-from-1.6.x-to-1.7.x](Migration-from-1.6.x-to-1.7.x) | Final v2.5.0 | [Automatic](Backward-compatibility) | 20, 21 |10|
 | 1.5.x | 1.6.x | [[Migration-from-1.5.x-to-1.6.x]] | Changed v2.5.x | [Automatic](Backward-compatibility) | 18, 19|10|
 | 1.4.x | 1.5.x | [[Migration-from-1.4.x-to-1.5.x]] | Changed v2.4.x | [Automatic](Backward-compatibility) | 16, 17|10|
 | 1.3.x | 1.4.x | [[Migration-from-1.3.x-to-1.4.x]] | Changed v2.3.x | [Automatic](Backward-compatibility) | 14, 15|n.a.|

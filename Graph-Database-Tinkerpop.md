@@ -167,7 +167,7 @@ graph.removeEdge(lucaKnowsMarko);
 
 ## Set and get properties
 
-Vertexes and Edges can have multiple properties where the key is a String and the value can be any [[supported OrientDB types|Types]].
+Vertexes and Edges can have multiple properties where the key is a String and the value can be any [supported OrientDB types](Types).
 
 - To set a property use the method [setProperty(String key, Object value)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#setProperty(java.lang.String, java.lang.Object)).
 - To get a property use the method [Object getProperty(String key)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#getProperty(java.lang.String)).

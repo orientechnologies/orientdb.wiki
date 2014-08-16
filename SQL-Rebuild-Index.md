@@ -10,10 +10,10 @@ Where:
 - **index-name** name of the index. Use * to rebuild all the automatic indices
 
 ## See also
-- [[SQL Create Index]]
-- [[SQL Drop Index]]
-- [[Indexes]]
-- [[SQL commands|SQL]]
+- [SQL Create Index](SQL Create Index)
+- [SQL Drop Index](SQL Drop Index)
+- [Indexes](Indexes)
+- [SQL commands](SQL)
 
 
 ## Examples

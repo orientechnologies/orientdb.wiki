@@ -7,7 +7,7 @@ Display the details of the record of the last result set returned. This command 
 ## Syntax
 
 ```
- display [[<number>](record])
+ display [<number>](<number>)record])
 ```
 
 Where:

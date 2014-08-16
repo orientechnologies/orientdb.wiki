@@ -19,13 +19,13 @@ OServerAdmin serverAdmin = new OServerAdmin("remote:localhost:2480/GratefulDeadC
 OServerAdmin serverAdmin = new OServerAdmin("remote:localhost:2480").connect("admin", "admin");
 ```
 
-User and password are not the database accounts but the server users configured in [[orientdb-server-config.xml|DB-Server#configuration]] file.
+User and password are not the database accounts but the server users configured in [orientdb-server-config.xml](DB-Server#configuration) file.
 
 When finished call the <code>OServerAdmin.close()</code> method to release the network connection.
 
 ## Create a database
 
-To create a new database in a remote server you can use the console's [[create database|Console-Command-Create-Db]] command  or via API using the <code>OServerAdmin.createDatabase()</code> method.
+To create a new database in a remote server you can use the console's [create database](Console-Command-Create-Db) command  or via API using the <code>OServerAdmin.createDatabase()</code> method.
 ```java
 // ANY VERSION: CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
 OServerAdmin serverAdmin = new OServerAdmin("remote:localhost/GratefulDeadConcerts").connect("admin", "admin");

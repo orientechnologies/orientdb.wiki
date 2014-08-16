@@ -1,6 +1,6 @@
 # Record ID
 
-Each record in OrientDB has its own self-assigned unique ID within the database, called [[Record ID|Concepts#wiki-RecordID]] or RID. It is composed of two parts:
+Each record in OrientDB has its own self-assigned unique ID within the database, called [Record ID](Concepts#wiki-RecordID) or RID. It is composed of two parts:
 
     #<cluster-id>:<cluster-position>
 
@@ -9,7 +9,7 @@ Each record in OrientDB has its own self-assigned unique ID within the database,
 
 So the maximum size of a database is 2^78 records = 302,231,454,903,657,000,000,000 records. We have never tested such numbers because of the lack of hw resources, but we know for sure that there are OrientDB users that have databases with Billions of records.
 
-A RID ([[Record ID|Concepts#wiki-RecordID]]) is the physical position of the record inside the database. This means that loading a record by its RID is blazingly fast, with response times close to be constant O(1) even if the database grows. This is huge in the BigData age!
+A RID ([Record ID](Concepts#wiki-RecordID)) is the physical position of the record inside the database. This means that loading a record by its RID is blazingly fast, with response times close to be constant O(1) even if the database grows. This is huge in the BigData age!
 
 To load a record directly via the console, use the [`load record`](Console-Command-Load-Record) command. Below, we load the record #12:4 of the "demo" database.
 

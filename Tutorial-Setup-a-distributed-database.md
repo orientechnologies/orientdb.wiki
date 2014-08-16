@@ -1,5 +1,5 @@
 # Setup a Distributed Database
-OrientDB can run in a [[Distributed Architecture|Distributed-Architecture]] by sharing a database across multiple server instances.
+OrientDB can run in a [Distributed Architecture](Distributed-Architecture) by sharing a database across multiple server instances.
 
 For the purpose of this tutorial we're going to run 2 servers. There are 2 ways to share the same database across multiple nodes:
 - Prior to startup, the database directory must be copied to all the servers. Copy & Paste-ing the database directory under the "databases" folder is enough.

@@ -4,7 +4,7 @@ Indexes can be:
 
 - **UNIQUE**, doesn't allow duplicated
 - **NOTUNIQUE**, allows duplicates
-- **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator [[CONTAINSTEXT|SQL-Where#operators]]
+- **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator [CONTAINSTEXT](SQL-Where#operators)
 
 ## Syntax
 

@@ -19,8 +19,8 @@ Where:
 - **server-userpassword** is the password of the server's user
 
 ## See also
-- [[Console Command Create Database]]
-- [[SQL Alter Database]]
+- [Console Command Create Database](Console Command Create Database)
+- [SQL Alter Database](SQL Alter Database)
 
 ## Examples
 
@@ -36,8 +36,8 @@ Delete the remote database "demo" hosted on localhost:
 DROP DATABASE remote:localhost/demo root 5B1A917B20C78ECAA219E37CFDDA6598D4D62CE68DD82E5B05D4949758A66828
 ```
 
-To create a new database use the [[Create Database|Console Command Create Database]] command.
+To create a new database use the [Create Database](Console Command Create Database) command.
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

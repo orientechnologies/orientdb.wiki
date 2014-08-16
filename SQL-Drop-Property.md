@@ -18,8 +18,8 @@ Remove the property 'name' in class 'User':
     DROP PROPERTY user.name
 ```
 
-To create a new property use the [[Create Property|SQL-Create-Property]] command.
+To create a new property use the [Create Property](SQL-Create-Property) command.
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

@@ -1,4 +1,4 @@
-This is a comparison page between GraphDB projects. To know more about the comparison of DocumentDBs look at this [[comparison|DocumentDB-Comparison]].
+This is a comparison page between GraphDB projects. To know more about the comparison of DocumentDBs look at this [comparison](DocumentDB-Comparison).
 
 We want to keep it always updated with the new products and more features in the matrix. If any information about any product is not updated or wrong, please change it if you've the permissions or send an email to any contributors with the link of the source of the right information.
 

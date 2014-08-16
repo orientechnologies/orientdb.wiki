@@ -1,4 +1,4 @@
-OrientDB supports [[Transactions|Transactions]]. Once a transaction is [[begun|Console-Command-Begin]] you can abort changes in transactions by using the **rollback** command. 
+OrientDB supports [Transactions](Transactions). Once a transaction is [begun](Console-Command-Begin) you can abort changes in transactions by using the **rollback** command. 
 
 ## Syntax
 
@@ -7,9 +7,9 @@ rollback
 ```
 ## See also
 
-- [[Transactions]]
-- [[Console Command Commit]]
-- [[Console Command Rollback]]
+- [Transactions](Transactions)
+- [Console Command Commit](Console Command Commit)
+- [Console Command Rollback](Console Command Rollback)
 - [Console Commands](Console-Commands)
 
 ## Example

@@ -1,4 +1,4 @@
-This is a collection of tutorials about OrientDB. Look also at the [[Main documentation|Home]] page.
+This is a collection of tutorials about OrientDB. Look also at the [Main documentation](Home) page.
 
 <table width="100%">
 <tr>
@@ -9,19 +9,19 @@ This is a collection of tutorials about OrientDB. Look also at the [[Main docume
 <tr>
 <td style="vertical-align: top;">
 <ul>
-<li> [[Introduction to the NoSQL world|Tutorial:-Introduction-to-the-NoSQL-world]]</li>
-<li> [[Document and graph model|Tutorial:-Document-and-graph-model]]</li>
-<li> [[Installation|Tutorial:-Installation]]</li>
-<li> [[Run the server|Tutorial:-Run-the-server]]</li>
-<li> [[Run the console|Tutorial:-Run-the-console]]</li>
-<li> [[Classes|Tutorial:-Classes]]</li>
-<li> [[Clusters|Tutorial:-Clusters]]</li>
-<li> [[Record ID|Tutorial:-Record-ID]]</li>
-<li> [[SQL select|Tutorial:-SQL-select]]</li>
-<li> [[Relationships|Tutorial:-Relationships]]</li>
-<li> [[Working with graphs|Tutorial:-Working-with-graphs]]</li>
-<li> [[Setup a distributed database|Tutorial:-Setup-a-distributed-database]]</li>
-<li> [[Working with distributed graph database|Tutorial:-working-with-distributed-graph-database]]</li>
+<li> [Introduction to the NoSQL world](Tutorial:-Introduction-to-the-NoSQL-world)</li>
+<li> [Document and graph model](Tutorial:-Document-and-graph-model)</li>
+<li> [Installation](Tutorial:-Installation)</li>
+<li> [Run the server](Tutorial:-Run-the-server)</li>
+<li> [Run the console](Tutorial:-Run-the-console)</li>
+<li> [Classes](Tutorial:-Classes)</li>
+<li> [Clusters](Tutorial:-Clusters)</li>
+<li> [Record ID](Tutorial:-Record-ID)</li>
+<li> [SQL select](Tutorial:-SQL-select)</li>
+<li> [Relationships](Tutorial:-Relationships)</li>
+<li> [Working with graphs](Tutorial:-Working-with-graphs)</li>
+<li> [Setup a distributed database](Tutorial:-Setup-a-distributed-database)</li>
+<li> [Working with distributed graph database](Tutorial:-working-with-distributed-graph-database)</li>
 </ul>
 </td>
 <td style="vertical-align: top;">
@@ -46,17 +46,17 @@ Getting Started with OrientDB<br>by Petter Graff</a></li>
   <td><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></td>
   <td><a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" alt=".Net" height="50px"/></a></td>
 </tr><tr>
-  <td> [[HTTP RESTful|OrientDB-REST]] </td>
-  <td> [[Java|https://github.com/nuvolabase/orientdb/wiki/Java-Tutorial:-Introduction]] </td>
-  <td> [[Node.js|https://github.com/gabipetrovay/node-orientdb/wiki/Blog-Tutorial-with-ExpressJS-and-OrientDB]]</td>
-  <td> [[.NET|https://github.com/yojimbo87/OrientDB-NET.binary/wiki]] </td>
-  <td> [[More Languages|Programming-Language-Bindings]] </td>
+  <td> [HTTP RESTful](OrientDB-REST) </td>
+  <td> [Java](https://github.com/nuvolabase/orientdb/wiki/Java-Tutorial:-Introduction) </td>
+  <td> [Node.js](https://github.com/gabipetrovay/node-orientdb/wiki/Blog-Tutorial-with-ExpressJS-and-OrientDB)</td>
+  <td> [.NET](https://github.com/yojimbo87/OrientDB-NET.binary/wiki) </td>
+  <td> [More Languages](Programming-Language-Bindings) </td>
 </tr>
 </table>
 
 ## External tutorials ##
 ### Miscellaneous ####
-- [[Graph-Ed-Tutorial|Graph-Ed-Tutorial]], a step-by-step tutorial to use OrientDB as pure GraphDB starting from the download till the execution of GREMLIN queries
+- [Graph-Ed-Tutorial](Graph-Ed-Tutorial), a step-by-step tutorial to use OrientDB as pure GraphDB starting from the download till the execution of GREMLIN queries
 - [Graph databases OrientDB to the rescue](http://www.odino.org/327/graph-databases-orientdb-to-the-rescue)
 - [Graph in PHP through OrientDB](http://www.odino.org/328/graph-in-php-through-orientdb)
 - [GraphDB with flexible model](http://www.odino.org/346/orientdb-the-graph-db-for-the-web)

@@ -1,4 +1,4 @@
-_**Starting from v 1.4.x this API has been deprecated in favor of [[Graph Database Tinkerpop]].**_
+_**Starting from v 1.4.x this API has been deprecated in favor of [Graph Database Tinkerpop](Graph Database Tinkerpop).**_
 
 
 
@@ -160,10 +160,10 @@ OrientDB comes with a powerful query language based on SQL but with several exte
 ## Query targets
 
 Query can start from one or multiple root nodes. In SQL the queries can have as target only tables. In OrientDB you can use:
-- the entire [[Class|Concepts#class]] (the closest concept to a Relational Table). Example: <code>SELECT FROM v WHERE name = 'test'</code>
-- the entire [[Cluster|Concepts#cluster]] (the physical place where records reside). Example: <code>select from cluster:OGraphVertex WHERE outEdges.size() &gt; 0</code>
-- a single [[RID|Concepts#recordid]]. Example: <code>select from 11:4</code>
-- multiple [[RID|Concepts#recordid]]s. Example: <code>select from [where outEdge.size() &gt; 0</code>
+- the entire [Class](Concepts#class) (the closest concept to a Relational Table). Example: <code>SELECT FROM v WHERE name = 'test'</code>
+- the entire [Cluster](Concepts#cluster) (the physical place where records reside). Example: <code>select from cluster:OGraphVertex WHERE outEdges.size() &gt; 0</code>
+- a single [RID](Concepts#recordid). Example: <code>select from 11:4</code>
+- multiple [RID](Concepts#recordid)s. Example: <code>select from [where outEdge.size() &gt; 0</code>
 - sub-query as target: <code>SELECT FROM ( SELECT FROM v WHERE since IS NOT NULL) WHERE out.size() &gt; 0 </code>
 
 # Traversing
@@ -237,7 +237,7 @@ NOTE: _Set the locking mode after the database has been open or created._
 
 Using the <code>LOCK_MODE.RECORD_LEVEL_LOCKING</code> you have more fine-grained access to the graph locking only the portions you access, but this could raise dead-locks (the timeout expires, so no stall for the application) because multiple resources need to be locked, for example, when you remove an edge.
 
-To avoid to incur into the dire [[OConcurrentModificationException|https://github.com/nuvolabase/orientdb/wiki/Troubleshooting-Java#oconcurrentmodificationexception-cannot-update-record-xy-in-storage-z-because-the-version-is-not-the-latest-probably-you-are-updating-an-old-record-or-it-has-been-modified-by-another-user-dbva-yourvb]] you have to:
+To avoid to incur into the dire [OConcurrentModificationException](https://github.com/nuvolabase/orientdb/wiki/Troubleshooting-Java#oconcurrentmodificationexception-cannot-update-record-xy-in-storage-z-because-the-version-is-not-the-latest-probably-you-are-updating-an-old-record-or-it-has-been-modified-by-another-user-dbva-yourvb) you have to:
 - use the default <code>DATABASE_LEVEL_LOCKING</code> locking mode
 - disable caches. Level1 should be enough if you don't have multiple clients accessing to the remote protocol against the same server, otherwise disable the 2nd level cache as well
 - always refer to the vertices and edges by their RID, never as document instances. The document instances you've in the current thread could be old because another client/thread could have updated them

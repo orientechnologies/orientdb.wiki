@@ -1,4 +1,4 @@
-Control the [[Profiler]].
+Control the [Profiler](Profiler).
 
 ## Syntax
 
@@ -19,4 +19,4 @@ orientdb> profiler on
 orientdb> profiler dump
 ```
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

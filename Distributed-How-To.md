@@ -1,7 +1,7 @@
 <wiki:toc max_depth="4" />
 # Before to start
 
-Before to start the replication between two server nodes assure that both server are in the same [[Clustering]]. To know the cluster configuration type in a OrientDB console:
+Before to start the replication between two server nodes assure that both server are in the same [Clustering](Clustering). To know the cluster configuration type in a OrientDB console:
 ```java
     > cluster status
     

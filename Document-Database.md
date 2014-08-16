@@ -12,7 +12,7 @@ If you're using the Document Database interface connected to a remote server (no
 
 # Introduction
 
-The Orient Document DB is the base of higher-level implementation like [[Object-Database|Object-Database]] and [[Graph-Database|Graph-Database]]. The Document Database API has the following features:
+The Orient Document DB is the base of higher-level implementation like [Object-Database](Object-Database) and [Graph-Database](Graph-Database). The Document Database API has the following features:
 - supports [Multi threads](#Multi-threading) access
 - supports [[#Transactions|Transactions]]
 - supports [queries](#Query)
@@ -116,13 +116,13 @@ To create your own pool build it and call the <code>setup(min, max)</code> metho
 ```
 # Schema
 
-OrientDB can work in schema-full (like RDBMS), schema-less (like many NoSQL Document databases) and in schema-hybrid mode. For more information about the Schema look at the [[Schema]] page.
+OrientDB can work in schema-full (like RDBMS), schema-less (like many NoSQL Document databases) and in schema-hybrid mode. For more information about the Schema look at the [Schema](Schema) page.
 
 To use the schema with documents create the ODocument instance using the <code>ODocument(String className)</code> constructor passing the class name. If the class hasn't been declared, it's created automatically with no fields. This can't work during transaction because schema changes can't be applied in transactional context.
 
 # Security
 
-Few NoSQL solutions supports security. OrientDB does it. To know more about it look at [[Security]].
+Few NoSQL solutions supports security. OrientDB does it. To know more about it look at [Security](Security).
 
 To manage the security get the Security Manager and use it to work with users and roles. Example:
 ```java

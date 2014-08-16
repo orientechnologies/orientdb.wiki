@@ -4,7 +4,7 @@
 
 # Introduction
 
-*NOTE: This API will be deprecated soon. Use [[Graph Database Raw]] or [[Graph Database Tinkerpop]].*
+*NOTE: This API will be deprecated soon. Use [Graph Database Raw](Graph Database Raw) or [Graph Database Tinkerpop](Graph Database Tinkerpop).*
 
 OrientDB provides natively the class [ODatabaseGraphTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/ODatabaseGraphTx.java) to handle graphs in easy way. Furthermore, starting from v. 0.9.22, OrientDB provides an implementation of the [[Tinkerpop stack|Graph-Database-Tinkerpop]]. You can use both APIs together.
 
@@ -125,10 +125,10 @@ OrientDB comes with a powerful query language based on SQL but with several exte
 ## Query targets
 
 Query can start from one or multiple root nodes. In SQL the queries can have as target only tables. In OrientDB you can use:
-- the entire [[Class|Concepts#class]] (the closest concept to a Relational Table). Example: <code>SELECT FROM OGraphVertex WHERE name = 'test'</code>
-- the entire [[Cluster|Concepts#cluster]] (the physical place where records reside). Example: <code>select from cluster:OGraphVertex WHERE outEdges.size() &gt; 0</code>
-- a single [[RID|Concepts#recordid]]. Example: <code>select from 11:4 where any() traverse(0,10) (@class='Profile' && address.city = 'Rome')</code>
-- multiple [[RID|Concepts#recordid]]s. Example: <code>select from [where outEdge.size() &gt; 0</code>
+- the entire [Class](Concepts#class) (the closest concept to a Relational Table). Example: <code>SELECT FROM OGraphVertex WHERE name = 'test'</code>
+- the entire [Cluster](Concepts#cluster) (the physical place where records reside). Example: <code>select from cluster:OGraphVertex WHERE outEdges.size() &gt; 0</code>
+- a single [RID](Concepts#recordid). Example: <code>select from 11:4 where any() traverse(0,10) (@class='Profile' && address.city = 'Rome')</code>
+- multiple [RID](Concepts#recordid)s. Example: <code>select from [where outEdge.size() &gt; 0</code>
 
 ## Traverse operator
 

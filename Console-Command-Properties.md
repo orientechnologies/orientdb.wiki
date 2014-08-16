@@ -25,6 +25,6 @@ properties
 
 ## See also
 
-To change a property value use the [[set|Console-Command-Set]].
+To change a property value use the [set](Console-Command-Set).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

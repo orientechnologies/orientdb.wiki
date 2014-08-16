@@ -12,9 +12,9 @@ RELEASE DATABASE
 ```
 
 ## See also
-- [[Freeze Database|Console-Command-Freeze-Db]], to freeze a database
-- [[SQL commands|SQL]]
-- [[Console-Commands|Console-Commands]]
+- [Freeze Database](Console-Command-Freeze-Db), to freeze a database
+- [SQL commands](SQL)
+- [Console-Commands](Console-Commands)
 
 
 

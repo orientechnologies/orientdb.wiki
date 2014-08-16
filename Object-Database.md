@@ -217,7 +217,7 @@ Example:
     animal = db.save( animal );
 ```
 
-Note that the behaviour depends by the transaction begun if any. See [[Transactions]]
+Note that the behaviour depends by the transaction begun if any. See [Transactions](Transactions)
 
 ## Browse all the records in a cluster
 
@@ -247,7 +247,7 @@ Note that the behaviour depends by the transaction begun if any. See [[Transacti
 
 ## Update an object
 
-Any proxied object can be updated using the Java language and then calling the db.save() method to synchronize the changes to the repository. Behaviour depends by the transaction begun if any. See [[Transactions]].
+Any proxied object can be updated using the Java language and then calling the db.save() method to synchronize the changes to the repository. Behaviour depends by the transaction begun if any. See [Transactions](Transactions).
 
 ```java
     animal.setLocation( "Nairobi" );
@@ -269,7 +269,7 @@ If the db.save() method is called with a non-proxied object the database will cr
 
 ## Delete an object
 
-To delete an object call the db.delete() method on a proxied object. If called on a non-proxied object the database won't do anything. Behaviour also depends by the transaction begun if any. See [[Transactions]].
+To delete an object call the db.delete() method on a proxied object. If called on a non-proxied object the database won't do anything. Behaviour also depends by the transaction begun if any. See [Transactions](Transactions).
 
 ```java
     db.delete( animal );
@@ -385,7 +385,7 @@ The boolean parameter works the same as with the detach() method.
 
 Although OrientDB is part of NoSQL databases, supports the SQL engine, or at least a subset of it with such extensions to work with objects and graphs.
 
-To know more about the SQL syntax supported go to: [[SQL-Query|SQL-Query]].
+To know more about the SQL syntax supported go to: [SQL-Query](SQL-Query).
 
 Example:
 
@@ -396,7 +396,7 @@ Example:
 
 ### Right usage of the graph
 
-OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [[Pivoting|Pivoting-With-Query]].
+OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query).
 
 ### SQL Commands
 
@@ -407,7 +407,7 @@ To execute SQL commands use the <code>command()</code> method passing a OCommand
       new OCommandSQL("update Animal set sold = false")).execute();
 ```
 
-See all the [[SQL Commands|SQL]].
+See all the [SQL Commands](SQL).
 
 
 ## Get the ODocument from a POJO

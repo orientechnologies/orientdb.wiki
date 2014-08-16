@@ -19,7 +19,7 @@ Where:
  - database.class, as the access to the records contained in a class. Use <code>**</code> to indicate all the classes
  - database.cluster, as the access to the records contained in a cluster. Use <code>**</code> to indicate all the clusters
  - database.query, as the ability to execute query (READ is enought)
- - database.command, as the ability to execute SQL commands. CREATE is for [[SQL-Insert|SQL-Insert]], READ is for [[SQL SELECT|SQL-Query]], UPDATE for [[SQL-Update|SQL-Update]] and DELETE is for [[SQL-Delete|SQL-Delete]]
+ - database.command, as the ability to execute SQL commands. CREATE is for [SQL-Insert](SQL-Insert), READ is for [SQL SELECT](SQL-Query), UPDATE for [SQL-Update](SQL-Update) and DELETE is for [SQL-Delete](SQL-Delete)
  - database.config, as the ability to access to the configuration. Valid permissions are READ and UPDATE
  - database.hook.record, as the ability to set hooks
  - server.admin, as the ability to access to the server resources
@@ -34,4 +34,4 @@ REVOKE delete ON database.cluster.* TO backoffice
 ```
 
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).
