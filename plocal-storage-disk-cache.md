@@ -1,3 +1,5 @@
+# PLocal Disk-Cache
+
 OrientDB Disk cache consists of two separate cache components that work together:
 - **Read Cache**, based on [2Q](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.54.392) cache algorithm
 - **Write Cache**, based on [WOW](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.108.8729) cache algorithm
@@ -75,10 +77,10 @@ So we have:
 * a1in - [7]
 * a1out - [6, 5]
 
-We reached state when queues can not grow any more so we reached stable, from point of view of memory distribution, state.   
+We reached state when queues can not grow any more so we reached stable, from point of view of memory distribution, state.
 
 This is the used algorithm in pseudo code:
-<pre> 
+<pre>
 On accessing a page X
 begin:
  if X is in Am then
@@ -92,7 +94,7 @@ else
  removeColdestPageIfNeeded
  add X to the head of A1in
 end if
-end 
+end
 
 removeColdestPageIfNeeded
 begin
@@ -110,7 +112,7 @@ begin
  end if
 end
 </pre>
- 
+
 ## Write cache
 
 The main target of the write cache is to eliminate disk I/O overhead, by using the following approaches:
@@ -125,13 +127,13 @@ Add changed page in cache:
 <pre>
 begin
  try to find page in page group.
- if such page exist 
+ if such page exist
   replace page in page group
-  set group's "recency bit" to true 
+  set group's "recency bit" to true
  end if
  else
   add page group
-  set group's "recency bit" to true 
+  set group's "recency bit" to true
  end if
 end
 </pre>
@@ -141,8 +143,8 @@ On periodical background flush
 begin
  calculate amount of groups to flush
  start from group next to flushed in previous flush iteration
- set "force sync" flag to false 
- 
+ set "force sync" flag to false
+
  for each group
   if "recency bit" set to true and "force sync" set to false
    set "recency bit" to false
@@ -150,9 +152,9 @@ begin
    flush pages in group
    remove group from ring buffer
   end if
- end for 
+ end for
 
-  if we need to flush more than one group and not all of them are flushed repeat "flush loop" with "force sync" flag set to true. 
+  if we need to flush more than one group and not all of them are flushed repeat "flush loop" with "force sync" flag set to true.
 end
 </pre>
 
@@ -160,7 +162,7 @@ The collection of groups to flush is calculated in following way:
 
 1. if amount of RAM consumed by pages is less than 80%, then 1 group is flushed.
 2. if amount of RAM consumed by pages is more than 80%, then 20% of groups is flushed.
-3. if amount of RAM consumed by pages is more than 90%, then 40% of groups is flushed. 
+3. if amount of RAM consumed by pages is more than 90%, then 40% of groups is flushed.
 
 ## Interaction between Read and Write Caches
 
@@ -173,4 +175,4 @@ Page which is used by storage data structure (such as cluster or index) can not 
 
 When a page is changed, the cache page pointer (data structure which is called OCacheEntry) is marked as dirty by cache user before release. If cache page is dirty it is put in write cache by read cache during call of OReadWriteDiskCache#release() method. Strictly speaking memory content of page is not copied, it will be too  slow, but pointer to the page is passed. This pointer (OCachePointer) tracks amount of referents if no one references this pointer, it frees referenced page.
 
-Obviously caches work in multithreaded environment, so to prevent data inconsistencies each page is not accessed directly. Read cache returns data structure which is called cache pointer. This pointer contains pointer to the page and lock object. Cache user should acquire read or write lock before it will use this page. The same read lock is acquired by write cache for each page in group before flush, so inconsistent data will not be flushed to the disk. There is interesting nuance here, write cache tries to acquire read lock and if it is used by cache user it will not wait but will try to flush other group. 
+Obviously caches work in multithreaded environment, so to prevent data inconsistencies each page is not accessed directly. Read cache returns data structure which is called cache pointer. This pointer contains pointer to the page and lock object. Cache user should acquire read or write lock before it will use this page. The same read lock is acquired by write cache for each page in group before flush, so inconsistent data will not be flushed to the disk. There is interesting nuance here, write cache tries to acquire read lock and if it is used by cache user it will not wait but will try to flush other group.

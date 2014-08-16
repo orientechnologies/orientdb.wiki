@@ -1,3 +1,5 @@
+# PLocal Engine
+
 Paginated Local storage engine, also called as **"plocal"**, is intended to be used as durable replacement of the previous [local storage](local storage).
 
 plocal storage is based on principle that using disk cache which contains disk data that are split by fixed size portions (pages) and write ahead logging approach (when changes in page are logged first in so called durable storage) we can achieve following characteristics:
@@ -7,7 +9,7 @@ plocal storage is based on principle that using disk cache which contains disk d
 
 Using write ahead log and page based cache we can achieve durability/performance trade off. We do not need to flush every page to the disk so we will avoid costly random I/O operations as much as possible and still can achieve durability using much cheaper append only I/O operations.
 
-From all given above we can conclude one more advantage of plocal against local - it has much faster transactions implementation. In order achieve durability on local storage we should set tx.commit.synch property to true (perform synchronization of disk cache on each transaction commit) which of course makes 
+From all given above we can conclude one more advantage of plocal against local - it has much faster transactions implementation. In order achieve durability on local storage we should set tx.commit.synch property to true (perform synchronization of disk cache on each transaction commit) which of course makes
 create/update/delete operations inside transaction pretty slow.
 
 Lets go deeper in implementation of both storages.
@@ -25,9 +27,9 @@ When storage is crashed it finds last data check point and restores data from th
 
 There are two kind of check points full check point and fuzzy check point.
 The full check point is simple disk cache flush it is performed when cluster is added to storage or cluster attributes are changed, also this check point is performed during storage close.
- 
-Fuzzy checkpoint is completely different (it is under implementation yet). 
-During this checkpoint we do not flush disk cache we just store the position of last operation in write ahead log which is for sure flushed to the disk. 
+
+Fuzzy checkpoint is completely different (it is under implementation yet).
+During this checkpoint we do not flush disk cache we just store the position of last operation in write ahead log which is for sure flushed to the disk.
 When we restore data after crash we find this position in WAL and restore all operations from it.
 Fuzzy check points are much faster and will be performed each hour.
 
@@ -41,7 +43,7 @@ When fuzzy check points will be implemented we will cut unneeded part of WAL dur
 We plan to finish fuzzy checkpoints during a month.
 
 But whether we use fuzzy checkpoints or not we can not append to the WAL forever.
-WAL is split by segments, when WAL size is exceed maximum allowed size the oldest WAL segment will be deleted and new empty one will be created. 
+WAL is split by segments, when WAL size is exceed maximum allowed size the oldest WAL segment will be deleted and new empty one will be created.
 
 The segments size are controlled by storage.wal.maxSegmentSize parameter in megabytes.
 The maximum WAL size is set by property storage.wal.maxSize parameter in megabytes.
@@ -59,4 +61,4 @@ Placing of part of the record on new page requires to log in WAL not only new bu
 
 Default value for both parameters are 1.2.
 
-3. USE_WAL if you prefer that some clusters will be faster but not durable you can set this parameter to false. 
+3. USE_WAL if you prefer that some clusters will be faster but not durable you can set this parameter to false.

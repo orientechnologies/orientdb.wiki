@@ -1,3 +1,5 @@
+# PLocal WAL (Journal)
+
 Write Ahead Log, **WAL** form now, is operation log which is used to store data about operations which were performed on disk cache page. WAL is enabled by default.
 
 You could disable the journal (WAL) for some operations where reliability is not necessary:
@@ -8,7 +10,7 @@ You could disable the journal (WAL) for some operations where reliability is not
 This log is not high level log, which is used to log operations on record level. During each page change following values are stored:
 
 1. offset and length of chunk of bytes which was changed.
-2. previous value of chunk of bytes. 
+2. previous value of chunk of bytes.
 3. replaced (new) value of chunk of bytes.
 
 As you can see WAL contains not logical but raw (in form of chunk of bytes) presentation of data which was/is contained inside of page. Such format of record of write ahead log allows to apply the same changes to the page several times and as result allows do not flush cache content after each TX operation but do such flush on demand and flush only chosen pages instead of whole cache. The second advantage is following if storage is crashed during data restore operation it can be restored again , again and again.
@@ -22,7 +24,7 @@ Storage is crashed during the middle of page flush, which does not mean that fir
 
 During data restore we apply all operations stored in WAL one by one, which means that we set first 10 bytes of changed page and then last 10 bytes of this page. So the changed page will have correct state does not matter whether it's state was flushed to the disk or not.
 
-WAL file is split on pages and segments, each page contains in header CRC32 code of page content and "magic number". 
+WAL file is split on pages and segments, each page contains in header CRC32 code of page content and "magic number".
 When operation records are logged to WAL they are serialized and binary content appended to the current page, if it is not enough space left in page to accommodate binary presentation of whole record, the part of binary content (which does not fit inside of current page) will be put inside of next record. It is important to avoid gaps (free space) inside of pages. As any other files WAL can be corrupted because of power failure and detection of gaps inside WAL pages is one of the approaches how database separates  broken and "healthy" WAL pages. More about this later.
 
 Any operation may include not single but several pages, to avoid data inconsistency all operations on several records inside of one logical operation are considered as single atomic operation.
@@ -46,7 +48,7 @@ These records contain following fields:
    2. page index and file id of changed page.
    3. Page changes itself.
    4. LSN of change which was applied to the current page before given one - prevLSN.
- 
+
 The last record's type (page changes container) contains field (d. item) which deserves additional explanation. Each cache page contains following "system" fields:
 
 1. CRC32 code of the rest of content.
@@ -70,10 +72,10 @@ when "atomic operation end" record was found
     go through all atomic operation records from first to last, apply all page changes, set page LSN to the LSN of applied WAL record.
   else
     go through all atomic operation records from last to first, set old page's content, set page LSN to the WALRecord.prevLSN value.
-  endif       
-end 
-</pre> 
-  
+  endif
+end
+</pre>
+
 As it is written before WAL files are usual files and they can be flushed only partially if power is switched off during WAL cache flush. There are two cases how WAL pages can be broken:
 
 1. Pages are flushed partially.
@@ -89,6 +91,6 @@ lets suppose we have 3 pages after 2-nd (broken) flush. First and first half of 
 Because second flush was interrupted by power failure we can have two possible states:
 
 1. Second half of page was flushed but third was not. It is easy to detect by checking CRC and magic number values.
-2. Second half of page is not flushed but third page is flushed. In such case CRC and magic number values will be correct and we can not use them instead of this when we read WAL page we check if this page has free space if it has then we check if this is last page if it is not we mark this WAL page as broken.         
-  
-               
+2. Second half of page is not flushed but third page is flushed. In such case CRC and magic number values will be correct and we can not use them instead of this when we read WAL page we check if this page has free space if it has then we check if this is last page if it is not we mark this WAL page as broken.
+
+

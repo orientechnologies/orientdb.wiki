@@ -1,6 +1,8 @@
+# Local Storage (Deprecated)
+
 Local storage is the first version of disk-based storage engine, but has been replaced by [plocal](Paginated Local Storage). Don't create new databases using **local**, but rather [plocal](Paginated Local Storage). Local storage has been kept only for compatibility purpose.
 
-A **local** storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_Segment). 
+A **local** storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_Segment).
 
 ![](http://www.orientdb.org/images/orientdb-storage.png)
 
@@ -13,7 +15,7 @@ For example, if you create the "Person" cluster, the following files will be cre
 - person.0.ocl
 - person.och
 
-The first file contains the pointers to the record content in ODA (OrientDB Data Segment). The '0' in the name indicates that more successive data files can be created for this cluster. You can split a physical cluster into multiple real files. This behavior depends on your configuration. When a cluster file is full, a new file will be used. 
+The first file contains the pointers to the record content in ODA (OrientDB Data Segment). The '0' in the name indicates that more successive data files can be created for this cluster. You can split a physical cluster into multiple real files. This behavior depends on your configuration. When a cluster file is full, a new file will be used.
 
 The second file is the "Hole" file that stores the holes in the cluster caused by deleted data.
 
