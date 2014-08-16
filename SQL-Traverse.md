@@ -1,3 +1,5 @@
+# SQL Traverse
+
 Traverse is a special command that retrieves the connected records crossing the relationships. This command works not only with graph API but at document level. This means you can traverse relationships between invoice and customers without the need to model the domain using the Graph API.
 
 To know more look at [Java-Traverse](Java-Traverse) page.
@@ -13,16 +15,16 @@ TRAVERSE <[class.]field>|*|any()|all()
          [STRATEGY <strategy>]
 ```
 
-- **[fields](#Fields)** are the list of fields you want to traverse.
+- **[fields](#Fields)** are the list of fields you want to traverse
 - **[target](#Target)** can be a class, one or more clusters, a single [RID](Concepts#recordid), a set of [RID](Concepts#recordid)s or another command like another TRAVERSE (as recursion) or a [SELECT](SQL-Query)
 - **[LET](SQL-Query#let_block)** is the part that bind context variables to be used in projections, conditions or sub-queries
-- **[while](SQL-Where)** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using <code>$depth &lt; &lt;x&gt;</code> where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
+- **[while](SQL-Where)** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using `$depth` where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
 - **max-records** sets the maximum result the command can return
 - **[strategy](Java-Traverse#traversing-strategies)**, to specify how to traverse the graph
 
 ### Fields
 
-Are the list of fields you want to traverse. If <code>*</code>, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [Polymorphism](Inheritance) is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
+Are the list of fields you want to traverse. If `*`, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [Polymorphism](Inheritance) is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
 
 Field names are case-sensitive, classes not.
 
@@ -158,9 +160,9 @@ This can be rewritten using the most power TRAVERSE command:
 ```sql
     select from Profile
     let $temp = (
-      select from ( 
-        traverse * from $current while $depth <= 3 
-      ) 
+      select from (
+        traverse * from $current while $depth <= 3
+      )
       where city = 'Rome'
     )
     where $temp.size() > 0

@@ -31,7 +31,7 @@ This wiki is the main source of documentation for developers working with (or co
 - [Backup and Restore](Backup and Restore)
 - [Export and Import](Export and Import)
 
-### Quick References
+### Quick References
 - [Console](Console-Commands)
 - [Studio](https://github.com/orientechnologies/orientdb-studio/wiki) web tool
 - [Workbench](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) (Enterprise Edition)

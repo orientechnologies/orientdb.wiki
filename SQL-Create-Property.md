@@ -1,3 +1,5 @@
+# SQL Create Property
+
 The **SQL Create Property** command creates a new property in the schema. You need to create the class before.
 
 ## Syntax
