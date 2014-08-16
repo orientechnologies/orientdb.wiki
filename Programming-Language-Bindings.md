@@ -15,8 +15,8 @@ This is the list of the known drivers to use OrientDB through different language
     <th>Description</th>
 </tr>
 <tr>
-    <td rowspan="2" >
-        <center><a href="https://en.wikipedia.org/wiki/Java_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Java_logo_and_wordmark.svg/300px-Java_logo_and_wordmark.svg.png" alt="JAVA" height="50px"/></a></center>
+    <td rowspan="2">
+      <center><a href="https://en.wikipedia.org/wiki/Java_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Java_logo_and_wordmark.svg/300px-Java_logo_and_wordmark.svg.png" alt="JAVA" height="50px"/></a></center>
     </td>
     <td><a href="https://github.com/orientechnologies/orientdb/wiki/Java-API">Java&nbsp;(native)&nbsp;API</a></td>
     <td>Native</td>
@@ -26,14 +26,6 @@ This is the list of the known drivers to use OrientDB through different language
     <td><a href="https://github.com/orientechnologies/orientdb/wiki/JDBC">JDBC driver</a></td>
     <td>Native</td>
     <td>For legacy and reporting/Business Intelligence applications and <a href="https://github.com/kirpi4ik/orientdb-jca">JCA&nbsp;integration</a> for J2EE containers</td>
-</tr>
-<tr>
-    <td rowspan="3">
-        <center><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></center>
-    </td>
-    <td><a href="https://github.com/codemix/oriento">Oriento</a></td>
-    <td>Native</td>
-    <td>Binary protocol, new branch that has been updated with the latest functionality. Tested on 1.7.0. Branched from <a href="https://github.com/nitrog7/node-orientdb">node-orientdb</a></td>
 </tr>
 <tr>
     <td rowspan="2">
@@ -49,6 +41,13 @@ This is the list of the known drivers to use OrientDB through different language
     <td>This driver mimics the [Blueprints](https://github.com/orientechnologies/orientdb/wiki/Graph-Database-Tinkerpop) interface. Use this driver if you're working against graphs.</td>
 </tr>
 <tr>
+    <td rowspan="3">
+        <center><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/codemix/oriento">Oriento</a></td>
+    <td>Native</td>
+    <td>Binary protocol, new branch that has been updated with the latest functionality. Tested on 1.7.0. Branched from <a href="https://github.com/nitrog7/node-orientdb">node-orientdb</a></td>
+</tr><tr>
     <td><a href="https://github.com/Havelaer/node-orientdb-http">node-orientdb-http</a></td>
     <td>HTTP</td>
     <td>RESTful HTTP protocol. Tested on 1.6.1</td>
@@ -68,7 +67,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td>Scala runs on top of JVM and it's fully compatible with Java applications like OrientDB</td>
 </tr>
 <tr>
-    <td>[Scala page](Scala-Language)</td>
+    <td>< href="https://github.com/orientechnologies/orientdb/Scala-Language">Scala page</a></td>
     <td>Native</td>
     <td>Offers suggestions and examples to use it without pains</td>
 </tr>
