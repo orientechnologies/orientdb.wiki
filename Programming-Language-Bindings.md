@@ -107,7 +107,7 @@ This is the list of the known drivers to use OrientDB through different language
 
 <tr>
     <td rowspan="3">
-        <center><a href="http://www.ruby-lang.org"><img src="http://www.ruby-lang.org/images/logo.gif" alt="Ruby" height="50px"/></a></center>
+        <center><a href="http://www.ruby-lang.org"><img src="http://www.ruby-lang.org/images/logo.gif" alt="Ruby" height="35px"/></a></center>
     </td>
     <td><a href="https://github.com/aemadrid/orientdb-jruby">OrientDB-JRuby</a></td>
     <td>Native</td>
@@ -140,7 +140,7 @@ This is the list of the known drivers to use OrientDB through different language
 
 <tr>
     <td rowspan="3">
-        <center><a href="http://www.python.org"><img src="http://www.python.org/images/python-logo.gif" alt="Python" height="50px"/></a></center>
+        <center><a href="http://www.python.org"><img src="http://www.python.org/images/python-logo.gif" alt="Python" height="35px"/></a></center>
     </td>
     <td><a href="https://github.com/mogui/pyorient">PyOrient</a></td>
     <td>Binary</td>
@@ -173,7 +173,7 @@ This is the list of the known drivers to use OrientDB through different language
 
 <tr>
     <td rowspan="1">
-        <center><a href="http://wuman.github.com/orientdb-android"><img src="https://github.com/wuman/orientdb-android/raw/master/doc/images/orientdb-android-logo.png" alt="Android" height="50px"/></a></center>
+        <center><a href="http://wuman.github.com/orientdb-android"><img src="https://github.com/wuman/orientdb-android/raw/master/doc/images/orientdb-android-logo.png" alt="Android" height="35px"/></a></center>
     </td>
     <td><a href="http://wuman.github.com/orientdb-android">OrientDB Android</a></td>
     <td></td>
