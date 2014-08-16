@@ -1,3 +1,5 @@
+[[http://www.orientdb.org/images/orientdb_logo_mid.png]
+
 Welcome to **OrientDB** - the Open Source NoSQL DBMS with the features of both Document and Graph DBMSs.
 
 This wiki is the main source of documentation for developers working with (or contributing to) the OrientDB project. If this is your first time hearing about OrientDB, we recommend starting with the [Orient Technologies](http://www.orientechnologies.com) website.
