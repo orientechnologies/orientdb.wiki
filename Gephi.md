@@ -72,9 +72,6 @@ Executed on "localhost" against the "demo" database + encoding becomes:
 http://localhost:2480/gephi/demo/sql/select%20from%20V%20where%20out.size()%20%3E%200/1000
 ```
 
-This is the output:
-![image](https://gephi.org/wp-content/themes/gephi/images/screenshots/layout2.png)
-
 ## GREMLIN language
 
 To use the powerful GREMLIN language to retrieve the graph or a portion of it use **<code>gremlin</code>** as language. For more information look at the [GREMLIN syntax](Gremlin).
