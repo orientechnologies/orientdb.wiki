@@ -1,4 +1,4 @@
-[[http://www.orientdb.org/images/orientdb_logo_mid.png]
+[[http://www.orientdb.org/images/orientdb_logo_mid.png]]
 
 Welcome to **OrientDB** - the Open Source NoSQL DBMS with the features of both Document and Graph DBMSs.
 
