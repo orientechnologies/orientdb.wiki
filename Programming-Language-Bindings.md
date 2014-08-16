@@ -27,7 +27,14 @@ This is the list of the known drivers to use OrientDB through different language
     <td>Native</td>
     <td>For legacy and reporting/Business Intelligence applications and <a href="https://github.com/kirpi4ik/orientdb-jca">JCA&nbsp;integration</a> for J2EE containers</td>
 </tr>
-
+<tr>
+    <td rowspan="3">
+        <center><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/codemix/oriento">Oriento</a></td>
+    <td>Native</td>
+    <td>Binary protocol, new branch that has been updated with the latest functionality. Tested on 1.7.0. Branched from <a href="https://github.com/nitrog7/node-orientdb">node-orientdb</a></td>
+</tr>
 <tr>
     <td rowspan="2">
         <center><a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" alt="JavaScript" height="50px"/></a></center>
@@ -37,17 +44,9 @@ This is the list of the known drivers to use OrientDB through different language
     <td>This driver is the simpler way to use OrientDB from JS</td>
 </tr>
 <tr>
-    <td>[Javascript Graph Driver](https://github.com/orientechnologies/orientdb-js)</td>
+    <td><a href="https://github.com/orientechnologies/orientdb-js">Javascript Graph Driver</a></td>
     <td>HTTP</td>
     <td>This driver mimics the [Blueprints](https://github.com/orientechnologies/orientdb/wiki/Graph-Database-Tinkerpop) interface. Use this driver if you're working against graphs.</td>
-</tr>
-<tr>
-    <td rowspan="3">
-        <center><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></center>
-    </td>
-    <td><a href="https://github.com/codemix/oriento">Oriento</a></td>
-    <td>Native</td>
-    <td>Binary protocol, new branch that has been updated with the latest functionality. Tested on 1.7.0. Branched from <a href="https://github.com/nitrog7/node-orientdb">node-orientdb</a></td>
 </tr>
 <tr>
     <td><a href="https://github.com/Havelaer/node-orientdb-http">node-orientdb-http</a></td>
