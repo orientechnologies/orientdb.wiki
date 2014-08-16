@@ -1,6 +1,4 @@
-# Create partitioned graphs
-
-# Introduction
+# Partitioned graphs
 
 This tutorial explains step-by-step how to create partitioned graphs using the [Record Level Security](Security#record_level_security) feature introduced in OrientDB 1.2.0. This feature is so powerful we can totally separate database's records as sand-boxes where each "Restricted" records can't be accessed by non authorized users. This tutorial demonstrates this sand-boxes works well also with the GraphDB API and the [TinkerPop stack](Graph-Database-Tinkerpop). Partitioning graphs allows to build real [Multi-tenant](http://en.wikipedia.org/wiki/Multitenancy) applications in a breeze.
 
@@ -8,10 +6,7 @@ Requirements:
 - OrientDB 1.2.0-SNAPSHOT or major
 - TinkerPop Blueprints 2.2.0 or major.
 
-**Index of contents**
-<wiki:toc max_depth="4" />
-
-# Create a new empty graph database
+## Create a new empty graph database
 
 First open the console of the GraphDB Edition and create the new database "blog" of type "graph" against the local file-system:
 ```java
@@ -28,7 +23,7 @@ Database created successfully.
 
 Current database is: local:../databases/blog
 ```
-# Enable graph partitioning
+## Enable graph partitioning
 
 Now turn on partitioning against graph by letting classes V (Vertex) and E (Edge) to extend the éORestricted* class. In this way any access to Vertex and Edge instances can be restricted:
 
@@ -41,7 +36,7 @@ orientdb> alter class E superclass orestricted
 
 Class updated successfully
 ```
-# Create 2 users
+## Create 2 users
 
 Now let's go creating 2 users: "luca" and "steve". First ask the current roles in database to know the "writer" role's rid:
 ```java
@@ -68,7 +63,7 @@ orientdb> insert into ouser set name = 'steve', status = 'ACTIVE', password = 's
 Inserted record 'OUser#5:3{name:steve,password:{SHA-256}F148389D080CFE85952998A8A367E2F7EAF35F2D72D2599A5B0412FE4094D65C,roles:[1]} v1' in 0,001000 sec(s).
 
 ```
-# Create a simple graph as user 'Luca'
+## Create a simple graph as user 'Luca'
 
 Now it's time to disconnect and reconnect to the blog database using the new "luca" user:
 ```java
@@ -108,7 +103,7 @@ orientdb> select from v
 
 2 item(s) found. Query executed in 0.034 sec(s).
 ```
-# Create a simple graph as user 'Steve'
+## Create a simple graph as user 'Steve'
 
 Now let's connect to the database using the 'Steve' user and check if there are vertices:
 ```java
@@ -163,7 +158,7 @@ Error: java.lang.IllegalArgumentException: Source vertex '#9:0' does not exist
 
 The partition is totally isolated and OrientDB thinks the vertex doesn't exist while it's present, but invisible to the current user.
 
-# !TinkerPop Stack
+## TinkerPop Stack
 
 [Record Level Security](Security#record_level_security) feature is very powerful because acts at low level inside the OrientDB engine. This is why everything works like a charm, even the [TinkerPop stack](Graph-Database-Tinkerpop).
 

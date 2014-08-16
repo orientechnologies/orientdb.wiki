@@ -1,4 +1,6 @@
-To use the TinkerPop Graph Database interface you must include these jars in your classpath:
+# Graph API
+
+To use the Graph API include the following jars in your classpath:
 ```
 orient-commons-*.jar
 orientdb-core-*.jar
@@ -6,7 +8,7 @@ blueprints-core-*.jar
 blueprints-orient-graph-*.jar / orientdb-graphdb-*.jar (depending on version)
 ```
 
-If you're using the TinkerPop Graph Database interface connected to a remote server (not local/plocal/memory modes) include also:
+If you're connected to a remote server (not local/plocal/memory modes) include also:
 ```
 orientdb-client-*.jar
 orientdb-enterprise-*.jar
@@ -72,7 +74,7 @@ OrientGraphFactory factory = new OrientGraphFactory("plocal:C:/temp/graph/db").s
 OrientGraph graph = factory.getTx();
 try {
   ...
-    
+
 } finally {
    graph.shutdown();
 }
@@ -121,10 +123,10 @@ Example:
 ```java
 Vertex luca = graph.addVertex(null);
 luca.setProperty("name", "Luca");
-    
+
 Vertex marko = graph.addVertex(null);
 marko.setProperty("name", "Marko");
-    
+
 Edge lucaKnowsMarko = graph.addEdge(null, luca, marko, "knows");
 System.out.println("Created edge: " + lucaKnowsMarko.getId());
 ```
@@ -178,18 +180,18 @@ Example:
 ```java
 vertex2.setProperty("x", 30.0f);
 vertex2.setProperty("y", ((float) vertex1.getProperty( "y" )) / 2);
-    
+
 for (String property : vertex2.getPropertyKeys()) {
       System.out.println("Property: " + property + "=" + vertex2.getProperty(property));
 }
-    
+
 vertex1.removeProperty("y");
 ```
 
 ### Setting multiple properties
 
 *Blueprints extension*
-OrientDB Blueprints implementation supports setting of multiple properties in one shot against Vertices and Edges. This improves performance avoiding to save the graph element at every property set: 
+OrientDB Blueprints implementation supports setting of multiple properties in one shot against Vertices and Edges. This improves performance avoiding to save the graph element at every property set:
 [setProperties(Object ...)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#setProperties(java.lang.Object...)). Example:
 
 ```java
@@ -348,7 +350,7 @@ for (Edge e : loadedPerson.getEdges(Direction.OUT, "Photos")) {
 To access to the underlying edge list you've to use the Document Database API. Example to swap 10th photo with last one.
 
 ```java
-// REPLACE EDGE Photos 
+// REPLACE EDGE Photos
 List<ODocument> photos = loadedPerson.getRecord().field("out_Photos");
 photos.add(photos.remove(9));
 ```
@@ -437,7 +439,7 @@ Starting from v.1.5 transactions auto retry if a timeout exception occurs. This 
 ((OTransactionOptimistic) graph.getRawGraph().getTransaction()).setAutoRetries( 0 );
 ```
 
-## Execute commands 
+## Execute commands
 OrientDB Blueprints implementation allows to execute commands using SQL, Javascript and all the other supported languages.
 
 ### SQL queries
@@ -461,10 +463,10 @@ To execute asynchronous query:
 graph.command(
           new OSQLAsynchQuery<Vertex>("select from Member",
             new OCommandResultListener() {
-              int resultCount =0; 
+              int resultCount =0;
               @Override
               public boolean result(Object iRecord) {
-                resultCount++; 
+                resultCount++;
                 Vertex doc = graph.getVertex( iRecord );
                return resultCount < 100;
               }
@@ -519,7 +521,7 @@ Example:
 ```java
 final OrientGraph graph = new OrientGraph("plocal:C:/temp/graph/db");
 try {
-  List<ODocument> result = graph.getRawGraph().query( 
+  List<ODocument> result = graph.getRawGraph().query(
                                    new OSQLSynchQuery("select from V where color = 'red'"));
 } finally {
   graph.shutdown();

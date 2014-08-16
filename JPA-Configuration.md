@@ -2,7 +2,7 @@
 
 There are two ways to configure OrientDB JPA
 
-#XML
+## Configuration
 The first - do it through /META-INF/persistence.xml
 Folowing OrientDB properties are supported as for now:
 
@@ -33,10 +33,10 @@ Example:
 	</persistence-unit>
 </persistence>
 ```
-#Programmatic
+## Programmatic
 The second one is programmatic:
 
-##Guice example
+### Guice example
 
 ```java
 com.google.inject.persist.jpa.JpaPersistModule.properties(Properties)
@@ -73,7 +73,7 @@ public class GuiceServletConfig extends GuiceServletContextListener {
 }
 ```
 
-##Native example
+### Native example
 ```java
 // OPEN THE DATABASE
 OObjectDatabaseTx db = new OObjectDatabaseTx ("remote:localhost/petshop").open("admin", "admin");
@@ -85,8 +85,7 @@ db.getEntityManager().registerEntityClasses("foo.domain");
 DB properties, that were passed programmatically, will overwrite parsed from XML ones
 
 
-
-# Note
+## Note
 Config parser checks persistence.xml with validation schemes (XSD), so configuration file must be valid.
 
 [1.0](https://github.com/orientechnologies/orientdb/blob/develop/object/src/main/resources/META-INF/persistence/persistence_1_0.xsd), [2.0](https://github.com/orientechnologies/orientdb/blob/develop/object/src/main/resources/META-INF/persistence/persistence_2_0.xsd) and [2.1](https://github.com/orientechnologies/orientdb/blob/develop/object/src/main/resources/META-INF/persistence/persistence_2_1.xsd) XSD schemes are supported.

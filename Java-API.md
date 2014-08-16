@@ -1,4 +1,6 @@
-OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter. 
+# Java API
+
+OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter.
 
 ## Architecture of components
 

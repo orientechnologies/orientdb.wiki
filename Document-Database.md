@@ -1,6 +1,6 @@
 # Document API
 
-To use the Document Database interface you must include these jars in your classpath:
+To use the Document API include the following jars in your classpath:
 ```
     orient-commons-*.jar
     orientdb-core-*.jar

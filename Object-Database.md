@@ -4,7 +4,7 @@
 
 # Requirements
 
-To use the Object Database interface you must include these jars in your classpath:
+To use the Object APi include the following jars in your classpath:
 ```java
 orient-commons-*.jar
 orientdb-core-*.jar

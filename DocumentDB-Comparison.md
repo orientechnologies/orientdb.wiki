@@ -1,12 +1,10 @@
-# Comparison between OrientDB and other DocumentDB products
-
-# Introduction
+# Document Database Comparison
 
 This is a comparison page between OrientDB and other DocumentDB projects . To know more about the comparison of OrientDB against GraphDBs look at this [comparison](GraphDB-Comparison).
 
 *NOTE: If any information about any product is not updated or wrong, please send an email to the committers with the link of the source of the right information. Thanks!*
 
-# Features matrix
+## Features matrix
 
 <table>
   <tr><th>Feature</th><th>OrientDB</th><th>MongoDB</th><th>CouchDB</th></tr>
