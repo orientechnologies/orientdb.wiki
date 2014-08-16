@@ -1,3 +1,5 @@
+# Rexster
+
 [Rexster](https://github.com/tinkerpop/rexster/wiki/) provides a RESTful shell to any Blueprints-complaint graph database. This HTTP web service provides: a set of standard low-level GET, POST, and DELETE methods, a flexible extension model which allows plug-in like development for external services (such as ad-hoc graph queries through Gremlin), and a browser-based interface called The Dog House.
 
 A graph database hosted in the OrientDB can be configured in Rexster and then accessed using the standard RESTful interface powered by the Rexster web server.
@@ -59,7 +61,7 @@ The `<graph-file>` element reports the URL to the OrientDB database Rexster is e
 - `plocal:*path-to-db*`, if the graph can be accessed over the file system (e.g. `plocal:/tmp/graph/db`)
 - `remote:*url-to-db*`, if the graph can be accessed over the network and/or if you want to enable multiple accesses to the graph (e.g. `remote:localhost/mydb`)
 - `memory:*db-name*`, if the graph resides in memory only. Updates to this kind of graph are never persistent and when the OrientDB server ends the graph is lost
- 
+
 The `<username>` and `<password>` elements reports the credentials to access the graph (e.g. `admin` `admin`).
 
 

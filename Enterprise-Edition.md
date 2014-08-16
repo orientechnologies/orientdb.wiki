@@ -1,3 +1,5 @@
+# Enterprise Edition
+
 This is the main guide on using <b>OrientDB Enterprise Edition</b>. For more information look at [OrientDB Enterprise Edition](http://www.orientechnologies.com/enterprise.htm).
 
 Enterprise Edition is in Beta stage, ask for a Trial by writing to: info@orientechnologies.com.
@@ -17,7 +19,7 @@ In order to enable Enterprise feature, copy the provided **agent-*.jar** file un
 Once installed, the Agent Plugin displays the license information. Example:
 
     2013-12-18 16:52:43:206 INFO Installing dynamic plugin 'agent-1.6.2.jar'... [OServerPluginManager]
-    
+
     ************************************************
     *       ORIENTDB  -  ENTERPRISE EDITION        *
     *                                              *
@@ -64,11 +66,11 @@ Once started the Workbench ends with these messages:
     ************************************************
     * Version...: 1.6.2                            *
     ************************************************
-    
+
     To open the Web Console open your browser to the URL: http://localhost:2491 and use 'admin' as user and password to log in, unless you already changed it.
 
 Now point your browser to the local server's IP address, port 2491, example: **http://localhost:2491**. This is the login page. Use the default credentials as user "admin" and password "admin" (you can change it once logged in).
 
 ![Login page](http://www.orientechnologies.com/enterprise/last/login.png)
 
-For the complete guide goto [Workbench Guide](http://www.orientechnologies.com/enterprise/last/userguide.html). 
+For the complete guide goto [Workbench Guide](http://www.orientechnologies.com/enterprise/last/userguide.html).

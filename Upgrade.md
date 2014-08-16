@@ -1,3 +1,5 @@
+# Upgrade
+
 OrientDB uses the Semantic Versioning System (http://semver.org) where given a version number MAJOR.MINOR.PATCH,
 increment the:
 
@@ -22,7 +24,7 @@ References:
 
 - Binary Network Protocol: [Network Binary Protocol](Network Binary Protocol)
 - HTTP Network Protocol: [OrientDB REST](OrientDB REST)
- 
+
 ## Migrate from LOCAL storage engine to PLOCAL
 Starting from version 1.5.x OrientDB comes with a brand new storage engine: PLOCAL (Paginated LOCAL). It's persistent like the LOCAL, but stores information in different way. Below the main differences with LOCAL:
  - records are stored in cluster files, while with LOCAL was split between cluster and data-segments

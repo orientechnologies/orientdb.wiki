@@ -1,4 +1,6 @@
-OrientDB supports backup and restore operations like any RDBMS. 
+# Backup & Restore
+
+OrientDB supports backup and restore operations like any RDBMS.
 
 Backup executes a complete backup against the currently opened database. The backup file is compressed using the ZIP algorithm. To restore the database use the [Restore Database command](Console-Command-Restore). Backup is much faster than [Export Database](Console-Command-Export). Look also to [Export Database](Console-Command-Export) and [Import Database](Console-Command-Import) commands. Backup can be done automatically by enabling the [Automatic-Backup](Automatic-Backup) Server plugin.
 

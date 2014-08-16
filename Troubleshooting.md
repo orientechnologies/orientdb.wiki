@@ -1,3 +1,5 @@
+# Troubleshooting
+
 This page aims to link all the guides to Problems and Troubleshooting.
 
 ## Sub sections
@@ -12,7 +14,7 @@ OrientDB, by default, manages edges as "lightweight" edges if they have no prope
     alter database custom useLightweightEdges=false
 
 ### JVM crash on Solaris and other *NIX platforms.
-The reason of this issue is massive usage of sun.misc.Unsafe which may have different contract than it is 
+The reason of this issue is massive usage of sun.misc.Unsafe which may have different contract than it is
 implemented for Linux and Windows JDKs. To avoid this error please use following settings during server start:
 
     java ... -Dmemory.useUnsafe=false and -Dstorage.compressionMethod=gzip ...
@@ -21,15 +23,15 @@ implemented for Linux and Windows JDKs. To avoid this error please use following
 
 Don't be scared about it: your OrientDB installation will work perfectly, just it could be slower with database larger than memory.
 
-This lock is needed in case of you work on OS which uses aggressive swapping like Linux. If there is the case when amount of available RAM is not enough to cache all MMAP content OS can swap out rarely used parts of Java heap to the disk and when GC is started to collect garbage we will have performance degradation, to prevent such situation Java heap is locked into memory and prohibited to be flushed on the disk. 
+This lock is needed in case of you work on OS which uses aggressive swapping like Linux. If there is the case when amount of available RAM is not enough to cache all MMAP content OS can swap out rarely used parts of Java heap to the disk and when GC is started to collect garbage we will have performance degradation, to prevent such situation Java heap is locked into memory and prohibited to be flushed on the disk.
 ### com.orientechnologies.orient.core.exception.OStorageException: Error on reading record from file 'default.0.oda', position 2333, size 122,14Mb: the record size is bigger then the file itself (233,99Kb)
 
 This usually happens because the database has been corrupted by a hw/sw crash or a hard kill of the process during the writing to disk. If this happens on index clusters just rebuild indexes, otherwise re-import a previously exported database.
 
-### Class 'OUSER' or 'OROLE' was not found in current database 
+### Class 'OUSER' or 'OROLE' was not found in current database
 Look at: [Restore admin user](Security#restore-admin-user).
 
-### User 'admin' was not found in current database 
+### User 'admin' was not found in current database
 Look at: [Restore admin user](Security#restore-admin-user).
 
 ### WARNING: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level

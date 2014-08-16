@@ -1,3 +1,5 @@
+# Logging
+
 OrientDB uses the Java Logging framework bundled with the Java Virtual Machine.
 
 Supported levels are those contained in the JRE class [java.util.logging.Level](http://java.sun.com/j2se/1.5.0/docs/api/java/util/logging/Level.html):

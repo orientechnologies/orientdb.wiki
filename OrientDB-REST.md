@@ -1,3 +1,5 @@
+# HTTP Protocol
+
 OrientDB RESTful HTTP protocol allows to talk with a [OrientDB Server instance](DB-Server) using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) and [JSON](http://en.wikipedia.org/wiki/JSON). OrientDB supports also a highly optimized [Binary protocol](Network-Binary-Protocol) for superior performances.
 
 ## Available Commands
@@ -7,7 +9,7 @@ OrientDB RESTful HTTP protocol allows to talk with a [OrientDB Server instance](
 | [allocation](OrientDB-REST#allocation)<br>DB's defragmentation| [batch](OrientDB-REST#batch)<br>Batch of commands | [class](OrientDB-REST#class)<br>Operations on schema classes | **[cluster](OrientDB-REST#cluster)**<br>Operations on clusters |
 | **[command](OrientDB-REST#wiki-command)**<br>Executes commands | **[connect](OrientDB-REST#wiki-connect)**<br>Create the session | **[database](OrientDB-REST#wiki-database)**<br>Information about database | **[disconnect](OrientDB-REST#wiki-disconnect)**<br>Disconnect session |
 | **[document](OrientDB-REST#wiki-document)**<br>Operations on documents by RID<br>[GET](OrientDB-REST#wiki-get---document) - [HEAD](OrientDB-REST#wiki-head---document) - [POST](OrientDB-REST#wiki-post---document) - [PUT](OrientDB-REST#wiki-put---document) - [DELETE](OrientDB-REST#wiki-delete---document)| **[documentbyclass](OrientDB-REST#wiki-document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST#wiki-export)**<br>Exports a database | **[function](OrientDB-REST#wiki-function)**<br>Executes a server-side function
-| **[index](OrientDB-REST#wiki-index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST#wiki-list-databases)**<br>Available databases | **[property](OrientDB-REST#wiki-property)**<br>Operations on schema properties | **[query](OrientDB-REST#wiki-query)**<br>Query | 
+| **[index](OrientDB-REST#wiki-index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST#wiki-list-databases)**<br>Available databases | **[property](OrientDB-REST#wiki-property)**<br>Operations on schema properties | **[query](OrientDB-REST#wiki-query)**<br>Query |
 |**[server](OrientDB-REST#server)**<br>Information about the server
 
 ## HTTP Methods ##
@@ -121,10 +123,10 @@ HTTP response:
     "javaVersion": "23.0-b21"
   }, "classes": [
   {
-    "id": 0, 
-    "name": "ORole", 
-    "clusters": [3], 
-    "defaultCluster": 3, "records": 0}, 
+    "id": 0,
+    "name": "ORole",
+    "clusters": [3],
+    "defaultCluster": 3, "records": 0},
 ...
 ```
 
@@ -152,7 +154,7 @@ HTTP response:
   }
 }
 ```
-For more information about properties look at the [supported types](Types), or see the [SQL Create property](SQL-Create-Property) page for text values to be used when getting or posting class commands 
+For more information about properties look at the [supported types](Types), or see the [SQL Create property](SQL-Create-Property) page for text values to be used when getting or posting class commands
 
 #### Example ###
 
@@ -338,15 +340,15 @@ HTTP GET request: `http://localhost:2480/cluster/demo/Address`
 HTTP response:
 ```json
 { "schema": {
-    "id": 5, 
+    "id": 5,
     "name": "Address"
-  }, 
+  },
   "result": [{
-      "_id": "11:0", 
-      "_ver": 0, 
-      "@class": "Address", 
-      "type": "Residence", 
-      "street": "Piazza Navona, 1", 
+      "_id": "11:0",
+      "_ver": 0,
+      "@class": "Address",
+      "type": "Residence",
+      "street": "Piazza Navona, 1",
       "city": "12:0"
     }
 ...
@@ -412,15 +414,15 @@ Where:
 
 #### Example ###
 ```json
-{ "transaction" : true, 
-  "operations" : [ 
+{ "transaction" : true,
+  "operations" : [
     { "type" : "u",
       "record" : {
         "@rid" : "#14:122",
         "name" : "Luca",
         "vehicle" : "Car"
-      } 
-    }, { 
+      }
+    }, {
       "type" : "d",
       "record" : {
         "@rid" : "#14:100"
@@ -447,8 +449,8 @@ Where:
 #### SQL batch
 
 ```json
-{ "transaction" : true, 
-  "operations" : [ 
+{ "transaction" : true,
+  "operations" : [
     {
       "type" : "script",
       "language" : "sql",
@@ -499,15 +501,15 @@ HTTP response:
 ```json
 {"classes": [
   {
-    "id": 0, 
-    "name": "ORole", 
-    "clusters": [3], 
-    "defaultCluster": 3, "records": 0}, 
+    "id": 0,
+    "name": "ORole",
+    "clusters": [3],
+    "defaultCluster": 3, "records": 0},
   {
-    "id": 1, 
-    "name": "OUser", 
-    "clusters": [4], 
-    "defaultCluster": 4, "records": 0}, 
+    "id": 1,
+    "name": "OUser",
+    "clusters": [4],
+    "defaultCluster": 4, "records": 0},
   {
 ...
 ```
@@ -515,7 +517,7 @@ HTTP response:
 
 Create a new database. Requires additional authentication to the server.
 
-Syntax for the url `http://<server>: 
+Syntax for the url `http://<server>:
 - *storage* can be
 - 'local' for disk-based database
 - 'memory' for in memory only database.
@@ -528,15 +530,15 @@ HTTP response:
 ```json
 { "classes": [
   {
-    "id": 0, 
-    "name": "ORole", 
-    "clusters": [3], 
-    "defaultCluster": 3, "records": 0}, 
+    "id": 0,
+    "name": "ORole",
+    "clusters": [3],
+    "defaultCluster": 3, "records": 0},
   {
-    "id": 1, 
-    "name": "OUser", 
-    "clusters": [4], 
-    "defaultCluster": 4, "records": 0}, 
+    "id": 1,
+    "name": "OUser",
+    "clusters": [4],
+    "defaultCluster": 4, "records": 0},
   {
 ...
 ```
@@ -599,7 +601,7 @@ _Fail::
 ### GET - List Databases
 
 Retrieves the available databases.
- 
+
 Syntax: `http://<server>:<port>/listDatabases`
 
 To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
@@ -615,7 +617,7 @@ HTTP GET request: `http://localhost:2480/listDatabases`
 HTTP response:
 ```json
 {
-  "@type": "d", "@version": 0, 
+  "@type": "d", "@version": 0,
     "databases": ["demo", "temp"]
       }
 ```
@@ -651,17 +653,17 @@ HTTP response can be:
 - HTTP Code 200, with the document in JSON format in the payload, such as:
 ```json
 {
-  "_id": "9:0", 
-  "_ver": 2, 
-  "@class": "Profile", 
-  "nick": "GGaribaldi", 
-  "followings": [], 
-  "followers": [], 
-  "name": "Giuseppe", 
-  "surname": "Garibaldi", 
-  "location": "11:0", 
-  "invitedBy": null, 
-  "sex": "male", 
+  "_id": "9:0",
+  "_ver": 2,
+  "@class": "Profile",
+  "nick": "GGaribaldi",
+  "followings": [],
+  "followers": [],
+  "name": "Giuseppe",
+  "surname": "Garibaldi",
+  "location": "11:0",
+  "invitedBy": null,
+  "sex": "male",
   "online": true
 }
 ```
@@ -698,33 +700,33 @@ Syntax: `http://<server>:[<port>]/document/<database>`
 
 HTTP POST request: `http://localhost:2480/document/demo`
 ```json
-  content: 
+  content:
   {
-    "@class": "Profile", 
-    "nick": "GGaribaldi", 
-    "followings": [], 
-    "followers": [], 
-    "name": "Giuseppe", 
-    "surname": "Garibaldi", 
-    "location": "11:0", 
-    "invitedBy": null, 
-    "sex": "male", 
+    "@class": "Profile",
+    "nick": "GGaribaldi",
+    "followings": [],
+    "followers": [],
+    "name": "Giuseppe",
+    "surname": "Garibaldi",
+    "location": "11:0",
+    "invitedBy": null,
+    "sex": "male",
     "online": true
   }
 ```
 HTTP response, as the document created with the assigned [RecordID](Concepts#wiki-recordID) as @rid:
 ```
 {
-  "@rid": "#11:4456", 
-  "@class": "Profile", 
-  "nick": "GGaribaldi", 
-  "followings": [], 
-  "followers": [], 
-  "name": "Giuseppe", 
-  "surname": "Garibaldi", 
-  "location": "11:0", 
-  "invitedBy": null, 
-  "sex": "male", 
+  "@rid": "#11:4456",
+  "@class": "Profile",
+  "nick": "GGaribaldi",
+  "followings": [],
+  "followers": [],
+  "name": "Giuseppe",
+  "surname": "Garibaldi",
+  "location": "11:0",
+  "invitedBy": null,
+  "sex": "male",
   "online": true
 }
 ```
@@ -741,27 +743,27 @@ Where:
 
 HTTP PUT request: `http://localhost:2480/document/demo/9:0`
 ```json
-content: 
+content:
 {
-  "@class": "Profile", 
-  "@version": 3, 
-  "nick": "GGaribaldi", 
-  "followings": [], 
-  "followers": [], 
-  "name": "Giuseppe", 
+  "@class": "Profile",
+  "@version": 3,
+  "nick": "GGaribaldi",
+  "followings": [],
+  "followers": [],
+  "name": "Giuseppe",
   "online": true
 }
 ```
 HTTP response, as the updated document with the updated @version field (Since v1.6):
 ```json
-content: 
+content:
 {
-  "@class": "Profile", 
-  "@version": 4, 
-  "nick": "GGaribaldi", 
-  "followings": [], 
-  "followers": [], 
-  "name": "Giuseppe", 
+  "@class": "Profile",
+  "@version": 4,
+  "nick": "GGaribaldi",
+  "followings": [],
+  "followers": [],
+  "name": "Giuseppe",
   "online": true
 }
 ```
@@ -798,17 +800,17 @@ HTTP GET request: `http://localhost:2480/documentbyclass/demo/Profile/0`
 HTTP response:
 ```json
 {
-  "_id": "9:0", 
-  "_ver": 2, 
-  "@class": "Profile", 
-  "nick": "GGaribaldi", 
-  "followings": [], 
-  "followers": [], 
-  "name": "Giuseppe", 
-  "surname": "Garibaldi", 
-  "location": "11:0", 
-  "invitedBy": null, 
-  "sex": "male", 
+  "_id": "9:0",
+  "_ver": 2,
+  "@class": "Profile",
+  "nick": "GGaribaldi",
+  "followings": [],
+  "followers": [],
+  "name": "Giuseppe",
+  "surname": "Garibaldi",
+  "location": "11:0",
+  "invitedBy": null,
+  "sex": "male",
   "online": true
 }
 ```
@@ -844,18 +846,18 @@ Syntax: `http://<server>:[<port>]/allocation/<database>`
 
 HTTP GET request: `http://localhost:2480/allocation/demo`
 
-HTTP response: 
+HTTP response:
 `{
-  "size": 61910, 
+  "size": 61910,
   "segments": [
-    {"type": "d", "offset": 0, "size": 33154}, 
-    {"type": "h", "offset": 33154, "size": 4859}, 
-    {"type": "h", "offset": 3420, "size": 9392}, 
+    {"type": "d", "offset": 0, "size": 33154},
+    {"type": "h", "offset": 33154, "size": 4859},
+    {"type": "h", "offset": 3420, "size": 9392},
     {"type": "d", "offset": 12812, "size": 49098}
-  ], 
-  "dataSize": 47659, 
-  "dataSizePercent": 76, 
-  "holesSize": 14251, 
+  ],
+  "dataSize": 47659,
+  "dataSizePercent": 76,
+  "holesSize": 14251,
   "holesSizePercent": 24
 }`
 
@@ -889,7 +891,7 @@ Syntax: `http://<server>:[<port>]/index/<index-name>/<key>`
 #### Example ###
 
 HTTP PUT request: `http://localhost:2480/dictionary/test`
-content: 
+content:
 `{
   "name" : "Jay",
   "surname" : "Miner"
@@ -935,19 +937,19 @@ HTTP response:
 ```json
 { "result": [
 {
-  "_id": "-3:1", 
-  "_ver": 0, 
-  "@class": "Address", 
-  "type": "Residence", 
-  "street": "Piazza di Spagna", 
+  "_id": "-3:1",
+  "_ver": 0,
+  "@class": "Address",
+  "type": "Residence",
+  "street": "Piazza di Spagna",
   "city": "-4:0"
 },
 {
-  "_id": "-3:2", 
-  "_ver": 0, 
-  "@class": "Address", 
-  "type": "Residence", 
-  "street": "test", 
+  "_id": "-3:2",
+  "_ver": 0,
+  "@class": "Address",
+  "type": "Residence",
+  "street": "test",
   "city": "-4:1"
 }] }
 ```
@@ -971,26 +973,26 @@ HTTP response:
 ```json
 {
   "connections": [{
-    "id": "4", 
-    "id": "4", 
-    "remoteAddress": "0:0:0:0:0:0:0:1:52504", 
-    "db": "-", 
-    "user": "-", 
-    "protocol": "HTTP-DB", 
-    "totalRequests": "1", 
-    "commandInfo": "Server status", 
-    "commandDetail": "-", 
-    "lastCommandOn": "2010-05-26 05:08:58", 
-    "lastCommandInfo": "-", 
-    "lastCommandDetail": "-", 
-    "lastExecutionTime": "0", 
-    "totalWorkingTime": "0", 
+    "id": "4",
+    "id": "4",
+    "remoteAddress": "0:0:0:0:0:0:0:1:52504",
+    "db": "-",
+    "user": "-",
+    "protocol": "HTTP-DB",
+    "totalRequests": "1",
+    "commandInfo": "Server status",
+    "commandDetail": "-",
+    "lastCommandOn": "2010-05-26 05:08:58",
+    "lastCommandInfo": "-",
+    "lastCommandDetail": "-",
+    "lastExecutionTime": "0",
+    "totalWorkingTime": "0",
 ...
 ```
 
 ## Connection ##
 
-### POST - Connection 
+### POST - Connection
 Syntax: `http://<server>:[<port>]/connection/<command>/<id>`
 
 Where:

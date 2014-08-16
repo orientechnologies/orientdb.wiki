@@ -1,4 +1,6 @@
-# Usage
+# JDBC
+
+## Usage
 
 Use your knowledge of JDBC API to work against OrientDB.
 First get a connection
@@ -23,6 +25,6 @@ rs.close();
 stmt.close();
 ```
 
-# Known limitations
+## Known limitations
 
-# Future
+## Future

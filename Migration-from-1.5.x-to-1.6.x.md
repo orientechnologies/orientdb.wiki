@@ -1,3 +1,5 @@
+# Migration from 1.5.x to 1.6.x
+
 Databases created with release 1.5.x need to be exported and reimported in OrientDB 1.6.x.
 
 From OrientDB 1.5.x:

@@ -1,3 +1,5 @@
+# Binary Protocol
+
 Current protocol version for 2.0-SNAPSHOT: **24**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
@@ -169,8 +171,8 @@ The network protocol supports different types of information:
 # Record format
 The record format is choose during the [CONNECT](#request_connect) or [DB_OPEN](#request_db_open) request, the formats available are:
 
-[CSV](https://github.com/orientechnologies/orientdb/wiki/Record-CSV-Serialization) (serialization-impl value "ORecordDocument2csv")  
-[Binary](https://github.com/orientechnologies/orientdb/wiki/Record-Schemaless-Binary-Serialization) (serialization-impl value "ORecordSerializerBinary")  
+[CSV](https://github.com/orientechnologies/orientdb/wiki/Record-CSV-Serialization) (serialization-impl value "ORecordDocument2csv")
+[Binary](https://github.com/orientechnologies/orientdb/wiki/Record-Schemaless-Binary-Serialization) (serialization-impl value "ORecordSerializerBinary")
 
 The CSV format is the default for all the versions 0.* and 1.* or for any client with Network Protocol Version < 22
 
@@ -274,7 +276,7 @@ Example of 2 depth-levels exception:
 (1)(com.orientechnologies.orient.core.exception.OStorageException)(Can't open the storage 'demo')(1)(com.orientechnologies.orient.core.exception.OStorageException)(File not found)(0)
 ```
 
-Since 1.6.1 we also send serialized version of exception thrown on server side. This allows to preserve full 
+Since 1.6.1 we also send serialized version of exception thrown on server side. This allows to preserve full
 stack trace of server exception on client side but this feature can be used by Java clients only.
 
 # Operations
@@ -442,7 +444,7 @@ Response: (records-in-clusters:long)
 Where:
 - **cluster-count** the number of requested clusters
 - **cluster-number** the cluster id of each single cluster
-- **count-tombstones** the flag which indicates whether deleted records should be taken in account. It is applicable for autosharded storage only, otherwise it is ignored. 
+- **count-tombstones** the flag which indicates whether deleted records should be taken in account. It is applicable for autosharded storage only, otherwise it is ignored.
 - **records-in-clusters** is the total number of records found in the requested clusters
 
 ### Example
@@ -497,7 +499,7 @@ Request: (cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
 Response: (cluster-position:long)(record-version:int)(count-of-collection-changes)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
 Where:
-- **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one. Removed since 2.0 
+- **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one. Removed since 2.0
 - **record-type** is:
 - 'b': raw bytes
 - 'f': flat data
@@ -667,7 +669,7 @@ See: [serialization of collection pointer](RidBag#serialization-of-collection-po
 
 Get value by key from sb-tree bonsai.
 
-Key and value are serialized according to format of tree serializer. 
+Key and value are serialized according to format of tree serializer.
 If the operation is used by RidBag key is always a RID and value can be null or integer.
 
 
@@ -680,7 +682,7 @@ See: [serialization of collection pointer](RidBag#serialization-of-collection-po
 
 Get first key from sb-tree bonsai. Null if tree is empty.
 
-Key are serialized according to format of tree serializer. 
+Key are serialized according to format of tree serializer.
 If the operation is used by RidBag key is null or RID.
 
 ### REQUEST_SBTREE_BONSAI_GET_ENTRIES_MAJOR
@@ -692,7 +694,7 @@ See: [serialization of collection pointer](RidBag#serialization-of-collection-po
 
 Gets the portion of entries major than specified one. If returns 0 entries than the specified entry is the largest.
 
-Keys and values are serialized according to format of tree serializer. 
+Keys and values are serialized according to format of tree serializer.
 If the operation is used by RidBag key is always a RID and value is integer.
 
 Default pageSize is 128.

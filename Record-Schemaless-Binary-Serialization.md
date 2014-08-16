@@ -1,3 +1,5 @@
+# Schemaless Serialization
+
 The binary schemaless serialization is an attempt to define a serialization format that can serialize a document containing all the information about the structure and the data, with no need of a external schema definition and with support for partial serialization/deserialization.
 
 The whole record is structured in three main segments
@@ -20,23 +22,23 @@ The header contains the list of fields names of the current record with the asso
     | fields:field_definition[]  |
     +----------------------------+
 
-field definition 
+field definition
 
     +--------------------------+-------------------+-------------------------------+----------------+
     | field_name_length:varint | field_name:byte[] | pointer_to_data_structure:int | data_type:byte |
     +--------------------------+-------------------+-------------------------------+----------------+
 
-**field_name_length** length of the field name, for determinate the end of the header will be stored 0 in this field and not appended any other data  
-**field_name** the field name  
-**pointer_to_data** a pointer to the data structure in the data segment that contains the field value or 0 if the field is null  
-**data_type** the field type id, the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/wiki/Types)  
+**field_name_length** length of the field name, for determinate the end of the header will be stored 0 in this field and not appended any other data
+**field_name** the field name
+**pointer_to_data** a pointer to the data structure in the data segment that contains the field value or 0 if the field is null
+**data_type** the field type id, the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/wiki/Types)
 
 ## Data
 The data segment is where the data is stored is composed by an array of data structure
 
-    +------------------------+  
-    | data:data_structure[]  |  
-    +------------------------+  
+    +------------------------+
+    | data:data_structure[]  |
+    +------------------------+
 
 each data structures content is depended to the field type, each type have it's own serialization structure
 
@@ -44,12 +46,12 @@ each data structures content is depended to the field type, each type have it's 
 
 ### SHORT,INTEGER,LONG
 The Integer numbers will be serialized as variable size integer
-the serialization of variable size integer is implemented in the same way of [UTF-8](https://en.wikipedia.org/wiki/UTF-8)  
--64 < value < 64 1 byte  
--8192 < value <  8192 2 byte  
--1048576 < value < 1048576 3 byte  
--134217728 < value < 134217728 4 byte  
--17179869184 < value < 17179869184 5 byte  
+the serialization of variable size integer is implemented in the same way of [UTF-8](https://en.wikipedia.org/wiki/UTF-8)
+-64 < value < 64 1 byte
+-8192 < value <  8192 2 byte
+-1048576 < value < 1048576 3 byte
+-134217728 < value < 134217728 4 byte
+-17179869184 < value < 17179869184 5 byte
 
 all the negative value are translated to positive using the ZigZag encoding
 
@@ -57,7 +59,7 @@ the algorithm can be also extended for longer values!
 
 ### BYTE
 
-The byte is stored as byte 
+The byte is stored as byte
 
 ### BOOLEAN
 The boolean is serialized as a byte:
@@ -103,8 +105,8 @@ The BINARY store bytes in a row way on the storage
     | size:varInt  | bytes:byte[]   |
     +--------------+----------------+
 
-**size** the number of the bytes to store  
-**bytes** the row bytes  
+**size** the number of the bytes to store
+**bytes** the row bytes
 
 ### EMBEDDED
 The  embedded document is serialized calling the document serializer in recursive fashion, in the following structure
@@ -115,7 +117,7 @@ embedded document
     | serialized_document:bytes[] |
     +-----------------------------+
 
-**serialized_document the bytes of the serialized document  
+**serialized_document the bytes of the serialized document
 
 ### EMBEDDEDLIST, EMBEDDEDSET
 
@@ -125,9 +127,9 @@ The embedded collections is stored as an array of bytes that contain the seriali
     |size:varInt  | type:Otype | items:item_data[] |
     +-------------+------------+-------------------+
 
-**size** the number of items in the list  
-**type** the type of the types in the list or ANY if the type is unknown  
-**items** an array of value serialized by type or if the type is ANY the item will have it's own structure.  
+**size** the number of items in the list
+**type** the type of the types in the list or ANY if the type is unknown
+**items** an array of value serialized by type or if the type is ANY the item will have it's own structure.
 
 the item_data structure is:
     +------------------+--------------+
@@ -152,9 +154,9 @@ header structure
     | keyType:byte | keyValue:byte[]  |
     +--------------+------------------+
 
-**_Current implementation convert all the keys to string_**  
-**keyType** is the type of the key, can be only one of the listed type.  
-**keyValue** the value of the key serialized with the serializer of the type  
+**_Current implementation convert all the keys to string_**
+**keyType** is the type of the key, can be only one of the listed type.
+**keyValue** the value of the key serialized with the serializer of the type
 
 value structure
 
@@ -162,8 +164,8 @@ value structure
     |valueType:byte | value:byte[]  |
     +---------------+---------------+
 
-**valueType** the OType of the stored value  
-**value** the value serialized with the serializer selected by OType  
+**valueType** the OType of the stored value
+**value** the value serialized with the serializer selected by OType
 
 ### LINK
 The link is stored as two 64 bit integer
@@ -172,8 +174,8 @@ The link is stored as two 64 bit integer
     |cluster:64int | record:64Int |
     +--------------+--------------+
 
-**cluster** orientdb cluster id  
-**record** orientdb record id  
+**cluster** orientdb cluster id
+**record** orientdb record id
 
 ### LINKLIST, LINKSET
 
@@ -181,8 +183,8 @@ The link is stored as two 64 bit integer
     | size:varint | collection:LINK[] |
     +-------------+---------------------+
 
-**size** the number of links in the collection  
-**collection** an array of LINK each element is serialized as LINK type.  
+**size** the number of links in the collection
+**collection** an array of LINK each element is serialized as LINK type.
 
 ### LINKMAP
 The link map allow to have as key the types:
@@ -199,8 +201,8 @@ link_map_entry structure
     | keyType:byte | keyValue:byte[]  | link:LINK  |
     +--------------+------------------+------------+
 
-**keyType** is the type of the key, can be only one of the listed type.  
-**keyValue** the value of the key serialized with the serializer of the type  
+**keyType** is the type of the key, can be only one of the listed type.
+**keyValue** the value of the key serialized with the serializer of the type
 **link** the link value store with the formant of a LINK
 
 ### DECIMAL
@@ -208,11 +210,11 @@ link_map_entry structure
 The Decimal is converted to an integer and stored as scale and value (example "10234.546" is stored as scale "3" and value as:"10234546")
 
     +---------------+-------------------+--------------+
-    | scale:byte[4] | valueSize:byte[4] | value:byte[] | 
+    | scale:byte[4] | valueSize:byte[4] | value:byte[] |
     +---------------+-------------------+--------------+
 
-**scale** an 4 byte integer that represent the scale of the value  
-**valueSize** the length of the value bytes  
+**scale** an 4 byte integer that represent the scale of the value
+**valueSize** the length of the value bytes
 **value** the bytes that represent the value of the decimal in big-endian order.
 
 ### LINKBAG

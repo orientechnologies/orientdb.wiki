@@ -1,3 +1,5 @@
+# CSV Serialization
+
 The CSV serialzation is the format how record are serialized in the orientdb 0.*  and 1.* version.
 
 Documents are serialized in a proprietary format (as a string) derived from JSON, but more compact. The string retrieved from the storage could be filled with spaces. This is due to the oversize feature if it is set. Just ignore the tailing spaces.

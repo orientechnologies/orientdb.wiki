@@ -1,4 +1,4 @@
-# Problems and Troubleshooting on using Java API
+# Troubleshooting using Java API
 
 ## OConcurrentModificationException: Cannot update record #X:Y in storage 'Z' because the version is not the latest. Probably you are updating an old record or it has been modified by another user (db=vA your=vB)
 
@@ -85,7 +85,7 @@ Including only the jars you need. Look at [Which library do I use?](Java-API#whi
 
 ## Database instance has been released to the pool. Get another database instance from the pool with the right username and password
 
-This is a generic error telling that the database has been found closed while using it. 
+This is a generic error telling that the database has been found closed while using it.
 
 Check the stack trace to find the reason of it:
 
