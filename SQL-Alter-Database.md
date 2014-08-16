@@ -1,6 +1,6 @@
-# SQL ALter Database
+# SQL - ALTER DATABASE
 
-The **SQL Alter Database** command update database settings.
+The **Alter Database** command update database settings.
 
 ## Syntax
 

@@ -1,6 +1,6 @@
-# SQL Alter Class
+# SQL - ALTER CLASS
 
-The **SQL Alter Class** command alters a class in the schema.
+The **Alter Class** command alters a class in the schema.
 
 ## Syntax
 
