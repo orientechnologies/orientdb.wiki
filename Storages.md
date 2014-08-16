@@ -1,4 +1,4 @@
-# <a name="wiki-Storage">Storage</a>
+# Storages
 
 Any OrientDB database relies on a Storage. OrientDB supports 4 storage types:
 - **[plocal](Paginated Local Storage)**, persistent disk-based, where the access is made in the same JVM process

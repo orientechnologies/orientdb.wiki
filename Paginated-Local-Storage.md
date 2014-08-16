@@ -1,4 +1,6 @@
-The Paginated Local Storage, "**plocal**" from now, is a disk based storage which works with data using page model. 
+# PLocal Storage
+
+The Paginated Local Storage, "**plocal**" from now, is a disk based storage which works with data using page model.
 
 plocal storage consists of several components each of those components use disk data through **[disk cache](plocal-storage-disk-cache)**.
 
@@ -8,7 +10,7 @@ Below is list of plocal storage components and short description of each of them
  - **.pcl** files contain the cluster data
  - **.cpm** files contain the mapping between record's cluster position and real physical position
 2. **Write Ahead (operation) Log (WAL)** are managed by 2 kinds of files:
- - **.wal** to store the log content 
+ - **.wal** to store the log content
  - **.wmr** contains timing about synchronization operations between storage cache and disk system
 3. **SBTree Index**, it uses files with extensions **.sbt**.
 4. **Hash Index**, it uses files with extensions **.hit**, **.him** and **.hib**.
@@ -24,7 +26,7 @@ Since PLOCAL is bases on disk, all the pages are flushed to physical files. You 
 
 Each page contains system information and records data. System information includes "magic number" and crc32 check sum of page content. This information is used to check storage integrity after DB crash. To start integrity check run command "check database" from console.
 
-Each cluster has 2 sub components: 
+Each cluster has 2 sub components:
 - data file, with extension .pcl
 - mapping between physical position of record in data file and cluster position, with extension .cpm
 
@@ -73,7 +75,7 @@ Indexes can work with WAL in 2 modes:
 
 In ROLLBACK_ONLY mode only data are needed to rollback transactions are stored. WAL records can not be used to restore index content after crash, in such case automatic indexes are rebuild. In FULL mode indexes can be restored after DB crash without rebuild. You can change index durability mode by setting the property **index.txMode**.
 
-You can find more details about WAL **[here](Write-ahead-log)** 
+You can find more details about WAL **[here](Write-ahead-log)**
 
 ## File types
 PLocal storage writes the database on file system using different files. Below all the extensions:
@@ -86,7 +88,7 @@ PLocal storage writes the database on file system using different files. Below a
 - **.irs**, is the RID set file for not unique index
 
 ## How it works (Internal)
-Basically paginated storage is nothing more than 2-level disk cache which works together with write ahead log. 
+Basically paginated storage is nothing more than 2-level disk cache which works together with write ahead log.
 
 Every file is spitted on pages, and each file operation is atomic at page level. 2-level disk cache allows:
 
@@ -104,14 +106,14 @@ Typical set of operations are needed to work with any file looks like following:
 2. Allocate new page OReadWriteDiskCache#allocateNewPage or load existing one ORreadWriteDiskCache#load into off heap memory.
 3. Retrieve pointer to the allocated area of off-heap memory OCacheEntry#getCachePointer().
 4. If you plan to change page data acquire write lock or read lock if you read data and your single file page is shared across several data structures. Write lock must be acquired whether  single page are used between several data structures or not. Write lock is needed to prevent flush of inconsistent pages to the disk inside of background “data flush” thread of write cache. OCachePointer#acquireExclusiveLock.
-5. Update/read data  in off heap memory. 
+5. Update/read data  in off heap memory.
 6. Release write lock if needed.  OCachePointer#releaseExclusiveLock.
 7. Mark page as dirty if you changed page data. It will allow write cache to flush pages which are really changed OCacheEntry#markDirty.
 8. Push record back to the disk cache, in other words indicate cache that you do not use this page any more so it can be safely evicted from the memory to make room to other pages OReadWriteDiskCache#release.
 
 ### So what is going on underneath when we load and release pages?
 
-When we load page at first Read Cache looks it in one of LRU lists. There are two of them for data which are accessed several times and then not accessed for very long period of item (it consumes 25% of memory) and data which are accessed frequently for long period of time (it consumes 75% of memory). 
+When we load page at first Read Cache looks it in one of LRU lists. There are two of them for data which are accessed several times and then not accessed for very long period of item (it consumes 25% of memory) and data which are accessed frequently for long period of time (it consumes 75% of memory).
 
 If page is absent in LRU queues, then Read Cache asks to the Write Cache to load data from the disk.
 

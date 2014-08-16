@@ -1,3 +1,5 @@
+# Migration from 1.3.x to 1.4.x
+
 ## GraphDB
 
 OrientDB 1.4.x uses a new optimized structure to manage graphs. You can use the new OrientDB 1.4.x API against graph databases created with OrientDB 1.3.x setting few properties at database level. In this way you can continue to work with your database but remember that this doesn't use the new structure so it's strongly suggested to export and import the database.

@@ -1,3 +1,5 @@
+# Plugins
+
 If you're looking for drivers or JDBC connector go to  [Programming-Language-Bindings](Programming-Language-Bindings).
 
 ------
@@ -11,7 +13,7 @@ If you're looking for drivers or JDBC connector go to  [Programming-Language-Bin
 ------
 
 <a href="https://github.com/google/guice"><img src="http://www.jaritimonen.com/wp-content/uploads/2012/06/Guice.jpg"</img></a>
-Guice (pronounced 'juice') is a lightweight dependency injection framework for Java 6 and above, brought to you by Google. 
+Guice (pronounced 'juice') is a lightweight dependency injection framework for Java 6 and above, brought to you by Google.
 [OrientDB Guice plugin](https://github.com/xvik/guice-persist-orient) allows to integrate OrientDB inside Guice. Features:
 - Integration through guice-persist (UnitOfWork, PersistService, @Transactional, dynamic finders supported)
 - Support for document, object and graph databases
