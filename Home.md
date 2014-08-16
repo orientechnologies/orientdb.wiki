@@ -7,8 +7,8 @@ This wiki is the main source of documentation for developers working with (or co
 |Getting Started	|Main Topics    |Developers   |
 |-----------------------|---------------|-------------|
 |[Introduction to OrientDB](Introduction) | [[Basic Concepts|Concepts]]  | [[SQL]]|  |
-|[[Installation]] | [[Supported Data Types|Types]] | [[Gremlin]] | 
-|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [[Inheritance]] | [HTTP API](OrientDB-REST) |
+|[Installation](Tutorial-Installation) | [[Supported Data Types|Types]] | [[Gremlin]] | 
+|[First Steps](Tutorial-Introduction-to-the-NoSQL-world) | [[Inheritance]] | [HTTP API](OrientDB-REST) |
 |[[Troubleshooting]] |[[Security]]| [[Java API]]|
 |[Enterprise Edition](Enterprise-Edition)| [[Indexes]] | [NodeJS](https://github.com/codemix/oriento)|
 | | [[ACID Transactions|Transactions]] | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP) |
