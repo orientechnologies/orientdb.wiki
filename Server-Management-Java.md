@@ -57,18 +57,3 @@ To check if a database exists in a server via API use the <code>OServerAdmin.exi
 OServerAdmin serverAdmin = new OServerAdmin("remote:localhost/GratefulDeadConcerts").connect("admin", "admin");
 serverAdmin.existsDatabase("local");
 ```
-
-## Share a database in a distributed cluster
-
-To share a database from a server to another one you can use the console's [[share database|Console-Command-Share-Database]] command  or via API using this method:
-```java
-OServerAdmin.shareDatabase(final String iDatabaseName, final String iDatabaseUserName, final String iDatabaseUserPassword, final String iRemoteName, final boolean iSynchronousMode) throws IOException;
-```
-Example:
-```java
-// CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
-OServerAdmin serverAdmin = new OServerAdmin("remote:localhost").connect("admin", "admin");
-    
-// SHARE THE DATABASE
-serverAdmin.shareDatabase("GratefulDeadConcerts", "admin", "admin", "remote", "127.0.0.1:2425", false);
-```
