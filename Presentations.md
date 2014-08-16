@@ -1,3 +1,5 @@
+# Presentations
+
 ## Videos and Presentations in English
 
 - Video *Switching from relational to the graph model* by Luca Garulli at [All Your Base conference](http://allyourbaseconf.com) on November, 23rd 2012
@@ -26,7 +28,7 @@
 ## Presentations in English
 
 - Slides (English): [OrientDB distributed architecture 1.1](http://www.slideshare.net/lvca/orientdb-distributed-architecture-11)
-- Slides (English): [OrientDB the database for the Web 1.1](http://www.slideshare.net/lvca/orientdb-the-database-for-the-web-11) 
+- Slides (English): [OrientDB the database for the Web 1.1](http://www.slideshare.net/lvca/orientdb-the-database-for-the-web-11)
 - [What to select between the Document database and the Graph one?](http://www.slideshare.net/lvca/orientdb-document-or-graph-select-the-right-model)
 - [A walk in Graph Databases](http://www.slideshare.net/pierredewilde/a-walk-in-graph-databases-v10)
 
