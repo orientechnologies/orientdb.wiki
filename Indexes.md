@@ -2,8 +2,8 @@ OrientDB supports 3 kinds of indexes:
 
 |Index type|Durable|Transactional|Range queries|Best features|
 |----------|-------|-------------|-------------|-------------|
-|[SBTree](Supported-Indexing-Algorithms#sbtree-index)|**YES**|**YES**|**YES**|Good mix of all|
-|[HashIndex](Supported-Indexing-Algorithms#hash-index)|not yet|not yet|no|Super fast lookup, very light on disk|
+|[SB-Tree](Supported-Indexing-Algorithms#sbtree-index)|**YES**|**YES**|**YES**|Good mix of all|
+|[Hash](Supported-Indexing-Algorithms#hash-index)|**YES**|**YES**|no|Super fast lookup, very light on disk|
 |[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
 |MVRB-Tree|no|**YES**|**YES**|Deprecated since v1.6|
 
