@@ -44,27 +44,6 @@ You will need to edit the configuration file (`./config/orientdb-server-config.x
 
 This will create a new user with the username and password set to "admin".
 
-### Run the Server
-There are two ways to run the server. If you are in the terminal, change directory to the `bin` directory:
-
-    > cd bin
-
-The quickest way is to run:
-
-    > ./server.sh
-
-However, the best way is to edit the `./bin/orientdb.sh` file. Near lines 5 and 6 there are two variables, `ORIENTDB_DIR` and `ORIENTDB_USER`. Update with your current OrientDB directory (where you moved the folder from `_releases_`, the dir you are currently in) and the user to run. Then you can run:
-
-    > ./orientdb.sh start
-
-OrientDB is now running successfully!!
-
-### Stop the Server
-If you are running `./server.sh`, you will have to force quit by pressing `ctrl+c`. If you are running `./orientdb.sh`, you can run:
-
-    > ./orientdb.sh stop
-
-
 ### Application Servers 
 To learn more about how to install OrientDB on specific environment please follow the guide below:
 - [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
