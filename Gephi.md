@@ -1,4 +1,4 @@
-[[https://gephi.org/wp-content/themes/gephi/images/illustrations/home_screenshot.jpg]]
+![image](https://gephi.org/wp-content/themes/gephi/images/illustrations/home_screenshot.jpg)
 
 # Introduction
 
@@ -71,7 +71,7 @@ Executed on "localhost" against the "demo" database + encoding becomes:
 ```
 
 This is the output:
-[[https://gephi.org/wp-content/themes/gephi/images/screenshots/layout2.png]]
+![image](https://gephi.org/wp-content/themes/gephi/images/screenshots/layout2.png)
 
 ## GREMLIN language
 

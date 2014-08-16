@@ -1,6 +1,6 @@
 OrientDB has several caching mechanisms that act at different levels. Look at this picture:
 
-[[http://www.orientdb.org/images/caching.png]]
+![image](http://www.orientdb.org/images/caching.png)
 
 - **Local cache** is one per database instance (and per thread in multi-thread environment)
 - **[Storage](Concepts#storage)**, depending by the implementation could cache. This is the case for the **Local Storage** (disk based) that caches file reads to reduce I/O requests
@@ -9,7 +9,7 @@ OrientDB has several caching mechanisms that act at different levels. Look at th
 
 ## Local Mode (embedded database) 
 
-[[http://www.orientdb.org/images/cache-flow.png]]
+![image](http://www.orientdb.org/images/cache-flow.png)
 
 When the client application asks for a record OrientDB checks:
 - if a **transaction** is begun searches it inside the transaction changed records and returns it if found
@@ -18,7 +18,7 @@ When the client application asks for a record OrientDB checks:
 
 ## Client-Server Mode (remote database) 
 
-[[http://www.orientdb.org/images/cache_flow_client_server.png]]
+![image](http://www.orientdb.org/images/cache_flow_client_server.png)
 
 When the client application asks for a record OrientDB checks:
 - if a **transaction** is begun searches it inside the transaction changed records and returns it if found

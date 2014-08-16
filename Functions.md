@@ -22,7 +22,7 @@ Click on the "Save" button. Your function has been saved and will appear on the 
 
 Now let's go to test it. On the bottom you will find 2 empty boxes. This is where you can insert the parameters when invoking the function. Write 3 and 5 as parameters and click "Execute" to see the result. "8.0" will appear in the output box below.
 
-[[http://www.orientdb.org/images/orientdb-studio-function-sum.png]]
+![image](http://www.orientdb.org/images/orientdb-studio-function-sum.png)
 
 ## Where are my functions saved?
 
@@ -165,7 +165,7 @@ if( role == null ){
 ```
 **}**
 
-[[http://www.orientdb.org/images/orientdb-studio-function-repository.png]]
+![image](http://www.orientdb.org/images/orientdb-studio-function-repository.png)
 
 ## Recursive calls
 
@@ -177,7 +177,7 @@ else
   return num * factorial( num - 1 );
 ```
 
-[[http://www.orientdb.org/images/orientdb-studio-function-factorial.png]]
+![image](http://www.orientdb.org/images/orientdb-studio-function-factorial.png)
 
 This function calls it self to find the factorial number for <code>&lt;num&gt;</code> as parameter. The result is <code>3628800.0</code>.
 

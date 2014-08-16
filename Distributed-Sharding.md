@@ -8,7 +8,7 @@ So the sharding strategy is in charge to the developer/dba. How? By defining mul
 
 This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)). In [Distributed-Architecture](Distributed-Architecture) each cluster can be assigned to one or multiple server nodes.
 
-[[http://www.orientdb.org/images/distributed-sharding-class.png]]
+![image](http://www.orientdb.org/images/distributed-sharding-class.png)
 
 Shards, based on clusters, work against indexed and non-indexed class/clusters.
 
@@ -20,7 +20,7 @@ This is an example of configuration where the Client [class](Concepts#class) has
 - **client_1**, only to “usa” node
 - **client_2**, to all the nodes (it would be equivalent as writing “<NEW_NODE>”, see cluster ‘*’, the default one)
 
-[[http://www.orientdb.org/images/distributed-sharding-replica-class.png]]
+![image](http://www.orientdb.org/images/distributed-sharding-replica-class.png)
 
 ## Configuration
 In order to keep things simple, the entire OrientDB Distributed Configuration is stored on a single JSON file. 
@@ -120,11 +120,11 @@ OrientDB supports [Map/Reduce](http://en.wikipedia.org/wiki/MapReduce) by using 
 select max(amount), count(*), sum(amount) from Client
 ```
 
-[[http://www.orientdb.org/images/distributed-query-map.png]]
+![image](http://www.orientdb.org/images/distributed-query-map.png)
 
 In this case the query is executed across all the 3 nodes and then filtered again on starting node.
 
-[[http://www.orientdb.org/images/distributed-query-reduce.png]]
+![image](http://www.orientdb.org/images/distributed-query-reduce.png)
 
 ### Limitation
 
@@ -140,4 +140,4 @@ With Community Edition the distributed configuration cannot be changed at run-ti
 
 By using Enterprise Edition and the [Workbench](http://www.orientechnologies.com/enterprise/last/clustermgmt.html), you can deploy the database to the new server and defining the cluster to assign to it. In this example a new server "usa2" is created where only the cluster "client_1" will be copied. After the deployment, cluster "client_1" will be replicated against nodes "usa" and "usa2".
 
-[[http://www.orientdb.org/images/distributed-sharding-addserver.png]]
+![image](http://www.orientdb.org/images/distributed-sharding-addserver.png)
