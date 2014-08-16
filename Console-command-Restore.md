@@ -56,4 +56,4 @@ try{
 - [Backup Database](Console-command-Backup)
 - [Export Database](Console-command-Export)
 - [Import Database](Console-command-Import)
-- [[Console-Commands|Console-Commands]]
+- [Console-Commands](Console-Commands)

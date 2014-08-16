@@ -10,7 +10,7 @@ Where:
 
 - **class** is the class of the schema
 - **property**, is the property created into the **class**
-- **type**, the type of the property. See [[Types]]. It can be:
+- **type**, the type of the property. See [Types](Types). It can be:
     - **boolean**
     - **integer**
     - **short**
@@ -29,7 +29,7 @@ Where:
     - **linkset**, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
     - **linkmap**, this is a map of key/<record> entries. Optionally accepts the parameter *linked-class* to specify the map's value record class
     - **byte**
-- **linked-type**, the contained type in EMBEDDEDSET, EMBEDDEDLIST and EMBEDDEDMAP types (see above). See also [[Types]]. It can be:
+- **linked-type**, the contained type in EMBEDDEDSET, EMBEDDEDLIST and EMBEDDEDMAP types (see above). See also [Types](Types). It can be:
     - **boolean**
     - **integer**
     - **short**
@@ -64,8 +64,8 @@ Create the property 'friends' of type 'EMBEDDEDMAP' in class 'Profile'. The link
 CREATE PROPERTY profile.friends EMBEDDEDMAP Profile
 ```
 
-To remove a property use the [[SQL Drop Property]] command.
+To remove a property use the [SQL Drop Property](SQL Drop Property) command.
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

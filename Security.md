@@ -136,7 +136,7 @@ To grant and revoke permissions use the [SQLGrant](SQL-Grant) and [SQLRevoke](SQ
 
 Starting from v1.2 OrientDB supports security at record level. This is also called "horizontal security" because doesn't act to the schema (vertically) but per single record. This feature is so powerful we can totally separate database's records as sand-boxes where each "Restricted" records can't be accessed by non authorized users.
 
-To activate this kind of advanced security let the [[classes|Concepts#class]] you want to have such kind of security system to extends the **ORestricted** super class. If you're working with a Graph Database you should let Vertex and Edge base classes to extend ORestricted:
+To activate this kind of advanced security let the [classes](Concepts#class) you want to have such kind of security system to extends the **ORestricted** super class. If you're working with a Graph Database you should let Vertex and Edge base classes to extend ORestricted:
 
     alter class V superclass ORestricted
     alter class E superclass ORestricted
@@ -253,7 +253,7 @@ Now if Steve connects and displays all the Post instances he will continue to di
     !Error: Cannot delete record #18:0 because the access to the resource is restricted
 ```
 
-You can enable this feature even on graphs. Follow this tutorial to look how to create a [[partitioned graph|Partitioned-Graphs]].
+You can enable this feature even on graphs. Follow this tutorial to look how to create a [partitioned graph](Partitioned-Graphs).
 
 # OrientDB Server security
 

@@ -25,8 +25,8 @@ OrientDB, by default, inherits the cluster selection by the [database](SQL Alter
 - [alter class](SQL Alter Class)
 - [drop class](SQL Drop Class)
 - [create cluster](SQL Create Cluster)
-- [[SQL commands|SQL]]
-- [[Console commands|Console-Commands]]
+- [SQL commands](SQL)
+- [Console commands](Console-Commands)
 
 ## Examples
 
@@ -47,7 +47,7 @@ CREATE CLASS Car CLUSTER 10
 
 ## Abstract class
 
-Create the class 'Person' as [[ABSTRACT]|Concepts#abstract_classabstract]]:
+Create the class 'Person' as [ABSTRACT](ABSTRACT)Concepts#abstract_classabstract]]:
 ```sql
 CREATE CLASS Person ABSTRACT
 ```

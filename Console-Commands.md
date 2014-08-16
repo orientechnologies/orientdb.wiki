@@ -41,21 +41,21 @@ To know all the commands supported by the Orient console open it and type **help
 
 |Command|Description|
 |-------|-----------|
-|[[alter class|sql alter class]]|Changes the class schema|
-|[[alter cluster|sql alter cluster]]|Changes the cluster attributes|
-|[[alter database|sql alter database]]|Changes the database attributes|
-|[[alter property|sql alter property]]|Changes the class's property schema|
-|[[begin|Console-Command-Begin]]|Begins a new transaction|
-|[[browse class|Console-Command-Browse-Class]]|Browses all the records of a class|
-|[[browse cluster|Console-Command-Browse-Cluster]]|Browses all the records of a cluster|
-|[[check database](Console-Command-Check-Database)|Checks the database integrity|
+|[alter class](sql alter class)|Changes the class schema|
+|[alter cluster](sql alter cluster)|Changes the cluster attributes|
+|[alter database](sql alter database)|Changes the database attributes|
+|[alter property](sql alter property)|Changes the class's property schema|
+|[begin](Console-Command-Begin)|Begins a new transaction|
+|[browse class](Console-Command-Browse-Class)|Browses all the records of a class|
+|[browse cluster](Console-Command-Browse-Cluster)|Browses all the records of a cluster|
+|[check database](check database)Console-Command-Check-Database)|Checks the database integrity|
 |[classes](Console-Command-Classes)|Displays all the configured classes|
 |[cluster status](Console Command Cluster Status)|Displays the status of distributed cluster of servers|
 |[clusters](Console-Command-Clusters)|Displays all the configured clusters|
-|[[commit|Console-Command-Commit]]|Commits an active transaction|
-|[[Console Command Compare Databases|compare database]]|Compare 2 databases|
-|[[config|Console-Command-Config]]|Displays the configuration where the opened database is located (local or remote)|
-|[[config get|Console-Command-Config-Get]]|Returns a configuration value|
+|[commit](Console-Command-Commit)|Commits an active transaction|
+|[Console Command Compare Databases](compare database)|Compare 2 databases|
+|[config](Console-Command-Config)|Displays the configuration where the opened database is located (local or remote)|
+|[config get](Console-Command-Config-Get)|Returns a configuration value|
 |[config set](Console-Command-Config-Set)|Set a configuration value|
 |[connect](Console-Command-Connect)|Connects to a database|
 |[create class](SQL Create Class)|Creates a new class|
@@ -78,43 +78,43 @@ To know all the commands supported by the Orient console open it and type **help
 |[Console Command Display Raw Record](display raw record)|Displays current record's raw format|
 |[drop class](SQL-Drop-Class)|Drop a class|
 |[drop cluster](SQLDropCluster)|Drop a cluster|
-|[[drop database|Console-Command-Drop-Db]]|Drop a database|
-|[[drop index|SQL-Drop-Index]]|Drop an index|
-|[[drop property|SQL-Drop-Property]]|Drop a property from a schema class|
-|[[explain|SQL-Explain]]|Explain a command by displaying the profiling values while executing it|
-|[[export database|Console-Command-Export]]|Exports a database|
-|[[export record|Console-Command-Export-Record]]|Exports a record in any of the supported format (i.e. json)|
-|[[find references|SQL-Find-References]]|Find the references to a record|
-|[[freeze database|Console Freeze Database]]|Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [[release database|Console Release Database]] to release it|
-|[[get|Console-Command-Get]]|Returns the value of a property|
-|[[grant|SQL-Grant]]|Grants a permission to a user|
-|[[import database|Console-Command-Import]]|Imports a database previously exported|
-|[[indexes|Console Command Indexes]]|Displays information about indexes|
-|[[info|Console-Command-Info]]|Displays information about current status|
-|[[info class|Console-Command-Info-Class]]|Displays information about a class|
-|[[insert|Console-Command-Insert]]|Inserts a new record in the current database using the SQL syntax. To know more about the [[SQL syntax go here|SQL-Query]]|
-|[[js|Javascript-Command#via_console]]|Executes a Javascript in the console|
-|[[jss|Javascript-Command#via_console]]|Executes a Javascript in the server|
-|[[list databases|Console Command List Databases]]|List the available databases|
-|[[load record|Console-Command-Load-Record]]|Loads a record in memory and set it as the current one|
-|[[Profiler|Console-Command-Profiler]]|Controls the [[Profiler]]|
-|[[properties|Console-Command-Properties]]|Returns all the configured properties|
+|[drop database](Console-Command-Drop-Db)|Drop a database|
+|[drop index](SQL-Drop-Index)|Drop an index|
+|[drop property](SQL-Drop-Property)|Drop a property from a schema class|
+|[explain](SQL-Explain)|Explain a command by displaying the profiling values while executing it|
+|[export database](Console-Command-Export)|Exports a database|
+|[export record](Console-Command-Export-Record)|Exports a record in any of the supported format (i.e. json)|
+|[find references](SQL-Find-References)|Find the references to a record|
+|[freeze database](Console Freeze Database)|Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [release database](Console Release Database) to release it|
+|[get](Console-Command-Get)|Returns the value of a property|
+|[grant](SQL-Grant)|Grants a permission to a user|
+|[import database](Console-Command-Import)|Imports a database previously exported|
+|[indexes](Console Command Indexes)|Displays information about indexes|
+|[info](Console-Command-Info)|Displays information about current status|
+|[info class](Console-Command-Info-Class)|Displays information about a class|
+|[insert](Console-Command-Insert)|Inserts a new record in the current database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query)|
+|[js](Javascript-Command#via_console)|Executes a Javascript in the console|
+|[jss](Javascript-Command#via_console)|Executes a Javascript in the server|
+|[list databases](Console Command List Databases)|List the available databases|
+|[load record](Console-Command-Load-Record)|Loads a record in memory and set it as the current one|
+|[Profiler](Console-Command-Profiler)|Controls the [Profiler](Profiler)|
+|[properties](Console-Command-Properties)|Returns all the configured properties|
 |pwd|Display current path|
-|[[rebuild index|SQL-Rebuild-Index]]|Rebuild an index|
-|[[Console Release Database|release database]]|Releases a [[Console Freeze Database|frozed]] database|
-|[[reload record|Console-Command-Reload-Record]]|Reloads a record in memory and set it as the current one|
-|[[Console Command Reload Schema|reload schema]]|Reloads the schema|
-|[[rollback|Console-Command-Rollback]]|Rollbacks the active transaction started with [[begin|Console-Command-Begin]]|
-|[[select|Console-Command-Select]]|Executes a SQL query against the database and display the results. To know more about the [[SQL syntax go here|SQL-Query]]|
-|[[revoke|SQL-Revoke]]|Revokes a permission to a user|
-|[[set|Console-Command-Set]]|Changes the value of a property|
-|[[sleep|Console Command Sleep]]|Sleep for the time specified. Useful on scripts|
-|[[show holes|Console-Command-Show-Holes]]|Displays the database's holes|
-|[[traverse|SQL-Traverse]]|Traverse a graph of records|
-|[[truncate class|SQL Truncate Class]]|Remove all the records of a class (by truncating all the underlying configured clusters)|
-|[[truncate cluster|SQL Truncate Cluster]]|Remove all the records of a cluster|
-|[[truncate record|SQL Truncate Record]]|Truncate a record you can't delete because it's corrupted|
-|[[update|Console-Command-Update]]|Updates a record in the current database using the SQL syntax. To know more about the [[SQL syntax go here|SQL-Query]]|
+|[rebuild index](SQL-Rebuild-Index)|Rebuild an index|
+|[Console Release Database](release database)|Releases a [Console Freeze Database](frozed) database|
+|[reload record](Console-Command-Reload-Record)|Reloads a record in memory and set it as the current one|
+|[Console Command Reload Schema](reload schema)|Reloads the schema|
+|[rollback](Console-Command-Rollback)|Rollbacks the active transaction started with [begin](Console-Command-Begin)|
+|[select](Console-Command-Select)|Executes a SQL query against the database and display the results. To know more about the [SQL syntax go here](SQL-Query)|
+|[revoke](SQL-Revoke)|Revokes a permission to a user|
+|[set](Console-Command-Set)|Changes the value of a property|
+|[sleep](Console Command Sleep)|Sleep for the time specified. Useful on scripts|
+|[show holes](Console-Command-Show-Holes)|Displays the database's holes|
+|[traverse](SQL-Traverse)|Traverse a graph of records|
+|[truncate class](SQL Truncate Class)|Remove all the records of a class (by truncating all the underlying configured clusters)|
+|[truncate cluster](SQL Truncate Cluster)|Remove all the records of a cluster|
+|[truncate record](SQL Truncate Record)|Truncate a record you can't delete because it's corrupted|
+|[update](Console-Command-Update)|Updates a record in the current database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query)|
 |help|Prints this help|
 |exit|Closes the console|
 

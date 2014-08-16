@@ -10,7 +10,7 @@ The distributed configuration is made of 3 files under the **config/** directory
 
 ## orientdb-dserver-config.xml
 
-To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [[Server handler|DB-Server#handlers]]. The default configuration is reported below.
+To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [Server handler](DB-Server#handlers). The default configuration is reported below.
 
 File **orientdb-dserver-config.xml**:
 ```xml

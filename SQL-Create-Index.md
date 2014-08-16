@@ -27,9 +27,9 @@ List of key types can be used for creation manual composite indexes, but such in
 
 
 ## See also
-- [[SQL Drop Index]]
-- [[Indexes]]
-- [[SQL commands|SQL]]
+- [SQL Drop Index](SQL Drop Index)
+- [Indexes](Indexes)
+- [SQL commands](SQL)
 
 ## Examples
 

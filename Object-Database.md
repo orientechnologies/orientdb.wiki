@@ -17,7 +17,7 @@ If you're using the Object Database interface connected to a remote server (not 
 
 # Introduction
 
-The OrientDB **Object Interface** works on top of the [[Document-Database|Document-Database]] and works like an Object Database: manages Java objects directly. It uses the Java Reflection to register the classes  and [Javassist tool](http://www.jboss.org/javassist) to manage the Object-to-Document conversion. Please consider that the Java Reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made only at first time.
+The OrientDB **Object Interface** works on top of the [Document-Database](Document-Database) and works like an Object Database: manages Java objects directly. It uses the Java Reflection to register the classes  and [Javassist tool](http://www.jboss.org/javassist) to manage the Object-to-Document conversion. Please consider that the Java Reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made only at first time.
 
 Future implementation could use also the byte-code enhancement techniques in addition.
 
@@ -26,7 +26,7 @@ In case of object load, edit an update all non loaded fields won't be lost.
 
 The database instance has an API to generate new objects already proxied, in case a non-proxied instance is passed it will be serialized, wrapped around a proxied instance and returned.
 
-Read more about the [[Binding between Java Objects and Records|Object-2-Record-Java-Binding]].
+Read more about the [Binding between Java Objects and Records](Object-2-Record-Java-Binding).
 
 Quick example of usage:
 ```java
@@ -79,7 +79,7 @@ The close() method doesn't close the database but release it to the owner pool. 
 
 ## Database URL
 
-In the example above a database of type Database Object Transactional has been created using the storage: remote:localhost/petshop. This address is a [URL](http://it.wikipedia.org/wiki/Uniform_Resource_Locator). To know more about database and storage types go to [[Database URL|Concepts#database_url]].
+In the example above a database of type Database Object Transactional has been created using the storage: remote:localhost/petshop. This address is a [URL](http://it.wikipedia.org/wiki/Uniform_Resource_Locator). To know more about database and storage types go to [Database URL](Concepts#database_url).
 
 In this case the storage resides in the same computer of the client, but we're using the **remote** storage type. For this reason we need a OrientDB Server instance up and running. If we would open the database directly bypassing the server we had to use the **local** storage type such as "plocal:/usr/local/database/petshop/petshop" where, in this case, the storage was located in the /usr/local/database/petshop folder on the local file system.
 
@@ -89,7 +89,7 @@ The OObjectDatabaseTx class is non thread-safe. For this reason use different OO
 
 ## Inheritance
 
-Starting from the release 0.9.19 OrientDB supports the [[Inheritance]]. Using the ObjectDatabase the inheritance of Documents fully matches the Java inheritance.
+Starting from the release 0.9.19 OrientDB supports the [Inheritance](Inheritance). Using the ObjectDatabase the inheritance of Documents fully matches the Java inheritance.
 
 When registering a new class Orient will also generate the correct inheritance schema if not already generated.
 
@@ -138,11 +138,11 @@ Once finished remember to close the database to free precious resources.
 
 # Working with POJO
 
-Please read the [[POJO binding guide|Object-2-Record-Java-Binding]] containing all the information about the management of POJO.
+Please read the [POJO binding guide](Object-2-Record-Java-Binding) containing all the information about the management of POJO.
 
 ## Work in schema-less mode
 
-The Object Database can be used totally in schema-less mode as long as the [[POJO binding guide|Object-2-Record-Java-Binding]] requirements are followed. Schema less means that the class must be created but even without properties. Take a look to this example:
+The Object Database can be used totally in schema-less mode as long as the [POJO binding guide](Object-2-Record-Java-Binding) requirements are followed. Schema less means that the class must be created but even without properties. Take a look to this example:
 
 ```java
     OObjectDatabase db = new OObjectDatabaseTx("remote:localhost/petshop").open("admin", "admin");
@@ -515,9 +515,9 @@ Until the release 1.0rc9 the Object Database was implemented as the class <code>
 
 **This implementation and documentation refers to all ODatabaseObjectXXX deprecated classes.**
 
-The Orient Object DB works on top of the [[Document-Database|Document-Database]] and it's able to treat Java objects without the use of pre-processor, byte enhancer or Proxy classes. It uses the simpler way: the Java Reflection. Please consider that the Java reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made at first time. Future implementation could use the byte-code enhancement techniques in addition.
+The Orient Object DB works on top of the [Document-Database](Document-Database) and it's able to treat Java objects without the use of pre-processor, byte enhancer or Proxy classes. It uses the simpler way: the Java Reflection. Please consider that the Java reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made at first time. Future implementation could use the byte-code enhancement techniques in addition.
 
-Read more about the [[Binding between Java Objects and Records|Object-2-Record-Java-Binding]].
+Read more about the [Binding between Java Objects and Records](Object-2-Record-Java-Binding).
 
 Quick example of usage:
 ```java
@@ -552,7 +552,7 @@ The close() method doesn't close the database but release it to the owner pool. 
 
 ## Inheritance
 
-Starting from the release 0.9.19 OrientDB supports the [[Inheritance]]. Using the ObjectDatabase the inheritance of Documents fully matches the Java inheritance.
+Starting from the release 0.9.19 OrientDB supports the [Inheritance](Inheritance). Using the ObjectDatabase the inheritance of Documents fully matches the Java inheritance.
 
 Example:
 ```java

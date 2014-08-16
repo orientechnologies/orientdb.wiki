@@ -662,7 +662,7 @@ The SQL engine can be extended with custom functions written with a Scripting la
 
 ### Database's function
 
-Look at the [[Functions]] page.
+Look at the [Functions](Functions) page.
 
 ### Custom functions in Java
 

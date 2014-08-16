@@ -17,7 +17,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="2" >
         <center><a href="https://en.wikipedia.org/wiki/Java_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Java_logo_and_wordmark.svg/300px-Java_logo_and_wordmark.svg.png" alt="JAVA" height="50px"/></a></center>
     </td>
-    <td>[[Java&nbsp;(native)&nbsp;API|Java-API]]</td>
+    <td>[Java&nbsp;(native)&nbsp;API](Java-API)</td>
     <td>Native</td>
     <td></td>
 </tr>
@@ -31,14 +31,14 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="2">
         <center><a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" alt="JavaScript" height="50px"/></a></center>
     </td>
-    <td>[[Javascript&nbsp;Driver|Javascript-Driver]]</td>
+    <td>[Javascript&nbsp;Driver](Javascript-Driver)</td>
     <td>HTTP</td>
     <td>This driver is the simpler way to use OrientDB from JS</td>
 </tr>
 <tr>
-    <td>[[Javascript Graph Driver|https://github.com/orientechnologies/orientdb-js]]</td>
+    <td>[Javascript Graph Driver](https://github.com/orientechnologies/orientdb-js)</td>
     <td>HTTP</td>
-    <td>This driver mimics the [[Blueprints|https://github.com/orientechnologies/orientdb/wiki/Graph-Database-Tinkerpop]] interface. Use this driver if you're working against graphs.</td>
+    <td>This driver mimics the [Blueprints](https://github.com/orientechnologies/orientdb/wiki/Graph-Database-Tinkerpop) interface. Use this driver if you're working against graphs.</td>
 </tr>
 <tr>
     <td rowspan="3">
@@ -68,7 +68,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td>Scala runs on top of JVM and it's fully compatible with Java applications like OrientDB</td>
 </tr>
 <tr>
-    <td>[[Scala page|Scala-Language]]</td>
+    <td>[Scala page](Scala-Language)</td>
     <td>Native</td>
     <td>Offers suggestions and examples to use it without pains</td>
 </tr>

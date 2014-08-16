@@ -14,8 +14,8 @@ Where:
 - [create cluster](SQL Create Cluster)
 - [alter cluster](SQL Alter Cluster)
 - [drop class](SQL Drop Class)
-- [[SQL commands|SQL]]
-- [[Console commands|Console-Commands]]
+- [SQL commands](SQL)
+- [Console commands](Console-Commands)
 
 ## Examples
 

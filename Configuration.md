@@ -87,11 +87,11 @@ To know more look at the Java enumeration: <code>[OGlobalConfiguration.java](htt
 |<code>tx.log.synch</code>|false|false|false|false|true or false|Executes a synch against the file-system for each log entry. This slows down transactions but guarantee transaction reliability on non-reliable drives|
 |<code>tx.commit.synch</code>|false|false|true|true|true or false|Synchronizes the storage after transaction commit (see [Disable the disk synch](#Disable_the_disk_synch))|
 
-### [[TinkerPop Blueprints|Graph-Database-Tinkerpop]]
+### [TinkerPop Blueprints](Graph-Database-Tinkerpop)
 
 |Parameter|Def.32bit|Def.64bit|Def.Server 32bit|Def.Server 64bit|Allowed input|Description|Since|
 |---------|-------------|-------------|--------------------|--------------------|-------------|-----------|------|
-|<code>blueprints.graph.txMode</code>|0|0|0|0|0 or 1|Transaction mode used in [[TinkerPop Blueprints|Graph-Database-Tinkerpop]] implementation. 0 = Automatic (default), 1 = Manual|
+|<code>blueprints.graph.txMode</code>|0|0|0|0|0 or 1|Transaction mode used in [TinkerPop Blueprints](Graph-Database-Tinkerpop) implementation. 0 = Automatic (default), 1 = Manual|
 
 ### Index
 
@@ -158,7 +158,7 @@ To know more look at the Java enumeration: <code>[OGlobalConfiguration.java](htt
 |<code>network.http.charset</code>|utf-8|utf-8|utf-8|utf-8|Supported HTTP charsets|Http response charset|
 |<code>network.http.sessionExpireTimeout</code>|300 (5min)|300 (5min)|300 (5min)|300 (5min)|0-N|Timeout in seconds before considering an HTTP session expired|
 
-### [[Profiler]]
+### [Profiler](Profiler)
 
 |Parameter|Def.32bit|Def.64bit|Def.Server 32bit|Def.Server 64bit|Allowed input|Description|Since|
 |---------|-------------|-------------|--------------------|--------------------|-------------|-----------|------|
@@ -201,7 +201,7 @@ To know more look at the Java enumeration: <code>[OGlobalConfiguration.java](htt
 
 ## Logging
 
-Logging is configured in a separate file, look at [[Logging]] for more information.
+Logging is configured in a separate file, look at [Logging](Logging) for more information.
 
 ## Storage configuration
 OrientDB allows modifications to the storage configuration. Even though this will be supported with high level commands, for now it's pretty "internal" using Java API.
@@ -210,7 +210,7 @@ To get the storage configuration for the current database:
 
     OStorageConfiguration cfg = db.getStorage().getConfiguration();
 
-Look at <code>[[OStorageConfiguration|https://github.com/nuvolabase/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/config/OStorageConfiguration.java]]</code> to discover all the properties you can change. To change the configuration of a cluster get it by ID;
+Look at <code>[OStorageConfiguration](https://github.com/nuvolabase/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/config/OStorageConfiguration.java)</code> to discover all the properties you can change. To change the configuration of a cluster get it by ID;
 
     OStoragePhysicalClusterConfigurationLocal clusterCfg = (OStoragePhysicalClusterConfigurationLocal) cfg.clusters.get(3);
 

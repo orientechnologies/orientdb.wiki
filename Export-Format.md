@@ -111,7 +111,7 @@ Contains the schema as classes and properties.
 |default-cluster-id|Default cluster id for the class. Represents the cluster where records will be stored|Integer|
 |cluster-ids|Array of cluster ids where the class records can be stored. The first is always the <code>&lt;default-cluster-id&gt;</code>|Array of Integer|
 |property-name|Name of the property|String|
-|property-type|Property type between the [[supported ones|Types]]|String|
+|property-type|Property type between the [supported ones](Types)|String|
 |property-is-mandatory|Is this property mandatory? true or false|Boolean|
 |property-not-null|The property can't accept null? true or false|Boolean|
 
@@ -158,7 +158,7 @@ Contains the exported records with metadata (prefixed by @) and fields.
 |Parameter|Description|JSON Type|
 |---------|-----------|---------|
 |record-type|Record type: d = document, b = binary, f = flat|String|
-|record-id|[[RecordID|Concepts#recordid]] in the format <code>#&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>|String|
+|record-id|[RecordID](Concepts#recordid) in the format <code>#&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>|String|
 |record-version|Record version from 0 to 2,147,483,647|Integer|
 |record-class|Record class name|String|
 |field-name|Field name|String|

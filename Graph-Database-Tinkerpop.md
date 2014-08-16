@@ -39,17 +39,17 @@ alter database custom useVertexFieldsForEdgeLabels=false
 - **[Blueprints](http://wiki.github.com/tinkerpop/blueprints)** provides a collection of interfaces and implementations to common, complex data structures. In short, Blueprints provides a one stop shop for implemented interfaces to help developers create software without being tied to particular underlying data management systems.
 - **[Pipes](http://pipes.tinkerpop.com)** is a graph-based data flow framework for Java 1.6+. A process graph is composed of a set of process vertices connected to one another by a set of communication edges. Pipes supports the splitting, merging, and transformation of data from input to output.
 - **[Gremlin](http://wiki.github.com/tinkerpop/gremlin)** is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
-- **[Rexster](http://rexster.tinkerpop.com)** is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [[configuration|Rexster]].
+- **[Rexster](http://rexster.tinkerpop.com)** is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [configuration](Rexster).
 
 # Get started with Blueprints
-OrientDB supports different kind of storages and depends by the [[Database URL|Concepts#database_url]] used:
+OrientDB supports different kind of storages and depends by the [Database URL](Concepts#database_url) used:
 - **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **[plocal](Paginated Local Storage)** as prefix. Example "plocal:/tmp/graph/test"
 - **In-Memory embedded** GraphDB. Keeps all the data only in memory. Use **memory** as prefix. Example "memory:test"
 - **Persistent remote** GraphDB. Uses a binary protocol to send and receive data from a remote OrientDB server. Use **remote** as prefix. Example "remote:localhost/test". It requires a OrientDB Server instance is up and running at the specified address (localhost in this case). Remote database can be persistent or in-memory as well.
 
 # Work with GraphDB
 
-Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [[URL|Concepts#database_url]] that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one [OrientGraph](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraph.html) instance per thread.
+Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [URL](Concepts#database_url) that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one [OrientGraph](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraph.html) instance per thread.
 
 Remember always to close the graph once done using the <code>.shutdown()</code> method.
 
@@ -259,7 +259,7 @@ If the class name is not passed, then "V" is taken for vertices and "E" for edge
 graph.getVertices("name", "Jay");
 graph.getEdges("age", 20);
 ```
-For more information about indexes look at [[Index guide|Indexes]].
+For more information about indexes look at [Index guide](Indexes).
 
 # Use Non Transactional Graph
 
@@ -291,13 +291,13 @@ OGremlinHelper.global().create()
 ```
 
 Look at these pages about GREMLIN usage:
-- [[How to use the Gremlin language with OrientDB|Gremlin]]
+- [How to use the Gremlin language with OrientDB](Gremlin)
 - [Getting started with Gremlin](http://github.com/tinkerpop/gremlin/wiki/Getting-Started)
 - [Usage of Gremlin through HTTP/RESTful API using the Rexter project](https://github.com/tinkerpop/rexster/wiki/Using-Gremlin).
 
 # Multi thread applications
 
-Multi-threads application must use one OrientGraph instance per thread. For more information about multi-threading look at [[Java Multi Threading]].
+Multi-threads application must use one OrientGraph instance per thread. For more information about multi-threading look at [Java Multi Threading](Java Multi Threading).
 
 # Blueprints extensions
 
@@ -305,7 +305,7 @@ OrientDB is a Graph Database with steroids because it merges the graph, document
 
 ## Custom types
 
-OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. Look at the [[Graph Schema]] page to know how to create a schema and work against types.
+OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. Look at the [Graph Schema](Graph Schema) page to know how to create a schema and work against types.
 
 OrientDB added few variants to the Blueprints methods to work with types.
 
@@ -528,7 +528,7 @@ try {
 
 ## Security
 
-If you want to use the OrientDB security use the constructor that get the [[URL|Concepts#database_url]], user and password. To know more about OrientDB security visit [[Security]]. By default the "admin" user is used.
+If you want to use the OrientDB security use the constructor that get the [URL](Concepts#database_url), user and password. To know more about OrientDB security visit [Security](Security). By default the "admin" user is used.
 
 # Tuning
-Look at the [[Performance Tuning Blueprints]] page.
+Look at the [Performance Tuning Blueprints](Performance Tuning Blueprints) page.

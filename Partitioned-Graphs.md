@@ -165,9 +165,9 @@ The partition is totally isolated and OrientDB thinks the vertex doesn't exist w
 
 # !TinkerPop Stack
 
-[[Record Level Security|Security#record_level_security]] feature is very powerful because acts at low level inside the OrientDB engine. This is why everything works like a charm, even the [[TinkerPop stack|Graph-Database-Tinkerpop]].
+[Record Level Security](Security#record_level_security) feature is very powerful because acts at low level inside the OrientDB engine. This is why everything works like a charm, even the [TinkerPop stack](Graph-Database-Tinkerpop).
 
-Now try to display all the vertices and edges using [[Gremlin]]:
+Now try to display all the vertices and edges using [Gremlin](Gremlin):
 ```java
     orientdb> gremlin g.V
     

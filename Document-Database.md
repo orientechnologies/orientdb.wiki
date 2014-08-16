@@ -14,7 +14,7 @@ If you're using the Document Database interface connected to a remote server (no
 
 The Orient Document DB is the base of higher-level implementation like [Object-Database](Object-Database) and [Graph-Database](Graph-Database). The Document Database API has the following features:
 - supports [Multi threads](#Multi-threading) access
-- supports [[#Transactions|Transactions]]
+- supports [#Transactions](Transactions)
 - supports [queries](#Query)
 - supports [traverse](#Traverse)
 - very flexible: can be used in schema-full, schema-less or schema-hybrid mode.
@@ -35,13 +35,13 @@ This is an example to store 2 linked documents in the database:
     
     db.close();
 ```
-This is the very first example. While the code is pretty clear and easy to understand please note that we haven't declared the type "Person" before now. When an ODocument instance is saved, the declared type "Person" will be created without constraints. To declare persistent classes look at the [[Schema management|Schema]].
+This is the very first example. While the code is pretty clear and easy to understand please note that we haven't declared the type "Person" before now. When an ODocument instance is saved, the declared type "Person" will be created without constraints. To declare persistent classes look at the [Schema management](Schema).
 
 # Use the database
 
 Before to execute any operation you need an opened database instance. You can [open an existent database](#Open_a_database) or [create a new one](#Create_a_new_database). Databases instances aren't thread safe, so use one database per thread.
 
-Before to open or create a database instance you need a valid URL. URL is where the database is available. URL says what kind of database will be used. For example *memory:* means in-memory only database, *plocal:* is for embedded ones and *remote:* to use a remote database hosted on an up & running [[DBServer OrientDB Server|Concepts#storage]] instance. For more information look at [[Database URL|Concepts#database_url]].
+Before to open or create a database instance you need a valid URL. URL is where the database is available. URL says what kind of database will be used. For example *memory:* means in-memory only database, *plocal:* is for embedded ones and *remote:* to use a remote database hosted on an up & running [DBServer OrientDB Server](Concepts#storage) instance. For more information look at [Database URL](Concepts#database_url).
 
 Database instances must be closed once finished to release precious resources. To assure it the most common usage is to enclose all the database operations inside a try/finally block:
 ```java
@@ -58,7 +58,7 @@ If you are using a remote storage (url starts with **"remote:"**) assure the ser
 
 ## Multi-threading
 
-The ODatabaseDocumentTx class is non thread-safe. For this reason use different ODatabaseDocumentTx instances by multiple threads. They will share the same Storage instance (with the same URL) and the same level-2 cache. For more information look at [[Multi-Threading with Java|Java-Multi-Threading]].
+The ODatabaseDocumentTx class is non thread-safe. For this reason use different ODatabaseDocumentTx instances by multiple threads. They will share the same Storage instance (with the same URL) and the same level-2 cache. For more information look at [Multi-Threading with Java](Java-Multi-Threading).
 
 ## Create a new database
 
@@ -135,7 +135,7 @@ To get the reference to the current user use:
 ```
 # Create a new document
 
-ODocument instances can be saved by calling the save() method against the object itself. Note that the behaviour depends on the running transaction, if any. See [[Transactions]].
+ODocument instances can be saved by calling the save() method against the object itself. Note that the behaviour depends on the running transaction, if any. See [Transactions](Transactions).
 ```java
     ODocument animal = new ODocument("Animal");
     animal.field( "name", "Gaudi" );
@@ -166,7 +166,7 @@ v= Count records of a cluster ==
 
 Although OrientDB is part of the NoSQL database community, it supports a subset of SQL that allows it to process links to documents and graphs.
 
-To know more about the SQL syntax supported go to: [[SQL-Query|SQL-Query]].
+To know more about the SQL syntax supported go to: [SQL-Query](SQL-Query).
 
 Example of a SQL query:
 ```java
@@ -228,7 +228,7 @@ Example of named parameters:
 ```
 #### Right usage of the graph
 
-OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [[Pivoting|Pivoting-With-Query]].
+OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query).
 
 ### SQL Commands
 
@@ -237,11 +237,11 @@ To execute SQL commands use the <code>command()</code> method passing a OCommand
     int recordsUpdated = db.command(
       new OCommandSQL("update Animal set sold = false")).execute();
 ```
-See all the [[SQL Commands|SQL]].
+See all the [SQL Commands](SQL).
 
 ## Traverse records
 
-Traversing is the operation to cross documents by links (relationships). OrientDB is a graph database so this operation is much much more efficient than executing a JOIN in the relational databases. To kwow more about traversing look at the [[Java traverse API|Java-Traverse]].
+Traversing is the operation to cross documents by links (relationships). OrientDB is a graph database so this operation is much much more efficient than executing a JOIN in the relational databases. To kwow more about traversing look at the [Java traverse API](Java-Traverse).
 
 The example below traverses, for each movies, all the connected records up to the 5th depth level.
 ```java
@@ -260,7 +260,7 @@ The example below traverses, for each movies, all the connected records up to th
 ```
 # Update a document
 
-Any persistent document can be updated using the Java API then calling the db.save() method, or by calling save() method against the document to synchronize the changes to the repository. Behaviour depends on the transaction begun if any. See [[Transactions]].
+Any persistent document can be updated using the Java API then calling the db.save() method, or by calling save() method against the document to synchronize the changes to the repository. Behaviour depends on the transaction begun if any. See [Transactions](Transactions).
 ```java
     animal.field( "location", "Nairobi" );
     animal.save();
@@ -276,7 +276,7 @@ Example of how to increase the price of all the animals by 5%:
 ```
 # Delete a document
 
-To delete a document call the delete() method against the document instance loaded. Behaviour depends by the transaction begun if any. See [[Transactions]].
+To delete a document call the delete() method against the document instance loaded. Behaviour depends by the transaction begun if any. See [Transactions](Transactions).
 ```java
     animal.delete();
 ```
@@ -287,7 +287,7 @@ Example of deletion of all the documents of class "Animal".
 ```
 # Transactions
 
-Transactions are a practical way to group a set of operations all together. OrientDB supports [ACID](http://en.wikipedia.org/wiki/ACID) transactions so or all the operations succeed or no one. The database remains always consistent. For more information look at [[Transactions]].
+Transactions are a practical way to group a set of operations all together. OrientDB supports [ACID](http://en.wikipedia.org/wiki/ACID) transactions so or all the operations succeed or no one. The database remains always consistent. For more information look at [Transactions](Transactions).
 
 Transactions are managed at database level. No nested transactions are supported. A database instance can have only one transaction running. The database's methods to handle transactions are:
 - **<code>begin()</code>** to start a new transaction. If a transaction was already running, it's rollbacked and a new one is begun
@@ -296,7 +296,7 @@ Transactions are managed at database level. No nested transactions are supported
 
 ## Optimistic approach
 
-Current release only supports the [[OPTIMISTIC transaction|Transactions#optimistic_transaction]] where no lock is kept and all is checked at commit time. This improves concurrency but could throw a <code>OConcurrentModificationException</code> exception in case involved records were modified by concurrent clients/threads. In this case the client code can reload updated records and repeat the transaction.
+Current release only supports the [OPTIMISTIC transaction](Transactions#optimistic_transaction) where no lock is kept and all is checked at commit time. This improves concurrency but could throw a <code>OConcurrentModificationException</code> exception in case involved records were modified by concurrent clients/threads. In this case the client code can reload updated records and repeat the transaction.
 
 Optimistic transaction keeps all the changes in memory at client-side level, so if you're a remote storage no messages are sent to the server until commit where all the changes will be transferred in block. This reduce network latency, speed-up the execution and increase the concurrency level. This is a big difference with the Relational DBMS where, during a transaction, changes are early sent to the server.
 
@@ -317,7 +317,7 @@ Transactions are committed only when the <code>commit()</code> method is called 
 ```
 # Index API
 
-Even though you can use [[Indexes]] through SQL the best and most efficient way is using the Java API.
+Even though you can use [Indexes](Indexes) through SQL the best and most efficient way is using the Java API.
 
 The main class to work against indexes is the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java). To get the implementation of the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java) use:
 ```java

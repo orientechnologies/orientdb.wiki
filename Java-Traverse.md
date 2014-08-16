@@ -5,7 +5,7 @@ The main concepts of Traversal are:
  - **[class](Concepts#class)**
  - **[cluster](Concepts#cluster)**
  - **set of records**, specifying its [RecordID](Concepts#recordid)
- - **sub-command** that returns an <code>Iterable&lt;OIdentifiable&gt;</code>. You can nest multiple [select](SQLSelect) and [[traverse|SQL-Traverse]] all together
+ - **sub-command** that returns an <code>Iterable&lt;OIdentifiable&gt;</code>. You can nest multiple [select](SQLSelect) and [traverse](SQL-Traverse) all together
 - **fields**, the fields to traverse. Use <code>*</code>, <code>any()</code> or <code>all()</code> to traverse all the fields of a document
 - **limit**, the maximum number of records to retrieve
 - **predicate**, as the predicate to execute against each document traversed. If the predicate returns true, then the document is returned, otherwise is skipped
@@ -36,14 +36,14 @@ Below how to traverse using different approaches.
 
 ## SQL Traverse
 
-The simpler available way to execute a traversal is using the [[SQL Traverse command|SQL-Traverse]]. Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
+The simpler available way to execute a traversal is using the [SQL Traverse command](SQL-Traverse). Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
 ```java
     for (OIdentifiable id : new OSQLSynchQuery<ODocument>("traverse in, out from Movie while $depth <= 5")) {
       System.out.println(id);
     }
 ```
 
-Look at the [[command syntax|SQL-Traverse]] for more information.
+Look at the [command syntax](SQL-Traverse) for more information.
 
 ## Native Fluent API
 

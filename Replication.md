@@ -2,7 +2,7 @@
 
 OrientDB supports the [Multi Master replication](http://en.wikipedia.org/wiki/Multi-master_replication). This means that all the nodes in the cluster are Master and are able to read and write to the database. This allows to scale up horizontally without bottlenecks like most of any other RDBMS and NoSQL solution do.
 
-Replication works only in the [[Distributed-Architecture|Distributed-Architecture]].
+Replication works only in the [Distributed-Architecture](Distributed-Architecture).
 
 ## Sharing of database
 In Distributed Architecture the replicated database must have he same name. When a OrientDB Server is starting, sends the list of current databases (all the databases located under ```$ORIENTDB_HOME/databases``` directory) to all the nodes in the cluster. If other nodes have databases with the same name, a replication is automatically set.
@@ -32,6 +32,6 @@ Once the alignment is finished, the node becomes online (status=ONLINE) and the 
 ## Further readings
 
 Continue with:
-- [[Distributed Architecture|Distributed-Architecture]]
-- [[Distributed Sharding]]
-- [[Distributed database configuration|Distributed-Configuration]]
+- [Distributed Architecture](Distributed-Architecture)
+- [Distributed Sharding](Distributed Sharding)
+- [Distributed database configuration](Distributed-Configuration)

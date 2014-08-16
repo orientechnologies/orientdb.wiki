@@ -6,7 +6,7 @@ So the sharding strategy is in charge to the developer/dba. How? By defining mul
 
 [Class](Concepts#class) **Client** -> [Clusters](Concepts#cluster) [ **client_0**, **client_1**, **client_2** ]
 
-This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)). In [[Distributed-Architecture]] each cluster can be assigned to one or multiple server nodes.
+This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)). In [Distributed-Architecture](Distributed-Architecture) each cluster can be assigned to one or multiple server nodes.
 
 [[http://www.orientdb.org/images/distributed-sharding-class.png]]
 
@@ -114,7 +114,7 @@ select from Client
 Will be executed against all 3 [clusters](Concepts#cluster) that made the Client [class](Concepts#class), so against all the nodes.
 
 ## Map/Reduce
-OrientDB supports [Map/Reduce](http://en.wikipedia.org/wiki/MapReduce) by using the OrientDB [[SQL]]. The Map/Reduce operation is totally transparent to the developer. When a query involve multiple shards (clusters), OrientDB executes the query against all the involved server nodes (Map operation) and then merge the results (Reduce operation). Example:
+OrientDB supports [Map/Reduce](http://en.wikipedia.org/wiki/MapReduce) by using the OrientDB [SQL](SQL). The Map/Reduce operation is totally transparent to the developer. When a query involve multiple shards (clusters), OrientDB executes the query against all the involved server nodes (Map operation) and then merge the results (Reduce operation). Example:
 
 ```sql
 select max(amount), count(*), sum(amount) from Client

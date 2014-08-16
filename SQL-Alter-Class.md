@@ -29,8 +29,8 @@ Where:
 - [create class](SQL Create Class)
 - [drop class](SQL Drop Class)
 - [alter cluster](SQL Alter Cluster)
-- [[SQL commands|SQL]]
-- [[Console commands|Console-Commands]]
+- [SQL commands](SQL)
+- [Console commands](Console-Commands)
 
 ## Examples
 
@@ -56,7 +56,7 @@ Removes a cluster by id to a class (since v1.1.0):
 ALTER CLASS Account REMOVECLUSTER 34
 ```
 
-Add custom properties (in this case used in [[Record level security|Security#record_level_security]]):
+Add custom properties (in this case used in [Record level security](Security#record_level_security)):
 ```sql
 ALTER CLASS Post CUSTOM onCreate.fields=_allowRead,_allowUpdate
 ALTER CLASS Post CUSTOM onCreate.identityType=role

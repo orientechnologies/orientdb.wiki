@@ -26,8 +26,8 @@ Truncates 3 records all together:
 ```
 
 
-See also [[SQL Delete Command|SQL-Delete]].
+See also [SQL Delete Command](SQL-Delete).
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

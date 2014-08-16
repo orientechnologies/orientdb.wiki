@@ -16,7 +16,7 @@ Where:
 - **RETURN** specifies what to return. It can be a value between:
  - **COUNT**, the default, returns the number of deleted records 
  - **BEFORE**, returns the records before the delete
-- WHERE, [[SQL-Where]] condition to select records to update
+- WHERE, [SQL-Where](SQL-Where) condition to select records to update
 - LIMIT, sets the maximum number of records to update
 - TIMEOUT, if any limits the update operation to a timeout
 
@@ -28,4 +28,4 @@ Delete all the records with surname equals to 'unknown' ignoring the case:
 delete from Profile where surname.toLowerCase() = 'unknown'
 ```
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).

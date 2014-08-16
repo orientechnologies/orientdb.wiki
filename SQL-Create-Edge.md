@@ -66,4 +66,4 @@ create edge Watched from (select from account where name = 'Luca') to (select fr
 create edge E from #22:33 to #22:55 content { "name" : "Jay", "surname" : "Miner" }
 ```
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).

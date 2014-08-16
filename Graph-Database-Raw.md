@@ -18,7 +18,7 @@ If you're using the Graph Database interface connected to a remote server (not l
 
 # Introduction
 
-OrientDB provides natively the class [OGraphDatabase](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/OGraphDatabase.java) to handle graphs at document level. Furthermore, starting from v. 0.9.22, OrientDB provides an implementation of the [[Tinkerpop stack|Graph-Database-Tinkerpop]]. You can use both APIs together.
+OrientDB provides natively the class [OGraphDatabase](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/OGraphDatabase.java) to handle graphs at document level. Furthermore, starting from v. 0.9.22, OrientDB provides an implementation of the [Tinkerpop stack](Graph-Database-Tinkerpop). You can use both APIs together.
 
 Main graph classes:
 - [OGraphDatabase](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/OGraphDatabase.java): Main class to handle graphs
@@ -41,7 +41,7 @@ In order to recycle database instance use the OGraphDatabasePool class. Remember
 
 ## Create an empty database
 
-Launch the [[console|Console-Commands]] and type:
+Launch the [console](Console-Commands) and type:
 ```java
     > create database plocal:C:/temp/graph/graph admin admin local
 ```
@@ -168,11 +168,11 @@ Query can start from one or multiple root nodes. In SQL the queries can have as 
 
 # Traversing
 
-For more information look at [[Java Traverse]].
+For more information look at [Java Traverse](Java Traverse).
 
 ### == Right usage of the graph ==
 
-OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [[Pivoting|Pivoting-With-Query]].
+OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query).
 
 # Polymorphism and custom types
 

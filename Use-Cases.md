@@ -6,5 +6,5 @@ Since OrientDB has both features of Document and Graph models what to use? Look 
 
 # Use cases
 
-- [[Time Series Use case]]
+- [Time Series Use case](Time Series Use case)
 - [Use OrientDB as a Key/Value DBMS](Key-Value-engine)

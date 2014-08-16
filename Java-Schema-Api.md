@@ -32,7 +32,7 @@ To create a new Vertex or Edge type you've to extend respectively the "V" and "E
     OClass person = database.getMetadata().getSchema().createClass("Account", 
            database.getMetadata().getSchema().getClass("V"));
 
-Look at [[Graph Schema]] for more information.
+Look at [Graph Schema](Graph Schema) for more information.
 
 ## Get a persistent class
 

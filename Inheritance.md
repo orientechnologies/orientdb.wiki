@@ -8,7 +8,7 @@ OrientDB doesn't split Documents between different classes (as many OR-Mapping t
 
 ## Declare in schema
 
-OrientDB needs to know the relationships between the class inheritance. Note that this is an abstract concept that applies to both [[POJOs|Object-Database#inheritance]] and  [[Documents|Document-Database#inheritance]].
+OrientDB needs to know the relationships between the class inheritance. Note that this is an abstract concept that applies to both [POJOs](Object-Database#inheritance) and  [Documents](Document-Database#inheritance).
 
 Example:
 ```java

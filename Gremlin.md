@@ -2,7 +2,7 @@
 - [Gremlin Documentation](http://gremlindocs.com)
 - [Gremlin WiKi](https://github.com/tinkerpop/gremlin/wiki)
 - [OrientDB adapter to use it inside Gremlin](https://github.com/tinkerpop/blueprints/wiki/OrientDB-Implementation)
-- [[OrientDB implementation of TinkerPop Blueprints|Graph-Database-Tinkerpop]]
+- [OrientDB implementation of TinkerPop Blueprints](Graph-Database-Tinkerpop)
 
 To know more about [Gremlin](http://gremlindocs.com) and [TinkerPop](http://www.tinkerpop.com)'s products subscribe to the [Gremlin Group](http://groups.google.com/forum/#!forum/gremlin-users).
 
@@ -19,11 +19,11 @@ Launch the **gremlin.sh** (or gremlin.bat on Windows OS) console script located 
 
 # Open the graph database
 
-Before to play with [Gremlin](http://gremlindocs.com) you need a valid **[[OrientGraph|Graph-Database-Tinkerpop#work_with_graphdb]]** instance that points to a OrientDB database. To know all the database types look at [[Storage types|Concepts#storage]].
+Before to play with [Gremlin](http://gremlindocs.com) you need a valid **[OrientGraph](Graph-Database-Tinkerpop#work_with_graphdb)** instance that points to a OrientDB database. To know all the database types look at [Storage types](Concepts#storage).
 
 When you're working with a local or memory database if the database not exists it's created automatically. Using the remote connection you need to create the database on the target server before to use it. This is due to security restrictions.
 
-Once created the **[[OrientGraph|Graph-Database-Tinkerpop#work_with_graphdb]]** instance with a proper URL is necessary to assign it to a variable. [Gremlin](http://gremlindocs.com) is written in Groovy, so it supports all the Groovy syntax and both can be mixed to create very powerful scripts!
+Once created the **[OrientGraph](Graph-Database-Tinkerpop#work_with_graphdb)** instance with a proper URL is necessary to assign it to a variable. [Gremlin](http://gremlindocs.com) is written in Groovy, so it supports all the Groovy syntax and both can be mixed to create very powerful scripts!
 
 Example with a local database (see below for more information about it):
 ```java
@@ -45,7 +45,7 @@ This is the most used mode. The console opens and locks the database for exclusi
 
 ## Working with remote database
 
-Open a database on a remote server. Assure the server is up and running. To start the server just launch **server.sh** (or server.bat on Windows OS) script. For more information look at [[OrientDB Server|DB-Server]]
+Open a database on a remote server. Assure the server is up and running. To start the server just launch **server.sh** (or server.bat on Windows OS) script. For more information look at [OrientDB Server](DB-Server)
 ```java
     gremlin> g = new OrientGraph("remote:localhost/demo");
     ==>orientgraph[remote:localhost/demo]
@@ -61,7 +61,7 @@ In this mode the database is volatile and all the changes will be not persistent
 
 ## Use the security
 
-OrientDB supports the security by creating multiple users and roles to associate privileges. To know more look at [[Security]]. To open the graph database with a different user than default pass user and password as additional parameters:
+OrientDB supports the security by creating multiple users and roles to associate privileges. To know more look at [Security](Security). To open the graph database with a different user than default pass user and password as additional parameters:
 
 ```java
     gremlin> g = new OrientGraph("memory:demo", "reader", "reader");
@@ -100,7 +100,7 @@ OrientDB assigns a temporary identifier to each vertex and edge that is created.
 
 # Retrieve a vertex
 
-To retrieve a vertex by its ID, use the **v(id)** method passing the [[RecordId|Concepts#recordid]] as argument (with or without the prefix '#'). This example retrieves the first vertex created in the upon example.
+To retrieve a vertex by its ID, use the **v(id)** method passing the [RecordId](Concepts#recordid) as argument (with or without the prefix '#'). This example retrieves the first vertex created in the upon example.
 ```java
     gremlin> g.v('5:0')
     ==>v[#5:0]

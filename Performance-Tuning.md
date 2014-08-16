@@ -82,7 +82,7 @@ When you work with a remote database you've to pay attention to the [fetching st
 
 By specifying a fetch plan when you execute a command you're telling to OrientDB to prefetch the elements you know the client application will access. By specifying a complete fetch plan you could receive the entire result in _just one network call_.
 
-For more information look at: [[Fetching-Strategies]].
+For more information look at: [Fetching-Strategies](Fetching-Strategies).
 
 ### Network Connection Pool
 
@@ -122,7 +122,7 @@ means that probably default timeouts are too low and server side operation need 
 
 ### Use of indexes
 
-The first improvement to speed up queries is to create [[Indexes|Indexes]] against the fields used in WHERE conditions. For example this query:
+The first improvement to speed up queries is to create [Indexes](Indexes) against the fields used in WHERE conditions. For example this query:
 ```sql
     SELECT FROM Profile WHERE name = 'Jay' 
 ```
@@ -155,11 +155,11 @@ http://code.google.com/p/orient/source/browse/trunk/tests/src/test/java/com/orie
 
 ### Right usage of the graph
 
-OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [[Pivoting|Pivoting-With-Query]].
+OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query).
 
 ### Avoid use of @rid in WHERE conditions (not actual from 1.3 version)
 
-Using **@rid** in where conditions slow down queries. Much better to use the [[RecordID|Concepts#recordid]] as target. Example:
+Using **@rid** in where conditions slow down queries. Much better to use the [RecordID](Concepts#recordid) as target. Example:
 
 Change this:
 ```sql
@@ -215,9 +215,9 @@ myClass.setOverSize(2);
 
 ## Wise use of transactions
 
-To obtain real linear performance with OrientDB you should avoid to use [[Transactions]] as far as you can. In facts OrientDB keeps in memory all the changes until you flush it with a commit. So the bottleneck is your Heap space and the management of local transaction cache (implemented as a Map).
+To obtain real linear performance with OrientDB you should avoid to use [Transactions](Transactions) as far as you can. In facts OrientDB keeps in memory all the changes until you flush it with a commit. So the bottleneck is your Heap space and the management of local transaction cache (implemented as a Map).
 
-[[Transactions]] slow down massive inserts unless you're using a "remote" connection. In that case it speeds up all the insertion because the client/server communication happens only at commit time.
+[Transactions](Transactions) slow down massive inserts unless you're using a "remote" connection. In that case it speeds up all the insertion because the client/server communication happens only at commit time.
 
 ### Disable Transaction Log
 

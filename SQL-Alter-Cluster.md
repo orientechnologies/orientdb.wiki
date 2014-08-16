@@ -25,8 +25,8 @@ Where:
 - [create cluster](SQL Create Cluster)
 - [drop cluster](SQL Drop Cluster)
 - [alter class](SQL Alter Class)
-- [[SQL commands|SQL]]
-- [[Console commands|Console-Commands]]
+- [SQL commands](SQL)
+- [Console commands](Console-Commands)
 
 ## Examples
 
@@ -38,4 +38,4 @@ ALTER CLUSTER profile NAME profile2
 ALTER CLUSTER 9 NAME profile2
 ```
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).

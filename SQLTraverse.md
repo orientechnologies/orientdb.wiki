@@ -18,7 +18,7 @@ To know more look at [Java Traverse](Java Traverse) page.
 
 ## Fields
 
-Are the list of fields you want to traverse. If `*`, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [[Inheritance|Polymorphism]] is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
+Are the list of fields you want to traverse. If `*`, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [Inheritance](Polymorphism) is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
 
 Field names are case-sensitive, classes not.
 
@@ -83,7 +83,7 @@ To return or use the current path in traversal refer to the **$path** variable:
 
 # Using TRAVERSE with Graph model and API
 
-Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [[Graph Database|Graph Database]] model.
+Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [Graph Database](Graph Database) model.
 
 Following this model all is based on the concepts of the Vertex (or Node) as the class "V" and the Edge (or Arc, Connection, Link, etc.) as the class "E". So if you want to traverse in a direction you have to use the class name when declare the traversing fields. Below the directions:
 - **OUTGOING**, use `V.out, E.in` because vertices are connected with the "out" field but the edge exits as "in" field.

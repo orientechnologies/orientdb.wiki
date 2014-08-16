@@ -30,8 +30,8 @@ Class: Person   id: 5:4   v.1
 --------------------------------------------------
 ```
 
-To know all the keys stored in the database dictionary use the [[dictionary keys|Console-Command-Dictionary-Keys]] command.
+To know all the keys stored in the database dictionary use the [dictionary keys](Console-Command-Dictionary-Keys) command.
 
-For complete index (and dictionary) guide look at [[Index guide|Indexes]].
+For complete index (and dictionary) guide look at [Index guide](Indexes).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

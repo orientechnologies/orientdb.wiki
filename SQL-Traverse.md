@@ -14,15 +14,15 @@ TRAVERSE <[class.]field>|*|any()|all()
 ```
 
 - **[fields](#Fields)** are the list of fields you want to traverse.
-- **[target](#Target)** can be a class, one or more clusters, a single [[RID|Concepts#recordid]], a set of [[RID|Concepts#recordid]]s or another command like another TRAVERSE (as recursion) or a [[SELECT|SQL-Query]]
-- **[[LET|SQL-Query#let_block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
-- **[[while|SQL-Where]]** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using <code>$depth &lt; &lt;x&gt;</code> where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
+- **[target](#Target)** can be a class, one or more clusters, a single [RID](Concepts#recordid), a set of [RID](Concepts#recordid)s or another command like another TRAVERSE (as recursion) or a [SELECT](SQL-Query)
+- **[LET](SQL-Query#let_block)** is the part that bind context variables to be used in projections, conditions or sub-queries
+- **[while](SQL-Where)** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using <code>$depth &lt; &lt;x&gt;</code> where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
 - **max-records** sets the maximum result the command can return
 - **[strategy](Java-Traverse#traversing-strategies)**, to specify how to traverse the graph
 
 ### Fields
 
-Are the list of fields you want to traverse. If <code>*</code>, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [[Polymorphism|Inheritance]] is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
+Are the list of fields you want to traverse. If <code>*</code>, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [Polymorphism](Inheritance) is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
 
 Field names are case-sensitive, classes not.
 
@@ -31,8 +31,8 @@ Field names are case-sensitive, classes not.
 Target can be:
 - **Class** is the class name to browse all the record to be traversed. You can avoid to specify **class:** as prefix
 - **Cluster** with the prefix 'cluster:' is the cluster name where to execute the query
-- A set of [[RID|Concepts#recordid]]s inside square brackets to specify one or a small set of records. This is useful to navigate graphs starting from some root nodes
-- A root record specifying its [[RID|Concepts#recordid]]
+- A set of [RID](Concepts#recordid)s inside square brackets to specify one or a small set of records. This is useful to navigate graphs starting from some root nodes
+- A root record specifying its [RID](Concepts#recordid)
 
 ### Context
 
@@ -53,7 +53,7 @@ Traverse command uses the following variables in the context:
 
 ### Traverse all the fields of a root record
 
-Assuming #10:1234 is the [[RID|Concepts#rid]] of the record to start traversing:
+Assuming #10:1234 is the [RID](Concepts#rid) of the record to start traversing:
 ```sql
     traverse * from #10:1234
 ```
@@ -64,7 +64,7 @@ In a social-network-like domain a profile is linked to all the friends. Below so
 
 #### Specify fields and depth level
 
-Assuming #10:1234 is the [[RID|Concepts#rid]] of the record to start traversing get all the friends up to the third level of depth using the [BREADTH_FIRST](Java-Traverse#traversing-strategies) strategy:
+Assuming #10:1234 is the [RID](Concepts#rid) of the record to start traversing get all the friends up to the third level of depth using the [BREADTH_FIRST](Java-Traverse#traversing-strategies) strategy:
 ```sql
     traverse friends from #10:1234 while $depth <= 3 strategy BREADTH_FIRST
 ```
@@ -78,7 +78,7 @@ In case you want to filter per minimum depth create a predicate in the select. E
 
 #### Mix with select to have more power
 
-Traverse command can be combined with [[SQL SELECT|SQL-Query]] statement to filter the result set. Below the same example above but filtering by Rome as city:
+Traverse command can be combined with [SQL SELECT](SQL-Query) statement to filter the result set. Below the same example above but filtering by Rome as city:
 ```sql
     select from ( traverse friends from #10:1234 while $depth <= 3 ) where city = 'Rome'
 ```
@@ -101,7 +101,7 @@ To return or use the current path in traversal refer to the **$path** variable:
 
 ## Using TRAVERSE with Graph model and API
 
-Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [[Graph-Database|Graph-Database]] model.
+Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [Graph-Database](Graph-Database) model.
 
 Following this model all is based on the concepts of the Vertex (or Node) as the class "V" and the Edge (or Arc, Connection, Link, etc.) as the class "E". So if you want to traverse in a direction you have to use the class name when declare the traversing fields. Below the directions:
 - **OUTGOING**, use <code>V.out, E.in</code> because vertices are connected with the "out" field but the edge exits as "in" field.
@@ -182,4 +182,4 @@ User----->Friends----->User
     select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E.in from #10:11 while $depth <=3) where @class='Friends'
 ```
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).

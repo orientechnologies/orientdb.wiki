@@ -13,8 +13,8 @@ Where:
 - [create class](SQL Create Class)
 - [alter class](SQL Alter Class)
 - [alter cluster](SQL Alter Cluster)
-- [[SQL commands|SQL]]
-- [[Console commands|Console-Commands]]
+- [SQL commands](SQL)
+- [Console commands](Console-Commands)
 
 ## Examples
 

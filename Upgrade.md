@@ -13,15 +13,15 @@ So between PATCH versions the compatibility is assured (example 1.4.0 -> 1.4.1).
 | FROM |TO | Guide | Blueprints | Database |Binary Protocol|HTTP Protocol|
 |-----|----|------------|----------|--------|-----------|-----------|----------|----------|---|
 | 1.6.x | 1.7.x | [Migration-from-1.6.x-to-1.7.x](Migration-from-1.6.x-to-1.7.x) | Final v2.5.0 | [Automatic](Backward-compatibility) | 20, 21 |10|
-| 1.5.x | 1.6.x | [[Migration-from-1.5.x-to-1.6.x]] | Changed v2.5.x | [Automatic](Backward-compatibility) | 18, 19|10|
-| 1.4.x | 1.5.x | [[Migration-from-1.4.x-to-1.5.x]] | Changed v2.4.x | [Automatic](Backward-compatibility) | 16, 17|10|
-| 1.3.x | 1.4.x | [[Migration-from-1.3.x-to-1.4.x]] | Changed v2.3.x | [Automatic](Backward-compatibility) | 14, 15|n.a.|
+| 1.5.x | 1.6.x | [Migration-from-1.5.x-to-1.6.x](Migration-from-1.5.x-to-1.6.x) | Changed v2.5.x | [Automatic](Backward-compatibility) | 18, 19|10|
+| 1.4.x | 1.5.x | [Migration-from-1.4.x-to-1.5.x](Migration-from-1.4.x-to-1.5.x) | Changed v2.4.x | [Automatic](Backward-compatibility) | 16, 17|10|
+| 1.3.x | 1.4.x | [Migration-from-1.3.x-to-1.4.x](Migration-from-1.3.x-to-1.4.x) | Changed v2.3.x | [Automatic](Backward-compatibility) | 14, 15|n.a.|
 | 1.2.x | 1.3.x |n.a. | Changed v2.2.x | OK | OK|OK| Need export & Re-import | 12, 13| n.a. |
 
 References:
 
-- Binary Network Protocol: [[Network Binary Protocol]]
-- HTTP Network Protocol: [[OrientDB REST]]
+- Binary Network Protocol: [Network Binary Protocol](Network Binary Protocol)
+- HTTP Network Protocol: [OrientDB REST](OrientDB REST)
  
 ## Migrate from LOCAL storage engine to PLOCAL
 Starting from version 1.5.x OrientDB comes with a brand new storage engine: PLOCAL (Paginated LOCAL). It's persistent like the LOCAL, but stores information in different way. Below the main differences with LOCAL:

@@ -16,7 +16,7 @@ SQL Batch supports all the OrientDB [SQL commands](SQL), plus the following:
  - maps. Example: ```return { 'first' : $a, 'second' : $b }```
 
 ## See also
-- [[Javascript-Command]]
+- [Javascript-Command](Javascript-Command)
 
 ## Optimistic transaction
 

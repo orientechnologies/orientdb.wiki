@@ -112,4 +112,4 @@ PENDING: example with definition of properties
 
 
 
-Previous: [[Quick-Start]]   -   Next: [[Java Tutorial: Document API]]
+Previous: [Quick-Start](Quick-Start)   -   Next: [Java Tutorial: Document API](Java Tutorial: Document API)

@@ -2,7 +2,7 @@
 
 Although OrientDB is a NoSQL DBMS, it supports using SQL to execute queries and commands. Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by Orient DB. This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
 
-Many SQL commands share the [[WHERE conditions|SQL-Where]]. Keywords and class names in OrientDB SQL are case insensitive. Field names and values are case sensitive. In these examples the keywords are in uppercase but this is not required.
+Many SQL commands share the [WHERE conditions](SQL-Where). Keywords and class names in OrientDB SQL are case insensitive. Field names and values are case sensitive. In these examples the keywords are in uppercase but this is not required.
 
 For example, if you have a class `MyClass` with a field named `id`, then the following SQL statements are equivalent:
 ```sql
@@ -22,13 +22,13 @@ select from index:myIndex where key = 'Jay'
 ```
 
 ## Extra resources
-- [[SQL expression syntax|SQL-Where]]
- - [[Where clause|SQL-Where]]
- - [[Operators|SQL-Where#operators]]
- - [[Functions|SQL-Where#functions]]
-- [[Pagination]]
-- [[Pivoting-With-Query|Pivoting-With-Query]]
-- [[SQL batch|SQL-batch]]
+- [SQL expression syntax](SQL-Where)
+ - [Where clause](SQL-Where)
+ - [Operators](SQL-Where#operators)
+ - [Functions](SQL-Where#functions)
+- [Pagination](Pagination)
+- [Pivoting-With-Query](Pivoting-With-Query)
+- [SQL batch](SQL-batch)
 
 ## OrientDB SQL dialect
 
@@ -40,7 +40,7 @@ If you want learn SQL use the many online courses like:
 - [SQLCourse.com](http://www.sqlcourse2.com/intro2.html)
 - [YouTube channel Basic SQL Training by Joey Blue](http://www.youtube.com/playlist?list=PLD20298E653A970F8)
 
-To know more, look to [[OrientDB SQL Syntax|SQL-Syntax]].
+To know more, look to [OrientDB SQL Syntax](SQL-Syntax).
 
 Or order any book like [these](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql)
 

@@ -26,7 +26,7 @@ When you create a new class by default a new physical cluster is created with th
 
 Each class contains one or more properties. This mode is similar to the classic Relational DBMS approach where you define tables before storing records.
 
-Example of creation of Account class. By default a new [[#Inheritance]|Concepts#physical_clusterphysicalcluster]] will be created to keep the class instances:
+Example of creation of Account class. By default a new [#Inheritance](#Inheritance)Concepts#physical_clusterphysicalcluster]] will be created to keep the class instances:
 ```java
 OClass account = database.getMetadata().getSchema().createClass("Account");
 ```
@@ -67,7 +67,7 @@ OClass account = database.getMetadata().getSchema().createClass("Account");
 account.createProperty("id", OType.INTEGER);
 account.createProperty("birthDate", OType.DATE);
 ```
-Please note that each field must belong to one of [[supported types|Types]].
+Please note that each field must belong to one of [supported types](Types).
 
 ### Drop the Class property
 
@@ -76,7 +76,7 @@ To drop a persistent class property use the <code>OClass.dropProperty(String)</c
 database.getMetadata().getSchema().getClass("Account").dropProperty("name");
 ```
 
-The dropped property will not be removed from records unless you explicitly delete them using the [[SQL UPDATE + REMOVE statement|SQL-Update]]. Example:
+The dropped property will not be removed from records unless you explicitly delete them using the [SQL UPDATE + REMOVE statement](SQL-Update). Example:
 ```java
 database.getMetadata().getSchema().getClass("Account").dropProperty("name");
 database.command(new OCommandSQL("UPDATE Account REMOVE name")).execute();
@@ -95,7 +95,7 @@ OrientDB uses a direct **link** to the referenced record(s) without the need of 
     CLASS=Invoice                 CLASS=Customer
       RID=5:23                       RID=10:2
 ```
-**Record A** will contain the *reference* to the **Record B** in the property called "customer". Note that both records are reachable by any other records since they have a [[RecordID|Concepts#recordid]].
+**Record A** will contain the *reference* to the **Record B** in the property called "customer". Note that both records are reachable by any other records since they have a [RecordID](Concepts#recordid).
 #### 1-1 and N-1 referenced relationships
 
 1-1 and N-1 referenced relationships are expressed using the **LINK** type.
@@ -131,7 +131,7 @@ db.getMetadata().getSchema().save();
 ```
 #### Embedded relationships
 
-Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). The embedded record will not have a own [[RecordID|Concepts#recordid]] since it can't be directly referenced by other records. It's only accessible via the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
+Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). The embedded record will not have a own [RecordID](Concepts#recordid) since it can't be directly referenced by other records. It's only accessible via the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
 ```java
                       address
       Record A     <>---------->   Record B
@@ -211,4 +211,4 @@ Creation of composite index:
 profile.createIndex("compositeIdx", OClass.INDEX_TYPE.NOTUNIQUE, "name", "surname");
 ```
 
-For more information about indexes look at [[Index guide|Indexes]].
+For more information about indexes look at [Index guide](Indexes).

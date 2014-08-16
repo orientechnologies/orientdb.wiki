@@ -44,4 +44,4 @@ Class: Person   id: 5:5   v.0
 --------------------------------------------------
 ```
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

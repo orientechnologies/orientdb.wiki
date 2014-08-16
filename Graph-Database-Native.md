@@ -6,7 +6,7 @@
 
 *NOTE: This API will be deprecated soon. Use [Graph Database Raw](Graph Database Raw) or [Graph Database Tinkerpop](Graph Database Tinkerpop).*
 
-OrientDB provides natively the class [ODatabaseGraphTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/ODatabaseGraphTx.java) to handle graphs in easy way. Furthermore, starting from v. 0.9.22, OrientDB provides an implementation of the [[Tinkerpop stack|Graph-Database-Tinkerpop]]. You can use both APIs together.
+OrientDB provides natively the class [ODatabaseGraphTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/ODatabaseGraphTx.java) to handle graphs in easy way. Furthermore, starting from v. 0.9.22, OrientDB provides an implementation of the [Tinkerpop stack](Graph-Database-Tinkerpop). You can use both APIs together.
 
 Main graph classes:
 - [ODatabaseGraphTx](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/db/graph/ODatabaseGraphTx.java): Main class to handle graphs
@@ -17,7 +17,7 @@ Main graph classes:
 
 ## Create an empty database
 
-Launch the [[console|Console-Commands]] and type:
+Launch the [console](Console-Commands) and type:
 ```java
     > create database local:C:/temp/graph/graph admin admin local
 ```

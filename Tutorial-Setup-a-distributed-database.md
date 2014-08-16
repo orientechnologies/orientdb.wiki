@@ -20,7 +20,7 @@ INFO Installing dynamic plugin 'studio-1.6.zip'... [OServerPluginManager]
 INFO Installing GREMLIN language v.2.5.0-SNAPSHOT - graph.pool.max=20 [OGraphServerHandler]
 ```
 
-Note that the configuration file isn't `orientdb-server-config.xml` but the distributed version of it: `orientdb-dserver-config.xml`. For more information, look at [[Distributed Configuration|Distributed-Configuration]].
+Note that the configuration file isn't `orientdb-server-config.xml` but the distributed version of it: `orientdb-dserver-config.xml`. For more information, look at [Distributed Configuration](Distributed-Configuration).
 
 The rest of the server startup log is below:
 
@@ -51,7 +51,7 @@ INFO updated distributed configuration for database: GratefulDeadConcerts:
       "partitioning":{
         "strategy":"round-robin",
         "default":0,
-        "partitions":[["<NEW_NODE>","node1383734730415"]]
+        "partitions":["<NEW_NODE>","node1383734730415"]("<NEW_NODE>","node1383734730415")
       }
     }
   }
@@ -96,7 +96,7 @@ INFO updated distributed configuration for database: GratefulDeadConcerts:
   "readYourWrites":true,"partitioning":{
     "strategy":"round-robin",
     "default":0,
-    "partitions":[["<NEW_NODE>","node1383734730415","node1384015873680"]]
+    "partitions":["<NEW_NODE>","node1383734730415","node1384015873680"]("<NEW_NODE>","node1383734730415","node1384015873680")
     }
 }
     },

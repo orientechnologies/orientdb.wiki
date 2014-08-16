@@ -33,4 +33,4 @@ Where:
     Database 'demo' has been shared in 'synch' mode with '127.0.0.1:2425' the server 127.0.0.1:2425
 ```
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

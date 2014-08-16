@@ -23,7 +23,7 @@ Like standard SQL, OrientDB supports WHERE conditions to filter the returning re
 select from OUser where name like 'l%'
 ```
 
-Returns all OUser records where the name starts with 'l'. For more information, look at all the supported operators and functions: [[SQL-Where]].
+Returns all OUser records where the name starts with 'l'. For more information, look at all the supported operators and functions: [SQL-Where](SQL-Where).
 
 OrientDB also supports the `ORDER BY` clause to order the result set by one or more fields. For example:
 ```sql

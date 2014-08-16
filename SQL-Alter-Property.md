@@ -52,8 +52,8 @@ Supported attribute names are:
     alter property Foo.bar1 custom stereotype = visible
 ```
 
-To create a property use the [[Create Property|SQL-Create-Property]] command, to remove a property use the [Drop Property](SQLRemoveProperty) command.
+To create a property use the [Create Property](SQL-Create-Property) command, to remove a property use the [Drop Property](SQLRemoveProperty) command.
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).

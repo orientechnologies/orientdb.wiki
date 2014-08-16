@@ -6,7 +6,7 @@ This command deletes one or more edges from the database. Use this command if yo
     DELETE EDGE <rid>|FROM <rid>|TO <rid>|[<class>] [WHERE <conditions>]> [LIMIT <MaxRecords>]
 ```
 
-The [[WHERE|SQL-Where]] clause is common to the other SQL commands.
+The [WHERE](SQL-Where) clause is common to the other SQL commands.
 
 # History and Compatibility
 - 1.1: first version

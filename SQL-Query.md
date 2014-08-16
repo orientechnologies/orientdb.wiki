@@ -14,14 +14,14 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
     [PARALLEL]
 ```
 
-- **[[Projections|SQL-Query#projections]]**, optionals, are what you want to extract from the query as result set. Look at [[Projections|SQL-Query#projections]]. Available since 0.9.25.
-- **Target** can be a class, a cluster,  single [[RID|Concepts#recordid]], set of [[RID|Concepts#recordid]]s or index values sorted by ascending or descending key order (index values are added since 1.7.7). **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Also you can fetch records not from cluster but from index using following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. In case of  usage of `indexvalues:` or `indexvaluesasc:` prefixes records will be sorted according to ascending order of index keys in case of usage of `indexvaluesdesc:` prefix records will be sorted by descending order of index keys. Use one or more [[RID|Concepts#recordid]]s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
-- **[[WHERE|SQL-Where]]** condition is common to the other SQL commands and it's described apart.
-- **[[LET|SQL-Query#let-block]]** is the part that bind context variables to be used in projections, conditions or sub-queries
+- **[Projections](SQL-Query#projections)**, optionals, are what you want to extract from the query as result set. Look at [Projections](SQL-Query#projections). Available since 0.9.25.
+- **Target** can be a class, a cluster,  single [RID](Concepts#recordid), set of [RID](Concepts#recordid)s or index values sorted by ascending or descending key order (index values are added since 1.7.7). **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Also you can fetch records not from cluster but from index using following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. In case of  usage of `indexvalues:` or `indexvaluesasc:` prefixes records will be sorted according to ascending order of index keys in case of usage of `indexvaluesdesc:` prefix records will be sorted by descending order of index keys. Use one or more [RID](Concepts#recordid)s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
+- **[WHERE](SQL-Where)** condition is common to the other SQL commands and it's described apart.
+- **[LET](SQL-Query#let-block)** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
 - **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending). Make sure whatever field you are using to sort, that field should be in projections or simply don't use projections to retrieve all the fields.
-- **SKIP** skips `<SkipRecords>` records from the result set. This is useful in [[Pagination|Pagination]] together with `LIMIT`.
-- **LIMIT** sets the maximum record the query can return to `<MaxRecords>`. This is useful in [[Pagination|Pagination]] together with SKIP.
+- **SKIP** skips `<SkipRecords>` records from the result set. This is useful in [Pagination](Pagination) together with `LIMIT`.
+- **LIMIT** sets the maximum record the query can return to `<MaxRecords>`. This is useful in [Pagination](Pagination) together with SKIP.
 - **FETCHPLAN** sets the [fetchplan](Fetching-Strategies). Example: `FETCHPLAN out:3` to pre-fetch up to 3rd level under `out` field. Since v1.5.
 - **TIMEOUT** sets the maximum timeout in milliseconds for the query. By default the query has no timeout. If you don't specify the strategy, the default one `EXCEPTION` is used. Strategies are:
  - `RETURN`, truncate the result set returning the data collected till the timeout
@@ -29,7 +29,7 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 - **LOCK** manage the locking strategy. By default is "default", that means release the lock once the record is read, while "record" means to keep the record locked in exclusive mode in current transaction till the transaction has been finished by a commit or rollback operation.
 - **PARALLEL** execute the query against X concurrent threads, where X is the number of processors/core found on the os where the query is running (since 1.7). PARALLEL execution is useful on long running query or query that involve multiple clusters. On simple query using PARALLEL could cause a slow down because the overhead on using multiple threads
 
-*NOTE: Starting from 1.0rc7 the `RANGE` keyword has been removed. To execute range queries use the `BETWEEN` operator against `@rid` as explained  in [[Pagination]].*
+*NOTE: Starting from 1.0rc7 the `RANGE` keyword has been removed. To execute range queries use the `BETWEEN` operator against `@rid` as explained  in [Pagination](Pagination).*
 
 ## Projections
 
@@ -62,7 +62,7 @@ To override the field name use `AS`. Example:
 SELECT max(incoming) AS max_incoming, max(cost) AS max_cost FROM Balance
 ```
 
-By using the dollar (`$`) as prefix you can access to the context variables. Every time you run a command it accesses to the context to read and write variables. Example to display the path and depth level of the [[traversal | SQL-Traverse]] on all the movies, up to the 5th level of depth:
+By using the dollar (`$`) as prefix you can access to the context variables. Every time you run a command it accesses to the context to read and write variables. Example to display the path and depth level of the [traversal ]( SQL-Traverse) on all the movies, up to the 5th level of depth:
 ```sql
 SELECT $path, $depth FROM ( TRAVERSE * FROM Movie WHERE $depth <= 5 )
 ```
@@ -194,7 +194,7 @@ WHERE $city.name like '%Saint%"' and
 
 # Conclusion
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).
 
 ## History
 ### 1.7.7

@@ -123,7 +123,7 @@ For our purpose, we can sum up an abstract class as:
 - A class that can't have instances
 - A class used as a foundation for defining other classes (eventually, concrete classes)
 
-To create a new abstract class look at [[SQL Create Class|SQL-Create-Class#wiki-Abstract_class]].
+To create a new abstract class look at [SQL Create Class](SQL-Create-Class#wiki-Abstract_class).
 
 Abstract classes are essential to support Object Orientation without the typical spamming of the database with always empty auto-created clusters.
 _NOTE: available since 1.2.0_
@@ -211,7 +211,7 @@ In OrientDB, all Graph Model edges (connections between vertices) are bi-directi
 
 # <a name="wiki-Database">Database</a>
 
-A database is an interface to access the real [Storage](#Storage). The database understands high-level concepts like Queries, Schemas, Metadata, Indexes, etc. OrientDB also provides multiple database types. Take a look at the [[Database types|Java-API#wiki-Database_types]] to learn more about them.
+A database is an interface to access the real [Storage](#Storage). The database understands high-level concepts like Queries, Schemas, Metadata, Indexes, etc. OrientDB also provides multiple database types. Take a look at the [Database types](Java-API#wiki-Database_types) to learn more about them.
 
 Each server or JVM can handle multiple database instances, but the database name must be UNIQUE. So you can't manage 2 databases named "customer" in 2 different directories at the same time. To handle this case use the $ (dollar) as separator instead of / (slash). OrientDB will bind the entire name, so it will be unique, but at the file system level it will convert $ with / allowing multiple databases with the same name in different paths. Example:
 ```

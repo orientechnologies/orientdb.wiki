@@ -1,3 +1,5 @@
+[[http://www.orientdb.org/images/orientdb_logo_mid.png]]
+
 Welcome to **OrientDB** - the Open Source NoSQL DBMS with the features of both Document and Graph DBMSs.
 
 This wiki is the main source of documentation for developers working with (or contributing to) the OrientDB project. If this is your first time hearing about OrientDB, we recommend starting with the [Orient Technologies](http://www.orientechnologies.com) website.
@@ -6,9 +8,9 @@ This wiki is the main source of documentation for developers working with (or co
 
 |Getting Started	|Main Topics    |Developers   |
 |-----------------------|---------------|-------------|
-|[Introduction to OrientDB](Introduction) | [Basic Concepts](Concepts)  | [SQL](SQL)|
-|[Installation](Installation) | [Supported Data Types](Types) | [Gremlin](Gremlin) |
-|[First Steps](Tutorial%3A-Introduction-to-the-NoSQL-world) | [Inheritance](Inheritance) | [HTTP API](OrientDB-REST) |
+|[Introduction to OrientDB](Introduction) | [Basic Concepts](Concepts)  | [SQL](SQL)|  |
+|[Installation](Tutorial-Installation) | [Supported Data Types](Types) | [Gremlin](Gremlin) |
+|[First Steps](Tutorial-Introduction-to-the-NoSQL-world) | [Inheritance](Inheritance) | [HTTP API](OrientDB-REST) |
 |[Troubleshooting](Troubleshooting) |[Security](Security)| [Java API](Java API)|
 |[Enterprise Edition](Enterprise-Edition)| [Indexes](Indexes) | [NodeJS](https://github.com/codemix/oriento)|
 | | [ACID Transactions](Transactions) | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP) |
@@ -18,18 +20,18 @@ This wiki is the main source of documentation for developers working with (or co
 | | | [Network Binary Protocol](Network-Binary-Protocol) |
 
 ### Operations
-- [Installation](Installation)
+- [Installation](Tutorial-Installation)
 - [3rdy party Plugins](Plugins)
 - [Upgrade](Upgrade)
 - [Configuration](Configuration)
-- [Distributed Architecture](Configuration) (replication, sharding and high-availability)
+- [Distributed Architecture](Distributed Architecture)(replication, sharding and high-availability)
 - [Performance Tuning](Performance tuning)
 - [ETL to import any kind of data into OrientDB](https://github.com/orientechnologies/orientdb-etl/wiki)
 - [Import from Relational DB](Import-From-RDBMS)
 - [Backup and Restore](Backup and Restore)
 - [Export and Import](Export and Import)
 
-### Quick References
+### Quick References
 - [Console](Console-Commands)
 - [Studio](https://github.com/orientechnologies/orientdb-studio/wiki) web tool
 - [Workbench](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) (Enterprise Edition)
@@ -50,4 +52,4 @@ This wiki is the main source of documentation for developers working with (or co
 - [Who is using OrientDB?](http://www.orientechnologies.com/customers/) - Clients using OrientDB in production.
 
 ## Questions or need help?
-Check out our [Get in Touch) page for different ways of getting in touch with us.
+Check out our [Get in Touch](Get in Touch) page for different ways of getting in touch with us.

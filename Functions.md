@@ -5,7 +5,7 @@ _NOTE: This guide refers to the last available release of OrientDB. For past rev
 OrientDB Functions:
 - are persistent
 - can be written in Javascript (Ruby, Scala, Java and other languages are coming)
-- can be executed via [[SQL]], [Java](#Usage_via_Java_API), [REST](#Usage_via_HTTP_REST) and [Studio](https://github.com/orientechnologies/orientdb-studio/wiki)
+- can be executed via [SQL](SQL), [Java](#Usage_via_Java_API), [REST](#Usage_via_HTTP_REST) and [Studio](https://github.com/orientechnologies/orientdb-studio/wiki)
 - can call each other
 - supports recursion
 - have automatic mapping of parameters by position and name

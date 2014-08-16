@@ -50,4 +50,4 @@ create vertex Employee content { "name" : "Jay", "surname" : "Miner" }
 ```
 
 
-To know more about other SQL commands look at [[SQL commands|SQL]].
+To know more about other SQL commands look at [SQL commands](SQL).

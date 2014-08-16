@@ -18,9 +18,9 @@ Where:
 - **language**, optional, is the language. By default is "Javascript".
 
 ## See also
-- [[Functions]]
-- [[SQL commands|SQL]]
-- [[Console commands|Console-Commands]]
+- [Functions](Functions)
+- [SQL commands](SQL)
+- [Console commands](Console-Commands)
 
 ## Examples
 

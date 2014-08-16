@@ -1,6 +1,6 @@
 This guide is to import an exported relational database into OrientDB using the Graph Model. If you're using the Document Model, look at [Import into Document Model](Import-RDBMS-to-Document-Model).
 
-OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward. You can import a database using the API, the [OrientDB Studio visual tool](OrientDB_Studio) or the [[Console|Console-Commands]]. In this guide the console is used.
+OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward. You can import a database using the API, the [OrientDB Studio visual tool](OrientDB_Studio) or the [Console](Console-Commands). In this guide the console is used.
 
 For the sake of simplicity consider your Relational database having just these two tables:
 - POST
@@ -80,7 +80,7 @@ At this point you should have a <code>.sql</code> file containing the Relational
 
 # Modify the SQL script
 
-What we're going to do is to change the generated SQL file to be imported into a OrientDB database. Don't execute the following commands but include them into the SQL file to be executed in batch mode by the [[OrientDB Console|Console-Commands]].
+What we're going to do is to change the generated SQL file to be imported into a OrientDB database. Don't execute the following commands but include them into the SQL file to be executed in batch mode by the [OrientDB Console](Console-Commands).
 
 ## What database to use?
 
@@ -96,7 +96,7 @@ For persistent databases you can choose to create it in a remote server or local
     create database plocal:/tmp/db/blog admin admin plocal document
 ```
 
-This [[will create a new database|Console-Command-Create-Database]] under the directory "/tmp/db/blog".
+This [will create a new database](Console-Command-Create-Database) under the directory "/tmp/db/blog".
 
 #### Use the remote mode
 
@@ -145,11 +145,11 @@ In this case you have to re-build the original Object Oriented structure directl
 
 ## Convert INSERT INTO into CREATE VERTEX
 
-By using the Graph Model the best way to create vertices is using the [[SQL Create Vertex]] command. In this case it's easier to leave the original exported file as much as we can, so the INSERT INTO statements will be ok. Leave unaltered all the ```INSERT INTO```statements.
+By using the Graph Model the best way to create vertices is using the [SQL Create Vertex](SQL Create Vertex) command. In this case it's easier to leave the original exported file as much as we can, so the INSERT INTO statements will be ok. Leave unaltered all the ```INSERT INTO```statements.
 
 ## Create edges between vertices
 
-At this point you need to create edges as relationships between vertices. The  [[Create Edge command|SQL-Create-Edge]] creates edges between two or more vertices.
+At this point you need to create edges as relationships between vertices. The  [Create Edge command](SQL-Create-Edge) creates edges between two or more vertices.
 
 In the Relational world relationships are resolved as foreign keys. Using OrientDB, instead, you have direct connections. So the navigation is from *Post* to *Comment* and not viceversa as for Relational model. For this reason you need to create edges as **INVERSE**.
 

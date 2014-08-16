@@ -18,6 +18,6 @@ delete from <class|cluster:<cluster>> [<conditions>](where)
     Deleted 123 record(s) in 0,012000 sec(s).
 ```
 
-To know more about the SQL syntax used in Orient take a look to: [[SQL-Query|SQL-Query]].
+To know more about the SQL syntax used in Orient take a look to: [SQL-Query](SQL-Query).
 
-This is a command of the Orient console. To know all the commands go to [[Console-Commands|Console-Commands]].
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
