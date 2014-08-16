@@ -1,6 +1,8 @@
-OrientDB supports export and import operations like any RDBMS. 
+# Export & Import
 
-The Export command exports the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [Export-Format](Export-Format). By default the file is compressed using the GZIP algorithm. The Export/[Import](Console-Command-Import) commands allow to migrate the database between different releases of OrientDB without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database. 
+OrientDB supports export and import operations like any RDBMS.
+
+The Export command exports the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [Export-Format](Export-Format). By default the file is compressed using the GZIP algorithm. The Export/[Import](Console-Command-Import) commands allow to migrate the database between different releases of OrientDB without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
 
 Export doesn't lock your database, but browses it. This means that concurrent operation can be executed during the export, but the exported database couldn't be the exact replica when you issued the command because concurrent updates could occurs. If you need a snapshot of database at a point in a time, please use [Backup](Console-Command-Backup).
 

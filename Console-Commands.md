@@ -1,4 +1,4 @@
-# OrientDB Console
+# Console Tool
 
 The OrientDB Console is a Java Application made to work against OrientDB databases and Server instances.
 
