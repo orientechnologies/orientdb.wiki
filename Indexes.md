@@ -355,17 +355,17 @@ index.put(key1, doc1);
 
 Since OrientDB 1.6:
 ```sql
-select flatten(indexes) from metadata:indexmanager
+select expand(indexes) from metadata:indexmanager
 ```
 
 Since OrientDB 1.0:
 ```sql
-select flatten(indexes) from cluster:0
+select expand(indexes) from cluster:0
 ```
 
 Before OrientDB 1.0:
 ```sql
-select flatten(indexes) from #0:2
+select expand(indexes) from #0:2
 ```
 
 ## Create your index engine
