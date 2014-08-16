@@ -1,6 +1,6 @@
 # Gephi Visual Tool
 
-![image](https://gephi.org/wp-content/themes/gephi/images/illustrations/home_screenshot.jpg)
+![image](https://gephi.github.io/images/screenshots/preview4.png)
 
 # Introduction
 
@@ -47,7 +47,7 @@ Before to import a graph assure a OrientDB server instance is running somewhere.
 The OrientDB's "/gephi" HTTP command allow to execute any query. The format is:
 
 ```
-    http://<host>:<port>/gephi/<database>/<language>/<query>[/<limit>]
+http://<host>:<port>/gephi/<database>/<language>/<query>[/<limit>]
 ```
 
 Where:
@@ -69,7 +69,7 @@ select from V where out.size() > 0
 
 Executed on "localhost" against the "demo" database + encoding becomes:
 ```
-    http://localhost:2480/gephi/demo/sql/select%20from%20V%20where%20out.size()%20%3E%200/1000
+http://localhost:2480/gephi/demo/sql/select%20from%20V%20where%20out.size()%20%3E%200/1000
 ```
 
 This is the output:
@@ -81,12 +81,12 @@ To use the powerful GREMLIN language to retrieve the graph or a portion of it us
 
 For example, to return the first 100 vertices:
 ```
-    g.V[0..99]
+g.V[0..99]
 ```
 
 Executed on "localhost" against the "demo" database + encoding becomes:
 ```
-    http://localhost:2480/gephi/demo/gremlin/g.V%5B0..99%5D/-1
+http://localhost:2480/gephi/demo/gremlin/g.V%5B0..99%5D/-1
 ```
 
 For more information about using Gephi look at [Learn how to use Gephi](http://gephi.org/users/)
