@@ -1,15 +1,11 @@
 OrientDB supports 3 kinds of indexes:
 
-|Index type|Durable|Transactional|Range queries|Best features|
-|----------|-------|-------------|-------------|-------------|
-|[SB-Tree](Supported-Indexing-Algorithms#sbtree-index)|**YES**|**YES**|**YES**|Good mix of all|
-|[Hash](Supported-Indexing-Algorithms#hash-index)|**YES**|**YES**|no|Super fast lookup, very light on disk|
+|Index type|Durable|Transactional|Range queries|Best features|Description|
+|----------|-------|-------------|-------------|-------------|--------------|
+|[SB-Tree](SB-Tree-index)|**YES**|**YES**|**YES**|Good mix of all|the default one is durable and transactional|
+|[Hash](Hash-Index)|**YES**|**YES**|no|Super fast lookup, very light on disk|Works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000)|
 |[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
-|MVRB-Tree|no|**YES**|**YES**|Deprecated since v1.6|
-
-To know more about the differences between those algorithms look at [[Supported Indexing Algorithms]].
-
-Starting from OrientDB 1.5 we suggest to use the default SBTree algorithm.
+|MVRB-Tree|no|**YES**|**YES**|Deprecated since v1.6|It's a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and fast lookup. It's not durable but it's transactional|
 
 ## What's an index?
 Indexes can be handled like classes (or tables for RDBMS users) using the SQL language and prefixing with "index:" the index name. The index is like a class (or table) with 2 properties:
