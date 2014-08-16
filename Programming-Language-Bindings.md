@@ -14,17 +14,16 @@ This is the list of the known drivers to use OrientDB through different language
     <th>Type</th>
     <th>Description</th>
 </tr>
-
 <tr>
     <td rowspan="2" >
         <center><a href="https://en.wikipedia.org/wiki/Java_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Java_logo_and_wordmark.svg/300px-Java_logo_and_wordmark.svg.png" alt="JAVA" height="50px"/></a></center>
     </td>
-    <td>[Java&nbsp;(native)&nbsp;API](Java-API)</td>
+    <td><a href="https://github.com/orientechnologies/orientdb/wiki/Java-API">Java&nbsp;(native)&nbsp;API</a></td>
     <td>Native</td>
     <td>Native implementation.</td>
 </tr>
 <tr>
-    <td> [JDBC driver](JDBC) </td>
+    <td><a href="https://github.com/orientechnologies/orientdb/wiki/JDBC">JDBC driver</a></td>
     <td>Native</td>
     <td>For legacy and reporting/Business Intelligence applications and <a href="https://github.com/kirpi4ik/orientdb-jca">JCA&nbsp;integration</a> for J2EE containers</td>
 </tr>
@@ -33,7 +32,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="2">
         <center><a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" alt="JavaScript" height="50px"/></a></center>
     </td>
-    <td>[Javascript&nbsp;Driver](Javascript-Driver)</td>
+    <td><a href="https://github.com/orientechnologies/orientdb/wiki/Javascript-Driver">Javascript&nbsp;Driver</a></td>
     <td>HTTP</td>
     <td>This driver is the simpler way to use OrientDB from JS</td>
 </tr>
