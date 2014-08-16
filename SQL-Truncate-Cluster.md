@@ -1,3 +1,5 @@
+# SQL -TRUNCATE CLUSTER
+
 The **SQL Truncate Cluster** command deletes all the records of a cluster. This command acts at lower level then [SQL Delete Command](SQL-Delete).
 
 ## Syntax

@@ -1,4 +1,4 @@
-# SQL Create Cluster
+# SQL - CREATE CLUSTER
 
 The **SQL Create Cluster** command creates a new cluster.
 
