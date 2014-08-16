@@ -1,6 +1,6 @@
 # Indexes
 
-OrientDB supports 3 kinds of indexes:
+OrientDB supports 4 kinds of indexes:
 
 |Index type|Durable|Transactional|Range queries|Best features|Description|
 |----------|-------|-------------|-------------|-------------|--------------|
