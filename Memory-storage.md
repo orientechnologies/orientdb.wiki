@@ -1,5 +1,9 @@
-Memory storage allows to create a database completely in RAM. The architecture is identical to [PLocal](Paginated%20Local%20Storage) with the difference that DiskCache never flushes the pages to disk.
+# Storages
 
-Databases with memory storage can be replicated using the [Distributed Architecture](Distributed Architecture).
+Any OrientDB database relies on a Storage. OrientDB supports 4 storage types:
+- **[plocal](Paginated Local Storage)**, persistent disk-based, where the access is made in the same JVM process
+- **remote**, by using the network to access a remote storage
+- **[memory](Memory-storage)**, all data remains in memory
+- **[local](Local Storage)**, deprecated, it's the first version of disk based storage, but has been replaced by **plocal**
 
-Memory storage doesn't use the Heap Memory to store pages, but rather Off-Heap Memory [DiskCache](plocal-storage-disk-cache).
+A Storage is composed of multiple [Clusters](Clusters).

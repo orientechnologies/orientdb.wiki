@@ -1,3 +1,6 @@
+# Hackaton
+Hackatons are the appointement where OrientDB old and new committers and contributors work together in few hours, on the same spot, or connected online.
+
 ## The draft rules are (please contribute to improve it):
 
 1. Committers will support contributors and new users on Hackaton
@@ -15,7 +18,7 @@
  - mvn clean test
 1. If all tests pass, send us a Pull Request (see below)
 
-## Contribution to the Documentation
+## Contribution to the Documentation
 
 1. We're aware to have not the best documentation of the planet, so if you can improve on this would be awesome
 1. JavaDoc, open a Java class, and:
