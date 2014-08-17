@@ -42,13 +42,12 @@ This wiki is the main source of documentation for developers working with (or co
 - [Continuous integration](http://helios.orientechnologies.com/)
 
 ### Resources
-- [User Group](http://www.orientechnologies.com/active-user-community/.md) - Have question, troubles, problems?
-- [Professional Support](http://orientechnologies.com/support/.md)
-- [Training](http://orientechnologies.com/training/.md) - Training and classes.
-- [Events](http://www.orientechnologies.com/events/.md) - Follow OrientDB at the next event!
+- [User Group](http://www.orientechnologies.com/active-user-community) - Have question, troubles, problems?
+- [Professional Support](http://orientechnologies.com/support)
+- [Training](http://orientechnologies.com/training) - Training and classes.
+- [Events](http://www.orientechnologies.com/events) - Follow OrientDB at the next event!
 - [Team](Team.md) - Meet the team behind OrientDB
 - [Contribute](Contribute-to-OrientDB.md) - Contribute to the project.
-- [Getting Started with OrientDB book](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book.md). Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB. Handy manual easy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects. *We suggest buying this book ONLY IF YOU ARE USING THE DOCUMENT API*.
 - [Who is using OrientDB?](http://www.orientechnologies.com/customers) - Clients using OrientDB in production.
 
 ## Questions or Need Help?
