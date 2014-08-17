@@ -6,6 +6,8 @@ Welcome to **OrientDB** - the first Multi-Model open source [NoSQL](http://en.wi
 
 **OrientDB** is an Open Source NoSQL DBMS with the features of both Document and Graph DBMSs. Written in Java, it is incredibly fast: it can store up to 150,000 records per second on common hardware. While being a [Document database] (http://en.wikipedia.org/wiki/Document_database), the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on users and roles and supports [SQL](SQL) amongst the query languages. Thanks to the [SQL](SQL) layer its query language is straightforward and easy to use for those skilled in the Relational world.
 
+Take a look at some [Presentations] on OrientDB (https://github.com/orientechnologies/orientdb/wiki/Presentations)
+
 ## Is OrientDB a Relational DBMS?
 
 No. OrientDB adheres to the [NoSQL](http://en.wikipedia.org/wiki/NoSQL) movement, even though it supports a subset of [SQL] in its query language. In this way, it's easy to start using OrientDB without having to learn a completely new query language. 
@@ -23,16 +25,18 @@ Download the Benchmark PDF <a href="https://docs.google.com/viewer?a=v&pid=sites
 
 OrientDB is a Document-Graph DBMS, so you can compare it to other DocumentDB and GraphDB products. 
 
+Document DBMS Comparison
 If you already know MongoDB, take a look at [OrientDB vs MongoDB] (http://www.orientechnologies.com/orientdb-vs-mongodb/).
 
-OrientDB is the first and only graph database to appear on Gartner’s Operational DBMS Magic Quadrant.  If you already know Neo4J, take a look at [OrientDB vs Neo4J] (http://www.orientechnologies.com/orientdb-vs-neo4j/).
+Graph DBMS Comparison
+OrientDB is the first and only graph database to appear on Gartner’s Operational DBMS Magic Quadrant.  If you already know Neo4J, take a look at [OrientDB vs Neo4j] (http://www.orientechnologies.com/orientdb-vs-neo4j/).
 
 See also:  [GraphDB comparison](https://github.com/orientechnologies/orientdb/wiki/GraphDB-Comparison) and [DocumentDB comparison](https://github.com/orientechnologies/orientdb/wiki/DocumentDB-Comparison).
 Download the Benchmark PDF <a href="https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnx0b2t5b3RlY2hzdXp1bXVyYWxhYmVuZ3xneDoyMGRiOGFlM2Y2OGY5Mzhj">XGDBench: A Benchmarking Platform for Graph Stores in Exascale Clouds</a> by <a href="http://www.cs.titech.ac.jp/cs-home-e.html">Tokyo Institute of Technology</a> and <a href="http://www.research.ibm.com/labs/tokyo/">IBM Research</a>.
 
 ## Easy to install and use?
 
-Yes. OrientDB is totally written in [Java](http://en.wikipedia.org/wiki/Java_%28programming_language%29.md) and can run on any platform without configuration and installation. The full Server distribution is about 1Mb without the demo database. Do you develop with a language different than Java? No problem, look at the [Programming Language Binding](https://github.com/orientechnologies/orientdb/wiki/Programming-Language-Bindings.md).
+Yes. OrientDB is totally written in [Java](http://en.wikipedia.org/wiki/Java_%28programming_language%29) and can run on any platform without configuration and installation. The Full Server distribution is about 1Mb without the demo database. Do you develop with a language different than Java? No problem, take a look at the [Programming Language Binding](https://github.com/orientechnologies/orientdb/wiki/Programming-Language-Bindings).
 
 ## Professional services
 
