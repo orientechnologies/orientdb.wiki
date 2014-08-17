@@ -4,9 +4,9 @@ OrientDB supports 4 kinds of indexes:
 
 |Index type|Durable|Transactional|Range queries|Best features|Description|
 |----------|-------|-------------|-------------|-------------|--------------|
-|[SB-Tree](SB-Tree-index)|**YES**|**YES**|**YES**|Good mix of all|the default one is durable and transactional|
-|[Hash](Hash-Index)|**YES**|**YES**|no|Super fast lookup, very light on disk|Works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000)|
-|[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
+|[SB-Tree](SB-Tree-index.md)|**YES**|**YES**|**YES**|Good mix of all|the default one is durable and transactional|
+|[Hash](Hash-Index.md)|**YES**|**YES**|no|Super fast lookup, very light on disk|Works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000)|
+|[Lucene](https://github.com/orientechnologies/orientdb-lucene.md)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
 |MVRB-Tree|no|**YES**|**YES**|Deprecated since v1.6|It's a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and fast lookup. It's not durable but it's transactional|
 
 ## What's an index?
@@ -91,7 +91,7 @@ CREATE PROPERTY Book.publicationYears EMBEDDEDLIST INTEGER
 CREATE INDEX books ON Book (author, title, publicationYears) unique
 ```
 
-For more information look at [Create index command](SQL-Create-Index).
+For more information look at [Create index command](SQL-Create-Index.md).
 
 ### Drop an index
 
@@ -104,7 +104,7 @@ DROP INDEX <name>
 Where:
 - **name** of the index to drop
 
-For more information look at [Drop index command](SQLRemoveIndex).
+For more information look at [Drop index command](SQLRemoveIndex.md).
 
 ### Lookup
 
@@ -370,4 +370,4 @@ select expand(indexes) from #0:2
 
 ## Create your index engine
 
-[Here](Custom-Index-Engine) a guide how to create a custom index engine.
+[Here](Custom-Index-Engine.md) a guide how to create a custom index engine.

@@ -14,12 +14,12 @@ orientdb-client-*.jar
 orientdb-enterprise-*.jar
 ```
 
-To also use the [TinkerPop Pipes](http://wiki.github.com/tinkerpop/pipes) tool include also:
+To also use the [TinkerPop Pipes](http://wiki.github.com/tinkerpop/pipes.md) tool include also:
 ```
 pipes-*.jar
 ```
 
-To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin) language include also:
+To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin.md) language include also:
 ```java
 gremlin-java-*.jar
 gremlin-groovy-*.jar
@@ -38,14 +38,14 @@ alter database custom useVertexFieldsForEdgeLabels=false
 # Introduction
 
 [Tinkerpop](http://www.tinkerpop.com) is a complete stack of projects to handle Graphs:
-- **[Blueprints](http://wiki.github.com/tinkerpop/blueprints)** provides a collection of interfaces and implementations to common, complex data structures. In short, Blueprints provides a one stop shop for implemented interfaces to help developers create software without being tied to particular underlying data management systems.
+- **[Blueprints](http://wiki.github.com/tinkerpop/blueprints.md)** provides a collection of interfaces and implementations to common, complex data structures. In short, Blueprints provides a one stop shop for implemented interfaces to help developers create software without being tied to particular underlying data management systems.
 - **[Pipes](http://pipes.tinkerpop.com)** is a graph-based data flow framework for Java 1.6+. A process graph is composed of a set of process vertices connected to one another by a set of communication edges. Pipes supports the splitting, merging, and transformation of data from input to output.
-- **[Gremlin](http://wiki.github.com/tinkerpop/gremlin)** is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
-- **[Rexster](http://rexster.tinkerpop.com)** is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [configuration](Rexster).
+- **[Gremlin](http://wiki.github.com/tinkerpop/gremlin.md)** is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
+- **[Rexster](http://rexster.tinkerpop.com)** is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [configuration](Rexster.md).
 
 # Get started with Blueprints
 OrientDB supports different kind of storages and depends by the [Database URL](Concepts#database_url) used:
-- **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **[plocal](Paginated Local Storage)** as prefix. Example "plocal:/tmp/graph/test"
+- **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **[plocal](Paginated-Local-Storage.md)** as prefix. Example "plocal:/tmp/graph/test"
 - **In-Memory embedded** GraphDB. Keeps all the data only in memory. Use **memory** as prefix. Example "memory:test"
 - **Persistent remote** GraphDB. Uses a binary protocol to send and receive data from a remote OrientDB server. Use **remote** as prefix. Example "remote:localhost/test". It requires a OrientDB Server instance is up and running at the specified address (localhost in this case). Remote database can be persistent or in-memory as well.
 
@@ -65,7 +65,7 @@ try {
 }
 ```
 ## Use the factory
-Starting from v1.7 the best way to get a Graph instance is through the [OrientGraphFactory](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraphFactory.html). To know more: [Use the Graph Factory](Graph Factory). Example:
+Starting from v1.7 the best way to get a Graph instance is through the [OrientGraphFactory](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraphFactory.html). To know more: [Use the Graph Factory](Graph-Factory.md). Example:
 ```java
 // AT THE BEGINNING
 OrientGraphFactory factory = new OrientGraphFactory("plocal:C:/temp/graph/db").setupPool(1,10);
@@ -118,7 +118,7 @@ System.out.println("Created vertex: " + v.getId());
 
 ## Create an edge
 
-An edge links two vertexes previously created. To create a new Edge in the current Graph call the [Edge OrientGraph.addEdge(Object id, Vertex outVertex, Vertex inVertex, String label )](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.html#addEdge(java.lang.Object, Vertex, Vertex, java.lang.String)) method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the edge is created. To return it use [Edge.getId()](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#getId()). <code>outVertex</code> is the vertex instance where the edge starts and <code>inVertex</code> is the vertex instance where the edge ends. <code>label</code> is the edge's label. Null to not assign it.
+An edge links two vertexes previously created. To create a new Edge in the current Graph call the [Edge OrientGraph.addEdge(Object id, Vertex outVertex, Vertex inVertex, String label )](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientBaseGraph.html#addEdge(java.lang.Object,-Vertex,-Vertex,-java.lang.String)) method. Note that the id parameter is ignored since OrientDB implementation assigns a unique-id once the edge is created. To return it use [Edge.getId()](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#getId()). <code>outVertex</code> is the vertex instance where the edge starts and <code>inVertex</code> is the vertex instance where the edge ends. <code>label</code> is the edge's label. Null to not assign it.
 Example:
 ```java
 Vertex luca = graph.addVertex(null);
@@ -169,9 +169,9 @@ graph.removeEdge(lucaKnowsMarko);
 
 ## Set and get properties
 
-Vertexes and Edges can have multiple properties where the key is a String and the value can be any [supported OrientDB types](Types).
+Vertexes and Edges can have multiple properties where the key is a String and the value can be any [supported OrientDB types](Types.md).
 
-- To set a property use the method [setProperty(String key, Object value)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#setProperty(java.lang.String, java.lang.Object)).
+- To set a property use the method [setProperty(String key, Object value)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#setProperty(java.lang.String,-java.lang.Object)).
 - To get a property use the method [Object getProperty(String key)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#getProperty(java.lang.String)).
 - To get all the properties use the method [Set&lt;String&gt; getPropertyKeys()](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientVertex.html#getPropertyKeys()).
 - To remove a property use the method [void removeProperty(String key)](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientElement.html#removeProperty(java.lang.String)).
@@ -261,7 +261,7 @@ If the class name is not passed, then "V" is taken for vertices and "E" for edge
 graph.getVertices("name", "Jay");
 graph.getEdges("age", 20);
 ```
-For more information about indexes look at [Index guide](Indexes).
+For more information about indexes look at [Index guide](Indexes.md).
 
 # Use Non Transactional Graph
 
@@ -293,13 +293,13 @@ OGremlinHelper.global().create()
 ```
 
 Look at these pages about GREMLIN usage:
-- [How to use the Gremlin language with OrientDB](Gremlin)
-- [Getting started with Gremlin](http://github.com/tinkerpop/gremlin/wiki/Getting-Started)
-- [Usage of Gremlin through HTTP/RESTful API using the Rexter project](https://github.com/tinkerpop/rexster/wiki/Using-Gremlin).
+- [How to use the Gremlin language with OrientDB](Gremlin.md)
+- [Getting started with Gremlin](http://github.com/tinkerpop/gremlin/wiki/Getting-Started.md)
+- [Usage of Gremlin through HTTP/RESTful API using the Rexter project](https://github.com/tinkerpop/rexster/wiki/Using-Gremlin.md).
 
 # Multi thread applications
 
-Multi-threads application must use one OrientGraph instance per thread. For more information about multi-threading look at [Java Multi Threading](Java Multi Threading).
+Multi-threads application must use one OrientGraph instance per thread. For more information about multi-threading look at [Java Multi Threading](Java-Multi-Threading.md).
 
 # Blueprints extensions
 
@@ -307,7 +307,7 @@ OrientDB is a Graph Database with steroids because it merges the graph, document
 
 ## Custom types
 
-OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. Look at the [Graph Schema](Graph Schema) page to know how to create a schema and work against types.
+OrientDB supports custom types for vertices and edges in an Object Oriented manner. Even if this isn't supported directly by Blueprints there are some tricks to use them. Look at the [Graph Schema](Graph-Schema.md) page to know how to create a schema and work against types.
 
 OrientDB added few variants to the Blueprints methods to work with types.
 
@@ -488,7 +488,7 @@ cmd += "return $e";
 OIdentifiable edge = graph.command(new OCommandScript("sql", cmd)).execute();
 ```
 
-For more information look at [SQL Batch](SQL-batch).
+For more information look at [SQL Batch](SQL-batch.md).
 
 
 ### Database functions
@@ -530,7 +530,7 @@ try {
 
 ## Security
 
-If you want to use the OrientDB security use the constructor that get the [URL](Concepts#database_url), user and password. To know more about OrientDB security visit [Security](Security). By default the "admin" user is used.
+If you want to use the OrientDB security use the constructor that get the [URL](Concepts#database_url), user and password. To know more about OrientDB security visit [Security](Security.md). By default the "admin" user is used.
 
 # Tuning
-Look at the [Performance Tuning Blueprints](Performance Tuning Blueprints) page.
+Look at the [Performance Tuning Blueprints](Performance-Tuning-Blueprints.md) page.

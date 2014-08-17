@@ -5,7 +5,7 @@ Displays the details of the record of the last result set returned. This command
 ## Syntax
 
 ```
-display [<number>](<number>)record])
+display [<number>](<number>.md)record])
 ```
 
 Where:
@@ -42,4 +42,4 @@ Class: Person   id: 5:5   v.0
 --------------------------------------------------
 ```
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

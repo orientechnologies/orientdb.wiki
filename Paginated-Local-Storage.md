@@ -2,7 +2,7 @@
 
 The Paginated Local Storage, "**plocal**" from now, is a disk based storage which works with data using page model.
 
-plocal storage consists of several components each of those components use disk data through **[disk cache](plocal-storage-disk-cache)**.
+plocal storage consists of several components each of those components use disk data through **[disk cache](plocal-storage-disk-cache.md)**.
 
 Below is list of plocal storage components and short description of each of them:
 
@@ -75,7 +75,7 @@ Indexes can work with WAL in 2 modes:
 
 In ROLLBACK_ONLY mode only data are needed to rollback transactions are stored. WAL records can not be used to restore index content after crash, in such case automatic indexes are rebuild. In FULL mode indexes can be restored after DB crash without rebuild. You can change index durability mode by setting the property **index.txMode**.
 
-You can find more details about WAL **[here](Write-ahead-log)**
+You can find more details about WAL **[here](Write-ahead-log.md)**
 
 ## File types
 PLocal storage writes the database on file system using different files. Below all the extensions:

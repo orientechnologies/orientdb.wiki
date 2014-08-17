@@ -66,12 +66,12 @@ Current protocol version for 2.0-SNAPSHOT: **24**. Look at [compatibility](#Comp
 The OrientDB binary protocol is the fastest way to interface a client application to an OrientDB Server instance. The aim of this page is to provide a starting point from which to build a language binding, maintaining high-performance.
 
 If you'd like to develop a new binding, please take a look to the available ones before starting a new project from scratch
-- **[C Language binding](https://github.com/tglman/orientdb-c)** compatible with C++ and other languages that support C calls,
-- **[PHP (OrientDB-PHP)](https://github.com/AntonTerekhov/OrientDB-PHP)** binary protocol,
-- **[NodeJS (node-orientdb)](https://github.com/nitrog7/node-orientdb)** binary protocol,
+- **[C Language binding](https://github.com/tglman/orientdb-c.md)** compatible with C++ and other languages that support C calls,
+- **[PHP (OrientDB-PHP)](https://github.com/AntonTerekhov/OrientDB-PHP.md)** binary protocol,
+- **[NodeJS (node-orientdb)](https://github.com/nitrog7/node-orientdb.md)** binary protocol,
 - Ruby, publicly available soon.
 
-Also, check the available [REST implementations](OrientDB-REST).
+Also, check the available [REST implementations](OrientDB-REST.md).
 
 Before starting, please note that:
 - **[Record](Concepts#wiki-record)** is an abstraction of **[Document](Concepts#wiki-document)**. However, keep in mind that in OrientDB you can handle structures at a lower level than Documents. These include positional records, raw strings, raw bytes, etc.
@@ -161,8 +161,8 @@ The network protocol supports different types of information:
 <tr><th>short</th><td>2</td><td>2</td><td>Signed short type</td><td>01</td></tr>
 <tr><th>int</th><td>4</td><td>4</td><td>Signed integer type</td><td>0001</td></tr>
 <tr><th>long</th><td>8</td><td>8</td><td>Signed long type</td><td>00000001</td></tr>
-<tr><th>bytes</th><td>4</td><td>N</td><td>Used for binary data. The format is <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>000511111</code></td></tr>
-<tr><th>string</th><td>4</td><td>N</td><td>Used for text messages.The format is: <code>(length:int)[bytes)]((content:&lt;length&gt;)</code>. Send -1 as NULL</td><td><code>0005Hello</code></td></tr>
+<tr><th>bytes</th><td>4</td><td>N</td><td>Used for binary data. The format is <code>(length:int)[bytes)]((content:&lt;length&gt;.md)</code>. Send -1 as NULL</td><td><code>000511111</code></td></tr>
+<tr><th>string</th><td>4</td><td>N</td><td>Used for text messages.The format is: <code>(length:int)[bytes)]((content:&lt;length&gt;.md)</code>. Send -1 as NULL</td><td><code>0005Hello</code></td></tr>
 <tr><th>record</th><td>2</td><td>N</td><td>An entire record serialized. The format depends if a RID is passed or an entire record with its content. In case of null record then -2 as short is passed. In case of RID -3 is passes as short and then the RID: <code>(-3:short)(cluster-id:short)(cluster-position:long)</code>. In case of record: <code>(0:short)(record-type:byte)(cluster-id:short)(cluster-position:long)(record-version:int)(record-content:bytes)</code></td><td></td></tr>
 <tr><th>strings</th><td>4</td><td>N</td><td>Used for multiple text messages. The format is: <code>(length:int)[(Nth-string:string)]</code></td><td><code>00020005Hello0007World!</code></td></tr>
 </tbody>
@@ -171,8 +171,8 @@ The network protocol supports different types of information:
 # Record format
 The record format is choose during the [CONNECT](#request_connect) or [DB_OPEN](#request_db_open) request, the formats available are:
 
-[CSV](https://github.com/orientechnologies/orientdb/wiki/Record-CSV-Serialization) (serialization-impl value "ORecordDocument2csv")
-[Binary](https://github.com/orientechnologies/orientdb/wiki/Record-Schemaless-Binary-Serialization) (serialization-impl value "ORecordSerializerBinary")
+[CSV](https://github.com/orientechnologies/orientdb/wiki/Record-CSV-Serialization.md) (serialization-impl value "ORecordDocument2csv")
+[Binary](https://github.com/orientechnologies/orientdb/wiki/Record-Schemaless-Binary-Serialization.md) (serialization-impl value "ORecordSerializerBinary")
 
 The CSV format is the default for all the versions 0.* and 1.* or for any client with Network Protocol Version < 22
 
@@ -316,7 +316,7 @@ This is the first operation the client should call. It opens a database on the r
 
 ```
 Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
-Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)](cluster-config:bytes)(orientdb-release:string)
+Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)](cluster-config:bytes.md)(orientdb-release:string)
 ```
 Where:
 - client's **driver-name** as string. Example: "OrientDB Java client"
@@ -471,14 +471,14 @@ Response: 0000000000001000
 ```
 ## REQUEST_RECORD_LOAD
 
-Load a record by [RecordID](Concepts#RecordID), according to a [fetch plan](Fetching-Strategies)
+Load a record by [RecordID](Concepts#RecordID), according to a [fetch plan](Fetching-Strategies.md)
 
 ```
 Request: (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)(load-tombstones:byte)
 Response: [(payload-status:byte)[(record-content:bytes)(record-version:int)(record-type:byte)]*]+
 ```
 Where:
-- **fetch-plan**, the [fetch plan](Fetching-Strategies) to use or an empty string
+- **fetch-plan**, the [fetch plan](Fetching-Strategies.md) to use or an empty string
 - **ignore-cache**, tells if the cache must be ignored: 1 = ignore the cache, 0 = not ignore. since protocol v.9 (introduced in release 1.0rc9)
 - **load-tombstones**, the flag which indicates whether information about deleted record should be loaded. The flag is applied only to autosharded storage and ignored otherwise.
 - **payload-status** can be:
@@ -509,7 +509,7 @@ and **mode** is:
 - 0 = synchronous (default mode waits for the answer)
 - 1 = asynchronous (don't need an answer)
 
-The last part of response is referred to [RidBag](RidBag) management. Take a look at [the main page](RidBag) for more details.
+The last part of response is referred to [RidBag](RidBag.md) management. Take a look at [the main page](RidBag.md) for more details.
 
 ## REQUEST_RECORD_UPDATE
 
@@ -537,7 +537,7 @@ and **update-content** is:
 - true - content of record has been changed and content should be updated in storage
 - false - the record was modified but its own content has not been changed. So related collections (e.g. rig-bags) have to be updated, but record version and content should not be.
 
-The last part of response is referred to [RidBag](RidBag) management. Take a look at [the main page](RidBag) for more details.
+The last part of response is referred to [RidBag](RidBag.md) management. Take a look at [the main page](RidBag.md) for more details.
 
 ## REQUEST_RECORD_DELETE
 
@@ -562,7 +562,7 @@ Executes remote commands:
 Request: (mode:byte)(class-name:string)(command-payload-length:int)(command-payload)
 Response:
 - synchronous commands: [(synch-result-type:byte)[(synch-result-content:?)]]+
-- asynchronous commands: [(asynch-result-type:byte)[(asynch-result-content:?)]*](pre-fetched-record-size)[(pre-fetched-record)]*+
+- asynchronous commands: [(asynch-result-type:byte)[(asynch-result-content:?)]*](pre-fetched-record-size.md)[(pre-fetched-record)]*+
 ```
 
 Where the request:
@@ -570,7 +570,7 @@ Where the request:
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
 - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
 - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
-- **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
+- **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand.md). Since v1.0.
 - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
 - **command-payload** is the command's serialized payload (see below [SQL command payload](#SQL_command_payload))
 
@@ -597,7 +597,7 @@ Response is different for synchronous and asynchronous request:
 
 Payload is:
 ```
-(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes)
+(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes.md)
 ```
 
 - **text**: text of the query
@@ -609,7 +609,7 @@ Payload is:
 
 Payload is:
 ```
-(language:string)(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes)
+(language:string)(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes.md)
 ```
 
 - **language**: name of the language to use. The language must be recognized on the OrientDB Server. Usually is "Javascript" that it's bundled with the JVM
@@ -649,7 +649,7 @@ This response contains two parts: a map of 'temporary' client-generated record i
 
 Look at [Optimistic Transaction](Transactions#wiki-Optimistic_Transaction) to know how temporary [RecordID](Concepts#RecordID)s are managed.
 
-The last part or response is referred to [RidBag](RidBag) management. Take a look at [the main page](RidBag) for more details.
+The last part or response is referred to [RidBag](RidBag.md) management. Take a look at [the main page](RidBag.md) for more details.
 
 ### REQUEST_CREATE_SBTREE_BONSAI
 ```
@@ -745,7 +745,7 @@ To improve performance this structure is managed in binary form. Below how is ma
 Where:
 - *TREE SIZE* as signed integer (4 bytes) containing the size of the tree. Only the root node has this value updated, so to know the size of the collection you need to load the root node and get this field. other nodes can contain not updated values because upon rotation of pieces of the tree (made during tree rebalancing) the root can change and the old root will have the "old" size as dirty.
 - *NODE SIZE* as signed integer (4 bytes) containing number of entries in this node. It's always <= to the page-size defined at the tree level and equals for all the nodes. By default page-size is 16 items
-- *COLOR* as 1 byte containing 1=Black, 0=Red. To know more about the meaning of this look at [Red-Black Trees](http://en.wikipedia.org/wiki/Red%E2%80%93black_tree)
+- *COLOR* as 1 byte containing 1=Black, 0=Red. To know more about the meaning of this look at [Red-Black Trees](http://en.wikipedia.org/wiki/Red%E2%80%93black_tree.md)
 - **PARENT RID** as [RID](Concepts#RecordID) (10 bytes) of the parent node record
 - **LEFT RID** as [RID](Concepts#RecordID) (10 bytes) of the left node record
 - **RIGHT RID** as [RID](Concepts#RecordID) (10 bytes) of the right node record

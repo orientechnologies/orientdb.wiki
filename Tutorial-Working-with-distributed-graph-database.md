@@ -1,6 +1,6 @@
 # Working with Distributed Graphs
 
-Once a server has joined the distributed cluster, all the clients are constantly notified about it so that in case of failure they will switch transparently to the next available server. Check this by using the console. When OrientDB runs in distributed configuration, the current cluster shape is visible with the [`info`](Console-Command-Info) command.
+Once a server has joined the distributed cluster, all the clients are constantly notified about it so that in case of failure they will switch transparently to the next available server. Check this by using the console. When OrientDB runs in distributed configuration, the current cluster shape is visible with the [`info`](Console-Command-Info.md) command.
 
 ```
 $ cd bin

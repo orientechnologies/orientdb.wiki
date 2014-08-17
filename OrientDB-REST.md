@@ -1,6 +1,6 @@
 # HTTP Protocol
 
-OrientDB RESTful HTTP protocol allows to talk with a [OrientDB Server instance](DB-Server) using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) and [JSON](http://en.wikipedia.org/wiki/JSON). OrientDB supports also a highly optimized [Binary protocol](Network-Binary-Protocol) for superior performances.
+OrientDB RESTful HTTP protocol allows to talk with a [OrientDB Server instance](DB-Server.md) using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol.md) and [JSON](http://en.wikipedia.org/wiki/JSON.md). OrientDB supports also a highly optimized [Binary protocol](Network-Binary-Protocol.md) for superior performances.
 
 ## Available Commands
 
@@ -41,7 +41,7 @@ The REST syntax used is the same for all the four HTTP methods:
 
 Syntax: `http://<server>:<port>/<command>/[<database>/<arguments>]`
 
-Results are always in [JSON](http://en.wikipedia.org/wiki/JSON) format. Support for 'document' object types is through the use of the attribute `@type : 'd'`. This also applies when using inner document objects.
+Results are always in [JSON](http://en.wikipedia.org/wiki/JSON.md) format. Support for 'document' object types is through the use of the attribute `@type : 'd'`. This also applies when using inner document objects.
 Example:
 
 ```json
@@ -54,7 +54,7 @@ Example:
 }
 ```
 
-[JSONP](http://en.wikipedia.org/wiki/JSONP) is also supported by adding a *callback* parameter to the request (containing the callback function name).
+[JSONP](http://en.wikipedia.org/wiki/JSONP.md) is also supported by adding a *callback* parameter to the request (containing the callback function name).
 
 Syntax: `http://<server>:<port>/<command>/[<database>/<arguments>]?callback=<callbackFunctionName>`
 
@@ -154,7 +154,7 @@ HTTP response:
   }
 }
 ```
-For more information about properties look at the [supported types](Types), or see the [SQL Create property](SQL-Create-Property) page for text values to be used when getting or posting class commands
+For more information about properties look at the [supported types](Types.md), or see the [SQL Create property](SQL-Create-Property.md) page for text values to be used when getting or posting class commands
 
 #### Example ###
 
@@ -367,13 +367,13 @@ Where:
 - *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" and GraphDB distribution has both "sql" and "gremlin"
 - *`command-text`* is the text containing the command to execute
 - *`limit`* is the maximum number of record to return. Optional, default is 20
-- *`fetchPlan`* is the fetching strategy to use. For more information look at [Fetching Strategies](Fetching-Strategies). Optional, default is *:1 (1 depth level only)
+- *`fetchPlan`* is the fetching strategy to use. For more information look at [Fetching Strategies](Fetching-Strategies.md). Optional, default is *:1 (1 depth level only)
 
 The *command-text* can appear in either the URL or the content of the POST transmission.
 
 Where the command-text is included in the URL, it must be encoded as per normal URL encoding.
 
-Read the [SQL section](SQL) or the [Gremlin introduction](Gremlin) for the type of commands.
+Read the [SQL section](SQL.md) or the [Gremlin introduction](Gremlin.md) for the type of commands.
 
 
 #### Example ###
@@ -476,7 +476,7 @@ Where
 - *`<name>`* is the name of the function
 - *`<argument>`*, optional, are the arguments to pass to the function. They are passed by position.
 
-Creation of functions, when not using the Java API, can be done through the Studio in either Orient DB SQL or Java – see the [OrientDB Functions page](Functions).
+Creation of functions, when not using the Java API, can be done through the Studio in either Orient DB SQL or Java – see the [OrientDB Functions page](Functions.md).
 
 #### Example ###
 
@@ -643,7 +643,7 @@ Syntax: `http://<server>:[<port>]/document/<database>/<record-id>[/<fetchPlan>]`
 
 Where:
 - `<record-id>` [See Concepts: RecordID](Concepts#wiki-recordID)
-- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching Strategies](Fetching-Strategies) for more information.
+- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching Strategies](Fetching-Strategies.md) for more information.
 
 #### Example ###
 
@@ -790,7 +790,7 @@ Syntax: `http://<server>:[<port>]/documentbyclass/<database>/<class-name>/<recor
 Where:
 - `<class-name>` is the name of the document's class
 - `<record-position>` is the absolute position of the record inside the class' default cluster
-- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching Strategies](Fetching-Strategies) for more information.
+- `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching Strategies](Fetching-Strategies.md) for more information.
 
 
 #### Example
@@ -922,12 +922,12 @@ Where:
 - *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" only. Gremlin language cannot be executed with **query** because it cannot guarantee to be idempotent. To execute Gremlin use [command](OrientDB-REST#wiki-command) instead.
 - *`query-text`* is the text containing the query to execute
 - *`limit`* is the maximum number of record to return. Optional, default is 20
-- *`fetchPlan`* is the fetching strategy to use. For more information look at [Fetching Strategies](Fetching-Strategies). Optional, default is *:1 (1 depth level only)
+- *`fetchPlan`* is the fetching strategy to use. For more information look at [Fetching Strategies](Fetching-Strategies.md). Optional, default is *:1 (1 depth level only)
 
 Other key points:
 - To use commands that change the database (non-idempotent), see the [POST – Command section](#postCommand)
 - The command-text included in the URL must be encoded as per a normal URL
-- See the [SQL section](SQL) for the type of queries that can be sent
+- See the [SQL section](SQL.md) for the type of queries that can be sent
 
 #### Example ###
 

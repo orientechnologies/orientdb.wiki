@@ -92,7 +92,7 @@ Check the stack trace to find the reason of it:
 
 ## OLazyObjectIterator
 
-This is the case when you're working with [Object Database API](Object-Database) and a field contains a collection or a map loaded in lazy. On iteration it needs an open database to fetch linked records.
+This is the case when you're working with [Object Database API](Object-Database.md) and a field contains a collection or a map loaded in lazy. On iteration it needs an open database to fetch linked records.
 
 Solutions:
 - assure to leave the database open while browsing the field

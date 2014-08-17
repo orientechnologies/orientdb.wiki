@@ -44,16 +44,16 @@ SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = '
 Looking for an ID at runtime, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. Indexes speed up searches, but they slow down `INSERT`, `UPDATE` and `DELETE` operations.  Furthermore, they occupy substantial space on disk and in memory. And are we sure the lookup into an index is so fast? Let's try to understand how indexes work.
 
 ### Do indexes solve the problem with JOIN?
-We have plenty of Indexing algorithms, but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree). However, all balanced trees work in similar ways. This is how it would work when you're looking for "Luca": after only 5 hops the record has been found.
+We have plenty of Indexing algorithms, but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree.md). However, all balanced trees work in similar ways. This is how it would work when you're looking for "Luca": after only 5 hops the record has been found.
 
 ![RDBMS Indexes](http://www.orientdb.org/images/index-lookup.jpg)
 
 But what if there were millions or billions of records? There would be many, many more hops. And this operation is executed at every JOIN per record! Think joining 4 tables with thousands of records: the number of JOINS could be in the millions!
 
 ## Relations in OrientDB
-OrientDB doesn't use JOINs but rather uses LINKs. A LINK is a relationship managed by storing the target [RID](Tutorial:-Record-ID) into the source record. It's like storing a pointer between 2 objects in memory. When you have Invoice -> Customer, then you have a pointer to Customer inside Invoice as attribute. It's exactly the same. In this way it's like your database was in memory, a memory of several exabytes.
+OrientDB doesn't use JOINs but rather uses LINKs. A LINK is a relationship managed by storing the target [RID](Tutorial:-Record-ID.md) into the source record. It's like storing a pointer between 2 objects in memory. When you have Invoice -> Customer, then you have a pointer to Customer inside Invoice as attribute. It's exactly the same. In this way it's like your database was in memory, a memory of several exabytes.
 
-What about 1-to-N relationships? Well, it's handled as a collection of [RIDs](Tutorial:-Record-ID), like you would manage with objects in memory. OrientDB supports different kinds of relationships:
+What about 1-to-N relationships? Well, it's handled as a collection of [RIDs](Tutorial:-Record-ID.md), like you would manage with objects in memory. OrientDB supports different kinds of relationships:
 - **LINK**, to point to one record only
 - **LINKSET**, to point to several records. Like Java Sets, the same RID cannot be contained more than once. Furthermore, pointers have no order
 - **LINKLIST**, to point to several records. Like Java Lists, they are ordered and can contain duplicates

@@ -12,11 +12,11 @@ Where:
 - **class** is the class of the schema
 
 ## See also
-- [create class](SQL Create Class)
-- [alter class](SQL Alter Class)
-- [alter cluster](SQL Alter Cluster)
-- [SQL commands](SQL)
-- [Console commands](Console-Commands)
+- [create class](SQL-Create-Class.md)
+- [alter class](SQL-Alter-Class.md)
+- [alter cluster](SQL-Alter-Cluster.md)
+- [SQL commands](SQL.md)
+- [Console commands](Console-Commands.md)
 
 ## Examples
 

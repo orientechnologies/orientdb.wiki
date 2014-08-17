@@ -1,7 +1,7 @@
 # Working with Graphs
 
 
-We already met the [Graph Model](Tutorial:-Document-and-graph-model#graph-model) a few pages ago. Now we have all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation. It contains the concerts performed by the "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead)" band.
+We already met the [Graph Model](Tutorial:-Document-and-graph-model#graph-model) a few pages ago. Now we have all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation. It contains the concerts performed by the "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead.md)" band.
 
 ### Create Vertexes and Edges
 
@@ -16,10 +16,10 @@ In effect, the GraphDB model works on top of the underlying Document model, so a
     create vertex with RID #9:1
 
 By using graph commands, OrientDB takes care of ensuring that the graph remains always consistent. All the Graph commands are:
-- [create vertex](SQL-Create-Vertex)
-- [delete vertex](SQL-Delete-Vertex)
-- [create edge](SQL-Create-Edge)
-- [delete edge](SQL-Delete-Edge)
+- [create vertex](SQL-Create-Vertex.md)
+- [delete vertex](SQL-Delete-Vertex.md)
+- [create edge](SQL-Create-Edge.md)
+- [delete edge](SQL-Delete-Edge.md)
 
 ### Create custom Vertices and Edges classes
 
@@ -126,4 +126,4 @@ orientdb> select expand( both('Friend').out('Eat') ) from Person where name = 'L
 
 Cool, isn't it?
 
-For more information look at [Graph API](Graph-Database-Tinkerpop).
+For more information look at [Graph API](Graph-Database-Tinkerpop.md).

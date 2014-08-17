@@ -30,13 +30,13 @@ Where:
  - **COUNT**, the default, returns the number of updated records
  - **BEFORE**, returns the records before the update
  - **AFTER**, returns the records after the update
-- WHERE, [SQL-Where](SQL-Where) condition to select records to update
+- WHERE, [SQL-Where](SQL-Where.md) condition to select records to update
 - LIMIT, sets the maximum number of records to update
 - TIMEOUT, if any limits the update operation to a timeout
 
 Note that [RecordID](Concepts#recordid) must be prefixed with '#'. Example: #12:3.
 
-To know more about conditions look at [WHERE conditions](SQL-Where).
+To know more about conditions look at [WHERE conditions](SQL-Where.md).
 
 ## Examples
 
@@ -107,4 +107,4 @@ UPDATE ♯7:0 ADD out_Edge = ♯12:1 RETURN AFTER $current.outE("Edge")
 
 In case when single field is returned, the result is wrapped in a record storing value in "result" field (Just to avoid introducing new serialization – there is no primitive-values collection serialization in binary protocol). Additionally to that useful fields like version and rid of original record is provided in corresponding fields. New syntax will allow to optimize client-server network traffic.
 
-To know more about the SQL syntax used in Orient take a look to: [SQL-Query](SQL-Query).
+To know more about the SQL syntax used in Orient take a look to: [SQL-Query](SQL-Query.md).

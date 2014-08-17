@@ -35,9 +35,9 @@ To "listen" for such changes client should assign a temporary collection id to b
 
 The flow of save/commit commands:
 ```
-     Client                                                         Server
-       |                                                              |
-       V                                                              |
+ Client                                                         Server
+   |                                                              |
+   V                                                              |
   /---------\      Record content [that contain bag with uuid]        |
  |           |------------------------------------------------------->|
  |   Send    |                                                        | Convert to tree
@@ -45,9 +45,9 @@ The flow of save/commit commands:
  | to server |   Response with changes (A new collection pointer)     |
  |           |<-------------------------------------------------------/
   \---------/        the target of new identity assignment
-       |                  identified by temporary id
-       |
-       V
+   |                  identified by temporary id
+   |
+   V
  /-----------------------------\
  | Update a collection pointer |
  | to be able perform actions  |
@@ -61,13 +61,13 @@ The flow of save/commit commands:
 
 Save and load operations are performed during save/load of owner of RidBag. Other operations are performed separately and have its own commands in binary protocol.
 
-To get definitive syntax of each network command see [Network Binary Protocol](Network Binary Protocol)
+To get definitive syntax of each network command see [Network Binary Protocol](Network-Binary-Protocol.md)
 ##Serialization during save and load
 The bag is serialized in a binary format. If it is serialized into document by CSV serializer it's encoded with base64.
 
 The format is following:
 ```
-(config:byte)[(temp_id:uuid:optional)](content)
+(config:byte)[(temp_id:uuid:optional)](content.md)
 ```
 The first byte is reserved for configuration. The bits of config byte define the further structure of binary stream:
 1. 1st: 1 if bag is embedded. 0 if tree-based.

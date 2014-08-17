@@ -1,6 +1,6 @@
 # Local Storage (Deprecated)
 
-Local storage is the first version of disk-based storage engine, but has been replaced by [plocal](Paginated Local Storage). Don't create new databases using **local**, but rather [plocal](Paginated Local Storage). Local storage has been kept only for compatibility purpose.
+Local storage is the first version of disk-based storage engine, but has been replaced by [plocal](Paginated-Local-Storage.md). Don't create new databases using **local**, but rather [plocal](Paginated-Local-Storage.md). Local storage has been kept only for compatibility purpose.
 
 A **local** storage is composed of multiple [Cluster](#Cluster) and [Data Segments](#Data_Segment).
 

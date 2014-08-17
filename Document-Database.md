@@ -14,9 +14,9 @@ orientdb-enterprise-*.jar
 
 # Introduction
 
-The Orient Document DB is the base of higher-level implementation like [Object-Database](Object-Database) and [Graph-Database](Graph-Database). The Document Database API has the following features:
+The Orient Document DB is the base of higher-level implementation like [Object-Database](Object-Database.md) and [Graph-Database](Graph-Database.md). The Document Database API has the following features:
 - supports [Multi threads](#Multi-threading) access
-- supports [#Transactions](Transactions)
+- supports [#Transactions](Transactions.md)
 - supports [queries](#Query)
 - supports [traverse](#Traverse)
 - very flexible: can be used in schema-full, schema-less or schema-hybrid mode.
@@ -37,7 +37,7 @@ doc.save();
 
 db.close();
 ```
-This is the very first example. While the code is pretty clear and easy to understand please note that we haven't declared the type "Person" before now. When an ODocument instance is saved, the declared type "Person" will be created without constraints. To declare persistent classes look at the [Schema management](Schema).
+This is the very first example. While the code is pretty clear and easy to understand please note that we haven't declared the type "Person" before now. When an ODocument instance is saved, the declared type "Person" will be created without constraints. To declare persistent classes look at the [Schema management](Schema.md).
 
 # Use the database
 
@@ -60,7 +60,7 @@ If you are using a remote storage (url starts with **"remote:"**) assure the ser
 
 ## Multi-threading
 
-The ODatabaseDocumentTx class is non thread-safe. For this reason use different ODatabaseDocumentTx instances by multiple threads. They will share the same Storage instance (with the same URL) and the same level-2 cache. For more information look at [Multi-Threading with Java](Java-Multi-Threading).
+The ODatabaseDocumentTx class is non thread-safe. For this reason use different ODatabaseDocumentTx instances by multiple threads. They will share the same Storage instance (with the same URL) and the same level-2 cache. For more information look at [Multi-Threading with Java](Java-Multi-Threading.md).
 
 ## Create a new database
 
@@ -118,13 +118,13 @@ pool.close();
 ```
 # Schema
 
-OrientDB can work in schema-full (like RDBMS), schema-less (like many NoSQL Document databases) and in schema-hybrid mode. For more information about the Schema look at the [Schema](Schema) page.
+OrientDB can work in schema-full (like RDBMS), schema-less (like many NoSQL Document databases) and in schema-hybrid mode. For more information about the Schema look at the [Schema](Schema.md) page.
 
 To use the schema with documents create the ODocument instance using the <code>ODocument(String className)</code> constructor passing the class name. If the class hasn't been declared, it's created automatically with no fields. This can't work during transaction because schema changes can't be applied in transactional context.
 
 # Security
 
-Few NoSQL solutions supports security. OrientDB does it. To know more about it look at [Security](Security).
+Few NoSQL solutions supports security. OrientDB does it. To know more about it look at [Security](Security.md).
 
 To manage the security get the Security Manager and use it to work with users and roles. Example:
 ```java
@@ -137,7 +137,7 @@ OUser user = db.getUser();
 ```
 # Create a new document
 
-ODocument instances can be saved by calling the save() method against the object itself. Note that the behaviour depends on the running transaction, if any. See [Transactions](Transactions).
+ODocument instances can be saved by calling the save() method against the object itself. Note that the behaviour depends on the running transaction, if any. See [Transactions](Transactions.md).
 ```java
 ODocument animal = new ODocument("Animal");
 animal.field( "name", "Gaudi" );
@@ -168,7 +168,7 @@ long cityCars = database.countCluster("CityCar");
 
 Although OrientDB is part of the NoSQL database community, it supports a subset of SQL that allows it to process links to documents and graphs.
 
-To know more about the SQL syntax supported go to: [SQL-Query](SQL-Query).
+To know more about the SQL syntax supported go to: [SQL-Query](SQL-Query.md).
 
 Example of a SQL query:
 ```java
@@ -230,7 +230,7 @@ List<ODocument> result = database.command(query).execute(params);
 ```
 #### Right usage of the graph
 
-OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query).
+OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query.md).
 
 ### SQL Commands
 
@@ -239,11 +239,11 @@ To execute SQL commands use the <code>command()</code> method passing a OCommand
 int recordsUpdated = db.command(
   new OCommandSQL("update Animal set sold = false")).execute();
 ```
-See all the [SQL Commands](SQL).
+See all the [SQL Commands](SQL.md).
 
 ## Traverse records
 
-Traversing is the operation to cross documents by links (relationships). OrientDB is a graph database so this operation is much much more efficient than executing a JOIN in the relational databases. To kwow more about traversing look at the [Java traverse API](Java-Traverse).
+Traversing is the operation to cross documents by links (relationships). OrientDB is a graph database so this operation is much much more efficient than executing a JOIN in the relational databases. To kwow more about traversing look at the [Java traverse API](Java-Traverse.md).
 
 The example below traverses, for each movies, all the connected records up to the 5th depth level.
 ```java
@@ -262,7 +262,7 @@ for (OIdentifiable id : new OTraverse()
 ```
 # Update a document
 
-Any persistent document can be updated using the Java API then calling the db.save() method, or by calling save() method against the document to synchronize the changes to the repository. Behaviour depends on the transaction begun if any. See [Transactions](Transactions).
+Any persistent document can be updated using the Java API then calling the db.save() method, or by calling save() method against the document to synchronize the changes to the repository. Behaviour depends on the transaction begun if any. See [Transactions](Transactions.md).
 ```java
 animal.field( "location", "Nairobi" );
 animal.save();
@@ -278,7 +278,7 @@ for (ODocument animal : database.browseClass("Animal")) {
 ```
 # Delete a document
 
-To delete a document call the delete() method against the document instance loaded. Behaviour depends by the transaction begun if any. See [Transactions](Transactions).
+To delete a document call the delete() method against the document instance loaded. Behaviour depends by the transaction begun if any. See [Transactions](Transactions.md).
 ```java
 animal.delete();
 ```
@@ -289,7 +289,7 @@ for (ODocument animal : database.browseClass("Animal"))
 ```
 # Transactions
 
-Transactions are a practical way to group a set of operations all together. OrientDB supports [ACID](http://en.wikipedia.org/wiki/ACID) transactions so or all the operations succeed or no one. The database remains always consistent. For more information look at [Transactions](Transactions).
+Transactions are a practical way to group a set of operations all together. OrientDB supports [ACID](http://en.wikipedia.org/wiki/ACID.md) transactions so or all the operations succeed or no one. The database remains always consistent. For more information look at [Transactions](Transactions.md).
 
 Transactions are managed at database level. No nested transactions are supported. A database instance can have only one transaction running. The database's methods to handle transactions are:
 - **<code>begin()</code>** to start a new transaction. If a transaction was already running, it's rollbacked and a new one is begun
@@ -319,7 +319,7 @@ try {
 ```
 # Index API
 
-Even though you can use [Indexes](Indexes) through SQL the best and most efficient way is using the Java API.
+Even though you can use [Indexes](Indexes.md) through SQL the best and most efficient way is using the Java API.
 
 The main class to work against indexes is the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java). To get the implementation of the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java) use:
 ```java
@@ -355,5 +355,5 @@ addressbook.put( "Luke", new ODocument("Contact").field( "name", "Luke" );
 ```
 # Resources
 
-- Javadoc: [JavaDoc](http://www.orientechnologies.com/javadoc/latest/)
-- [OrientDB Studio Web tool](OrientDB_Studio).
+- Javadoc: [JavaDoc](http://www.orientechnologies.com/javadoc/latest/.md)
+- [OrientDB Studio Web tool](OrientDB_Studio.md).

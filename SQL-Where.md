@@ -14,12 +14,12 @@ And `item` can be:
 |**What**|**Description**|**Example**|**Available since**|
 |--------|---------------|-----------|-------------------|
 |field|Document field|where *price* > 1000000|0.9.1|
-|field[&lt;indexes&gt;](&lt;item&gt;])|Document field part. To know more about field part look at the full syntax: [Document_Field_Part](Document-Field-Part)|where tags[name='Hi'] or tags[0-3] IN ('Hello') and employees IS NOT NULL|1.0rc5|
+|field[&lt;indexes&gt;](&lt;item&gt;].md)|Document field part. To know more about field part look at the full syntax: [Document_Field_Part](Document-Field-Part.md)|where tags[name='Hi'] or tags[0-3] IN ('Hello') and employees IS NOT NULL|1.0rc5|
 |record attribute|Record attribute name with @ as prefix|where *@class* = 'Profile'|0.9.21|
 |column|The number of the column. Useful in Column Database|where *column(1)* > 300|0.9.1|
 |any()|Represents any field of the Document. The condition is true if ANY of the fields matches the condition|where *any()* like 'L%'|0.9.10|
 |all()|Represents all the fields of the Document. The condition is true if ALL the fields match the condition|where *all()* is null|0.9.10|
-|[#Functions function](name='Linus'])|Any [function](#Functions) between the defined|where distance(x, y, 52.20472, 0.14056 ) <= 30|0.9.25|
+|[#Functions function](name='Linus'].md)|Any [function](#Functions) between the defined|where distance(x, y, 52.20472, 0.14056 ) <= 30|0.9.25|
 |[$variable](#Variables)|Context variable prefixed with $|where $depth <= 3|1.2.0|
 
 
@@ -58,7 +58,7 @@ And `item` can be:
 |map|CONTAINSVALUE|true if the map contains at least one value equals to the requested. You can also use map.values() CONTAINS in place of it|connections *containsValue* 10:3|0.9.22|
 |string|CONTAINSTEXT|used with 89cd72a14eb5493801e99a43c5034685. Current limitation is that it must be the unique condition of a query. When used against an indexed field, a lookup in the index will be performed with the text specified as key. When there is no index a simple Java indexOf will be performed. So the result set could be different if you have an index or not on that field |text *containsText* 'jay'|0.9.22|
 |string|MATCHES|Matches the string using a [http://www.regular-expressions.info/ Regular Expression]|text matches '\b[A-Z0-9.%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}\b'|0.9.6|
-|any|TRAVERSE[(&lt;minDepth&gt; [,&lt;maxDepth&gt; [,&lt;fields&gt;]]|*This function was born before the SQL Traverse statement and today it's pretty limited. Look at [Traversing graphs](Java-Traverse) to know more about traversing in better ways.* <br>true if traversing the declared field(s) at the level from &lt;minDepth&gt; to &lt;maxDepth&gt; matches the condition. A minDepth = 0 means the root node, maxDepth = -1 means no limit: traverse all the graph recursively. If &lt;minDepth&gt; and &lt;maxDepth&gt; are not used, then (0, -1) will be taken. If &lt;fields&gt; is not passed, than any() will be used.|select from profile where any() **traverse(0,7,'followers,followings')** ( address.city.name = 'Rome' )|0.9.10 and 0.9.24 for &lt;fields&gt; parameter|
+|any|TRAVERSE[(&lt;minDepth&gt; [,&lt;maxDepth&gt; [,&lt;fields&gt;]]|*This function was born before the SQL Traverse statement and today it's pretty limited. Look at [Traversing graphs](Java-Traverse.md) to know more about traversing in better ways.* <br>true if traversing the declared field(s) at the level from &lt;minDepth&gt; to &lt;maxDepth&gt; matches the condition. A minDepth = 0 means the root node, maxDepth = -1 means no limit: traverse all the graph recursively. If &lt;minDepth&gt; and &lt;maxDepth&gt; are not used, then (0, -1) will be taken. If &lt;fields&gt; is not passed, than any() will be used.|select from profile where any() **traverse(0,7,'followers,followings')** ( address.city.name = 'Rome' )|0.9.10 and 0.9.24 for &lt;fields&gt; parameter|
 
 
 ## Logical Operators
@@ -89,11 +89,11 @@ select eval( "amount * 120 / 100 - discount" ) as finalPrice from Order
 
 ## Methods
 
-Also called "Field Operators", are [are treated on a separate page](SQL-Methods).
+Also called "Field Operators", are [are treated on a separate page](SQL-Methods.md).
 
 # Functions
 
-All the [SQL functions are treated on a separate page](SQL-Functions).
+All the [SQL functions are treated on a separate page](SQL-Functions.md).
 
 # Variables
 
@@ -102,12 +102,12 @@ OrientDB supports variables managed in the context of the command/query. By defa
 
 |Name    |Description    |Command(s) |Since|
 |--------|---------------|-----------|-----|
-|$parent|Get the parent context from a sub-query. Example: select from V let $type = ( traverse * from $parent.$current.children )|[SELECT](SQLSelect) and [TRAVERSE](SQL-Traverse)|1.2.0|
-|$current|Current record to use in sub-queries to refer from the parent's variable|[SELECT](SQLSelect) and [TRAVERSE](SQL-Traverse)|1.2.0|
-|$depth|The current depth of nesting|[TRAVERSE](SQL-Traverse)|1.1.0|
-|$path|The string representation of the current path. Example:  #6:0.in.#5:0#.out. You can also display it with -> select $path from (traverse * from V)|[TRAVERSE](SQL-Traverse)|1.1.0|
-|$stack|The List of operation in the stack. Use it to access to the history of the traversal|[TRAVERSE](SQL-Traverse)|1.1.0|
-|$history|The set of all the records traversed as a Set&lt;ORID&gt;|[TRAVERSE](SQL-Traverse)|1.1.0|
+|$parent|Get the parent context from a sub-query. Example: select from V let $type = ( traverse * from $parent.$current.children )|[SELECT](SQLSelect.md) and [TRAVERSE](SQL-Traverse.md)|1.2.0|
+|$current|Current record to use in sub-queries to refer from the parent's variable|[SELECT](SQLSelect.md) and [TRAVERSE](SQL-Traverse.md)|1.2.0|
+|$depth|The current depth of nesting|[TRAVERSE](SQL-Traverse.md)|1.1.0|
+|$path|The string representation of the current path. Example:  #6:0.in.#5:0#.out. You can also display it with -> select $path from (traverse * from V)|[TRAVERSE](SQL-Traverse.md)|1.1.0|
+|$stack|The List of operation in the stack. Use it to access to the history of the traversal|[TRAVERSE](SQL-Traverse.md)|1.1.0|
+|$history|The set of all the records traversed as a Set&lt;ORID&gt;|[TRAVERSE](SQL-Traverse.md)|1.1.0|
 
 
 To set custom variable use the [LET](http://code.google.com/p/orient/wiki/SQLQuery#LET_block) keyword.

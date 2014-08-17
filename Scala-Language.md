@@ -1,6 +1,6 @@
 # Scala API
 
-OrientDB is a NoSQL database writen in Java, we can use it in scala easily. Look also at [Scala utilities and tests](https://github.com/eptx/OrientDBScala) project for Scala high level classes built on top of OrientDB.
+OrientDB is a NoSQL database writen in Java, we can use it in scala easily. Look also at [Scala utilities and tests](https://github.com/eptx/OrientDBScala.md) project for Scala high level classes built on top of OrientDB.
 
 ## Java method invocation problems
 
@@ -71,9 +71,9 @@ import com.orientechnologies.orient.core.db.`object`.{ODatabaseObject, ODatabase
 
 object Test {
 	implicit def dbWrapper(db: OObjectDatabaseTx) = new {
-		def queryBySql[T](sql: String, params: AnyRef*): List[T] = {
+		def queryBySql[T](sql:-String,-params:-AnyRef*.md): List[T] = {
 			val params4java = params.toArray
-			val results: java.util.List[T] = db.query(new OSQLSynchQuery[T](sql), params4java: _*)
+			val results: java.util.List[T] = db.query(new OSQLSynchQuery[T](sql.md), params4java: _*)
 			results.asScala.toList
 		}
 	}
@@ -125,29 +125,29 @@ object Test {
 		println("Question count: " + questionCount)
 
 		// ~~~~~~~~~~~~~~~~~ get all users ~~~~~~~~~~~~
-		val users = db.queryBySql[User]("select from User")
+		val users = db.queryBySql[User]("select-from-User".md)
 		for (user <- users) {
 			println(" - user: " + user)
 		}
 
 		// ~~~~~~~~~~~~~~~~~~ get the first user ~~~~~~~~
-		val firstUser = db.queryBySql[User]("select from User limit 1").head
+		val firstUser = db.queryBySql[User]("select-from-User-limit-1".md).head
 		println("First user: " + firstUser)
 
 		// query by id
-		val userById = db.queryBySql[User]("select from User where @rid = ?", new ORecordId(user.id))
+		val userById = db.queryBySql[User]("select-from-User-where-@rid-=-?",-new-ORecordId(user.id))
 		println("User by id: " + userById)
 
 		// query by field
-		val userByField = db.queryBySql[User]("select from User where name = ?", user.name)
+		val userByField = db.queryBySql[User]("select-from-User-where-name-=-?",-user.name)
 		println("User by field: " + userByField)
 
 		// query by city
-		val userByCity = db.queryBySql[User]("select from User where addresses contains ( city = ? )", "NY")
+		val userByCity = db.queryBySql[User]("select-from-User-where-addresses-contains-(-city-=-?-.md)", "NY")
 		println("User by city: " + userByCity)
 
 		// query questions of the user
-		val questions = db.queryBySql[Question]("select from Question where user = ?", user)
+		val questions = db.queryBySql[Question]("select-from-Question-where-user-=-?",-user.md)
 		for (q <- questions) {
 			println(" - question: " + q)
 		}

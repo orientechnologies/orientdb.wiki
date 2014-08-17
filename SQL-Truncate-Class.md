@@ -1,6 +1,6 @@
 # SQL - TRUNCATE CLASS
 
-The **Truncate Class** command deletes the records of all the clusters defined as part of the class. By default every class has one cluster associated with the same name. This command acts at lower level then [SQL Delete Command](SQL-Delete).
+The **Truncate Class** command deletes the records of all the clusters defined as part of the class. By default every class has one cluster associated with the same name. This command acts at lower level then [SQL Delete Command](SQL-Delete.md).
 
 ## Syntax
 
@@ -18,8 +18,8 @@ Remove all the record of class "Profile":
 TRUNCATE CLASS Profile
 ```
 
-See also [SQL Delete Command](SQL-Delete) and [SQL Truncate Class](SQL-Truncate-Class) commands. To create a new class use the [Create Class](SQL-Create-Class) command.
+See also [SQL Delete Command](SQL-Delete.md) and [SQL Truncate Class](SQL-Truncate-Class.md) commands. To create a new class use the [Create Class](SQL-Create-Class.md) command.
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [SQL commands](SQL.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

@@ -6,14 +6,14 @@ So the sharding strategy is in charge to the developer/dba. How? By defining mul
 
 [Class](Concepts#class) **Client** -> [Clusters](Concepts#cluster) [ **client_0**, **client_1**, **client_2** ]
 
-This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)). In [Distributed-Architecture](Distributed-Architecture) each cluster can be assigned to one or multiple server nodes.
+This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)). In [Distributed-Architecture](Distributed-Architecture.md) each cluster can be assigned to one or multiple server nodes.
 
 ![image](http://www.orientdb.org/images/distributed-sharding-class.png)
 
 Shards, based on clusters, work against indexed and non-indexed class/clusters.
 
 ## Multiple servers per cluster
-You can assign each [cluster](Concepts#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID) stands for Disks.
+You can assign each [cluster](Concepts#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID.md) stands for Disks.
 
 This is an example of configuration where the Client [class](Concepts#class) has been split in the 3 [clusters](Concepts#cluster) client_0, client_1 and client_2, each one with different configuration:
 - **client_0**, will write to “europe” and “usa” nodes
@@ -114,7 +114,7 @@ select from Client
 Will be executed against all 3 [clusters](Concepts#cluster) that made the Client [class](Concepts#class), so against all the nodes.
 
 ## Map/Reduce
-OrientDB supports [Map/Reduce](http://en.wikipedia.org/wiki/MapReduce) by using the OrientDB [SQL](SQL). The Map/Reduce operation is totally transparent to the developer. When a query involve multiple shards (clusters), OrientDB executes the query against all the involved server nodes (Map operation) and then merge the results (Reduce operation). Example:
+OrientDB supports [Map/Reduce](http://en.wikipedia.org/wiki/MapReduce.md) by using the OrientDB [SQL](SQL.md). The Map/Reduce operation is totally transparent to the developer. When a query involve multiple shards (clusters), OrientDB executes the query against all the involved server nodes (Map operation) and then merge the results (Reduce operation). Example:
 
 ```sql
 select max(amount), count(*), sum(amount) from Client
@@ -136,7 +136,7 @@ In this case the query is executed across all the 3 nodes and then filtered agai
 All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a [distributed query (Map/Reduce like)](Distributed-Sharding#mapreduce) each server will use own indexes.
 
 ## Hot management of distributed configuration
-With Community Edition the distributed configuration cannot be changed at run-time but you have to stop and restart all the nodes. [Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise) allows to create and drop new shards without stopping the distributed cluster.
+With Community Edition the distributed configuration cannot be changed at run-time but you have to stop and restart all the nodes. [Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise.md) allows to create and drop new shards without stopping the distributed cluster.
 
 By using Enterprise Edition and the [Workbench](http://www.orientechnologies.com/enterprise/last/clustermgmt.html), you can deploy the database to the new server and defining the cluster to assign to it. In this example a new server "usa2" is created where only the cluster "client_1" will be copied. After the deployment, cluster "client_1" will be replicated against nodes "usa" and "usa2".
 

@@ -116,4 +116,4 @@ insert into GermanyClient from ( select *, true as copied from Client where coun
 Will insert all the records from Client where the country is "Germany" and will add an additional field called "coped" with value true.
 
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [SQL commands](SQL.md).

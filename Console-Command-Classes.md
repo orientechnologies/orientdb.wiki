@@ -29,4 +29,4 @@ TOTAL                                                                          1
 ----------------------------------------------------------------------------------+
 ```
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

@@ -1,9 +1,9 @@
 # Key Value Use Case
 
-OrientDB can be used like a Key Value DBMS by using the super fast [Indexes](Indexes). You can have as many [Indexes](Indexes) as you need.
+OrientDB can be used like a Key Value DBMS by using the super fast [Indexes](Indexes.md). You can have as many [Indexes](Indexes.md) as you need.
 
 # HTTP
-OrientDB RESTful HTTP protocol allows to talk with a OrientDB Server instance using the [HTTP protocol](OrientDB-REST) and JSON. OrientDB supports also a highly optimized Binary protocol for superior performances.
+OrientDB RESTful HTTP protocol allows to talk with a OrientDB Server instance using the [HTTP protocol](OrientDB-REST.md) and JSON. OrientDB supports also a highly optimized Binary protocol for superior performances.
 
 ## Operations
 To interact against OrientDB indexes use the four methods of the HTTP protocol in REST fashion:

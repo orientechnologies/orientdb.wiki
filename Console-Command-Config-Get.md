@@ -22,6 +22,6 @@ Remote configuration: db.cache.enabled = false
 
 ## See also
 
-To display the entire configuration use the [config](Console-Command-Config).
+To display the entire configuration use the [config](Console-Command-Config.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

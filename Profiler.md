@@ -1,6 +1,6 @@
 # Profiler
 
-[OrientDB Enterprise Edition](Enterprise-Edition) comes with a profiler that collects all the metrics about the engine and the system where is running.
+[OrientDB Enterprise Edition](Enterprise-Edition.md) comes with a profiler that collects all the metrics about the engine and the system where is running.
 
 ## Automatic dump
 

@@ -1,6 +1,6 @@
 # Console - DISCTIONARY PUT
 
-Associates in the database dictionary a record to a key to be found later using a [dictionary get](Console-Command-Dictionary-Get) command.
+Associates in the database dictionary a record to a key to be found later using a [dictionary get](Console-Command-Dictionary-Get.md) command.
 
 ## Syntax
 
@@ -30,8 +30,8 @@ Class: Person   id: 5:4   v.1
 The entry obama=5:4 has been inserted in the database dictionary
 ```
 
-To know all the keys stored in the database dictionary use the [dictionary keys](Console-Command-Dictionary-Keys) command.
+To know all the keys stored in the database dictionary use the [dictionary keys](Console-Command-Dictionary-Keys.md) command.
 
-For complete index (and dictionary) guide look at [Index guide](Indexes).
+For complete index (and dictionary) guide look at [Index guide](Indexes.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

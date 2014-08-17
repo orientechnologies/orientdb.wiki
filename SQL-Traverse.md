@@ -2,7 +2,7 @@
 
 **Traverse** is a special command that retrieves the connected records crossing the relationships. This command works not only with graph API but at document level. This means you can traverse relationships between invoice and customers without the need to model the domain using the Graph API.
 
-To know more look at [Java-Traverse](Java-Traverse) page.
+To know more look at [Java-Traverse](Java-Traverse.md) page.
 
 ## Syntax
 
@@ -16,15 +16,15 @@ TRAVERSE <[class.]field>|*|any()|all()
 ```
 
 - **[fields](#Fields)** are the list of fields you want to traverse
-- **[target](#Target)** can be a class, one or more clusters, a single [RID](Concepts#recordid), a set of [RID](Concepts#recordid)s or another command like another TRAVERSE (as recursion) or a [SELECT](SQL-Query)
+- **[target](#Target)** can be a class, one or more clusters, a single [RID](Concepts#recordid), a set of [RID](Concepts#recordid)s or another command like another TRAVERSE (as recursion) or a [SELECT](SQL-Query.md)
 - **[LET](SQL-Query#let_block)** is the part that bind context variables to be used in projections, conditions or sub-queries
-- **[while](SQL-Where)** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using `$depth` where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
+- **[while](SQL-Where.md)** condition to continue the traversing while it's true. Usually it's used to limit the traversing depth by using `$depth` where x is the maximum level of depth you want to reach. **$depth** is the first context variable that reports the depth level during traversal. *NOTE: the old 'where' keyword is deprecated*
 - **max-records** sets the maximum result the command can return
 - **[strategy](Java-Traverse#traversing-strategies)**, to specify how to traverse the graph
 
 ### Fields
 
-Are the list of fields you want to traverse. If `*`, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [Polymorphism](Inheritance) is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
+Are the list of fields you want to traverse. If `*`, any() or all() are specified then all the fields are traversed. This could be costly so to optimize the traverse use the pertinent fields. You can also specify fields at class level. [Polymorphism](Inheritance.md) is supported, so by specifying Person.city and Customer class extends Person, you will traverse Customer instances too.
 
 Field names are case-sensitive, classes not.
 
@@ -80,7 +80,7 @@ select from ( traverse friends from #10:1234 while $depth <= 3 ) where $depth >=
 
 #### Mix with select to have more power
 
-Traverse command can be combined with [SQL SELECT](SQL-Query) statement to filter the result set. Below the same example above but filtering by Rome as city:
+Traverse command can be combined with [SQL SELECT](SQL-Query.md) statement to filter the result set. Below the same example above but filtering by Rome as city:
 ```sql
 select from ( traverse friends from #10:1234 while $depth <= 3 ) where city = 'Rome'
 ```
@@ -103,7 +103,7 @@ select $path from ( traverse out from V while $depth <= 10 )
 
 ## Using TRAVERSE with Graph model and API
 
-Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [Graph-Database](Graph-Database) model.
+Even if the TRAVERSE command can be used with any domain model, the place where is more used is the [Graph-Database](Graph-Database.md) model.
 
 Following this model all is based on the concepts of the Vertex (or Node) as the class "V" and the Edge (or Arc, Connection, Link, etc.) as the class "E". So if you want to traverse in a direction you have to use the class name when declare the traversing fields. Below the directions:
 - **OUTGOING**, use <code>V.out, E.in</code> because vertices are connected with the "out" field but the edge exits as "in" field.
@@ -146,7 +146,7 @@ Where:
 - **minDeep** is the minimum deep level to start to apply the conditions. Usually is 0 for the root vertex or 1 for the just-outgoing vertexes
 - **maxDeep**, optionally limits the maximum deep level to reach. -1 means infinite. Default is -1
 - **fields**, optionally tells the field list to traverse. Default is any()
-- **conditions** are the conditions to check for any traversed vertex. To know more about the query syntax see [SQL syntax](http://code.google.com/p/orient/wiki/SQLWhere)
+- **conditions** are the conditions to check for any traversed vertex. To know more about the query syntax see [SQL syntax](http://code.google.com/p/orient/wiki/SQLWhere.md)
 
 ### Examples
 
@@ -184,4 +184,4 @@ select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E
 select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E.in from #10:11 while $depth <=3) where @class='Friends'
 ```
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [SQL commands](SQL.md).

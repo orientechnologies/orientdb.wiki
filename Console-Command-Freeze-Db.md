@@ -16,9 +16,9 @@ FREEZE DATABASE
 ```
 
 ## See also
-- [release database](Console-Command-Release-Db), to release the frozen database
-- [SQL commands](SQL)
-- [Console-Commands](Console-Commands)
+- [release database](Console-Command-Release-Db.md), to release the frozen database
+- [SQL commands](SQL.md)
+- [Console-Commands](Console-Commands.md)
 
 ## Examples
 

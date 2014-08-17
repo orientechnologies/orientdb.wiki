@@ -32,7 +32,7 @@ SELECT * FROM profile WHERE phones[home] like '+39%'
 ```
 The same is using quotes:
 ```
-phones[and phones["home"]('home'])
+phones[and phones["home"]('home'].md)
 ```
 
 You can go in chain (contacts is a map of map):

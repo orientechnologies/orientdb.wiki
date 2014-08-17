@@ -4,9 +4,9 @@ We prefer to introduce OrientDB from the basic concepts by analyzing the Documen
 
 As with the relational DBMS, in OrientDB we have the concept of [records](Concepts#record) as an element of storage. There are different types of [records](Concepts#record), but over the next examples we always use the [document](Concepts#document) type. A [document](Concepts#document) is composed of attributes and can belong to one [class](Concepts#class). From now on, we will also refer to the attributes with the terms "fields" and "properties".
 
-The concept of [class](Concepts#class) is well known to those who program using object-oriented languages. Classes are also used in OrientDB as a type of data model according to certain rules. To learn more about Classes in general, look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming).
+The concept of [class](Concepts#class) is well known to those who program using object-oriented languages. Classes are also used in OrientDB as a type of data model according to certain rules. To learn more about Classes in general, look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming.md).
 
-To list all the configured classes, type the [`classes`](Console-Command-Classes) command in the console:
+To list all the configured classes, type the [`classes`](Console-Command-Classes.md) command in the console:
 
     orientdb> classes
 
@@ -25,13 +25,13 @@ To list all the configured classes, type the [`classes`](Console-Command-Classes
      TOTAL                                                                    22775 |
     --------------------------------------------------------------------------------+
 
-To create a new class, use the [`create class`](SQL-Create-Class) command:
+To create a new class, use the [`create class`](SQL-Create-Class.md) command:
 
     orientdb> create class Student
 
     Class created successfully. Total classes in database now: 92
 
-OrientDB allows us to work in schema-less mode, without defining properties. But properties are mandatory if you define indexes or constraints. To create a new property, use the [`create property`](SQL-Create-Property) command. An example of creating three properties against the `Student` class is shown below:
+OrientDB allows us to work in schema-less mode, without defining properties. But properties are mandatory if you define indexes or constraints. To create a new property, use the [`create property`](SQL-Create-Property.md) command. An example of creating three properties against the `Student` class is shown below:
 
     orientdb> create property Student.name string
 
@@ -45,7 +45,7 @@ OrientDB allows us to work in schema-less mode, without defining properties. But
 
     Property created successfully with id=3
 
-To display the class `Student` use the [`info class`](Console-Command-Info-Class) command:
+To display the class `Student` use the [`info class`](Console-Command-Info-Class.md) command:
 
     orientdb> info class Student
 
@@ -61,17 +61,17 @@ To display the class `Student` use the [`info class`](Console-Command-Info-Class
      surname                       | STRING      | null                          | false     | false    | false    |           |           |
     -------------------------------+-------------+-------------------------------+-----------+----------+----------+-----------+-----------+
 
-To add a constraint use the [`alter class`](SQL-Alter-Class) command. For example, let's specify that the `name` field should be at least 3 characters:
+To add a constraint use the [`alter class`](SQL-Alter-Class.md) command. For example, let's specify that the `name` field should be at least 3 characters:
 
     orientdb> alter property Student.name min 3
 
     Property updated successfully
 
-To see all the records in a class use the [`browse class`](Console-Command-Browse-Class) command:
+To see all the records in a class use the [`browse class`](Console-Command-Browse-Class.md) command:
 
     > browse class OUser
 
-In this case, we are listing all of the users of the database.  This is not particularly secure, and you should probably [further deepen the OrientDB security system](Security), but for now `OUser` is a class like any other. For each query, the console always shows us the number of the records in the result set and the [record's ID](Concepts#RecordID).
+In this case, we are listing all of the users of the database.  This is not particularly secure, and you should probably [further deepen the OrientDB security system](Security.md), but for now `OUser` is a class like any other. For each query, the console always shows us the number of the records in the result set and the [record's ID](Concepts#RecordID).
 
     ---+---------+--------------------+--------------------+--------------------+--------------------
       #| RID     |name                |password            |status              |roles
@@ -81,7 +81,7 @@ In this case, we are listing all of the users of the database.  This is not part
       2|     #5:2|writer              |{SHA-256}B93006774CBDD4B299389A03AC3D88C3A76B460D538795BC12718011A909FBA5|ACTIVE              |[1]
     ---+---------+--------------------+--------------------+--------------------+--------------------
 
-The first column is a number used as an identifier to display the record's detail. To show the first record in detail, it is necessary to use the [`display record`](Console-Command-Display-Record) command with the number of the record, in this case 0:
+The first column is a number used as an identifier to display the record's detail. To show the first record in detail, it is necessary to use the [`display record`](Console-Command-Display-Record.md) command with the number of the record, in this case 0:
 
     orientdb> display record 0
     --------------------------------------------------

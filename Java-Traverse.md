@@ -7,7 +7,7 @@ The main concepts of Traversal are:
  - **[class](Concepts#class)**
  - **[cluster](Concepts#cluster)**
  - **set of records**, specifying its [RecordID](Concepts#recordid)
- - **sub-command** that returns an <code>Iterable&lt;OIdentifiable&gt;</code>. You can nest multiple [select](SQLSelect) and [traverse](SQL-Traverse) all together
+ - **sub-command** that returns an <code>Iterable&lt;OIdentifiable&gt;</code>. You can nest multiple [select](SQLSelect.md) and [traverse](SQL-Traverse.md) all together
 - **fields**, the fields to traverse. Use <code>*</code>, <code>any()</code> or <code>all()</code> to traverse all the fields of a document
 - **limit**, the maximum number of records to retrieve
 - **predicate**, as the predicate to execute against each document traversed. If the predicate returns true, then the document is returned, otherwise is skipped
@@ -17,12 +17,12 @@ The main concepts of Traversal are:
 
 ### Traversing strategies
 #### DEPTH_FIRST strategy
-This is the default strategy used by OrientDB traversal. It explores as far as possible along each branch before backtracking. It's implemented using recursion. To know more look at [Depth-First algorithm](http://en.wikipedia.org/wiki/Depth-first_search). Below the ordered steps executed while traversing the graph using *BREADTH_FIRST* strategy:
+This is the default strategy used by OrientDB traversal. It explores as far as possible along each branch before backtracking. It's implemented using recursion. To know more look at [Depth-First algorithm](http://en.wikipedia.org/wiki/Depth-first_search.md). Below the ordered steps executed while traversing the graph using *BREADTH_FIRST* strategy:
 
 ![Depth-first-tree](http://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Depth-first-tree.svg/600px-Depth-first-tree.svg.png)
 
 #### BREADTH_FIRST strategy
-It inspects all the neighboring nodes, then for each of those neighbor nodes in turn, it inspects their neighbor nodes which were unvisited, and so on. Compare **BREADTH_FIRST** with the equivalent, but more memory-efficient Iterative deepening **DEPTH_FIRST** search and contrast with **DEPTH_FIRST** search. To know more look at [Breadth-First algorithm](http://en.wikipedia.org/wiki/Breadth-first_search). Below the ordered steps executed while traversing the graph using *Depth-First* strategy:
+It inspects all the neighboring nodes, then for each of those neighbor nodes in turn, it inspects their neighbor nodes which were unvisited, and so on. Compare **BREADTH_FIRST** with the equivalent, but more memory-efficient Iterative deepening **DEPTH_FIRST** search and contrast with **DEPTH_FIRST** search. To know more look at [Breadth-First algorithm](http://en.wikipedia.org/wiki/Breadth-first_search.md). Below the ordered steps executed while traversing the graph using *Depth-First* strategy:
 
 ![Breadth-first-tree](http://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Breadth-first-tree.svg/600px-Breadth-first-tree.svg.png)
 
@@ -38,14 +38,14 @@ Below how to traverse using different approaches.
 
 ## SQL Traverse
 
-The simpler available way to execute a traversal is using the [SQL Traverse command](SQL-Traverse). Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
+The simpler available way to execute a traversal is using the [SQL Traverse command](SQL-Traverse.md). Example to retrieve all the records connected **from** and **to** **Movie** records up to the **5th level of depth**:
 ```java
 for (OIdentifiable id : new OSQLSynchQuery<ODocument>("traverse in, out from Movie while $depth <= 5")) {
   System.out.println(id);
 }
 ```
 
-Look at the [command syntax](SQL-Traverse) for more information.
+Look at the [command syntax](SQL-Traverse.md) for more information.
 
 ## Native Fluent API
 

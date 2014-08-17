@@ -18,7 +18,7 @@ with default configuration.
 |---------|-------------|-------------|
 |indexRadix|true|Word prefixes will be also index|
 |ignoreChars|"'""|Chars to skip when indexing|
-|separatorChars|" \r\n\t:;,.&#124;+*/\=!?[]()"||
+|separatorChars|" \r\n\t:;,.&#124;+*/\=!?[](.md)"||
 |minWordLength|3|Minimum word length to index|
 |stopWords|"the in a at as and or for his her him this that what which while up with be was were is"|Stop words escluded from indexing|
 
@@ -38,7 +38,7 @@ OClass city = schema.getClass("City");
 ODocument metadata = new ODocument();
 metadata.field("indexRadix", true);
 metadata.field("stopWords", Arrays.asList(new String[] { "the", "in", "a", "at" }));
-metadata.field("separatorChars", " :;?[]()");
+metadata.field("separatorChars", " :;?[](.md)");
 metadata.field("ignoreChars", "$&");
 metadata.field("minWordLength", 5);
 city.createIndex("City.name", "FULLTEXT", null, metadata, null, new String[] { "name" });

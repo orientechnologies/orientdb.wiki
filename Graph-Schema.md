@@ -102,7 +102,7 @@ OrientDB supports a number of constrains for each field:
 - **Readonly**, it may not be updated after record is created ``setReadonly()``
 - **Not Null**, can't be NULL ``setNotNull()``
 - **Unique**, doesn't allow duplicates and speedup searches.
-- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression).
+- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression.md).
 - **Ordered**, specify if edge list must be ordered, so a List will be used in place of Set. The method is ``setOrdered()``
 
 Example:
@@ -140,6 +140,6 @@ If the class name is not passed, then "V" is taken for vertices and "E" for edge
     graph.getVertices("name", "Jay");
     graph.getEdges("age", 20);
 
-For more information about indexes look at [Index guide](Indexes).
+For more information about indexes look at [Index guide](Indexes.md).
 
-(Go back to [Graph-Database-Tinkerpop](Graph-Database-Tinkerpop))
+(Go back to [Graph-Database-Tinkerpop](Graph-Database-Tinkerpop.md))

@@ -1,6 +1,6 @@
 # SQL - Functions
 
-SQL Functions are all the functions bundled with OrientDB [SQL engine](SQL). You can create your own [Database Functions](Functions) in any language supported by JVM. Look also to [SQL Methods](SQL-Methods).
+SQL Functions are all the functions bundled with OrientDB [SQL engine](SQL.md). You can create your own [Database Functions](Functions.md) in any language supported by JVM. Look also to [SQL Methods](SQL-Methods.md).
 
 SQL Functions can work in 2 ways based on the fact that receive 1 or more parameters:
 
@@ -424,7 +424,7 @@ select sysdate('dd-MM-yyyy') from Account
 
 Formats a value using the [String.format()](http://download.oracle.com/javase/1.5.0/docs/api/java/lang/String.html) conventions. Look [here for more information](http://download.oracle.com/javase/1.5.0/docs/api/java/util/Formatter.html#syntax).
 
-Syntax: ```format( <format> [,<arg1> ](,<arg-n>]*)```
+Syntax: ```format( <format> [,<arg1> ](,<arg-n>]*.md)```
 
 Available since: 0.9.25
 
@@ -664,7 +664,7 @@ The SQL engine can be extended with custom functions written with a Scripting la
 
 ### Database's function
 
-Look at the [Functions](Functions) page.
+Look at the [Functions](Functions.md) page.
 
 ### Custom functions in Java
 

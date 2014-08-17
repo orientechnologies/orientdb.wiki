@@ -1,6 +1,6 @@
 # Console - RESTORE
 
-Executes a restore of current opened database. The backup file is created using the [Backup Database command](Console-Command-Backup). Look also to [Export Database](Console-Command-Export) and [Import Database](Console-Command-Import) commands.
+Executes a restore of current opened database. The backup file is created using the [Backup Database command](Console-Command-Backup.md). Look also to [Export Database](Console-Command-Export.md) and [Import Database](Console-Command-Import.md) commands.
 
 ## Syntax
 
@@ -55,7 +55,7 @@ try{
 ```
 
 ## See also
-- [Backup Database](Console-command-Backup)
-- [Export Database](Console-command-Export)
-- [Import Database](Console-command-Import)
-- [Console-Commands](Console-Commands)
+- [Backup Database](Console-command-Backup.md)
+- [Export Database](Console-command-Export.md)
+- [Import Database](Console-command-Import.md)
+- [Console-Commands](Console-Commands.md)

@@ -27,8 +27,8 @@ PHYSICAL cluster created correctly with id #68
 
 ## See also
 
-To display all the cluster configured in the current database use the command [clusters](Console-Command-Clusters).
+To display all the cluster configured in the current database use the command [clusters](Console-Command-Clusters.md).
 
-To delete a cluster use the command [Drop Cluster](Console-Command-Drop-Cluster).
+To delete a cluster use the command [Drop Cluster](Console-Command-Drop-Cluster.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

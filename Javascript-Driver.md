@@ -1,13 +1,13 @@
 # Javascript API
 
-This driver wraps the most common use cases in database usage. All parameters required by methods or constructor are Strings. This library works on top of [HTTP RESTful protocol](OrientDB_REST).
+This driver wraps the most common use cases in database usage. All parameters required by methods or constructor are Strings. This library works on top of [HTTP RESTful protocol](OrientDB_REST.md).
 
-*Note: Due to cross-domain XMLHttpRequest restriction this API works, for now, only placed in the server deployment. To use it with cross-site look at [Cross-site scripting ]( Javascript-Driver#cross-site-scripting).*
+*Note: Due to cross-domain XMLHttpRequest restriction this API works, for now, only placed in the server deployment. To use it with cross-site look at [Cross-site scripting ](-Javascript-Driver#cross-site-scripting).*
 
 The full source code is available here: **[oriendb-api.js](https://github.com/nuvolabase/orientdb/blob/master/server/src/site/js/orientdb-api.js)**.
 
 ## See also
-- [Javascript-Command](Javascript-Command)
+- [Javascript-Command](Javascript-Command.md)
 
 ## Example
 ```javascript
@@ -157,7 +157,7 @@ Method that executes the query, it returns query results in JSON format.
 
 Syntax: <code>&lt;databaseInstance&gt;.query(&lt;queryText&gt;, [limit], [fetchPlan])</code>
 
-Limit and [fetchPlan ]( https://github.com/nuvolabase/orientdb/wiki/Fetching-Strategies) are optional.
+Limit and [fetchPlan ](-https://github.com/nuvolabase/orientdb/wiki/Fetching-Strategies.md) are optional.
 
 Simple Example:
 ```javascript
@@ -289,7 +289,7 @@ Return Example 2 (records deleted):
 Method that loads a record from the record ID, it returns the record informations in JSON format.
 
 Syntax: {{{<databaseInstance>.load(<recordID>,[_Note: fetchPlan is optional_<br/>
-See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](fetchPlan])}}}<br/>)
+See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](fetchPlan].md)}}}<br/>)
 
 Simple Example:
 ```javascript
@@ -643,7 +643,7 @@ Return types will be JSON plain text.
 
 ### Cross-site scripting
 
-To invoke OrientDB cross-site you can use the [Query](Query) command in GET and the JSONP protocol. Example:
+To invoke OrientDB cross-site you can use the [Query](Query.md) command in GET and the JSONP protocol. Example:
 ```xml
 <script type="text/javascript" src='http://127.0.0.1:2480/query/database/sql/select+from+XXXX?jsoncallback=var datajson='></script>
 ```

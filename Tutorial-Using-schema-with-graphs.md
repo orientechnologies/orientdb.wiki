@@ -110,4 +110,4 @@ So far so good.  The constraints works.  Now try to create a "Owns" edge between
 
 Now we have a typed graph with constraints.
 
-For more information look at [Graph Schema](Graph-Schema).
+For more information look at [Graph Schema](Graph-Schema.md).

@@ -1,12 +1,12 @@
 # Rexster
 
-[Rexster](https://github.com/tinkerpop/rexster/wiki/) provides a RESTful shell to any Blueprints-complaint graph database. This HTTP web service provides: a set of standard low-level GET, POST, and DELETE methods, a flexible extension model which allows plug-in like development for external services (such as ad-hoc graph queries through Gremlin), and a browser-based interface called The Dog House.
+[Rexster](https://github.com/tinkerpop/rexster/wiki/.md) provides a RESTful shell to any Blueprints-complaint graph database. This HTTP web service provides: a set of standard low-level GET, POST, and DELETE methods, a flexible extension model which allows plug-in like development for external services (such as ad-hoc graph queries through Gremlin), and a browser-based interface called The Dog House.
 
 A graph database hosted in the OrientDB can be configured in Rexster and then accessed using the standard RESTful interface powered by the Rexster web server.
 
 ## Installation
 
-You can get the latest stable release of Rexster from it's [Download Page](https://github.com/tinkerpop/rexster/downloads).  The latest stable release when this page was last updated was *2.5.0*.
+You can get the latest stable release of Rexster from it's [Download Page](https://github.com/tinkerpop/rexster/downloads.md).  The latest stable release when this page was last updated was *2.5.0*.
 
 Or you can build a snapshot by executing the following [Git](http://git-scm.com/) and [Maven](http://maven.apache.org/) commands:
 ```java
@@ -19,12 +19,12 @@ Rexster is distributed as a zip file (also the building process creates a zip fi
 
 After unzipping the archive, you should copy *orient-client.jar* and *orient-enterprise.jar* in _$REXSTER_HOME/ext_.  Make sure you use the same version of OrientDB as those used by Rexster.  For example Rexster 2.5.0 uses OrientDB 1.7.6.
 
-You can find more details about Rexster installation at the [Getting Started page](https://github.com/tinkerpop/rexster/wiki/Getting-Started).
+You can find more details about Rexster installation at the [Getting Started page](https://github.com/tinkerpop/rexster/wiki/Getting-Started.md).
 
 
 ## Configuration
 
-Refer to Rexster's [Configuration page](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration) and [OrientDB specific configuration page](https://github.com/tinkerpop/rexster/wiki/Specific-Graph-Configurations#orientdb) for the latest details.
+Refer to Rexster's [Configuration page](https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration.md) and [OrientDB specific configuration page](https://github.com/tinkerpop/rexster/wiki/Specific-Graph-Configurations#orientdb) for the latest details.
 
 ### Synopsis
 
@@ -95,4 +95,4 @@ We assume that:
 [INFO] WebServer - Dog House Server running on: [http://localhost:8183]
 [INFO] ShutdownManager$ShutdownSocketListener - Bound shutdown socket to /127.0.0.1:8184. Starting listener thread for shutdown requests.
 ```
-- Now you can use [Rexster REST API](https://github.com/tinkerpop/rexster/wiki/Basic-REST-API) and [The Dog House web application](https://github.com/tinkerpop/rexster/wiki/The-Dog-House) to retrieve and modify the data stored in the OrientDB graph.
+- Now you can use [Rexster REST API](https://github.com/tinkerpop/rexster/wiki/Basic-REST-API.md) and [The Dog House web application](https://github.com/tinkerpop/rexster/wiki/The-Dog-House.md) to retrieve and modify the data stored in the OrientDB graph.

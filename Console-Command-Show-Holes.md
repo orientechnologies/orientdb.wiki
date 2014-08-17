@@ -2,7 +2,7 @@
 
 # Introduction
 
-OrientDB keep the free space as "holes". To remove the holes you have to compact the database using the [compact database](SQLCompactDatabase) command.
+OrientDB keep the free space as "holes". To remove the holes you have to compact the database using the [compact database](SQLCompactDatabase.md) command.
 
 # Syntax
 
@@ -44,4 +44,4 @@ Found 20 holes in database demo:
 +----------------------+----------------------+
 ```
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

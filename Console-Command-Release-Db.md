@@ -1,6 +1,6 @@
 # Console - RELEASE DATABASE
 
-Switches database from "[frozen](Console-Command-Freeze-Db)" state (where only read operations are allowed) to normal mode.
+Switches database from "[frozen](Console-Command-Freeze-Db.md)" state (where only read operations are allowed) to normal mode.
 
 Execution of this command requires presence of server administration rights.
 
@@ -14,9 +14,9 @@ RELEASE DATABASE
 ```
 
 ## See also
-- [Freeze Database](Console-Command-Freeze-Db), to freeze a database
-- [SQL commands](SQL)
-- [Console-Commands](Console-Commands)
+- [Freeze Database](Console-Command-Freeze-Db.md), to freeze a database
+- [SQL commands](SQL.md)
+- [Console-Commands](Console-Commands.md)
 
 
 

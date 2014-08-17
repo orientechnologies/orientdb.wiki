@@ -1,11 +1,11 @@
 # Javascript
 
-Starting from version 1.0, OrientDB supports server side scripting. All the [JVM languages](http://en.wikipedia.org/wiki/List_of_JVM_languages) are supported. By default [JavaScript](http://en.wikipedia.org/wiki/JavaScript) is installed.
+Starting from version 1.0, OrientDB supports server side scripting. All the [JVM languages](http://en.wikipedia.org/wiki/List_of_JVM_languages.md) are supported. By default [JavaScript](http://en.wikipedia.org/wiki/JavaScript.md) is installed.
 
 Scripts can be executed client and server side. For the client side the user must have the privilege of READ against <code>database.command</code> resource. For the server side the server must [enable the scripting interpreter](#Enable_Server_side_scripting) that are disabled by default for security reason.
 
 ## See also
-- [SQL-batch](SQL-batch)
+- [SQL-batch](SQL-batch.md)
 
 ## Usage
 ### Via Java API

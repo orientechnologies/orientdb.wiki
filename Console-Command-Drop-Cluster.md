@@ -22,8 +22,8 @@ DROP CLUSTER Person
 
 deletes the cluster named 'Person' with all Person records.
 
-To create a new cluster use the [Create Cluster](Console-Command-Create-Cluster) command.
+To create a new cluster use the [Create Cluster](Console-Command-Create-Cluster.md) command.
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [SQL commands](SQL.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

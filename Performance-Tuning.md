@@ -2,20 +2,20 @@
 
 This guide contains the general tips to optimize your application that use the OrientDB. Below you can find links for the specific guides different per database type used. Look at the specific guides based on the database type you're using:
 
-- [TinkerPop Blueprints Graph Database performance tuning](Performance-Tuning-Blueprints)
-- [Document Database performance tuning](Performance-Tuning-Document)
-- [Object Database performance tuning](Performance-Tuning-Object)
-- [Native Graph Database performance tuning](Performance-Tuning-Graph) (Deprecated)
+- [TinkerPop Blueprints Graph Database performance tuning](Performance-Tuning-Blueprints.md)
+- [Document Database performance tuning](Performance-Tuning-Document.md)
+- [Object Database performance tuning](Performance-Tuning-Object.md)
+- [Native Graph Database performance tuning](Performance-Tuning-Graph.md) (Deprecated)
 
 ## Configuration
-To tune OrientDB look at the [Configuration](Configuration) settings.
+To tune OrientDB look at the [Configuration](Configuration.md) settings.
 
 ## Platforms
 - [Performance analysis on ZFS](http://carloprad.blogspot.it/2014/03/orientdb-on-zfs-performance-analysis.html)
 
 ## Memory settings
 ### Server and Embedded settings
-These settings are valid for both Server component and the JVM where is running the Java application that use OrientDB in Embedded Mode, by using directly [plocal](plocal-storage-engine).
+These settings are valid for both Server component and the JVM where is running the Java application that use OrientDB in Embedded Mode, by using directly [plocal](plocal-storage-engine.md).
 
 The most important thing on tuning is assuring the memory settings are correct. What can make the real difference is the right balancing between the heap and the virtual memory used by Memory Mapping, specially on large datasets (GBs, TBs and more) where the in memory cache structures count less than raw IO.
 
@@ -30,7 +30,7 @@ You could instead try this:
 java -Xmx800m -Dstorage.diskCache.bufferSize=7200 ...
 ```
 
-The **storage.diskCache.bufferSize** setting (with old "local" storage it was **file.mmap.maxMemory**) is in MB and tells how much memory to use for [Disk Cache](plocal-storage-disk-cache) component. By default is 4GB.
+The **storage.diskCache.bufferSize** setting (with old "local" storage it was **file.mmap.maxMemory**) is in MB and tells how much memory to use for [Disk Cache](plocal-storage-disk-cache.md) component. By default is 4GB.
 
 _NOTE: If the sum of maximum heap and disk cache buffer is too high, could cause the OS to swap with huge slow down._
 
@@ -80,11 +80,11 @@ There are many ways to improve performance when you access to the database using
 
 ### Fetching strategy
 
-When you work with a remote database you've to pay attention to the [fetching strategy](Fetching-Strategies) used. By default OrientDB Client loads only the record contained in the result set. For example if a query returns 100 elements, but then you cross these elements from the client, then OrientDB client lazily loads the elements with one more network call to the server foreach missed record.
+When you work with a remote database you've to pay attention to the [fetching strategy](Fetching-Strategies.md) used. By default OrientDB Client loads only the record contained in the result set. For example if a query returns 100 elements, but then you cross these elements from the client, then OrientDB client lazily loads the elements with one more network call to the server foreach missed record.
 
 By specifying a fetch plan when you execute a command you're telling to OrientDB to prefetch the elements you know the client application will access. By specifying a complete fetch plan you could receive the entire result in _just one network call_.
 
-For more information look at: [Fetching-Strategies](Fetching-Strategies).
+For more information look at: [Fetching-Strategies](Fetching-Strategies.md).
 
 ### Network Connection Pool
 
@@ -124,7 +124,7 @@ means that probably default timeouts are too low and server side operation need 
 
 ### Use of indexes
 
-The first improvement to speed up queries is to create [Indexes](Indexes) against the fields used in WHERE conditions. For example this query:
+The first improvement to speed up queries is to create [Indexes](Indexes.md) against the fields used in WHERE conditions. For example this query:
 ```sql
 SELECT FROM Profile WHERE name = 'Jay'
 ```
@@ -157,7 +157,7 @@ http://code.google.com/p/orient/source/browse/trunk/tests/src/test/java/com/orie
 
 ### Right usage of the graph
 
-OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query).
+OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query.md).
 
 ### Avoid use of @rid in WHERE conditions (not actual from 1.3 version)
 
@@ -200,7 +200,7 @@ In case of massive insertion, specially when this operation is made just once, y
 
     -storage.useWAL=false
 
-By default [WAL (Write Ahead Log)](Write-Ahead-Log) is enabled.
+By default [WAL (Write Ahead Log)](Write-Ahead-Log.md) is enabled.
 
 ## Massive Updates
 
@@ -217,9 +217,9 @@ myClass.setOverSize(2);
 
 ## Wise use of transactions
 
-To obtain real linear performance with OrientDB you should avoid to use [Transactions](Transactions) as far as you can. In facts OrientDB keeps in memory all the changes until you flush it with a commit. So the bottleneck is your Heap space and the management of local transaction cache (implemented as a Map).
+To obtain real linear performance with OrientDB you should avoid to use [Transactions](Transactions.md) as far as you can. In facts OrientDB keeps in memory all the changes until you flush it with a commit. So the bottleneck is your Heap space and the management of local transaction cache (implemented as a Map).
 
-[Transactions](Transactions) slow down massive inserts unless you're using a "remote" connection. In that case it speeds up all the insertion because the client/server communication happens only at commit time.
+[Transactions](Transactions.md) slow down massive inserts unless you're using a "remote" connection. In that case it speeds up all the insertion because the client/server communication happens only at commit time.
 
 ### Disable Transaction Log
 

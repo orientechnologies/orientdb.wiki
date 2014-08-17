@@ -1,6 +1,6 @@
 # SQL - CREATE EDGE
 
-This command creates a new Edge into the database. Edges, together with Vertices, are the main components of a Graph. OrientDB supports polymorphism on edges. The base class is "E" (before 1.4 was called "OGraphEdge"). Look also how to [Create Vertex](SQL-Create-Vertex).
+This command creates a new Edge into the database. Edges, together with Vertices, are the main components of a Graph. OrientDB supports polymorphism on edges. The base class is "E" (before 1.4 was called "OGraphEdge"). Look also how to [Create Vertex](SQL-Create-Vertex.md).
 
 ## Syntax
 
@@ -66,4 +66,4 @@ create edge Watched from (select from account where name = 'Luca') to (select fr
 create edge E from #22:33 to #22:55 content { "name" : "Jay", "surname" : "Miner" }
 ```
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [SQL commands](SQL.md).

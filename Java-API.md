@@ -14,27 +14,27 @@ OrientDB provides 3 different Java APIs to work with OrientDB. Each one has pros
 
 Use OrientDB as a Graph Database working with Vertices and Edges. Graph API is 100% compliant with <a href="http://www.tinkerpop.com">TinkerPop</a> standard.
 
-API: [Graph API](Graph-Database-Tinkerpop)
+API: [Graph API](Graph-Database-Tinkerpop.md)
 
 ### Document API
 
 Handles records as documents. Documents are comprised of fields. Fields can be any of the types supported. Does not need a Java domain POJO, as required for the Object Database. Can be used as schema-less or schema-base modes.
 
-API: [Document API](Document-Database)
+API: [Document API](Document-Database.md)
 
 
 ### Object API
 
 It's the JPA like interface where POJO are automatically bound to the database as documents. Can be used in schema-less or schema-based modes.
 
-API: [Object Database](Object Database)
+API: [Object Database](Object-Database.md)
 
 
 ## What to use? Feature Matrix
 
 |    | Graph | Document | Object |
 |----|----|----|----|
-|API|[Graph API](Graph-Database-Tinkerpop)|[Document API](Document-Database)|[Object Database](Object Database)|
+|API|[Graph API](Graph-Database-Tinkerpop.md)|[Document API](Document-Database.md)|[Object Database](Object-Database.md)|
 |Use this if|You work with <b>graphs</b> and want your code to be <b>portable</b> across <b>TinkerPop Blueprints</b> implementations|Your domain fits better the Document Database use case with <b>schema-less structures</b>|If you need a full <b>Object Oriented</b> abstraction that binds all the database entities to <b>POJO</b> (Plain Old Java Object)|
 Easy to switch from|Other GraphDBs like Neo4J or Titan. If you used TinkerPop standard OrientDB is a drop-in replacement|Other DocumentDB like MongoDB and CouchDB|JPA applications|
 |Java class|<a href="https://github.com/orientechnologies/orientdb/blob/master/graphdb/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java">OrientGraph</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html">ODatabaseDocumentTx</a>|<a href="http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/object/db/OObjectDatabaseTx.html">OObjectDatabaseTx</a>|
@@ -48,21 +48,21 @@ Easy to switch from|Other GraphDBs like Neo4J or Titan. If you used TinkerPop st
 
 ## Contents
 - [JavaDoc (latest version)](http://www.orientechnologies.com/javadoc/latest/index.html?com/orientechnologies/orient/core/db/document/ODatabaseDocumentTx.html)
-- [Graph Database (100% compliant with TinkerPop Blueprints standard)](Graph-Database-Tinkerpop)
-- [Document-Database](Document-Database)
-- [Object-Database](Object-Database) and [Object to record Java binding](Object-2-Record-Java-Binding)
-- [Binary-Data](Binary-Data)
-- [Traverse records](Java-Traverse)
-- [JDBC](JDBC)
-- [Use it from Java Web Applications](Java-Web-Apps)
-- [Manage remote server instance via API](Server-Management-Java)
-- [Multi Threading](Java-Multi-Threading)
-- [Fetching-Strategies](Fetching-Strategies)
-- [Manage the Schema](Schema)
-- [Hooks - Triggers](Hook)
-- [Embed the Server](Embedded-Server)
-- [Graph native implementation](Graph-Database-Raw) (Deprecated)
-- [Troubleshooting Java API](Troubleshooting-Java)
+- [Graph Database (100% compliant with TinkerPop Blueprints standard)](Graph-Database-Tinkerpop.md)
+- [Document-Database](Document-Database.md)
+- [Object-Database](Object-Database.md) and [Object to record Java binding](Object-2-Record-Java-Binding.md)
+- [Binary-Data](Binary-Data.md)
+- [Traverse records](Java-Traverse.md)
+- [JDBC](JDBC.md)
+- [Use it from Java Web Applications](Java-Web-Apps.md)
+- [Manage remote server instance via API](Server-Management-Java.md)
+- [Multi Threading](Java-Multi-Threading.md)
+- [Fetching-Strategies](Fetching-Strategies.md)
+- [Manage the Schema](Schema.md)
+- [Hooks - Triggers](Hook.md)
+- [Embed the Server](Embedded-Server.md)
+- [Graph native implementation](Graph-Database-Raw.md) (Deprecated)
+- [Troubleshooting Java API](Troubleshooting-Java.md)
 
 ## Which library do I use?
 
@@ -86,12 +86,12 @@ OrientDB supports pluggable engines. The engine is the first part of the [databa
 
 ## Multi-threading
 
-None of the database classes are thread-safe. For this reason use different Database instances in each thread. The local client cache is shared between all threads. When your client is connected to a remote OrientDB Server instance it is always best to work inside a [transaction](Transactions). In this way local changes will only be transmitted at commit time while transactions continue to see local changes. For more information: [Multi Threading](Java-Multi-Threading).
+None of the database classes are thread-safe. For this reason use different Database instances in each thread. The local client cache is shared between all threads. When your client is connected to a remote OrientDB Server instance it is always best to work inside a [transaction](Transactions.md). In this way local changes will only be transmitted at commit time while transactions continue to see local changes. For more information: [Multi Threading](Java-Multi-Threading.md).
 
 ## Schema APIs
 
-If you are using a database that supports a schema (see the table above), check the [Schema APIs](JavaSchemaAPI) page. Schema APIs are common to all databases that support this feature.
+If you are using a database that supports a schema (see the table above), check the [Schema APIs](JavaSchemaAPI.md) page. Schema APIs are common to all databases that support this feature.
 
 ## Hooks
 
-Starting from v. 0.9.16 OrientDB supports **hooks**. Hook works like a trigger. Hook lets the user application intercept internal events. See [Hook API](Hook).
+Starting from v. 0.9.16 OrientDB supports **hooks**. Hook works like a trigger. Hook lets the user application intercept internal events. See [Hook API](Hook.md).

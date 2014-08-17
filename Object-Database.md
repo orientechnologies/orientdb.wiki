@@ -19,16 +19,16 @@ orientdb-enterprise-*.jar
 
 # Introduction
 
-The OrientDB **Object Interface** works on top of the [Document-Database](Document-Database) and works like an Object Database: manages Java objects directly. It uses the Java Reflection to register the classes  and [Javassist tool](http://www.jboss.org/javassist) to manage the Object-to-Document conversion. Please consider that the Java Reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made only at first time.
+The OrientDB **Object Interface** works on top of the [Document-Database](Document-Database.md) and works like an Object Database: manages Java objects directly. It uses the Java Reflection to register the classes  and [Javassist tool](http://www.jboss.org/javassist.md) to manage the Object-to-Document conversion. Please consider that the Java Reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made only at first time.
 
 Future implementation could use also the byte-code enhancement techniques in addition.
 
-The proxied objects have a ODocument bounded to them and transparently replicate object modifications. It also allows lazy loading of the fields: they won't be loaded from the document until the first access. To do so the object MUST implement [getters and setters](http://en.wikipedia.org/wiki/Mutator_method) since the [Javassist Proxy](http://www.jboss.org/javassist) is bounded to them.
+The proxied objects have a ODocument bounded to them and transparently replicate object modifications. It also allows lazy loading of the fields: they won't be loaded from the document until the first access. To do so the object MUST implement [getters and setters](http://en.wikipedia.org/wiki/Mutator_method.md) since the [Javassist Proxy](http://www.jboss.org/javassist.md) is bounded to them.
 In case of object load, edit an update all non loaded fields won't be lost.
 
 The database instance has an API to generate new objects already proxied, in case a non-proxied instance is passed it will be serialized, wrapped around a proxied instance and returned.
 
-Read more about the [Binding between Java Objects and Records](Object-2-Record-Java-Binding).
+Read more about the [Binding between Java Objects and Records](Object-2-Record-Java-Binding.md).
 
 Quick example of usage:
 ```java
@@ -81,7 +81,7 @@ The close() method doesn't close the database but release it to the owner pool. 
 
 ## Database URL
 
-In the example above a database of type Database Object Transactional has been created using the storage: remote:localhost/petshop. This address is a [URL](http://it.wikipedia.org/wiki/Uniform_Resource_Locator). To know more about database and storage types go to [Database URL](Concepts#database_url).
+In the example above a database of type Database Object Transactional has been created using the storage: remote:localhost/petshop. This address is a [URL](http://it.wikipedia.org/wiki/Uniform_Resource_Locator.md). To know more about database and storage types go to [Database URL](Concepts#database_url).
 
 In this case the storage resides in the same computer of the client, but we're using the **remote** storage type. For this reason we need a OrientDB Server instance up and running. If we would open the database directly bypassing the server we had to use the **local** storage type such as "plocal:/usr/local/database/petshop/petshop" where, in this case, the storage was located in the /usr/local/database/petshop folder on the local file system.
 
@@ -91,7 +91,7 @@ The OObjectDatabaseTx class is non thread-safe. For this reason use different OO
 
 ## Inheritance
 
-Starting from the release 0.9.19 OrientDB supports the [Inheritance](Inheritance). Using the ObjectDatabase the inheritance of Documents fully matches the Java inheritance.
+Starting from the release 0.9.19 OrientDB supports the [Inheritance](Inheritance.md). Using the ObjectDatabase the inheritance of Documents fully matches the Java inheritance.
 
 When registering a new class Orient will also generate the correct inheritance schema if not already generated.
 
@@ -140,11 +140,11 @@ db.close();
 
 # Working with POJO
 
-Please read the [POJO binding guide](Object-2-Record-Java-Binding) containing all the information about the management of POJO.
+Please read the [POJO binding guide](Object-2-Record-Java-Binding.md) containing all the information about the management of POJO.
 
 ## Work in schema-less mode
 
-The Object Database can be used totally in schema-less mode as long as the [POJO binding guide](Object-2-Record-Java-Binding) requirements are followed. Schema less means that the class must be created but even without properties. Take a look to this example:
+The Object Database can be used totally in schema-less mode as long as the [POJO binding guide](Object-2-Record-Java-Binding.md) requirements are followed. Schema less means that the class must be created but even without properties. Take a look to this example:
 
 ```java
 OObjectDatabase db = new OObjectDatabaseTx("remote:localhost/petshop").open("admin", "admin");
@@ -163,7 +163,7 @@ This is the very first example. While the code it's pretty clear and easy to und
 
 ## Work in schema-full mode
 
-In the schema-full mode you need to declare the classes you're using. Each class contains one or multiple properties. This mode is similar to the classic Relational DBMS approach where you need to create tables before to store records. To work in schema-full mode take a look to the [Schema APIs](JavaSchemaAPI) page.
+In the schema-full mode you need to declare the classes you're using. Each class contains one or multiple properties. This mode is similar to the classic Relational DBMS approach where you need to create tables before to store records. To work in schema-full mode take a look to the [Schema APIs](JavaSchemaAPI.md) page.
 
 ## Create a new object
 
@@ -219,7 +219,7 @@ animal.setLocation( "Madrid" );
 animal = db.save( animal );
 ```
 
-Note that the behaviour depends by the transaction begun if any. See [Transactions](Transactions)
+Note that the behaviour depends by the transaction begun if any. See [Transactions](Transactions.md)
 
 ## Browse all the records in a cluster
 
@@ -249,7 +249,7 @@ long cityCars = database.countCluster("CityCar");
 
 ## Update an object
 
-Any proxied object can be updated using the Java language and then calling the db.save() method to synchronize the changes to the repository. Behaviour depends by the transaction begun if any. See [Transactions](Transactions).
+Any proxied object can be updated using the Java language and then calling the db.save() method to synchronize the changes to the repository. Behaviour depends by the transaction begun if any. See [Transactions](Transactions.md).
 
 ```java
 animal.setLocation( "Nairobi" );
@@ -271,7 +271,7 @@ If the db.save() method is called with a non-proxied object the database will cr
 
 ## Delete an object
 
-To delete an object call the db.delete() method on a proxied object. If called on a non-proxied object the database won't do anything. Behaviour also depends by the transaction begun if any. See [Transactions](Transactions).
+To delete an object call the db.delete() method on a proxied object. If called on a non-proxied object the database won't do anything. Behaviour also depends by the transaction begun if any. See [Transactions](Transactions.md).
 
 ```java
 db.delete( animal );
@@ -386,7 +386,7 @@ animal = database.detachAll(animal,true);
 
 Although OrientDB is part of NoSQL databases, supports the SQL engine, or at least a subset of it with such extensions to work with objects and graphs.
 
-To know more about the SQL syntax supported go to: [SQL-Query](SQL-Query).
+To know more about the SQL syntax supported go to: [SQL-Query](SQL-Query.md).
 
 Example:
 
@@ -397,7 +397,7 @@ List<Animal> result = db.query(
 
 ### Right usage of the graph
 
-OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query).
+OrientDB is a graph database. This means that traversing is very efficient. You can use this feature to optimize queries. A common technique is the [Pivoting](Pivoting-With-Query.md).
 
 ### SQL Commands
 
@@ -408,7 +408,7 @@ int recordsUpdated = db.command(
   new OCommandSQL("update Animal set sold = false")).execute();
 ```
 
-See all the [SQL Commands](SQL).
+See all the [SQL Commands](SQL.md).
 
 
 ## Get the ODocument from a POJO
@@ -430,7 +430,7 @@ Object pojo = db.getUserObjectByRecord(record);
 ```
 ## Schema Generation
 
-Since version 1.5 the Object Database manages **automatic [Schema](Schema) generation** based on registered entities.
+Since version 1.5 the Object Database manages **automatic [Schema](Schema.md) generation** based on registered entities.
 This operation can be
 * manual
 * automatic
@@ -516,9 +516,9 @@ Until the release 1.0rc9 the Object Database was implemented as the class <code>
 
 **This implementation and documentation refers to all ODatabaseObjectXXX deprecated classes.**
 
-The Orient Object DB works on top of the [Document-Database](Document-Database) and it's able to treat Java objects without the use of pre-processor, byte enhancer or Proxy classes. It uses the simpler way: the Java Reflection. Please consider that the Java reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made at first time. Future implementation could use the byte-code enhancement techniques in addition.
+The Orient Object DB works on top of the [Document-Database](Document-Database.md) and it's able to treat Java objects without the use of pre-processor, byte enhancer or Proxy classes. It uses the simpler way: the Java Reflection. Please consider that the Java reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made at first time. Future implementation could use the byte-code enhancement techniques in addition.
 
-Read more about the [Binding between Java Objects and Records](Object-2-Record-Java-Binding).
+Read more about the [Binding between Java Objects and Records](Object-2-Record-Java-Binding.md).
 
 Quick example of usage:
 ```java
@@ -553,7 +553,7 @@ The close() method doesn't close the database but release it to the owner pool. 
 
 ## Inheritance
 
-Starting from the release 0.9.19 OrientDB supports the [Inheritance](Inheritance). Using the ObjectDatabase the inheritance of Documents fully matches the Java inheritance.
+Starting from the release 0.9.19 OrientDB supports the [Inheritance](Inheritance.md). Using the ObjectDatabase the inheritance of Documents fully matches the Java inheritance.
 
 Example:
 ```java

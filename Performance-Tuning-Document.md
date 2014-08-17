@@ -1,6 +1,6 @@
 # Tuning the Document API
 
-This guide is specific for the Document Database. Please be sure to read the generic guide to the [Performance-Tuning](Performance-Tuning).
+This guide is specific for the Document Database. Please be sure to read the generic guide to the [Performance-Tuning](Performance-Tuning.md).
 
 ## Massive Insertion
 

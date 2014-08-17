@@ -13,11 +13,11 @@ Where:
 - **cluster-id** is the cluster id as integer
 
 ## See also
-- [create cluster](SQL Create Cluster)
-- [alter cluster](SQL Alter Cluster)
-- [drop class](SQL Drop Class)
-- [SQL commands](SQL)
-- [Console commands](Console-Commands)
+- [create cluster](SQL-Create-Cluster.md)
+- [alter cluster](SQL-Alter-Cluster.md)
+- [drop class](SQL-Drop-Class.md)
+- [SQL commands](SQL.md)
+- [Console commands](Console-Commands.md)
 
 ## Examples
 

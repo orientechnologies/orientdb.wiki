@@ -1,6 +1,6 @@
 # SQL - CREATE FUNCTION
 
-The **Create Function** command creates a new [Server-Side function](Functions). [Functions](Functions) can be executed from SQL, HTTP and Java.
+The **Create Function** command creates a new [Server-Side function](Functions.md). [Functions](Functions.md) can be executed from SQL, HTTP and Java.
 
 ## Syntax
 
@@ -19,9 +19,9 @@ Where:
 - **language**, optional, is the language. By default is "Javascript".
 
 ## See also
-- [Functions](Functions)
-- [SQL commands](SQL)
-- [Console commands](Console-Commands)
+- [Functions](Functions.md)
+- [SQL commands](SQL.md)
+- [Console commands](Console-Commands.md)
 
 ## Examples
 

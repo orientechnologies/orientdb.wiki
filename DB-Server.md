@@ -1,14 +1,14 @@
 # OrientDB Server
 
-OrientDB Server (DB-Server from now) is a multi-threaded Java application that listens to remote commands and executes them against the Orient databases. OrientDB Server supports both [binary](Network-Binary-Protocol) and [HTTP](OrientDB_REST) protocols. The first one is used by the Orient native client and the Orient Console. The second one can be used by any languages since it's based on [HTTP RESTful API](OrientDB_REST). The HTTP protocol is used also by the [OrientDB Studio application](https://github.com/orientechnologies/orientdb-studio/wiki).
+OrientDB Server (DB-Server from now) is a multi-threaded Java application that listens to remote commands and executes them against the Orient databases. OrientDB Server supports both [binary](Network-Binary-Protocol.md) and [HTTP](OrientDB_REST.md) protocols. The first one is used by the Orient native client and the Orient Console. The second one can be used by any languages since it's based on [HTTP RESTful API](OrientDB_REST.md). The HTTP protocol is used also by the [OrientDB Studio application](https://github.com/orientechnologies/orientdb-studio/wiki.md).
 
-Starting from v1.7 OrientDB support [protected SSL connections](Using-SSL-with-OrientDB).
+Starting from v1.7 OrientDB support [protected SSL connections](Using-SSL-with-OrientDB.md).
 
 ## Install as a service
 OrientDB Server is part of Community and Enterprise distributions. To install OrientDB as service follow the following guides
 
-- [Unix, Linux and MacOSX](Unix Service)
-- [Windows](Windows Service)
+- [Unix, Linux and MacOSX](Unix-Service.md)
+- [Windows](Windows-Service.md)
 
 ## Start the server
 
@@ -23,17 +23,17 @@ To stop a running server, press CTRL+C in the open shell that runs the Server in
 ## Connect to the server
 
 ### By Console
-The OrientDB distribution provides the [Orient Console](Console-Commands) tool as a console Java application that uses the binary protocol to work with the database.
+The OrientDB distribution provides the [Orient Console](Console-Commands.md) tool as a console Java application that uses the binary protocol to work with the database.
 
 ### By OrientDB Studio
-Starting from the release 0.9.13 Orient comes with the [OrientDB Studio application](OrientDB_Studio), a client-side web app that uses the HTTP protocol to work with the database.
+Starting from the release 0.9.13 Orient comes with the [OrientDB Studio application](OrientDB_Studio.md), a client-side web app that uses the HTTP protocol to work with the database.
 
 ### By your application
-Consider the [native APIs](Java-API) if you use Java. For all the other languages you can use the [HTTP RESTful protocol](OrientDB_REST).
+Consider the [native APIs](Java-API.md) if you use Java. For all the other languages you can use the [HTTP RESTful protocol](OrientDB_REST.md).
 
 ## Distributed servers
 
-To setup a distributed configuration look at: [Distributed-Architecture](Distributed-Architecture).
+To setup a distributed configuration look at: [Distributed-Architecture](Distributed-Architecture.md).
 
 ## Change the Server's database directory
 
@@ -55,15 +55,15 @@ By default OrientDB server manages the database under the directory "$ORIENTDB_H
 
 Plug-ins (old name "Handler") are the way the OrientDB Server can be extended.
 
-To write your own plug-in read below [Extend the server](Extend-Server).
+To write your own plug-in read below [Extend the server](Extend-Server.md).
 
 Available plugins:
-- [Automatic-Backup](Automatic-Backup)
-- [EMail Plugin](Mail-Plugin)
-- [JMX Plugin](JMX-Plugin)
-- [Distributed-Server-Manager](Distributed-Server-Manager)
+- [Automatic-Backup](Automatic-Backup.md)
+- [EMail Plugin](Mail-Plugin.md)
+- [JMX Plugin](JMX-Plugin.md)
+- [Distributed-Server-Manager](Distributed-Server-Manager.md)
 - [Server-side script interpreter](Javascript-Command#enable_server_side_scripting)
-- [Write your own](Extend-Server)
+- [Write your own](Extend-Server.md)
 
 ### Protocols
 
@@ -96,7 +96,7 @@ Example of configuration:
          loaded-at-startup="true" />
 ```
 
-To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb) or create it dinamically using the [Java-API](Java-API).
+To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb.md) or create it dinamically using the [Java-API](Java-API.md).
 
 ### Users
 
@@ -144,7 +144,7 @@ To configure a new user open the **config/orientdb-server-config.xml** file and 
 
 ## Extend the server
 
-To extend the server's features look at [Extends the server](Extend-Server).
+To extend the server's features look at [Extends the server](Extend-Server.md).
 
 ## Debug the server
 

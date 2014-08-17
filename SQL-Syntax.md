@@ -1,6 +1,6 @@
 # SQL parser syntax
 
-[BNF](https://en.wikipedia.org/wiki/Backus-Naur_Form) token specification
+[BNF](https://en.wikipedia.org/wiki/Backus-Naur_Form.md) token specification
 ```java
 DOCUMENT START
 TOKENS
@@ -43,12 +43,12 @@ TOKENS
 }
 
 /** LITERALS **/<DEFAULT> TOKEN : {
-<INTEGER_LITERAL: <DECIMAL_LITERAL> ([| <HEX_LITERAL> (["l","L"]("l","L"])?))? | <OCTAL_LITERAL> ([| <#DECIMAL_LITERAL: ["1"-"9"]("l","L"])?>) ([| <#HEX_LITERAL: "0" ["x","X"]("0"-"9"])*>) ([| <#OCTAL_LITERAL: "0" (["0"-"7"]("0"-"9","a"-"f","A"-"F"])+>))**>
+<INTEGER_LITERAL: <DECIMAL_LITERAL> ([| <HEX_LITERAL> (["l","L"]("l","L"].md)?))? | <OCTAL_LITERAL> ([| <#DECIMAL_LITERAL: ["1"-"9"]("l","L"].md)?>) ([| <#HEX_LITERAL: "0" ["x","X"]("0"-"9"].md)*>) ([| <#OCTAL_LITERAL: "0" (["0"-"7"]("0"-"9","a"-"f","A"-"F"].md)+>))**>
 | <FLOATING_POINT_LITERAL: <DECIMAL_FLOATING_POINT_LITERAL> | <HEXADECIMAL_FLOATING_POINT_LITERAL>>
-| <#DECIMAL_FLOATING_POINT_LITERAL: (["." (["0"-"9"]("0"-"9"])+))** (<DECIMAL_EXPONENT>)? ([| "." (["0"-"9"]("f","F","d","D"])?))+ (<DECIMAL_EXPONENT>)? ([| (["0"-"9"]("f","F","d","D"])?))+ <DECIMAL_EXPONENT> ([| (["0"-"9"]("f","F","d","D"])?))+ (<DECIMAL_EXPONENT>)? [| <#DECIMAL_EXPONENT: ["e","E"]("f","F","d","D"]>) ([(["0"-"9"]("+","-"])?))+>
-| <#HEXADECIMAL_FLOATING_POINT_LITERAL: "0" [(["0"-"9","a"-"f","A"-"F"]("x","X"]))+ (".")? <HEXADECIMAL_EXPONENT> ([| "0" ["x","X"]("f","F","d","D"])?) (["." (["0"-"9","a"-"f","A"-"F"]("0"-"9","a"-"f","A"-"F"])*))+ <HEXADECIMAL_EXPONENT> ([| <#HEXADECIMAL_EXPONENT: ["p","P"]("f","F","d","D"])?>) ([(["0"-"9"]("+","-"])?))+>
-| <CHARACTER_LITERAL: "\'" (~[| "\\" (["n","t","b","r","f","\\","\'","\""]("\'","\\","\n","\r"]) | [(["0"-"7"]("0"-"7"]))? | ["0"-"7"]("0"-"7")"0"-"3"]) ["\'">
-| <STRING_LITERAL: "\"" (~["\"","\\","\n","\r"]("0"-"7"]))) | "\\" ([| ["0"-"7"]("n","t","b","r","f","\\","\'","\""]) ([| ["0"-"3"]("0"-"7"])?) ["0"-"7"]("0"-"7")"0"-"7"])))** "\"" | "\'" (~[| "\\" (["n","t","b","r","f","\\","\'","\""]("\'","\\","\n","\r"]) | [(["0"-"7"]("0"-"7"]))? | ["0"-"7"]("0"-"7")"0"-"3"]) ["\'">
+| <#DECIMAL_FLOATING_POINT_LITERAL: (["." (["0"-"9"]("0"-"9"].md)+))** (<DECIMAL_EXPONENT>)? ([| "." (["0"-"9"]("f","F","d","D"].md)?))+ (<DECIMAL_EXPONENT>)? ([| (["0"-"9"]("f","F","d","D"].md)?))+ <DECIMAL_EXPONENT> ([| (["0"-"9"]("f","F","d","D"].md)?))+ (<DECIMAL_EXPONENT>)? [| <#DECIMAL_EXPONENT: ["e","E"]("f","F","d","D"]>.md) ([(["0"-"9"]("+","-"].md)?))+>
+| <#HEXADECIMAL_FLOATING_POINT_LITERAL: "0" [(["0"-"9","a"-"f","A"-"F"]("x","X"].md))+ (".")? <HEXADECIMAL_EXPONENT> ([| "0" ["x","X"]("f","F","d","D"].md)?) (["." (["0"-"9","a"-"f","A"-"F"]("0"-"9","a"-"f","A"-"F"].md)*))+ <HEXADECIMAL_EXPONENT> ([| <#HEXADECIMAL_EXPONENT: ["p","P"]("f","F","d","D"].md)?>) ([(["0"-"9"]("+","-"].md)?))+>
+| <CHARACTER_LITERAL: "\'" (~[| "\\" (["n","t","b","r","f","\\","\'","\""]("\'","\\","\n","\r"].md) | [(["0"-"7"]("0"-"7"].md))? | ["0"-"7"]("0"-"7".md)"0"-"3"]) ["\'">
+| <STRING_LITERAL: "\"" (~["\"","\\","\n","\r"]("0"-"7"].md))) | "\\" ([| ["0"-"7"]("n","t","b","r","f","\\","\'","\""].md) ([| ["0"-"3"]("0"-"7"].md)?) ["0"-"7"]("0"-"7".md)"0"-"7"])))** "\"" | "\'" (~[| "\\" (["n","t","b","r","f","\\","\'","\""]("\'","\\","\n","\r"].md) | [(["0"-"7"]("0"-"7"].md))? | ["0"-"7"]("0"-"7".md)"0"-"3"]) ["\'">
 }
 
 /* SEPARATORS */<DEFAULT> TOKEN : {
@@ -57,7 +57,7 @@ TOKENS
 | <LBRACE: "{">
 | <RBRACE: "}">
 | <LBRACKET: "[">
-| <RBRACKET: "]("0"-"7"]))*)">
+| <RBRACKET: "]("0"-"7"].md))*)">
 | <SEMICOLON: ";">
 | <COMMA: ",">
 | <DOT: ".">
@@ -117,7 +117,7 @@ TOKENS
 
 <DEFAULT> TOKEN : {
 <IDENTIFIER: <LETTER> (<PART_LETTER>)**>
-| <#LETTER: [| <#PART_LETTER: ["0"-"9","A"-"Z","_","a"-"z"]("A"-"Z","_","a"-"z"]>)>
+| <#LETTER: [| <#PART_LETTER: ["0"-"9","A"-"Z","_","a"-"z"]("A"-"Z","_","a"-"z"]>.md)>
 }
 
 NON-TERMINALS
@@ -161,8 +161,8 @@ NON-TERMINALS
 	ThisOperation	:=	<THIS> ( FieldOperator )**
 	FunctionCall	:=	<IDENTIFIER> <LPAREN> ( "**" | ( FilterItem ( "," FilterItem )** ) ) <RPAREN> ( FieldOperator )**
 	FieldOperator	:=	( <DOT> <IDENTIFIER> <LPAREN> ( FilterItem ( "," FilterItem )** )? <RPAREN> )
-		|	( "[<STRING_LITERAL> "](")" )
-	DottedIdentifier	:=	<IDENTIFIER> ( "[WhereClause "](")" )+
+		|	( "[<STRING_LITERAL> "](".md)" )
+	DottedIdentifier	:=	<IDENTIFIER> ( "[WhereClause "](".md)" )+
 		|	<IDENTIFIER> ( FieldOperator )+
 		|	<IDENTIFIER> ( <DOT> DottedIdentifier )?
 	FromClause	:=	FromItem

@@ -33,6 +33,6 @@ Insert a new record adding a collection of relationship:
 insert into Profile (name, friends) values ('Luca', [10:3, 10:4] )
 ```
 
-To know more about the SQL syntax used in Orient take a look to: [SQL-Query](SQL-Query).
+To know more about the SQL syntax used in Orient take a look to: [SQL-Query](SQL-Query.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

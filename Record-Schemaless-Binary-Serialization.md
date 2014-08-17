@@ -31,7 +31,7 @@ field definition
 **field_name_length** length of the field name, for determinate the end of the header will be stored 0 in this field and not appended any other data
 **field_name** the field name
 **pointer_to_data** a pointer to the data structure in the data segment that contains the field value or 0 if the field is null
-**data_type** the field type id, the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/wiki/Types)
+**data_type** the field type id, the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/wiki/Types.md)
 
 ## Data
 The data segment is where the data is stored is composed by an array of data structure
@@ -46,7 +46,7 @@ each data structures content is depended to the field type, each type have it's 
 
 ### SHORT,INTEGER,LONG
 The Integer numbers will be serialized as variable size integer
-the serialization of variable size integer is implemented in the same way of [UTF-8](https://en.wikipedia.org/wiki/UTF-8)
+the serialization of variable size integer is implemented in the same way of [UTF-8](https://en.wikipedia.org/wiki/UTF-8.md)
 -64 < value < 64 1 byte
 -8192 < value <  8192 2 byte
 -1048576 < value < 1048576 3 byte

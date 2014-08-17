@@ -2,7 +2,7 @@
 
 OrientDB supports backup and restore operations like any RDBMS.
 
-Backup executes a complete backup against the currently opened database. The backup file is compressed using the ZIP algorithm. To restore the database use the [Restore Database command](Console-Command-Restore). Backup is much faster than [Export Database](Console-Command-Export). Look also to [Export Database](Console-Command-Export) and [Import Database](Console-Command-Import) commands. Backup can be done automatically by enabling the [Automatic-Backup](Automatic-Backup) Server plugin.
+Backup executes a complete backup against the currently opened database. The backup file is compressed using the ZIP algorithm. To restore the database use the [Restore Database command](Console-Command-Restore.md). Backup is much faster than [Export Database](Console-Command-Export.md). Look also to [Export Database](Console-Command-Export.md) and [Import Database](Console-Command-Import.md) commands. Backup can be done automatically by enabling the [Automatic-Backup](Automatic-Backup.md) Server plugin.
 
 ## When to use backup and when export?
 Backup does a consistent copy of database, all further write operations are locked waiting to finish it. The database is in read-only mode during backup operation. If you need an read/write database during backup setup a distributed cluster of nodes.
@@ -31,7 +31,7 @@ Example of backup against a database open with "plocal":
 ```
 
 ### Non-Blocking Backup
-backup.sh script supports non-blocking backup if the OS supports [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux)). Example:
+backup.sh script supports non-blocking backup if the OS supports [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux.md)). Example:
 
 ```
 ./backup.sh plocal:../database/testdb admin admin /dest/folder/backup.zip lvm
@@ -42,12 +42,12 @@ Same example like before, but against a remote database hosted on localhost:
 ./backup.sh remote:localhost/testdb root rootpwd /dest/folder/backup.zip lvm
 ```
 
-For more information about [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux)) and Copy On Write (COS) look at:
-- [File system snapshots with LVM](http://arstechnica.com/information-technology/2004/10/linux-20041013/)
+For more information about [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux.md)) and Copy On Write (COS) look at:
+- [File system snapshots with LVM](http://arstechnica.com/information-technology/2004/10/linux-20041013/.md)
 - [LVM snapshot backup](http://www.tldp.org/HOWTO/LVM-HOWTO/snapshots_backup.html)
 
 ### Using the console
-You can also use the [console](Console-command-Backup) to execute a backup. Below the same backup like before, but using the console.
+You can also use the [console](Console-command-Backup.md) to execute a backup. Below the same backup like before, but using the console.
 ```sql
 orientdb> connect plocal:../database/testdb admin admin
 orientdb> backup database /dest/folder/backup.zip
@@ -55,7 +55,7 @@ Backup executed in 0,52 seconds
 ```
 
 ## Restore database
-Use the [console](Console-command-Restore) to restore a database. Example:
+Use the [console](Console-command-Restore.md) to restore a database. Example:
 
 ```
 orientdb> restore database /backups/mydb.zip
@@ -63,8 +63,8 @@ Restore executed in 6,33 seconds
 ```
 
 ## See also
-- [Backup Database](Console-command-Backup)
-- [Restore Database](Console-command-Restore)
-- [Export Database](Console-command-Export)
-- [Import Database](Console-command-Import)
-- [Console-Commands](Console-Commands)
+- [Backup Database](Console-command-Backup.md)
+- [Restore Database](Console-command-Restore.md)
+- [Export Database](Console-command-Export.md)
+- [Import Database](Console-command-Import.md)
+- [Console-Commands](Console-Commands.md)

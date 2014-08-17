@@ -34,7 +34,7 @@ To create a new Vertex or Edge type you've to extend respectively the "V" and "E
     OClass person = database.getMetadata().getSchema().createClass("Account",
            database.getMetadata().getSchema().getClass("V"));
 
-Look at [Graph Schema](Graph Schema) for more information.
+Look at [Graph Schema](Graph-Schema.md) for more information.
 
 ## Get a persistent class
 
@@ -67,7 +67,7 @@ Once the class has been created, you can define fields (properties). Below an ex
     account.createProperty("id", OType.INTEGER);
     account.createProperty("birthDate", OType.DATE);
 
-Please note that each field must belong to one of [Types](https://github.com/orientechnologies/orientdb/wiki/Types).
+Please note that each field must belong to one of [Types](https://github.com/orientechnologies/orientdb/wiki/Types.md).
 
 ## Drop the Class property
 To drop a persistent class property use the ``OClass.dropProperty(String)`` method.
@@ -178,7 +178,7 @@ OrientDB supports a number of constrains for each field:
 - **Readonly**, it may not be updated after record is created ``setReadonly()``
 - **Not Null**, can't be NULL ``setNotNull()``
 - **Unique**, doesn't allow duplicates and speedup searches.
-- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression).
+- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression.md).
 
 Example:
 

@@ -28,8 +28,8 @@ TRUNCATE RECORD [20:0, 20:1, 20:2]
 ```
 
 
-See also [SQL Delete Command](SQL-Delete).
+See also [SQL Delete Command](SQL-Delete.md).
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [SQL commands](SQL.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

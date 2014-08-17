@@ -15,7 +15,7 @@ By convention 3 users are always created by default every time you create a new 
 - **reader**, with default password "reader", is the classic read-only user. Can read any records but can't modify or delete them. Can't access to internal information such as user and role themselves.
 - **writer**, with the default password "writer", is like the "reader" but can also create, update and delete records.
 
-Users are themselves records stored inside the cluster "OUser". The passwords are stored in hash format using the strong algorithm [SHA-256](http://en.wikipedia.org/wiki/SHA-2).
+Users are themselves records stored inside the cluster "OUser". The passwords are stored in hash format using the strong algorithm [SHA-256](http://en.wikipedia.org/wiki/SHA-2.md).
 
 The user status is stored in the field "status" and can be: "SUSPENDED" and "ACTIVE". Only ACTIVE users can log in.
 
@@ -132,7 +132,7 @@ _Note: resources are case sensitive_
 
 ## Grant and revoke permissions
 
-To grant and revoke permissions use the [SQLGrant](SQL-Grant) and [SQLRevoke](SQL-Revoke) commands.
+To grant and revoke permissions use the [SQLGrant](SQL-Grant.md) and [SQLRevoke](SQL-Revoke.md) commands.
 
 ## Record level security
 
@@ -255,7 +255,7 @@ orientdb> delete from #18:0
 !Error: Cannot delete record #18:0 because the access to the resource is restricted
 ```
 
-You can enable this feature even on graphs. Follow this tutorial to look how to create a [partitioned graph](Partitioned-Graphs).
+You can enable this feature even on graphs. Follow this tutorial to look how to create a [partitioned graph](Partitioned-Graphs.md).
 
 # OrientDB Server security
 
@@ -288,7 +288,7 @@ This section contains all the available server's resources. Each user can declar
 
 ## SSL Secure connections
 
-Starting from v1.7 OrientDB support [secure SSL connections](Using-SSL-with-OrientDB).
+Starting from v1.7 OrientDB support [secure SSL connections](Using-SSL-with-OrientDB.md).
 
 ## Restore admin user
 

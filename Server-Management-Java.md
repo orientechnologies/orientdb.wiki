@@ -25,7 +25,7 @@ When finished call the <code>OServerAdmin.close()</code> method to release the n
 
 ## Create a database
 
-To create a new database in a remote server you can use the console's [create database](Console-Command-Create-Db) command  or via API using the <code>OServerAdmin.createDatabase()</code> method.
+To create a new database in a remote server you can use the console's [create database](Console-Command-Create-Db.md) command  or via API using the <code>OServerAdmin.createDatabase()</code> method.
 ```java
 // ANY VERSION: CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
 OServerAdmin serverAdmin = new OServerAdmin("remote:localhost/GratefulDeadConcerts").connect("admin", "admin");
@@ -38,11 +38,11 @@ OServerAdmin serverAdmin = new OServerAdmin("remote:localhost").connect("admin",
 serverAdmin.createDatabase("GratefulDeadConcerts", "graph", "local");
 ```
 
-The iStorageMode can be memory or [plocal](https://github.com/orientechnologies/orientdb/wiki/plocal-storage-engine).
+The iStorageMode can be memory or [plocal](https://github.com/orientechnologies/orientdb/wiki/plocal-storage-engine.md).
 
 ## Drop a database
 
-To drop a database from a server you can use the console's  [drop database](Console-Command-Drop-Db) command or via API using the <code>OServerAdmin.dropDatabase()</code> method.
+To drop a database from a server you can use the console's  [drop database](Console-Command-Drop-Db.md) command or via API using the <code>OServerAdmin.dropDatabase()</code> method.
 ```java
 // CREATE A SERVER ADMIN CLIENT AGAINST A REMOTE SERVER
 OServerAdmin serverAdmin = new OServerAdmin("remote:localhost/GratefulDeadConcerts").connect("admin", "admin");

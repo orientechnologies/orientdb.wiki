@@ -1,5 +1,5 @@
 # Setup a Distributed Database
-OrientDB can run in a [Distributed Architecture](Distributed-Architecture) by sharing a database across multiple server instances.
+OrientDB can run in a [Distributed Architecture](Distributed-Architecture.md) by sharing a database across multiple server instances.
 
 For the purpose of this tutorial we're going to run 2 servers. There are 2 ways to share the same database across multiple nodes:
 - Prior to startup, the database directory must be copied to all the servers. Copy & Paste-ing the database directory under the "databases" folder is enough.
@@ -20,7 +20,7 @@ INFO Installing dynamic plugin 'studio-1.6.zip'... [OServerPluginManager]
 INFO Installing GREMLIN language v.2.5.0-SNAPSHOT - graph.pool.max=20 [OGraphServerHandler]
 ```
 
-Note that the configuration file isn't `orientdb-server-config.xml` but the distributed version of it: `orientdb-dserver-config.xml`. For more information, look at [Distributed Configuration](Distributed-Configuration).
+Note that the configuration file isn't `orientdb-server-config.xml` but the distributed version of it: `orientdb-dserver-config.xml`. For more information, look at [Distributed Configuration](Distributed-Configuration.md).
 
 The rest of the server startup log is below:
 
@@ -51,7 +51,7 @@ INFO updated distributed configuration for database: GratefulDeadConcerts:
       "partitioning":{
         "strategy":"round-robin",
         "default":0,
-        "partitions":["<NEW_NODE>","node1383734730415"]("<NEW_NODE>","node1383734730415")
+        "partitions":["<NEW_NODE>","node1383734730415"]("<NEW_NODE>","node1383734730415".md)
       }
     }
   }
@@ -62,7 +62,7 @@ By reading the last piece of log we should notice that by default the `nodeId` i
 
 Upon starting, OrientDB loads all the databases in the "databases" directory and configures them to run in distributed mode. For this reason, on the first load the default distributed configuration contained in `config/default-distributed-db-config.json` is copied into the database's directory. On subsequent starts, the file `databases/GratefulDeadConcerts/default-distributed-db-config.json` will be used instead of default configuration. This is because the shape of the cluster of servers changes every time nodes join or leave, and the configuration is kept updated by OrientDB on each server node.
 
-To know more about the meaning of the configuration contained in the `config/default-distributed-db-config.json` file look at [Distributed Configuration](Distributed-Configuration).
+To know more about the meaning of the configuration contained in the `config/default-distributed-db-config.json` file look at [Distributed Configuration](Distributed-Configuration.md).
 
 ## Start the second server node
 Now start the second server like the first one. Make sure that both servers have the same Hazelcast's credentials to join the same cluster in the `config/hazelcast.xml` file. The fastest way to do this is to copy & paste the OrientDB directory from the first node to the other ones. If you run multiple server instances in the same host (makes sense only for testing purpose) remember to change the port in `config/hazelcast.xml`.
@@ -96,7 +96,7 @@ INFO updated distributed configuration for database: GratefulDeadConcerts:
   "readYourWrites":true,"partitioning":{
     "strategy":"round-robin",
     "default":0,
-    "partitions":["<NEW_NODE>","node1383734730415","node1384015873680"]("<NEW_NODE>","node1383734730415","node1384015873680")
+    "partitions":["<NEW_NODE>","node1383734730415","node1384015873680"]("<NEW_NODE>","node1383734730415","node1384015873680".md)
     }
 }
     },

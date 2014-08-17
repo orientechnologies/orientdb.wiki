@@ -13,9 +13,9 @@ Where:
 - **property**, is the property created into the **class**
 
 ## See also
-- [SQL Create Index](SQL Create Index)
-- [Indexes](Indexes)
-- [SQL commands](SQL)
+- [SQL Create Index](SQL-Create-Index.md)
+- [Indexes](Indexes.md)
+- [SQL commands](SQL.md)
 
 ## Examples
 

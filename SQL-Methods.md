@@ -1,6 +1,6 @@
-SQL Methods are similar to [SQL functions](SQL-Functions) but they apply to values. In Object Oriented paradigm they are called "methods", as functions related to a class. So what's the difference between a function and a method?
+SQL Methods are similar to [SQL functions](SQL-Functions.md) but they apply to values. In Object Oriented paradigm they are called "methods", as functions related to a class. So what's the difference between a function and a method?
 
-This is a [SQL function](SQL-Functions):
+This is a [SQL function](SQL-Functions.md):
 ```sql
 select from sum( salary ) from employee
 ```
@@ -720,7 +720,7 @@ Where:
  - **class** to include the class name in the attribute "@class"
  - **attribSameRow** put all the attributes in the same row
  - **indent** is the indent level as integer. By Default no ident is used
- - **fetchPlan** is the [FetchPlan](Fetching-Strategies) to use while fetching linked records
+ - **fetchPlan** is the [FetchPlan](Fetching-Strategies.md) to use while fetching linked records
  - **alwaysFetchEmbedded** to always fetch embedded records (without considering the fetch plan)
  - **dateAsLong** to return dates (Date and Datetime types) as long numers
  - **prettyPrint** indent the returning JSON in readeable (pretty) way

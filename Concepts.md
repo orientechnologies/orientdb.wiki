@@ -73,9 +73,9 @@ Each record maintains its own version number that is incremented at every update
 
 # <a name="wiki-Class">Class</a>
 
-A Class is a concept taken from the [Object Oriented paradigm](http://en.wikipedia.org/wiki/Object-oriented_programming). In OrientDB it defines a type of record. It's the closest concept to a Relational DBMS Table. Classes can be schema-less, schema-full or mixed.
+A Class is a concept taken from the [Object Oriented paradigm](http://en.wikipedia.org/wiki/Object-oriented_programming.md). In OrientDB it defines a type of record. It's the closest concept to a Relational DBMS Table. Classes can be schema-less, schema-full or mixed.
 
-A class can inherit from another, creating a tree of classes. [Inheritance](http://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) means that the sub-class extends the parent one, inheriting all the attributes.
+A class can inherit from another, creating a tree of classes. [Inheritance](http://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming.md)) means that the sub-class extends the parent one, inheriting all the attributes.
 
 Each class has its own [clusters](#Cluster). A class must have at least one cluster defined (its default cluster), but can support multiple ones. In this case by default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters.
 
@@ -124,7 +124,7 @@ OrientDB supports two kinds of relationships: *referenced* and *embedded*. Orien
 Relationships in OrientDB are managed natively without computing costly JOINs as in a Relational DBMS. In fact, OrientDB stores the direct link(s) to the target objects of the relationship. This boosts up the load of entire graph of connected objects like in Graph and Object DBMSs.
 Example:
 ```
-                  customer
+          customer
   Record A     ------------->    Record B
 CLASS=Invoice                 CLASS=Customer
   RID=5:23                       RID=10:2
@@ -148,7 +148,7 @@ This kind of relationships are expressed using the collection of links such as:
 
 Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). It can be represented like the [UML Composition relationship](http://en.wikipedia.org/wiki/Class_diagram#Composition). The embedded record will not have an own [RecordID](#RecordID), since it can't be directly referenced by other records. It's only accessible through the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
 ```
-                  address
+          address
   Record A     <>---------->   Record B
 CLASS=Account               CLASS=Address
   RID=5:23                     NO RID!
@@ -193,7 +193,7 @@ production = new ODatabaseDocumentTx("remote:localhost/production$customers");
 
 ## <a name="wiki-Database_URL">Database URL</a>
 
-OrientDB has its own [URL](http://en.wikipedia.org/wiki/Uniform_Resource_Locator) format:
+OrientDB has its own [URL](http://en.wikipedia.org/wiki/Uniform_Resource_Locator.md) format:
 ```
 <engine>:<db-name>
 ```

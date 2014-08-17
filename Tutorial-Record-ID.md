@@ -11,7 +11,7 @@ So the maximum size of a database is 2^78 records = 302,231,454,903,657,000,000,
 
 A RID ([Record ID](Concepts#wiki-RecordID)) is the physical position of the record inside the database. This means that loading a record by its RID is blazingly fast, with response times close to be constant O(1) even if the database grows. This is huge in the BigData age!
 
-To load a record directly via the console, use the [`load record`](Console-Command-Load-Record) command. Below, we load the record #12:4 of the "demo" database.
+To load a record directly via the console, use the [`load record`](Console-Command-Load-Record.md) command. Below, we load the record #12:4 of the "demo" database.
 
     orientdb> load record #12:4
     --------------------------------------------------
@@ -27,9 +27,9 @@ To load a record directly via the console, use the [`load record`](Console-Comma
               checkpoint : true
                  created : Sat Dec 29 23:13:49 CET 2012
 
-The [`load record`](Console-Command-Load-Record) command returns some useful information about this record:
+The [`load record`](Console-Command-Load-Record.md) command returns some useful information about this record:
 - It's a *document*. OrientDB supports different types of records, but this tutorials covers documents only
 - The *class* is "Company"
 - The current *version* is 8. OrientDB has a [MVCC system](Transactions#Optimistic-Transaction), but for now forget about it. Just know that every time you update a record, its version is incremented by 1
 - We have different field types: "salary" and "salary2" are floats, "employees" and "id" are integers, "name" is a string, "initialized" and "checkpoint" are booleans, and "created" is a date-time
-- The field "addresses" has been NOT LOADED and it's a LINK to another record #19:159. This is a [relationship](Tutorial-Relationships) (explained later)!
+- The field "addresses" has been NOT LOADED and it's a LINK to another record #19:159. This is a [relationship](Tutorial-Relationships.md) (explained later)!

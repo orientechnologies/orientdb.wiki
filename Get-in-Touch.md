@@ -18,12 +18,12 @@ The best Web Chat, where we have an open channel. Use this is you have a questio
 We're big fans of IRC here at OrientDB. We have a #orientdb channel on Freenode - stop by and say hi, you can even use [Freenode's webchat service](http://webchat.freenode.net/) so don't need to install anything to access it.
 
 ## Twitter
-[@orientechno](https://twitter.com/orientechno)
+[@orientechno](https://twitter.com/orientechno.md)
 
 Follow and chat to us on Twitter.
 
 ## GitHub
-[OrientDB issues](https://github.com/orientechnologies/orientdb/issues?state=open)
+[OrientDB issues](https://github.com/orientechnologies/orientdb/issues?state=open.md)
 
 If you spot a bug, then please raise an issue in our main GitHub project orientechnologies/orientdb. Likewise if you have developed a cool new feature or improvement in your OrientDB fork, then send us a pull request against the "develop" branch!
 
@@ -32,4 +32,4 @@ If you want to brainstorm a potential new feature, then the OrientDB Google Grou
 ## Email
 [info@orientechnologies.com](mailto:info@orientechnologies.com)
 
-If you want more information about Commercial [Support](http://www.orientechnologies.com/support/), [Consultancy](http://www.orientechnologies.com/consulting/) or [Training](http://www.orientechnologies.com/training/), email us.
+If you want more information about Commercial [Support](http://www.orientechnologies.com/support/.md), [Consultancy](http://www.orientechnologies.com/consulting/.md) or [Training](http://www.orientechnologies.com/training/.md), email us.

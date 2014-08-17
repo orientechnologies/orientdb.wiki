@@ -17,8 +17,8 @@ Where:
 - *db-type*        Optional, is the database type between "graph" (the default) and "document"
 
 ## See also
-- [Console Command Drop Database](Console Command Drop Database)
-- [SQL Alter Database](SQL Alter Database)
+- [Console Command Drop Database](Console-Command-Drop-Database.md)
+- [SQL Alter Database](SQL-Alter-Database.md)
 
 ## Example: create a local database
 
@@ -49,4 +49,4 @@ Current database is: remote:localhost/trick
 
 To create a static database to use it from the server look at: [Server pre-configured storages](DB-Server#storages).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

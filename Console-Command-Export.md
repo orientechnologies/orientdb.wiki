@@ -1,10 +1,10 @@
 # Console - EXPORT
 
-Exports the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON) format using the [Export-Format](Export-Format). By default the file is compressed using the GZIP algorithm. The Export/[Import](Console-Command-Import) commands allow to migrate the database between different releases of OrientDB without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
+Exports the current opened database to a file. The exported file is in [JSON](http://en.wikipedia.org/wiki/JSON.md) format using the [Export-Format](Export-Format.md). By default the file is compressed using the GZIP algorithm. The Export/[Import](Console-Command-Import.md) commands allow to migrate the database between different releases of OrientDB without loosing data. If you receive an error about the database version, export the database using the same version of OrientDB that has generated the database.
 
-Export doesn't lock your database, but browses it. This means that concurrent operation can be executed during the export, but the exported database couldn't be the exact replica when you issued the command because concurrent updates could occurs. If you need a snapshot of database at a point in a time, please use [Backup](Console-Command-Backup).
+Export doesn't lock your database, but browses it. This means that concurrent operation can be executed during the export, but the exported database couldn't be the exact replica when you issued the command because concurrent updates could occurs. If you need a snapshot of database at a point in a time, please use [Backup](Console-Command-Backup.md).
 
-Once exported, use the [Import](Console-Command-Import) to restore it. The database will be imported and will be ready to be used. Look also to [Backup Database](Console-Command-Backup) and [Restore Database](Console-Command-Restore) commands.
+Once exported, use the [Import](Console-Command-Import.md) to restore it. The database will be imported and will be ready to be used. Look also to [Backup Database](Console-Command-Backup.md) and [Restore Database](Console-Command-Restore.md) commands.
 
 ## Syntax
 By default the export command exports the full database, but there are some flags to disable some parts.
@@ -103,9 +103,9 @@ try{
 ```
 
 ## See also
-- [Export File Format](Export-Format)
-- [Import Database](Console-Command-Import)
-- [Backup Database](Console-Command-Backup)
-- [Restore Database](Console-Command-Restore)
-- [Console Commands](Console-Commands)
+- [Export File Format](Export-Format.md)
+- [Import Database](Console-Command-Import.md)
+- [Backup Database](Console-Command-Backup.md)
+- [Restore Database](Console-Command-Restore.md)
+- [Console Commands](Console-Commands.md)
 - [ODatabaseExport Java class](https://github.com/orientechnologies/orientdb/blob/master/core/src/main/java/com/orientechnologies/orient/core/db/tool/ODatabaseExport.java)

@@ -49,6 +49,6 @@ To connect to another database we can again use the `connect` command from the c
 
 Let's analyze the URL we have used: `remote:localhost/GratefulDeadConcerts`. The first part is the protocol, "remote" in this case, which contacts the server using the TCP/IP protocol. "localhost" is the host name or IP address where the server resides; in this case it is on the same machine. "GratefulDeadConcerts" is the name of the database to which we want to connect.
 
-The OrientDB distribution comes with the bundled database *GratefulDeadConcerts* which represents the Graph of the [Grateful Dead's](http://en.wikipedia.org/wiki/Grateful_Dead) concerts. This database can be used by anyone to start exploring the features and characteristics of OrientDB.
+The OrientDB distribution comes with the bundled database *GratefulDeadConcerts* which represents the Graph of the [Grateful Dead's](http://en.wikipedia.org/wiki/Grateful_Dead.md) concerts. This database can be used by anyone to start exploring the features and characteristics of OrientDB.
 
-For more detailed information about the commands see [console](Console-Commands) page.
+For more detailed information about the commands see [console](Console-Commands.md) page.

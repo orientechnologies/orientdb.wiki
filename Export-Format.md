@@ -1,10 +1,10 @@
 # Export format
 
-This page contains the format used by [Export Database](Console-Command-Export) and [Import Database](Console-Command-Import) tools. The file is 100% JSON compliant.
+This page contains the format used by [Export Database](Console-Command-Export.md) and [Import Database](Console-Command-Import.md) tools. The file is 100% JSON compliant.
 
 ## See also
-- [Export Database](Console-Command-Export)
-- [Import Database](Console-Command-Import)
+- [Export Database](Console-Command-Export.md)
+- [Import Database](Console-Command-Import.md)
 
 ## Sections
 
@@ -113,7 +113,7 @@ Contains the schema as classes and properties.
 |default-cluster-id|Default cluster id for the class. Represents the cluster where records will be stored|Integer|
 |cluster-ids|Array of cluster ids where the class records can be stored. The first is always the <code>&lt;default-cluster-id&gt;</code>|Array of Integer|
 |property-name|Name of the property|String|
-|property-type|Property type between the [supported ones](Types)|String|
+|property-type|Property type between the [supported ones](Types.md)|String|
 |property-is-mandatory|Is this property mandatory? true or false|Boolean|
 |property-not-null|The property can't accept null? true or false|Boolean|
 

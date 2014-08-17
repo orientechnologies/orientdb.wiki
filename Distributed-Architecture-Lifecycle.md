@@ -128,6 +128,6 @@ After the Server #2 left the Cluster the updated configuration is sent again to 
 ![image](http://www.orientdb.org/images/cluster-recfg.png)
 
 Continue with:
-- [Distributed Architecture](Distributed Architecture)
-- [Replication](Replication)
-- [Tutorial to setup a distributed database](wiki/Tutorial:-setup-a-distributed-database)
+- [Distributed Architecture](Distributed-Architecture.md)
+- [Replication](Replication.md)
+- [Tutorial to setup a distributed database](wiki/Tutorial:-setup-a-distributed-database.md)

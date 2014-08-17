@@ -17,7 +17,7 @@ By default 2 loggers are installed:
 
 ## Configuration file
 
-The logging strategies and policies can be configured using a file following the Java syntax: [Java Logging configuration](http://www.javapractices.com/topic/TopicAction.do?Id=143).
+The logging strategies and policies can be configured using a file following the Java syntax: [Java Logging configuration](http://www.javapractices.com/topic/TopicAction.do?Id=143.md).
 
 Example taken from **orientdb-server-log.properties**:
 ```

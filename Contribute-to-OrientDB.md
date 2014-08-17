@@ -11,7 +11,7 @@ If you'd like to contribute to OrientDB with a patch follow the following steps:
 ## Code formatting
 You can find eclipse java formatter config file here: [_base/ide/eclipse-formatter.xml](https://github.com/orientechnologies/orientdb/blob/master/_base/ide/eclipse-formatter.xml)
 
-If you use IntelliJ IDEA you can install [this](http://plugins.jetbrains.com/plugin/?id=6546) plugin and use formatter profile mentioned above.
+If you use IntelliJ IDEA you can install [this](http://plugins.jetbrains.com/plugin/?id=6546.md) plugin and use formatter profile mentioned above.
 
 ## Issue priorities
 

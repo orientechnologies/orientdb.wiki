@@ -1,6 +1,6 @@
 # Partitioned graphs
 
-This tutorial explains step-by-step how to create partitioned graphs using the [Record Level Security](Security#record_level_security) feature introduced in OrientDB 1.2.0. This feature is so powerful we can totally separate database's records as sand-boxes where each "Restricted" records can't be accessed by non authorized users. This tutorial demonstrates this sand-boxes works well also with the GraphDB API and the [TinkerPop stack](Graph-Database-Tinkerpop). Partitioning graphs allows to build real [Multi-tenant](http://en.wikipedia.org/wiki/Multitenancy) applications in a breeze.
+This tutorial explains step-by-step how to create partitioned graphs using the [Record Level Security](Security#record_level_security) feature introduced in OrientDB 1.2.0. This feature is so powerful we can totally separate database's records as sand-boxes where each "Restricted" records can't be accessed by non authorized users. This tutorial demonstrates this sand-boxes works well also with the GraphDB API and the [TinkerPop stack](Graph-Database-Tinkerpop.md). Partitioning graphs allows to build real [Multi-tenant](http://en.wikipedia.org/wiki/Multitenancy.md) applications in a breeze.
 
 Requirements:
 - OrientDB 1.2.0-SNAPSHOT or major
@@ -160,9 +160,9 @@ The partition is totally isolated and OrientDB thinks the vertex doesn't exist w
 
 ## TinkerPop Stack
 
-[Record Level Security](Security#record_level_security) feature is very powerful because acts at low level inside the OrientDB engine. This is why everything works like a charm, even the [TinkerPop stack](Graph-Database-Tinkerpop).
+[Record Level Security](Security#record_level_security) feature is very powerful because acts at low level inside the OrientDB engine. This is why everything works like a charm, even the [TinkerPop stack](Graph-Database-Tinkerpop.md).
 
-Now try to display all the vertices and edges using [Gremlin](Gremlin):
+Now try to display all the vertices and edges using [Gremlin](Gremlin.md):
 ```java
 orientdb> gremlin g.V
 
@@ -176,4 +176,4 @@ e[#10:1][#9:2-drive->#9:3]
 Script executed in 0,123000 sec(s).
 ```
 
-The same is using other technologies that use the !TinkerPop Blueprints: [TinkerPop Rexter](https://github.com/tinkerpop/rexster/wiki), [TinkerPop Pipes](https://github.com/tinkerpop/pipes/wiki), [TinkerPop Furnace](https://github.com/tinkerpop/furnace/wiki), [TinkerPop Frames](https://github.com/tinkerpop/frames/wiki) and [ThinkAurelius Faunus](http://thinkaurelius.github.com/faunus/).
+The same is using other technologies that use the !TinkerPop Blueprints: [TinkerPop Rexter](https://github.com/tinkerpop/rexster/wiki.md), [TinkerPop Pipes](https://github.com/tinkerpop/pipes/wiki.md), [TinkerPop Furnace](https://github.com/tinkerpop/furnace/wiki.md), [TinkerPop Frames](https://github.com/tinkerpop/frames/wiki.md) and [ThinkAurelius Faunus](http://thinkaurelius.github.com/faunus/.md).

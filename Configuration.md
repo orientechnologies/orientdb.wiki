@@ -1,6 +1,6 @@
 # Global Configuration
 
-OrientDB can be configured in several ways. To know the current settings use the console with the [config command](Console-Command-Config).
+OrientDB can be configured in several ways. To know the current settings use the console with the [config command](Console-Command-Config.md).
 
 ## Change settings
 
@@ -89,11 +89,11 @@ To know more look at the Java enumeration: <code>[OGlobalConfiguration.java](htt
 |<code>tx.log.synch</code>|false|false|false|false|true or false|Executes a synch against the file-system for each log entry. This slows down transactions but guarantee transaction reliability on non-reliable drives|
 |<code>tx.commit.synch</code>|false|false|true|true|true or false|Synchronizes the storage after transaction commit (see [Disable the disk synch](#Disable_the_disk_synch))|
 
-### [TinkerPop Blueprints](Graph-Database-Tinkerpop)
+### [TinkerPop Blueprints](Graph-Database-Tinkerpop.md)
 
 |Parameter|Def.32bit|Def.64bit|Def.Server 32bit|Def.Server 64bit|Allowed input|Description|Since|
 |---------|-------------|-------------|--------------------|--------------------|-------------|-----------|------|
-|<code>blueprints.graph.txMode</code>|0|0|0|0|0 or 1|Transaction mode used in [TinkerPop Blueprints](Graph-Database-Tinkerpop) implementation. 0 = Automatic (default), 1 = Manual|
+|<code>blueprints.graph.txMode</code>|0|0|0|0|0 or 1|Transaction mode used in [TinkerPop Blueprints](Graph-Database-Tinkerpop.md) implementation. 0 = Automatic (default), 1 = Manual|
 
 ### Index
 
@@ -160,7 +160,7 @@ To know more look at the Java enumeration: <code>[OGlobalConfiguration.java](htt
 |<code>network.http.charset</code>|utf-8|utf-8|utf-8|utf-8|Supported HTTP charsets|Http response charset|
 |<code>network.http.sessionExpireTimeout</code>|300 (5min)|300 (5min)|300 (5min)|300 (5min)|0-N|Timeout in seconds before considering an HTTP session expired|
 
-### [Profiler](Profiler)
+### [Profiler](Profiler.md)
 
 |Parameter|Def.32bit|Def.64bit|Def.Server 32bit|Def.Server 64bit|Allowed input|Description|Since|
 |---------|-------------|-------------|--------------------|--------------------|-------------|-----------|------|
@@ -203,7 +203,7 @@ To know more look at the Java enumeration: <code>[OGlobalConfiguration.java](htt
 
 ## Logging
 
-Logging is configured in a separate file, look at [Logging](Logging) for more information.
+Logging is configured in a separate file, look at [Logging](Logging.md) for more information.
 
 ## Storage configuration
 OrientDB allows modifications to the storage configuration. Even though this will be supported with high level commands, for now it's pretty "internal" using Java API.

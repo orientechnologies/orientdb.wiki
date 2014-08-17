@@ -1,9 +1,9 @@
 # Tuning the Graph API
-This guide is specific for the [TinkerPop Blueprints Graph Database](Graph-Database-Tinkerpop). Please be sure to read the generic guide to the [Performance-Tuning](Performance-Tuning).
+This guide is specific for the [TinkerPop Blueprints Graph Database](Graph-Database-Tinkerpop.md). Please be sure to read the generic guide to the [Performance-Tuning](Performance-Tuning.md).
 
 ## Connect to the database locally
 
-Local connection is much faster than remote. So use "plocal" based on the storage engine used on database creation. If you need to connect to the database from the network you can use the ["Embed the server technique"](Embedded-Server).
+Local connection is much faster than remote. So use "plocal" based on the storage engine used on database creation. If you need to connect to the database from the network you can use the ["Embed the server technique"](Embedded-Server.md).
 
 ## Avoid putting properties on edges
 Even though supports properties on edges, this is much expensive because it creates a new record per edge. So if you need them you've to know that the database will be bigger and insertion time will be much longer.
@@ -32,7 +32,7 @@ Use the OrientGraphNoTx implementation that doesn't use transaction at all. Orie
 
 ## Use the schema
 
-Even if you can model your graph with only the entities (V)ertex and (E)dge it's much better to use schema for your types extending Vertex and Edge classes. In this way traversing will be faster and vertices and edges will be split on different files. For more information look at: [Graph Schema](Graph Schema).
+Even if you can model your graph with only the entities (V)ertex and (E)dge it's much better to use schema for your types extending Vertex and Edge classes. In this way traversing will be faster and vertices and edges will be split on different files. For more information look at: [Graph Schema](Graph-Schema.md).
 
 Example:
 

@@ -26,10 +26,10 @@ Where:
 CREATE INDEX users.Id unique
 ```
 
-For more information look at [Create index command](SQL-Create-Index).
+For more information look at [Create index command](SQL-Create-Index.md).
 
-For complete index guide look at [Index guide](Indexes).
+For complete index guide look at [Index guide](Indexes.md).
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [SQL commands](SQL.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

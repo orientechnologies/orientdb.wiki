@@ -39,7 +39,7 @@ There are two types of clusters:
 
 For most cases, the physical clusters are preferred because the database must be persistent. The good news is that by default OrientDB creates physical clusters, so for now don't worry too much about it.
 
-To view all clusters, from the console run the [`clusters`](Console-Command-Clusters) command:
+To view all clusters, from the console run the [`clusters`](Console-Command-Clusters.md) command:
 
     orientdb> clusters
 

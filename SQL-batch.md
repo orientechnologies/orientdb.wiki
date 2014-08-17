@@ -4,7 +4,7 @@ OrientDB allowed to execute arbitrary script written in Javascript or any script
 
 Batch of commands are very useful when you have to execute multiple things at the server side avoiding the network roundtrip for each command.
 
-SQL Batch supports all the OrientDB [SQL commands](SQL), plus the following:
+SQL Batch supports all the OrientDB [SQL commands](SQL.md), plus the following:
 - ```begin```
 - ```commit [retry <retry>]```, where:
  - <retry> is the number of retries in case of concurrent modification exception
@@ -16,11 +16,11 @@ SQL Batch supports all the OrientDB [SQL commands](SQL), plus the following:
  - maps. Example: ```return { 'first' : $a, 'second' : $b }```
 
 ## See also
-- [Javascript-Command](Javascript-Command)
+- [Javascript-Command](Javascript-Command.md)
 
 ## Optimistic transaction
 
-Example to create a new vertex in a [Transaction](Transactions) and attach it to an existent vertex by creating a new edge between them. If a concurrent modification occurs, repeat the transaction up to 100 times:
+Example to create a new vertex in a [Transaction](Transactions.md) and attach it to an existent vertex by creating a new edge between them. If a concurrent modification occurs, repeat the transaction up to 100 times:
 
 ```sql
 begin
@@ -53,7 +53,7 @@ commit
 return $edge
 ```
 
-Note the "lock record" after the select. This means the returning records will be locked until commit (or rollback). In this way concurrent updates against London will wait for this [transaction](Transactions) to complete.
+Note the "lock record" after the select. This means the returning records will be locked until commit (or rollback). In this way concurrent updates against London will wait for this [transaction](Transactions.md) to complete.
 
 _NOTE: locks inside transactions works ONLY against MEMORY storage, we're working to provide such feature also against plocal. Stay tuned (Issue https://github.com/orientechnologies/orientdb/issues/1677)_
 

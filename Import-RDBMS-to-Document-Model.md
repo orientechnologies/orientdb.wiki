@@ -1,8 +1,8 @@
 # Import from RDBMS to Document Model
 
-This guide is to import an exported relational database into OrientDB using the Document Model. If you're using the Graph Model, look at [Import into Graph Model](Import-RDBMS-to-Graph-Model).
+This guide is to import an exported relational database into OrientDB using the Document Model. If you're using the Graph Model, look at [Import into Graph Model](Import-RDBMS-to-Graph-Model.md).
 
-OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward. You can import a database using the API, the [OrientDB Studio visual tool](OrientDB_Studio) or the [Console](Console-Commands). In this guide the console is used.
+OrientDB supports a subset of SQL, so importing a database created as "Relational" is straightforward. You can import a database using the API, the [OrientDB Studio visual tool](OrientDB_Studio.md) or the [Console](Console-Commands.md). In this guide the console is used.
 
 For the sake of simplicity consider your Relational database having just these two tables:
 - POST
@@ -80,7 +80,7 @@ INSERT INTO COMMENT (id, postId, text) VALUES( 82, 20, 'Second Again' );
 
 # Modify the SQL script
 
-What we're going to do is to change the generated SQL file to be imported into a OrientDB database. Don't execute the following commands but include them into the SQL file to be executed in batch mode by the [OrientDB Console](Console-Commands).
+What we're going to do is to change the generated SQL file to be imported into a OrientDB database. Don't execute the following commands but include them into the SQL file to be executed in batch mode by the [OrientDB Console](Console-Commands.md).
 
 ## What database to use?
 
@@ -96,7 +96,7 @@ For persistent databases you can choose to create it in a remote server or local
 create database plocal:/tmp/db/blog admin admin plocal document
 ```
 
-This [will create a new database](Console-Command-Create-Db) under the directory "/tmp/db/blog".
+This [will create a new database](Console-Command-Create-Db.md) under the directory "/tmp/db/blog".
 
 #### Use the remote mode
 
@@ -148,7 +148,7 @@ Leave only the <code>INSERT INTO</code> statements. OrientDB supports not only I
 
 ## Create links
 
-At this point you need to create links as relationships in OrientDB. The  [Create Link command](SQL-Create-Link) creates links between two or more records of type Document. In facts in the Relational world relationships are resolved as foreign keys.
+At this point you need to create links as relationships in OrientDB. The  [Create Link command](SQL-Create-Link.md) creates links between two or more records of type Document. In facts in the Relational world relationships are resolved as foreign keys.
 
 Using OrientDB, instead, you have direct relationship as in your object model. So the navigation is from *Post* to *Comment* and not viceversa as for Relational model. For this reason you need to create a link as **INVERSE**.
 
@@ -217,6 +217,6 @@ orientdb> select * from post where comments contains ( date > '2011-04-14 00:00:
 ```
 
 
-To know more about other SQL commands look at [SQL commands](SQL).
+To know more about other SQL commands look at [SQL commands](SQL.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands).
+This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

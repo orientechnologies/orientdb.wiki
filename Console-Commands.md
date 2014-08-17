@@ -43,80 +43,80 @@ To know all the commands supported by the Orient console open it and type **help
 
 |Command|Description|
 |-------|-----------|
-|[alter class](sql alter class)|Changes the class schema|
-|[alter cluster](sql alter cluster)|Changes the cluster attributes|
-|[alter database](sql alter database)|Changes the database attributes|
-|[alter property](sql alter property)|Changes the class's property schema|
-|[begin](Console-Command-Begin)|Begins a new transaction|
-|[browse class](Console-Command-Browse-Class)|Browses all the records of a class|
-|[browse cluster](Console-Command-Browse-Cluster)|Browses all the records of a cluster|
-|[check database](check database)Console-Command-Check-Database)|Checks the database integrity|
-|[classes](Console-Command-Classes)|Displays all the configured classes|
-|[cluster status](Console Command Cluster Status)|Displays the status of distributed cluster of servers|
-|[clusters](Console-Command-Clusters)|Displays all the configured clusters|
-|[commit](Console-Command-Commit)|Commits an active transaction|
-|[Console Command Compare Databases](compare database)|Compare 2 databases|
-|[config](Console-Command-Config)|Displays the configuration where the opened database is located (local or remote)|
-|[config get](Console-Command-Config-Get)|Returns a configuration value|
-|[config set](Console-Command-Config-Set)|Set a configuration value|
-|[connect](Console-Command-Connect)|Connects to a database|
-|[create class](SQL Create Class)|Creates a new class|
-|[create cluster](Console-Command-Create-Cluster)|Creates a new cluster inside a database|
-|[create cluster](Console-Command-Create-Cluster)|Creates a new record cluster|
-|[create database](Console-Command-Create-Db)|Creates a new database|
-|[Console Command Create Data Segment](create datasegment)|Creates a new data-segment|
-|[create edge](SQL-Create-Edge)|Create a new edge connecting two vertices|
-|[create index](SQL-Create-Index)|Create a new index|
-|[create link](SQL-Create-Link)|Create a link reading a RDBMS JOIN|
-|[create vertex](SQL-Create-Vertex)|Create a new vertex|
-|[declare intent](Console-Command-Declare-Intent)|Declares an intent|
-|[delete](Console-Command-Delete)|Deletes a record from the database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query)|
-|[dictionary keys](Console-Command-Dictionary-Keys)|Displays all the keys in the database dictionary|
-|[dictionary get](Console-Command-Dictionary-Get)|Loookups for a record using the dictionary. If found set it as the current record|
-|[dictionary put](Console-Command-Dictionary-Put)|Inserts or modify an entry in the database dictionary. The entry is composed by key=String, value=record-id|
-|[dictionary remove](Console-Command-Dictionary-Remove)|Removes the association in the dictionary|
-|[disconnect](Console-Command-Disconnect)|Disconnects from the current database|
-|[display record](Console-Command-Display-Record)|Displays current record's attributes|
-|[Console Command Display Raw Record](display raw record)|Displays current record's raw format|
-|[drop class](SQL-Drop-Class)|Drop a class|
-|[drop cluster](SQLDropCluster)|Drop a cluster|
-|[drop database](Console-Command-Drop-Db)|Drop a database|
-|[drop index](SQL-Drop-Index)|Drop an index|
-|[drop property](SQL-Drop-Property)|Drop a property from a schema class|
-|[explain](SQL-Explain)|Explain a command by displaying the profiling values while executing it|
-|[export database](Console-Command-Export)|Exports a database|
-|[export record](Console-Command-Export-Record)|Exports a record in any of the supported format (i.e. json)|
-|[find references](SQL-Find-References)|Find the references to a record|
-|[freeze database](Console Freeze Database)|Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [release database](Console Release Database) to release it|
-|[get](Console-Command-Get)|Returns the value of a property|
-|[grant](SQL-Grant)|Grants a permission to a user|
-|[import database](Console-Command-Import)|Imports a database previously exported|
-|[indexes](Console Command Indexes)|Displays information about indexes|
-|[info](Console-Command-Info)|Displays information about current status|
-|[info class](Console-Command-Info-Class)|Displays information about a class|
-|[insert](Console-Command-Insert)|Inserts a new record in the current database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query)|
+|[alter class](sql-alter-class.md)|Changes the class schema|
+|[alter cluster](sql-alter-cluster.md)|Changes the cluster attributes|
+|[alter database](sql-alter-database.md)|Changes the database attributes|
+|[alter property](sql-alter-property.md)|Changes the class's property schema|
+|[begin](Console-Command-Begin.md)|Begins a new transaction|
+|[browse class](Console-Command-Browse-Class.md)|Browses all the records of a class|
+|[browse cluster](Console-Command-Browse-Cluster.md)|Browses all the records of a cluster|
+|[check database](check-database.md)Console-Command-Check-Database)|Checks the database integrity|
+|[classes](Console-Command-Classes.md)|Displays all the configured classes|
+|[cluster status](Console-Command-Cluster-Status.md)|Displays the status of distributed cluster of servers|
+|[clusters](Console-Command-Clusters.md)|Displays all the configured clusters|
+|[commit](Console-Command-Commit.md)|Commits an active transaction|
+|[Console Command Compare Databases](compare-database.md)|Compare 2 databases|
+|[config](Console-Command-Config.md)|Displays the configuration where the opened database is located (local or remote)|
+|[config get](Console-Command-Config-Get.md)|Returns a configuration value|
+|[config set](Console-Command-Config-Set.md)|Set a configuration value|
+|[connect](Console-Command-Connect.md)|Connects to a database|
+|[create class](SQL-Create-Class.md)|Creates a new class|
+|[create cluster](Console-Command-Create-Cluster.md)|Creates a new cluster inside a database|
+|[create cluster](Console-Command-Create-Cluster.md)|Creates a new record cluster|
+|[create database](Console-Command-Create-Db.md)|Creates a new database|
+|[Console Command Create Data Segment](create-datasegment.md)|Creates a new data-segment|
+|[create edge](SQL-Create-Edge.md)|Create a new edge connecting two vertices|
+|[create index](SQL-Create-Index.md)|Create a new index|
+|[create link](SQL-Create-Link.md)|Create a link reading a RDBMS JOIN|
+|[create vertex](SQL-Create-Vertex.md)|Create a new vertex|
+|[declare intent](Console-Command-Declare-Intent.md)|Declares an intent|
+|[delete](Console-Command-Delete.md)|Deletes a record from the database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query.md)|
+|[dictionary keys](Console-Command-Dictionary-Keys.md)|Displays all the keys in the database dictionary|
+|[dictionary get](Console-Command-Dictionary-Get.md)|Loookups for a record using the dictionary. If found set it as the current record|
+|[dictionary put](Console-Command-Dictionary-Put.md)|Inserts or modify an entry in the database dictionary. The entry is composed by key=String, value=record-id|
+|[dictionary remove](Console-Command-Dictionary-Remove.md)|Removes the association in the dictionary|
+|[disconnect](Console-Command-Disconnect.md)|Disconnects from the current database|
+|[display record](Console-Command-Display-Record.md)|Displays current record's attributes|
+|[Console Command Display Raw Record](display-raw-record.md)|Displays current record's raw format|
+|[drop class](SQL-Drop-Class.md)|Drop a class|
+|[drop cluster](SQLDropCluster.md)|Drop a cluster|
+|[drop database](Console-Command-Drop-Db.md)|Drop a database|
+|[drop index](SQL-Drop-Index.md)|Drop an index|
+|[drop property](SQL-Drop-Property.md)|Drop a property from a schema class|
+|[explain](SQL-Explain.md)|Explain a command by displaying the profiling values while executing it|
+|[export database](Console-Command-Export.md)|Exports a database|
+|[export record](Console-Command-Export-Record.md)|Exports a record in any of the supported format (i.e. json)|
+|[find references](SQL-Find-References.md)|Find the references to a record|
+|[freeze database](Console-Freeze-Database.md)|Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [release database](Console-Release-Database.md) to release it|
+|[get](Console-Command-Get.md)|Returns the value of a property|
+|[grant](SQL-Grant.md)|Grants a permission to a user|
+|[import database](Console-Command-Import.md)|Imports a database previously exported|
+|[indexes](Console-Command-Indexes.md)|Displays information about indexes|
+|[info](Console-Command-Info.md)|Displays information about current status|
+|[info class](Console-Command-Info-Class.md)|Displays information about a class|
+|[insert](Console-Command-Insert.md)|Inserts a new record in the current database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query.md)|
 |[js](Javascript-Command#via_console)|Executes a Javascript in the console|
 |[jss](Javascript-Command#via_console)|Executes a Javascript in the server|
-|[list databases](Console Command List Databases)|List the available databases|
-|[load record](Console-Command-Load-Record)|Loads a record in memory and set it as the current one|
-|[Profiler](Console-Command-Profiler)|Controls the [Profiler](Profiler)|
-|[properties](Console-Command-Properties)|Returns all the configured properties|
+|[list databases](Console-Command-List-Databases.md)|List the available databases|
+|[load record](Console-Command-Load-Record.md)|Loads a record in memory and set it as the current one|
+|[Profiler](Console-Command-Profiler.md)|Controls the [Profiler](Profiler.md)|
+|[properties](Console-Command-Properties.md)|Returns all the configured properties|
 |pwd|Display current path|
-|[rebuild index](SQL-Rebuild-Index)|Rebuild an index|
-|[Console Release Database](release database)|Releases a [Console Freeze Database](frozed) database|
-|[reload record](Console-Command-Reload-Record)|Reloads a record in memory and set it as the current one|
-|[Console Command Reload Schema](reload schema)|Reloads the schema|
-|[rollback](Console-Command-Rollback)|Rollbacks the active transaction started with [begin](Console-Command-Begin)|
-|[select](Console-Command-Select)|Executes a SQL query against the database and display the results. To know more about the [SQL syntax go here](SQL-Query)|
-|[revoke](SQL-Revoke)|Revokes a permission to a user|
-|[set](Console-Command-Set)|Changes the value of a property|
-|[sleep](Console Command Sleep)|Sleep for the time specified. Useful on scripts|
-|[show holes](Console-Command-Show-Holes)|Displays the database's holes|
-|[traverse](SQL-Traverse)|Traverse a graph of records|
-|[truncate class](SQL Truncate Class)|Remove all the records of a class (by truncating all the underlying configured clusters)|
-|[truncate cluster](SQL Truncate Cluster)|Remove all the records of a cluster|
-|[truncate record](SQL Truncate Record)|Truncate a record you can't delete because it's corrupted|
-|[update](Console-Command-Update)|Updates a record in the current database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query)|
+|[rebuild index](SQL-Rebuild-Index.md)|Rebuild an index|
+|[Console Release Database](release-database.md)|Releases a [Console Freeze Database](frozed.md) database|
+|[reload record](Console-Command-Reload-Record.md)|Reloads a record in memory and set it as the current one|
+|[Console Command Reload Schema](reload-schema.md)|Reloads the schema|
+|[rollback](Console-Command-Rollback.md)|Rollbacks the active transaction started with [begin](Console-Command-Begin.md)|
+|[select](Console-Command-Select.md)|Executes a SQL query against the database and display the results. To know more about the [SQL syntax go here](SQL-Query.md)|
+|[revoke](SQL-Revoke.md)|Revokes a permission to a user|
+|[set](Console-Command-Set.md)|Changes the value of a property|
+|[sleep](Console-Command-Sleep.md)|Sleep for the time specified. Useful on scripts|
+|[show holes](Console-Command-Show-Holes.md)|Displays the database's holes|
+|[traverse](SQL-Traverse.md)|Traverse a graph of records|
+|[truncate class](SQL-Truncate-Class.md)|Remove all the records of a class (by truncating all the underlying configured clusters)|
+|[truncate cluster](SQL-Truncate-Cluster.md)|Remove all the records of a cluster|
+|[truncate record](SQL-Truncate-Record.md)|Truncate a record you can't delete because it's corrupted|
+|[update](Console-Command-Update.md)|Updates a record in the current database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query.md)|
 |help|Prints this help|
 |exit|Closes the console|
 
