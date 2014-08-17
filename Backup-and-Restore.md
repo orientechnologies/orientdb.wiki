@@ -31,7 +31,7 @@ Example of backup against a database open with "plocal":
 ```
 
 ### Non-Blocking Backup
-backup.sh script supports non-blocking backup if the OS supports [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux.md)). Example:
+backup.sh script supports non-blocking backup if the OS supports [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux)). Example:
 
 ```
 ./backup.sh plocal:../database/testdb admin admin /dest/folder/backup.zip lvm
@@ -42,8 +42,8 @@ Same example like before, but against a remote database hosted on localhost:
 ./backup.sh remote:localhost/testdb root rootpwd /dest/folder/backup.zip lvm
 ```
 
-For more information about [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux.md)) and Copy On Write (COS) look at:
-- [File system snapshots with LVM](http://arstechnica.com/information-technology/2004/10/linux-20041013/.md)
+For more information about [LVM](http://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux)) and Copy On Write (COS) look at:
+- [File system snapshots with LVM](http://arstechnica.com/information-technology/2004/10/linux-20041013/)
 - [LVM snapshot backup](http://www.tldp.org/HOWTO/LVM-HOWTO/snapshots_backup.html)
 
 ### Using the console

@@ -1,9 +1,9 @@
 # Import from Neo4j
 
-This guide explains how to export a graph from Neo4j* and import it into OrientDB in 3 easy steps. If you want to know more about the differences between OrientDB and Neo4j, take a look at [OrientDB vs Neo4j](http://www.orientechnologies.com/orientdb-vs-neo4j/.md).
+This guide explains how to export a graph from Neo4j* and import it into OrientDB in 3 easy steps. If you want to know more about the differences between OrientDB and Neo4j, take a look at [OrientDB vs Neo4j](http://www.orientechnologies.com/orientdb-vs-neo4j/).
 
 ## 1) Download Neo4j Shell Tools plugin
-In order to export the database in GraphML format, you need the additional [neo4j-shell-tools](https://github.com/jexp/neo4j-shell-tools.md) plugin:
+In order to export the database in GraphML format, you need the additional [neo4j-shell-tools](https://github.com/jexp/neo4j-shell-tools) plugin:
 - [Download it](http://dist.neo4j.org/jexp/shell/neo4j-shell-tools-2.0.zip)
 - Extract the ZIP content inside Neo4j `lib` folder
 

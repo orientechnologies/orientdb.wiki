@@ -1,6 +1,6 @@
 # SQL parser syntax
 
-[BNF](https://en.wikipedia.org/wiki/Backus-Naur_Form.md) token specification
+[BNF](https://en.wikipedia.org/wiki/Backus-Naur_Form) token specification
 ```java
 DOCUMENT START
 TOKENS

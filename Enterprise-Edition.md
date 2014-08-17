@@ -37,16 +37,16 @@ _NOTE: OrientDB Enterprise Plugin and OrientDB Server must be of the same main v
 ### Download
 Download the right OrientDB Workbench distribution, using the same Agent version:
 - Workbench Web Application v. **1.7.4**:
- - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.7.4.zip/-/-.md)
- - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.7.4.tar.gz/-/-.md)
+ - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.7.4.zip/-/-)
+ - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.7.4.tar.gz/-/-)
  - [Help](http://www.orientechnologies.com/enterprise/1.7.4/introduction.html)
 - Workbench Web Application v. **1.6.2**:
- - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.2.zip/-/-.md)
- - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.2.tar.gz/-/-.md)
+ - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.2.zip/-/-)
+ - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.2.tar.gz/-/-)
  - [Help](http://www.orientechnologies.com/enterprise/1.6.2/introduction.html)
 - Workbench Web Application v. **1.6.1**:
- - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.1.zip/-/-.md)
- - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.1.tar.gz/-/-.md)
+ - Windows users: [ZIP](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.1.zip/-/-)
+ - MacOSX, Linux, Any Unix like OSs: [TAR.GZ](http://www.orientdb.org/portal/function/portal/download/unknown@unknown.com/-/-/-/-/-/orientdb-workbench-1.6.1.tar.gz/-/-)
 
 ## Install
 Uncompress the Workbench distribution to a local directory. For Windows user it's a **ZIP** file, for all the others is a **TAR.GZ** archive.

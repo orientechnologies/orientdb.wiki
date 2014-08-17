@@ -1,13 +1,13 @@
 # Functions
 
-OrientDB introduced support for **Functions** in version 1.2.0. A **Function** is an executable unit of code that can take parameters and return a result. Using Functions you can perform [Functional programming](http://en.wikipedia.org/wiki/Functional_programming.md) where logic and data are all together in a central place. Functions are similar to the [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure.md) of RDBMS.
+OrientDB introduced support for **Functions** in version 1.2.0. A **Function** is an executable unit of code that can take parameters and return a result. Using Functions you can perform [Functional programming](http://en.wikipedia.org/wiki/Functional_programming) where logic and data are all together in a central place. Functions are similar to the [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure) of RDBMS.
 
 _NOTE: This guide refers to the last available release of OrientDB. For past revisions look at [Compatibility](Functions.md#wiki-compatibility)._
 
 OrientDB Functions:
 - are persistent
 - can be written in Javascript (Ruby, Scala, Java and other languages are coming)
-- can be executed via [SQL](SQL.md), [Java](#Usage_via_Java_API), [REST](#Usage_via_HTTP_REST) and [Studio](https://github.com/orientechnologies/orientdb-studio/wiki.md)
+- can be executed via [SQL](SQL.md), [Java](#Usage_via_Java_API), [REST](#Usage_via_HTTP_REST) and [Studio](https://github.com/orientechnologies/orientdb-studio/wiki)
 - can call each other
 - supports recursion
 - have automatic mapping of parameters by position and name
@@ -15,7 +15,7 @@ OrientDB Functions:
 
 ## Create your first function
 
-To start using Functions the simplest way is using the [Studio](https://github.com/orientechnologies/orientdb-studio/wiki.md). Open the database and go to the "Functions" panel. Then write as name "sum", add 2 parameters named "a" and "b" and now write the following code in the text area:
+To start using Functions the simplest way is using the [Studio](https://github.com/orientechnologies/orientdb-studio/wiki). Open the database and go to the "Functions" panel. Then write as name "sum", add 2 parameters named "a" and "b" and now write the following code in the text area:
 ```javascript
 return a + b;
 ```
@@ -36,7 +36,7 @@ Functions are saved in the database using the **OFunction** class and the follow
 
 ### Concurrent editing
 
-Since OrientDB uses 1 record per function, the [MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control.md) mechanism is used to protect against concurrent record updates.
+Since OrientDB uses 1 record per function, the [MVCC](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) mechanism is used to protect against concurrent record updates.
 
 ## Usage
 
@@ -118,7 +118,7 @@ var results = gdb.command( "sql", "select from Employee where company = ?", [ "O
 
 ## Write your own repository classes
 
-Functions are the perfect place where to write the logic for your application to access to the database. You could adopt a [DDD](http://en.wikipedia.org/wiki/Domain-driven_design.md) approach letting to the function to work as [Repositories](http://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks_of_DDD) or [DAO](http://en.wikipedia.org/wiki/Data_access_object.md).
+Functions are the perfect place where to write the logic for your application to access to the database. You could adopt a [DDD](http://en.wikipedia.org/wiki/Domain-driven_design) approach letting to the function to work as [Repositories](http://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks_of_DDD) or [DAO](http://en.wikipedia.org/wiki/Data_access_object).
 
 This mechanism provides a thin (or thick if you prefer) layer of encapsulation which may protect you from database changes.
 

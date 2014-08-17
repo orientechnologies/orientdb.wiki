@@ -254,7 +254,7 @@ The ObjectDatabase implementation makes things easier for the Java developer sin
 
 ## How it works?
 
-OrientDB uses Java reflection and doesn't require that the POJO is enhanced in order to use it according to the [JDO standard](http://java.sun.com/jdo.md) and doesn't use Proxies as do many [JPA](http://java.sun.com/developer/technicalArticles/J2EE/jpa.md) implementations such as [Hibernate](http://www.hibernate.org). So how can you work with plain POJOs?
+OrientDB uses Java reflection and doesn't require that the POJO is enhanced in order to use it according to the [JDO standard](http://java.sun.com/jdo) and doesn't use Proxies as do many [JPA](http://java.sun.com/developer/technicalArticles/J2EE/jpa) implementations such as [Hibernate](http://www.hibernate.org). So how can you work with plain POJOs?
 
 OrientDB works in two ways:
 - Connected mode
@@ -296,7 +296,7 @@ The database pool manages a configurable number of database instances. These ins
 
 This is why OrientDB needs to store the record information inside the POJO itself. This is retrieved when the POJO is saved so it is known if the POJO already has own identity (has been previously loaded) or not (it's new).
 
-To save the [Record Identity](Concepts.md#recordid) you can use the [JPA](http://java.sun.com/developer/technicalArticles/J2EE/jpa.md) **[@Id](http://download.oracle.com/javaee/5/api/javax/persistence/Id.html)** annotation above the property interested. You can declare it as:
+To save the [Record Identity](Concepts.md#recordid) you can use the [JPA](http://java.sun.com/developer/technicalArticles/J2EE/jpa) **[@Id](http://download.oracle.com/javaee/5/api/javax/persistence/Id.html)** annotation above the property interested. You can declare it as:
 - **Object**, the suggested, in this case OrientDB will store the ORecordId instance
 - **String**, in this case OrientDB will store the string representation of the ORecordId
 - **Long**, in this case OrientDB will store the right part of the [RecordID](Concepts.md#recordid). This works only if you've a schema for the class. The left side will be rebuilt at save time by getting the class id.
@@ -330,7 +330,7 @@ public class Customer{
 
 OrientDB will save the [Record Identity](Concepts.md#recordid) in the **id** property even if getter/setter methods are not created.
 
-If you work with transactions you also need to store the Record Version in the POJO to allow MVCC. Use the [JPA](http://java.sun.com/developer/technicalArticles/J2EE/jpa.md) **[@Version](http://download.oracle.com/javaee/5/api/javax/persistence/Version.html)** annotation above the property interested. You can declare it as:
+If you work with transactions you also need to store the Record Version in the POJO to allow MVCC. Use the [JPA](http://java.sun.com/developer/technicalArticles/J2EE/jpa) **[@Version](http://download.oracle.com/javaee/5/api/javax/persistence/Version.html)** annotation above the property interested. You can declare it as:
 - **java.lang.Object** (suggested) - a **com.orientechnologies.orient.core.version.OSimpleVersion** is used
 - **java.lang.Long**
 - **java.lang.String**
@@ -425,7 +425,7 @@ Field '<code>String name</code>' -> <code>getName()</code> and <code>setName(Str
 
 This mode acts at raw level by accessing the field directly. If the field signature is **private** or **protected**, then the accessibility will be forced. This works generally in all the scenarios except where a custom SecurityManager is defined that denies the change to the accessibility of the field.
 
-To force this behaviour, use the [JPA 2](http://java.sun.com/developer/technicalArticles/J2EE/jpa.md) **[@AccessType](http://download.oracle.com/javaee/6/api/javax/persistence/AccessType.html)** annotation above the relevant property. For example:
+To force this behaviour, use the [JPA 2](http://java.sun.com/developer/technicalArticles/J2EE/jpa) **[@AccessType](http://download.oracle.com/javaee/6/api/javax/persistence/AccessType.html)** annotation above the relevant property. For example:
 
 ```java
 public class Customer{

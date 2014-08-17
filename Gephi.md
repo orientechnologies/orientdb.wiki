@@ -4,22 +4,22 @@
 
 # Introduction
 
-[Gephi](http://gephi.org) is a visual tool to manipulate and analyze graphs. [Gephi](http://gephi.org) is an Open Source project. Take a look at the amazing [features](http://gephi.org/features/.md).
+[Gephi](http://gephi.org) is a visual tool to manipulate and analyze graphs. [Gephi](http://gephi.org) is an Open Source project. Take a look at the amazing [features](http://gephi.org/features/).
 
 [Gephi](http://gephi.org) can be used to analyze graphs extracted from OrientDB. There are 2 level of integration:
-- the [Streaming plugin](https://gephi.org/plugins/graph-streaming/.md) that calls OrientDB server via HTTP. OrientDB exposes the new "/gephi" command in HTTP GET method that executes a query and returns the result set in "gephi" format.
-- [Gephi importer for Blueprints](https://github.com/datablend/gephi-blueprints-plugin/wiki.md)
+- the [Streaming plugin](https://gephi.org/plugins/graph-streaming/) that calls OrientDB server via HTTP. OrientDB exposes the new "/gephi" command in HTTP GET method that executes a query and returns the result set in "gephi" format.
+- [Gephi importer for Blueprints](https://github.com/datablend/gephi-blueprints-plugin/wiki)
 
 In this mini guide we will take a look at the first one: the streaming plugin.
 
 For more information:
-- [Gephi Graph Streaming format](http://wiki.gephi.org/index.php/Graph_Streaming.md)
-- [Graph Streaming plugin](https://gephi.org/plugins/graph-streaming/.md)
-- [Tutorial video](http://www.youtube.com/watch?v=7SW_FDiY0sg.md)
+- [Gephi Graph Streaming format](http://wiki.gephi.org/index.php/Graph_Streaming)
+- [Graph Streaming plugin](https://gephi.org/plugins/graph-streaming/)
+- [Tutorial video](http://www.youtube.com/watch?v=7SW_FDiY0sg)
 
 # Getting started
 
-Before to start assure you've [OrientDB 1.1.0-SNAPSHOT](https://oss.sonatype.org/content/groups/public/com/orientechnologies/orientdb/1.1.0-SNAPSHOT/.md) or major.
+Before to start assure you've [OrientDB 1.1.0-SNAPSHOT](https://oss.sonatype.org/content/groups/public/com/orientechnologies/orientdb/1.1.0-SNAPSHOT/) or major.
 
 ## Download and install
 
@@ -32,7 +32,7 @@ Before to start assure you've [OrientDB 1.1.0-SNAPSHOT](https://oss.sonatype.org
 
 ## Import a graph in Gephi
 
-Before to import a graph assure a OrientDB server instance is running somewhere. For more information watch this [video](http://www.youtube.com/watch?v=7SW_FDiY0sg.md).
+Before to import a graph assure a OrientDB server instance is running somewhere. For more information watch this [video](http://www.youtube.com/watch?v=7SW_FDiY0sg).
 
 1. Go to the **Overview** view (click on **Overview** top left button)
 1. Click on the **Streaming** tab on the left
@@ -86,4 +86,4 @@ Executed on "localhost" against the "demo" database + encoding becomes:
 http://localhost:2480/gephi/demo/gremlin/g.V%5B0..99%5D/-1
 ```
 
-For more information about using Gephi look at [Learn how to use Gephi](http://gephi.org/users/.md)
+For more information about using Gephi look at [Learn how to use Gephi](http://gephi.org/users/)

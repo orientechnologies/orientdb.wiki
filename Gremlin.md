@@ -1,9 +1,9 @@
 # Gremlin API
 
-[Gremlin](http://gremlindocs.com) is a language specialized to work with [Property Graphs](https://github.com/tinkerpop/gremlin/wiki/Defining-a-Property-Graph.md). [Gremlin](http://gremlindocs.com) is part of [TinkerPop](http://www.tinkerpop.com) Open Source products. For more information:
+[Gremlin](http://gremlindocs.com) is a language specialized to work with [Property Graphs](https://github.com/tinkerpop/gremlin/wiki/Defining-a-Property-Graph). [Gremlin](http://gremlindocs.com) is part of [TinkerPop](http://www.tinkerpop.com) Open Source products. For more information:
 - [Gremlin Documentation](http://gremlindocs.com)
-- [Gremlin WiKi](https://github.com/tinkerpop/gremlin/wiki.md)
-- [OrientDB adapter to use it inside Gremlin](https://github.com/tinkerpop/blueprints/wiki/OrientDB-Implementation.md)
+- [Gremlin WiKi](https://github.com/tinkerpop/gremlin/wiki)
+- [OrientDB adapter to use it inside Gremlin](https://github.com/tinkerpop/blueprints/wiki/OrientDB-Implementation)
 - [OrientDB implementation of TinkerPop Blueprints](Graph-Database-Tinkerpop.md)
 
 To know more about [Gremlin](http://gremlindocs.com) and [TinkerPop](http://www.tinkerpop.com)'s products subscribe to the [Gremlin Group](http://groups.google.com/forum/#!forum/gremlin-users).
@@ -34,8 +34,8 @@ gremlin> g = new OrientGraph("local:/home/gremlin/db/demo");
 ```
 
 Some useful links:
-- [All Gremlin methods](https://github.com/tinkerpop/gremlin/wiki/Gremlin-Methods.md)
-- [All available steps](https://github.com/tinkerpop/gremlin/wiki/Gremlin-Steps.md)
+- [All Gremlin methods](https://github.com/tinkerpop/gremlin/wiki/Gremlin-Methods)
+- [All available steps](https://github.com/tinkerpop/gremlin/wiki/Gremlin-Steps)
 
 ## Working with local database
 
@@ -154,7 +154,7 @@ gremlin> v2.inE
 
 In this case the edge is the same because it's the outgoing of 5:0 and the goes up to 5:1 where is the incoming edge.
 
-For more information look at the [Basic Traversal with Gremlin](https://github.com/tinkerpop/gremlin/wiki/Basic-Graph-Traversals.md).
+For more information look at the [Basic Traversal with Gremlin](https://github.com/tinkerpop/gremlin/wiki/Basic-Graph-Traversals).
 
 ## Filter results
 
@@ -199,7 +199,7 @@ m.sort{a,b -> a.value <=> b.value}
 
 Some [Gremlin](http://gremlindocs.com) expressions require declaration of input parameters to be
 run. This is the case, for example, of bound variables, as described
-in [JSR223 Gremlin Script Engine](https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Java.md). OrientDB has enabled a mechanism to
+in [JSR223 Gremlin Script Engine](https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Java). OrientDB has enabled a mechanism to
 pass variables to a [Gremlin](http://gremlindocs.com) pipeline declared in a command as
 described below:
 
@@ -223,7 +223,7 @@ new GremlinPipeline(g.getVertex(1)).out("knows").property("name").filter(new Pip
 }).back(2).out("created");
 ```
 
-For more information: [Using Gremlin through Java](https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Java.md)
+For more information: [Using Gremlin through Java](https://github.com/tinkerpop/gremlin/wiki/Using-Gremlin-through-Java)
 
 # Declaring output
 
@@ -247,4 +247,4 @@ contact OrientDB mailing list to discuss customized outputs.
 
 # Conclusions
 
-Now you learned how to use [Gremlin](http://gremlindocs.com) on top of OrientDB the best place to go in deep with this powerful language is the [Gremlin WiKi](https://github.com/tinkerpop/gremlin/wiki.md).
+Now you learned how to use [Gremlin](http://gremlindocs.com) on top of OrientDB the best place to go in deep with this powerful language is the [Gremlin WiKi](https://github.com/tinkerpop/gremlin/wiki).

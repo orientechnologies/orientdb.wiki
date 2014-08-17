@@ -146,7 +146,7 @@ Where:
 - **minDeep** is the minimum deep level to start to apply the conditions. Usually is 0 for the root vertex or 1 for the just-outgoing vertexes
 - **maxDeep**, optionally limits the maximum deep level to reach. -1 means infinite. Default is -1
 - **fields**, optionally tells the field list to traverse. Default is any()
-- **conditions** are the conditions to check for any traversed vertex. To know more about the query syntax see [SQL syntax](http://code.google.com/p/orient/wiki/SQLWhere.md)
+- **conditions** are the conditions to check for any traversed vertex. To know more about the query syntax see [SQL syntax](http://code.google.com/p/orient/wiki/SQLWhere)
 
 ### Examples
 

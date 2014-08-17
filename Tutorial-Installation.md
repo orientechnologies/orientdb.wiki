@@ -15,13 +15,13 @@ Both editions run on every operating system which has an implementation of Java 
  - HP-UX
  - IBM AIX
 
-Therefore the only requirement for using OrientDB is to have installed [Java 1.6 or higher](http://www.java.com/en/download/.md).
+Therefore the only requirement for using OrientDB is to have installed [Java 1.6 or higher](http://www.java.com/en/download/).
 
 ### Download binaries
-The easiest and fastest way to start using OrientDB is to download binaries from the official web site [orientechnologies.com](http://www.orientechnologies.com/download/.md).
+The easiest and fastest way to start using OrientDB is to download binaries from the official web site [orientechnologies.com](http://www.orientechnologies.com/download/).
 
 ### Compile your own Community Edition
-Alternatively, you can clone the Community Edition project from [GitHub](https://github.com/orientechnologies/orientdb.md) and compile it. This allows you access to the latest functionality. To build the Community Edition, you must first install [the Apache Ant tool](http://ant.apache.org/bindownload.cgi) and follow these steps:
+Alternatively, you can clone the Community Edition project from [GitHub](https://github.com/orientechnologies/orientdb) and compile it. This allows you access to the latest functionality. To build the Community Edition, you must first install [the Apache Ant tool](http://ant.apache.org/bindownload.cgi) and follow these steps:
 
     > git clone git@github.com:orientechnologies/orientdb.git
     > cd orientdb
@@ -38,14 +38,14 @@ The Mac OS X, Linux, and UNIX based operating systems typically require you to c
 
 ### Application Servers
 To learn more about how to install OrientDB on specific environment please follow the guide below:
-- [Install on Linux Ubuntu](http://famvdploeg.com/blog/2013/01/setting-up-an-orientdb-server-on-ubuntu/.md)
-- [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS.md)
-- [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish.md)
+- [Install on Linux Ubuntu](http://famvdploeg.com/blog/2013/01/setting-up-an-orientdb-server-on-ubuntu/)
+- [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
+- [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
 - [Install as service on Unix, Linux and MacOSX](Unix-Service.md)
 - [Install as service on Windows](Windows-Service.md)
 
 
 ### Other resources
-- [Install on Ubuntu 12.04 VPS](https://www.digitalocean.com/community/articles/how-to-install-and-use-orientdb-on-an-ubuntu-12-04-vps.md)
+- [Install on Ubuntu 12.04 VPS](https://www.digitalocean.com/community/articles/how-to-install-and-use-orientdb-on-an-ubuntu-12-04-vps)
 
 

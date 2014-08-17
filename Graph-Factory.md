@@ -1,6 +1,6 @@
 # Graph Factory
 
-[TinkerPop Blueprints](https://github.com/tinkerpop/blueprints/wiki.md) standard doesn’t define a proper "Factory" to get graph instances. For this reason OrientDB users that wanted to use a pool of instances had to mix 2 different API: Graph and Document one. Example:
+[TinkerPop Blueprints](https://github.com/tinkerpop/blueprints/wiki) standard doesn’t define a proper "Factory" to get graph instances. For this reason OrientDB users that wanted to use a pool of instances had to mix 2 different API: Graph and Document one. Example:
 
 ```java
 ODatabaseDocumentPool pool = new ODatabaseDocumentPool("plocal:/temp/mydb");

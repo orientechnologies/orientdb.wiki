@@ -1,6 +1,6 @@
 # Partitioned graphs
 
-This tutorial explains step-by-step how to create partitioned graphs using the [Record Level Security](Security.md#record_level_security) feature introduced in OrientDB 1.2.0. This feature is so powerful we can totally separate database's records as sand-boxes where each "Restricted" records can't be accessed by non authorized users. This tutorial demonstrates this sand-boxes works well also with the GraphDB API and the [TinkerPop stack](Graph-Database-Tinkerpop.md). Partitioning graphs allows to build real [Multi-tenant](http://en.wikipedia.org/wiki/Multitenancy.md) applications in a breeze.
+This tutorial explains step-by-step how to create partitioned graphs using the [Record Level Security](Security.md#record_level_security) feature introduced in OrientDB 1.2.0. This feature is so powerful we can totally separate database's records as sand-boxes where each "Restricted" records can't be accessed by non authorized users. This tutorial demonstrates this sand-boxes works well also with the GraphDB API and the [TinkerPop stack](Graph-Database-Tinkerpop.md). Partitioning graphs allows to build real [Multi-tenant](http://en.wikipedia.org/wiki/Multitenancy) applications in a breeze.
 
 Requirements:
 - OrientDB 1.2.0-SNAPSHOT or major
@@ -176,4 +176,4 @@ e[#10:1][#9:2-drive->#9:3]
 Script executed in 0,123000 sec(s).
 ```
 
-The same is using other technologies that use the !TinkerPop Blueprints: [TinkerPop Rexter](https://github.com/tinkerpop/rexster/wiki.md), [TinkerPop Pipes](https://github.com/tinkerpop/pipes/wiki.md), [TinkerPop Furnace](https://github.com/tinkerpop/furnace/wiki.md), [TinkerPop Frames](https://github.com/tinkerpop/frames/wiki.md) and [ThinkAurelius Faunus](http://thinkaurelius.github.com/faunus/.md).
+The same is using other technologies that use the !TinkerPop Blueprints: [TinkerPop Rexter](https://github.com/tinkerpop/rexster/wiki), [TinkerPop Pipes](https://github.com/tinkerpop/pipes/wiki), [TinkerPop Furnace](https://github.com/tinkerpop/furnace/wiki), [TinkerPop Frames](https://github.com/tinkerpop/frames/wiki) and [ThinkAurelius Faunus](http://thinkaurelius.github.com/faunus/).

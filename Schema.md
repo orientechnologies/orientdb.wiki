@@ -92,7 +92,7 @@ OrientDB supports two types of relationships: **referenced** and **embedded**.
 
 OrientDB uses a direct **link** to the referenced record(s) without the need of costly JOINs of the Relational world. Example:
 ```
-          customer
+      customer
   Record A     ------------->    Record B
 CLASS=Invoice                 CLASS=Customer
   RID=5:23                       RID=10:2
@@ -135,7 +135,7 @@ db.getMetadata().getSchema().save();
 
 Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). The embedded record will not have a own [RecordID](Concepts.md#recordid) since it can't be directly referenced by other records. It's only accessible via the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
 ```java
-      address
+  address
   Record A     <>---------->   Record B
 CLASS=Account               CLASS=Address
   RID=5:23                     NO RID!
@@ -189,7 +189,7 @@ OrientDB supports a number of constrains for each field:
 - **Readonly**, it may not be updated after record is created <code>setReadonly()</code>
 - **Not Null**, can't be NULL <code>setNotNull()</code>
 - **Unique**, doesn't allow duplicates and speedup searches.
-- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression.md).
+- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression).
 
 ```java
 profile.createProperty("nick", OType.STRING).setMin("3").setMax("30").setMandatory(true).setNotNull(true);

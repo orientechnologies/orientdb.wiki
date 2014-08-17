@@ -1,6 +1,6 @@
 # OrientDB Server
 
-OrientDB Server (DB-Server from now) is a multi-threaded Java application that listens to remote commands and executes them against the Orient databases. OrientDB Server supports both [binary](Network-Binary-Protocol.md) and [HTTP](OrientDB_REST.md) protocols. The first one is used by the Orient native client and the Orient Console. The second one can be used by any languages since it's based on [HTTP RESTful API](OrientDB_REST.md). The HTTP protocol is used also by the [OrientDB Studio application](https://github.com/orientechnologies/orientdb-studio/wiki.md).
+OrientDB Server (DB-Server from now) is a multi-threaded Java application that listens to remote commands and executes them against the Orient databases. OrientDB Server supports both [binary](Network-Binary-Protocol.md) and [HTTP](OrientDB_REST.md) protocols. The first one is used by the Orient native client and the Orient Console. The second one can be used by any languages since it's based on [HTTP RESTful API](OrientDB_REST.md). The HTTP protocol is used also by the [OrientDB Studio application](https://github.com/orientechnologies/orientdb-studio/wiki).
 
 Starting from v1.7 OrientDB support [protected SSL connections](Using-SSL-with-OrientDB.md).
 
@@ -96,7 +96,7 @@ Example of configuration:
          loaded-at-startup="true" />
 ```
 
-To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb.md) or create it dinamically using the [Java-API](Java-API.md).
+To create a new database use the [CREATE DATABASE console command](http://code.google.com/p/orient/wiki/ConsoleCommandCreateDb) or create it dinamically using the [Java-API](Java-API.md).
 
 ### Users
 

@@ -180,7 +180,7 @@ To setup the Orient server cluster across a WAN look at [Hazelcast Config WAN](h
 Since multicast is disabled on most of the Cloud stacks, you have to change the **config/hazelcast.xml** configuration file based on the Cloud used.
 
 ##### Amazon EC2
-OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/.md) through the Hazelcast's Amazon discovery plugin. In order to use it include also the **hazelcast-cloud.jar** library under the **lib/** directory.
+OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/) through the Hazelcast's Amazon discovery plugin. In order to use it include also the **hazelcast-cloud.jar** library under the **lib/** directory.
 
 ```xml
 <hazelcast>
@@ -243,4 +243,4 @@ OGlobalConfiguration.NETWORK_BINARY_DNS_LOADBALANCING_ENABLED.setValue(true);
 ### 1.7
 Simplified configuration by moving. Removed some flags (replication:boolean, now it’s deducted by the presence of “servers” field) and settings now are global (autoDeploy, hotAlignment, offlineMsgQueueSize, readQuorum, writeQuorum, failureAvailableNodesLessQuorum, readYourWrites), but you can overwrite them per-cluster.
 
-For more information look at [News in 1.7](http://www.orientechnologies.com/distributed-architecture-sharding/.md).
+For more information look at [News in 1.7](http://www.orientechnologies.com/distributed-architecture-sharding/).

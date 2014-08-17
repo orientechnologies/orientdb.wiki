@@ -1,6 +1,6 @@
 # HTTP Protocol
 
-OrientDB RESTful HTTP protocol allows to talk with a [OrientDB Server instance](DB-Server.md) using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol.md) and [JSON](http://en.wikipedia.org/wiki/JSON.md). OrientDB supports also a highly optimized [Binary protocol](Network-Binary-Protocol.md) for superior performances.
+OrientDB RESTful HTTP protocol allows to talk with a [OrientDB Server instance](DB-Server.md) using the [HTTP protocol](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) and [JSON](http://en.wikipedia.org/wiki/JSON). OrientDB supports also a highly optimized [Binary protocol](Network-Binary-Protocol.md) for superior performances.
 
 ## Available Commands
 
@@ -41,7 +41,7 @@ The REST syntax used is the same for all the four HTTP methods:
 
 Syntax: `http://<server>:<port>/<command>/[<database>/<arguments>]`
 
-Results are always in [JSON](http://en.wikipedia.org/wiki/JSON.md) format. Support for 'document' object types is through the use of the attribute `@type : 'd'`. This also applies when using inner document objects.
+Results are always in [JSON](http://en.wikipedia.org/wiki/JSON) format. Support for 'document' object types is through the use of the attribute `@type : 'd'`. This also applies when using inner document objects.
 Example:
 
 ```json
@@ -54,7 +54,7 @@ Example:
 }
 ```
 
-[JSONP](http://en.wikipedia.org/wiki/JSONP.md) is also supported by adding a *callback* parameter to the request (containing the callback function name).
+[JSONP](http://en.wikipedia.org/wiki/JSONP) is also supported by adding a *callback* parameter to the request (containing the callback function name).
 
 Syntax: `http://<server>:<port>/<command>/[<database>/<arguments>]?callback=<callbackFunctionName>`
 

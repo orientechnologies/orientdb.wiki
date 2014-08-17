@@ -48,5 +48,5 @@ Notice the log messages that explains what happens when the server starts:
 
 OrientDB server listens, by default, on 2 different ports that are dedicated to binary and HTTP connections respectively:
 - **binary** port is used by the console and clients/drivers which support the [network binary protocol](Network-Binary-Protocol.md)
-- **HTTP** port is used by [OrientDB Studio web tool](OrientDB_Studio.md) and clients/drivers which support the [HTTP/REST protocol](OrientDB_REST.md) or tools like [CURL](http://en.wikipedia.org/wiki/CURL.md)
+- **HTTP** port is used by [OrientDB Studio web tool](OrientDB_Studio.md) and clients/drivers which support the [HTTP/REST protocol](OrientDB_REST.md) or tools like [CURL](http://en.wikipedia.org/wiki/CURL)
 

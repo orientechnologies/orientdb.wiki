@@ -4,7 +4,7 @@ We prefer to introduce OrientDB from the basic concepts by analyzing the Documen
 
 As with the relational DBMS, in OrientDB we have the concept of [records](Concepts.md#record) as an element of storage. There are different types of [records](Concepts.md#record), but over the next examples we always use the [document](Concepts.md#document) type. A [document](Concepts.md#document) is composed of attributes and can belong to one [class](Concepts.md#class). From now on, we will also refer to the attributes with the terms "fields" and "properties".
 
-The concept of [class](Concepts.md#class) is well known to those who program using object-oriented languages. Classes are also used in OrientDB as a type of data model according to certain rules. To learn more about Classes in general, look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming.md).
+The concept of [class](Concepts.md#class) is well known to those who program using object-oriented languages. Classes are also used in OrientDB as a type of data model according to certain rules. To learn more about Classes in general, look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming).
 
 To list all the configured classes, type the [`classes`](Console-Command-Classes.md) command in the console:
 

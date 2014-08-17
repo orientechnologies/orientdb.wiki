@@ -7,7 +7,7 @@ Welcome to **OrientDB** - the first Multi-Model Open Source [NoSQL](http://en.wi
 **OrientDB** has features of both Document and Graph DBMSs. Written in Java and designed to be exceptionally fast: it can store up to 150,000 records per second on common hardware. Not only can it embed documents like any other [Document database] (http://en.wikipedia.org/wiki/Document_database), but it manages relationships like [Graph Databases](http://en.wikipedia.org/wiki/Graph_database) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. 
 <br>
 <br>
-OrientDB supports schema-less, schema-full and schema-mixed modes and it has a strong security profiling system based on users and roles.  Thanks to the [SQL](SQL) layer, OrientDB query language is straightforward and easy to use, especially for those skilled in the relational DBMS world.
+OrientDB supports schema-less, schema-full and schema-mixed modes and it has a strong security profiling system based on users and roles.  Thanks to the [SQL](SQL.md) layer, OrientDB query language is straightforward and easy to use, especially for those skilled in the relational DBMS world.
 
 Take a look at some OrientDB [Presentations] (https://github.com/orientechnologies/orientdb/wiki/Presentations).
 
@@ -39,7 +39,7 @@ Start learning about OrientDB with the [OrientDB Manual](http://orientechnologie
 ## Need Further Assistance? 
 
 If you have any questions or need assistance with OrientDB, please let us know.  
-Check out our [Get in Touch](Get-in-Touch) page for different ways of getting in touch with us.
+Check out our [Get in Touch](Get-in-Touch.md) page for different ways of getting in touch with us.
 
 <br>
 <br>

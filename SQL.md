@@ -35,14 +35,14 @@ select from index:myIndex where key = 'Jay'
 OrientDB supports SQL as query language with some differences compared with SQL. We decided to avoid creating Yet-Another-Query-Language, but rather to start from familiar SQL with extensions to work with graphs. This is because many developers already know SQL.
 
 If you want learn SQL use the many online courses like:
-- [Online course Introduction to Databases by Jennifer Widom from Stanford university](https://class.coursera.org/db.md)
+- [Online course Introduction to Databases by Jennifer Widom from Stanford university](https://class.coursera.org/db)
 - [Introduction to SQL at W3 Schools](http://www.w3schools.com/sql/sql_intro.asp)
 - [SQLCourse.com](http://www.sqlcourse2.com/intro2.html)
-- [YouTube channel Basic SQL Training by Joey Blue](http://www.youtube.com/playlist?list=PLD20298E653A970F8.md)
+- [YouTube channel Basic SQL Training by Joey Blue](http://www.youtube.com/playlist?list=PLD20298E653A970F8)
 
 To know more, look to [OrientDB SQL Syntax](SQL-Syntax.md).
 
-Or order any book like [these](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql.md)
+Or order any book like [these](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql)
 
 ## JOINs
 The most important difference between a OrientDB and a Relational Database is that relationships are represented by `LINKS` instead of JOINs.

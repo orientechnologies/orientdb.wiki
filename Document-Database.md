@@ -289,7 +289,7 @@ for (ODocument animal : database.browseClass("Animal"))
 ```
 # Transactions
 
-Transactions are a practical way to group a set of operations all together. OrientDB supports [ACID](http://en.wikipedia.org/wiki/ACID.md) transactions so or all the operations succeed or no one. The database remains always consistent. For more information look at [Transactions](Transactions.md).
+Transactions are a practical way to group a set of operations all together. OrientDB supports [ACID](http://en.wikipedia.org/wiki/ACID) transactions so or all the operations succeed or no one. The database remains always consistent. For more information look at [Transactions](Transactions.md).
 
 Transactions are managed at database level. No nested transactions are supported. A database instance can have only one transaction running. The database's methods to handle transactions are:
 - **<code>begin()</code>** to start a new transaction. If a transaction was already running, it's rollbacked and a new one is begun
@@ -355,5 +355,5 @@ addressbook.put( "Luke", new ODocument("Contact").field( "name", "Luke" );
 ```
 # Resources
 
-- Javadoc: [JavaDoc](http://www.orientechnologies.com/javadoc/latest/.md)
+- Javadoc: [JavaDoc](http://www.orientechnologies.com/javadoc/latest/)
 - [OrientDB Studio Web tool](OrientDB_Studio.md).

@@ -1,6 +1,6 @@
 # Scala API
 
-OrientDB is a NoSQL database writen in Java, we can use it in scala easily. Look also at [Scala utilities and tests](https://github.com/eptx/OrientDBScala.md) project for Scala high level classes built on top of OrientDB.
+OrientDB is a NoSQL database writen in Java, we can use it in scala easily. Look also at [Scala utilities and tests](https://github.com/eptx/OrientDBScala) project for Scala high level classes built on top of OrientDB.
 
 ## Java method invocation problems
 

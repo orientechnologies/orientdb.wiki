@@ -6,7 +6,7 @@ OrientDB supports 4 kinds of indexes:
 |----------|-------|-------------|-------------|-------------|--------------|
 |[SB-Tree](SB-Tree-index.md)|**YES**|**YES**|**YES**|Good mix of all|the default one is durable and transactional|
 |[Hash](Hash-Index.md)|**YES**|**YES**|no|Super fast lookup, very light on disk|Works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000)|
-|[Lucene](https://github.com/orientechnologies/orientdb-lucene.md)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
+|[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
 |MVRB-Tree|no|**YES**|**YES**|Deprecated since v1.6|It's a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and fast lookup. It's not durable but it's transactional|
 
 ## What's an index?

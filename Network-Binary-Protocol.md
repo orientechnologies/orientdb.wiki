@@ -66,9 +66,9 @@ Current protocol version for 2.0-SNAPSHOT: **24**. Look at [compatibility](#Comp
 The OrientDB binary protocol is the fastest way to interface a client application to an OrientDB Server instance. The aim of this page is to provide a starting point from which to build a language binding, maintaining high-performance.
 
 If you'd like to develop a new binding, please take a look to the available ones before starting a new project from scratch
-- **[C Language binding](https://github.com/tglman/orientdb-c.md)** compatible with C++ and other languages that support C calls,
-- **[PHP (OrientDB-PHP)](https://github.com/AntonTerekhov/OrientDB-PHP.md)** binary protocol,
-- **[NodeJS (node-orientdb)](https://github.com/nitrog7/node-orientdb.md)** binary protocol,
+- **[C Language binding](https://github.com/tglman/orientdb-c)** compatible with C++ and other languages that support C calls,
+- **[PHP (OrientDB-PHP)](https://github.com/AntonTerekhov/OrientDB-PHP)** binary protocol,
+- **[NodeJS (node-orientdb)](https://github.com/nitrog7/node-orientdb)** binary protocol,
 - Ruby, publicly available soon.
 
 Also, check the available [REST implementations](OrientDB-REST.md).
@@ -171,8 +171,8 @@ The network protocol supports different types of information:
 # Record format
 The record format is choose during the [CONNECT](#request_connect) or [DB_OPEN](#request_db_open) request, the formats available are:
 
-[CSV](https://github.com/orientechnologies/orientdb/wiki/Record-CSV-Serialization.md) (serialization-impl value "ORecordDocument2csv")
-[Binary](https://github.com/orientechnologies/orientdb/wiki/Record-Schemaless-Binary-Serialization.md) (serialization-impl value "ORecordSerializerBinary")
+[CSV](https://github.com/orientechnologies/orientdb/wiki/Record-CSV-Serialization) (serialization-impl value "ORecordDocument2csv")
+[Binary](https://github.com/orientechnologies/orientdb/wiki/Record-Schemaless-Binary-Serialization) (serialization-impl value "ORecordSerializerBinary")
 
 The CSV format is the default for all the versions 0.* and 1.* or for any client with Network Protocol Version < 22
 
@@ -570,7 +570,7 @@ Where the request:
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
 - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
 - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
-- **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand.md). Since v1.0.
+- **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
 - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
 - **command-payload** is the command's serialized payload (see below [SQL command payload](#SQL_command_payload))
 
@@ -745,7 +745,7 @@ To improve performance this structure is managed in binary form. Below how is ma
 Where:
 - *TREE SIZE* as signed integer (4 bytes) containing the size of the tree. Only the root node has this value updated, so to know the size of the collection you need to load the root node and get this field. other nodes can contain not updated values because upon rotation of pieces of the tree (made during tree rebalancing) the root can change and the old root will have the "old" size as dirty.
 - *NODE SIZE* as signed integer (4 bytes) containing number of entries in this node. It's always <= to the page-size defined at the tree level and equals for all the nodes. By default page-size is 16 items
-- *COLOR* as 1 byte containing 1=Black, 0=Red. To know more about the meaning of this look at [Red-Black Trees](http://en.wikipedia.org/wiki/Red%E2%80%93black_tree.md)
+- *COLOR* as 1 byte containing 1=Black, 0=Red. To know more about the meaning of this look at [Red-Black Trees](http://en.wikipedia.org/wiki/Red%E2%80%93black_tree)
 - **PARENT RID** as [RID](Concepts.md#RecordID) (10 bytes) of the parent node record
 - **LEFT RID** as [RID](Concepts.md#RecordID) (10 bytes) of the left node record
 - **RIGHT RID** as [RID](Concepts.md#RecordID) (10 bytes) of the right node record

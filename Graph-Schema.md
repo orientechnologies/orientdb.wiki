@@ -102,7 +102,7 @@ OrientDB supports a number of constrains for each field:
 - **Readonly**, it may not be updated after record is created ``setReadonly()``
 - **Not Null**, can't be NULL ``setNotNull()``
 - **Unique**, doesn't allow duplicates and speedup searches.
-- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression.md).
+- **Regexp**, it must satisfy the [Regular expression](http://en.wikipedia.org/wiki/Regular_expression).
 - **Ordered**, specify if edge list must be ordered, so a List will be used in place of Set. The method is ``setOrdered()``
 
 Example:

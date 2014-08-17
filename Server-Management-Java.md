@@ -38,7 +38,7 @@ OServerAdmin serverAdmin = new OServerAdmin("remote:localhost").connect("admin",
 serverAdmin.createDatabase("GratefulDeadConcerts", "graph", "local");
 ```
 
-The iStorageMode can be memory or [plocal](https://github.com/orientechnologies/orientdb/wiki/plocal-storage-engine.md).
+The iStorageMode can be memory or [plocal](https://github.com/orientechnologies/orientdb/wiki/plocal-storage-engine).
 
 ## Drop a database
 

@@ -44,7 +44,7 @@ SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = '
 Looking for an ID at runtime, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. Indexes speed up searches, but they slow down `INSERT`, `UPDATE` and `DELETE` operations.  Furthermore, they occupy substantial space on disk and in memory. And are we sure the lookup into an index is so fast? Let's try to understand how indexes work.
 
 ### Do indexes solve the problem with JOIN?
-We have plenty of Indexing algorithms, but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree.md). However, all balanced trees work in similar ways. This is how it would work when you're looking for "Luca": after only 5 hops the record has been found.
+We have plenty of Indexing algorithms, but most of the DBMSs (Relational and NoSQL) use the [B+Tree](http://en.wikipedia.org/wiki/B%2B_tree). However, all balanced trees work in similar ways. This is how it would work when you're looking for "Luca": after only 5 hops the record has been found.
 
 ![RDBMS Indexes](http://www.orientdb.org/images/index-lookup.jpg)
 

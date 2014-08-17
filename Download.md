@@ -3,8 +3,8 @@ The OrientDB development team is very active so if you've started learning Orien
 
 |Release |Status|Suggested for|Maven Repository|GIT branch|
 |--------|-----|-------|------|----------|----|----|
-|2.0-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=3&page=1&state=open.md)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb-community/2.0-SNAPSHOT/.md) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/develop.md)
-|1.7.6|[Production](https://github.com/orientechnologies/orientdb/issues?milestone=23&state=closed.md)|Production|  [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-stable)|[master](https://github.com/orientechnologies/orientdb.md)
+|2.0-SNAPSHOT|[Development](https://github.com/orientechnologies/orientdb/issues?milestone=3&page=1&state=open)|Development| [Snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb-community/2.0-SNAPSHOT/) - [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-snapshot-compiles-and-pass-all-the-test-cases)|[develop](https://github.com/orientechnologies/orientdb/tree/develop)
+|1.7.6|[Production](https://github.com/orientechnologies/orientdb/issues?milestone=23&state=closed)|Production|  [pom.xml](https://github.com/orientechnologies/orientdb/wiki/Download#last-stable)|[master](https://github.com/orientechnologies/orientdb)
 
 
 For older release or more information go to the official [download page](http://www.orientdb.org/download.htm).
@@ -14,7 +14,7 @@ For older release or more information go to the official [download page](http://
 
 OrientDB comes with 2 distributions:
 - OrientDB Community Edition, the default Open Source version released with Apache 2 license
-- [OrientDB Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise.md), based on the Community Edition, adds Enterprise Level features. It's available with [support](http://www.orientechnologies.com/support.md) by Orient Technologies company and has a commercial version.
+- [OrientDB Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise), based on the Community Edition, adds Enterprise Level features. It's available with [support](http://www.orientechnologies.com/support) by Orient Technologies company and has a commercial version.
 
 # Version numbers #
 
@@ -30,13 +30,13 @@ Download **latest official release** at  [this page](http://www.orientdb.org/dow
 
 ## Download binaries from Maven repository ##
 
-Get single binaries as jars form the Sonatype's Official [Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/.md).
+Get single binaries as jars form the Sonatype's Official [Maven Repository](https://oss.sonatype.org/content/repositories/releases/com/orientechnologies/).
 
 ## Latest Snapshot ##
 
 This is the suggested download if want to have and use the last version with all the new features and bugs fixed. Snapshot builds always compile and pass all the test cases. These packages don't contain the "GratefulDeadConcerts" database. To create it just run the test suite with "ant test".
 
-Download the [last snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/.md).
+Download the [last snapshot](https://oss.sonatype.org/content/repositories/snapshots/com/orientechnologies/orientdb/).
 
 ## From continuous integration ##
 

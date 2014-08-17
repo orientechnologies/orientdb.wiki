@@ -14,12 +14,12 @@ orientdb-client-*.jar
 orientdb-enterprise-*.jar
 ```
 
-To also use the [TinkerPop Pipes](http://wiki.github.com/tinkerpop/pipes.md) tool include also:
+To also use the [TinkerPop Pipes](http://wiki.github.com/tinkerpop/pipes) tool include also:
 ```
 pipes-*.jar
 ```
 
-To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin.md) language include also:
+To also use the [TinkerPop Gremlin](http://wiki.github.com/tinkerpop/gremlin) language include also:
 ```java
 gremlin-java-*.jar
 gremlin-groovy-*.jar
@@ -38,9 +38,9 @@ alter database custom useVertexFieldsForEdgeLabels=false
 # Introduction
 
 [Tinkerpop](http://www.tinkerpop.com) is a complete stack of projects to handle Graphs:
-- **[Blueprints](http://wiki.github.com/tinkerpop/blueprints.md)** provides a collection of interfaces and implementations to common, complex data structures. In short, Blueprints provides a one stop shop for implemented interfaces to help developers create software without being tied to particular underlying data management systems.
+- **[Blueprints](http://wiki.github.com/tinkerpop/blueprints)** provides a collection of interfaces and implementations to common, complex data structures. In short, Blueprints provides a one stop shop for implemented interfaces to help developers create software without being tied to particular underlying data management systems.
 - **[Pipes](http://pipes.tinkerpop.com)** is a graph-based data flow framework for Java 1.6+. A process graph is composed of a set of process vertices connected to one another by a set of communication edges. Pipes supports the splitting, merging, and transformation of data from input to output.
-- **[Gremlin](http://wiki.github.com/tinkerpop/gremlin.md)** is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
+- **[Gremlin](http://wiki.github.com/tinkerpop/gremlin)** is a Turing-complete, graph-based programming language designed for key/value-pair multi-relational graphs. Gremlin makes use of an XPath-like syntax to support complex graph traversals. This language has application in the areas of graph query, analysis, and manipulation.
 - **[Rexster](http://rexster.tinkerpop.com)** is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [configuration](Rexster.md).
 
 # Get started with Blueprints
@@ -294,8 +294,8 @@ OGremlinHelper.global().create()
 
 Look at these pages about GREMLIN usage:
 - [How to use the Gremlin language with OrientDB](Gremlin.md)
-- [Getting started with Gremlin](http://github.com/tinkerpop/gremlin/wiki/Getting-Started.md)
-- [Usage of Gremlin through HTTP/RESTful API using the Rexter project](https://github.com/tinkerpop/rexster/wiki/Using-Gremlin.md).
+- [Getting started with Gremlin](http://github.com/tinkerpop/gremlin/wiki/Getting-Started)
+- [Usage of Gremlin through HTTP/RESTful API using the Rexter project](https://github.com/tinkerpop/rexster/wiki/Using-Gremlin).
 
 # Multi thread applications
 

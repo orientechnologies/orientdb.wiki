@@ -19,11 +19,11 @@ orientdb-enterprise-*.jar
 
 # Introduction
 
-The OrientDB **Object Interface** works on top of the [Document-Database](Document-Database.md) and works like an Object Database: manages Java objects directly. It uses the Java Reflection to register the classes  and [Javassist tool](http://www.jboss.org/javassist.md) to manage the Object-to-Document conversion. Please consider that the Java Reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made only at first time.
+The OrientDB **Object Interface** works on top of the [Document-Database](Document-Database.md) and works like an Object Database: manages Java objects directly. It uses the Java Reflection to register the classes  and [Javassist tool](http://www.jboss.org/javassist) to manage the Object-to-Document conversion. Please consider that the Java Reflection in modern Java Virtual Machines is really fast and the discovering of Java meta data is made only at first time.
 
 Future implementation could use also the byte-code enhancement techniques in addition.
 
-The proxied objects have a ODocument bounded to them and transparently replicate object modifications. It also allows lazy loading of the fields: they won't be loaded from the document until the first access. To do so the object MUST implement [getters and setters](http://en.wikipedia.org/wiki/Mutator_method.md) since the [Javassist Proxy](http://www.jboss.org/javassist.md) is bounded to them.
+The proxied objects have a ODocument bounded to them and transparently replicate object modifications. It also allows lazy loading of the fields: they won't be loaded from the document until the first access. To do so the object MUST implement [getters and setters](http://en.wikipedia.org/wiki/Mutator_method) since the [Javassist Proxy](http://www.jboss.org/javassist) is bounded to them.
 In case of object load, edit an update all non loaded fields won't be lost.
 
 The database instance has an API to generate new objects already proxied, in case a non-proxied instance is passed it will be serialized, wrapped around a proxied instance and returned.
@@ -81,7 +81,7 @@ The close() method doesn't close the database but release it to the owner pool. 
 
 ## Database URL
 
-In the example above a database of type Database Object Transactional has been created using the storage: remote:localhost/petshop. This address is a [URL](http://it.wikipedia.org/wiki/Uniform_Resource_Locator.md). To know more about database and storage types go to [Database URL](Concepts.md#database_url).
+In the example above a database of type Database Object Transactional has been created using the storage: remote:localhost/petshop. This address is a [URL](http://it.wikipedia.org/wiki/Uniform_Resource_Locator). To know more about database and storage types go to [Database URL](Concepts.md#database_url).
 
 In this case the storage resides in the same computer of the client, but we're using the **remote** storage type. For this reason we need a OrientDB Server instance up and running. If we would open the database directly bypassing the server we had to use the **local** storage type such as "plocal:/usr/local/database/petshop/petshop" where, in this case, the storage was located in the /usr/local/database/petshop folder on the local file system.
 
