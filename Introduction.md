@@ -15,9 +15,10 @@ Take a look at some OrientDB [Presentations] (https://github.com/orientechnologi
 
 OrientDB is free for any use including commercial with its [Apache 2 Open Source License] (http://www.apache.org/licenses/LICENSE-2.0.html).
 
-Orient Technologies, the company behind OrientDB, offers optional [Professional Services] (http://orientechnologies.com/support.htm) like Developer and Production Support, [Training] (http://orientechnologies.com/training.htm) and [Consultancy] (http://www.orientechnologies.com/consulting/) with transparent pricing. However, these are only options to ensure that you’re using OrientDB in the best way for your use case.
+Orient Technologies, the company behind OrientDB, offers optional [Professional Services] (http://orientechnologies.com/support.htm) like Developer and Production Support, [Training] (http://orientechnologies.com/training.htm) and [Consultancy] (http://www.orientechnologies.com/consulting/). 
 
-You don’t need to pay anyone to use OrientDB.
+However, these are only options to ensure that you’re using OrientDB in the best way for your use case.
+<BR>**You don't need to pay anyone to use OrientDB.**
 
 ## OrientDB Community
 
