@@ -1,10 +1,10 @@
 ![image](http://www.orientdb.org/images/orientdb_logo_mid.png)
 
-# Manual - version 1.7.8
+#OrientDB Manual - version 1.7.8
 
-Welcome to **OrientDB** - the first Open Source Multi-Model [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) DBMS with the features of both Document and Graph DBMSs. OrientDB is sponsored by  [Orient Technologies](http://www.orientechnologies.com) company.
+Welcome to **OrientDB** - the first Multi-Model open source [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) DBMS bringing together the power of graphs and the flexibility of documents into one scalable high-performance Operational database. OrientDB is sponsored by [Orient Technologies](http://www.orientechnologies.com) company.
 
-**OrientDB** is written in Java and it's amazingly fast: it can store up to 150,000 records per second on common hardware. Even for a Document based database the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database.md) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on user and roles and supports [SQL](SQL.md) amongst the query languages. Thanks to the [SQL](SQL.md) layer it's straightforward to use for people skilled in the Relational world.
+**OrientDB** is written in Java and is incredibly fast: it can store up to 150,000 records per second on common hardware. Even for a Document database the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database.md) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on user and roles and supports [SQL](SQL.md) amongst the query languages. Thanks to the [SQL](SQL.md) layer it's straightforward to use for people skilled in the Relational world.
 
 Look also at [Presentations](https://github.com/orientechnologies/orientdb/wiki/Presentations.md) with video and slides introducing OrientDB.
 
