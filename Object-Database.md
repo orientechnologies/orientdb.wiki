@@ -314,14 +314,14 @@ public class JavaCascadeDeleteTestClass {
 so calling
 
 ```java
-    database.delete(testClass);
+database.delete(testClass);
 ```
 
 or
 
 ```java
-    for (JavaCascadeDeleteTestClass testClass : database.browseClass(JavaCascadeDeleteTestClass.class))
-      database.delete(testClass);
+for (JavaCascadeDeleteTestClass testClass : database.browseClass(JavaCascadeDeleteTestClass.class))
+  database.delete(testClass);
 ```
 
 will also delete JavaSimpleTestClass instances contained in "simpleClass" field and all the other documents contained in "children","list" and "test"

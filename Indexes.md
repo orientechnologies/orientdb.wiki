@@ -300,38 +300,38 @@ public static class ComparableBinary implements Comparable<ComparableBinary> {
 ### Create your own binary serializer
 
 ```java
-    public static class OHash256Serializer implements OBinarySerializer<ComparableBinary> {
+public static class OHash256Serializer implements OBinarySerializer<ComparableBinary> {
 
-      public static final OBinaryTypeSerializer INSTANCE = new OBinaryTypeSerializer();
-      public static final byte ID = 100;
-      public static final int LENGTH = 32;
+  public static final OBinaryTypeSerializer INSTANCE = new OBinaryTypeSerializer();
+  public static final byte ID = 100;
+  public static final int LENGTH = 32;
 
-      public int getObjectSize(final int length) {
-        return length;
-      }
+  public int getObjectSize(final int length) {
+    return length;
+  }
 
-      public int getObjectSize(final ComparableBinary object) {
-        return object.toByteArray().length;
-      }
+  public int getObjectSize(final ComparableBinary object) {
+    return object.toByteArray().length;
+  }
 
-      public void serialize(final ComparableBinary object, final byte[] stream, final int startPosition) {
-        final byte[] buffer = object.toByteArray();
-        System.arraycopy(buffer, 0, stream, startPosition, buffer.length);
-      }
+  public void serialize(final ComparableBinary object, final byte[] stream, final int startPosition) {
+    final byte[] buffer = object.toByteArray();
+    System.arraycopy(buffer, 0, stream, startPosition, buffer.length);
+  }
 
-      public ComparableBinary deserialize(final byte[] stream, final int startPosition) {
-        final byte[] buffer = Arrays.copyOfRange(stream, startPosition, startPosition + LENGTH);
-        return new ComparableBinary(buffer);
-      }
+  public ComparableBinary deserialize(final byte[] stream, final int startPosition) {
+    final byte[] buffer = Arrays.copyOfRange(stream, startPosition, startPosition + LENGTH);
+    return new ComparableBinary(buffer);
+  }
 
-      public int getObjectSize(byte[] stream, int startPosition) {
-        return LENGTH;
-      }
+  public int getObjectSize(byte[] stream, int startPosition) {
+    return LENGTH;
+  }
 
-      public byte getId() {
-        return ID;
-      }
-    }
+  public byte getId() {
+    return ID;
+  }
+}
 ```
 
 #### Register your serializer

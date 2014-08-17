@@ -25,26 +25,26 @@ for (int retry = 0; retry < maxRetries; ++retry) {
 
 The same in transactions:
 ```java
-    for (int retry = 0; retry < maxRetries; ++retry) {
-      db.begin();
-      try {
-        // CREATE A NEW ITEM
-        ODocument invoiceItem = new ODocument("InvoiceItem");
-        invoiceItem.field(price, 213231);
-        invoiceItem.save();
+for (int retry = 0; retry < maxRetries; ++retry) {
+  db.begin();
+  try {
+    // CREATE A NEW ITEM
+    ODocument invoiceItem = new ODocument("InvoiceItem");
+    invoiceItem.field(price, 213231);
+    invoiceItem.save();
 
-        // ADD IT TO THE INVOICE
-        Collection<ODocument> items = invoice.field(items);
-        items.add(invoiceItem);
-        invoice.save();
+    // ADD IT TO THE INVOICE
+    Collection<ODocument> items = invoice.field(items);
+    items.add(invoiceItem);
+    invoice.save();
 
-        db.commit();
-        break;
-      } catch (OTransactionException e) {
-        // RELOAD IT TO GET LAST VERSION
-        invoice.reload();
-      }
-    }
+    db.commit();
+    break;
+  } catch (OTransactionException e) {
+    // RELOAD IT TO GET LAST VERSION
+    invoice.reload();
+  }
+}
 ```
 
 

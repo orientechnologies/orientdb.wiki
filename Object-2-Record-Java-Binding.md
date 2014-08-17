@@ -132,33 +132,33 @@ public class CustomMethodFilterTestClass {
 
 Method filter example:
 ```java
-     public class CustomMethodFilter extends OObjectMethodFilter {
-        @Override
-        public boolean isHandled(Method m) {
-          if (m.getName().contains("UPPERCASE")) {
-            return true;
-          } else if (m.getName().contains("Transient")) {
-            return false;
-          }
-          return super.isHandled(m);
-        }
-
-        @Override
-        public String getFieldName(Method m) {
-          if (m.getName().startsWith("get")) {
-            if (m.getName().contains("UPPERCASE")) {
-              return "UPPERCASEFIELD";
-            }
-            return getFieldName(m.getName(), "get");
-          } else if (m.getName().startsWith("set")) {
-            if (m.getName().contains("UPPERCASE")) {
-              return "UPPERCASEFIELD";
-            }
-            return getFieldName(m.getName(), "set");
-          } else
-            return getFieldName(m.getName(), "is");
-        }
+ public class CustomMethodFilter extends OObjectMethodFilter {
+    @Override
+    public boolean isHandled(Method m) {
+      if (m.getName().contains("UPPERCASE")) {
+        return true;
+      } else if (m.getName().contains("Transient")) {
+        return false;
       }
+      return super.isHandled(m);
+    }
+
+    @Override
+    public String getFieldName(Method m) {
+      if (m.getName().startsWith("get")) {
+        if (m.getName().contains("UPPERCASE")) {
+          return "UPPERCASEFIELD";
+        }
+        return getFieldName(m.getName(), "get");
+      } else if (m.getName().startsWith("set")) {
+        if (m.getName().contains("UPPERCASE")) {
+          return "UPPERCASEFIELD";
+        }
+        return getFieldName(m.getName(), "set");
+      } else
+        return getFieldName(m.getName(), "is");
+    }
+  }
 ```
 
 Method filter registration example:

@@ -66,26 +66,26 @@ Add this snippet in your pom.xml file:
 ### Last stable
 
 ```xml
-    <dependency>
-      <groupId>com.orientechnologies</groupId>
-      <artifactId>orient-commons</artifactId>
-      <version>1.7.6</version>
-      <type>bundle</type>
-    </dependency>
-    <dependency>
-      <groupId>com.orientechnologies</groupId>
-      <artifactId>orientdb-core</artifactId>
-      <version>1.7.6</version>
-      <type>bundle</type>
-    </dependency>
-    <!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
-    <dependency>
-      <groupId>com.orientechnologies</groupId>
-      <artifactId>orientdb-client</artifactId>
-      <version>1.7.6</version>
-      <type>bundle</type>
-    </dependency>
-    <!-- END REMOTE ENGINE DEPENDENCY -->
+<dependency>
+  <groupId>com.orientechnologies</groupId>
+  <artifactId>orient-commons</artifactId>
+  <version>1.7.6</version>
+  <type>bundle</type>
+</dependency>
+<dependency>
+  <groupId>com.orientechnologies</groupId>
+  <artifactId>orientdb-core</artifactId>
+  <version>1.7.6</version>
+  <type>bundle</type>
+</dependency>
+<!-- INCLUDE THIS IF YOU'RE CONNECTING TO THE SERVER THROUGH THE REMOTE ENGINE -->
+<dependency>
+  <groupId>com.orientechnologies</groupId>
+  <artifactId>orientdb-client</artifactId>
+  <version>1.7.6</version>
+  <type>bundle</type>
+</dependency>
+<!-- END REMOTE ENGINE DEPENDENCY -->
 ```
 ## Last snapshot (compiles and pass all the test cases) ##
 
