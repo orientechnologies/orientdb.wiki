@@ -44,7 +44,7 @@ OrientDB is free for any use (Apache 2 license). If you are in production don't 
 
 ## OrientDB Community
 
-Start to learn about OrientDB from the [WiKi Main page](https://github.com/orientechnologies/orientdb/wiki). For any questions visit the [OrientDB Community Group](http://www.orientdb.org/community-group.htm). Need help? Go to the [Online support](http://chat.stackoverflow.com/rooms/6625/orientdb). Do you want to hear about OrientDB at a conferenceor meetup? Take a look at the [Events](https://github.com/orientechnologies/orientdb/wiki) page.
+Start to learn about OrientDB from the [OrientDB Manual](http://orientechnologies.com/docs). For any questions visit the [OrientDB Community Group](http://www.orientdb.org/community-group.htm). Need help? Go to [Online Support](http://chat.stackoverflow.com/rooms/6625/orientdb). Do you want to hear about OrientDB at a conference or meetup? Take a look at [Events](https://github.com/orientechnologies/orientdb/wiki).
 
 [![](http://mac.softpedia.com/base_img/softpedia_free_award_f.gif)](http://mac.softpedia.com/get/Developer-Tools/Orient.shtml)
 
