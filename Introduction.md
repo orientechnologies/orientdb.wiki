@@ -20,7 +20,7 @@ Orient Technologies, the company behind OrientDB, offers optional [Professional 
 
 ## OrientDB Community
 
-Start learning about OrientDB with the [OrientDB Manual](http://orientechnologies.com/docs). For any questions, visit the [OrientDB Community Group](http://www.orientdb.org/community-group.htm). Need help? Go to [Online Support](http://chat.stackoverflow.com/rooms/6625/orientdb). Do you want to hear about OrientDB at a conference or meetup? Take a look at [Events](https://github.com/orientechnologies/orientdb/wiki).
+Start learning about OrientDB with the [OrientDB Manual](http://orientechnologies.com/docs). For any questions, visit the [OrientDB Community Group](http://www.orientdb.org/community-group.htm). Need help? Go to [Online Support](https://gitter.im/orientechnologies/orientdb). Do you want to hear about OrientDB at a conference or meetup? Take a look at [Events](http://www.orientechnologies.com/events/).
 
 [![](http://mac.softpedia.com/base_img/softpedia_free_award_f.gif)](http://mac.softpedia.com/get/Developer-Tools/Orient.shtml)
 
