@@ -6,8 +6,6 @@ Welcome to **OrientDB** - the first Multi-Model open source [NoSQL](http://en.wi
 
 **OrientDB** is an Open Source NoSQL DBMS with the features of both Document and Graph DBMSs. Written in Java, it is incredibly fast: it can store up to 150,000 records per second on common hardware. While being a [Document database] (http://en.wikipedia.org/wiki/Document_database), the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database.md) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on users and roles and supports [SQL](SQL.md) amongst the query languages. Thanks to the [SQL](SQL.md) layer its query language is straightforward and easy to use for those skilled in the Relational world.
 
-Take a look at [Presentations](https://github.com/orientechnologies/orientdb/wiki/Presentations.md) with video and slides introducing OrientDB.
-
 ## Is OrientDB a Relational DBMS?
 
 No. OrientDB adheres to the [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) movement, even though it supports a subset of [SQL](SQL.md) in its query language. In this way, it's easy to start using OrientDB without having to learn a completely new query language. 
