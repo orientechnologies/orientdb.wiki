@@ -64,5 +64,7 @@ Start to learn about OrientDB from the [WiKi Main page](https://github.com/orien
 </script>
 
 
-## Questions or need help?
-Check out our [Get in Touch](Get-in-Touch.md) page for different ways of getting in touch with us.
+## OrientDB Community
+If you have any questions or need assistance with OrientDB, please let us know.  
+Check out our [Get in Touch](Get-in-Touch) page for different ways of getting in touch with us.
+
