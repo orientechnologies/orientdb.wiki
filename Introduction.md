@@ -40,7 +40,7 @@ Start learning about OrientDB with the [OrientDB Manual](http://orientechnologie
 </script>
 
 
-## Need Assistance? 
+## Need Further Assistance? 
 
 If you have any questions or need assistance with OrientDB, please let us know.  
 Check out our [Get in Touch](Get-in-Touch) page for different ways of getting in touch with us.
