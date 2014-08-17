@@ -72,4 +72,4 @@ Check out our [Get in Touch](Get-in-Touch) page for different ways of getting in
 <br>
 <br>
 <center>_Every effort has been made to ensure the accuracy of this manual. However, Orient Technologies, LTD. makes no warranties with respect to this documentation and disclaims any implied warranties of merchantability and fitness for a particular purpose. The information in this document is subject to change without notice._
-<center/>
+</center>
