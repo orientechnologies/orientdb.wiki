@@ -2,13 +2,13 @@
 
 #OrientDB Manual - version 1.7.8
 
-Welcome to **OrientDB** - the first Multi-Model open source [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) DBMS that brings together the power of graphs and the flexibility of documents into one scalable high-performance Operational database. OrientDB is sponsored by [Orient Technologies](http://www.orientechnologies.com).
+Welcome to **OrientDB** - the first Multi-Model open source [NoSQL](http://en.wikipedia.org/wiki/NoSQL) DBMS that brings together the power of graphs and the flexibility of documents into one scalable high-performance Operational database. OrientDB is sponsored by [Orient Technologies](http://www.orientechnologies.com).
 
-**OrientDB** is an Open Source NoSQL DBMS with the features of both Document and Graph DBMSs. Written in Java, it is incredibly fast: it can store up to 150,000 records per second on common hardware. While being a [Document database] (http://en.wikipedia.org/wiki/Document_database), the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database.md) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on users and roles and supports [SQL](SQL.md) amongst the query languages. Thanks to the [SQL](SQL.md) layer its query language is straightforward and easy to use for those skilled in the Relational world.
+**OrientDB** is an Open Source NoSQL DBMS with the features of both Document and Graph DBMSs. Written in Java, it is incredibly fast: it can store up to 150,000 records per second on common hardware. While being a [Document database] (http://en.wikipedia.org/wiki/Document_database), the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on users and roles and supports [SQL](SQL) amongst the query languages. Thanks to the [SQL](SQL) layer its query language is straightforward and easy to use for those skilled in the Relational world.
 
 ## Is OrientDB a Relational DBMS?
 
-No. OrientDB adheres to the [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) movement, even though it supports a subset of [SQL](SQL.md) in its query language. In this way, it's easy to start using OrientDB without having to learn a completely new query language. 
+No. OrientDB adheres to the [NoSQL](http://en.wikipedia.org/wiki/NoSQL) movement, even though it supports a subset of [SQL] in its query language. In this way, it's easy to start using OrientDB without having to learn a completely new query language. 
 
 ## Scalability: the database is the bottleneck of most of applications
 
@@ -16,15 +16,22 @@ The most common reason applications scale up badly is the database. OrientDB sca
 
 ## I can't believe it! Why is it so fast?
 
-OrientDB has been designed to be very fast. It inherits the best features and concepts from Object Databases, Graph DBMS and modern [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) engines.
+OrientDB was designed to be very fast. It inherits the best features and concepts from Object Databases, Graph DBMS and modern [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) engines.
 Download the Benchmark PDF <a href="https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnx0b2t5b3RlY2hzdXp1bXVyYWxhYmVuZ3xneDoyMGRiOGFlM2Y2OGY5Mzhj">XGDBench: A Benchmarking Platform for Graph Stores in Exascale Clouds</a> by <a href="http://www.cs.titech.ac.jp/cs-home-e.html">Tokyo Institute of Technology</a> and <a href="http://www.research.ibm.com/labs/tokyo/">IBM Research</a>.
 
 ## How does it compare with other products?
 
-Take a look at [GraphDB comparison](https://github.com/orientechnologies/orientdb/wiki/GraphDB-Comparison.md) and [DocumentDB comparison](https://github.com/orientechnologies/orientdb/wiki/DocumentDB-Comparison.md).
+OrientDB is a Document-Graph DBMS, so you can compare it against DocumentDB and GraphDB products.  Taking a deeper look into our competition, gives further support that OrientDB is the best choice.
+
+OrientDB is the first and only graph database to appear on Gartner’s Operational DBMS Magic Quadrant.
+
+If you already know MongoDB, take a look at [OrientDB vs MongoDB] (http://www.orientechnologies.com/orientdb-vs-mongodb/).
+If you already know Neo4J, take a look at [OrientDB vs Neo4J] (http://www.orientechnologies.com/orientdb-vs-neo4j/).
+
+Take a look at [GraphDB comparison](https://github.com/orientechnologies/orientdb/wiki/GraphDB-Comparison) and [DocumentDB comparison](https://github.com/orientechnologies/orientdb/wiki/DocumentDB-Comparison).
 Download the Benchmark PDF <a href="https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnx0b2t5b3RlY2hzdXp1bXVyYWxhYmVuZ3xneDoyMGRiOGFlM2Y2OGY5Mzhj">XGDBench: A Benchmarking Platform for Graph Stores in Exascale Clouds</a> by <a href="http://www.cs.titech.ac.jp/cs-home-e.html">Tokyo Institute of Technology</a> and <a href="http://www.research.ibm.com/labs/tokyo/">IBM Research</a>.
 
-## Easy to install and use
+## Easy to install and use?
 
 Yes. OrientDB is totally written in [Java](http://en.wikipedia.org/wiki/Java_%28programming_language%29.md) and can run on any platform without configuration and installation. The full Server distribution is about 1Mb without the demo database. Do you develop with a language different than Java? No problem, look at the [Programming Language Binding](https://github.com/orientechnologies/orientdb/wiki/Programming-Language-Bindings.md).
 
