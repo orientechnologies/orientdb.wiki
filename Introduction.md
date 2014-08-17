@@ -4,17 +4,24 @@
 
 Welcome to **OrientDB** - the first Multi-Model Open Source [NoSQL](http://en.wikipedia.org/wiki/NoSQL) DBMS that brings together the power of graphs and the flexibility of documents into one scalable, high-performance operational database. OrientDB is sponsored by [Orient Technologies, LTD](http://www.orientechnologies.com).
 
-**OrientDB** has the features of both Document and Graph DBMSs. Written in Java and designed to be exceptionally fast: it can store up to 150,000 records per second on common hardware. Not only can it embed documents like any other [Document database] (http://en.wikipedia.org/wiki/Document_database), but it manages relationships like [Graph Databases](http://en.wikipedia.org/wiki/Graph_database) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. OrientDB supports schema-less, schema-full and schema-mixed modes and it has a strong security profiling system based on users and roles.  Thanks to the [SQL](SQL) layer, OrientDB query language is straightforward and easy to use, especially for those skilled in the relational DBMS world.
+**OrientDB** has features of both Document and Graph DBMSs. Written in Java and designed to be exceptionally fast: it can store up to 150,000 records per second on common hardware. Not only can it embed documents like any other [Document database] (http://en.wikipedia.org/wiki/Document_database), but it manages relationships like [Graph Databases](http://en.wikipedia.org/wiki/Graph_database) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. 
+<br>
+<br>
+OrientDB supports schema-less, schema-full and schema-mixed modes and it has a strong security profiling system based on users and roles.  Thanks to the [SQL](SQL) layer, OrientDB query language is straightforward and easy to use, especially for those skilled in the relational DBMS world.
 
 Take a look at some OrientDB [Presentations] (https://github.com/orientechnologies/orientdb/wiki/Presentations).
 
-## Professional Services
+## Is OrientDB really FREE?
 
-OrientDB is free for any use (Apache 2 license). If you are in production don't miss the [professional support service](http://orientechnologies.com/support.htm). For courses and training look at the [on-line course catalog](http://orientechnologies.com/training.htm).
+OrientDB is free for any use including commercial with its [Apache 2 Open Source License] (http://www.apache.org/licenses/LICENSE-2.0.html).
+
+Orient Technologies, the company behind OrientDB, offers optional [Professional Services] (http://orientechnologies.com/support.htm) like Developer and Production Support, [Training] (http://orientechnologies.com/training.htm) and [Consultancy] (http://www.orientechnologies.com/consulting/) with transparent pricing. However, these are only options to ensure that you’re using OrientDB in the best way for your use case.
+
+You don’t need to pay anyone to use OrientDB.
 
 ## OrientDB Community
 
-Start to learn about OrientDB from the [OrientDB Manual](http://orientechnologies.com/docs). For any questions visit the [OrientDB Community Group](http://www.orientdb.org/community-group.htm). Need help? Go to [Online Support](http://chat.stackoverflow.com/rooms/6625/orientdb). Do you want to hear about OrientDB at a conference or meetup? Take a look at [Events](https://github.com/orientechnologies/orientdb/wiki).
+Start learning about OrientDB with the [OrientDB Manual](http://orientechnologies.com/docs). For any questions, visit the [OrientDB Community Group](http://www.orientdb.org/community-group.htm). Need help? Go to [Online Support](http://chat.stackoverflow.com/rooms/6625/orientdb). Do you want to hear about OrientDB at a conference or meetup? Take a look at [Events](https://github.com/orientechnologies/orientdb/wiki).
 
 [![](http://mac.softpedia.com/base_img/softpedia_free_award_f.gif)](http://mac.softpedia.com/get/Developer-Tools/Orient.shtml)
 
