@@ -2,7 +2,7 @@
 
 #OrientDB Manual - version 1.7.8
 
-Welcome to **OrientDB** - the first Multi-Model open source [NoSQL](http://en.wikipedia.org/wiki/NoSQL) DBMS that brings together the power of graphs and the flexibility of documents into one scalable high-performance Operational database. OrientDB is sponsored by [Orient Technologies](http://www.orientechnologies.com).
+Welcome to **OrientDB** - the first Multi-Model Open Source [NoSQL](http://en.wikipedia.org/wiki/NoSQL) DBMS that brings together the power of graphs and the flexibility of documents into one scalable high-performance Operational database. OrientDB is sponsored by [Orient Technologies](http://www.orientechnologies.com).
 
 **OrientDB** is an Open Source NoSQL DBMS with the features of both Document and Graph DBMSs. Written in Java, it is incredibly fast: it can store up to 150,000 records per second on common hardware. While being a [Document database] (http://en.wikipedia.org/wiki/Document_database), the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on users and roles and supports [SQL](SQL) amongst the query languages. Thanks to the [SQL](SQL) layer its query language is straightforward and easy to use for those skilled in the Relational world.
 
