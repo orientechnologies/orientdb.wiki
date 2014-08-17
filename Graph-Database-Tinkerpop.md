@@ -44,14 +44,14 @@ alter database custom useVertexFieldsForEdgeLabels=false
 - **[Rexster](http://rexster.tinkerpop.com)** is a RESTful graph shell that exposes any Blueprints graph as a standalone server. Extensions support standard traversal goals such as search, score, rank, and, in concert, recommendation. Rexster makes extensive use of Blueprints, Pipes, and Gremlin. In this way its possible to run Rexster over various graph systems. To configure Rexster to work with OrientDB follow this guide: [configuration](Rexster.md).
 
 # Get started with Blueprints
-OrientDB supports different kind of storages and depends by the [Database URL](Concepts#database_url) used:
+OrientDB supports different kind of storages and depends by the [Database URL](Concepts.md#database_url) used:
 - **Persistent embedded** GraphDB. OrientDB is linked to the application as JAR (No network transfer). Use **[plocal](Paginated-Local-Storage.md)** as prefix. Example "plocal:/tmp/graph/test"
 - **In-Memory embedded** GraphDB. Keeps all the data only in memory. Use **memory** as prefix. Example "memory:test"
 - **Persistent remote** GraphDB. Uses a binary protocol to send and receive data from a remote OrientDB server. Use **remote** as prefix. Example "remote:localhost/test". It requires a OrientDB Server instance is up and running at the specified address (localhost in this case). Remote database can be persistent or in-memory as well.
 
 # Work with GraphDB
 
-Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [URL](Concepts#database_url) that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one [OrientGraph](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraph.html) instance per thread.
+Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [URL](Concepts.md#database_url) that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one [OrientGraph](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraph.html) instance per thread.
 
 Remember always to close the graph once done using the <code>.shutdown()</code> method.
 
@@ -530,7 +530,7 @@ try {
 
 ## Security
 
-If you want to use the OrientDB security use the constructor that get the [URL](Concepts#database_url), user and password. To know more about OrientDB security visit [Security](Security.md). By default the "admin" user is used.
+If you want to use the OrientDB security use the constructor that get the [URL](Concepts.md#database_url), user and password. To know more about OrientDB security visit [Security](Security.md). By default the "admin" user is used.
 
 # Tuning
 Look at the [Performance Tuning Blueprints](Performance-Tuning-Blueprints.md) page.

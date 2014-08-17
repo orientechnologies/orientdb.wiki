@@ -37,7 +37,7 @@ In a RDBMS you have:
 Table POST    <- (foreign key) Table COMMENT
 ```
 
-In OrientDB the Graph model uses [Edges](Graph-Database-Tinkerpop#wiki-create-an-edge) to manage relationships:
+In OrientDB the Graph model uses [Edges](Graph-Database-Tinkerpop.md#wiki-create-an-edge) to manage relationships:
 
 ```
 Class POST (extends V) <----(collection of edges)----> Class COMMENT (extends V)

@@ -82,7 +82,7 @@ OrientDB comes with some jar files contained in the lib directory
 
 ## Engines
 
-OrientDB supports pluggable engines. The engine is the first part of the [database URL](Concepts#database_url). By default the "plocal" and "memory" are self-registered, while the "remote" requires to link the orient-client.jar library in your classpath.
+OrientDB supports pluggable engines. The engine is the first part of the [database URL](Concepts.md#database_url). By default the "plocal" and "memory" are self-registered, while the "remote" requires to link the orient-client.jar library in your classpath.
 
 ## Multi-threading
 

@@ -29,10 +29,10 @@ This lock is needed in case of you work on OS which uses aggressive swapping lik
 This usually happens because the database has been corrupted by a hw/sw crash or a hard kill of the process during the writing to disk. If this happens on index clusters just rebuild indexes, otherwise re-import a previously exported database.
 
 ### Class 'OUSER' or 'OROLE' was not found in current database
-Look at: [Restore admin user](Security#restore-admin-user).
+Look at: [Restore admin user](Security.md#restore-admin-user).
 
 ### User 'admin' was not found in current database
-Look at: [Restore admin user](Security#restore-admin-user).
+Look at: [Restore admin user](Security.md#restore-admin-user).
 
 ### WARNING: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level
 
@@ -42,7 +42,7 @@ This means that probably default timeouts are too low and server side operation 
 
 Your maven configuration points to the old Orient Technologies repository: http://www.orientechnologies.com/listing/m2. Follow this configuration: [### Record id invalid -1:-2
 
-This message is relative to a temporary [Concepts#recordidrecordid](Download#via_maven_repository).]] generated inside a transaction. For more information look at [Transactions](Transactions.md). This means that the record hasn't been correctly serialized.
+This message is relative to a temporary [Concepts#recordidrecordid](Download.md#via_maven_repository).]] generated inside a transaction. For more information look at [Transactions](Transactions.md). This means that the record hasn't been correctly serialized.
 
 ### Brand new records are created with version major than 0
 

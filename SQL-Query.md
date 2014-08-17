@@ -1,6 +1,6 @@
 # SQL - SELECT
 
-Orient supports the SQL language to execute queries against the engine. Look at the [operators](SQL-Where#operators) and [Functions](SQL-Where#functions). To know the main difference with SQL-92 standard look at: [OrientDB SQL](SQL.md).
+Orient supports the SQL language to execute queries against the engine. Look at the [operators](SQL-Where.md#operators) and [Functions](SQL-Where.md#functions). To know the main difference with SQL-92 standard look at: [OrientDB SQL](SQL.md).
 
 # Syntax
 ```sql
@@ -16,10 +16,10 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
     [PARALLEL]
 ```
 
-- **[Projections](SQL-Query#projections)**, optionals, are what you want to extract from the query as result set. Look at [Projections](SQL-Query#projections). Available since 0.9.25.
-- **Target** can be a class, a cluster,  single [RID](Concepts#recordid), set of [RID](Concepts#recordid)s or index values sorted by ascending or descending key order (index values are added since 1.7.7). **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Also you can fetch records not from cluster but from index using following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. In case of  usage of `indexvalues:` or `indexvaluesasc:` prefixes records will be sorted according to ascending order of index keys in case of usage of `indexvaluesdesc:` prefix records will be sorted by descending order of index keys. Use one or more [RID](Concepts#recordid)s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
+- **[Projections](SQL-Query.md#projections)**, optionals, are what you want to extract from the query as result set. Look at [Projections](SQL-Query.md#projections). Available since 0.9.25.
+- **Target** can be a class, a cluster,  single [RID](Concepts.md#recordid), set of [RID](Concepts.md#recordid)s or index values sorted by ascending or descending key order (index values are added since 1.7.7). **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Also you can fetch records not from cluster but from index using following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. In case of  usage of `indexvalues:` or `indexvaluesasc:` prefixes records will be sorted according to ascending order of index keys in case of usage of `indexvaluesdesc:` prefix records will be sorted by descending order of index keys. Use one or more [RID](Concepts.md#recordid)s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
 - **[WHERE](SQL-Where.md)** condition is common to the other SQL commands and it's described apart.
-- **[LET](SQL-Query#let-block)** is the part that bind context variables to be used in projections, conditions or sub-queries
+- **[LET](SQL-Query.md#let-block)** is the part that bind context variables to be used in projections, conditions or sub-queries
 - **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
 - **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending). Make sure whatever field you are using to sort, that field should be in projections or simply don't use projections to retrieve all the fields.
 - **SKIP** skips `<SkipRecords>` records from the result set. This is useful in [Pagination](Pagination.md) together with `LIMIT`.

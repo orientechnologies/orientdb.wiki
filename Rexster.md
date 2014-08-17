@@ -71,7 +71,7 @@ The `<username>` and `<password>` elements reports the credentials to access the
 In this section we present a step-by-step guide to Rexster-ify an OrientDB graph.<br/>
 We assume that:
 - you created a Blueprints enabled graph called *orientGraph* using the class `com.tinkerpop.blueprints.pgm.impls.orientdb.OrientGraph`
-- you inserted in the Rexster configuration file a `<graph>` element with the `<graph-name>` element set to `my-orient-graph` and the `graph-file` element set to `remote:orienthost/orientGraph` (if you do not remember how to do this, go back to the [Configuration](Rexster#configuration) section).
+- you inserted in the Rexster configuration file a `<graph>` element with the `<graph-name>` element set to `my-orient-graph` and the `graph-file` element set to `remote:orienthost/orientGraph` (if you do not remember how to do this, go back to the [Configuration](Rexster.md#configuration) section).
 1. Be sure that the OrientDB server is running and you have properly configured the `<graph-file>` location and the access credentials of your graph.
 1. Execute the startup script (_$REXSTER_HOME/bin/rexster.bat_ or _$REXSTER_HOME/bin/rexster.sh_)
 1. The shell console appears and you should see the following log message (line 10 states that the OrientDB graph instance has been loaded):

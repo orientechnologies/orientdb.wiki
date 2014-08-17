@@ -4,7 +4,7 @@ This guide is specific for the Document Database. Please be sure to read the gen
 
 ## Massive Insertion
 
-See [Generic improvement on massive insertion](Performance-Tuning#massive_insertion).
+See [Generic improvement on massive insertion](Performance-Tuning.md#massive_insertion).
 
 ### Avoid document creation
 

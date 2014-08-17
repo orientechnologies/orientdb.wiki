@@ -6,11 +6,11 @@ OrientDB RESTful HTTP protocol allows to talk with a [OrientDB Server instance](
 
 | | | | |
 |:--------:|:---------:|:-----:|:-----:|
-| [allocation](OrientDB-REST#allocation)<br>DB's defragmentation| [batch](OrientDB-REST#batch)<br>Batch of commands | [class](OrientDB-REST#class)<br>Operations on schema classes | **[cluster](OrientDB-REST#cluster)**<br>Operations on clusters |
-| **[command](OrientDB-REST#wiki-command)**<br>Executes commands | **[connect](OrientDB-REST#wiki-connect)**<br>Create the session | **[database](OrientDB-REST#wiki-database)**<br>Information about database | **[disconnect](OrientDB-REST#wiki-disconnect)**<br>Disconnect session |
-| **[document](OrientDB-REST#wiki-document)**<br>Operations on documents by RID<br>[GET](OrientDB-REST#wiki-get---document) - [HEAD](OrientDB-REST#wiki-head---document) - [POST](OrientDB-REST#wiki-post---document) - [PUT](OrientDB-REST#wiki-put---document) - [DELETE](OrientDB-REST#wiki-delete---document)| **[documentbyclass](OrientDB-REST#wiki-document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST#wiki-export)**<br>Exports a database | **[function](OrientDB-REST#wiki-function)**<br>Executes a server-side function
-| **[index](OrientDB-REST#wiki-index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST#wiki-list-databases)**<br>Available databases | **[property](OrientDB-REST#wiki-property)**<br>Operations on schema properties | **[query](OrientDB-REST#wiki-query)**<br>Query |
-|**[server](OrientDB-REST#server)**<br>Information about the server
+| [allocation](OrientDB-REST.md#allocation)<br>DB's defragmentation| [batch](OrientDB-REST.md#batch)<br>Batch of commands | [class](OrientDB-REST.md#class)<br>Operations on schema classes | **[cluster](OrientDB-REST.md#cluster)**<br>Operations on clusters |
+| **[command](OrientDB-REST.md#wiki-command)**<br>Executes commands | **[connect](OrientDB-REST.md#wiki-connect)**<br>Create the session | **[database](OrientDB-REST.md#wiki-database)**<br>Information about database | **[disconnect](OrientDB-REST.md#wiki-disconnect)**<br>Disconnect session |
+| **[document](OrientDB-REST.md#wiki-document)**<br>Operations on documents by RID<br>[GET](OrientDB-REST.md#wiki-get---document) - [HEAD](OrientDB-REST.md#wiki-head---document) - [POST](OrientDB-REST.md#wiki-post---document) - [PUT](OrientDB-REST.md#wiki-put---document) - [DELETE](OrientDB-REST.md#wiki-delete---document)| **[documentbyclass](OrientDB-REST.md#wiki-document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST.md#wiki-export)**<br>Exports a database | **[function](OrientDB-REST.md#wiki-function)**<br>Executes a server-side function
+| **[index](OrientDB-REST.md#wiki-index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST.md#wiki-list-databases)**<br>Available databases | **[property](OrientDB-REST.md#wiki-property)**<br>Operations on schema properties | **[query](OrientDB-REST.md#wiki-query)**<br>Query |
+|**[server](OrientDB-REST.md#server)**<br>Information about the server
 
 ## HTTP Methods ##
 
@@ -606,7 +606,7 @@ Syntax: `http://<server>:<port>/listDatabases`
 
 To let to the Studio to display the database list by default the permission to list the database is assigned to guest. Remove this permission if you don't want anonymous user can display it.
 
-For more details see [Server Resources](Security#wiki-serverResources)
+For more details see [Server Resources](Security.md#wiki-serverResources)
 
 Example of configuration of "guest" server user:
 a15b5e6bb7d06bd5d6c35db97e51400b
@@ -642,7 +642,7 @@ This is a key way to retrieve data from the database, especially when combined w
 Syntax: `http://<server>:[<port>]/document/<database>/<record-id>[/<fetchPlan>]`
 
 Where:
-- `<record-id>` [See Concepts: RecordID](Concepts#wiki-recordID)
+- `<record-id>` [See Concepts: RecordID](Concepts.md#wiki-recordID)
 - `<fetchPlan>` Optional, is the fetch plan used. 0 means the root record, -1 infinite depth, positive numbers is the depth level. Look at [Fetching Strategies](Fetching-Strategies.md) for more information.
 
 #### Example ###
@@ -680,7 +680,7 @@ Check if a document exists
 Syntax: `http://<server>:[<port>]/document/<database>/<record-id>`
 
 Where:
-- `<record-id>` [See Concepts: RecordID](Concepts#wiki-recordID)
+- `<record-id>` [See Concepts: RecordID](Concepts.md#wiki-recordID)
 
 #### Example ###
 
@@ -714,7 +714,7 @@ HTTP POST request: `http://localhost:2480/document/demo`
     "online": true
   }
 ```
-HTTP response, as the document created with the assigned [RecordID](Concepts#wiki-recordID) as @rid:
+HTTP response, as the document created with the assigned [RecordID](Concepts.md#wiki-recordID) as @rid:
 ```
 {
   "@rid": "#11:4456",
@@ -919,7 +919,7 @@ Execute a query against the database. Query means only idempotent commands like 
 Syntax: `http://<server>:[<port>]/query/<database>/<language>/<query-text>[/<limit>][/<fetchPlan>]`
 
 Where:
-- *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" only. Gremlin language cannot be executed with **query** because it cannot guarantee to be idempotent. To execute Gremlin use [command](OrientDB-REST#wiki-command) instead.
+- *`<language>`* is the name of the language between those supported. OrientDB distribution comes with "sql" only. Gremlin language cannot be executed with **query** because it cannot guarantee to be idempotent. To execute Gremlin use [command](OrientDB-REST.md#wiki-command) instead.
 - *`query-text`* is the text containing the query to execute
 - *`limit`* is the maximum number of record to return. Optional, default is 20
 - *`fetchPlan`* is the fetching strategy to use. For more information look at [Fetching Strategies](Fetching-Strategies.md). Optional, default is *:1 (1 depth level only)

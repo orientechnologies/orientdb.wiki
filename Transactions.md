@@ -4,10 +4,10 @@ A transaction comprises a unit of work performed within a database management sy
  - to provide reliable units of work that allow correct recovery from failures and keep a database consistent even in cases of system failure, when execution stops (completely or partially) and many operations upon a database remain uncompleted, with unclear status
  - to provide isolation between programs accessing a database concurrently. If this isolation is not provided, the program's outcome are possibly erroneous.
 
-A database transaction, by definition, must be [atomic](Transactions#Atomicity), [consistent](Transactions#Consistency), [isolated](Transactions#Isolation) and [durable](Transactions#Durability). Database practitioners often refer to these properties of database transactions using the acronym [ACID](Transactions#acid-properties).
+A database transaction, by definition, must be [atomic](Transactions.md#Atomicity), [consistent](Transactions.md#Consistency), [isolated](Transactions.md#Isolation) and [durable](Transactions.md#Durability). Database practitioners often refer to these properties of database transactions using the acronym [ACID](Transactions.md#acid-properties).
 --- [Wikipedia](http://en.wikipedia.org/wiki/Database_transaction.md)
 
-OrientDB is an [ACID](/Transactions#acid-properties) compliant DBMS.
+OrientDB is an [ACID](/Transactions.md#acid-properties) compliant DBMS.
 
 ## ACID properties
 ### Atomicity
@@ -132,7 +132,7 @@ Calls to <code>begin()</code>,  <code>commit()</code> and  <code>rollback()</cod
 
 This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control.md) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it.
 
-With [Graph API](Graph-Database-Tinkerpop#transactions) transaction begins automatically, with Document API is explicit by using the **begin()** method. Example with Document API:
+With [Graph API](Graph-Database-Tinkerpop.md#transactions) transaction begins automatically, with Document API is explicit by using the **begin()** method. Example with Document API:
 
 ```java
 db.open("remote:localhost:7777/petshop");
@@ -150,12 +150,12 @@ try{
 }
 ```
 
-In Optimistic transaction new records take temporary [RecordID](Concepts#recordid)s to avoid to ask to the server a new [RecordID](Concepts#recordid) every time. Temporary [RecordID](Concepts#recordid)s have Cluster Id -1 and Cluster Position < -1. When a new transaction begun the counter is reset to -1:-2. So if you create 3 new records you'll have:
+In Optimistic transaction new records take temporary [RecordID](Concepts.md#recordid)s to avoid to ask to the server a new [RecordID](Concepts.md#recordid) every time. Temporary [RecordID](Concepts.md#recordid)s have Cluster Id -1 and Cluster Position < -1. When a new transaction begun the counter is reset to -1:-2. So if you create 3 new records you'll have:
 - -1:-2
 - -1:-3
 - -1:-4
 
-At commit time these record temporary [RecordID](Concepts#recordid)s will be converted in the final ones.
+At commit time these record temporary [RecordID](Concepts.md#recordid)s will be converted in the final ones.
 
 ### Pessimistic Transaction
 
@@ -165,13 +165,13 @@ Look also at [SQL batch](SQL-batch.md).
 
 ## Record IDs
 
-OrientDB uses temporary [RecordID](Concepts#recordid)s with transaction as scope that will be transformed to finals once the transactions is successfully committed to the database. This avoid to ask for a free slot every time a client creates a record.
+OrientDB uses temporary [RecordID](Concepts.md#recordid)s with transaction as scope that will be transformed to finals once the transactions is successfully committed to the database. This avoid to ask for a free slot every time a client creates a record.
 
 ## Tuning
 
 In some situations transactions can improve performance, typically in the client/server scenario. If you use an Optimistic Transaction, the OrientDB engine optimizes the network transfer between the client and server, saving both CPU and bandwidth.
 
-For further information look at [Transaction tuning](Performance-Tuning#wise_use_of_transactions) to know more.
+For further information look at [Transaction tuning](Performance-Tuning.md#wise_use_of_transactions) to know more.
 
 ## Distributed environment
 

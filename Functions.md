@@ -2,7 +2,7 @@
 
 OrientDB introduced support for **Functions** in version 1.2.0. A **Function** is an executable unit of code that can take parameters and return a result. Using Functions you can perform [Functional programming](http://en.wikipedia.org/wiki/Functional_programming.md) where logic and data are all together in a central place. Functions are similar to the [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure.md) of RDBMS.
 
-_NOTE: This guide refers to the last available release of OrientDB. For past revisions look at [Compatibility](Functions#wiki-compatibility)._
+_NOTE: This guide refers to the last available release of OrientDB. For past revisions look at [Compatibility](Functions.md#wiki-compatibility)._
 
 OrientDB Functions:
 - are persistent
@@ -81,7 +81,7 @@ This will return an HTTP 202 OK with text:
 
 You can call with HTTP GET method only functions declared as "idempotent". Use HTTP POST to call any functions.
 
-For more information, see [HTTP REST protocol](OrientDB_REST#Function). To learn how to write server-side function for web applications, see [Server-Side functions](#Server-Side_functions).
+For more information, see [HTTP REST protocol](OrientDB_REST.md#Function). To learn how to write server-side function for web applications, see [Server-Side functions](#Server-Side_functions).
 
 ## Access to the databases from Functions
 
@@ -276,7 +276,7 @@ if( util.exists(year) ){
 |exists(<code>&lt;variable&gt;*</code>)|Returns trues if any of the passed variables are defined. In JS, fr example, a variable is defined if it's not null and not equals to "undefined"|Boolean|
 
 ## Native functions
-OrientDB [SQL dialect](SQL.md) supports many functions written in native language. To obtain better performance you can [write you own native functions](SQL-Functions#custom-functions-in-java) in Java language and register them to the engine.
+OrientDB [SQL dialect](SQL.md) supports many functions written in native language. To obtain better performance you can [write you own native functions](SQL-Functions.md#custom-functions-in-java) in Java language and register them to the engine.
 
 ## Compatibility
 ### 1.5.0 and before

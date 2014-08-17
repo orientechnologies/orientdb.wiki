@@ -3,14 +3,14 @@
 This page is referring to OrientDB v1.7 distributed configuration. Look also at [Replication](Replication.md) and pages.
 
 The distributed configuration is made of 3 files under the **config/** directory:
-- [orientdb-dserver-config.xml](Distributed-Configuration#orientdb-dserver-configxml)
-- [default-distributed-db-config.json](Distributed-Configuration#default-distributed-db-configjson)
-- [hazelcast.xml](Distributed-Configuration#hazelcastxml)
-  - [Cloud support](Distributed-Configuration#cloud-support)
+- [orientdb-dserver-config.xml](Distributed-Configuration.md#orientdb-dserver-configxml)
+- [default-distributed-db-config.json](Distributed-Configuration.md#default-distributed-db-configjson)
+- [hazelcast.xml](Distributed-Configuration.md#hazelcastxml)
+  - [Cloud support](Distributed-Configuration.md#cloud-support)
 
 ## orientdb-dserver-config.xml
 
-To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [Server handler](DB-Server#handlers). The default configuration is reported below.
+To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [Server handler](DB-Server.md#handlers). The default configuration is reported below.
 
 File **orientdb-dserver-config.xml**:
 ```xml
@@ -208,7 +208,7 @@ OrientDB supports natively [Amazon EC2](http://aws.amazon.com/ec2/.md) through t
 For more information look at [Hazelcast Config Amazon EC2 Auto Discovery](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14s02.html#EC2AutoDiscovery).
 
 ##### Other Cloud providers
-Uses manual IP like explained in [Manual IP](Distributed-Configuration#manual-ip).
+Uses manual IP like explained in [Manual IP](Distributed-Configuration.md#manual-ip).
 
 ## Misc
 

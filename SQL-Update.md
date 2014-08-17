@@ -34,7 +34,7 @@ Where:
 - LIMIT, sets the maximum number of records to update
 - TIMEOUT, if any limits the update operation to a timeout
 
-Note that [RecordID](Concepts#recordid) must be prefixed with '#'. Example: #12:3.
+Note that [RecordID](Concepts.md#recordid) must be prefixed with '#'. Example: #12:3.
 
 To know more about conditions look at [WHERE conditions](SQL-Where.md).
 

@@ -2,9 +2,9 @@
 
 We prefer to introduce OrientDB from the basic concepts by analyzing the Document Database API because it is closer to the Relational DBMS concepts. These basic concepts are shared between all of OrientDB's APIs: Document, Object, and Graph.
 
-As with the relational DBMS, in OrientDB we have the concept of [records](Concepts#record) as an element of storage. There are different types of [records](Concepts#record), but over the next examples we always use the [document](Concepts#document) type. A [document](Concepts#document) is composed of attributes and can belong to one [class](Concepts#class). From now on, we will also refer to the attributes with the terms "fields" and "properties".
+As with the relational DBMS, in OrientDB we have the concept of [records](Concepts.md#record) as an element of storage. There are different types of [records](Concepts.md#record), but over the next examples we always use the [document](Concepts.md#document) type. A [document](Concepts.md#document) is composed of attributes and can belong to one [class](Concepts.md#class). From now on, we will also refer to the attributes with the terms "fields" and "properties".
 
-The concept of [class](Concepts#class) is well known to those who program using object-oriented languages. Classes are also used in OrientDB as a type of data model according to certain rules. To learn more about Classes in general, look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming.md).
+The concept of [class](Concepts.md#class) is well known to those who program using object-oriented languages. Classes are also used in OrientDB as a type of data model according to certain rules. To learn more about Classes in general, look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming.md).
 
 To list all the configured classes, type the [`classes`](Console-Command-Classes.md) command in the console:
 
@@ -71,7 +71,7 @@ To see all the records in a class use the [`browse class`](Console-Command-Brows
 
     > browse class OUser
 
-In this case, we are listing all of the users of the database.  This is not particularly secure, and you should probably [further deepen the OrientDB security system](Security.md), but for now `OUser` is a class like any other. For each query, the console always shows us the number of the records in the result set and the [record's ID](Concepts#RecordID).
+In this case, we are listing all of the users of the database.  This is not particularly secure, and you should probably [further deepen the OrientDB security system](Security.md), but for now `OUser` is a class like any other. For each query, the console always shows us the number of the records in the result set and the [record's ID](Concepts.md#RecordID).
 
     ---+---------+--------------------+--------------------+--------------------+--------------------
       #| RID     |name                |password            |status              |roles

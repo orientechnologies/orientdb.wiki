@@ -36,7 +36,7 @@ In a RDBMS you have:
 ```
 Table POST    <- (foreign key) Table COMMENT
 ```
-In OrientDB the Document model uses [Links](Concepts#Relationships) to manage relationships:
+In OrientDB the Document model uses [Links](Concepts.md#Relationships) to manage relationships:
 ```
 Class POST ->* (collection of links) Class COMMENT
 ```

@@ -32,31 +32,31 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 | Graph | Math  | Collections | Misc  |
 |-------|-------|-------------|-------|
-|[out()](SQL-Functions#out)|[eval()](SQL-Functions#eval)|[set()](SQL-Functions#set)|[date()](SQL-Functions#date)
-|[in()](SQL-Functions#in)|[min()](SQL-Functions#min)|[map()](SQL-Functions#map)|[sysdate()](SQL-Functions#sysdate)
-|[both()](SQL-Functions#both)|[max()](SQL-Functions#max)|[list()](SQL-Functions#list)|[format()](SQL-Functions#format)
-|[outE()](SQL-Functions#outE)|[sum()](SQL-Functions#sum)|[difference()](SQL-Functions#difference)|[distance()](SQL-Functions#distance)
-|[inE()](SQL-Functions#inE)||[first()](SQL-Functions#first)|[ifnull()](SQL-Functions#ifnull)
-|[bothE()](SQL-Functions#bothE)||[intersect()](SQL-Functions#intersect)|[coalescence()](SQL-Functions#coalescence)
-|[outV()](SQL-Functions#outV)|[avg()](SQL-Functions#avg)|[distinct()](SQL-Functions#distinct)|
-|[inV()](SQL-Functions#inV)|[count()](SQL-Functions#count)|[expand()](SQL-Functions#expand)|
-|[traversedElement()](SQL-Functions#traversedElement)||[union()](SQL-Functions#union)|
-|[traversedVertex()](SQL-Functions#traversedVertex)||[flatten()](SQL-Functions#flatten)|
-|[traversedEdge()](SQL-Functions#traversedEdge)||[last()](SQL-Functions#last)|
-|[shortestPath()](SQL-Functions#shortestPath)|
-|[dijkstra()](SQL-Functions#dijkstra)|
+|[out()](SQL-Functions.md#out)|[eval()](SQL-Functions.md#eval)|[set()](SQL-Functions.md#set)|[date()](SQL-Functions.md#date)
+|[in()](SQL-Functions.md#in)|[min()](SQL-Functions.md#min)|[map()](SQL-Functions.md#map)|[sysdate()](SQL-Functions.md#sysdate)
+|[both()](SQL-Functions.md#both)|[max()](SQL-Functions.md#max)|[list()](SQL-Functions.md#list)|[format()](SQL-Functions.md#format)
+|[outE()](SQL-Functions.md#outE)|[sum()](SQL-Functions.md#sum)|[difference()](SQL-Functions.md#difference)|[distance()](SQL-Functions.md#distance)
+|[inE()](SQL-Functions.md#inE)||[first()](SQL-Functions.md#first)|[ifnull()](SQL-Functions.md#ifnull)
+|[bothE()](SQL-Functions.md#bothE)||[intersect()](SQL-Functions.md#intersect)|[coalescence()](SQL-Functions.md#coalescence)
+|[outV()](SQL-Functions.md#outV)|[avg()](SQL-Functions.md#avg)|[distinct()](SQL-Functions.md#distinct)|
+|[inV()](SQL-Functions.md#inV)|[count()](SQL-Functions.md#count)|[expand()](SQL-Functions.md#expand)|
+|[traversedElement()](SQL-Functions.md#traversedElement)||[union()](SQL-Functions.md#union)|
+|[traversedVertex()](SQL-Functions.md#traversedVertex)||[flatten()](SQL-Functions.md#flatten)|
+|[traversedEdge()](SQL-Functions.md#traversedEdge)||[last()](SQL-Functions.md#last)|
+|[shortestPath()](SQL-Functions.md#shortestPath)|
+|[dijkstra()](SQL-Functions.md#dijkstra)|
 
 ### Functions by name
 
 |       |       |       |       |       |
 |-------|-------|-------|-------|-------|
-|[avg()](SQL-Functions#avg)|[both()](SQL-Functions#both)|[bothE()](SQL-Functions#bothE)|[coalescence()](SQL-Functions#coalescence)|[count()](SQL-Functions#count)
-|[date()](SQL-Functions#date)|[difference()](SQL-Functions#difference)|[dijkstra()](SQL-Functions#dijkstra)|[distance()](SQL-Functions#distance)|[distinct()](SQL-Functions#distinct)
-|[eval()](SQL-Functions#eval)|[expand()](SQL-Functions#expand)|[format()](SQL-Functions#format)|[first()](SQL-Functions#first)|[flatten()](SQL-Functions#flatten)
-|[ifnull()](SQL-Functions#ifnull)|[in()](SQL-Functions#in)|[inE()](SQL-Functions#inE)|[inV()](SQL-Functions#inV)|[intersect()](SQL-Functions#intersect)
-|[list()](SQL-Functions#list)|[map()](SQL-Functions#map)|[min()](SQL-Functions#min)|[max()](SQL-Functions#max)|[out()](SQL-Functions#out)
-|[outE()](SQL-Functions#outE)|[outV()](SQL-Functions#outV)|[set()](SQL-Functions#set)|[shortestPath()](SQL-Functions#shortestPath)|[sum()](SQL-Functions#sum)
-|[sysdate()](SQL-Functions#sysdate)|[traversedElement()](SQL-Functions#traversedElement)|[traversedEdge()](SQL-Functions#traversedEdge)|[traversedVertex()](SQL-Functions#traversedVertex)|[union()](SQL-Functions#union)
+|[avg()](SQL-Functions.md#avg)|[both()](SQL-Functions.md#both)|[bothE()](SQL-Functions.md#bothE)|[coalescence()](SQL-Functions.md#coalescence)|[count()](SQL-Functions.md#count)
+|[date()](SQL-Functions.md#date)|[difference()](SQL-Functions.md#difference)|[dijkstra()](SQL-Functions.md#dijkstra)|[distance()](SQL-Functions.md#distance)|[distinct()](SQL-Functions.md#distinct)
+|[eval()](SQL-Functions.md#eval)|[expand()](SQL-Functions.md#expand)|[format()](SQL-Functions.md#format)|[first()](SQL-Functions.md#first)|[flatten()](SQL-Functions.md#flatten)
+|[ifnull()](SQL-Functions.md#ifnull)|[in()](SQL-Functions.md#in)|[inE()](SQL-Functions.md#inE)|[inV()](SQL-Functions.md#inV)|[intersect()](SQL-Functions.md#intersect)
+|[list()](SQL-Functions.md#list)|[map()](SQL-Functions.md#map)|[min()](SQL-Functions.md#min)|[max()](SQL-Functions.md#max)|[out()](SQL-Functions.md#out)
+|[outE()](SQL-Functions.md#outE)|[outV()](SQL-Functions.md#outV)|[set()](SQL-Functions.md#set)|[shortestPath()](SQL-Functions.md#shortestPath)|[sum()](SQL-Functions.md#sum)
+|[sysdate()](SQL-Functions.md#sysdate)|[traversedElement()](SQL-Functions.md#traversedElement)|[traversedEdge()](SQL-Functions.md#traversedEdge)|[traversedVertex()](SQL-Functions.md#traversedVertex)|[union()](SQL-Functions.md#union)
 
 ### out()
 
@@ -240,7 +240,7 @@ SELECT coalesce(amount, amount2, amount3) from Account
 
 Returns the passed field/value (or optional parameter return_value_if_not_null). If field/value is not null, otherwise it returns return_value_if_null.
 
-Syntax: ```ifnull(&lt;field&#124;value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field&#124;value&gt;]*)```
+Syntax: ```ifnull(&lt;field&#124;value&gt;, &lt;return_value_if_null&gt; [,&lt;return_value_if_not_null&gt;](,&lt;field&.md#124;value&gt;]*)```
 
 Available since: 1.3.0
 

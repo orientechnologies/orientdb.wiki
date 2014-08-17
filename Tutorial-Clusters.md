@@ -1,10 +1,10 @@
 # Clusters
 
-We talked about classes, which is a logical concept in OrientDB. Another important concept in OrientDB is clusters. Records (or documents/vertices) are stored in [clusters](Concepts#cluster).
+We talked about classes, which is a logical concept in OrientDB. Another important concept in OrientDB is clusters. Records (or documents/vertices) are stored in [clusters](Concepts.md#cluster).
 
 ###What is a cluster?
 
-A [cluster](Concepts#cluster) is a place where a group of records are stored. Perhaps the best equivalent in the relational world would be a *Table*. By default, OrientDB will create one cluster per class. All the records of a class go in the same cluster which has the same name as the class.
+A [cluster](Concepts.md#cluster) is a place where a group of records are stored. Perhaps the best equivalent in the relational world would be a *Table*. By default, OrientDB will create one cluster per class. All the records of a class go in the same cluster which has the same name as the class.
 
 Understanding the concepts of class and clusters allows you to take advantage of the power of clusters while you're designing your new database.
 

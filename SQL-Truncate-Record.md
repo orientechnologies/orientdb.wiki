@@ -9,7 +9,7 @@ TRUNCATE RECORD <rid>*
 ```
 
 Where:
-- **rid** [RecordID](Concepts#recordid) to truncate. To truncate multiple records in one shot, list all the [RecordIDs](Concepts#recordid) separated by comma inside squared brackets.
+- **rid** [RecordID](Concepts.md#recordid) to truncate. To truncate multiple records in one shot, list all the [RecordIDs](Concepts.md#recordid) separated by comma inside squared brackets.
 
 ### Returns
 

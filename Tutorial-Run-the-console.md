@@ -27,7 +27,7 @@ Type the "help" or "?" command to see all available console commands:
 
 ### Connecting to server instance
 
-Some console commands such as `list databases` or `create database` can be run as long as you are connected to a server instance (you do not have to be connected to a database). Other commands require you to be connected to a database. Before you can connect to a fresh server instance and fully control it, you need to know the [root password](Security#orientdb-server-security). The root password is located in `config/orientdb-server-config.xml` (just search for the **users** element). If you want to change it, modify the XML file and then restart the server.
+Some console commands such as `list databases` or `create database` can be run as long as you are connected to a server instance (you do not have to be connected to a database). Other commands require you to be connected to a database. Before you can connect to a fresh server instance and fully control it, you need to know the [root password](Security.md#orientdb-server-security). The root password is located in `config/orientdb-server-config.xml` (just search for the **users** element). If you want to change it, modify the XML file and then restart the server.
 
 If you have the required credentials, you should now be able to connect using the following command:
 
@@ -42,7 +42,7 @@ Next, you can (for example) list databases using the command:
 
     * GratefulDeadConcerts (plocal)
 
-To connect to another database we can again use the `connect` command from the console and specify the server URL, username, and password. By default each database has an "admin" user with password "admin" ([change the default password](Security#work-with-users) on your real database). To connect to the *GratefulDeadConcerts* database on the local server do the following:
+To connect to another database we can again use the `connect` command from the console and specify the server URL, username, and password. By default each database has an "admin" user with password "admin" ([change the default password](Security.md#work-with-users) on your real database). To connect to the *GratefulDeadConcerts* database on the local server do the following:
 
     orientdb> connect remote:localhost/GratefulDeadConcerts admin admin
     Connecting to database [remote:localhost/GratefulDeadConcerts] with user 'admin'...OK

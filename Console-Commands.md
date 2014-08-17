@@ -95,8 +95,8 @@ To know all the commands supported by the Orient console open it and type **help
 |[info](Console-Command-Info.md)|Displays information about current status|
 |[info class](Console-Command-Info-Class.md)|Displays information about a class|
 |[insert](Console-Command-Insert.md)|Inserts a new record in the current database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query.md)|
-|[js](Javascript-Command#via_console)|Executes a Javascript in the console|
-|[jss](Javascript-Command#via_console)|Executes a Javascript in the server|
+|[js](Javascript-Command.md#via_console)|Executes a Javascript in the console|
+|[jss](Javascript-Command.md#via_console)|Executes a Javascript in the server|
 |[list databases](Console-Command-List-Databases.md)|List the available databases|
 |[load record](Console-Command-Load-Record.md)|Loads a record in memory and set it as the current one|
 |[Profiler](Console-Command-Profiler.md)|Controls the [Profiler](Profiler.md)|

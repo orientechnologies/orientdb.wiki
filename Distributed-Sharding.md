@@ -2,20 +2,20 @@
 
 Many NoSQL products do sharding against an hashed key (see MongoDB or any DHT system like DynamoDB). This wouldn’t work well in a Graph Database where traversing relationships means jumping from a node to another one with very high probability.
 
-So the sharding strategy is in charge to the developer/dba. How? By defining multiple [clusters](Concepts#cluster) per [class](Concepts#class). Example of splitting the [class](Concepts#class) “Client” in 3 [clusters](Concepts#cluster):
+So the sharding strategy is in charge to the developer/dba. How? By defining multiple [clusters](Concepts.md#cluster) per [class](Concepts.md#class). Example of splitting the [class](Concepts.md#class) “Client” in 3 [clusters](Concepts.md#cluster):
 
-[Class](Concepts#class) **Client** -> [Clusters](Concepts#cluster) [ **client_0**, **client_1**, **client_2** ]
+[Class](Concepts.md#class) **Client** -> [Clusters](Concepts.md#cluster) [ **client_0**, **client_1**, **client_2** ]
 
-This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts#cluster) as “Clients” (Client [class](Concepts#class) relies on such [clusters](Concepts#cluster)). In [Distributed-Architecture](Distributed-Architecture.md) each cluster can be assigned to one or multiple server nodes.
+This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts.md#cluster) as “Clients” (Client [class](Concepts.md#class) relies on such [clusters](Concepts.md#cluster)). In [Distributed-Architecture](Distributed-Architecture.md) each cluster can be assigned to one or multiple server nodes.
 
 ![image](http://www.orientdb.org/images/distributed-sharding-class.png)
 
 Shards, based on clusters, work against indexed and non-indexed class/clusters.
 
 ## Multiple servers per cluster
-You can assign each [cluster](Concepts#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID.md) stands for Disks.
+You can assign each [cluster](Concepts.md#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID.md) stands for Disks.
 
-This is an example of configuration where the Client [class](Concepts#class) has been split in the 3 [clusters](Concepts#cluster) client_0, client_1 and client_2, each one with different configuration:
+This is an example of configuration where the Client [class](Concepts.md#class) has been split in the 3 [clusters](Concepts.md#cluster) client_0, client_1 and client_2, each one with different configuration:
 - **client_0**, will write to “europe” and “usa” nodes
 - **client_1**, only to “usa” node
 - **client_2**, to all the nodes (it would be equivalent as writing “<NEW_NODE>”, see cluster ‘*’, the default one)
@@ -24,7 +24,7 @@ This is an example of configuration where the Client [class](Concepts#class) has
 
 ## Configuration
 In order to keep things simple, the entire OrientDB Distributed Configuration is stored on a single JSON file.
-Example of [distributed database configuration](Distributed-Configuration#default-distributed-db-configjson) for (Multiple servers per cluster)[Distributed-Sharding#Multiple-servers-per-cluster] use case:
+Example of [distributed database configuration](Distributed-Configuration.md#default-distributed-db-configjson) for (Multiple servers per cluster)[Distributed-Sharding#Multiple-servers-per-cluster] use case:
 
 ```json
 {
@@ -67,10 +67,10 @@ This will create 4 clusters per every new created class, so the following comman
 create class Garden
 ```
 
-By default each class has the [ROUND_ROBIN](SQL-Create-Class#cluster-selection-strategy) strategy, where each cluster is used in turn on insertion. This works generally well when you pre-create multiple clusters, but if you add further clusters at existent class, they will be 0 records at the beginning. In this case you can use the [BALANCED](SQL-Create-Class#cluster-selection-strategy) strategy to privilege the most empty cluster to be filled faster than others.
+By default each class has the [ROUND_ROBIN](SQL-Create-Class.md#cluster-selection-strategy) strategy, where each cluster is used in turn on insertion. This works generally well when you pre-create multiple clusters, but if you add further clusters at existent class, they will be 0 records at the beginning. In this case you can use the [BALANCED](SQL-Create-Class.md#cluster-selection-strategy) strategy to privilege the most empty cluster to be filled faster than others.
 
 ## Define the target cluster/shard
-The application can decide where to insert a new Client. To insert it into the first [cluster](Concepts#cluster) the cluster name must be specified.
+The application can decide where to insert a new Client. To insert it into the first [cluster](Concepts.md#cluster) the cluster name must be specified.
 
 ### SQL
 
@@ -111,7 +111,7 @@ This query will be executed against “europe” or “usa” node. Instead this
 select from Client
 ```
 
-Will be executed against all 3 [clusters](Concepts#cluster) that made the Client [class](Concepts#class), so against all the nodes.
+Will be executed against all 3 [clusters](Concepts.md#cluster) that made the Client [class](Concepts.md#class), so against all the nodes.
 
 ## Map/Reduce
 OrientDB supports [Map/Reduce](http://en.wikipedia.org/wiki/MapReduce.md) by using the OrientDB [SQL](SQL.md). The Map/Reduce operation is totally transparent to the developer. When a query involve multiple shards (clusters), OrientDB executes the query against all the involved server nodes (Map operation) and then merge the results (Reduce operation). Example:
@@ -133,7 +133,7 @@ In this case the query is executed across all the 3 nodes and then filtered agai
 
 
 ## Indexes
-All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a [distributed query (Map/Reduce like)](Distributed-Sharding#mapreduce) each server will use own indexes.
+All the indexes are managed locally to a server. This means that if a class is spanned across 3 clusters on 3 different servers, each server will have own local indexes. By executing a [distributed query (Map/Reduce like)](Distributed-Sharding.md#mapreduce) each server will use own indexes.
 
 ## Hot management of distributed configuration
 With Community Edition the distributed configuration cannot be changed at run-time but you have to stop and restart all the nodes. [Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise.md) allows to create and drop new shards without stopping the distributed cluster.

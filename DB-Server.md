@@ -62,7 +62,7 @@ Available plugins:
 - [EMail Plugin](Mail-Plugin.md)
 - [JMX Plugin](JMX-Plugin.md)
 - [Distributed-Server-Manager](Distributed-Server-Manager.md)
-- [Server-side script interpreter](Javascript-Command#enable_server_side_scripting)
+- [Server-side script interpreter](Javascript-Command.md#enable_server_side_scripting)
 - [Write your own](Extend-Server.md)
 
 ### Protocols

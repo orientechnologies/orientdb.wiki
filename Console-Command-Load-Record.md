@@ -10,7 +10,7 @@ load record <record-id>
 
 Where:
 
-- record-id      The unique [Record Id](Concepts#RecordID) of the record to load. If you don't have the Record Id execute a query first
+- record-id      The unique [Record Id](Concepts.md#RecordID) of the record to load. If you don't have the Record Id execute a query first
 
 ## Example
 

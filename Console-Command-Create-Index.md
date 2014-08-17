@@ -5,7 +5,7 @@ The **SQL Create Index** command creates an index on a property defined in the s
 Indexes can be:
 - **unique**, doesn't allow duplicated
 - **not unique**, allows duplicates
-- **full-text**, by indexing any single word of the text. It's used in query with the operator [CONTAINSTEXT](SQL-Where#operators)
+- **full-text**, by indexing any single word of the text. It's used in query with the operator [CONTAINSTEXT](SQL-Where.md#operators)
 
 ## Syntax
 

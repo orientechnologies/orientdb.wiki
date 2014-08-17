@@ -13,7 +13,7 @@ Where:
 - *database-url*   The url of the database to create in the format '<code>&lt;mode&gt;:&lt;path&gt;</code>'
 - *user*           on remote database is the Server's administrator name
 - *password*       on remote database is the Server's administrator password
-- *storage-type*   The type of the storage between 'plocal' for disk-based database and 'memory' for in memory only database. Look at [Storage types](Concepts#storage).
+- *storage-type*   The type of the storage between 'plocal' for disk-based database and 'memory' for in memory only database. Look at [Storage types](Concepts.md#storage).
 - *db-type*        Optional, is the database type between "graph" (the default) and "document"
 
 ## See also
@@ -47,6 +47,6 @@ Current database is: remote:localhost/trick
 
 ## Create a static database into the server configuration
 
-To create a static database to use it from the server look at: [Server pre-configured storages](DB-Server#storages).
+To create a static database to use it from the server look at: [Server pre-configured storages](DB-Server.md#storages).
 
 This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).

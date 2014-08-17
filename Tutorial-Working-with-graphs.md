@@ -1,7 +1,7 @@
 # Working with Graphs
 
 
-We already met the [Graph Model](Tutorial:-Document-and-graph-model#graph-model) a few pages ago. Now we have all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation. It contains the concerts performed by the "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead.md)" band.
+We already met the [Graph Model](Tutorial:-Document-and-graph-model.md#graph-model) a few pages ago. Now we have all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation. It contains the concerts performed by the "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead.md)" band.
 
 ### Create Vertexes and Edges
 
@@ -61,7 +61,7 @@ Now let's create a connection between person "Luca" and restaurant "Dante":
 
     orientdb> create edge Eat from (select from Person where name = 'Luca') to (select from Restaurant where name = 'Dante')
 
-If you know the [RID](Concepts#recordid) of vertices you can connect them with a shorter and faster command. Below we will connect "Bill" with the same "Dante" Restaurant and 'Jay' to 'Charlie' Restaurant:
+If you know the [RID](Concepts.md#recordid) of vertices you can connect them with a shorter and faster command. Below we will connect "Bill" with the same "Dante" Restaurant and 'Jay' to 'Charlie' Restaurant:
 
     orientdb> create edge Eat from #11:1 to #12:0
     orientdb> create edge Eat from #11:2 to #12:1

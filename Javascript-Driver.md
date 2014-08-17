@@ -2,7 +2,7 @@
 
 This driver wraps the most common use cases in database usage. All parameters required by methods or constructor are Strings. This library works on top of [HTTP RESTful protocol](OrientDB_REST.md).
 
-*Note: Due to cross-domain XMLHttpRequest restriction this API works, for now, only placed in the server deployment. To use it with cross-site look at [Cross-site scripting ](-Javascript-Driver#cross-site-scripting).*
+*Note: Due to cross-domain XMLHttpRequest restriction this API works, for now, only placed in the server deployment. To use it with cross-site look at [Cross-site scripting ](-Javascript-Driver.md#cross-site-scripting).*
 
 The full source code is available here: **[oriendb-api.js](https://github.com/nuvolabase/orientdb/blob/master/server/src/site/js/orientdb-api.js)**.
 
@@ -386,7 +386,7 @@ Return Example:
 ### Server Information
 
 Method that retrieves server informations, it returns the server informations in JSON format.<br/>
-*Note: Server information needs [root](Security#orientdb_server_security) username and password.*
+*Note: Server information needs [root](Security.md#orientdb_server_security) username and password.*
 
 Syntax: <code>&lt;databaseInstance&gt;.serverInfo()</code>
 

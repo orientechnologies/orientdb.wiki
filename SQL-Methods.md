@@ -17,32 +17,32 @@ As you can see the method is executed against a field/value. Methods can receive
 ### Methods by category
 | Conversions | String manipulation | Collections | Misc |
 |-------|-------|-------|-------|-------|
-|[convert()](SQL-Methods#convert)|[append()](SQL-Methods#append)|[\[\]](SQL-Methods#)|[exclude()](SQL-Methods#exclude)|
-|[asBoolean()](SQL-Methods#asBoolean)|[charAt()](SQL-Methods#charAt)|[size()](SQL-Methods#size)|[include()](SQL-Methods#include)|
-|[asDate()](SQL-Methods#asDate)|[indexOf()](SQL-Methods#indexOf)|[remove()](SQL-Methods#remove)|[javaType()](SQL-Methods#javaType)|
-|[asDatetime()](SQL-Methods#asDatetime)|[left()](SQL-Methods#left)|[removeAll()](SQL-Methods#removeAll)|[toJSON()](SQL-Methods#toJSON)|
-|[asDecimal()](SQL-Methods#asDecimal)|[right()](SQL-Methods#right)|[keys()](SQL-Methods#keys)|[type()](SQL-Methods#type)|
-|[asFloat()](SQL-Methods#asFloat)|[prefix()](SQL-Methods#prefix)|[values()](SQL-Methods#values)|
-|[asInteger()](SQL-Methods#asInteger)|[trim()](SQL-Methods#trim)|
-|[asList()](SQL-Methods#asList)|[replace()](SQL-Methods#replace)|
-|[asLong()](SQL-Methods#asLong)|[length()](SQL-Methods#length)|
-|[asMap()](SQL-Methods#asMap)|[subString()](SQL-Methods#subString)|
-|[asSet()](SQL-Methods#asSet)|[toLowerCase()](SQL-Methods#toLowerCase)|
-|[asString()](SQL-Methods#asString)|[toUpperCase()](SQL-Methods#toUpperCase)|
-|[normalize()](SQL-Methods#normalize)|[hash()](SQL-Methods#hash)|
-||[format()](SQL-Methods#format)|
+|[convert()](SQL-Methods.md#convert)|[append()](SQL-Methods.md#append)|[\[\]](SQL-Methods#)|[exclude()](SQL-Methods.md#exclude)|
+|[asBoolean()](SQL-Methods.md#asBoolean)|[charAt()](SQL-Methods.md#charAt)|[size()](SQL-Methods.md#size)|[include()](SQL-Methods.md#include)|
+|[asDate()](SQL-Methods.md#asDate)|[indexOf()](SQL-Methods.md#indexOf)|[remove()](SQL-Methods.md#remove)|[javaType()](SQL-Methods.md#javaType)|
+|[asDatetime()](SQL-Methods.md#asDatetime)|[left()](SQL-Methods.md#left)|[removeAll()](SQL-Methods.md#removeAll)|[toJSON()](SQL-Methods.md#toJSON)|
+|[asDecimal()](SQL-Methods.md#asDecimal)|[right()](SQL-Methods.md#right)|[keys()](SQL-Methods.md#keys)|[type()](SQL-Methods.md#type)|
+|[asFloat()](SQL-Methods.md#asFloat)|[prefix()](SQL-Methods.md#prefix)|[values()](SQL-Methods.md#values)|
+|[asInteger()](SQL-Methods.md#asInteger)|[trim()](SQL-Methods.md#trim)|
+|[asList()](SQL-Methods.md#asList)|[replace()](SQL-Methods.md#replace)|
+|[asLong()](SQL-Methods.md#asLong)|[length()](SQL-Methods.md#length)|
+|[asMap()](SQL-Methods.md#asMap)|[subString()](SQL-Methods.md#subString)|
+|[asSet()](SQL-Methods.md#asSet)|[toLowerCase()](SQL-Methods.md#toLowerCase)|
+|[asString()](SQL-Methods.md#asString)|[toUpperCase()](SQL-Methods.md#toUpperCase)|
+|[normalize()](SQL-Methods.md#normalize)|[hash()](SQL-Methods.md#hash)|
+||[format()](SQL-Methods.md#format)|
 
 
 ### Methods by name
 |       |       |       |       |       |       
 |-------|-------|-------|-------|-------|
-|[\[\]](SQL-Methods#)|[append()](SQL-Methods#append)|[asBoolean()](SQL-Methods#asBoolean)|[asDate()](SQL-Methods#asDate)|[asDatetime()](SQL-Methods#asDatetime)|
-|[asDecimal()](SQL-Methods#asDecimal)|[asFloat()](SQL-Methods#asFloat)|[asInteger()](SQL-Methods#asInteger)|[asList()](SQL-Methods#asList)|[asLong()](SQL-Methods#asLong)|[asMap()](SQL-Methods#asMap)|
-|[asSet()](SQL-Methods#asSet)|[asString()](SQL-Methods#asString)|[charAt()](SQL-Methods#charAt)|[convert()](SQL-Methods#convert)|[exclude()](SQL-Methods#exclude)|[format()](SQL-Methods#format)|
-|[hash()](SQL-Methods#hash)|[include()](SQL-Methods#include)|[indexOf()](SQL-Methods#indexOf)|[javaType()](SQL-Methods#javaType)|[keys()](SQL-Methods#keys)|[left()](SQL-Methods#left)|
-|[length()](SQL-Methods#length)|[normalize()](SQL-Methods#normalize)|[prefix()](SQL-Methods#prefix)|[remove()](SQL-Methods#remove)|[removeAll()](SQL-Methods#removeAll)|[replace()](SQL-Methods#replace)|
-|[right()](SQL-Methods#right)|[size()](SQL-Methods#size)|[subString()](SQL-Methods#subString)|[trim()](SQL-Methods#trim)|[toJSON()](SQL-Methods#toJSON)|[toLowerCase()](SQL-Methods#toLowerCase)|
-|[toUpperCase()](SQL-Methods#toUpperCase)|[type()](SQL-Methods#type)|[values()](SQL-Methods#values)|
+|[\[\]](SQL-Methods#)|[append()](SQL-Methods.md#append)|[asBoolean()](SQL-Methods.md#asBoolean)|[asDate()](SQL-Methods.md#asDate)|[asDatetime()](SQL-Methods.md#asDatetime)|
+|[asDecimal()](SQL-Methods.md#asDecimal)|[asFloat()](SQL-Methods.md#asFloat)|[asInteger()](SQL-Methods.md#asInteger)|[asList()](SQL-Methods.md#asList)|[asLong()](SQL-Methods.md#asLong)|[asMap()](SQL-Methods.md#asMap)|
+|[asSet()](SQL-Methods.md#asSet)|[asString()](SQL-Methods.md#asString)|[charAt()](SQL-Methods.md#charAt)|[convert()](SQL-Methods.md#convert)|[exclude()](SQL-Methods.md#exclude)|[format()](SQL-Methods.md#format)|
+|[hash()](SQL-Methods.md#hash)|[include()](SQL-Methods.md#include)|[indexOf()](SQL-Methods.md#indexOf)|[javaType()](SQL-Methods.md#javaType)|[keys()](SQL-Methods.md#keys)|[left()](SQL-Methods.md#left)|
+|[length()](SQL-Methods.md#length)|[normalize()](SQL-Methods.md#normalize)|[prefix()](SQL-Methods.md#prefix)|[remove()](SQL-Methods.md#remove)|[removeAll()](SQL-Methods.md#removeAll)|[replace()](SQL-Methods.md#replace)|
+|[right()](SQL-Methods.md#right)|[size()](SQL-Methods.md#size)|[subString()](SQL-Methods.md#subString)|[trim()](SQL-Methods.md#trim)|[toJSON()](SQL-Methods.md#toJSON)|[toLowerCase()](SQL-Methods.md#toLowerCase)|
+|[toUpperCase()](SQL-Methods.md#toUpperCase)|[type()](SQL-Methods.md#type)|[values()](SQL-Methods.md#values)|
 
 ### []
 Execute an expression against the item. An item can be a multi-value object like a map, a list, an array or a document. For document and maps the item must be a string, for lists and arrays is the index as number.

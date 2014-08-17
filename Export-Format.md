@@ -160,7 +160,7 @@ Contains the exported records with metadata (prefixed by @) and fields.
 |Parameter|Description|JSON Type|
 |---------|-----------|---------|
 |record-type|Record type: d = document, b = binary, f = flat|String|
-|record-id|[RecordID](Concepts#recordid) in the format <code>#&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>|String|
+|record-id|[RecordID](Concepts.md#recordid) in the format <code>#&lt;cluster-id&gt;:&lt;cluster-position&gt;</code>|String|
 |record-version|Record version from 0 to 2,147,483,647|Integer|
 |record-class|Record class name|String|
 |field-name|Field name|String|

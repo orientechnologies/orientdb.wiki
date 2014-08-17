@@ -101,5 +101,5 @@ The operation has been journaled to be synchronized to the Node1 once it comes o
 
 Aligned! You can do the same with N servers where every server is a Master. There are no limits on the number of running servers. With many servers across a not-fast network, you could tune the network timeouts to be more permissive and let a big, distributed cluster of servers do the work properly.
 
-For more information look at [Distributed Architecture](Distributed-Architecture#how-does-it-work).
+For more information look at [Distributed Architecture](Distributed-Architecture.md#how-does-it-work).
 

@@ -161,7 +161,7 @@ OrientDB is a graph database. This means that traversing is very efficient. You 
 
 ### Avoid use of @rid in WHERE conditions (not actual from 1.3 version)
 
-Using **@rid** in where conditions slow down queries. Much better to use the [RecordID](Concepts#recordid) as target. Example:
+Using **@rid** in where conditions slow down queries. Much better to use the [RecordID](Concepts.md#recordid) as target. Example:
 
 Change this:
 ```sql

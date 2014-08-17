@@ -12,7 +12,7 @@ OrientDB supports 4 kinds of indexes:
 ## What's an index?
 Indexes can be handled like classes (or tables for RDBMS users) using the SQL language and prefixing with "index:" the index name. The index is like a class (or table) with 2 properties:
 - **key**, as the index's key
-- **rid**, as the [RecordId](Concepts#recordid) that points to the record associated with the key
+- **rid**, as the [RecordId](Concepts.md#recordid) that points to the record associated with the key
 
 ## Index target
 Indexes can be updated:

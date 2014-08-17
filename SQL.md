@@ -24,8 +24,8 @@ select from index:myIndex where key = 'Jay'
 ## Extra resources
 - [SQL expression syntax](SQL-Where.md)
  - [Where clause](SQL-Where.md)
- - [Operators](SQL-Where#operators)
- - [Functions](SQL-Where#functions)
+ - [Operators](SQL-Where.md#operators)
+ - [Functions](SQL-Where.md#functions)
 - [Pagination](Pagination.md)
 - [Pivoting-With-Query](Pivoting-With-Query.md)
 - [SQL batch](SQL-batch.md)

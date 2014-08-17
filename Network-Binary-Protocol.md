@@ -74,7 +74,7 @@ If you'd like to develop a new binding, please take a look to the available ones
 Also, check the available [REST implementations](OrientDB-REST.md).
 
 Before starting, please note that:
-- **[Record](Concepts#wiki-record)** is an abstraction of **[Document](Concepts#wiki-document)**. However, keep in mind that in OrientDB you can handle structures at a lower level than Documents. These include positional records, raw strings, raw bytes, etc.
+- **[Record](Concepts.md#wiki-record)** is an abstraction of **[Document](Concepts.md#wiki-document)**. However, keep in mind that in OrientDB you can handle structures at a lower level than Documents. These include positional records, raw strings, raw bytes, etc.
 
 For more in-depth information please look at the Java classes:
 - Client side: [OStorageRemote.java](https://github.com/nuvolabase/orientdb/tree/master/client/src/main/java/com/orientechnologies/orient/client/remote/OStorageRemote.java)
@@ -312,7 +312,7 @@ Typically the credentials are those of the OrientDB server administrator. This i
 
 ## REQUEST_DB_OPEN
 
-This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [clusters](Concepts#wiki-Cluster).
+This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [clusters](Concepts.md#wiki-Cluster).
 
 ```
 Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
@@ -342,7 +342,7 @@ Response: empty
 Where:
 - **database-name** as string. Example: "demo"
 - **database-type** as string, can be 'document' or 'graph' (since version 8). Example: "document"
-- **storage-type** can be one of the [supported types](Concepts#wiki-Database_URL):
+- **storage-type** can be one of the [supported types](Concepts.md#wiki-Database_URL):
 - plocal, as a persistent database
 - memory, as a volatile database
 
@@ -367,7 +367,7 @@ Response: (result:byte)
 ```
 
 Where:
-- **server-storage-type** can be one of the [supported types](Concepts#wiki-Database_URL):
+- **server-storage-type** can be one of the [supported types](Concepts.md#wiki-Database_URL):
 - plocal as a persistent database
 - memory, as a volatile database
 
@@ -391,7 +391,7 @@ Response: empty
 ```
 
 Where:
-- **server-storage-type** can be one of the [supported types](Concepts#wiki-Database_URL):
+- **server-storage-type** can be one of the [supported types](Concepts.md#wiki-Database_URL):
 - plocal as a persistent database
 - memory, as a volatile database
 
@@ -471,7 +471,7 @@ Response: 0000000000001000
 ```
 ## REQUEST_RECORD_LOAD
 
-Load a record by [RecordID](Concepts#RecordID), according to a [fetch plan](Fetching-Strategies.md)
+Load a record by [RecordID](Concepts.md#RecordID), according to a [fetch plan](Fetching-Strategies.md)
 
 ```
 Request: (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)(load-tombstones:byte)
@@ -541,7 +541,7 @@ The last part of response is referred to [RidBag](RidBag.md) management. Take a 
 
 ## REQUEST_RECORD_DELETE
 
-Delete a record by its [RecordID](Concepts#RecordID). During the optimistic transaction the record will be deleted only if the versions match. Returns true if has been deleted otherwise false.
+Delete a record by its [RecordID](Concepts.md#RecordID). During the optimistic transaction the record will be deleted only if the versions match. Returns true if has been deleted otherwise false.
 
 ```
 Request: (cluster-id:short)(cluster-position:long)(record-version:int)(mode:byte)
@@ -647,7 +647,7 @@ Where:
 
 This response contains two parts: a map of 'temporary' client-generated record ids to 'real' server-provided record ids for each CREATED record, and a map of UPDATED record ids to update record-versions.
 
-Look at [Optimistic Transaction](Transactions#wiki-Optimistic_Transaction) to know how temporary [RecordID](Concepts#RecordID)s are managed.
+Look at [Optimistic Transaction](Transactions.md#wiki-Optimistic_Transaction) to know how temporary [RecordID](Concepts.md#RecordID)s are managed.
 
 The last part or response is referred to [RidBag](RidBag.md) management. Take a look at [the main page](RidBag.md) for more details.
 
@@ -656,7 +656,7 @@ The last part or response is referred to [RidBag](RidBag.md) management. Take a 
 Request: (clusterId:int)
 Response: (collectionPointer)
 ```
-See: [serialization of collection pointer](RidBag#serialization-of-collection-pointer)
+See: [serialization of collection pointer](RidBag.md#serialization-of-collection-pointer)
 
 Creates an sb-tree bonsai on the remote server.
 
@@ -665,7 +665,7 @@ Creates an sb-tree bonsai on the remote server.
 Request: (collectionPointer)(key:binary)
 Response: (valueSerializerId:byte)(value:binary)
 ```
-See: [serialization of collection pointer](RidBag#serialization-of-collection-pointer)
+See: [serialization of collection pointer](RidBag.md#serialization-of-collection-pointer)
 
 Get value by key from sb-tree bonsai.
 
@@ -678,7 +678,7 @@ If the operation is used by RidBag key is always a RID and value can be null or 
 Request: (collectionPointer)
 Response: (keySerializerId:byte)(key:binary)
 ```
-See: [serialization of collection pointer](RidBag#serialization-of-collection-pointer)
+See: [serialization of collection pointer](RidBag.md#serialization-of-collection-pointer)
 
 Get first key from sb-tree bonsai. Null if tree is empty.
 
@@ -690,7 +690,7 @@ If the operation is used by RidBag key is null or RID.
 Request: (collectionPointer)(key:binary)(inclusive:boolean)(pageSize:int)
 Response: (count:int)[(key:binary)(value:binary)]*
 ```
-See: [serialization of collection pointer](RidBag#serialization-of-collection-pointer)
+See: [serialization of collection pointer](RidBag.md#serialization-of-collection-pointer)
 
 Gets the portion of entries major than specified one. If returns 0 entries than the specified entry is the largest.
 
@@ -704,7 +704,7 @@ Default pageSize is 128.
 Request: (collectionPointer)(collectionChanges)
 Response: (size:int)
 ```
-See: [serialization of collection pointer](RidBag#serialization-of-collection-pointer), [serialization of collection changes](RidBag#serialization-of-rid-bag-changes)
+See: [serialization of collection pointer](RidBag.md#serialization-of-collection-pointer), [serialization of collection changes](RidBag.md#serialization-of-rid-bag-changes)
 
 Rid-bag specific operation. Send but does not save changes of rid bag. Retrieves computed size of rid bag.
 
@@ -746,10 +746,10 @@ Where:
 - *TREE SIZE* as signed integer (4 bytes) containing the size of the tree. Only the root node has this value updated, so to know the size of the collection you need to load the root node and get this field. other nodes can contain not updated values because upon rotation of pieces of the tree (made during tree rebalancing) the root can change and the old root will have the "old" size as dirty.
 - *NODE SIZE* as signed integer (4 bytes) containing number of entries in this node. It's always <= to the page-size defined at the tree level and equals for all the nodes. By default page-size is 16 items
 - *COLOR* as 1 byte containing 1=Black, 0=Red. To know more about the meaning of this look at [Red-Black Trees](http://en.wikipedia.org/wiki/Red%E2%80%93black_tree.md)
-- **PARENT RID** as [RID](Concepts#RecordID) (10 bytes) of the parent node record
-- **LEFT RID** as [RID](Concepts#RecordID) (10 bytes) of the left node record
-- **RIGHT RID** as [RID](Concepts#RecordID) (10 bytes) of the right node record
-- **RID LIST** as the list of [RIDs](Concepts#RecordID) containing the references to the records. This is pre-allocated to the configured page-size. Since each [RID](Concepts#RecordID) takes 10 bytes, a page-size of 16 means 16 x 10bytes = 160bytes
+- **PARENT RID** as [RID](Concepts.md#RecordID) (10 bytes) of the parent node record
+- **LEFT RID** as [RID](Concepts.md#RecordID) (10 bytes) of the left node record
+- **RIGHT RID** as [RID](Concepts.md#RecordID) (10 bytes) of the right node record
+- **RID LIST** as the list of [RIDs](Concepts.md#RecordID) containing the references to the records. This is pre-allocated to the configured page-size. Since each [RID](Concepts.md#RecordID) takes 10 bytes, a page-size of 16 means 16 x 10bytes = 160bytes
 
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 

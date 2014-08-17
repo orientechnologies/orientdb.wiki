@@ -43,7 +43,7 @@ This is the very first example. While the code is pretty clear and easy to under
 
 Before to execute any operation you need an opened database instance. You can [open an existent database](#Open_a_database) or [create a new one](#Create_a_new_database). Databases instances aren't thread safe, so use one database per thread.
 
-Before to open or create a database instance you need a valid URL. URL is where the database is available. URL says what kind of database will be used. For example *memory:* means in-memory only database, *plocal:* is for embedded ones and *remote:* to use a remote database hosted on an up & running [DBServer OrientDB Server](Concepts#storage) instance. For more information look at [Database URL](Concepts#database_url).
+Before to open or create a database instance you need a valid URL. URL is where the database is available. URL says what kind of database will be used. For example *memory:* means in-memory only database, *plocal:* is for embedded ones and *remote:* to use a remote database hosted on an up & running [DBServer OrientDB Server](Concepts.md#storage) instance. For more information look at [Database URL](Concepts.md#database_url).
 
 Database instances must be closed once finished to release precious resources. To assure it the most common usage is to enclose all the database operations inside a try/finally block:
 ```java
@@ -298,7 +298,7 @@ Transactions are managed at database level. No nested transactions are supported
 
 ## Optimistic approach
 
-Current release only supports the [OPTIMISTIC transaction](Transactions#optimistic_transaction) where no lock is kept and all is checked at commit time. This improves concurrency but could throw a <code>OConcurrentModificationException</code> exception in case involved records were modified by concurrent clients/threads. In this case the client code can reload updated records and repeat the transaction.
+Current release only supports the [OPTIMISTIC transaction](Transactions.md#optimistic_transaction) where no lock is kept and all is checked at commit time. This improves concurrency but could throw a <code>OConcurrentModificationException</code> exception in case involved records were modified by concurrent clients/threads. In this case the client code can reload updated records and repeat the transaction.
 
 Optimistic transaction keeps all the changes in memory at client-side level, so if you're a remote storage no messages are sent to the server until commit where all the changes will be transferred in block. This reduce network latency, speed-up the execution and increase the concurrency level. This is a big difference with the Relational DBMS where, during a transaction, changes are early sent to the server.
 

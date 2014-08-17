@@ -13,7 +13,7 @@ To interact against OrientDB indexes use the four methods of the HTTP protocol i
 - **DELETE**, to delete an entry from the database
 
 ## Create an entry ##
-To create a new entry in the database use the [Index-PUT API](OrientDB-REST#link-Index).
+To create a new entry in the database use the [Index-PUT API](OrientDB-REST.md#link-Index).
 
 Syntax: ```http://<server>:[<port>]/index/<index-name>/<key>```
 
@@ -30,7 +30,7 @@ HTTP PUT: http://localhost:2480/index/customers/jay
 HTTP Response 204 is returned.
 
 ## Retrieve an entry ##
-To retrieve an entry from the database use the [Index-GET API](OrientDB-REST#link-Index).
+To retrieve an entry from the database use the [Index-GET API](OrientDB-REST.md#link-Index).
 
 Syntax: ```http://<server>:[<port>]/index/<index-name>/<key>```
 
@@ -47,7 +47,7 @@ HTTP Response 200 is returned with this JSON as payload:
 }
 ```
 ## Remove an entry ##
-To remove an entry from the database use the [Index-DELETE API](OrientDB-REST#link-Index).
+To remove an entry from the database use the [Index-DELETE API](OrientDB-REST.md#link-Index).
 
 Syntax: ```http://<server>:[<port>]/index/<index-name>/<key>```
 
@@ -101,7 +101,7 @@ Response:
   "surname" : "Miner"
 }]
 ```
-Note that an array is always returned in case multiple records are associated to the same key (if NOTUNIQUE index is used). Look also at the document has been created with [RID](Concepts#RID) #3:477. You can load it directly if you know the [RID](Concepts#RID). Remember to remove the # character. Example:
+Note that an array is always returned in case multiple records are associated to the same key (if NOTUNIQUE index is used). Look also at the document has been created with [RID](Concepts.md#RID) #3:477. You can load it directly if you know the [RID](Concepts.md#RID). Remember to remove the # character. Example:
 
 ```
 > curl --basic -u admin:admin localhost:2480/document/demo/3:477

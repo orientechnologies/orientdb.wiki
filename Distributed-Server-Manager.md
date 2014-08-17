@@ -4,7 +4,7 @@ Java class: <code>com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin
 
 ## Introduction
 
-This is part of [Distributed Architecture](Distributed-Architecture.md). Configure a distributed clustered architecture. This task is configured as a [Server handler](DB-Server#handlers). The task can be configured easily by changing these parameters:
+This is part of [Distributed Architecture](Distributed-Architecture.md). Configure a distributed clustered architecture. This task is configured as a [Server handler](DB-Server.md#handlers). The task can be configured easily by changing these parameters:
 - **enabled**: Enable the plugin: `true` to enable, `false` to disable it.
 - **configuration.hazelcast**: The location of the <a href="Distributed-Configuration#hazelcast-configuration">Hazelcast configuration file</a> (`hazelcast.xml`).
 - **alias**: An alias for the current node within the cluster name. Default value is the IP address and port for OrientDB on this node.
