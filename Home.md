@@ -1,8 +1,8 @@
 ![image](http://www.orientdb.org/images/orientdb_logo_mid.png)
 
-Welcome to **OrientDB** - the Open Source NoSQL DBMS with the features of both Document and Graph DBMSs.
+Welcome to **OrientDB** - the first Multi-Model Open Source NoSQL DBMS that brings together the power of graphs and the flexibility of documents into one scalable high-performance operational database.
 
-This wiki is the main source of documentation for developers working with (or contributing to) the OrientDB project. If this is your first time hearing about OrientDB, we recommend starting with the [Orient Technologies](http://www.orientechnologies.com) website.
+This wiki is the main source of documentation for developers working with (or contributing to) the OrientDB Open Source project. If this is your first time hearing about OrientDB, we recommend starting with the [Orient Technologies](http://www.orientechnologies.com) website.
 
 ## Quick Navigation
 
@@ -26,7 +26,7 @@ This wiki is the main source of documentation for developers working with (or co
 - [Configuration](Configuration.md)
 - [Distributed Architecture](Distributed-Architecture.md)(replication, sharding and high-availability)
 - [Performance Tuning](Performance-tuning.md)
-- [ETL to import any kind of data into OrientDB](https://github.com/orientechnologies/orientdb-etl/wiki.md)
+- [ETL to Import any kind of data into OrientDB](https://github.com/orientechnologies/orientdb-etl/wiki)
 - [Import from Relational DB](Import-From-RDBMS.md)
 - [Backup and Restore](Backup-and-Restore.md)
 - [Export and Import](Export-and-Import.md)
@@ -48,8 +48,8 @@ This wiki is the main source of documentation for developers working with (or co
 - [Events](http://www.orientechnologies.com/events/.md) - Follow OrientDB at the next event!
 - [Team](Team.md) - Meet the team behind OrientDB
 - [Contribute](Contribute-to-OrientDB.md) - Contribute to the project.
-- [Getting Started with OrientDB book](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book.md). Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB. Handy manual easy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects. *We suggest to buy this book ONLY IF WILL TO USE DOCUMENT API*.
-- [Who is using OrientDB?](http://www.orientechnologies.com/customers/.md) - Clients using OrientDB in production.
+- [Getting Started with OrientDB book](http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book.md). Based on OrientDB v1.3. Learn how to install, configure, use, and deploy OrientDB. Handy manual easy to follow step-by-step instructions to understanding OrientDB. And a quick reference for your projects. *We suggest buying this book ONLY IF YOU ARE USING THE DOCUMENT API*.
+- [Who is using OrientDB?](http://www.orientechnologies.com/customers) - Clients using OrientDB in production.
 
-## Questions or need help?
+## Questions or Need Help?
 Check out our [Get in Touch](Get-in-Touch.md) page for different ways of getting in touch with us.
