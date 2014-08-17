@@ -19,16 +19,15 @@ The most common reason applications scale up badly is the database. OrientDB sca
 OrientDB was designed to be very fast. It inherits the best features and concepts from Object Databases, Graph DBMS and modern [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) engines.
 Download the Benchmark PDF <a href="https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnx0b2t5b3RlY2hzdXp1bXVyYWxhYmVuZ3xneDoyMGRiOGFlM2Y2OGY5Mzhj">XGDBench: A Benchmarking Platform for Graph Stores in Exascale Clouds</a> by <a href="http://www.cs.titech.ac.jp/cs-home-e.html">Tokyo Institute of Technology</a> and <a href="http://www.research.ibm.com/labs/tokyo/">IBM Research</a>.
 
-## How does it compare with other products?
+## How does it compare to the competition?
 
-OrientDB is a Document-Graph DBMS, so you can compare it against DocumentDB and GraphDB products.  Taking a deeper look into our competition, gives further support that OrientDB is the best choice.
-
-OrientDB is the first and only graph database to appear on Gartner’s Operational DBMS Magic Quadrant.
+OrientDB is a Document-Graph DBMS, so you can compare it to other DocumentDB and GraphDB products. 
 
 If you already know MongoDB, take a look at [OrientDB vs MongoDB] (http://www.orientechnologies.com/orientdb-vs-mongodb/).
-If you already know Neo4J, take a look at [OrientDB vs Neo4J] (http://www.orientechnologies.com/orientdb-vs-neo4j/).
 
-Take a look at [GraphDB comparison](https://github.com/orientechnologies/orientdb/wiki/GraphDB-Comparison) and [DocumentDB comparison](https://github.com/orientechnologies/orientdb/wiki/DocumentDB-Comparison).
+OrientDB is the first and only graph database to appear on Gartner’s Operational DBMS Magic Quadrant.  If you already know Neo4J, take a look at [OrientDB vs Neo4J] (http://www.orientechnologies.com/orientdb-vs-neo4j/).
+
+See also:  [GraphDB comparison](https://github.com/orientechnologies/orientdb/wiki/GraphDB-Comparison) and [DocumentDB comparison](https://github.com/orientechnologies/orientdb/wiki/DocumentDB-Comparison).
 Download the Benchmark PDF <a href="https://docs.google.com/viewer?a=v&pid=sites&srcid=ZGVmYXVsdGRvbWFpbnx0b2t5b3RlY2hzdXp1bXVyYWxhYmVuZ3xneDoyMGRiOGFlM2Y2OGY5Mzhj">XGDBench: A Benchmarking Platform for Graph Stores in Exascale Clouds</a> by <a href="http://www.cs.titech.ac.jp/cs-home-e.html">Tokyo Institute of Technology</a> and <a href="http://www.research.ibm.com/labs/tokyo/">IBM Research</a>.
 
 ## Easy to install and use?
