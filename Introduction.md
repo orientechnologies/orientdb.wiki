@@ -4,17 +4,17 @@
 
 Welcome to **OrientDB** - the first Multi-Model open source [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) DBMS that brings together the power of graphs and the flexibility of documents into one scalable high-performance Operational database. OrientDB is sponsored by [Orient Technologies](http://www.orientechnologies.com).
 
-**OrientDB** is an Open Source NoSQL DBMS with the features of both Document and Graph DBMSs. Written in Java, it is incredibly fast: it can store up to 150,000 records per second on common hardware. @hile being a [Document database] (http://en.wikipedia.org/wiki/Document_database), the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database.md) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on users and roles and supports [SQL](SQL.md) amongst the query languages. Thanks to the [SQL](SQL.md) layer it's straightforward to use for people skilled in the Relational world.
+**OrientDB** is an Open Source NoSQL DBMS with the features of both Document and Graph DBMSs. Written in Java, it is incredibly fast: it can store up to 150,000 records per second on common hardware. While being a [Document database] (http://en.wikipedia.org/wiki/Document_database), the relationships are managed as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database.md) with direct connections among records. You can traverse parts of or entire trees and graphs of records in a few milliseconds. Supports schema-less, schema-full and schema-mixed modes. Has a strong security profiling system based on users and roles and supports [SQL](SQL.md) amongst the query languages. Thanks to the [SQL](SQL.md) layer its query language is straightforward and easy to use for those skilled in the Relational world.
 
-Look also at [Presentations](https://github.com/orientechnologies/orientdb/wiki/Presentations.md) with video and slides introducing OrientDB.
+Take a look at [Presentations](https://github.com/orientechnologies/orientdb/wiki/Presentations.md) with video and slides introducing OrientDB.
 
 ## Is OrientDB a Relational DBMS?
 
-No. OrientDB adheres to the [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) movement even though it supports a subset of [SQL](SQL.md) as query language. In this way it's easy to start using it without having to learn too much new stuff. OrientDB is a [Document Database](http://en.wikipedia.org/wiki/Document-oriented_database.md) but has the best features of other DBMSs. For example relationships are handled as in [Graph Databases](http://en.wikipedia.org/wiki/Graph_database.md).
+No. OrientDB adheres to the [NoSQL](http://en.wikipedia.org/wiki/NoSQL.md) movement, even though it supports a subset of [SQL](SQL.md) in its query language. In this way, it's easy to start using OrientDB without having to learn a completely new query language. 
 
 ## Scalability: the database is the bottleneck of most of applications
 
-The most common reason applications scale out badly is, very often, the database. The database is the bottleneck of most applications. OrientDB scales out very well on a single machine. A single server does the work of about 125 servers running [MySQL](http://en.wikipedia.org/wiki/Mysql.md). The transactional engine can run in distributed systems supporting up to 302,231,454,903,657 billion (2^78) records for the maximum capacity of 19,807,040,628,566,084 Terabytes of data distributed on multiple disks in multiple nodes.
+The most common reason applications scale up badly is the database. OrientDB scales up very well on a single machine. A single server does the work of about 125 servers running MySQL. The transactional engine can run in distributed systems supporting up to 302,231,454,903,657 d billion (2^78) records for the maximum capacity of19,807,040,628,566,084 Terabytes of data distributed on multiple disks in multiple nodes.
 
 ## I can't believe it! Why is it so fast?
 
