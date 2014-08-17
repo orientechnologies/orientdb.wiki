@@ -12,8 +12,8 @@ This wiki is the main source of documentation for developers working with (or co
 |[Installation](Tutorial-Installation.md) | [Supported Data Types](Types.md) | [Gremlin](Gremlin.md) | 
 |[First Steps](Tutorial-Introduction-to-the-NoSQL-world.md) | [Inheritance](Inheritance.md) | [HTTP API](OrientDB-REST.md) |
 |[Troubleshooting](Troubleshooting.md) |[Security](Security.md)| [Java API](Java-API.md)|
-|[Enterprise Edition](Enterprise-Edition.md)| [Indexes](Indexes.md) | [NodeJS](https://github.com/codemix/oriento.md)|
-| | [ACID Transactions](Transactions.md) | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP.md) |
+|[Enterprise Edition](Enterprise-Edition.md)| [Indexes](Indexes.md) | [NodeJS](https://github.com/codemix/oriento)|
+| | [ACID Transactions](Transactions.md) | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP) |
 | | [Functions](Functions.md) | [Javascript](Javascript-Driver.md)|
 | | [Caching Levels](Caching.md) | [Scala](Scala-Language.md) | 
 | | [Common Use Cases](Use-Cases.md) | [Other Drivers](Programming-Language-Bindings.md) |
@@ -26,14 +26,14 @@ This wiki is the main source of documentation for developers working with (or co
 - [Configuration](Configuration.md)
 - [Distributed Architecture](Distributed-Architecture.md)(replication, sharding and high-availability)
 - [Performance Tuning](Performance-tuning.md)
-- [ETL to Import any kind of data into OrientDB](https://github.com/orientechnologies/orientdb-etl/wiki)
+- [ETL to Import any kind of data into OrientDB](http://www.orientechnologies.com/docs/1.7.8/orientdb-etl.wiki/Home.html)
 - [Import from Relational DB](Import-From-RDBMS.md)
 - [Backup and Restore](Backup-and-Restore.md)
 - [Export and Import](Export-and-Import.md)
 
 ### Quick References
 - [Console](Console-Commands.md)
-- [Studio](https://github.com/orientechnologies/orientdb-studio/wiki.md) web tool
+- [Studio](http://www.orientechnologies.com/docs/1.7.8/orientdb-studio.wiki/Home-page.html) web tool
 - [Workbench](http://www.orientechnologies.com/enterprise/1.6.2/userguide.html) (Enterprise Edition) 
 - [OrientDB Server](DB-Server.md)
 - [Network-Binary-Protocol](Network-Binary-Protocol.md) 
