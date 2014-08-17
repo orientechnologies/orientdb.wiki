@@ -16,10 +16,10 @@ In effect, the GraphDB model works on top of the underlying Document model, so a
     create vertex with RID #9:1
 
 By using graph commands, OrientDB takes care of ensuring that the graph remains always consistent. All the Graph commands are:
-- [create vertex](SQL-Create-Vertex.md)
-- [delete vertex](SQL-Delete-Vertex.md)
-- [create edge](SQL-Create-Edge.md)
-- [delete edge](SQL-Delete-Edge.md)
+- [CREATE VERTEX](SQL-Create-Vertex.md)
+- [DELETE VERTEX](SQL-Delete-Vertex.md)
+- [CREATE EDGE](SQL-Create-Edge.md)
+- [DELETE EDGE](SQL-Delete-Edge.md)
 
 ### Create custom Vertices and Edges classes
 

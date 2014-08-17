@@ -18,12 +18,12 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="2">
       <center><a href="https://en.wikipedia.org/wiki/Java_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Java_logo_and_wordmark.svg/300px-Java_logo_and_wordmark.svg.png" alt="JAVA" height="50px"/></a></center>
     </td>
-    <td><a href="https://github.com/orientechnologies/orientdb/wiki/Java-API">Java&nbsp;(native)&nbsp;API</a></td>
+    <td><a href="Java-API.html">Java&nbsp;(native)&nbsp;API</a></td>
     <td>Native</td>
     <td>Native implementation.</td>
 </tr>
 <tr>
-    <td><a href="https://github.com/orientechnologies/orientdb/wiki/JDBC">JDBC driver</a></td>
+    <td><a href="../orientdb-jdbc.wiki/HOME.html">JDBC driver</a></td>
     <td>Native</td>
     <td>For legacy and reporting/Business Intelligence applications and <a href="https://github.com/kirpi4ik/orientdb-jca">JCA&nbsp;integration</a> for J2EE containers</td>
 </tr>
