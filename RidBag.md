@@ -35,19 +35,19 @@ To "listen" for such changes client should assign a temporary collection id to b
 
 The flow of save/commit commands:
 ```
-         Client                                                         Server
-           |                                                              |
-           V                                                              |
-      /---------\      Record content [that contain bag with uuid]        |
-     |           |------------------------------------------------------->|
-     |   Send    |                                                        | Convert to tree
-     |  command  |                                                        | and save to disk
-     | to server |   Response with changes (A new collection pointer)     |
-     |           |<-------------------------------------------------------/
-      \---------/        the target of new identity assignment
-           |                  identified by temporary id
-           |
-           V
+     Client                                                         Server
+       |                                                              |
+       V                                                              |
+  /---------\      Record content [that contain bag with uuid]        |
+ |           |------------------------------------------------------->|
+ |   Send    |                                                        | Convert to tree
+ |  command  |                                                        | and save to disk
+ | to server |   Response with changes (A new collection pointer)     |
+ |           |<-------------------------------------------------------/
+  \---------/        the target of new identity assignment
+       |                  identified by temporary id
+       |
+       V
  /-----------------------------\
  | Update a collection pointer |
  | to be able perform actions  |
