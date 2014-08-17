@@ -1,6 +1,6 @@
 # Getting Started
 
-In the last few years, we have witnessed an explosion of several NoSQL solutions and products. The meaning of the word "NoSQL" is probably best described by the following: **NoSQL is not a campaign against the SQL language, but rather a movement to open the minds of developers (and others) to new possibilities beyond the classic relational approach to data persistence.**
+In the last few years, we have witnessed an explosion of several NoSQL solutions and products. The meaning of the word "NoSQL" is probably best described by the following: NoSQL is not a campaign against the SQL language, but rather a movement to open the minds of developers (and others) to new possibilities beyond the classic relational approach to data persistence.
 
 Alternatives to relational database management systems have existed for a long time, but they have been used primarily by niche markets such as telecommunications, medicine, CAD, etc. Today, interest in these alternatives is increasing, and not surprisingly, many of the largest web companies like Google, Amazon, Facebook, Foursquare, and Twitter are using NoSQL based solutions.
 
