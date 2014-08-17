@@ -1,6 +1,6 @@
 ![image](http://www.orientdb.org/images/orientdb_logo_mid.png)
 
-Welcome to **OrientDB** - the first Multi-Model Open Source NoSQL DBMS that brings together the power of graphs and the flexibility of documents into one scalable high-performance operational database.
+Welcome to **OrientDB** - the First Multi-Model Open Source NoSQL DBMS that brings together the power of graphs and the flexibility of documents into one scalable high-performance operational database.
 
 This wiki is the main source of documentation for developers working with (or contributing to) the OrientDB Open Source project. If this is your first time hearing about OrientDB, we recommend starting with the [Orient Technologies](http://www.orientechnologies.com) website.
 
