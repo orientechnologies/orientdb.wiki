@@ -9,24 +9,24 @@ OrientDB supports a subset of SQL, so importing a database created as "Relationa
 Where the relationship is between Post and comment as One-2-Many.
 
 ```
-    TABLE POST:
-    +----+----------------+
-    | id | title          |
-    +----+----------------+
-    | 10 | NoSQL movement |
-    | 20 | New OrientDB   |
-    +----+----------------+
+TABLE POST:
++----+----------------+
+| id | title          |
++----+----------------+
+| 10 | NoSQL movement |
+| 20 | New OrientDB   |
++----+----------------+
 
-    TABLE COMMENT:
-    +----+--------+--------------+
-    | id | postId | text         |
-    +----+--------+--------------+
-    |  0 |   10   | First        |
-    |  1 |   10   | Second       |
-    | 21 |   10   | Another      |
-    | 41 |   20   | First again  |
-    | 82 |   20   | Second Again |
-    +----+--------+--------------+
+TABLE COMMENT:
++----+--------+--------------+
+| id | postId | text         |
++----+--------+--------------+
+|  0 |   10   | First        |
+|  1 |   10   | Second       |
+| 21 |   10   | Another      |
+| 41 |   20   | First again  |
+| 82 |   20   | Second Again |
++----+--------+--------------+
 ```
 
 - [Import using the Document Model (relationships as links)](Import-RDBMS-to-Document-Model)

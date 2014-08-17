@@ -11,24 +11,24 @@ For the sake of simplicity consider your Relational database having just these t
 Where the relationship is between Post and comment as One-2-Many.
 
 ```
-    TABLE POST:
-    +----+----------------+
-    | id | title          |
-    +----+----------------+
-    | 10 | NoSQL movement |
-    | 20 | New OrientDB   |
-    +----+----------------+
+TABLE POST:
++----+----------------+
+| id | title          |
++----+----------------+
+| 10 | NoSQL movement |
+| 20 | New OrientDB   |
++----+----------------+
 
-    TABLE COMMENT:
-    +----+--------+--------------+
-    | id | postId | text         |
-    +----+--------+--------------+
-    |  0 |   10   | First        |
-    |  1 |   10   | Second       |
-    | 21 |   10   | Another      |
-    | 41 |   20   | First again  |
-    | 82 |   20   | Second Again |
-    +----+--------+--------------+
+TABLE COMMENT:
++----+--------+--------------+
+| id | postId | text         |
++----+--------+--------------+
+|  0 |   10   | First        |
+|  1 |   10   | Second       |
+| 21 |   10   | Another      |
+| 41 |   20   | First again  |
+| 82 |   20   | Second Again |
++----+--------+--------------+
 ```
 
 Since the Relational Model hasn't Object Oriented concepts you can create a class per table in OrientDB. Furthermore in the RDBMS references One-2-Many are inverted from the target table to the source one. In OrientDB the Object Oriented model is respected and you've a collection of links from POST to COMMENT instances.

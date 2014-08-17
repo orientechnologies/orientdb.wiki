@@ -124,10 +124,10 @@ OrientDB supports two kinds of relationships: *referenced* and *embedded*. Orien
 Relationships in OrientDB are managed natively without computing costly JOINs as in a Relational DBMS. In fact, OrientDB stores the direct link(s) to the target objects of the relationship. This boosts up the load of entire graph of connected objects like in Graph and Object DBMSs.
 Example:
 ```
-                      customer
-      Record A     ------------->    Record B
-    CLASS=Invoice                 CLASS=Customer
-      RID=5:23                       RID=10:2
+                  customer
+  Record A     ------------->    Record B
+CLASS=Invoice                 CLASS=Customer
+  RID=5:23                       RID=10:2
 ```
 
 <b>Record A</b> will contain the *reference* to **Record B** in the property called "customer". Note that both records are reachable by other records since they have a [RecordID](#RecordID).
@@ -148,10 +148,10 @@ This kind of relationships are expressed using the collection of links such as:
 
 Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). It can be represented like the [UML Composition relationship](http://en.wikipedia.org/wiki/Class_diagram#Composition). The embedded record will not have an own [RecordID](#RecordID), since it can't be directly referenced by other records. It's only accessible through the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
 ```
-                      address
-      Record A     <>---------->   Record B
-    CLASS=Account               CLASS=Address
-      RID=5:23                     NO RID!
+                  address
+  Record A     <>---------->   Record B
+CLASS=Account               CLASS=Address
+  RID=5:23                     NO RID!
 ```
 <b>Record A</b> will contain the entire **Record B** in the property called "address". **Record B** can be reached only by traversing the container record.
 

@@ -21,25 +21,25 @@ This tutorial is focused on Windows so you have to download *procrun*. [Procrun]
 The content of the archive is depicted below:
 
 ```
-    commons-daemon-1.0.7-bin-windows
-    |
-    \---amd64
-        |
-        \---prunsrv.exe
-    |
-    \---ia64
-        |
-        \---prunsrv.exe
-    |
-    \---LICENCE.txt
-    |
-    \---NOTICE.txt
-    |
-    \---prunmgr.exe
+commons-daemon-1.0.7-bin-windows
+|
+\---amd64
     |
     \---prunsrv.exe
+|
+\---ia64
     |
-    \---RELEASE-NOTES.txt
+    \---prunsrv.exe
+|
+\---LICENCE.txt
+|
+\---NOTICE.txt
+|
+\---prunmgr.exe
+|
+\---prunsrv.exe
+|
+\---RELEASE-NOTES.txt
 ```
 
 **prunmgr** is a GUI application for monitoring and configuring Windows services wrapped with procrun. **prunsrv** is a service application for running applications as services. It can convert any application (not just Java applications) to run as a service. The directory **amd64** contains a version of **prunsrv** for x86-64 machines while the directory **ia64** contains a version of **prunsrv** for Itanium 64 machines.

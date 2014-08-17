@@ -22,12 +22,12 @@ The most important thing on tuning is assuring the memory settings are correct. 
 For example if you can assign maximum 8GB to the Java process, it's usually better assigning small heap and large disk cache buffer (off-heap memory). So rather than:
 
 ```
-    java -Xmx8g ...
+java -Xmx8g ...
 ```
 
 You could instead try this:
 ```
-    java -Xmx800m -Dstorage.diskCache.bufferSize=7200 ...
+java -Xmx800m -Dstorage.diskCache.bufferSize=7200 ...
 ```
 
 The **storage.diskCache.bufferSize** setting (with old "local" storage it was **file.mmap.maxMemory**) is in MB and tells how much memory to use for [Disk Cache](plocal-storage-disk-cache) component. By default is 4GB.
@@ -114,7 +114,7 @@ database.open("admin", "admin");
 
 If you see a lot of messages like:
 ```
-    WARNING: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level
+WARNING: Connection re-acquired transparently after XXXms and Y retries: no errors will be thrown at application level
 ```
 means that probably default timeouts are too low and server side operation need more time to complete. It's strongly suggested you enlarge your timeout only after tried to enlarge the [Network Connection Pool](#Network_Connection_Pool). The timeout parameters to tune are:
 - <code>network.lockTimeout</code>, the timeout in ms to acquire a lock against a channel. The default is 15 seconds.
@@ -227,7 +227,7 @@ If you need to group operations to speed up remote execution in a logical transa
 
 Via JVM configuration:
 ```
-    java ... -Dtx.useLog=false ...
+java ... -Dtx.useLog=false ...
 ```
 or via API:
 ```java

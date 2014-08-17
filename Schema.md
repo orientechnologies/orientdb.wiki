@@ -92,10 +92,10 @@ OrientDB supports two types of relationships: **referenced** and **embedded**.
 
 OrientDB uses a direct **link** to the referenced record(s) without the need of costly JOINs of the Relational world. Example:
 ```
-                      customer
-      Record A     ------------->    Record B
-    CLASS=Invoice                 CLASS=Customer
-      RID=5:23                       RID=10:2
+                  customer
+  Record A     ------------->    Record B
+CLASS=Invoice                 CLASS=Customer
+  RID=5:23                       RID=10:2
 ```
 **Record A** will contain the *reference* to the **Record B** in the property called "customer". Note that both records are reachable by any other records since they have a [RecordID](Concepts#recordid).
 #### 1-1 and N-1 referenced relationships
@@ -135,7 +135,7 @@ db.getMetadata().getSchema().save();
 
 Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). The embedded record will not have a own [RecordID](Concepts#recordid) since it can't be directly referenced by other records. It's only accessible via the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
 ```java
-                  address
+              address
   Record A     <>---------->   Record B
 CLASS=Account               CLASS=Address
   RID=5:23                     NO RID!

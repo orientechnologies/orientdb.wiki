@@ -16,7 +16,7 @@ A typical log record has some information about the event and a date. Follows th
 
 Now let's create a tree (that is a directed, non cyclic graph) to group the Log records based on the granularity we need. Example:
 ```
-    Year -> month (map) -> Month -> day (map) -> Day -> hour  (map) -> Hour
+Year -> month (map) -> Month -> day (map) -> Day -> hour  (map) -> Hour
 ```
 Where Year, Month, Day and Hour are vertex classes. Each Vertex links the other Vertices of smaller type. The links should be handled using a Map to make easier the writing of queries.
 

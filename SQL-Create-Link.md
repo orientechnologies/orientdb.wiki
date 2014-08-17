@@ -13,24 +13,24 @@ Post 1 ---> * Comment
 In a Relational database you'll have something like that:
 
 ```
-    Table Post
-    +----+----------------+
-    | Id | Title          |
-    +----+----------------+
-    | 10 | NoSQL movement |
-    | 20 | New OrientDB   |
-    +----+----------------+
+Table Post
++----+----------------+
+| Id | Title          |
++----+----------------+
+| 10 | NoSQL movement |
+| 20 | New OrientDB   |
++----+----------------+
 
-    Table Comment
-    +----+--------+--------------+
-    | Id | PostId | Text         |
-    +----+--------+--------------+
-    |  0 |   10   | First        |
-    |  1 |   10   | Second       |
-    | 21 |   10   | Another      |
-    | 41 |   20   | First again  |
-    | 82 |   20   | Second Again |
-    +----+--------+--------------+
+Table Comment
++----+--------+--------------+
+| Id | PostId | Text         |
++----+--------+--------------+
+|  0 |   10   | First        |
+|  1 |   10   | Second       |
+| 21 |   10   | Another      |
+| 41 |   20   | First again  |
+| 82 |   20   | Second Again |
++----+--------+--------------+
 ```
 
 Using OrientDB, instead, you have direct relationship as in your object model. So the navigation is from *Post* to *Comment* and not viceversa as for Relational model. For this reason you need to create a link as **INVERSE**.

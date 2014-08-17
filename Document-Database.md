@@ -2,14 +2,14 @@
 
 To use the Document API include the following jars in your classpath:
 ```
-    orient-commons-*.jar
-    orientdb-core-*.jar
+orient-commons-*.jar
+orientdb-core-*.jar
 ```
 
 If you're using the Document Database interface connected to a remote server (not local/embedded mode) include also:
 ```
-    orientdb-client-*.jar
-    orientdb-enterprise-*.jar
+orientdb-client-*.jar
+orientdb-enterprise-*.jar
 ```
 
 # Introduction

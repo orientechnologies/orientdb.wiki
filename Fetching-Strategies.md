@@ -4,19 +4,19 @@ OrientDB supports fetching strategies by using the **Fetch Plans**. Fetch Plans 
 
 Example:
 ```
-    Invoice
-     3:100
-       |
-       | customer
-       +---------> Customer
-       |            5:233
-       | address            city            country
-       +---------> Address---------> City ---------> Country
-       |            10:1             11:2             12:3
-       |
-       | orders
-       +--------->* [OrderItem OrderItem OrderItem]
-                    [  8:12      8:19      8:23   ]
+Invoice
+ 3:100
+   |
+   | customer
+   +---------> Customer
+   |            5:233
+   | address            city            country
+   +---------> Address---------> City ---------> Country
+   |            10:1             11:2             12:3
+   |
+   | orders
+   +--------->* [OrderItem OrderItem OrderItem]
+                [  8:12      8:19      8:23   ]
 ```
 
 By default OrientDB loads all the linked records in lazy way. So in this example the linked "customer", "city" and "orders" fields are not loaded until are traversed. If you need the entire tree it could be slow the lazy loading of every single linked records. In this case it would need 7 different loads. If the database is open on a remote server they are 7 different network calls.
