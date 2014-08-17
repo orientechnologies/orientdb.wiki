@@ -38,13 +38,13 @@ Download the Benchmark PDF <a href="https://docs.google.com/viewer?a=v&pid=sites
 
 Yes. OrientDB is totally written in [Java](http://en.wikipedia.org/wiki/Java_%28programming_language%29) and can run on any platform without configuration and installation. The Full Server distribution is about 1Mb without the demo database. Do you develop with a language different than Java? No problem, take a look at the [Programming Language Binding](https://github.com/orientechnologies/orientdb/wiki/Programming-Language-Bindings).
 
-## Professional services
+## Professional Services
 
 OrientDB is free for any use (Apache 2 license). If you are in production don't miss the [professional support service](http://orientechnologies.com/support.htm). For courses and training look at the [on-line course catalog](http://orientechnologies.com/training.htm).
 
-## Know more
+## OrientDB Community
 
-Start to learn about OrientDB from the [WiKi Main page](https://github.com/orientechnologies/orientdb/wiki.md). For any questions visit the [OrientDB Community Group](http://www.orientdb.org/community-group.htm). Need help? Go to the [Online support](http://chat.stackoverflow.com/rooms/6625/orientdb.md). Do you want to hear about OrientDB in a conference? Take a look at the [Events](https://github.com/orientechnologies/orientdb/wiki/.md) page.
+Start to learn about OrientDB from the [WiKi Main page](https://github.com/orientechnologies/orientdb/wiki). For any questions visit the [OrientDB Community Group](http://www.orientdb.org/community-group.htm). Need help? Go to the [Online support](http://chat.stackoverflow.com/rooms/6625/orientdb). Do you want to hear about OrientDB at a conferenceor meetup? Take a look at the [Events](https://github.com/orientechnologies/orientdb/wiki) page.
 
 [![](http://mac.softpedia.com/base_img/softpedia_free_award_f.gif)](http://mac.softpedia.com/get/Developer-Tools/Orient.shtml)
 
@@ -64,7 +64,7 @@ Start to learn about OrientDB from the [WiKi Main page](https://github.com/orien
 </script>
 
 
-## OrientDB Community
+## Need Assistance? 
+
 If you have any questions or need assistance with OrientDB, please let us know.  
 Check out our [Get in Touch](Get-in-Touch) page for different ways of getting in touch with us.
-
