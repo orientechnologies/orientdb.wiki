@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://github.com/orientechnologies/orientdb/wiki">Home</a> - <a href="https://github.com/orientechnologies/orientdb/wiki/Download">Download</a> - <a href="http://orientechnologies.com/support.htm">Professional Support</a> - <a href="http://orientechnologies.com/training.htm">Courses</a> - <a href="https://github.com/orientechnologies/orientdb/wiki/Team">Team</a></p>
+<a href="http://www.orientechnologies.com/docs">Home</a> - <a href="https://github.com/orientechnologies/orientdb/wiki/Download">Download</a> - <a href="http://orientechnologies.com/support.htm">Professional Support</a> - <a href="http://orientechnologies.com/training.htm">Courses</a> - <a href="https://github.com/orientechnologies/orientdb/wiki/Team">Team</a></p>
 <p align="center">Copyright (C) <a href="http://orientechnologies.com">Orient Technologies LTD</a> - All rights reserved.</p>
 <script>
   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
