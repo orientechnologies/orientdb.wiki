@@ -41,6 +41,8 @@ SELECT B.location FROM Customer A, Address B, CustomerAddress C WHERE A.name = '
 ```
 
 ### The problem with JOINS
+With document and relational DBMS, the more data you have, the slower the database will be. Joins have a heavy runtime cost. Instead, OrientDB handles relationships as physical links to the records, assigned only once, when the edge is created O(1). Compare this to an RDBMS that “computes“ the relationship every single time you query a database O(LogN). With OrientDB, traversing speed is not affected by the database size. It is always constant, whether for one record or 100 billion records. This is critical in the age of Big Data.
+
 Looking for an ID at runtime, every time you execute a query and foreach record it could be very very expensive! The first optimization is using indexes. Indexes speed up searches, but they slow down `INSERT`, `UPDATE` and `DELETE` operations.  Furthermore, they occupy substantial space on disk and in memory. And are we sure the lookup into an index is so fast? Let's try to understand how indexes work.
 
 ### Do indexes solve the problem with JOIN?
