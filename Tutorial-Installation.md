@@ -36,16 +36,11 @@ The Mac OS X, Linux, and UNIX based operating systems typically require you to c
     > chmod -R 777 config
 
 
-### Application Servers
+### Other resources
 To learn more about how to install OrientDB on specific environment please follow the guide below:
 - [Install on Linux Ubuntu](http://famvdploeg.com/blog/2013/01/setting-up-an-orientdb-server-on-ubuntu/)
 - [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
 - [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
+- [Install on Ubuntu 12.04 VPS (DigitalOcean)](https://www.digitalocean.com/community/articles/how-to-install-and-use-orientdb-on-an-ubuntu-12-04-vps)
 - [Install as service on Unix, Linux and MacOSX](Unix-Service.md)
 - [Install as service on Windows](Windows-Service.md)
-
-
-### Other resources
-- [Install on Ubuntu 12.04 VPS](https://www.digitalocean.com/community/articles/how-to-install-and-use-orientdb-on-an-ubuntu-12-04-vps)
-
-
