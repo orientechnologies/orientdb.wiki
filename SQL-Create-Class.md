@@ -47,7 +47,7 @@ CREATE CLASS Car CLUSTER 10
 
 ## Abstract class
 
-Create the class 'Person' as [ABSTRACT](ABSTRACT.md)Concepts#abstract_classabstract]]:
+Create the class 'Person' as [ABSTRACT](Concepts.md#abstract-class):
 ```sql
 CREATE CLASS Person ABSTRACT
 ```
