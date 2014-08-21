@@ -211,7 +211,7 @@ OrientDB has its own [URL](http://en.wikipedia.org/wiki/Uniform_Resource_Locator
 
 Where:
 - **db-name** is the database name and depends on the engine used (see below)
-- **[engine](http://code.google.com/p/orient/wiki/JavaAPI#Engines)** can be:
+- **engine** can be:
 
 |Engine|Description|Example|
 |------|-----------|-------|
