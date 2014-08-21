@@ -87,8 +87,8 @@ If you know Object-Orientation you already know what is an abstract class. For a
 - http://en.wikipedia.org/wiki/Abstract_type
 - http://docs.oracle.com/javase/tutorial/java/IandI/abstract.html
 For our purpose, we can sum up an abstract class as:
-- A class that can't have instances
 - A class used as a foundation for defining other classes (eventually, concrete classes)
+- A class that can't have instances
 
 To create a new abstract class look at [SQL Create Class](SQL-Create-Class.md#wiki-Abstract_class).
 
@@ -147,7 +147,7 @@ This kind of relationships are expressed using the collection of links such as:
 
 - **LINKLIST**, as an ordered list of links
 - **LINKSET**, as an unordered set of links. It doesn't accepts duplicates
-- **LINKMAP**, as an ordered map of links with key a **String**. It doesn't accepts duplicated keys
+- **LINKMAP**, as an ordered map of links with **String** as key type. Keys doesn't accepts duplicated
 
 ### Embedded relationships
 
@@ -187,7 +187,7 @@ In OrientDB, all Graph Model edges (connections between vertices) are bi-directi
 
 A database is an interface to access the real [Storage](#Storage). The database understands high-level concepts like Queries, Schemas, Metadata, Indexes, etc. OrientDB also provides multiple database types. Take a look at the [Database types](Java-API.md#wiki-Database_types) to learn more about them.
 
-Each server or JVM can handle multiple database instances, but the database name must be UNIQUE. So you can't manage 2 databases named "customer" in 2 different directories at the same time. To handle this case use the $ (dollar) as separator instead of / (slash). OrientDB will bind the entire name, so it will be unique, but at the file system level it will convert $ with / allowing multiple databases with the same name in different paths. Example:
+Each server or JVM can handle multiple database instances, but the database name must be UNIQUE. So you can't manage 2 databases named "customer" in 2 different directories at the same time. To handle this case use the `$` (dollar) as separator instead of `/` (slash). OrientDB will bind the entire name, so it will be unique, but at the file system level it will convert `$` with `/` allowing multiple databases with the same name in different paths. Example:
 
 ```
 test$customers -> test/customers
@@ -215,9 +215,9 @@ Where:
 
 |Engine|Description|Example|
 |------|-----------|-------|
-|[plocal](Paginated-Local-Storage)|This engine writes to the file system to store data. There is a LOG of changes to restore the storage in case of crash.|`plocal:C:/temp/databases/petshop/petshop`|
+|[plocal](Paginated-Local-Storage)|This engine writes to the file system to store data. There is a LOG of changes to restore the storage in case of crash.|`plocal:/temp/databases/petshop/petshop`|
 |[memory](Memory-storage)|Open a database completely in memory|`memory:petshop`|
-|remote|The storage will be opened via remote network connection. It requires a OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: <code>remote:&lt;server&gt;:[&lt;port&gt;]/db-name</code>. The port is optional and defaults to 2424.|`remote:localhost/petshop`|
+|remote|The storage will be opened via remote network connection. It requires an OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: `remote:<server>:[<port>]/db-name`. The port is optional and defaults to 2424.|`remote:localhost/petshop`|
 
 ### Database usage
 
