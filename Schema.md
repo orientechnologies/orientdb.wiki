@@ -18,9 +18,9 @@ OSchema schema = database.getMetadata().getSchema();
 
 A Class is a concept taken from the Object Oriented paradigm. In OrientDB defines a type of record. It's the closest concept to a Relational DBMS Table. Class can be schema-less, schema-full or mixed.
 
-A class can inherit from another shaping a tree of classes. [means that the sub-class extends the parent one inheriting all the attributes as they was own.
+A class can inherit from another, shaping a tree of classes. This means that the sub-class extends the parent one inheriting all the attributes.
 
-Each class has its clusters that can be logical (by default) or physical. A class must have at least one cluster defined (as its default cluster), but can support multiple ones. In this case By default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters.
+Each class has its clusters that can be logical (by default) or physical. A class must have at least one cluster defined (as its default cluster), but can support multiple ones. In this case by default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters.
 
 When you create a new class by default a new physical cluster is created with the same name of the class in lower-case.
 
@@ -28,7 +28,8 @@ When you create a new class by default a new physical cluster is created with th
 
 Each class contains one or more properties. This mode is similar to the classic Relational DBMS approach where you define tables before storing records.
 
-Example of creation of Account class. By default a new [#Inheritance](#Inheritance)Concepts#physical_clusterphysicalcluster]] will be created to keep the class instances:
+Example of creation of Account class. By default a new [Cluster](Concepts#cluster] will be created to keep the class instances:
+
 ```java
 OClass account = database.getMetadata().getSchema().createClass("Account");
 ```
@@ -64,6 +65,7 @@ Properties are the fields of the class. In this guide Property is synonym of Fie
 ### Create the Class property
 
 Once the class has been created, you can define fields (properties). Below an example:
+
 ```java
 OClass account = database.getMetadata().getSchema().createClass("Account");
 account.createProperty("id", OType.INTEGER);
@@ -79,6 +81,7 @@ database.getMetadata().getSchema().getClass("Account").dropProperty("name");
 ```
 
 The dropped property will not be removed from records unless you explicitly delete them using the [SQL UPDATE + REMOVE statement](SQL-Update.md). Example:
+
 ```java
 database.getMetadata().getSchema().getClass("Account").dropProperty("name");
 database.command(new OCommandSQL("UPDATE Account REMOVE name")).execute();
@@ -91,8 +94,9 @@ OrientDB supports two types of relationships: **referenced** and **embedded**.
 #### Referenced relationships
 
 OrientDB uses a direct **link** to the referenced record(s) without the need of costly JOINs of the Relational world. Example:
+
 ```
-      customer
+                  customer
   Record A     ------------->    Record B
 CLASS=Invoice                 CLASS=Customer
   RID=5:23                       RID=10:2
@@ -101,6 +105,7 @@ CLASS=Invoice                 CLASS=Customer
 #### 1-1 and N-1 referenced relationships
 
 1-1 and N-1 referenced relationships are expressed using the **LINK** type.
+
 ```java
 OClass customer= database.getMetadata().getSchema().createClass("Customer");
 customer.createProperty("name", OType.STRING);
@@ -119,6 +124,7 @@ In this case records of class "Invoice" will link to a record of class "Customer
 - **LINKMAP** as an ordered map of links with **String** key. It doesn't accept duplicated keys
 
 Example of a 1-N relationship between the classes Order and OrderItem:
+
 ```java
 OClass orderItem = db.getMetadata().getSchema().createClass("OrderItem");
 orderItem.createProperty("id", OType.INTEGER);
@@ -134,8 +140,8 @@ db.getMetadata().getSchema().save();
 #### Embedded relationships
 
 Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). The embedded record will not have a own [RecordID](Concepts.md#recordid) since it can't be directly referenced by other records. It's only accessible via the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
-```java
-  address
+```
+                  address
   Record A     <>---------->   Record B
 CLASS=Account               CLASS=Address
   RID=5:23                     NO RID!
@@ -149,6 +155,7 @@ SELECT FROM account WHERE address.city = 'Rome'
 #### 1-1 and N-1 referenced relationships
 
 1-1 and N-1 referenced relationships are expressed using the **EMBEDDED** type.
+
 ```java
 OClass address = database.getMetadata().getSchema().createClass("Address");
 
@@ -201,13 +208,14 @@ profile.createProperty("registeredOn", OType.DATE).setMin("2010-01-01 00:00:00")
 profile.createProperty("lastAccessOn", OType.DATE).setMin("2010-01-01 00:00:00");
 ```
 
-#### Indexes as constrains
+#### Indexes as constraints
 
-To let to a property value to be UNIQUE use the UNIQUE index as constraint:
+To let a property value to be UNIQUE use the UNIQUE index as constraint:
 ```java
 profile.createIndex("EmployeeId", OClass.INDEX_TYPE.UNIQUE, "id");
 ```
 To let to a group of properties to be UNIQUE create a composite index made of multiple fields:
+
 Creation of composite index:
 ```java
 profile.createIndex("compositeIdx", OClass.INDEX_TYPE.NOTUNIQUE, "name", "surname");
