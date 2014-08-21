@@ -65,7 +65,7 @@ Open the file **orientdb-server-config.xml** and add or update these lines at th
 <entry value="fine" name="log.file.level" />
 ```
 
-### = At startup
+### At startup
 
 Set the system property *"log.console.level"* and *"log.file.level"* to the levels you want using the -D parameter of java.
 
