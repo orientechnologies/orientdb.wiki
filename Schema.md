@@ -139,7 +139,7 @@ db.getMetadata().getSchema().save();
 ```
 #### Embedded relationships
 
-Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). The embedded record will not have a own [RecordID](Concepts.md#recordid) since it can't be directly referenced by other records. It's only accessible via the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
+Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the reference. The embedded record will not have a own [RecordID](Concepts.md#recordid) since it can't be directly referenced by other records. It's only accessible via the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
 ```
                   address
   Record A     <>---------->   Record B
