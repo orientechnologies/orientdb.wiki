@@ -213,13 +213,11 @@ Where:
 - **db-name** is the database name and depends on the engine used (see below)
 - **[engine](http://code.google.com/p/orient/wiki/JavaAPI#Engines)** can be:
 
-<table>
-  <tr><th>Engine</th><th>Description</th><th>Example</th></tr>
-  <tr><td>remote</td><td>The storage will be opened via remote network connection. It requires a OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: <code>remote:&lt;server&gt;:[&lt;port&gt;]/db-name</code>. The port is optional and defaults to 2424.</td><td><code>remote:localhost/petshop</code></td></tr>
-  <tr><td>local</td><td>Direct access via the local File System using the path. In this configuration OrientDB runs as embedded. The database can't be opened by multiple processes (if you want this you have to use "remote" instead). It's the fastest access because it avoids any network connection and transfers. If you plan on using the database in either embedded server or distributed (Hazelcast) mode, make sure it either resides in <code>$ORIENT_HOME/databases</code> or it has a symbolic link in that same folder. If you only use direct local/embedded protocol you can place the database anywhere.</td><td><code>local:C:/temp/databases/petshop/petshop</code></td></tr>
-  <tr><td>plocal</td><td>This engine is similar to <code>local</code> in that it uses the local file system to store data. Data doesn't reside on data segments but on cluster files. It supports compression (by default uses Google Snappy or GZip). Furthermore there is a LOG of changes to restore the storage in case of crash, so all in all <code>plocal</code> is much safer than <code>local</code>.</td><td><code>plocal:C:/temp/databases/petshop/petshop</code></td></tr>
-  <tr><td>memory</td><td>Open a database completely in memory</td><td><code>memory:petshop</code></td></tr>
-</table>
+|Engine|Description|Example|
+|------|-----------|-------|
+|[plocal](Paginated-Local-Storage)|This engine writes to the file system to store data. There is a LOG of changes to restore the storage in case of crash.|`plocal:C:/temp/databases/petshop/petshop`|
+|[memory](Memory-storage)|Open a database completely in memory|`memory:petshop`|
+|remote|The storage will be opened via remote network connection. It requires a OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: <code>remote:&lt;server&gt;:[&lt;port&gt;]/db-name</code>. The port is optional and defaults to 2424.|`remote:localhost/petshop`|
 
 ### Database usage
 
