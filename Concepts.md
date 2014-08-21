@@ -46,7 +46,7 @@ Documents are the most flexible record available in OrientDB. They are softly ty
   ]
 }
 ```
-OrientDB Documents support complex [relationships](Concepts.md#Relationships). From a programmer's perspective this can be seen as a sort of persistent Map<String,Object>.
+OrientDB Documents support complex [relationships](Concepts.md#relationships). From a programmer's perspective this can be seen as a sort of persistent Map<String,Object>.
 
 #### Flat
 
@@ -77,9 +77,9 @@ A Class is a concept taken from the [Object Oriented paradigm](http://en.wikiped
 
 A class can inherit from another, creating a tree of classes. [Inheritance](http://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) means that the sub-class extends the parent one, inheriting all the attributes.
 
-Each class has its own [clusters](Concepts.md#Cluster). A class must have at least one cluster defined (its default cluster), but can support multiple ones. In this case by default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters.
+Each class has its own [clusters](Concepts.md#cluster). A class must have at least one cluster defined (its default cluster), but can support multiple ones. In this case by default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters.
 
-When you create a new class by default a new [physical cluster](Concepts.md#Physical_Cluster) is created with the same name of the class in lowercase.
+When you create a new class by default a new [physical cluster](Concepts.md#physical_cluster) is created with the same name of the class in lowercase.
 
 ### Abstract Class
 
@@ -90,7 +90,7 @@ For our purpose, we can sum up an abstract class as:
 - A class used as a foundation for defining other classes (eventually, concrete classes)
 - A class that can't have instances
 
-To create a new abstract class look at [SQL Create Class](SQL-Create-Class.md#wiki-Abstract_class).
+To create a new abstract class look at [SQL Create Class](SQL-Create-Class.md#abstract-class).
 
 Abstract classes are essential to support Object Orientation without the typical spamming of the database with always empty auto-created clusters.
 _NOTE: available since 1.2.0_
@@ -135,7 +135,7 @@ CLASS=Invoice                 CLASS=Customer
   RID=5:23                       RID=10:2
 ```
 
-<b>Record A</b> will contain the *reference* to **Record B** in the property called "customer". Note that both records are reachable by other records since they have a [RecordID](Concepts.md#RecordID).
+<b>Record A</b> will contain the *reference* to **Record B** in the property called "customer". Note that both records are reachable by other records since they have a [RecordID](Concepts.md#recordid).
 
 #### 1-1 and N-1 referenced relationships
 
@@ -151,7 +151,7 @@ This kind of relationships are expressed using the collection of links such as:
 
 ### Embedded relationships
 
-Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](Concepts.md#Referenced_relationships). It can be represented like the [UML Composition relationship](http://en.wikipedia.org/wiki/Class_diagram#Composition). The embedded record will not have an own [RecordID](Concepts.md#RecordID), since it can't be directly referenced by other records. It's only accessible through the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
+Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the reference. It can be represented like the [UML Composition relationship](http://en.wikipedia.org/wiki/Class_diagram#Composition). The embedded record will not have an own [RecordID](Concepts.md#recordid), since it can't be directly referenced by other records. It's only accessible through the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
 
 ```
                    address
@@ -185,7 +185,7 @@ In OrientDB, all Graph Model edges (connections between vertices) are bi-directi
 
 ## Database
 
-A database is an interface to access the real [Storage](Concepts.md#Storage). The database understands high-level concepts like Queries, Schemas, Metadata, Indexes, etc. OrientDB also provides multiple database types. Take a look at the [Database types](Java-API.md#wiki-Database_types) to learn more about them.
+A database is an interface to access the real [Storage](Concepts.md#storage). The database understands high-level concepts like Queries, Schemas, Metadata, Indexes, etc. OrientDB also provides multiple database types. Take a look at the [Database types](Java-API.md#database-types) to learn more about them.
 
 Each server or JVM can handle multiple database instances, but the database name must be UNIQUE. So you can't manage 2 databases named "customer" in 2 different directories at the same time. To handle this case use the `$` (dollar) as separator instead of `/` (slash). OrientDB will bind the entire name, so it will be unique, but at the file system level it will convert `$` with `/` allowing multiple databases with the same name in different paths. Example:
 
@@ -215,8 +215,8 @@ Where:
 
 |Engine|Description|Example|
 |------|-----------|-------|
-|[plocal](Paginated-Local-Storage)|This engine writes to the file system to store data. There is a LOG of changes to restore the storage in case of crash.|`plocal:/temp/databases/petshop/petshop`|
-|[memory](Memory-storage)|Open a database completely in memory|`memory:petshop`|
+|[plocal](Paginated-Local-Storage.md)|This engine writes to the file system to store data. There is a LOG of changes to restore the storage in case of crash.|`plocal:/temp/databases/petshop/petshop`|
+|[memory](Memory-storage.md)|Open a database completely in memory|`memory:petshop`|
 |remote|The storage will be opened via remote network connection. It requires an OrientDB Server up and running. In this mode, the database is shared among multiple clients. Syntax: `remote:<server>:[<port>]/db-name`. The port is optional and defaults to 2424.|`remote:localhost/petshop`|
 
 ### Database usage
