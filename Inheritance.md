@@ -9,26 +9,28 @@ OrientDB needs to know the relationships between the class inheritance. Note tha
 Example:
 ```java
 OClass account = database.getMetadata().getSchema().createClass("Account");
-OClass company = database.getMetadata().getSchema().createClass("Company").setSuperClass(account);
+OClass company = database.getMetadata().getSchema().createClass("Company")
+                  .setSuperClass(account);
 ```
 
 ## Polymorphic Queries
 
-By default all the query are polymorphics. Using the example above with this SQL query:
-```java
+By default all the queries are polymorphics. Using the example above with this SQL query:
+
+```sql
 SELECT FROM account WHERE name = 'Google'
 ```
 Will be returned all the instances of Account and Company classes that has the property name equals to "Google".
 
 ## How it works
 
-Consider this example. We have 3 classes, with the cluster-id between paranthesis:
+Consider this example. We have 3 classes, with the cluster-id between parenthesis:
 
 ```
 Account(10) <|--- Company (13) <|--- OrientTechnologiesGroup (27)
 ```
 
-OrientDB, by default, creates a separate cluster for each class (NOTE: *pay attention that by default is "logical". To improve performance use physical cluster!*).
+OrientDB, by default, creates a separate cluster for each class.
 
 This cluster is indicated by the "**defaultClusterId**" property in OClass class and indicates the cluster used by default when not specified. However the OClass has the property "**clusterIds**" (as int[]) that contains all the clusters able to host the records of that class.
 
@@ -38,8 +40,8 @@ When you execute a query against a class, OrientDB limits the result sets only t
 
 In this way when you execute this:
 
-```java
+```sql
 SELECT FROM Account WHERE name.toUpperCase() = 'GOOGLE'
 ```
 
-Will returns all the records for "GOOGLE" contained in all the three classes because for the class "Account" OrientDB searches inside the clusters 10, 13 and 27 following the inheritance specified in the schema.
+Will return all the records for "GOOGLE" contained in all the three classes because for the class "Account" OrientDB searches inside the clusters 10, 13 and 27 following the inheritance specified in the schema.
