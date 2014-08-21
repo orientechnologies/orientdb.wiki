@@ -19,7 +19,7 @@ Invoice
                 [  8:12      8:19      8:23   ]
 ```
 
-By default OrientDB loads all the linked records in lazy way. So in this example the linked "customer", "city" and "orders" fields are not loaded until are traversed. If you need the entire tree it could be slow the lazy loading of every single linked records. In this case it would need 7 different loads. If the database is open on a remote server they are 7 different network calls.
+By default OrientDB loads all the linked records in lazy way. So in this example the linked "customer", "city" and "orders" fields are not loaded until are traversed. If you need the entire tree it could be slow the lazy loading of every single linked record. In this case it would need 7 different loads. If the database is open on a remote server they are 7 different network calls.
 
 This is the reason why OrientDB supports custom fetching strategies using the **Fetch Plans**.  The aim of fetch plans is to pre-load connected records in one shot.
 
@@ -46,7 +46,7 @@ The syntax is:
 ```
 
 Where:
-- **fieldPath**, is the field name path, expected in dot dotation, starting from the root record or the wildcard <code>*</code> for "any" field
+- **fieldPath**, is the field name path, expected in dot notation, starting from the root record or the wildcard <code>*</code> for "any" field
 - **depth-level**, is the deep level requested:
  - 0 = Load only current record,
  - 1-N = load only the first-Nth connected record,
@@ -57,12 +57,12 @@ To express multiple rules separate them by spaces.
 
 Examples with the record tree above:
 - <code>"*:-1"</code>: fetches the entire tree recursively
-- <code>"*:-1 orders:0"</code>: fetches all the records recursevly but the "orders" field in root class. Note that in "orders" field will be loaded only its direct content (only records 8:12,8:19,8:23, none of other records inside them will be loaded).
+- <code>"*:-1 orders:0"</code>: fetches all the records recursively but the "orders" field in root class. Note that in "orders" field will be loaded only its direct content (only records 8:12,8:19,8:23, none of other records inside them will be loaded).
 - <code>"*:0 address.city.country:0"</code>: fetches only not-document fields in the root class and address.city.country field  (records 10:1,11:2,12:3).
 
 ## Circular dependencies
 
-OrientDB handles circular dependencies avoid any loop while fetches linked records.
+OrientDB handles circular dependencies to avoid any loop while fetches linking records.
 
 ## Example using the Java APIs
 
