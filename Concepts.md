@@ -1,22 +1,22 @@
 # Basic Concepts
 
-- [Record](Concepts#record)
-  - [RecordID](Concepts#recordid)
-  - [Record version](Concepts#record-version)
-- [Class](Concepts#class)
-  - [Abstract Class](Concepts#abstract-class)
-  - [When to use class or cluster in queries?](Concepts#when-to-use-class-or-cluster-in-queries)
-- [Relationships](Concepts#relationships)
-  - [Referenced relationships](Concepts#referenced-relationships)
-      - [1-1 and N-1 referenced relationships](Concepts#1-1-and-n-1-referenced-relationships)
-      - [1-N and N-M referenced relationships](Concepts#1-n-and-n-m-referenced-relationships)
-  - [Embedded relationships](Concepts#embedded-relationships)
-      - [1-1 and N-1 embedded relationships](Concepts#1-1-and-n-1-embedded-relationships)
-      - [1-N and N-M embedded relationships](Concepts#1-n-and-n-m-embedded-relationships)
-  - [Inverse Relationships](Concepts#inverse-relationships)
-- [Database](Concepts#database)
-  - [Database URL](Concepts#database-url)
-  - [Database Usage](Concepts#database-usage)
+- [Record](Concepts.md#record)
+  - [RecordID](Concepts.md#recordid)
+  - [Record version](Concepts.md#record-version)
+- [Class](Concepts.md#class)
+  - [Abstract Class](Concepts.md#abstract-class)
+  - [When to use class or cluster in queries?](Concepts.md#when-to-use-class-or-cluster-in-queries)
+- [Relationships](Concepts.md#relationships)
+  - [Referenced relationships](Concepts.md#referenced-relationships)
+      - [1-1 and N-1 referenced relationships](Concepts.md#1-1-and-n-1-referenced-relationships)
+      - [1-N and N-M referenced relationships](Concepts.md#1-n-and-n-m-referenced-relationships)
+  - [Embedded relationships](Concepts.md#embedded-relationships)
+      - [1-1 and N-1 embedded relationships](Concepts.md#1-1-and-n-1-embedded-relationships)
+      - [1-N and N-M embedded relationships](Concepts.md#1-n-and-n-m-embedded-relationships)
+  - [Inverse Relationships](Concepts.md#inverse-relationships)
+- [Database](Concepts.md#database)
+  - [Database URL](Concepts.md#database-url)
+  - [Database Usage](Concepts.md#database-usage)
 
 
 ## Record
@@ -46,7 +46,7 @@ Documents are the most flexible record available in OrientDB. They are softly ty
   ]
 }
 ```
-OrientDB Documents support complex [relationships](#Relationships). From a programmer's perspective this can be seen as a sort of persistent Map<String,Object>.
+OrientDB Documents support complex [relationships](Concepts.md#Relationships). From a programmer's perspective this can be seen as a sort of persistent Map<String,Object>.
 
 #### Flat
 
@@ -77,9 +77,9 @@ A Class is a concept taken from the [Object Oriented paradigm](http://en.wikiped
 
 A class can inherit from another, creating a tree of classes. [Inheritance](http://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) means that the sub-class extends the parent one, inheriting all the attributes.
 
-Each class has its own [clusters](#Cluster). A class must have at least one cluster defined (its default cluster), but can support multiple ones. In this case by default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters.
+Each class has its own [clusters](Concepts.md#Cluster). A class must have at least one cluster defined (its default cluster), but can support multiple ones. In this case by default OrientDB will write new records in the default cluster, but reads will always involve all the defined clusters.
 
-When you create a new class by default a new [physical cluster](#Physical_Cluster) is created with the same name of the class in lowercase.
+When you create a new class by default a new [physical cluster](Concepts.md#Physical_Cluster) is created with the same name of the class in lowercase.
 
 ### Abstract Class
 
@@ -135,7 +135,7 @@ CLASS=Invoice                 CLASS=Customer
   RID=5:23                       RID=10:2
 ```
 
-<b>Record A</b> will contain the *reference* to **Record B** in the property called "customer". Note that both records are reachable by other records since they have a [RecordID](#RecordID).
+<b>Record A</b> will contain the *reference* to **Record B** in the property called "customer". Note that both records are reachable by other records since they have a [RecordID](Concepts.md#RecordID).
 
 #### 1-1 and N-1 referenced relationships
 
@@ -151,7 +151,7 @@ This kind of relationships are expressed using the collection of links such as:
 
 ### Embedded relationships
 
-Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](#Referenced_relationships). It can be represented like the [UML Composition relationship](http://en.wikipedia.org/wiki/Class_diagram#Composition). The embedded record will not have an own [RecordID](#RecordID), since it can't be directly referenced by other records. It's only accessible through the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
+Embedded records, instead, are contained inside the record that embeds them. It's a kind of relationship stronger than the [reference](Concepts.md#Referenced_relationships). It can be represented like the [UML Composition relationship](http://en.wikipedia.org/wiki/Class_diagram#Composition). The embedded record will not have an own [RecordID](Concepts.md#RecordID), since it can't be directly referenced by other records. It's only accessible through the container record. If the container record is deleted, then the embedded record will be deleted too. Example:
 
 ```
                    address
@@ -185,7 +185,7 @@ In OrientDB, all Graph Model edges (connections between vertices) are bi-directi
 
 ## Database
 
-A database is an interface to access the real [Storage](#Storage). The database understands high-level concepts like Queries, Schemas, Metadata, Indexes, etc. OrientDB also provides multiple database types. Take a look at the [Database types](Java-API.md#wiki-Database_types) to learn more about them.
+A database is an interface to access the real [Storage](Concepts.md#Storage). The database understands high-level concepts like Queries, Schemas, Metadata, Indexes, etc. OrientDB also provides multiple database types. Take a look at the [Database types](Java-API.md#wiki-Database_types) to learn more about them.
 
 Each server or JVM can handle multiple database instances, but the database name must be UNIQUE. So you can't manage 2 databases named "customer" in 2 different directories at the same time. To handle this case use the `$` (dollar) as separator instead of `/` (slash). OrientDB will bind the entire name, so it will be unique, but at the file system level it will convert `$` with `/` allowing multiple databases with the same name in different paths. Example:
 
