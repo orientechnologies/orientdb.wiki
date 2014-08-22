@@ -75,19 +75,19 @@ List<ODocument> resultset = database.query(new OSQLSynchQuery<ODocument>("select
 ### Export a document and its nested documents in JSON
 Export an invoice and its customer:
 
-``java
+```java
 invoice.toJSON("fetchPlan:customer:1");
 ```
 
 Export an invoice, its customer and orders:
 
-``java
+```java
 invoice.toJSON("fetchPlan:customer:1,orders:2");
 ```
 
 Export an invoice and all the connected records up to 3rd level of depth:
 
-``java
+```java
 invoice.toJSON("fetchPlan:*:3");
 ```
 
