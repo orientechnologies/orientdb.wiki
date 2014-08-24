@@ -2,43 +2,26 @@
 
 This is a collection of tutorials about OrientDB. Look also at the [Main documentation](Home.md) page.
 
-<table width="100%">
-<tr>
-<td><h3>First Tutorial</h3></td>
-<td><h3>Video tutorial</h3></td>
-<td><h3>Books</h3></td>
-</tr>
-<tr>
-<td style="vertical-align: top;">
-<ul>
-<li> [Introduction to the NoSQL world](Tutorial:-Introduction-to-the-NoSQL-world.md)</li>
-<li> [Document and graph model](Tutorial:-Document-and-graph-model.md)</li>
-<li> [Installation](Tutorial:-Installation.md)</li>
-<li> [Run the server](Tutorial:-Run-the-server.md)</li>
-<li> [Run the console](Tutorial:-Run-the-console.md)</li>
-<li> [Classes](Tutorial:-Classes.md)</li>
-<li> [Clusters](Tutorial:-Clusters.md)</li>
-<li> [Record ID](Tutorial:-Record-ID.md)</li>
-<li> [SQL select](Tutorial:-SQL-select.md)</li>
-<li> [Relationships](Tutorial:-Relationships.md)</li>
-<li> [Working with graphs](Tutorial:-Working-with-graphs.md)</li>
-<li> [Setup a distributed database](Tutorial:-Setup-a-distributed-database.md)</li>
-<li> [Working with distributed graph database](Tutorial:-working-with-distributed-graph-database.md)</li>
-</ul>
-</td>
-<td style="vertical-align: top;">
-<a href="http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html">
-<img width="250" src="http://upload.wikimedia.org/wikipedia/commons/3/3a/GraphDatabase_PropertyGraph.png">
-<br>
-Getting Started with OrientDB<br>by Petter Graff</a></li>
-<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
-</td>
-<td style="vertical-align: top;">
-<a href="http://www.packtpub.com/getting-started-with-orientdb-1-3-0/book"><img src="http://dgdsbygo8mp3h.cloudfront.net/sites/default/files/imagecache/productview_larger/9956OS_Getting%20Started%20with%20OrientDB_0.jpg"/></a>
-<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;
-</td>
-</tr>
-</table>
+|First Tutorial|
+|---------------|
+|[Introduction to the NoSQL world](Tutorial-Introduction-to-the-NoSQL-world.md)|
+|[Document and graph model](Tutorial-Document-and-graph-model.md)|
+|[Installation](Tutorial-Installation.md)|
+|[Run the server](Tutorial-Run-the-server.md)|
+|[Run the console](Tutorial-Run-the-console.md)|
+|[Classes](Tutorial-Classes.md)|
+|[Clusters](Tutorial-Clusters.md)|
+|[Record ID](Tutorial-Record-ID.md)|
+|[SQL select](Tutorial-SQL-select.md)|
+|[Relationships](Tutorial-Relationships.md)|
+|[Working with graphs](Tutorial-Working-with-graphs.md)|
+|[Setup a distributed database](Tutorial-Setup-a-distributed-database.md)|
+|[Working with distributed graph database](Tutorial-working-with-distributed-graph-database.md)|
+
+|Video tutorials|
+|---------------|
+|[Getting Started with OrientDB by Petter Graff](http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html)|
+
 
 ## API ##
 <table width="100%">
