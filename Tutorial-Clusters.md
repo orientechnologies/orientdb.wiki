@@ -1,14 +1,14 @@
 # Clusters
 
-We talked about classes, which is a logical concept in OrientDB. Another important concept in OrientDB is clusters. Records (or documents/vertices) are stored in [clusters](Concepts.md#cluster).
+We've already talked about classes, which is a logical concept in OrientDB. Another important concept in OrientDB is the cluster. Records (or documents/vertices) are stored in [clusters](Concepts.md#cluster).
 
-###What is a cluster?
+### What is a cluster?
 
 A [cluster](Concepts.md#cluster) is a place where a group of records are stored. Perhaps the best equivalent in the relational world would be a *Table*. By default, OrientDB will create one cluster per class. All the records of a class go in the same cluster which has the same name as the class.
 
-Understanding the concepts of class and clusters allows you to take advantage of the power of clusters while you're designing your new database.
+Understanding the concepts of classes and clusters allows you to take advantage of the power of clusters while designing your new database.
 
-Even though the default strategy is that each class maps to one cluster, a class can rely on multiple clusters. This is because you can spawn records physically in multiple places creating multiple clusters. For example:
+Even though the default strategy is that each class maps to one cluster, a class can rely on multiple clusters. You can spawn records physically in multiple places, thereby creating multiple clusters. For example:
 
 ![Class-Custer](http://www.orientdb.org/images/class-clusters.png)
 
@@ -16,7 +16,7 @@ The class "Customer" relies on 2 clusters:
 - *USA_customers*, containing all USA customers. This is the default one (notice the red star *)
 - *China_customers*, containing all Chinese customers
 
-The default cluster, in this case USA_customers, is used by default when the generic class "Customer" is used. Example:
+The default cluster (in this case, the USA_customers cluster) is used by default when the generic class "Customer" is used. Example:
 
 ![Class-Custer](http://www.orientdb.org/images/class-newrecord.png)
 
@@ -28,14 +28,14 @@ But if you know the location of a customer you're looking for, you can query *di
 
 ![Class-Custer](http://www.orientdb.org/images/class-query-cluster.png)
 
-The pros of using different physical places to store records are:
+The benefits of using different physical places to store records are:
 - faster queries against clusters because only a sub-set of all the class's clusters must be searched
 - good partitioning allows you to reduce/remove the usage of indexes
 - parallel queries if on multiple disks
 
 There are two types of clusters:
-- **Physical cluster** (or **local**), which is persistent because it writes directly to the file system.
-- **Memory Cluster** where everything is volatile, and therefore will be lost to the termination of the process, or the server if the database is remote
+- **Physical cluster** (or **local**) which is persistent because it writes directly to the file system.
+- **Memory Cluster** where everything is volatile and therefore will be lost to the termination of the process, or the server if the database is remote
 
 For most cases, the physical clusters are preferred because the database must be persistent. The good news is that by default OrientDB creates physical clusters, so for now don't worry too much about it.
 
