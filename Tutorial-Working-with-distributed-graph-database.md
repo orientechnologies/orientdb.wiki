@@ -82,7 +82,7 @@ WARN Connection re-acquired transparently after 30ms and 1 retries: no errors wi
 ----+----+--------------+---------+------------+----+---------------+--------------+-----------+--------------
 ```
 
-Wow! The console auto switched to the next available node2. The warning reports that everything happens in transparent way, so the application need not manage this.
+Wow! The console auto switched to the next available node2. The warning reports that everything happens in a transparent way, so the application doesn't need to manage this.
 
 Now, from the console connected to the Node2, create a new vertex:
 
