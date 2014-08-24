@@ -1,6 +1,6 @@
 # Clusters
 
-We've already talked about classes, which is a logical concept in OrientDB. Another important concept in OrientDB is the cluster. Records (or documents/vertices) are stored in [clusters](Concepts.md#cluster).
+We've already talked about classes. A class is a logical concept in OrientDB. Another important concept in OrientDB is the cluster. Records (or documents/vertices) are stored in [clusters](Concepts.md#cluster).
 
 ### What is a cluster?
 
@@ -13,8 +13,8 @@ Even though the default strategy is that each class maps to one cluster, a class
 ![Class-Custer](http://www.orientdb.org/images/class-clusters.png)
 
 The class "Customer" relies on 2 clusters:
-- *USA_customers*, containing all USA customers. This is the default one (notice the red star *)
-- *China_customers*, containing all Chinese customers
+- *USA_customers*, containing all USA customers. This is the default one (notice the red star *).
+- *China_customers*, containing all Chinese customers.
 
 The default cluster (in this case, the USA_customers cluster) is used by default when the generic class "Customer" is used. Example:
 
@@ -34,10 +34,10 @@ The benefits of using different physical places to store records are:
 - parallel queries if on multiple disks
 
 There are two types of clusters:
-- **Physical cluster** (or **local**) which is persistent because it writes directly to the file system.
+- **Physical cluster** (or **local**) which is persistent because it writes directly to the file system
 - **Memory Cluster** where everything is volatile and therefore will be lost to the termination of the process, or the server if the database is remote
 
-For most cases, the physical clusters are preferred because the database must be persistent. The good news is that by default OrientDB creates physical clusters, so for now don't worry too much about it.
+For most cases, the physical clusters are preferred because the database must be persistent. The good news is that OrientDB creates physical clusters by default, so you don't have to worry too much about it for now.
 
 To view all clusters, from the console run the [`clusters`](Console-Command-Clusters.md) command:
 
@@ -57,7 +57,7 @@ To view all clusters, from the console run the [`clusters`](Console-Command-Clus
      TOTAL                                                                           23481 |
     ---------------------------------------------------------------------------------------+
 
-Since by default each class has own cluster, we can query the database's users by class or by cluster:
+Since by default each class has its own cluster, we can query the database's users by class or by cluster:
 
     orientdb> browse cluster OUser
 
