@@ -1,6 +1,5 @@
 # Working with Graphs
 
-
 We already met the [Graph Model](Tutorial:-Document-and-graph-model.md#graph-model) a few pages ago. Now we have all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation. It contains the concerts performed by the "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead)" band.
 
 ### Create Vertexes and Edges
@@ -125,5 +124,22 @@ orientdb> select expand( both('Friend').out('Eat') ) from Person where name = 'L
 ```
 
 Cool, isn't it?
+
+## Browse all edges
+
+Starting from OrientDB v1.4.x edges, by default, are managed as **lightweight edges**: they don't have own identities as record, but are physically stored as links inside vertices. OrientDB automatically uses Lightweight edges only when edges have no properties, otherwise regular edges are used. From the logic point of view, **lightweight edges** are edges at all the effects, so all the graph functions work correctly. This is to improve performance and reduce the space on disk. But as a consequence, since lightweight edges don't exist as separate records in the database, the following query will not return the lightweight edges:
+
+```sql
+SELECT FROM E
+```
+
+In most of the cases Edges are used from Vertices, so this doesn't cause any particular problem. In case you need to query Edges directly, even those with no properties, disable **lightweight** edge feature by executing this command once:
+
+```sql
+ALTER DATABASE CUSTOM useLightweightEdges=false
+```
+
+This will only take effect for new edges. For more information look at: https://github.com/orientechnologies/orientdb/wiki/Troubleshooting#why-i-cant-see-all-the-edges.
+
 
 For more information look at [Graph API](Graph-Database-Tinkerpop.md).
