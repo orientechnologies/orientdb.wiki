@@ -2,22 +2,6 @@
 
 This is a collection of tutorials about OrientDB. Look also at the [Main documentation](Home.md) page.
 
-|First Tutorial|
-|---------------|
-|[Introduction to the NoSQL world](Tutorial-Introduction-to-the-NoSQL-world.md)|
-|[Document and graph model](Tutorial-Document-and-graph-model.md)|
-|[Installation](Tutorial-Installation.md)|
-|[Run the server](Tutorial-Run-the-server.md)|
-|[Run the console](Tutorial-Run-the-console.md)|
-|[Classes](Tutorial-Classes.md)|
-|[Clusters](Tutorial-Clusters.md)|
-|[Record ID](Tutorial-Record-ID.md)|
-|[SQL select](Tutorial-SQL-select.md)|
-|[Relationships](Tutorial-Relationships.md)|
-|[Working with graphs](Tutorial-Working-with-graphs.md)|
-|[Setup a distributed database](Tutorial-Setup-a-distributed-database.md)|
-|[Working with distributed graph database](Tutorial-working-with-distributed-graph-database.md)|
-
 |Video tutorials|
 |---------------|
 |[Getting Started with OrientDB by Petter Graff](http://pettergraff.blogspot.it/2014/01/getting-started-with-orientdb.html)|
