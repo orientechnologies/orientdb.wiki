@@ -46,7 +46,7 @@ import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
 OGraphDatabase odb = ((OrientGraph)graph).getRawGraph();
 ```
 
-An example of the use of `OGraphDatabase` is for operating in schema-full mode, in which you can define your custom types that you'll later use:
+Even though OrientDB can work with the generic class "V" for Vertices and "E" for Edges, it's much more powerful to define custom types for both Vertices and Edges:
 
 ```java
 odb.setUseCustomTypes(true);
@@ -55,7 +55,6 @@ odb.createVertexType("Address");
 ```
 
 The Blueprint adapter is **thread-safe** and will **automatically create a transaction when needed** (e.g. at the first operation if a transaction hasn't been explicitly started). You have to specify where the transaction ends (commit or rollback) - see below for more details.
-
 
 
 #### Inserting vertices and edges
