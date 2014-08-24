@@ -1,10 +1,12 @@
 # Installation
 
 OrientDB is available in 2 editions:
-- **Community Edition** or the foundation. This edition is released as an open source project under the [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html). This license allows free usage even for commercial purposes.
-- **[Enterprise Edition](http://www.orientechnologies.com/enterprise.htm)**. This version is released with a commercial license. It is built on Community Edition, but provides Enterprise class features like Query Profiling, Server Monitor, Metric Analyzer, Configurable Alerts, and much more. To learn more look at [Enterprise Edition](http://www.orientechnologies.com/enterprise.htm).
+- **[Community Edition](http://www.orientechnologies.com/orientdb/)** or the free version. This edition is released as an open source project under the [Apache 2 license](http://www.apache.org/licenses/LICENSE-2.0.html). This license allows free usage even for commercial purposes.
+- **[[Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise/)](http://www.orientechnologies.com/enterprise.htm)**. OrientDB Enterprise edition is commercial software built on top of the Community edition, developed by the same team that created the OrientDB engine. It serves as an extension of the Community Edition by providing Enterprise features such as: Query Profiler, Distributed Clustering configuration, Metrics Recording, and Live Monitoring with configurable Alerts. Enterprise Edition is free with [Support](http://www.orientechnologies.com/support/).
 
-Both editions run on every operating system which has an implementation of Java Virtual Machine (JVM), for example:
+### Prerequisites
+
+Both editions run on every operating system that has an implementation of Java Virtual Machine (JVM), for example:
 
  - All Linux distributions, including ARM (Raspberry Pi, etc.)
  - Mac OS X
@@ -13,29 +15,32 @@ Both editions run on every operating system which has an implementation of Java 
  - HP-UX
  - IBM AIX
 
-Therefore the only requirement for using OrientDB is to have installed [Java 1.6 or higher](http://www.java.com/en/download/).
+Therefore the only requirement for using OrientDB is to have installed [Java version 1.6 or higher](http://www.java.com/en/download).
 
-### Download binaries
-The easiest and fastest way to start using OrientDB is to download binaries from the official web site [orientechnologies.com](http://www.orientechnologies.com/download/).
+### Download Binaries
 
-### Compile your own Community Edition
+The easiest and fastest way to start using OrientDB is to download binaries from the official web site's [OrientDB Download Page](http://www.orientechnologies.com/download/).
+
+### Compile Your Own Community Edition
+
 Alternatively, you can clone the Community Edition project from [GitHub](https://github.com/orientechnologies/orientdb) and compile it. This allows you access to the latest functionality. To build the Community Edition, you must first install [the Apache Ant tool](http://ant.apache.org/bindownload.cgi) and follow these steps:
 
     > git clone git@github.com:orientechnologies/orientdb.git
     > cd orientdb
     > ant clean install
 
-After the compilation, all the binaries are placed under `../releases` directory.
+After the compilation, all the binaries are placed under the `../releases` directory.
 
-#### Change permissions
-The Mac OS X, Linux, and UNIX based operating systems typically require you to change the permissions to execute scripts. The following command will apply the necessary permissions for these scripts in `bin` directory of the OrientDB distribution:
+#### Change Permissions
+The Mac OS X, Linux, and UNIX based operating systems typically require you to change the permissions to execute scripts. The following command will apply the necessary permissions for these scripts in the `bin` directory of the OrientDB distribution:
 
     > chmod 755 bin/*.sh
     > chmod -R 777 config
 
 
-### Other resources
-To learn more about how to install OrientDB on specific environment please follow the guide below:
+### Other Resources
+
+To learn more about how to install OrientDB on specific environments, please follow the guide below:
 - [Install on Linux Ubuntu](http://famvdploeg.com/blog/2013/01/setting-up-an-orientdb-server-on-ubuntu/)
 - [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
 - [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
