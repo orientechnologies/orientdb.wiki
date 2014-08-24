@@ -9,7 +9,6 @@ This is a collection of tutorials about OrientDB.
 
 ## External tutorials ##
 ### Miscellaneous ####
-- [Graph-Ed-Tutorial](Graph-Ed-Tutorial.md), a step-by-step tutorial to use OrientDB as pure GraphDB starting from the download till the execution of GREMLIN queries
 - [Graph databases OrientDB to the rescue](http://www.odino.org/327/graph-databases-orientdb-to-the-rescue)
 - [Graph in PHP through OrientDB](http://www.odino.org/328/graph-in-php-through-orientdb)
 - [GraphDB with flexible model](http://www.odino.org/346/orientdb-the-graph-db-for-the-web)
