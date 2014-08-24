@@ -1,8 +1,8 @@
 # Java Tutorial
 
-If you're only used to traditional RDBMS databases, you'll find that OrientDB is a very different beast.  Since OrientDB is able to support document mode, graph mode, and object-oriented mode, different Java APIs are required. But there are some similarities too: in a roughly similar way to JDBC, a [Blueprints](https://github.com/tinkerpop/blueprints/) API exists, made by Tinkerpop, which supports the basic operations on a graph database. There is an OrientDB "driver" (or, better, "adapter") which makes it possible to operate without having to deal with OrientDB classes, and the resulting code should be mainly portable (Blueprints offers more adapters for other graph database products).
+If you're only used to working with traditional RDBMS databases, you'll find that OrientDB is a very different beast. Since OrientDB is able to support document mode, graph mode, and object-oriented mode, different Java APIs are required. But there are some similarities too: in a roughly similar way to JDBC, a [Blueprints](https://github.com/tinkerpop/blueprints/) API exists, made by Tinkerpop, which supports the basic operations on a graph database. There is an OrientDB "driver" (or, better, "adapter") which makes it possible to operate without having to deal with OrientDB classes, and the resulting code should be mainly portable (Blueprints offers more adapters for other graph database products).
 
-In any case, if you need to tweak with the database configuration you need to directly use the OrientDB APIs. Of course, a good idea is to use a mix: Blueprints when you can, and the OrientDB APIs when you need.
+In any case, if you need to tweak the database configuration, you need to use the OrientDB APIs directly. It's a good idea to use a mix: Blueprints when you can and the OrientDB APIs when you need them.
 
 ### OrientDB Java APIs
 OrientDB comes with 3 different APIs. Pick your based on your model (for more information look at [Java API](Java-API.md)):
@@ -24,7 +24,7 @@ TransactionalGraph graph = new OrientGraph("local:test", "username", "password")
 // or TransactionalGraph graph = new OrientGraph("remote:localhost/test", "username", "password");
 ```
 
-In the following examples, until we introduce transactions, `TransactionalGraph` and `Graph` are used in an interchangeable way.
+In the following examples, until we introduce transactions, `TransactionalGraph` and `Graph` are used  interchangeably.
 
 Another possibility is to create the database connection with the OrientDB APIs (this would make it possible to call tuning APIs, for instance), and then "wrap" it into an `OrientGraph`:
 
@@ -46,7 +46,7 @@ import com.orientechnologies.orient.core.db.graph.OGraphDatabase;
 OGraphDatabase odb = ((OrientGraph)graph).getRawGraph();
 ```
 
-An example of use of `OGraphDatabase` is for operating in schema-ful mode, in which you can define your custom types that you'll later use:
+An example of the use of `OGraphDatabase` is for operating in schema-full mode, in which you can define your custom types that you'll later use:
 
 ```java
 odb.setUseCustomTypes(true);
@@ -82,7 +82,7 @@ Note the specific Blueprints syntax `"class:<class name>"` that you must use in 
 Vertex vPerson = graph.addVertex(null);
 ```
 
-A consequence is that in a query we won't be able to distinguish it from other vertices.
+A consequence is that we won't be able to distinguish it from other vertices in a query.
 
 To add an edge a similar API is used:
 
@@ -93,9 +93,9 @@ import com.tinkerpop.blueprints.Edge;
 Edge eLives = graph.addEdge(null, vPerson, vAddress, "lives");
 
 ```
-We passed `null` to `addEdge()`, so we created an edge with the `OGraphEdge` class, which is the superclass of all edges in OrientDB. A consequence is that in a query we won't be able to distinguish it from other edges (but for its label).
+We passed `null` to `addEdge()`, so we created an edge with the `OGraphEdge` class, which is the superclass of all edges in OrientDB. A consequence is that in a query we won't be able to distinguish it from other edges (except for its label).
 
-The Blueprints adapter **automatically saves changes to the database** (in contrast to the native OrientDB API which requires an explicit call to `save()`). Please remember that saving is a different operation than committing.
+The Blueprints adapter **automatically saves changes to the database** (in contrast to the native OrientDB API, which requires an explicit call to `save()`). Please remember that saving is a different operation than committing.
 
 
 Now we have created
@@ -106,7 +106,7 @@ Now we have created
 
 
 
-BTW, in this example we have used a partially schema-ful mode, as we defined the vertex types, but not theirs properties. OrientDB will dynamically accept everything.
+Please note that, in this example, we have used a partially schema-full mode, as we defined the vertex types, but not their properties. OrientDB will dynamically accept everything.
 
 PENDING: example with definition of properties
 
