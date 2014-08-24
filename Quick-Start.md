@@ -1,6 +1,6 @@
 # More on Tutorials
 
-This is a collection of tutorials about OrientDB. Look also at the [Main documentation](Home.md) page.
+This is a collection of tutorials about OrientDB.
 
 |Video tutorials|
 |---------------|
