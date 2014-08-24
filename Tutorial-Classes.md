@@ -92,4 +92,3 @@ The first column is a number used as an identifier to display the record's detai
                   status : ACTIVE
                    roles : [#4:0=#4:0]
 
-@TODO: List of field types with explanations or link to it (e.g. it's not clear after reading this page what is the binary data type)
