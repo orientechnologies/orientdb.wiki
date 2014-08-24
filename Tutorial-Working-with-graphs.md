@@ -125,7 +125,7 @@ orientdb> select expand( both('Friend').out('Eat') ) from Person where name = 'L
 
 Cool, isn't it?
 
-## Browse all edges
+## Lightweight edges
 
 Starting from OrientDB v1.4.x edges, by default, are managed as **lightweight edges**: they don't have own identities as record, but are physically stored as links inside vertices. OrientDB automatically uses Lightweight edges only when edges have no properties, otherwise regular edges are used. From the logic point of view, **lightweight edges** are edges at all the effects, so all the graph functions work correctly. This is to improve performance and reduce the space on disk. But as a consequence, since lightweight edges don't exist as separate records in the database, the following query will not return the lightweight edges:
 
