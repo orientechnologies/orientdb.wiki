@@ -20,7 +20,7 @@
 - Video : **Design your applications using persistent Graphs and OrientDB** by Luca Garulli at [NoSQL Matters](http://2012.nosql-matters.org/cgn/) in Cologne (Germany) on May 30th 2012
   - [![](http://www.orientdb.org/images/video-2012-nosqlmatters-cgn.png)](http://vimeo.com/47671574)
   - [Slides (English)](http://www.slideshare.net/lvca/design-your-application-using-persistent-graphs-and-orientdb)
-- Video (English): **Works with persistent graphs using OrientDB** by Luca Molino at FOSDEM on February 2012 in Bruxelles (Belgium) on <wiki:video url="http://www.youtube.com/watch?v=EDiIS0PH2uY"/>
+- Video (English): **Works with persistent graphs using OrientDB** by Luca Molino at FOSDEM on February 2012 in Bruxelles (Belgium) on [Video](http://www.youtube.com/watch?v=EDiIS0PH2uY)
   - [Slides (English)](http://www.slideshare.net/graphdevroom/works-with-persistent-graphs-using-orientdb)
 - Video (pseudo-English): **Interview to Luca Garulli about OrientDB** by Tim Anglade on 2010
   - [![](http://www.orientdb.org/images/video-2010-interview-tim.png)](http://vimeo.com/47056001)
@@ -35,13 +35,13 @@
 ## Videos in Italian, Presentations in English
 
 - Video (Italian): **Graph databases: time for the serious stuff** by Alessandro Nadalin and David Funaro at [Codemotion](http://www.codemotion.it) in Rome on March 2012
-  - <wiki:video url="http://www.youtube.com/watch?v=za8RNDuctNI"/>
+  - [Video](http://www.youtube.com/watch?v=za8RNDuctNI)
   - [Slides (English)](http://www.slideshare.net/ingdavidino/graph-db-inphp)
 - Video (Italian): **Dal modello Relazionale al Grafo: cosa cambia?** by Alfonso Focareta at [Codemotion](http://www.codemotion.it) in Rome on March 2012
-  - <wiki:video url="http://www.youtube.com/watch?v=DAT4_GSt9Bc"/>
+  - [Video](http://www.youtube.com/watch?v=DAT4_GSt9Bc)
   - [Slides (English)](http://www.slideshare.net/Codemotion/dal-modello-relazionale-al-grafo-cosa-cambia-by-alfonso-focareta)
 - Video (Italian): **Perché potresti avere bisogno di un database NOSQL anche se non sei Google o Facebook** (Italian only) by Luca Garulli at Codemotion in Rome (Italy) on March 2011
-  - [![](http://www.orientdb.org/images/video-2011-codemotion-roma.png)](http://blip.tv/codemotion-2011-channel/luca-garulli-perch%C3%A9-potresti-avere-bisogno-di-un-database-nosql-4971352)
+  - http://www.orientdb.org/images/video-2011-codemotion-roma.png
   - [Slides (English)](http://www.slideshare.net/Codemotion/perch-potresti-aver-bisogno-di-un-database-nosql-anche-se-non-sei-google-o-facebook)
 - Video (Italian): **OrientDB e lo sviluppo di WebApp** (Italian only) by Luca Garulli at NoSQL Day in Brescia on 2011
   - [![](http://www.orientdb.org/images/video-2010-nosqlday-brescia.png)](https://vimeo.com/21595812)
