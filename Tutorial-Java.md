@@ -6,9 +6,9 @@ In any case, if you need to tweak the database configuration, you need to use th
 
 ### OrientDB Java APIs
 OrientDB comes with 3 different APIs. Pick your based on your model (for more information look at [Java API](Java-API.md)):
-- Graph API
-- Document API
-- Object API
+- [Graph API](Graph-Database-Tinkerpop.md)
+- [Document API](Document-Database.md)
+- [Object API](Object-Database.md)
 
 ### Graph API
 
@@ -104,12 +104,4 @@ Now we have created
 [John Smith:Person] --[lives]--> [Van Ness Ave. …:Address]
 ```
 
-
-
 Please note that, in this example, we have used a partially schema-full mode, as we defined the vertex types, but not their properties. OrientDB will dynamically accept everything.
-
-PENDING: example with definition of properties
-
-
-
-Previous: [Quick-Start](Quick-Start.md)   -   Next: [Java Tutorial: Document API](Java-Tutorial:-Document-API.md)
