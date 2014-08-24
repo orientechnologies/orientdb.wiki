@@ -1,6 +1,6 @@
 # SQL
 
-Most NoSQL products have a custom query language. OrientDB, instead of inventing "Yet Another Query Language", started from plain SQL and extended it to support more complex concepts like Trees and Graphs. Why SQL? Because SQL is so already ubiquitous in the database developer world. Furthermore SQL is much more readable and concise than Map Reduce scripts.
+Most NoSQL products have a custom query language. In comparison, OrientDB focuses on standards when it comes to query languages. Instead of inventing "Yet Another Query Language", we started from the widely used and well understood SQL and extended it to support more complex graph concepts like Trees and Graphs. Why SQL? Because SQL is so already ubiquitous in the database developer world. Furthermore, SQL is much more readable and concise than Map Reduce scripts.
 
 ### Select
 
@@ -9,9 +9,9 @@ To start, let's write a query that returns the same result as the previous `brow
 select from OUser
 ```
 
-Starting from this simple query we can notice 2 interesting things:
-- this query has no projections. This stands for "the entire record" like using the star (*)
-- OUser is a class. By default queries are executed against classes
+Starting from this simple query, we can notice 2 interesting things:
+- This query has no projections. This stands for "the entire record" like using the star (*).
+- OUser is a class. By default queries are executed against classes.
 
 The target can also be:
 - a **cluster**, by prefixing with "cluster:". Example: `select from cluster:OUser`
@@ -30,7 +30,7 @@ OrientDB also supports the `ORDER BY` clause to order the result set by one or m
 select from Employee where city = 'Rome' order by surname asc, name asc
 ```
 
-This will return all the Employees who live in Rome ordered by surname and name in ascending order. You can also use the `GROUP BY` clause to group results. For example:
+This will return all of the Employees who live in Rome, ordered by surname and name in ascending order. You can also use the `GROUP BY` clause to group results. For example:
 ```sql
 select sum(salary) from Employee where age < 40 group by job
 ```
@@ -44,7 +44,7 @@ select from Employee where gender = 'male' limit 20
 select from Employee where gender = 'male' skip 20 limit 20
 select from Employee where gender = 'male' skip 40 limit 20
 ```
-Now that we have the basic skills to execute queries, let's see how to manage relationships.
+Now that we have the basic skills to execute queries, let's discuss how to manage relationships.
 
 ### Insert
 OrientDB supports ANSI-92 syntax:
@@ -57,7 +57,7 @@ And the simplified:
 insert into Employee set name = 'Jay', surname = 'Miner', gender = 'M'
 ```
 
-But since OrientDB was born for the web, can natively ingest a JSON:
+But since OrientDB was created for the web, it can natively ingest a JSON:
 ```sql
 insert into Employee content {name : 'Jay', surname : 'Miner', gender : 'M'}
 ```
