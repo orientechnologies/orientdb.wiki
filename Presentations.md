@@ -47,7 +47,3 @@
   - [![](http://www.orientdb.org/images/video-2010-nosqlday-brescia.png)](https://vimeo.com/21595812)
   - [Slides (English)](http://www.slideshare.net/lvca/orientdb-nosqlday)
 
-## Videos in Russian, Presentations in English
-
-- **OrientDB - document database with master-master replication support**  at [JEEConf](http://jeeconf.com) in Kiev on May 2012
-  - [![](http://www.orientdb.org/images/video-2012-jeeconf-kiev.png)](http://video.yandex.ru/users/xpinjection/view/174/user-tag/orientdb/)
