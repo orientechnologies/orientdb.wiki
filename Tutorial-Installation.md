@@ -19,7 +19,7 @@ Therefore the only requirement for using OrientDB is to have installed [Java ver
 
 ### Download Binaries
 
-The easiest and fastest way to start using OrientDB is to download binaries from the official web site's [OrientDB Download Page](http://www.orientechnologies.com/download/).
+The easiest and fastest way to start using OrientDB is to download binaries from the [Official OrientDB Download Page](http://www.orientechnologies.com/download/).
 
 ### Compile Your Own Community Edition
 
