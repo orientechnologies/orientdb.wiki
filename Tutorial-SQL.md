@@ -15,7 +15,7 @@ Starting from this simple query, we can notice 2 interesting things:
 
 The target can also be:
 - a **cluster**, by prefixing with "cluster:". Example: `select from cluster:OUser`
-- one or more **Record IDs**, by using the [RecordID](Concepts.md#recordId) directly. For example: `select from #10:3` and `select from [#10:3, #10:3, #10:5]`
+- one or more **Record IDs**, by using the [RecordID](Concepts.md#recordId) directly. For example: `select from #10:3` and `select from [#10:1, #10:3, #10:5]`
 - an **index**, by prefixing with "index:". For example: `select value from index:dictionary where key = 'Jay'`
 
 Like standard SQL, OrientDB supports WHERE conditions to filter the returning records by specifying one or more conditions. For example:
