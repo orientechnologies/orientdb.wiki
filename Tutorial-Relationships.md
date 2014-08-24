@@ -8,7 +8,7 @@ The relational model (and RDBMS - relational database management systems) has lo
 Although most database developers will be familiar with the relational model (given its 30+ years dominance spreading over generations of developers), let's review how relationships are managed. As an example, we will use the relationships between the Customer and Address tables.
 
 ### 1-to-1 relationship
-RDBMS stores in the Customer table the value of the target record in the Address table. This is a **foreign key** that points to the **primary key** of the Address table:
+RDBMSs store in the Customer table the value of the target record in the "address" column. This is a **foreign key** that points to the **primary key** of the Address table:
 
 ![RDBMS 1-to-1](http://www.orientdb.org/images/rdbms-1to1.jpg)
 
@@ -31,7 +31,7 @@ SELECT B.location FROM Customer A, Address B WHERE A.name = 'Luca' AND B.custome
 
 ### Many-to-Many relationship
 
-The most complex case is the Many-to-Many relationship. To handle this type of association, RDBMS need a separate, intermediary table that matches both Customer and Addresses in all required combinations. This results in a **double JOIN** per record at runtime;
+The most complex case is the Many-to-Many relationship. To handle this type of association, RDBMSs need a separate, intermediary table that matches both Customer and Addresses in all required combinations. This results in a **double JOIN** per record at runtime;
 
 ![RDBMS Many-to-Many](http://www.orientdb.org/images/rdbms-NtoM.jpg)
 
