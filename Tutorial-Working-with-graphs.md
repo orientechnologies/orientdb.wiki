@@ -1,6 +1,6 @@
 # Working with Graphs
 
-We already met the [Graph Model](Tutorial:-Document-and-graph-model.md#graph-model) a few pages ago. Now we have all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation. It contains the concerts performed by the "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead)" band.
+We already met the [Graph Model](Tutorial-Document-and-graph-model.md#graph-model) a few pages ago. Now we have all the basic knowledge needed to work with OrientDB as a GraphDB! This requires the graph edition of OrientDB. Connect to the `GratefulDeadConcerts` database for experimentation. It contains the concerts performed by the "[Grateful Dead](http://en.wikipedia.org/wiki/Grateful_Dead)" band.
 
 ### Create Vertexes and Edges
 
