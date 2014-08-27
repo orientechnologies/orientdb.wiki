@@ -370,7 +370,7 @@ Applies to the following types:
 #### Examples
 
 ```sql
-select @this.exclude( 'userPassword' ) from User
+select expand( @this.exclude( 'password' ) ) from OUser
 ```
 
 ---
@@ -428,7 +428,7 @@ Applies to the following types:
 #### Examples
 
 ```sql
-select @this.include( 'userName' ) from User
+select expand( @this.include( 'name' ) ) from OUser
 ```
 
 #### History
