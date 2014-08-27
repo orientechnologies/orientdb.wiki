@@ -73,6 +73,7 @@ List<ODocument> resultset = database.query(new OSQLSynchQuery<ODocument>("select
 ```
 
 ### Export a document and its nested documents in JSON
+
 Export an invoice and its customer:
 
 ```java
@@ -91,7 +92,10 @@ Export an invoice and all the connected records up to 3rd level of depth:
 invoice.toJSON("fetchPlan:*:3");
 ```
 
-_**NOTE:** To avoid looping, the record already traversed by fetching are exported only by their [RIDs](Concepts.md#recordid) (RecordID) form._
+**NOTES:**:
+- To avoid looping, the record already traversed by fetching are exported only by their [RIDs](Concepts.md#recordid) (RecordID) form
+- "fetchPlan" setting is case sensitive
+
 
 ### Browse objects using a custom fetch plan
 
