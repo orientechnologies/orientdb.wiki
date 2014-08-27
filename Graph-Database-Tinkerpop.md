@@ -51,7 +51,7 @@ OrientDB supports different kind of storages and depends by the [Database URL](C
 
 # Work with GraphDB
 
-Before to work with a graph you need an instance of [OrientGraph](https://github.com/tinkerpop/blueprints/blob/master/blueprints-orient-graph/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [URL](Concepts.md#database_url) that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one [OrientGraph](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraph.html) instance per thread.
+Before to work with a graph you need an instance of [OrientGraph](https://github.com/orientechnologies/orientdb/blob/develop/graphdb/src/main/java/com/tinkerpop/blueprints/impls/orient/OrientGraph.java) class. The constructor gets a [URL](Concepts.md#database_url) that is the location of database. If the database already exists, it will be opened, otherwise will be created. In multi-threads applications use one [OrientGraph](http://www.orientechnologies.com/javadoc/latest/com/tinkerpop/blueprints/impls/orient/OrientGraph.html) instance per thread.
 
 Remember always to close the graph once done using the <code>.shutdown()</code> method.
 
@@ -234,7 +234,7 @@ OrientDB allow to execute queries against any field of vertices and edges, index
 ```java
 graph.getVertices("name", "OrientDB");
 ```
-Without an index against the property "name" this execution could takes a lot of time. So let's create a new index against the "name" property:
+Without an index against the property "name" this execution could take a lot of time. So let's create a new index against the "name" property:
 ```java
 graph.createKeyIndex("name", Vertex.class);
 ```
