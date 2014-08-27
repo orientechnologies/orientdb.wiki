@@ -4,7 +4,7 @@ This guide explains how to export a graph from Neo4j* and import it into OrientD
 
 ## 1) Download Neo4j Shell Tools plugin
 In order to export the database in GraphML format, you need the additional [neo4j-shell-tools](https://github.com/jexp/neo4j-shell-tools) plugin:
-- [Download it](http://dist.neo4j.org/jexp/shell/neo4j-shell-tools-2.0.zip)
+- [Download it from the Neo4j web site](https://github.com/jexp/neo4j-shell-tools)
 - Extract the ZIP content inside Neo4j `lib` folder
 
 ## 2) Export the Neo4j database to a file
