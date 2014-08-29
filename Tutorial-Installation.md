@@ -43,7 +43,7 @@ The Mac OS X, Linux, and UNIX based operating systems typically require you to c
 To learn more about how to install OrientDB on specific environments, please follow the guide below:
 - [Install as service on Unix, Linux and MacOSX](Unix-Service.md)
 - [Install as service on Windows](Windows-Service.md)
-- [Install with Docker](orientdb-docker.wiki/Home.md)
+- [Install with Docker](../orientdb-docker.wiki/Home.md)
 - [Install on Linux Ubuntu](http://famvdploeg.com/blog/2013/01/setting-up-an-orientdb-server-on-ubuntu/)
 - [Install on JBoss AS](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+JBoss+AS)
 - [Install on GlassFish](http://team.ops4j.org/wiki/display/ORIENT/Installation+on+GlassFish)
