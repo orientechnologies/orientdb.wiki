@@ -1,5 +1,6 @@
 # (Native) Java Hooks
-Java Hooks are the fastest hooks. Write a Java Hook if you need the best performance on execution. 
+Java Hooks are the fastest [hooks](Hook.md). Write a Java Hook if you need the best performance on execution. Look at [Hooks](Hook.md) for more information.
+
 ### The ORecordHook interface
 
 A hook is an implementation of the interface [ORecordHook](https://github.com/orientechnologies/orientdb/blob/develop/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java):
