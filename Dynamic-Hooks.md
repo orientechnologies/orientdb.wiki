@@ -16,7 +16,8 @@ Dynamic Hooks can call:
 - Java static methods
 
 
-## Example to setup a hook that acts at class level
+## Class level hooks
+Class level hooks are defined for all the documents that rely to a class. Below an example to setup a hook that acts at class level against Invoice documents.
 
 ```sql
 CREATE CLASS Invoice EXTENDS OTriggered
@@ -39,4 +40,28 @@ And this will appear in the console:
 
 ```
 Invoice created: 100
+```
+
+## Document level hook
+You could need to define a special action only against one or more documents. To do this, let your class to extend `OTriggered` class.
+
+Example to execute a trigger, as Javascript function, against an existent Profile class, for all the documents with property account = 'Premium'. The trigger will be called to prevent deletion of documents:
+
+```sql
+ALTER CLASS Profile SUPERCLASS OTriggered
+UPDATE Profile SET onBeforeDelete = 'preventDeletion' WHERE account = 'Premium'
+```
+
+And now let's create the preventDeletion() Javascript function.
+
+```sql
+CREATE FUNCTION preventDeletion "throw new java.lang.RuntimeException('Cannot delete Premium profile ' + doc)" LANGUAGE Javascript
+```
+
+And now test the hook by trying to delete a "Premium" account.
+
+```sql
+delete from #12:1
+
+java.lang.RuntimeException: Cannot delete Premium profile profile#12:1{onBeforeDelete:preventDeletion,account:Premium,name:Jill} v-1 (<Unknown source>#2) in <Unknown source> at line number 2
 ```
