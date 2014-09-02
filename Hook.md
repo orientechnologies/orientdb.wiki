@@ -6,10 +6,25 @@ OrientDB supports two main kinds of Hooks:
 - Dynamic Hooks, defined at schema and/or document level
 - Native Java Hooks, defined as Java classes
 
-## Which one to use?
+### What use? Pros/Cons?
 Depends by your goal: Java Hooks are the fastest hooks. Write a Java Hook if you need the best performance on execution. Dynamic Hooks are more flexible, can be changed at run-time and can run per document if needed, but are slower than Java Hooks.
 
+## Dynamic Hooks
+Dynamic Hooks are more flexible than Java Hooks, because can be changed at run-time and can run per document if needed, but are slower than Java Hooks.
+
+To execute hooks against your documents, let your classes to extend `OTriggered` base class. Then define a custom property for the event you're interested on. The available events are:
+- `onBeforeCreate`, called **before** creating a new document
+- `onAfterCreate`, called **after** creating a new document
+- `onBeforeRead`, called **before** reading a document
+- `onAfterRead`, called **after** reading a document
+- `onBeforeUpdate`, called **before** updating a document
+- `onAfterUpdate`, called **after** updating a document
+- `onBeforeDelete`, called **before** deleting a document
+- `onAfterDelete`, called **after** deleting a document
+
+
 ## Native Java Hooks
+Java Hooks are the fastest hooks. Write a Java Hook if you need the best performance on execution. 
 ### The ORecordHook interface
 
 A hook is an implementation of the interface [ORecordHook](https://github.com/orientechnologies/orientdb/blob/develop/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java):
