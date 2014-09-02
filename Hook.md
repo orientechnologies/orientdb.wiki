@@ -2,9 +2,17 @@
 
 Hook works like a trigger. Hook lets to the user application to intercept internal events before and after each CRUD operation against records. You can use to write custom validation rules, to enforce security or even to orchestrate external events like the replication against a Relational DBMS.
 
-## The ORecordHook interface
+OrientDB supports two main kinds of Hooks:
+- Dynamic Hooks, defined at schema and/or document level
+- Native Java Hooks, defined as Java classes
 
-A hook is an implementation of the interface [ORecordHook](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java):
+## Which one to use?
+Depends by your goal: Java Hooks are the fastest hooks. Write a Java Hook if you need the best performance on execution. Dynamic Hooks are more flexible, can be changed at run-time and can run per document if needed, but are slower than Java Hooks.
+
+## Native Java Hooks
+### The ORecordHook interface
+
+A hook is an implementation of the interface [ORecordHook](https://github.com/orientechnologies/orientdb/blob/develop/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java):
 
 ```java
 public interface ORecordHook {
@@ -18,9 +26,9 @@ public interface ORecordHook {
 }
 ```
 
-## The ORecordHookAbstract abstract class
+### The ORecordHookAbstract abstract class
 
-OrientDB comes with an abstract implementation of the [ORecordHook](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java) interface called [ORecordHookAbstract.java](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHookAbstract.java). It switches the callback event calling seperate methods for each one:
+OrientDB comes with an abstract implementation of the [ORecordHook](https://github.com/orientechnologies/orientdb/blob/develop/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHook.java) interface called [ORecordHookAbstract.java](https://github.com/orientechnologies/orientdb/blob/develop/core/src/main/java/com/orientechnologies/orient/core/hook/ORecordHookAbstract.java). It switches the callback event calling seperate methods for each one:
 
 ```java
 public abstract class ORecordHookAbstract implements ORecordHook {
@@ -36,8 +44,8 @@ public abstract class ORecordHookAbstract implements ORecordHook {
 }
 ```
 
-## The ODocumentHookAbstract abstract class
-When you want to catch event from Document only, the best way to create a hook is to extend the `ODocumentHookAbstract` abstract class. You can specify what classes you're interested in. In this way the callbacks will be called only to the document of specified classes.
+### The ODocumentHookAbstract abstract class
+When you want to catch event from Document only, the best way to create a hook is to extend the `ODocumentHookAbstract` abstract class. You can specify what classes you're interested in. In this way the callbacks will be called only to the document of specified classes. Classes are polymorphic so filtering works against specified classes and all sub-classes.
 
 You can specify only the class you're interested or the classes you want to exclude. Example to include only the `Client` and `Provider` classes:
 
@@ -59,7 +67,7 @@ public class MyHook extends ODocumentHookAbstract {
 }
 ```
 
-## Access to the modified fields
+### Access to the modified fields
 In Hook methods, you can access to the dirty fields and the original values. Example:
 
 ```java
@@ -70,7 +78,7 @@ for( String field : document.getDirtyFields() ) {
 ```
 
 
-## Self registration
+### Self registration
 
 Hooks could be installed only to certain database instances, but in most of the cases you'd need to register it for each instance. To do this programmatically you can intercept the `onOpen()` and `onCreate()` callbacks from OrientDB to install hooks. All you need is to implement the `ODatabaseLifecycleListener` interface. Example:
 
@@ -107,7 +115,7 @@ public class MyHook extends ODocumentHookAbstract implements ODatabaseLifecycleL
 }
 ```
 
-## Hook example
+### Hook example
 
 In this example the events `before-create` and `after-delete` are called during the `save()` of the `Profile` object where:
 - `before-create` is used to check custom validation rules
@@ -164,13 +172,13 @@ public class HookTest extends ORecordHookAbstract {
 ```
 
 
-For more information take a look to the [HookTest.java](http://code.google.com/p/orient/source/browse/trunk/tests/src/test/java/com/orientechnologies/orient/test/database/auto/HookTest.java) source code.
+For more information take a look to the [HookTest.java](https://github.com/orientechnologies/orientdb/blob/develop/tests/src/test/java/com/orientechnologies/orient/test/database/auto/HookTest.java) source code.
 
-## Install server-side hooks
+### Install server-side hooks
 
 To let a hook to be executed in the Server space you've to register it in the server `orientdb-server-config.xml` configuration file.
 
-### Write your hook
+#### Write your hook
 
 Example of a hook to execute custom validation rules:
 ```java
@@ -206,18 +214,18 @@ public class CustomValidationRules implements ORecordHook{
 }
 ```
 
-### Deploy the hook
+#### Deploy the hook
 
 Once implemented create a `.jar` file containing your class and put it under the `$ORIENTDB_HOME/lib` directory.
 
-### Register it in the server configuration
+#### Register it in the server configuration
 
 Change the `orientdb-server-config.xml` file adding your hook inside the `<hooks>` tag. The position can be one of following values `FIRST`, `EARLY`, `REGULAR`, `LATE`, `LAST`:
 ```xml
 <hook class="org.orientdb.test.MyHook" position="REGULAR"/>
 ```
 
-### Configurable hooks
+#### Configurable hooks
 
 If your hook must be configurable with external parameters write the parameters in the `orientdb-server-config.xml` file:
 ```xml
