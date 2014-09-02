@@ -16,13 +16,27 @@ Dynamic Hooks can call:
 - Java static methods
 
 
-## Example to setup a hook
+## Example to setup a hook that acts at class level
 
 ```sql
 CREATE CLASS Invoice EXTENDS OTriggered
 ALTER CLASS Invoice CUSTOM onAfterCreate=invoiceCreated
 ```
 
-Now let's create the function "invoiceCreated".
+Now let's create the function "invoiceCreated" in Javascript that print to console the invoice number created.
 
 ```sql
+CREATE FUNCTION invoiceCreated "print('\\nInvoice created: ' + doc.field('number'));" LANGUAGE Javascript
+```
+
+Now try the hook by creating a new "Invoice" document.
+
+```sql
+INSERT INTO Invoice CONTENT { number: 100, notes: 'This is a test' }
+```
+
+And this will appear in the console:
+
+```
+Invoice created: 100
+```
