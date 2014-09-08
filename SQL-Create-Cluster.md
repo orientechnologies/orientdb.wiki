@@ -16,7 +16,7 @@ Where:
 
 Create the cluster 'Account':
 ```java
-CREATE CLUSTER account PHYSICAL
+CREATE CLUSTER account
 ```
 
 To remove a cluster use the [Drop Cluster](SQLRemoveCluster.md) command.
