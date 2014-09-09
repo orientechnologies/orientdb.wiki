@@ -1,6 +1,6 @@
 # Binary Protocol
 
-Current protocol version for 2.0-SNAPSHOT: **24**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 2.0-SNAPSHOT: **25**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
 - [Introduction](#introduction)
@@ -727,7 +727,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 # History
 ## Version 25
-Reviewd serialization of index changes in the REQUEST_COMMIT for detais [#2676](https://github.com/orientechnologies/orientdb/issues/2676)
+Reviewd serialization of index changes in the REQUEST_TX_COMMIT for detais [#2676](https://github.com/orientechnologies/orientdb/issues/2676)
 Removed double serialization of commands parameters, now the parameters are directly serialized in a document see [Network Binary Protocol Commands](Network-Binary-Protocol-Commands.md) and [#2301](https://github.com/orientechnologies/orientdb/issues/2301)
 
 ## Version 24
