@@ -19,7 +19,7 @@ Where:
 - `RETURN`, returns an expression instead of the number of inserted records. You can use any valid SQL expression. The most use cases are:
  - `@rid` to return the record id of the new record
  - `@this`to return the entire new record
-- `FROM`, inserts values from the resulset of a query. Since v1.7._
+- `FROM`, inserts values from the resulset of a query. Since v1.7.
 
 ## Examples
 
