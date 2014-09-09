@@ -167,8 +167,8 @@ The network protocol supports different types of information:
 # Record format
 The record format is choose during the [CONNECT](#request_connect) or [DB_OPEN](#request_db_open) request, the formats available are:
 
-[CSV](https://github.com/orientechnologies/orientdb/wiki/Record-CSV-Serialization) (serialization-impl value "ORecordDocument2csv")
-[Binary](https://github.com/orientechnologies/orientdb/wiki/Record-Schemaless-Binary-Serialization) (serialization-impl value "ORecordSerializerBinary")
+[CSV](Record-CSV-Serialization.md) (serialization-impl value "ORecordDocument2csv")
+[Binary](Record-Schemaless-Binary-Serialization.md) (serialization-impl value "ORecordSerializerBinary")
 
 The CSV format is the default for all the versions 0.* and 1.* or for any client with Network Protocol Version < 22
 
@@ -568,7 +568,7 @@ Where the request:
 - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
 - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
 - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
-- **command-payload** is the command's serialized payload (see [Network-Binary-Protocol-Commands](https://github.com/orientechnologies/orientdb/wiki/Network-Binary-Protocol-Commands.md))
+- **command-payload** is the command's serialized payload (see [Network-Binary-Protocol-Commands](Network-Binary-Protocol-Commands.md))
 
 Response is different for synchronous and asynchronous request:
 - **synchronous**:
@@ -726,6 +726,10 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # History
+## Version 25
+Reviewd serialization of index changes in the REQUEST_COMMIT for detais [#2676](https://github.com/orientechnologies/orientdb/issues/2676)
+Removed double serialization of commands parameters, now the parameters are directly serialized in a document see [Network Binary Protocol Commands](Network-Binary-Protocol-Commands.md) and [#2301](https://github.com/orientechnologies/orientdb/issues/2301)
+
 ## Version 24
  - cluster-type and cluster-dataSegmentId parameters were removed from response for REQUEST_DB_OPEN, REQUEST_DB_RELOAD requests.
  - datasegment-id parameter was removed from REQUEST_RECORD_CREATE request.
@@ -779,6 +783,8 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 # Compatibility
 
 Current release of OrientDB server supports older client versions.
+- version 25: 100% compatible 2.0-SNAPSHOT
+- version 24: 100% compatible 2.0-SNAPSHOT
 - version 23: 100% compatible 2.0-SNAPSHOT
 - version 22: 100% compatible 2.0-SNAPSHOT
 - version 22: 100% compatible 2.0-SNAPSHOT
