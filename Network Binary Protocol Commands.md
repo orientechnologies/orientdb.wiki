@@ -18,7 +18,7 @@ the commands are divided in three main groups:
 **text** text of the select query  
 **non-text-limit**  Limit can be set in query's text, or here. This field had priority. Send -1 to use limit from query's text  
 **fetch-plan** used only for select queries, otherwise empty  
-**serialized-params** the byte[] result of the serialization of a [ODocument](#Serialized-Parameters-ODocument-content).
+**serialized-params** the byte[] result of the serialization of a [ODocument](#serialized-parameters-odocument-content).
 
 
 ##### Serialized Parameters ODocument content
@@ -31,9 +31,9 @@ the Map should have as key, in case of positional perameters the numeric positio
 ```
 **text** text of the sql command  
 **has-simple-parameters** boolean flag for determine if the **simple-parameters** byte array is present or not  
-**simple-parameters** the byte[] result of the serialization of a [ODocument](#Serialized-Simple-Parameters-ODocument-content).  
+**simple-parameters** the byte[] result of the serialization of a [ODocument](#serialized-simple-parameters-odocument-content).  
 **has-complex-parameters** boolean flag for determine if the **complex-parameters** byte array is present or not  
-**complex-parameters** the byte[] result of the serialization of a [ODocument](#Serialized-Complex-Parameters-ODocument-content).  
+**complex-parameters** the byte[] result of the serialization of a [ODocument](#serialized-complex-parameters-odocument-content).  
 
 ##### Serialized Simple Parameters ODocument content
 The ODocument have to contain a field called "parameters" of type Map.  
