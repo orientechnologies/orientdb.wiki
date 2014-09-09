@@ -568,7 +568,7 @@ Where the request:
 - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
 - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
 - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
-- **command-payload** is the command's serialized payload (see below [SQL command payload](#SQL_command_payload))
+- **command-payload** is the command's serialized payload (see [Network-Binary-Protocol-Commands](https://github.com/orientechnologies/orientdb/wiki/Network-Binary-Protocol-Commands.md))
 
 Response is different for synchronous and asynchronous request:
 - **synchronous**:
@@ -589,30 +589,6 @@ Response is different for synchronous and asynchronous request:
 - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
 - **asynch-result-content**, can only be a record
 
-### SQL command payload
-
-Payload is:
-```
-(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes.md)
-```
-
-- **text**: text of the query
-- **non-text-limit** : Limit can be set in query's text, or here. This field had priority. Send -1 to use limit from query's text
-- **fetchplan**: used only for select queries, otherwise empty
-- **serialized-params**: used to parametrise query. Send 0:int to disable
-
-### SQL Script command payload
-
-Payload is:
-```
-(language:string)(text:string)(non-text-limit:int)[(fetchplan:string)](serialized-params:bytes.md)
-```
-
-- **language**: name of the language to use. The language must be recognized on the OrientDB Server. Usually is "Javascript" that it's bundled with the JVM
-- **text** : the text containing the script to be executed
-- **non-text-limit** : Limit can be set in query's text, or here. This field had priority. Send -1 to use limit from query's text
-- **fetchplan**: used only for select queries, otherwise empty
-- **serialized-params**: used to parametrise query. Send 0:int to disable
 
 ## REQUEST_TX_COMMIT
 
