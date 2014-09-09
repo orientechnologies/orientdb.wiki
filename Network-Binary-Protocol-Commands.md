@@ -1,8 +1,8 @@
 ## Network Binary Protocol Commands
 
-[List of Commands](https://github.com/orientechnologies/orientdb/wiki/Commands.md)
+[List of Commands](Commands.md)
 
-[Network Binary Protocol Specification](https://github.com/orientechnologies/orientdb/wiki/Network-Binary-Protocol.md#request_command)
+[Network Binary Protocol Specification](Network-Binary-Protocol.md#request_command)
 
 the commands are divided in three main groups:
 
