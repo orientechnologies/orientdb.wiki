@@ -8,7 +8,7 @@ This wiki is the main source of documentation for developers working with (or co
 
 |Getting Started	|Main Topics    |Developers   |
 |-----------------------|---------------|-------------|
-|[Introduction to OrientDB](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Introduction.html) | [Basic Concepts](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Concepts.html)  | [SQL](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/SQL.html)|  |
+|[Introduction to OrientDB](http://www.orientechnologies.com/docs/last/index.html) | [Basic Concepts](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Concepts.html)  | [SQL](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/SQL.html)|  |
 |[Installation](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Tutorial-Installation.html) | [Supported Data Types](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Types.html) | [Gremlin](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Gremlin.html) | 
 |[First Steps](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Tutorial-Introduction-to-the-NoSQL-world.html) | [Inheritance](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Inheritance.html) | [HTTP API](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/OrientDB-REST.html) |
 |[Troubleshooting](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Troubleshooting.html) |[Security](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Security.html)| [Java API](http://www.orientechnologies.com/docs/1.7.8/orientdb.wiki/Java-API.html)|
