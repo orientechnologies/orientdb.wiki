@@ -6,7 +6,7 @@ OrientDB uses the [Hazelcast Open Source project](http://www.hazelcast.com) to m
 
 ## Presentation 
 <div>
-<iframe src="http://www.slideshare.net/slideshow/embed_code/38975360" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+<iframe src="http://www.slideshare.net/orientdb/slideshelf" width="760px" height="570px" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:none;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
 </div>
 
 ## Main topics
