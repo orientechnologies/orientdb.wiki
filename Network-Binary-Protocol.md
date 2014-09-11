@@ -568,7 +568,7 @@ Where the request:
 - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
 - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
 - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
-- **command-payload** is the command's serialized payload (see [Network-Binary-Protocol-Commands](Network-Binary-Protocol-Commands.md))
+- **command-payload** is the command's serialized payload (see [Network-Binary-Protocol-Commands](Network Binary Protocol Commands.md))
 
 Response is different for synchronous and asynchronous request:
 - **synchronous**:
