@@ -4,8 +4,9 @@ OrientDB can be distributed across different servers and used in different ways 
 
 OrientDB uses the [Hazelcast Open Source project](http://www.hazelcast.com) to manage the clustering. Many of the references in this page are linked to the Hazelcast official documentation to get more information about such topic.
 
+## Presentation 
 <div>
-<iframe src="http://www.slideshare.net/slideshow/embed_code/38933952" width="597" height="486" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> <strong> <a href="https://www.slideshare.net/lvca/orientdb-and-hazelcast" title="OrientDB and Hazelcast" target="_blank">OrientDB and Hazelcast</a></div>
+<iframe src="http://www.slideshare.net/slideshow/embed_code/38975360" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
 </div>
 
 ## Main topics
