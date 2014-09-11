@@ -805,3 +805,4 @@ Current release of OrientDB server supports older client versions.
 - version 7: 100% compatible. 1.0rc7-SNAPSHOT - 1.0rc8
 - version 6: 100% compatible. Before 1.0rc7-SNAPSHOT
 - < version 6: not compatible
+
