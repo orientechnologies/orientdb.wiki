@@ -25,3 +25,4 @@ Starting from v1.6, OrientDB supports distributed transactions. When a transacti
 What about the visibility during distributed transaction?
 
 During the distributed transaction, in case of rollback, there could be an amount of time when the records appear changed before they are rollbacked.
+
