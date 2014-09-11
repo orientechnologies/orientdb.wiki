@@ -17,6 +17,7 @@ OrientDB uses the [Hazelcast Open Source project](http://www.hazelcast.com) to m
 - [Distributed Cache](Distributed-Cache.md)
 - [Tutorial to setup a distributed database](Tutorial:-Setup-a-distributed-database.md)
 
+
 ## Distributed transactions
 
 Starting from v1.6, OrientDB supports distributed transactions. When a transaction is committed, all the updated records are sent across all the servers, so each server is responsible to commit the transaction. In case one or more nodes fail on commit, the quorum is checked. If the quorum has been respected, then the failing nodes are aligned to the winner nodes, otherwise all the nodes rollback the transaction.
