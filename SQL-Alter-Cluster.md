@@ -19,7 +19,10 @@ Where:
  - **RECORD_GROW_FACTOR** grow factor to save more space on record creation. This is useful when you plan to update the record with additional information. Bigger record avoids defragmentation because OrientDB has not to find a new space in case of update with more data
  - ** RECORD_OVERFLOW_GROW_FACTOR** like RECORD_GROW_FACTOR, but on update. When the size limit is reached this setting is considered to get more space (factor > 1)
 - **attribute-value** attribute's value to set
-
+- **CONFLICTSTRATEGY**, (since 2.0) is the name of the strategy used to handle conflicts when OrientDB's MVCC finds an update or delete operation executed against an old record. If not defined a strategy at cluster level, the database configuration is taken (use [ALTER DATABASE](SQL Alter Database.md) command for this). While it's possible to inject custom logic by writing a Java class, the out of the box modes are:
+ - `version`, the default, throw an exception when versions are different
+ - `content`, in case the version is different checks if the content is changed, otherwise use the highest version and avoid throwing exception
+ - `automerge`, merges the changes
 
 ## See also
 - [create cluster](SQL-Create-Cluster.md)
