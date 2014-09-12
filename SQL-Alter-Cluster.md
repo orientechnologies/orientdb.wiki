@@ -41,4 +41,8 @@ ALTER CLUSTER profile NAME profile2
 ALTER CLUSTER 9 NAME profile2
 ```
 
+```sql
+ALTER CLUSTER V CONFLICTSTRATEGY automerge
+```
+
 To know more about other SQL commands look at [SQL commands](SQL.md).
