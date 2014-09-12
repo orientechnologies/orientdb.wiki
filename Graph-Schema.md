@@ -95,6 +95,8 @@ The dropped property will not be removed from records unless you explicitly dele
     database.command(new OCommandSQL("UPDATE Account REMOVE name")).execute();
 
 ### Constraints
+_NOTE: constraints with distributed databases could cause problems because some operations are executed at 2 steps: create + update. For example in some circumstance edges could be first created, then updated, but constraints like MANDATORY and NOTNULL against fields would fail at the first step making the creation of edges not possible on distributed mode._
+
 OrientDB supports a number of constrains for each field:
 - **Minimum value**, accepts a string because works also for date ranges ``setMin()``
 - **Maximum value**, accepts a string because works also for date ranges ``setMax()``
