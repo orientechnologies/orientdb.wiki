@@ -123,3 +123,4 @@ Will insert all the records from Client where the country is "Germany" and will 
 
 
 To know more about other SQL commands look at [SQL commands](SQL.md).
+
