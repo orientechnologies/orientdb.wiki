@@ -54,9 +54,10 @@ In Blueprints Edges has the concept of "label" to distinguish between edge types
     // CREATE THE EDGE
     Edge e = account.addEdge("Lives", address);
 
-NOTE: _For version 2.3.0 and older, you can only access vertex type and edge type management functions through the raw OGraphDatabase object using the "graph.getRawGraph()" method._
-
-NOTE: _For version 2.3.0 and older, you must enable the use of custom types on the raw API by calling "graph.getRawGraph().setUseCustomTypes(true)", otherwise vertices and edges will only be created under OGraphVertex and OGraphEdge and not under your specific classes._
+| | |
+|----|-----|
+|![](images/warning.png)|For version 2.3.0 and older, you can only access vertex type and edge type management functions through the raw OGraphDatabase object using the "graph.getRawGraph()" method|
+|![](images/warning.png)|For version 2.3.0 and older, you must enable the use of custom types on the raw API by calling "graph.getRawGraph().setUseCustomTypes(true)", otherwise vertices and edges will only be created under OGraphVertex and OGraphEdge and not under your specific classes|
 
 ### Get custom types
 
@@ -95,11 +96,10 @@ The dropped property will not be removed from records unless you explicitly dele
     database.command(new OCommandSQL("UPDATE Account REMOVE name")).execute();
 
 ### Constraints
+
 | | |
 |----|-----|
-|![](images/warning.png)
-
-_NOTE: constraints with distributed databases could cause problems because some operations are executed at 2 steps: create + update. For example in some circumstance edges could be first created, then updated, but constraints like MANDATORY and NOTNULL against fields would fail at the first step making the creation of edges not possible on distributed mode._
+|![](images/warning.png)|Constraints with distributed databases could cause problems because some operations are executed at 2 steps: create + update. For example in some circumstance edges could be first created, then updated, but constraints like MANDATORY and NOTNULL against fields would fail at the first step making the creation of edges not possible on distributed mode.|
 
 OrientDB supports a number of constrains for each field:
 - **Minimum value**, accepts a string because works also for date ranges ``setMin()``
