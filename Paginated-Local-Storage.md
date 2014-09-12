@@ -9,7 +9,7 @@ Below is list of plocal storage components and short description of each of them
 1. **Clusters** are managed by 2 kinds of files:
  - **.pcl** files contain the cluster data
  - **.cpm** files contain the mapping between record's cluster position and real physical position
-2. **Write Ahead (operation) Log (WAL)** are managed by 2 kinds of files:
+2. **Write Ahead (operation) Log ([WAL](Write-Ahead-Log.md))** are managed by 2 kinds of files:
  - **.wal** to store the log content
  - **.wmr** contains timing about synchronization operations between storage cache and disk system
 3. **SBTree Index**, it uses files with extensions **.sbt**.
@@ -51,12 +51,12 @@ OrientDB import tool uses a manual hash index (by default the name is '___export
 
 ## Write Ahead (operation) Log (WAL)
 
-Write Ahead Log, WAL from now, is used to restore storage data after a non-soft shutdown:
+[Write Ahead Log](Write-Ahead-Log.md), WAL from now, is used to restore storage data after a non-soft shutdown:
 - Hard kill of the OrientDB process
 - Crash/Failure of the Java Virtual Machine that runs OrientDB
 - Crash/Failure of the Operating System that is hosting OrientDB
 
-All the operations on plocal components are logged in WAL before they are performed on these components. WAL is append only data structure, you can think about it like a list of records which contains information about operations performed on storage components.
+All the operations on **plocal** components are logged in WAL before they are performed on these components. WAL is append only data structure, you can think about it like a list of records which contains information about operations performed on storage components.
 
 ### WAL flush
 WAL content is flushed to the disk on these events:
@@ -75,7 +75,7 @@ Indexes can work with WAL in 2 modes:
 
 In ROLLBACK_ONLY mode only data are needed to rollback transactions are stored. WAL records can not be used to restore index content after crash, in such case automatic indexes are rebuild. In FULL mode indexes can be restored after DB crash without rebuild. You can change index durability mode by setting the property **index.txMode**.
 
-You can find more details about WAL **[here](Write-ahead-log.md)**
+You can find more details about WAL **[here](Write-Ahead-Log.md)**.
 
 ## File types
 PLocal storage writes the database on file system using different files. Below all the extensions:
