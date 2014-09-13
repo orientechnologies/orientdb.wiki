@@ -9,10 +9,10 @@ the document model and the OrientDB document model:
 
 | Relational Model | Document Model   | OrientDB Document Model |
 |------------------|------------------|-------------------------|
-| Tables           | Collections      | Classes and clusters    |
-| Rows             | Documents        | Documents               |
-| Columns          | Key/value pairs  | Key/value pairs         |
-| Joins            | not available    | Links                   |
+| Table            | Collection       | Class or cluster        |
+| Row              | Document         | Document                |
+| Column           | Key/value pair   | Key/value pair          |
+| Relationship     | not available    | Link                    |
 
 ## Graph Model
 
@@ -32,9 +32,9 @@ In addition to mandatory properties each vertex or edge can also hold a set of c
 
 | Relational Model | Graph Model            | OrientDB Graph Model                     |
 |------------------|------------------------|------------------------------------------|
-| Tables           | Vertices and Edges set | Vertices and Edges set + sub-types sets  |
-| Rows             | Vertices               | Vertices                                 |
-| Columns          | Key/value pairs        | Key/value pairs                          |
-| Joins            | Edges                  | Edges                                    |
+| Table            | Vertex and Edge Class  | Class or Cluster                         |
+| Row              | Vertex                 | Vertex                                   |
+| Columns          | Key/value pair         | Key/value pair                           |
+| Relationship     | Edge                   | Edge                                     |
 
 
