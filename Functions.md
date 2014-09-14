@@ -6,7 +6,7 @@ _NOTE: This guide refers to the last available release of OrientDB. For past rev
 
 OrientDB Functions:
 - are persistent
-- can be written in Javascript (Ruby, Scala, Java and other languages are coming)
+- can be written in [SQL](SQL.md) or Javascript (Ruby, Scala, Java and other languages are coming)
 - can be executed via [SQL](SQL.md), [Java](#Usage_via_Java_API), [REST](#Usage_via_HTTP_REST) and [Studio](https://github.com/orientechnologies/orientdb-studio/wiki)
 - can call each other
 - supports recursion
@@ -81,7 +81,7 @@ This will return an HTTP 202 OK with text:
 
 You can call with HTTP GET method only functions declared as "idempotent". Use HTTP POST to call any functions.
 
-For more information, see [HTTP REST protocol](OrientDB_REST.md#Function). To learn how to write server-side function for web applications, see [Server-Side functions](#Server-Side_functions).
+For more information, see [HTTP REST protocol](OrientDB-REST.md#function). To learn how to write server-side function for web applications, see [Server-Side functions](#Server-Side_functions).
 
 ## Access to the databases from Functions
 
@@ -118,7 +118,7 @@ var results = gdb.command( "sql", "select from Employee where company = ?", [ "O
 
 ## Write your own repository classes
 
-Functions are the perfect place where to write the logic for your application to access to the database. You could adopt a [DDD](http://en.wikipedia.org/wiki/Domain-driven_design) approach letting to the function to work as [Repositories](http://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks_of_DDD) or [DAO](http://en.wikipedia.org/wiki/Data_access_object).
+Functions are the perfect place to write the logic for your application to access to the database. You could adopt a [DDD](http://en.wikipedia.org/wiki/Domain-driven_design) approach allowing the function to work as a [Repository](http://en.wikipedia.org/wiki/Domain-driven_design#Building_blocks_of_DDD) or a [DAO](http://en.wikipedia.org/wiki/Data_access_object).
 
 This mechanism provides a thin (or thick if you prefer) layer of encapsulation which may protect you from database changes.
 
@@ -130,7 +130,7 @@ Below an example of functions to build a repository for OUser records.
 
 **function user_getAll(){**
 ```javascript
-return orient.getDatabase().query("select from ouser" );
+return orient.getDatabase().query("select from ouser");
 ```
 **}**
 
@@ -181,11 +181,11 @@ else
 
 ![image](http://www.orientdb.org/images/orientdb-studio-function-factorial.png)
 
-This function calls it self to find the factorial number for <code>&lt;num&gt;</code> as parameter. The result is <code>3628800.0</code>.
+This function calls itself to find the factorial number for <code>&lt;num&gt;</code> as parameter. The result is <code>3628800.0</code>.
 
 ## Server-Side functions
 
-Server-Side functions can be used as Servlet replacement. To know how to call a Server-Side function, see [Usage via HTTP REST](#Usage_via_HTTP_REST). When server-side functions are called via HTTP REST protocol, OrientDB embeds two additional variable:
+Server-Side functions can be used as Servlet replacement. To know how to call a Server-Side function, see [Usage via HTTP REST](#Usage_via_HTTP_REST). When server-side functions are called via HTTP REST protocol, OrientDB embeds a few additional variables:
 - **request**, as the HTTP request and implemented by <code>OHttpRequestWrapper</code> class
 - **response**, as the HTTP request response implemented by <code>OHttpResponseWrapper</code> class
 - **util**, as an utility class with helper functions to use inside the functions. It's implemented by <code>OFunctionUtilWrapper</code> class
@@ -273,10 +273,10 @@ if( util.exists(year) ){
 
 |Method signature|Description|Return type|
 |----------------|-----------|-----------|
-|exists(<code>&lt;variable&gt;*</code>)|Returns trues if any of the passed variables are defined. In JS, fr example, a variable is defined if it's not null and not equals to "undefined"|Boolean|
+|exists(<code>&lt;variable&gt;*</code>)|Returns trues if any of the passed variables are defined. In JS, for example, a variable is defined if it's not null and not equals to "undefined"|Boolean|
 
 ## Native functions
-OrientDB [SQL dialect](SQL.md) supports many functions written in native language. To obtain better performance you can [write you own native functions](SQL-Functions.md#custom-functions-in-java) in Java language and register them to the engine.
+OrientDB's [SQL dialect](SQL.md) supports many functions written in native language. To obtain better performance you can [write you own native functions](SQL-Functions.md#custom-functions-in-java) in Java language and register them to the engine.
 
 ## Compatibility
 ### 1.5.0 and before
