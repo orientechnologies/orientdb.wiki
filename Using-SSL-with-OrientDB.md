@@ -40,8 +40,7 @@ There are two default definitions named "ssl" and "https". These should be suffi
 want to secure different listeners with there own certificates or want custom socket factory implementations. When using the "ssl" implementation
 keep in mind that the default port for OrientDB SSL is 2434 and that your port-range should be changed to 2434-2440.
 
-By default the OrientDB Server looks for its key and trust stores in $ORIENTDB_HOME/config/cert. This is configured using the <socket> parameters.
-Make sure that all of the key and trust stores created in the previous setup are in the correct directory and that the passwords used are also correct.
+By default, the OrientDB Server looks for its keys and trust stores in $ORIENTDB_HOME/config/cert. This is configured using the <socket> parameters. Make sure that all of the key and trust stores created in the previous setup are in the correct directory and that the passwords used are also correct.
 
 Note that paths are relative to $ORIENTDB_HOME. Absolute paths are supported.
 
@@ -71,7 +70,7 @@ Example Configuration
 
 ## Configuring the Console
 
-To enable SSL for remote connections using the console a few changes to the console script is required.
+To enable SSL for remote connections using the console, a few changes to the console script are required.
 
 1. Confirm that your KEYSTORE, TRUSTSTORE and repective PASSWORD variables are set correctly.
 2. In the SSL_OPTS definition set the "client.ssl.enabled" system property to "true"
@@ -135,7 +134,7 @@ If you want to verify/authenticate client certificates, you need to take a few e
     ```keytool -import -alias console -keystore orientdb.ts -file orientdb-console.cert```
 
 
-In the server config make sure that client authentication is enable for the <socket> and that the trust-store path and password are correct:
+In the server config make sure that client authentication is enabled for the <socket> and that the trust-store path and password are correct:
 
 Example
 
