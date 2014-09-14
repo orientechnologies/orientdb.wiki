@@ -2,7 +2,7 @@
 
 Full Text indexes allow to index text as single word and its radix. Full text indexes are like a search engine on your database.
 
-###Create a FullText Index
+### Create a FullText Index
 
 Example:
 ```sql
@@ -12,7 +12,7 @@ create index City.name on City (name) FULLTEXT
 This will create a FullText index on the property name of the class City,
 with default configuration.
 
-####Configuration parameters of FullText Index:
+#### Configuration parameters of FullText Index:
 
 |Parameter|Default|Description|
 |---------|-------------|-------------|
@@ -22,9 +22,9 @@ with default configuration.
 |minWordLength|3|Minimum word length to index|
 |stopWords|"the in a at as and or for his her him this that what which while up with be was were is"|Stop words escluded from indexing|
 
-####Configure a FullText Index (OrientDB v. 1.7)
+#### Configure a FullText Index (OrientDB v. 1.7)
 
-To configure fulltext index use the metadata field .
+To configure fulltext index use the metadata field.
 
 Example with SQL:
 ```
