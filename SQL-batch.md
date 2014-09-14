@@ -1,6 +1,6 @@
 # SQL Batch
 
-OrientDB allowed to execute arbitrary script written in Javascript or any scripting language installed in the JVM. Starting from v 1.7 OrientDB support a minimal SQL engine to allow batch of commands.
+OrientDB allows execution of arbitrary scripts written in Javascript or any scripting language installed in the JVM. OrientDB supports a minimal SQL engine to allow a batch of commands.
 
 Batch of commands are very useful when you have to execute multiple things at the server side avoiding the network roundtrip for each command.
 
@@ -31,14 +31,14 @@ commit retry 100
 return $edge
 ```
 
-It's plain OrientDB SQL, but with few news:
+Just plain OrientDB SQL, but with a few new items:
 - *```begin```* -> begins a transaction
 - *```rollback```* -> rollbacks an active transaction
 - *```commit [retry <times>]```* -> commits an active transaction
-- *```let <variable> = <command>```* -> executes a command and assign it in the context as . That variable can be used in further commands by prefixing it with $
+- *```let <variable> = <command>```* -> executes a command and assigns it in the context as . That variable can be used in further commands by prefixing it with $
 - *```return <$variable>|<value>|null```* -> returns a value instead of last command result (default)
 
-Note also the usage of $account and $city in further SQL commands.
+Note the usage of $account and $city in further SQL commands.
 
 ## Pessimistic transaction
 
