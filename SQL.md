@@ -1,8 +1,8 @@
 # SQL
 
-Although OrientDB is a NoSQL DBMS, it supports using SQL to execute queries and commands. Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by Orient DB. This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
+OrientDB focuses on standards when it comes to query languages. SQL is widely used and well understood, so we extended it to also include graph functionality.  Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by OrientDB. This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
 
-Many SQL commands share the [WHERE conditions](SQL-Where.md). Keywords and class names in OrientDB SQL are case insensitive. Field names and values are case sensitive. In these examples the keywords are in uppercase but this is not required.
+Many SQL commands share the [WHERE conditions](SQL-Where.md). Keywords and class names in OrientDB SQL are case insensitive. Field names and values are case sensitive. In these examples, the keywords are in uppercase but this is not required.
 
 For example, if you have a class `MyClass` with a field named `id`, then the following SQL statements are equivalent:
 ```sql
@@ -32,9 +32,9 @@ select from index:myIndex where key = 'Jay'
 
 ## OrientDB SQL dialect
 
-OrientDB supports SQL as query language with some differences compared with SQL. We decided to avoid creating Yet-Another-Query-Language, but rather to start from familiar SQL with extensions to work with graphs. This is because many developers already know SQL.
+OrientDB supports SQL as a query language with some differences compared with SQL. We decided to avoid creating Yet-Another-Query-Language, but rather to start from familiar SQL with extensions to work with graphs. We prefer to focus on standards. Also, many developers are already familiar with SQL.
 
-If you want learn SQL use the many online courses like:
+If you want learn SQL, there are many online courses such as:
 - [Online course Introduction to Databases by Jennifer Widom from Stanford university](https://class.coursera.org/db)
 - [Introduction to SQL at W3 Schools](http://www.w3schools.com/sql/sql_intro.asp)
 - [SQLCourse.com](http://www.sqlcourse2.com/intro2.html)
@@ -45,9 +45,9 @@ To know more, look to [OrientDB SQL Syntax](SQL-Syntax.md).
 Or order any book like [these](http://www.amazon.com/s/ref=nb_sb_noss/189-0251150-4407173?url=search-alias%3Daps&field-keywords=sql)
 
 ## JOINs
-The most important difference between a OrientDB and a Relational Database is that relationships are represented by `LINKS` instead of JOINs.
+The most important difference between OrientDB and a Relational Database is that relationships are represented by `LINKS` instead of JOINs.
 
-For this reason the classic JOIN syntax is not supported. OrientDB uses the "dot (`.`) notation" to navigate `LINKS`. Example 1 : In SQL you might create a join such as:
+For this reason, the classic JOIN syntax is not supported. OrientDB uses the "dot (`.`) notation" to navigate `LINKS`. Example 1 : In SQL you might create a join such as:
 ```sql
 SELECT *
 FROM Employee A, City B
@@ -58,7 +58,7 @@ But in OrientDB it becomes:
 ```sql
 SELECT * FROM Employee WHERE city.name = 'Rome'
 ```
-This is much simpler, shorter and more powerful! If you use multiple JOINs SQL the OrientDB equivalent will be event shorter. Example 2:  In SQL you might create a join such as:
+This is much simpler, shorter and more powerful! If you use multiple JOINs, the OrientDB SQL equivalent will be even shorter. Example 2:  In SQL you might create a join such as:
 ```sql
 SELECT *
 FROM Employee A, City B, Country C,
@@ -111,13 +111,13 @@ SELECT (
 ) WHERE salary > 1000
 ```
 
-## Select from multiple target
+## Select from multiple targets
 
-OrientDB allows only one class (classes are equivalent to tables in this discussion) as opposed to SQL which allows for many tables as the target.  If you want to select from 2 classes you have to execute 2 sub queries and join them with the `UNIONALL` function:
+OrientDB allows only one class (classes are equivalent to tables in this discussion) as opposed to SQL, which allows for many tables as the target.  If you want to select from 2 classes, you have to execute 2 sub queries and join them with the `UNIONALL` function:
 ```sql
 SELECT FROM E, V
 ```
-In OrientDB you can accomplish this with a few variable definitions and by using the `expand` function to the union:
+In OrientDB, you can accomplish this with a few variable definitions and by using the `expand` function to the union:
 ```sql
 SELECT EXPAND( $c ) LET $a = ( SELECT FROM E ), $b = ( SELECT FROM V ), $c = UNIONALL( $a, $b )
 ```
