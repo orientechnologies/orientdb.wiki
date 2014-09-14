@@ -108,7 +108,7 @@ DROP INDEX <name>
 Where:
 - **name** of the index to drop
 
-For more information look at [Drop index command](SQL-Remove-Index.md).
+For more information look at [Drop index command](SQL-Drop-Index.md).
 
 ### Lookup
 
