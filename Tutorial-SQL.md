@@ -1,6 +1,6 @@
 # SQL
 
-Most NoSQL products have a custom query language. In comparison, OrientDB focuses on standards when it comes to query languages. Instead of inventing "Yet Another Query Language", we started from the widely used and well understood SQL and extended it to support more complex graph concepts like Trees and Graphs. Why SQL? Because SQL is so already ubiquitous in the database developer world. Furthermore, SQL is much more readable and concise than Map Reduce scripts.
+Most NoSQL products have a custom query language. OrientDB focuses on standards when it comes to query languages. Instead of inventing "Yet Another Query Language", we started from the widely used and well understood SQL. We then extended it to support more complex graph concepts like Trees and Graphs. Why SQL? SQL ubiquitous in the database developer world, it is familiar. Also, it is more readable and concise than Map Reduce scripts.
 
 ### Select
 
@@ -15,10 +15,10 @@ Starting from this simple query, we can notice 2 interesting things:
 
 The target can also be:
 - a **cluster**, by prefixing with "cluster:". Example: `select from cluster:OUser`
-- one or more **Record IDs**, by using the [RecordID](Concepts.md#recordId) directly. For example: `select from #10:3` and `select from [#10:1, #10:3, #10:5]`
+- one or more **Record IDs**, by using the [RecordID](Concepts.md#recordId) directly. For example: `select from #10:3` or `select from [#10:1, #10:3, #10:5]`
 - an **index**, by prefixing with "index:". For example: `select value from index:dictionary where key = 'Jay'`
 
-Like standard SQL, OrientDB supports WHERE conditions to filter the returning records by specifying one or more conditions. For example:
+Similar to standard SQL, OrientDB supports WHERE conditions to filter the returning records by specifying one or more conditions. For example:
 ```sql
 select from OUser where name like 'l%'
 ```
@@ -38,7 +38,7 @@ This returns the sum of the salaries of all the employees with age under 40 grou
 ```sql
 select from Employee where gender = 'male' limit 20
 ```
-Thanks to the SKIP keyword you can easily manage pagination. SKIP really skips records from the result set. To divide the result set in 3 pages you can do something like:
+Thanks to the SKIP keyword you can easily manage pagination. Use SKIP to pass over records from the result set. For example, to divide the result set in 3 pages you could do something like:
 ```sql
 select from Employee where gender = 'male' limit 20
 select from Employee where gender = 'male' skip 20 limit 20
@@ -57,18 +57,18 @@ And the simplified:
 insert into Employee set name = 'Jay', surname = 'Miner', gender = 'M'
 ```
 
-But since OrientDB was created for the web, it can natively ingest a JSON:
+Since OrientDB was created for the web, it can natively ingest JSON data:
 ```sql
 insert into Employee content {name : 'Jay', surname : 'Miner', gender : 'M'}
 ```
 
 ### Update
-The ANSI-92 syntax is supported, example:
+The ANSI-92 syntax is supported. Example:
 ```sql
 update Employee set local = true where city = 'London'
 ```
 
-But also using JSON with the "merge" keyword to merge the input JSON with current record:
+Also using JSON with the "merge" keyword to merge the input JSON with current record:
 
 ```sql
 update Employee merge { local : true } where city = 'London'
