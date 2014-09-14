@@ -45,7 +45,7 @@ As you can see the method is executed against a field/value. Methods can receive
 |[toUpperCase()](SQL-Methods.md#touppercase)|[type()](SQL-Methods.md#type)|[values()](SQL-Methods.md#values)|
 
 ### []
-Execute an expression against the item. An item can be a multi-value object like a map, a list, an array or a document. For document and maps the item must be a string, for lists and arrays is the index as number.
+Execute an expression against the item. An item can be a multi-value object like a map, a list, an array or a document. For documents and maps, the item must be a string. For lists and arrays, the index is a number.
 
 Syntax: ```<value>[<expression>]```
 
@@ -658,7 +658,7 @@ Applies to the following types:
 
 #### Examples
 
-Returns all the item in a tree with children:
+Returns all the items in a tree with children:
 ```sql
 select from TreeItem where children.size() > 0
 ```
@@ -679,7 +679,7 @@ Applies to the following types:
 
 #### Examples
 
-Get all the item where the name begins by "L":
+Get all the items where the name begins with an "L":
 ```sql
 select name.substring( 0, 1 ) = 'L' from StockItems
 ```
