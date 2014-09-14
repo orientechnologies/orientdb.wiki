@@ -1,7 +1,7 @@
 # SQL - INSERT
 
 
-The **Insert** command creates a new record into the database. Records can be schema-less.
+The **Insert** command creates a new record in the database. Records can be schema-less.
 
 ## Syntax
 
@@ -35,7 +35,7 @@ OrientDB additional syntax:
 insert into Profile SET name = 'Jay', surname = 'Miner'
 ```
 
-### Insert a new record of type Profile but in a different cluster than the default one
+### Insert a new record of type Profile, but in a different cluster than the default one
 
 ```sql
 insert into Profile cluster profile_recent (name, surname) values ('Jay', 'Miner' )
@@ -119,7 +119,7 @@ Will insert all the records from Client where the country is "Germany".
 insert into GermanyClient from ( select *, true as copied from Client where country = 'Germany' )
 ```
 
-Will insert all the records from Client where the country is "Germany" and will add an additional field called "coped" with value true.
+Will insert all the records from Client where the country is "Germany" and will add an additional field called "copied" with value true.
 
 
 To know more about other SQL commands look at [SQL commands](SQL.md).
