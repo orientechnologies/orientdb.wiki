@@ -226,11 +226,11 @@ This creates a new Edge of class `Friend` between vertices `person1` and `person
 
 Both methods accepts a `Map<String, Object>` as parameter to set one property per map entry (see above for the example).
 
-These methods are specially useful if you've declared constraints in the schema, for example a property cannot be null, and only using this methods the validation checks succeed.
+These methods are specially useful if you've declared constraints in the schema, for example a property cannot be null, and only using these methods will the validation checks succeed.
 
 ## Use indices
 
-OrientDB allow to execute queries against any field of vertices and edges, indexed and not-indexed. The first rule to speed up queries is to setup indexes on the key properties you use in query. For example if you have a query that is looking for all the vertices with the name 'OrientDB' you do:
+OrientDB allows execution queries against any field of vertices and edges, indexed and not-indexed. The first rule to speed up queries is to setup indexes on the key properties you use in query. For example if you have a query that is looking for all the vertices with the name 'OrientDB' you do:
 ```java
 graph.getVertices("name", "OrientDB");
 ```
@@ -475,7 +475,7 @@ graph.command(
 
 ### SQL batch
 
-To execute multiple SQL commands in a batch, use the OCommandScript using SQL as language. This is recommended in case of creation edges on the server side minimizing the network roundtrip:
+To execute multiple SQL commands in a batch, use the OCommandScript using SQL as the language. This is recommended in case of creating edges on the server side, minimizing the network roundtrip:
 
 ```java
 String cmd = "begin\n";
@@ -530,7 +530,7 @@ try {
 
 ## Security
 
-If you want to use the OrientDB security use the constructor that get the [URL](Concepts.md#database_url), user and password. To know more about OrientDB security visit [Security](Security.md). By default the "admin" user is used.
+If you want to use the OrientDB security, use the constructor that retrieves the [URL](Concepts.md#database_url), user and password. To know more about OrientDB security visit [Security](Security.md). By default the "admin" user is used.
 
 # Tuning
 Look at the [Performance Tuning Blueprints](Performance-Tuning-Blueprints.md) page.
