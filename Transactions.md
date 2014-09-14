@@ -11,12 +11,12 @@ OrientDB is an [ACID](/Transactions.md#acid-properties) compliant DBMS.
 
 ## ACID properties
 ### Atomicity
-"Atomicity requires that each transaction is "all or nothing": if one part of the transaction fails, the entire transaction fails, and the database state is left unchanged. An atomic system must guarantee atomicity in each and every situation, including power failures, errors, and crashes. To the outside world, a committed transaction appears (by its effects on the database) to be indivisible ("atomic"), and an aborted transaction does not happen." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
+"Atomicity requires that each transaction is 'all or nothing': if one part of the transaction fails, the entire transaction fails, and the database state is left unchanged. An atomic system must guarantee atomicity in each and every situation, including power failures, errors, and crashes. To the outside world, a committed transaction appears (by its effects on the database) to be indivisible ("atomic"), and an aborted transaction does not happen." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
 ### Consistency
 "The consistency property ensures that any transaction will bring the database from one valid state to another. Any data written to the database must be valid according to all defined rules, including but not limited to constraints, cascades, triggers, and any combination thereof. This does not guarantee correctness of the transaction in all ways the application programmer might have wanted (that is the responsibility of application-level code) but merely that any programming errors do not violate any defined rules." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
-OrientDB uses the MVCC to assure consistency. The difference between the management of MVCC on transactional and not-transactional cases is that with transactional the exception rollbacks the entire transaction before to be caught by the application.
+OrientDB uses the MVCC to assure consistency. The difference between the management of MVCC on transactional and not-transactional cases is that with transactional, the exception rollbacks the entire transaction before to be caught by the application.
 
 Look at this example:
 
@@ -88,7 +88,7 @@ If you're using an OrientDB Server connected remotely, if your application crash
 #### Auto-recovery
 At start-up the OrientDB Engine checks to if it is restarting from a crash. In this case, the auto-recovery phase starts which rolls back all pending transactions.
 
-OrientDB has different level of durability base on storage type, configuration and settings.
+OrientDB has different levels of durability based on storage type, configuration and settings.
 
 #### Using PLocal storage
 **PLocal** (Paginated-Local) is durable by definition because use a Write Ahead Log (WAL) to recover operations in case of failure. Any change is appended into the WAL before to be applied to the underlying clusters.
@@ -98,7 +98,7 @@ OrientDB has different level of durability base on storage type, configuration a
 
 By default **Local** uses the Operating System's Memory Mapping capabilities to speed up access to the underlying file system.
 
-If you have a reliable IO system such as RAID hardware device this is not a problem. But if you run OrientDB on top of non-reliable HW (no RAID controller) or you want to reduce at the minimum database integrity problems on improvise crash of the Server machine then enable a synch for each transaction log operation.
+If you have a reliable IO system, such as a RAID hardware device, this is not a problem. However, if you run OrientDB on top of non-reliable hardware (no RAID controller) or you want to reduce database integrity problems on improvise crash of the Server machine, then enable a sync for each transaction log operation.
 
 Via JVM configuration:
 ```java
@@ -130,7 +130,7 @@ Calls to <code>begin()</code>,  <code>commit()</code> and  <code>rollback()</cod
 
 ### Optimistic Transaction
 
-This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then a OConcurrentModificationException exception will be throw. The application can choose either to repeat the transaction or abort it.
+This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then an OConcurrentModificationException will be thrown. The application can choose either to repeat the transaction or abort it.
 
 With [Graph API](Graph-Database-Tinkerpop.md#transactions) transaction begins automatically, with Document API is explicit by using the **begin()** method. Example with Document API:
 
@@ -155,7 +155,7 @@ In Optimistic transaction new records take temporary [RecordID](Concepts.md#reco
 - -1:-3
 - -1:-4
 
-At commit time these record temporary [RecordID](Concepts.md#recordid)s will be converted in the final ones.
+At commit time, these temporary records [RecordID](Concepts.md#recordid)s will be converted in the final ones.
 
 ### Pessimistic Transaction
 
@@ -175,4 +175,4 @@ For further information look at [Transaction tuning](Performance-Tuning.md#wise_
 
 ## Distributed environment
 
-Starting from release 1.6, transactions can be committed across a distributed architecture.
+Transactions can be committed across a distributed architecture.
