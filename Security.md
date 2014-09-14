@@ -136,14 +136,14 @@ To grant and revoke permissions use the [SQLGrant](SQL-Grant.md) and [SQLRevoke]
 
 ## Record level security
 
-Starting from v1.2 OrientDB supports security at record level. This is also called "horizontal security" because doesn't act to the schema (vertically) but per single record. This feature is so powerful we can totally separate database's records as sand-boxes where each "Restricted" records can't be accessed by non authorized users.
+This is also called "horizontal security" because it doesn't act at schema level (vertically), but per each record. Due to this, we can totally separate the database records as sand-boxes where each "Restricted" records can't be accessed by non authorized users.
 
-To activate this kind of advanced security let the [classes](Concepts.md#class) you want to have such kind of security system to extends the **ORestricted** super class. If you're working with a Graph Database you should let Vertex and Edge base classes to extend ORestricted:
+To activate this kind of advanced security, let the [classes](Concepts.md#class) you want extend the **ORestricted** super class. If you're working with a Graph Database you should let V (Vertex) and E (Edge) classes extend ORestricted class:
 
     alter class V superclass ORestricted
     alter class E superclass ORestricted
 
-In this way all the vertices and edges will inherit the record level security.
+In this way, all the vertices and edges will inherit the record level security.
 
 Every time a class extends the **ORestricted** class, OrientDB, by a hook, injects a check before each CRUD operation:
 - **CREATE** new document: set the current database's user in the **<code>_allow</code>** field. To change this behavior look at [Customize on creation](#Customize_on_creation)
@@ -170,13 +170,13 @@ orientdb> alter class Post custom onCreate.identityType=role
 ```
 
 ### Bypass security constraints
-Sometimes is useful creating some role that can bypass such restrictions, such as backup or administrative operations. For such reason we've created the special permission "database.bypassRestricted" to READ. By default "admin" role has such permission.
+Sometimes you need to create a role that can bypass such restrictions, such as backup or administrative operations. For such reason we've created the special permission `database.bypassRestricted` to READ. By default, the "admin" role has such permission.
 
 This permission is not inheritable, so if you need to give such high privilege to other roles set it to each role.
 
 ### Use case
 
-You want to enable this security in a BLOG like application. First create the document class, like "Post" that extends "ORestricted". Then if the user "Luke" creates a new post and the user "Steve" make the same each user can't access the Post instances created by each other.
+You want to enable this security in a BLOG like application. First create the document class, like "Post" that extends "ORestricted". Then if the user "Luke" creates a new post and the user "Steve" does the same, each user can't access the Post instances created by each other.
 
 ```sql
 orientdb> connect remote:localhost/blog admin admin
@@ -231,7 +231,7 @@ orientdb> select from Post
 +-----+--------------+-----------------------+
 ```
 
-Now we would like to let to Steve to only read posts by Luke but not to modify them. So we're going to remove Steve from the generic "_allow" field to insert into the "_allowRead":
+Now we would like to let Steve only read posts by Luke, without the rights to modify them. So we're going to remove Steve from the generic "_allow" field to insert into the "_allowRead":
 
 ```sql
 orientdb> connect remote:localhost/blog luke luke
@@ -275,7 +275,7 @@ Since the passwords are in clear, who is installing OrientDB have to protect the
 <a name="serverResources"/>
 ## Server's resources
 
-This section contains all the available server's resources. Each user can declare what resources has access. Wildcard <code>*</code> means any resources. **root** server user, by default, has all the privileges, so it can access to all the managed databases.
+This section contains all the available server's resources. Each user can declare which resources have access. Wildcard <code>*</code> means any resources. **root** server user, by default, has all the privileges, so it can access to all the managed databases.
 
 <table>
   <tr><th>Resource</th><th>Description</th></tr>
