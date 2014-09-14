@@ -1,10 +1,10 @@
 # Classes
 
-We prefer to introduce OrientDB's basic concepts by analyzing the Document Database API because it is closer to the Relational DBMS concepts. These basic concepts are shared between all of OrientDB's APIs: Document, Object, and Graph.
+It's easier to introduce OrientDB's basic concepts by outlining the Document Database API. It is more similar to Relational DBMS concepts and therefore a little more natural to follow for many developers. These basic concepts are shared between all of OrientDB's APIs: Document, Object, and Graph.
 
-As with the relational DBMS, OrientDB has the concept of [records](Concepts.md#record) as an element of storage. There are different types of [records](Concepts.md#record), but for the next examples we will always use the [document](Concepts.md#document) type. A [document](Concepts.md#document) is composed of attributes and can belong to one [class](Concepts.md#class). From now on, we will also refer to the attributes with the terms "fields" and "properties".
+As with the relational DBMS, OrientDB has the concept of [records](Concepts.md#record) as an element of storage. There are different types of [records](Concepts.md#record), but for the next examples we will always use the [document](Concepts.md#document) type. A [document](Concepts.md#document) is composed of attributes and can belong to one [class](Concepts.md#class). Going forward we will also refer to the attributes with the terms "fields" and "properties".
 
-The concept of [class](Concepts.md#class) is well known to those who program using object-oriented languages. Classes are also used in OrientDB as a type of data model according to certain rules. To learn more about Classes in general, take a look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming).
+The concept of [class](Concepts.md#class) is well known to those who program using object-oriented languages. Classes are also used in OrientDB as a type of data model according to certain rules. To learn more about Classes in general take a look at [Wikipedia](http://en.wikipedia.org/wiki/Class_in_object-oriented_programming).
 
 To list all the configured classes, type the [`classes`](Console-Command-Classes.md) command in the console:
 
@@ -31,7 +31,7 @@ To create a new class, use the [`create class`](SQL-Create-Class.md) command:
 
     Class created successfully. Total classes in database now: 92
 
-OrientDB allows you to work in a schema-less mode, without defining properties. However, properties are mandatory if you define indexes or constraints. To create a new property, use the [`create property`](SQL-Create-Property.md) command. An example of creating three properties against the `Student` class is shown below:
+OrientDB allows you to work in a schema-less mode, without defining properties. However, properties are mandatory if you define indexes or constraints. To create a new property use the [`create property`](SQL-Create-Property.md) command. Here is an example of creating three properties against the `Student` class:
 
     orientdb> create property Student.name string
 
@@ -71,7 +71,7 @@ To see all the records in a class, use the [`browse class`](Console-Command-Brow
 
     > browse class OUser
 
-In this case, we are listing all of the users of the database. This is not particularly secure, and you should probably [further deepen the OrientDB security system](Security.md), but for now `OUser` is a class like any other. For each query, the console always shows us the number of the records in the result set and the [record's ID](Concepts.md#RecordID).
+In this case we are listing all of the users of the database. This is not particularly secure. You should [further deepen the OrientDB security system](Security.md), but for now `OUser` is a class like any other. For each query the console always shows us the number of the records in the result set and the [record's ID](Concepts.md#RecordID).
 
     ---+---------+--------------------+--------------------+--------------------+--------------------
       #| RID     |name                |password            |status              |roles
