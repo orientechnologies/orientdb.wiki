@@ -33,10 +33,10 @@ When the client application asks for a record OrientDB checks:
 
 ## Local cache
 
-Local cache acts at database level. Each database instance has a Local cache cache enabled by default. This cache keeps the used records. Records will be removed from heap if 2 conditions will be satisfied:
+Local cache acts at database level. Each database instance has a Local cache enabled by default. This cache keeps the used records. Records will be removed from heap if 2 conditions will be satisfied:
 
-1. There are no links to these records from outside of database.
-2. Java Virtual Machine has no enough memory to allocate for new data.
+1. There are no links to these records from outside of database
+2. The Java Virtual Machine doesn't have enough memory to allocate for new data
 
 ## Empty Local cache
 
