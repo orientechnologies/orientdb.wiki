@@ -17,8 +17,8 @@ with default configuration.
 |Parameter|Default|Description|
 |---------|-------------|-------------|
 |indexRadix|true|Word prefixes will be also index|
-|ignoreChars|"'""|Chars to skip when indexing|
-|separatorChars|" \r\n\t:;,.&#124;+*/\=!?[](.md)"||
+|ignoreChars|`"`|Chars to skip when indexing|
+|separatorChars|` \r\n\t:;,.&#124;+*/\=!?[](.md)`||
 |minWordLength|3|Minimum word length to index|
 |stopWords|"the in a at as and or for his her him this that what which while up with be was were is"|Stop words escluded from indexing|
 
