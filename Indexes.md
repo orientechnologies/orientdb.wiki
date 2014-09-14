@@ -6,7 +6,7 @@ OrientDB supports 4 kinds of indexes:
 |----------|-------|-------------|-------------|-------------|--------------|
 |[SB-Tree](SB-Tree-index.md)|**YES**|**YES**|**YES**|Good mix of all|the default one is durable and transactional|
 |[Hash](Hash-Index.md)|**YES**|**YES**|no|Super fast lookup, very light on disk|Works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000)|
-|[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|
+|[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|Lucene indexes can be used only for full-text and spatial|
 |MVRB-Tree|no|**YES**|**YES**|Deprecated since v1.6|It's a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and fast lookup. It's not durable but it's transactional|
 
 ## What's an index?
@@ -16,22 +16,26 @@ Indexes can be handled like classes (or tables for RDBMS users) using the SQL la
 
 ## Index target
 Indexes can be updated:
-- **Automatically** when are bound to schema properties, example "User.id". If you have a schema-less database and you want to create automatic index you need to create the class and the property before to use indexing.
-- **Manually**, handled by the developer using Java API and SQL commands (see below). You can use them as Persistent Maps.
+- **Automatically** when are bound to schema properties, example "User.id". If you have a schema-less database and you want to create an automatic index, then you need to create the class and the property before using indexing.
+- **Manually**, handled by the developer using Java API and SQL commands (see below). You can use them as Persistent Maps where they entry's value are the records pointed by index.
 
 ## Index types
-Indexes can be of these types. The type can't be changed once created:
-- SB-Tree algorithm:
+The index type cannot be changed once created. The supported index types are the following:
+- **SB-Tree** algorithm:
  - **UNIQUE**, doesn't allow duplicates. For composite index means uniqueness of composite keys.
  - **NOTUNIQUE**, allows duplicates
  - **FULLTEXT**, by indexing any single word of the text. It's used in query with the operator CONTAINSTEXT
  - **DICTIONARY**, like UNIQUE but in case the key already exists replace the record with the new one
-- HashIndex algorithm, only since v1.5.x:
+- **HashIndex** algorithm:
  - **UNIQUE_HASH_INDEX**, doesn't allow duplicates. For composite index means uniqueness of composite keys.
  - **NOTUNIQUE_HASH_INDEX**, allows duplicates
  - **FULLTEXT_HASH_INDEX**, by indexing any single word of the text. It's used in query with the operator CONTAINSTEXT
  - **DICTIONARY_HASH_INDEX**, like UNIQUE but in case the key already exists replace the record with the new one
+- **Lucene** engine:
+ - **[FULLTEXT](orientdb-lucene.wiki/Full-Text-Index.md)**, it uses Lucene to index the string content. Use the **LUCENE** operator to retrieve it.
+ - **[SPATIAL](orientdb-lucene.wiki/Spatial-Index.md)**, it uses Lucene to index the geo spatial coordinates.
 
+- Any 3rd party index plugged
 ### Dictionary
 Every single database has a default manual index of type "DICTIONARY" called **dictionary** with Strings as keys. This is very useful to:
 - handle root records of trees and graphs
