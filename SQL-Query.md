@@ -1,6 +1,6 @@
 # SQL - SELECT
 
-Orient supports the SQL language to execute queries against the engine. Look at the [operators](SQL-Where.md#operators) and [Functions](SQL-Where.md#functions). To know the main difference with SQL-92 standard look at: [OrientDB SQL](SQL.md).
+Orient supports the SQL language to execute queries against the engine. Take a look at the [operators](SQL-Where.md#operators) and [Functions](SQL-Where.md#functions). To know the main differences with the SQL-92 standard, take a look at: [OrientDB SQL](SQL.md).
 
 # Syntax
 ```sql
@@ -16,10 +16,10 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
     [PARALLEL]
 ```
 
-- **[Projections](SQL-Query.md#projections)**, optionals, are what you want to extract from the query as result set. Look at [Projections](SQL-Query.md#projections). Available since 0.9.25.
-- **Target** can be a class, a cluster,  single [RID](Concepts.md#recordid), set of [RID](Concepts.md#recordid)s or index values sorted by ascending or descending key order (index values are added since 1.7.7). **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Also you can fetch records not from cluster but from index using following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. In case of  usage of `indexvalues:` or `indexvaluesasc:` prefixes records will be sorted according to ascending order of index keys in case of usage of `indexvaluesdesc:` prefix records will be sorted by descending order of index keys. Use one or more [RID](Concepts.md#recordid)s to specify one or a small set of record. Useful to navigate graphs starting from some root nodes
+- **[Projections](SQL-Query.md#projections)**, optionally, are what you want to extract from the query as the result set. Look at [Projections](SQL-Query.md#projections). Available since 0.9.25.
+- **Target** can be a class, a cluster,  single [RID](Concepts.md#recordid), set of [RID](Concepts.md#recordid)s or index values sorted by ascending or descending key order (index values are added since 1.7.7). **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Also you can fetch records not from cluster but from an index using the following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. If you are using `indexvalues:` or `indexvaluesasc:` prefix records will be sorted in ascending order of index keys. If you are using  `indexvaluesdesc:` prefix records will be sorted in descending order of index keys. Use one or more [RID](Concepts.md#recordid)s to specify one or a small set of records. It's useful in order to navigate graphs starting from some root nodes
 - **[WHERE](SQL-Where.md)** condition is common to the other SQL commands and it's described apart.
-- **[LET](SQL-Query.md#let-block)** is the part that bind context variables to be used in projections, conditions or sub-queries
+- **[LET](SQL-Query.md#let-block)** is the part that binds context variables to be used in projections, conditions or sub-queries
 - **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
 - **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending). Make sure whatever field you are using to sort, that field should be in projections or simply don't use projections to retrieve all the fields.
 - **SKIP** skips `<SkipRecords>` records from the result set. This is useful in [Pagination](Pagination.md) together with `LIMIT`.
@@ -35,7 +35,7 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 
 ## Projections
 
-In the standard SQL projections are mandatory, but in OrientDB if omitted the entire record is returned, namely the equivalent of `*` keyword, but the record's identity and version are preserved. Example:
+In the standard SQL, projections are mandatory, but in OrientDB if it's omitted, the entire record is returned, namely the equivalent of `*` keyword, but the record's identity and version are preserved. Example:
 ```sql
 SELECT FROM Account
 ```
@@ -45,26 +45,26 @@ By using the wildcard `*` the fields retrieved will be the same but the RID and 
 SELECT * FROM Account
 ```
 
-So remember that when use projections a new temporary document is created and the `@rid` and `@version` of the original record are lost.
+So remember that when using projections, a new temporary document is created and the `@rid` and `@version` of the original record will be lost.
 
-The convention naming for the returned document's fields are:
+The conventional naming for the returned document's fields are:
 - the field name for plain fields `invoice -> invoice`
 - the first field name for chained fields, like `invoice.customer.name -> invoice`
 - the name of the function for functions, like `max(salary) -> max`
 
-If the target field already exists, a progressive number is used as prefix. Example:
+If the target field already exists, a progressive number is used as a prefix. Example:
 ```sql
 SELECT max(incoming), max(cost) FROM Balance
 ```
 
 Will return a document with the field `max` and `max2`.
 
-To override the field name use `AS`. Example:
+To override the field name, use `AS`. Example:
 ```sql
 SELECT max(incoming) AS max_incoming, max(cost) AS max_cost FROM Balance
 ```
 
-By using the dollar (`$`) as prefix you can access to the context variables. Every time you run a command it accesses to the context to read and write variables. Example to display the path and depth level of the [traversal ](-SQL-Traverse.md) on all the movies, up to the 5th level of depth:
+By using the dollar (`$`) as a prefix, you can access to the context variables. Every time you run a command, it accesses the context to read and write variables. Here's an example to display the path and depth level of the [traversal ](-SQL-Traverse.md) on all the movies, up to the 5th level of depth:
 ```sql
 SELECT $path, $depth FROM ( TRAVERSE * FROM Movie WHERE $depth <= 5 )
 ```
@@ -83,7 +83,7 @@ or
 select * from Person where name.substring(0,3) = 'Luk'
 ```
 
-Get all the records of type `!AnimalType` where the collection `races` contains at least one entry where the first character of the name, ignoring the case, is equals to `e`:
+Get all the records of type `!AnimalType` where the collection `races` contains at least one entry where the first character of the name, ignoring the case, is equal to `e`:
 ```sql
 select * from animaltype where races contains (name.toLowerCase().subString(0,1) = 'e')
 ```
@@ -140,7 +140,7 @@ Select the `name` field in upper-case and the `country name` of the linked city 
 select name.toUppercase(), address.city.country.name from Profile
 ```
 
-Order by record creation. Starting from 1.7.7, using the expression "order by @rid desc", let OrientDB to open a Inverse cursor against clusters. This is extremely fast and doesn't require classic ordering resources (RAM and CPU):
+Order by record creation. Starting from 1.7.7, using the expression "order by @rid desc", allows OrientDB to open an Inverse cursor against clusters. This is extremely fast and doesn't require classic ordering resources (RAM and CPU):
 ```sql
 select from Profile order by @rid desc
 ```
@@ -151,7 +151,7 @@ The `LET` block contains the list of context variables to assign every time a re
 
 ## Assign fields to reuse multiple time
 
-OrientDB allows to cross relationships but if in a single query you need to evaluate the same branch of nested relationship it's definitely better using a context variable that refer to the full relationship every time.
+OrientDB allows crossing relationships, but if in a single query you need to evaluate the same branch of nested relationship, it's definitely better using a context variable that refers to the full relationship every time.
 
 Example:
 ```sql
@@ -172,7 +172,7 @@ In this case the path till `address.city` is traversed only once.
 
 ## Sub-query
 
-LET block allows also to assign to a context variable the result of a sub-query. Example:
+LET block allows you to assign a context variable the result of a sub-query. Example:
 ```sql
 select from Document
 let $temp = (
@@ -186,7 +186,7 @@ where $temp.size() > 0
 
 ## Usage in projection
 
-Context variables can be part of result set using them in [Projections](#Projections). The example below displays the city name of the previous example:
+Context variables can be part of result set used in [Projections](#Projections). The example below displays the city name of the previous example:
 ```sql
 SELECT $temp.name FROM Profile
 LET $temp = address.city
@@ -196,10 +196,10 @@ WHERE $city.name like '%Saint%"' and
 
 # Conclusion
 
-To know more about other SQL commands look at [SQL commands](SQL.md).
+To know more about other SQL commands, take a look at [SQL commands](SQL.md).
 
 ## History
 ### 1.7.7
 New targets `indexvalues:`, `indexvaluesasc:`, `indexvaluesdesc:` are added.
 ### 1.7
-- Added **PARALLEL** keyword to execute the query against X concurrent threads, where X is the number of processors/core found on the os where the query is running (since 1.7). PARALLEL execution is useful on long running query or query that involve multiple clusters. On simple query using PARALLEL could cause a slow down because the overhead on using multiple threads
+- Added **PARALLEL** keyword to execute the query against X concurrent threads, where X is the number of processors/core found on the os where the query is running (since 1.7). PARALLEL execution is useful on long running query or query that involve multiple clusters. On simple queries, using PARALLEL could cause a slow down because of the overhead on using multiple threads
