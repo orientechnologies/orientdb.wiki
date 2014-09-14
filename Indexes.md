@@ -55,7 +55,7 @@ Where:
 
 - **name** logical name of index. Can be **<code>&lt;class&gt;.&lt;property&gt;</code>** to create an automatic index bound to a schema property. In this case **class** is the class of the schema and **property**, is the property created into the class. Notice that in another case index name can't contain '.' symbol
 - **class-name** name of class that automatic index created for. Class with such name must already exist in database
-- **prop-names** comma-separated list of properties for which automatic index is created for. Property with such name must already exist in schema. If property belongs to one of the Map types (LINKMAP, EMBEDDEDMAP) you can specify will be keys or values used for index generation. Use "by key" or "by value" expressions for that, if nothing will be specified keys will be used during index creation.
+- **prop-names** comma-separated list of properties for which automatic index is created for. Property with such name must already exist in schema. If property belongs to one of the Map types (LINKMAP, EMBEDDEDMAP) you can specify the keys or values used for index generation. Use "by key" or "by value" expressions for that, if nothing will be specified keys will be used during index creation.
 - **type**, can be any index among the supported ones:
  - **unique**, uses the MVRB-Tree algorithm. Supports range queries.
  - **notunique**, uses the MVRB-Tree algorithm. Supports range queries.
@@ -108,7 +108,7 @@ DROP INDEX <name>
 Where:
 - **name** of the index to drop
 
-For more information look at [Drop index command](SQLRemoveIndex.md).
+For more information look at [Drop index command](SQL-Remove-Index.md).
 
 ### Lookup
 
@@ -172,7 +172,7 @@ delete from index:dictionary where rid = #10:4
 ```
 ### Count all the entries
 
-Returns the size of the index as entries.
+Returns the number of entries on that index.
 ```sql
 select count(*) as size from index:<index-name>
 ```
@@ -244,7 +244,7 @@ select from index:books where key between ["Donald Knuth", "The Art of Computer 
 
 This is a mechanism that allows searching index record by several first fields of its composite key. In this case the remaining fields with undefined value can match any value in result.
 
-Composite indexes are used for partial match search only when the fields declare in composite are used from left to right. Using the example above, if you search only for *title*, the composite index cannot be used, but it will be used if you search for *author* + *title*.
+Composite indexes are used for partial match search only when the declared fields in composite index are used from left to right. Using the example above, if you search only for *title*, the composite index cannot be used, but it will be used if you search for *author* + *title*.
 
 For example, if we don't care when books have been published, we can throw away the *publication year* field from the query. So, the result of the following query will be all books with this *author* and *title* and any *publication year*
 ```sql
@@ -262,7 +262,11 @@ select from index:books where key = "Donald Knuth"
 ### Range Queries
 In case of range queries, the field subject to the range must be the last one. Example:
 
-select from index:books where key between ["Donald Knuth", "The Art of Computer Programming", 1900] and ["Donald Knuth", "The Art of Computer Programming", 2014]
+```sql
+select from index:books
+  where key between ["Donald Knuth", "The Art of Computer Programming", 1900] 
+    and ["Donald Knuth", "The Art of Computer Programming", 2014]
+```
 
 ### Direct insertion for composite indexes
 
