@@ -224,7 +224,7 @@ SELECT eval('price * 120 / 100 - discount') as finalPrice from Order
 
 ### coalesce()
 
-Returns the first field/value not null parameter. if no field/value is not null, returns null.
+Returns the first field/value not null parameter. If no field/value is not null, returns null.
 
 Syntax: ```coalesce(&lt;field&#124;value&gt;)```
 
@@ -262,8 +262,9 @@ Syntax: ```expand(<field>)```
 #### Example
 
 ```sql
-select expand( addresses ) from Account. This replaces the flatten() now deprecated
+select expand( addresses ) from Account. 
 ```
+This replaces the flatten() now deprecated
 
 ---
 ### flatten()
@@ -480,7 +481,7 @@ select from POI where distance(x, y, 52.20472, 0.14056 ) <= 30
 
 Syntax: ```distinct(<field>)```
 
-Retrieves only unique data entries depending on the field you have specified as argument. The main differences with standard SQL DISTINCT are that in OrientDB is a function with parenthesis and only one field can be specified.
+Retrieves only unique data entries depending on the field you have specified as argument. The main difference compared to standard SQL DISTINCT is that with OrientDB, a function with parenthesis and only one field can be specified.
 
 Available since: 1.0rc2
 
