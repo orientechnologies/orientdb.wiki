@@ -4,20 +4,9 @@
 
 To know more look at [Java-Traverse](Java-Traverse.md) page.
 
-## Should I use TRAVERSE or SELECT?
-If traversing information, such as relationship names and depth level, are known at priori, please consider using SELECT instead of TRAVERSE. SELECT is faster on this case. Example:
-
-This query traverses the "follow" relationship of Twitter accounts getting the 2nd level of friendship:
-```sql
-SELECT FROM (
-  TRAVERSE out('follow') FROM TwitterAccounts WHERE $depth <= 2
-) WHERE $depth = 2
-```
-
-But can be expressed also with SELECT and it's shorter and faster:
-```sql
-SELECT out('follow').out('follow') FROM TwitterAccounts
-```
+| | |
+|----|-----|
+|![](images/warning.png)|In many cases you can use SELECT instead of TRAVERSE resulting in faster and shorter query. Take a look at [Should I use TRAVERSE or SELECT?](SQL-Traverse.md#should-i-use-traverse-or-select)|
 
 ## Syntax
 
@@ -91,7 +80,7 @@ In case you want to filter per minimum depth create a predicate in the select. E
 select from ( traverse friends from #10:1234 while $depth <= 3 ) where $depth >= 1
 ```
 
-*NOTE: You can also define the maximum depth in the SELECT clause but it's much more efficient to set it at the inner TRAVESE statement because the returning record sets are already filtered by depth*
+*NOTE: You can also define the maximum depth in the SELECT clause but it's much more efficient to set it at the inner TRAVERSE statement because the returning record sets are already filtered by depth*
 
 #### Mix with select to have more power
 
@@ -114,6 +103,21 @@ select from (
 To return or use the current path in traversal refer to the **$path** variable:
 ```sql
 select $path from ( traverse out from V while $depth <= 10 )
+```
+
+## Should I use TRAVERSE or SELECT?
+If traversing information, such as relationship names and depth level, are known at priori, please consider using SELECT instead of TRAVERSE. SELECT is faster on this case. Example:
+
+This query traverses the "follow" relationship of Twitter accounts getting the 2nd level of friendship:
+```sql
+SELECT FROM (
+  TRAVERSE out('follow') FROM TwitterAccounts WHERE $depth <= 2
+) WHERE $depth = 2
+```
+
+But can be expressed also with SELECT and it's shorter and faster:
+```sql
+SELECT out('follow').out('follow') FROM TwitterAccounts
 ```
 
 ## Using TRAVERSE with Graph model and API
@@ -196,7 +200,9 @@ select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E
 #### 2nd level friends of a user, to find that we have to just change the depth to 3
 
 ```sql
-select distinct(in.lid) as lid,distinct(in.fid) as fid   from (traverse V.out, E.in from #10:11 while $depth <=3) where @class='Friends'
+SELECT distinct(in.lid) as lid, distinct(in.fid) as fid FROM (
+  TRAVERSE V.out, E.in FROM #10:11 WHILE $depth <=3
+) WHERE @class='Friends'
 ```
 
 To know more about other SQL commands look at [SQL commands](SQL.md).
