@@ -4,6 +4,21 @@
 
 To know more look at [Java-Traverse](Java-Traverse.md) page.
 
+## Should I use TRAVERSE or SELECT?
+If traversing information, such as relationship names and depth level, are known at priori, please consider using SELECT instead of TRAVERSE. SELECT is faster on this case. Example:
+
+This query traverses the "follow" relationship of Twitter accounts getting the 2nd level of friendship:
+```sql
+SELECT FROM (
+  TRAVERSE out('follow') FROM TwitterAccounts WHERE $depth <= 2
+) WHERE $depth = 2
+```
+
+But can be expressed also with SELECT and it's shorter and faster:
+```sql
+SELECT out('follow').out('follow') FROM TwitterAccounts
+```
+
 ## Syntax
 
 ```sql
