@@ -1,8 +1,8 @@
 # SQL
 
-OrientDB focuses on standards when it comes to query languages. SQL is widely used and well understood, so we extended it to also include graph functionality.  Most developers already know SQL and feel comfortable using something familiar. However there are few differences between the standard SQL syntax and that supported by OrientDB. This is covered in [OrientDB SQL dialect](#orientdb-sql-dialect).
+When it comes to query languages, SQL is the mostly widely recognized standard. The majority of developers have experience and are comfortable with SQL. For this reason Orient DB uses SQL as it's query language and adds some extensions to enable graph functionality. There are a few differences between the standard SQL syntax and that supported by OrientDB, but for the most part, it should feel very natural. The differences are covered in the [OrientDB SQL dialect](#orientdb-sql-dialect) section of this page.
 
-Many SQL commands share the [WHERE conditions](SQL-Where.md). Keywords and class names in OrientDB SQL are case insensitive. Field names and values are case sensitive. In these examples, the keywords are in uppercase but this is not required.
+Many SQL commands share the [WHERE condition](SQL-Where.md). Keywords and class names in OrientDB SQL are case insensitive. Field names and values are case sensitive. In the following examples keywords are in uppercase but this is not strictly required.
 
 For example, if you have a class `MyClass` with a field named `id`, then the following SQL statements are equivalent:
 ```sql
@@ -15,7 +15,7 @@ SELECT FROM MyClass WHERE ID = 1
 ```
 
 ## Automatic usage of indexes
-OrientDB allow to execute queries against any field, indexed and not-indexed. The SQL engine automatically recognizes if any indexes can be used to speed up execution. You can also query directly any indexes by using index:<index-name> as target, example:
+OrientDB allows you to execute queries against any field, indexed or not-indexed. The SQL engine automatically recognizes if any indexes can be used to speed up execution. You can also query any indexes directly by using index:<index-name> as a target. Example:
 
 ```sql
 select from index:myIndex where key = 'Jay'
@@ -32,7 +32,7 @@ select from index:myIndex where key = 'Jay'
 
 ## OrientDB SQL dialect
 
-OrientDB supports SQL as a query language with some differences compared with SQL. We decided to avoid creating Yet-Another-Query-Language, but rather to start from familiar SQL with extensions to work with graphs. We prefer to focus on standards. Also, many developers are already familiar with SQL.
+OrientDB supports SQL as a query language with some differences compared with SQL. Orient Technologies decided to avoid creating Yet-Another-Query-Language. Instead we started from familiar SQL with extensions to work with graphs. We prefer to focus on standards.
 
 If you want learn SQL, there are many online courses such as:
 - [Online course Introduction to Databases by Jennifer Widom from Stanford university](https://class.coursera.org/db)
@@ -54,11 +54,11 @@ FROM Employee A, City B
 WHERE A.city = B.id
 AND B.name = 'Rome'
 ```
-But in OrientDB it becomes:
+In OrientDB an equivalent operation would be:
 ```sql
 SELECT * FROM Employee WHERE city.name = 'Rome'
 ```
-This is much simpler, shorter and more powerful! If you use multiple JOINs, the OrientDB SQL equivalent will be even shorter. Example 2:  In SQL you might create a join such as:
+This is much more straight forward and powerful! If you use multiple JOINs, the OrientDB SQL equivalent will be an even larger benefit. Example 2:  In SQL you might create a join such as:
 ```sql
 SELECT *
 FROM Employee A, City B, Country C,
@@ -66,17 +66,17 @@ WHERE A.city = B.id
 AND B.country = C.id
 AND C.name = 'Italy'
 ```
-But in OrientDB it becomes:
+In OrientDB an equivalent operation would be:
 ```sql
 SELECT * FROM Employee WHERE city.country.name = 'Italy'
 ```
 
 ## Projections
-In SQL projections are mandatory and you can use the star character `*` to include all of the fields. In OrientDB this type of projection is optional. Example: In SQL to select all of the columns of Customer you would write:
+In SQL projections are mandatory and you can use the star character `*` to include all of the fields. With OrientDB this type of projection is optional. Example: In SQL to select all of the columns of Customer you would write:
 ```sql
 SELECT * FROM Customer
 ```
-But in OrientDB the `*` is optional:
+In OrientDB the `*` is optional:
 ```sql
 SELECT FROM Customer
 ```
