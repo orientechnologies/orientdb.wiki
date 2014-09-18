@@ -84,7 +84,7 @@ To know all the commands supported by the Orient console open it and type **help
 |[export database](Console-Command-Export.md)|Exports a database|
 |[export record](Console-Command-Export-Record.md)|Exports a record in any of the supported format (i.e. json)|
 |[find references](SQL-Find-References.md)|Find the references to a record|
-|[freeze database](Console-Freeze-Database.md)|Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [release database](Console-Release-Database.md) to release it|
+|[freeze database](Console-Command-Freeze-Db.md)|Freezes the database locking all the changes. Use this to raw backup. Once frozen it use the [release database](Console-Release-Database.md) to release it|
 |[get](Console-Command-Get.md)|Returns the value of a property|
 |[grant](SQL-Grant.md)|Grants a permission to a user|
 |[import database](Console-Command-Import.md)|Imports a database previously exported|
