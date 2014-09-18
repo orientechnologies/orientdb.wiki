@@ -2,6 +2,8 @@
 
 Databases created with release 1.7.x are compatible with 2.0, so you don't have to export/import the database like in the previous releases. However, to use the new binary protocol you have to export and reimport the database into a new one. This will boost up your database performance of about +20% against old database.
 
+## Use the new binary serialization
+
 To export and reimport your database follow these steps:
 
 1) Stop any OrientDB server running
@@ -19,3 +21,11 @@ To export and reimport your database follow these steps:
     orientdb> import database /temp/mydb.json.gzip
 
 Now your new database is: /temp/newdb.
+
+## API changes
+
+### Level2 Cache
+We completely removed Level2 cache. Now only Level1 and Storage DiskCache are used. This change should be transparent with code that run on previous versions, unless you enable/disable Level2 cache in your code.
+
+### No more LOCAL engine
+We completely drop the long deprecated [LOCAL Storage](Local-Storage). If your database was created using "[LOCAL:](Local-Storage)" then you have to export it with the version you was using, then import it in a fresh new database created with OrientDB 2.0.
