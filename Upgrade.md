@@ -7,13 +7,14 @@ increment the:
 - MINOR version when you add functionality in a backwards-compatible manner
 - PATCH version when you make backwards-compatible bug fixes.
 
-So between PATCH versions the compatibility is assured (example 1.4.0 -> 1.4.1). Between MINOR and MAJOR versions you could export and re-import the database. See below in the column "Database":
+So between PATCH versions the compatibility is assured (example 1.7.0 -> 1.7.8). Between MINOR and MAJOR versions you could export and re-import the database. See below in the column "Database":
 
 
 ## Compatibility Matrix
 
 | FROM |TO | Guide | Blueprints | Database |Binary Protocol|HTTP Protocol|
 |-----|----|------------|----------|--------|-----------|-----------|----------|----------|---|
+| 1.7.x | 2.0 | [Migration-from-1.7.x-to-2.0.x](Migration-from-1.7.x-to-2.0.x) | Final v2.6.0 | [Automatic](Backward-compatibility.md) | 25 |10|
 | 1.6.x | 1.7.x | [Migration-from-1.6.x-to-1.7.x](Migration-from-1.6.x-to-1.7.x) | Final v2.5.0 | [Automatic](Backward-compatibility.md) | 20, 21 |10|
 | 1.5.x | 1.6.x | [Migration-from-1.5.x-to-1.6.x](Migration-from-1.5.x-to-1.6.x) | Changed v2.5.x | [Automatic](Backward-compatibility.md) | 18, 19|10|
 | 1.4.x | 1.5.x | [Migration-from-1.4.x-to-1.5.x](Migration-from-1.4.x-to-1.5.x) | Changed v2.4.x | [Automatic](Backward-compatibility.md) | 16, 17|10|
