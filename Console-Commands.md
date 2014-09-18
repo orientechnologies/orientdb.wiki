@@ -43,19 +43,17 @@ To know all the commands supported by the Orient console open it and type **help
 
 |Command|Description|
 |-------|-----------|
-|[alter class](sql-alter-class.md)|Changes the class schema|
-|[alter cluster](sql-alter-cluster.md)|Changes the cluster attributes|
-|[alter database](sql-alter-database.md)|Changes the database attributes|
-|[alter property](sql-alter-property.md)|Changes the class's property schema|
+|[alter class](SQL-Alter-Class.md)|Changes the class schema|
+|[alter cluster](SQL-Alter-Cluster.md)|Changes the cluster attributes|
+|[alter database](SQL-Alter-Database.md)|Changes the database attributes|
+|[alter property](SQL-Alter-Property.md)|Changes the class's property schema|
 |[begin](Console-Command-Begin.md)|Begins a new transaction|
 |[browse class](Console-Command-Browse-Class.md)|Browses all the records of a class|
 |[browse cluster](Console-Command-Browse-Cluster.md)|Browses all the records of a cluster|
-|[check database](check-database.md)Console-Command-Check-Database)|Checks the database integrity|
 |[classes](Console-Command-Classes.md)|Displays all the configured classes|
 |[cluster status](Console-Command-Cluster-Status.md)|Displays the status of distributed cluster of servers|
 |[clusters](Console-Command-Clusters.md)|Displays all the configured clusters|
 |[commit](Console-Command-Commit.md)|Commits an active transaction|
-|[Console Command Compare Databases](compare-database.md)|Compare 2 databases|
 |[config](Console-Command-Config.md)|Displays the configuration where the opened database is located (local or remote)|
 |[config get](Console-Command-Config-Get.md)|Returns a configuration value|
 |[config set](Console-Command-Config-Set.md)|Set a configuration value|
@@ -64,7 +62,6 @@ To know all the commands supported by the Orient console open it and type **help
 |[create cluster](Console-Command-Create-Cluster.md)|Creates a new cluster inside a database|
 |[create cluster](Console-Command-Create-Cluster.md)|Creates a new record cluster|
 |[create database](Console-Command-Create-Db.md)|Creates a new database|
-|[Console Command Create Data Segment](create-datasegment.md)|Creates a new data-segment|
 |[create edge](SQL-Create-Edge.md)|Create a new edge connecting two vertices|
 |[create index](SQL-Create-Index.md)|Create a new index|
 |[create link](SQL-Create-Link.md)|Create a link reading a RDBMS JOIN|
@@ -77,9 +74,9 @@ To know all the commands supported by the Orient console open it and type **help
 |[dictionary remove](Console-Command-Dictionary-Remove.md)|Removes the association in the dictionary|
 |[disconnect](Console-Command-Disconnect.md)|Disconnects from the current database|
 |[display record](Console-Command-Display-Record.md)|Displays current record's attributes|
-|[Console Command Display Raw Record](display-raw-record.md)|Displays current record's raw format|
+|[display raw record](display-raw-record.md)|Displays current record's raw format|
 |[drop class](SQL-Drop-Class.md)|Drop a class|
-|[drop cluster](SQLDropCluster.md)|Drop a cluster|
+|[drop cluster](SQL-Drop-Cluster.md)|Drop a cluster|
 |[drop database](Console-Command-Drop-Db.md)|Drop a database|
 |[drop index](SQL-Drop-Index.md)|Drop an index|
 |[drop property](SQL-Drop-Property.md)|Drop a property from a schema class|
@@ -99,13 +96,13 @@ To know all the commands supported by the Orient console open it and type **help
 |[jss](Javascript-Command.md#via_console)|Executes a Javascript in the server|
 |[list databases](Console-Command-List-Databases.md)|List the available databases|
 |[load record](Console-Command-Load-Record.md)|Loads a record in memory and set it as the current one|
-|[Profiler](Console-Command-Profiler.md)|Controls the [Profiler](Profiler.md)|
+|[profiler](Console-Command-Profiler.md)|Controls the [Profiler](Profiler.md)|
 |[properties](Console-Command-Properties.md)|Returns all the configured properties|
-|pwd|Display current path|
+|pwd| | Display current path|
 |[rebuild index](SQL-Rebuild-Index.md)|Rebuild an index|
-|[Console Release Database](release-database.md)|Releases a [Console Freeze Database](frozed.md) database|
+|[Release Database](Console-Command-Release-Db.md)|Releases a [Console Freeze Database](Console-Command-Freeze-Db.md) database|
 |[reload record](Console-Command-Reload-Record.md)|Reloads a record in memory and set it as the current one|
-|[Console Command Reload Schema](reload-schema.md)|Reloads the schema|
+|reload schema|Reloads the schema|
 |[rollback](Console-Command-Rollback.md)|Rollbacks the active transaction started with [begin](Console-Command-Begin.md)|
 |[select](Console-Command-Select.md)|Executes a SQL query against the database and display the results. To know more about the [SQL syntax go here](SQL-Query.md)|
 |[revoke](SQL-Revoke.md)|Revokes a permission to a user|
