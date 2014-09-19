@@ -1,7 +1,7 @@
 # SQL - INSERT
 
 
-The **Insert** command creates a new record in the database. Records can be schema-less.
+The **Insert** command creates a new record in the database. Records can be schema-less or conform to rules you specify in your model.
 
 ## Syntax
 
@@ -15,11 +15,11 @@ INSERT INTO [class:]<class>|cluster:<cluster>|index:<index>
 ```
 
 Where:
-- `CONTENT`, gets a JSON to set fields
-- `RETURN`, returns an expression instead of the number of inserted records. You can use any valid SQL expression. The most use cases are:
+- `CONTENT`, JSON data as an option to set fields values
+- `RETURN`, returns an expression instead of the number of inserted records. You can use any valid SQL expression. The most common use cases include:
  - `@rid` to return the record id of the new record
  - `@this`to return the entire new record
-- `FROM`, inserts values from the resulset of a query. Since v1.7.
+- `FROM`, inserts values from the resultset of a query. Since v1.7.
 
 ## Examples
 
@@ -30,9 +30,14 @@ SQL-92 syntax:
 insert into Profile (name, surname) values ('Jay', 'Miner' )
 ```
 
-OrientDB additional syntax:
+OrientDB abbreviated syntax:
 ```sql
 insert into Profile SET name = 'Jay', surname = 'Miner'
+```
+
+JSON content syntax:
+```sql
+insert into Profile CONTENT {"name": "Jay", "surname" = "Miner"}
 ```
 
 ### Insert a new record of type Profile, but in a different cluster than the default one
