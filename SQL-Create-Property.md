@@ -1,6 +1,6 @@
 # SQL - CREATE PROPERTY
 
-The **Create Property** command creates a new property in the schema. You need to create the class before.
+The **Create Property** command creates a new property in the schema. An existing class is required to perform this command.
 
 ## Syntax
 
@@ -10,9 +10,9 @@ CREATE PROPERTY <class>.<property> <type> [<linked-type>|<linked-class>]
 
 Where:
 
-- **class** is the class of the schema
-- **property**, is the property created into the **class**
-- **type**, the type of the property. See [Types](Types.md). It can be:
+- **class** is the class of the property
+- **property**, is the property created in the **class**
+- **type**, the data type of the property. See [Types](Types.md). Valid options are:
     - **boolean**
     - **integer**
     - **short**
@@ -23,15 +23,15 @@ Where:
     - **string**
     - **binary**
     - **embedded**
-    - **embeddedlist**, this is an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
-    - **embeddedset**, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
-    - **embeddedmap**, this is a map of key/value entries. Optionally accepts the parameter *linked-type* or *linked-class* to specify the map's value content
+    - **embeddedlist**, an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
+    - **embeddedset**, an unordered collection of items that does not support duplicates. Optionally accepts the parameter *linked-type* or *linked-class* to specify the collection's content
+    - **embeddedmap**, a map of key/value entries. Optionally accepts the parameter *linked-type* or *linked-class* to specify the map's value content
     - **link**
-    - **linklist**, this is an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
-    - **linkset**, this is an unordered collection of items that doesn't support duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
+    - **linklist**, an ordered collection of items that supports duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
+    - **linkset**, an unordered collection of items that does not support duplicates. Optionally accepts the parameter *linked-class* to specify the linked record's class
     - **linkmap**, this is a map of key/<record> entries. Optionally accepts the parameter *linked-class* to specify the map's value record class
     - **byte**
-- **linked-type**, the contained type in EMBEDDEDSET, EMBEDDEDLIST and EMBEDDEDMAP types (see above). See also [Types](Types.md). It can be:
+- **linked-type**, the contained type in EMBEDDEDSET, EMBEDDEDLIST and EMBEDDEDMAP types (see above). See also [Types](Types.md). Valid options are:
     - **boolean**
     - **integer**
     - **short**
@@ -68,6 +68,6 @@ CREATE PROPERTY profile.friends EMBEDDEDMAP Profile
 
 To remove a property use the [SQL Drop Property](SQL-Drop-Property.md) command.
 
-To know more about other SQL commands look at [SQL commands](SQL.md).
+To learn more about other SQL commands look at [SQL commands](SQL.md).
 
-This is a command of the Orient console. To know all the commands go to [Console-Commands](Console-Commands.md).
+This is a command of the Orient console. To learn all available commands go to [Console-Commands](Console-Commands.md).
