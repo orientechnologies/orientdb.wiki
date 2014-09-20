@@ -1,6 +1,6 @@
 # SQL - SELECT
 
-Orient supports the SQL language to execute queries against the engine. Take a look at the [operators](SQL-Where.md#operators) and [Functions](SQL-Where.md#functions). To know the main differences with the SQL-92 standard, take a look at: [OrientDB SQL](SQL.md).
+Orient supports the SQL language to execute queries against the databas engine. Take a look at the [operators](SQL-Where.md#operators) and [Functions](SQL-Where.md#functions). To learn the main differences in comparison to the SQL-92 standard, take a look at: [OrientDB SQL](SQL.md).
 
 # Syntax
 ```sql
@@ -16,26 +16,26 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
     [PARALLEL]
 ```
 
-- **[Projections](SQL-Query.md#projections)**, optionally, are what you want to extract from the query as the result set. Look at [Projections](SQL-Query.md#projections). Available since 0.9.25.
-- **Target** can be a class, a cluster,  single [RID](Concepts.md#recordid), set of [RID](Concepts.md#recordid)s or index values sorted by ascending or descending key order (index values are added since 1.7.7). **Class** is the class name where to execute the query, while specyfing **cluster** with the `cluster:` prefix is the cluster name where to execute the query. Also you can fetch records not from cluster but from an index using the following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. If you are using `indexvalues:` or `indexvaluesasc:` prefix records will be sorted in ascending order of index keys. If you are using  `indexvaluesdesc:` prefix records will be sorted in descending order of index keys. Use one or more [RID](Concepts.md#recordid)s to specify one or a small set of records. It's useful in order to navigate graphs starting from some root nodes
-- **[WHERE](SQL-Where.md)** condition is common to the other SQL commands and it's described apart.
+- **[Projections](SQL-Query.md#projections)**, optionally, is the data you want to extract from the query as the result set. Look at [Projections](SQL-Query.md#projections). Available since 0.9.25.
+- **Target** can be a class, cluster, single [RID](Concepts.md#recordid), set of [RID](Concepts.md#recordid)s or index values sorted by ascending or descending key order (index values were added in 1.7.7). **Class** is the class name on which to execute the query. Similarly, specifying **cluster** with the `cluster:` prefix executes the query within that cluster only. You can fetch records not from a cluster but instead from an index using the following prefixes: `indexvalues:`, `indexvaluesasc:` or `indexvaluesdesc:`. If you are using `indexvalues:` or `indexvaluesasc:` prefix records will be sorted in ascending order of index keys. If you are using  `indexvaluesdesc:` prefix records will be sorted in descending order of index keys. Use one or more [RID](Concepts.md#recordid)s to specify one or a small set of records. This is a useful in order to specify a starting point when navigating graphs.
+- **[WHERE](SQL-Where.md)** condition is common to the other SQL commands and is described in a dedicated section of the documentation.
 - **[LET](SQL-Query.md#let-block)** is the part that binds context variables to be used in projections, conditions or sub-queries
-- **GROUP BY** is the same of the SQL standard syntax specifying the field where to group by. Current release supports only 1 field.
-- **ORDER BY** is the same of the SQL standard syntax specifying fields with optionally the versus (default is ASCending). Make sure whatever field you are using to sort, that field should be in projections or simply don't use projections to retrieve all the fields.
-- **SKIP** skips `<SkipRecords>` records from the result set. This is useful in [Pagination](Pagination.md) together with `LIMIT`.
-- **LIMIT** sets the maximum record the query can return to `<MaxRecords>`. This is useful in [Pagination](Pagination.md) together with SKIP.
+- **GROUP BY** is in accordance to the standard SQL syntax specifying the field to perform the grouping. The current release supports only 1 field.
+- **ORDER BY** is in accordance to the standard SQL syntax specifying fields with an optional ASC or DESC (default is ASCending). If you are using a projection in your query, ensure the ORDER BY field is included in this projection.
+- **SKIP** skips `<SkipRecords>` the specified number of records starting at the beginning of the result set. This is useful for [Pagination](Pagination.md) when used in conjunction with `LIMIT`.
+- **LIMIT** sets the maximum number of records returned by the query to `<MaxRecords>`. This is useful for [Pagination](Pagination.md) when used in conjunction with SKIP.
 - **FETCHPLAN** sets the [fetchplan](Fetching-Strategies.md). Example: `FETCHPLAN out:3` to pre-fetch up to 3rd level under `out` field. Since v1.5.
-- **TIMEOUT** sets the maximum timeout in milliseconds for the query. By default the query has no timeout. If you don't specify the strategy, the default one `EXCEPTION` is used. Strategies are:
- - `RETURN`, truncate the result set returning the data collected till the timeout
+- **TIMEOUT** sets the maximum timeout in milliseconds for the query. By default the query has no timeout. If you don't specify the strategy, the default strategy `EXCEPTION` is used. Strategies are:
+ - `RETURN`, truncate the result set returning the data collected up until the timeout
  - `EXCEPTION`, default one, throws an exception if the timeout has been reached
 - **LOCK** manage the locking strategy. By default is "default", that means release the lock once the record is read, while "record" means to keep the record locked in exclusive mode in current transaction till the transaction has been finished by a commit or rollback operation.
-- **PARALLEL** execute the query against X concurrent threads, where X is the number of processors/core found on the os where the query is running (since 1.7). PARALLEL execution is useful on long running query or query that involve multiple clusters. On simple query using PARALLEL could cause a slow down because the overhead on using multiple threads
+- **PARALLEL** execute the query against X concurrent threads, where X is the number of processors/cores found on the host OS of the query (since 1.7). PARALLEL execution is useful on long running queries or queries that involve multiple clusters. On simple queries using PARALLEL could cause a slow down due to the overhead inherent with using multiple threads
 
 *NOTE: Starting from 1.0rc7 the `RANGE` keyword has been removed. To execute range queries use the `BETWEEN` operator against `@rid` as explained  in [Pagination](Pagination.md).*
 
 ## Projections
 
-In the standard SQL, projections are mandatory, but in OrientDB if it's omitted, the entire record is returned, namely the equivalent of `*` keyword, but the record's identity and version are preserved. Example:
+In the standard SQL, projections are mandatory. In OrientDB if it's omitted, the entire record set is returned. Specifically it is the equivalent of the `*` keyword, but the record's identity and version are preserved. Example:
 ```sql
 SELECT FROM Account
 ```
@@ -64,7 +64,7 @@ To override the field name, use `AS`. Example:
 SELECT max(incoming) AS max_incoming, max(cost) AS max_cost FROM Balance
 ```
 
-By using the dollar (`$`) as a prefix, you can access to the context variables. Every time you run a command, it accesses the context to read and write variables. Here's an example to display the path and depth level of the [traversal ](-SQL-Traverse.md) on all the movies, up to the 5th level of depth:
+By using the dollar (`$`) as a prefix, you can access context variables. Each time you run a command, OrientDB accesses the context to read and write variables. Here's an example to display the path and depth level of the [traversal ](-SQL-Traverse.md) on all the movies, up to the 5th level of depth:
 ```sql
 SELECT $path, $depth FROM ( TRAVERSE * FROM Movie WHERE $depth <= 5 )
 ```
@@ -147,11 +147,11 @@ select from Profile order by @rid desc
 
 ## LET block
 
-The `LET` block contains the list of context variables to assign every time a record is evaluated. These values are destroyed once the query execution ends. Context variables can be used in projections, conditions and sub-queries.
+The `LET` block contains the list of context variables to assign each time a record is evaluated. These values are destroyed once the query execution ends. Context variables can be used in projections, conditions and sub-queries.
 
-## Assign fields to reuse multiple time
+## Assign fields to reuse multiple times
 
-OrientDB allows crossing relationships, but if in a single query you need to evaluate the same branch of nested relationship, it's definitely better using a context variable that refers to the full relationship every time.
+OrientDB allows crossing relationships, but if in a single query you need to evaluate the same branch of nested relationship, it's definitely better using a context variable that refers to the full relationship.
 
 Example:
 ```sql
