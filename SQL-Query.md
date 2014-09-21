@@ -35,17 +35,16 @@ SELECT [<Projections>] [FROM <Target> [LET <Assignment>*]]
 
 ## Projections
 
-In the standard SQL, projections are mandatory. In OrientDB if it's omitted, the entire record set is returned. Specifically it is the equivalent of the `*` keyword, but the record's identity and version are preserved. Example:
+In the standard SQL, projections are mandatory. In OrientDB if it's omitted, the entire record set is returned. It is the equivalent of the `*` keyword. Example:
 ```sql
 SELECT FROM Account
 ```
 
-By using the wildcard `*` the fields retrieved will be the same but the RID and version will be lost:
-```sql
-SELECT * FROM Account
-```
+With all projections except the wildcard "*", a new temporary document is created and the `@rid` and `@version` of the original record will not be included.
 
-So remember that when using projections, a new temporary document is created and the `@rid` and `@version` of the original record will be lost.
+```sql
+SELECT name, age FROM Account
+```
 
 The conventional naming for the returned document's fields are:
 - the field name for plain fields `invoice -> invoice`
