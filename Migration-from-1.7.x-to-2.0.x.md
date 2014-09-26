@@ -29,3 +29,14 @@ We completely removed Level2 cache. Now only Level1 and Storage DiskCache are us
 
 ### No more LOCAL engine
 We completely drop the long deprecated [LOCAL Storage](Local-Storage). If your database was created using "[LOCAL:](Local-Storage)" then you have to export it with the version you was using, then import it in a fresh new database created with OrientDB 2.0.
+
+## Multi-Master replication
+
+With OrientDB 2.0 each record cluster selects assigns the first server node in the `servers` list node as master for insertion only. In 99% of the cases you insert per class, not per cluster. When you work per class, OrientDB auto-select the cluster where the local node is the master. In this way we completely avoid conflicts (like in 1.7.x). 
+
+Example of configuration with 2 nodes replicated (no sharding):
+
+    INSERT INTO Customer (name, surname) VALUES ('Jay', 'Miner')
+
+If you execute this command against a node1, OrientDB will assign the cluster-id where node1 is master, i.e. #13:232. With node2 would be different: it couldn't never be #13.
+
