@@ -19,8 +19,8 @@ And `item` can be:
 |column|The number of the column. Useful in Column Database|where *column(1)* > 300|0.9.1|
 |any()|Represents any field of the Document. The condition is true if ANY of the fields matches the condition|where *any()* like 'L%'|0.9.10|
 |all()|Represents all the fields of the Document. The condition is true if ALL the fields match the condition|where *all()* is null|0.9.10|
-|[#Functions function](name='Linus'].md)|Any [function](#Functions) between the defined|where distance(x, y, 52.20472, 0.14056 ) <= 30|0.9.25|
-|[$variable](#Variables)|Context variable prefixed with $|where $depth <= 3|1.2.0|
+|[Functions](SQL-Functions.md)|Any [function](SQL-Functions.md) between the defined ones|where distance(x, y, 52.20472, 0.14056 ) <= 30|0.9.25|
+|[$variable](SQL-Where#variables.md)|Context variable prefixed with $|where $depth <= 3|1.2.0|
 
 
 ## Record attributes
