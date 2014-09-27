@@ -662,6 +662,8 @@ SELECT traversedVertex(-1, 3) FROM ( TRAVERSE out() from #34:3232 WHILE $depth <
 
 Generates a UUID as a 128-bits value using the Leach-Salz variant. For more information look at: http://docs.oracle.com/javase/6/docs/api/java/util/UUID.html.
 
+Available since: 2.0-M1
+
 Syntax: ```uuid()```
 
 #### Example
