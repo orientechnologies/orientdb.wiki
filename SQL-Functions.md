@@ -38,7 +38,7 @@ In this case `first()` function doesn't aggregate everything in only one record,
 |[outE()](SQL-Functions.md#outE)|[sum()](SQL-Functions.md#sum)|[difference()](SQL-Functions.md#difference)|[distance()](SQL-Functions.md#distance)
 |[inE()](SQL-Functions.md#inE)||[first()](SQL-Functions.md#first)|[ifnull()](SQL-Functions.md#ifnull)
 |[bothE()](SQL-Functions.md#bothE)||[intersect()](SQL-Functions.md#intersect)|[coalescence()](SQL-Functions.md#coalescence)
-|[outV()](SQL-Functions.md#outV)|[avg()](SQL-Functions.md#avg)|[distinct()](SQL-Functions.md#distinct)|uuid()](SQL-Functions.md#uuid)|
+|[outV()](SQL-Functions.md#outV)|[avg()](SQL-Functions.md#avg)|[distinct()](SQL-Functions.md#distinct)|[uuid()](SQL-Functions.md#uuid)|
 |[inV()](SQL-Functions.md#inV)|[count()](SQL-Functions.md#count)|[expand()](SQL-Functions.md#expand)|
 |[traversedElement()](SQL-Functions.md#traversedelement)||[union()](SQL-Functions.md#union)|
 |[traversedVertex()](SQL-Functions.md#traversedvertex)||[flatten()](SQL-Functions.md#flatten)|
@@ -56,7 +56,7 @@ In this case `first()` function doesn't aggregate everything in only one record,
 |[ifnull()](SQL-Functions.md#ifnull)|[in()](SQL-Functions.md#in)|[inE()](SQL-Functions.md#inE)|[inV()](SQL-Functions.md#inV)|[intersect()](SQL-Functions.md#intersect)
 |[list()](SQL-Functions.md#list)|[map()](SQL-Functions.md#map)|[min()](SQL-Functions.md#min)|[max()](SQL-Functions.md#max)|[out()](SQL-Functions.md#out)
 |[outE()](SQL-Functions.md#outE)|[outV()](SQL-Functions.md#outV)|[set()](SQL-Functions.md#set)|[shortestPath()](SQL-Functions.md#shortestpath)|[sum()](SQL-Functions.md#sum)
-|[sysdate()](SQL-Functions.md#sysdate)|[traversedElement()](SQL-Functions.md#traversedelement)|[traversedEdge()](SQL-Functions.md#traversededge)|[traversedVertex()](SQL-Functions.md#traversedvertex)|[union()](SQL-Functions.md#union)|uuid()](SQL-Functions.md#uuid)|
+|[sysdate()](SQL-Functions.md#sysdate)|[traversedElement()](SQL-Functions.md#traversedelement)|[traversedEdge()](SQL-Functions.md#traversededge)|[traversedVertex()](SQL-Functions.md#traversedvertex)|[union()](SQL-Functions.md#union)|[uuid()](SQL-Functions.md#uuid)|
 
 ### out()
 
