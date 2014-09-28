@@ -18,7 +18,7 @@ Remove all the record of class "Profile":
 TRUNCATE CLASS Profile
 ```
 
-See also [SQL Delete Command](SQL-Delete.md) and [SQL Truncate Class](SQL-Truncate-Class.md) commands. To create a new class use the [Create Class](SQL-Create-Class.md) command.
+See also [SQL Delete Command](SQL-Delete.md). To create a new class use the [Create Class](SQL-Create-Class.md) command.
 
 To know more about other SQL commands look at [SQL commands](SQL.md).
 
