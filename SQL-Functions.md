@@ -32,31 +32,35 @@ In this case `first()` function doesn't aggregate everything in only one record,
 
 | Graph | Math  | Collections | Misc  |
 |-------|-------|-------------|-------|
-|[out()](SQL-Functions.md#out)|[eval()](SQL-Functions.md#eval)|[set()](SQL-Functions.md#set)|[date()](SQL-Functions.md#date)
-|[in()](SQL-Functions.md#in)|[min()](SQL-Functions.md#min)|[map()](SQL-Functions.md#map)|[sysdate()](SQL-Functions.md#sysdate)
-|[both()](SQL-Functions.md#both)|[max()](SQL-Functions.md#max)|[list()](SQL-Functions.md#list)|[format()](SQL-Functions.md#format)
-|[outE()](SQL-Functions.md#outE)|[sum()](SQL-Functions.md#sum)|[difference()](SQL-Functions.md#difference)|[distance()](SQL-Functions.md#distance)
-|[inE()](SQL-Functions.md#inE)||[first()](SQL-Functions.md#first)|[ifnull()](SQL-Functions.md#ifnull)
-|[bothE()](SQL-Functions.md#bothE)||[intersect()](SQL-Functions.md#intersect)|[coalescence()](SQL-Functions.md#coalescence)
-|[outV()](SQL-Functions.md#outV)|[avg()](SQL-Functions.md#avg)|[distinct()](SQL-Functions.md#distinct)|[uuid()](SQL-Functions.md#uuid)|
-|[inV()](SQL-Functions.md#inV)|[count()](SQL-Functions.md#count)|[expand()](SQL-Functions.md#expand)|
-|[traversedElement()](SQL-Functions.md#traversedelement)||[union()](SQL-Functions.md#union)|
-|[traversedVertex()](SQL-Functions.md#traversedvertex)||[flatten()](SQL-Functions.md#flatten)|
-|[traversedEdge()](SQL-Functions.md#traversededge)||[last()](SQL-Functions.md#last)|
-|[shortestPath()](SQL-Functions.md#shortestpath)|
-|[dijkstra()](SQL-Functions.md#dijkstra)|
+|[out()](SQL-Functions.md#out)    | [eval()](SQL-Functions.md#eval) | [set()](SQL-Functions.md#set)             | [date()](SQL-Functions.md#date)
+|[in()](SQL-Functions.md#in)      | [min()](SQL-Functions.md#min) | [map()](SQL-Functions.md#map)               | [sysdate()](SQL-Functions.md#sysdate)
+|[both()](SQL-Functions.md#both)  | [max()](SQL-Functions.md#max) | [list()](SQL-Functions.md#list)             | [format()](SQL-Functions.md#format)
+|[outE()](SQL-Functions.md#outE)  | [sum()](SQL-Functions.md#sum) | [difference()](SQL-Functions.md#difference) | [distance()](SQL-Functions.md#distance)
+|[inE()](SQL-Functions.md#inE)    |                               | [first()](SQL-Functions.md#first)           | [ifnull()](SQL-Functions.md#ifnull)
+|[bothE()](SQL-Functions.md#bothE)|                               | [intersect()](SQL-Functions.md#intersect)   | [coalescence()](SQL-Functions.md#coalescence)
+|[outV()](SQL-Functions.md#outV)  | [avg()](SQL-Functions.md#avg) | [distinct()](SQL-Functions.md#distinct)     | [uuid()](SQL-Functions.md#uuid)|
+|[inV()](SQL-Functions.md#inV)    | [count()](SQL-Functions.md#count) | [expand()](SQL-Functions.md#expand)| 
+|[traversedElement()](SQL-Functions.md#traversedelement) | [mode](SQL-Functions.md#mode)                        | [union()](SQL-Functions.md#union)|
+|[traversedVertex()](SQL-Functions.md#traversedvertex) | [median](SQL-Functions.md#median)                      | [flatten()](SQL-Functions.md#flatten)|
+|[traversedEdge()](SQL-Functions.md#traversededge) | [percentile](SQL-Functions.md#percentile)                  | [last()](SQL-Functions.md#last)|
+|[shortestPath()](SQL-Functions.md#shortestpath) | [variance](SQL-Functions.md#variance)| |
+|[dijkstra()](SQL-Functions.md#dijkstra) | [stddev](SQL-Functions.md#stddev)| |
 
 ### Functions by name
 
-|       |       |       |       |       |
-|-------|-------|-------|-------|-------|
-|[avg()](SQL-Functions.md#avg)|[both()](SQL-Functions.md#both)|[bothE()](SQL-Functions.md#bothE)|[coalescence()](SQL-Functions.md#coalescence)|[count()](SQL-Functions.md#count)
-|[date()](SQL-Functions.md#date)|[difference()](SQL-Functions.md#difference)|[dijkstra()](SQL-Functions.md#dijkstra)|[distance()](SQL-Functions.md#distance)|[distinct()](SQL-Functions.md#distinct)
-|[eval()](SQL-Functions.md#eval)|[expand()](SQL-Functions.md#expand)|[format()](SQL-Functions.md#format)|[first()](SQL-Functions.md#first)|[flatten()](SQL-Functions.md#flatten)
-|[ifnull()](SQL-Functions.md#ifnull)|[in()](SQL-Functions.md#in)|[inE()](SQL-Functions.md#inE)|[inV()](SQL-Functions.md#inV)|[intersect()](SQL-Functions.md#intersect)
-|[list()](SQL-Functions.md#list)|[map()](SQL-Functions.md#map)|[min()](SQL-Functions.md#min)|[max()](SQL-Functions.md#max)|[out()](SQL-Functions.md#out)
-|[outE()](SQL-Functions.md#outE)|[outV()](SQL-Functions.md#outV)|[set()](SQL-Functions.md#set)|[shortestPath()](SQL-Functions.md#shortestpath)|[sum()](SQL-Functions.md#sum)
-|[sysdate()](SQL-Functions.md#sysdate)|[traversedElement()](SQL-Functions.md#traversedelement)|[traversedEdge()](SQL-Functions.md#traversededge)|[traversedVertex()](SQL-Functions.md#traversedvertex)|[union()](SQL-Functions.md#union)|[uuid()](SQL-Functions.md#uuid)|
+|       |       |       |       |
+|-------|-------|-------|-------|
+|[avg()](SQL-Functions.md#avg) | [both()](SQL-Functions.md#both) | [bothE()](SQL-Functions.md#bothE) | [coalescence()](SQL-Functions.md#coalescence) | 
+|[count()](SQL-Functions.md#count)|[date()](SQL-Functions.md#date) | [difference()](SQL-Functions.md#difference) | [dijkstra()](SQL-Functions.md#dijkstra) |
+|[distance()](SQL-Functions.md#distance) | [distinct()](SQL-Functions.md#distinct) | [eval()](SQL-Functions.md#eval) | [expand()](SQL-Functions.md#expand) |
+|[format()](SQL-Functions.md#format) | [first()](SQL-Functions.md#first) | [flatten()](SQL-Functions.md#flatten) | [ifnull()](SQL-Functions.md#ifnull) |
+|[in()](SQL-Functions.md#in) | [inE()](SQL-Functions.md#inE) | [inV()](SQL-Functions.md#inV) | [intersect()](SQL-Functions.md#intersect) |
+|[list()](SQL-Functions.md#list) | [map()](SQL-Functions.md#map) | [min()](SQL-Functions.md#min) | [max()](SQL-Functions.md#max) |
+|[median](SQL-Functions.md#median) | [mode](SQL-Functions.md#mode) | [out()](SQL-Functions.md#out) |[outE()](SQL-Functions.md#outE) | 
+|[outV()](SQL-Functions.md#outV) | [percentile](SQL-Functions.md#percentile) | [set()](SQL-Functions.md#set) | [shortestPath()](SQL-Functions.md#shortestpath) | 
+|[stddev](SQL-Functions.md#stddev) | [sum()](SQL-Functions.md#sum)|[sysdate()](SQL-Functions.md#sysdate)|[traversedElement()](SQL-Functions.md#traversedelement) |
+| [traversedEdge()](SQL-Functions.md#traversededge) | [traversedVertex()](SQL-Functions.md#traversedvertex) | [union()](SQL-Functions.md#union) | [uuid()](SQL-Functions.md#uuid)|
+|[variance](SQL-Functions.md#variance) |
 
 ### out()
 
@@ -343,7 +347,7 @@ Returns the minimum value between 'salary1', 'salary2' and 'salary3' fields.
 ```sql
 select min(salary1, salary2, salary3) from Account
 ```
-
+---
 ### max()
 
 Returns the maximum value. If invoked with more than one parameters, the function doesn't aggregate, but returns the maximum value between all the arguments.
@@ -657,7 +661,78 @@ Returns last 3 traversed vertices of TRAVERSE command:
 ```sql
 SELECT traversedVertex(-1, 3) FROM ( TRAVERSE out() from #34:3232 WHILE $depth <= 10 )
 ```
+---
+### mode()
 
+Returns the values that occur with the greatest frequency. Nulls are ignored in the calculation.
+
+Syntax: ```mode(<field>)```
+
+Available since: 2.0-M1
+
+#### Example
+
+```sql
+select mode(salary) from Account
+```
+---
+### median()
+
+Returns the middle value or an interpolated value that represent the middle value after the values are sorted. Nulls are ignored in the calculation.
+
+Syntax: ```median(<field>)```
+
+Available since: 2.0-M1
+
+#### Example
+
+```sql
+select median(salary) from Account
+```
+---
+### percentile()
+
+Returns the nth percentiles (the values that cut off the first n percent of the field values when it is sorted in ascending order). Nulls are ignored in the calculation.
+
+Syntax: ```percentile(<field> [, <quantile-n>]*)```
+
+Available since: 2.0-M1
+
+#### Examples
+
+```sql
+select percentile(salary, 95) from Account
+select percentile(salary, 25, 75) as IQR from Account
+```
+---
+### variance()
+
+Returns the middle variance: the average of the squared differences from the mean. Nulls are ignored in the calculation.
+
+Syntax: ```variance(<field>)```
+
+Available since: 2.0-M1
+
+#### Example
+
+```sql
+select variance(salary) from Account
+```
+---
+### stddev()
+
+Returns the standard deviation: the measure of how spread out values are. Nulls are ignored in the calculation.
+
+Syntax: ```stddev(<field>)```
+
+Available since: 2.0-M1
+
+#### Example
+
+```sql
+select stddev(salary) from Account
+```
+---
 ### uuid()
 
 Generates a UUID as a 128-bits value using the Leach-Salz variant. For more information look at: http://docs.oracle.com/javase/6/docs/api/java/util/UUID.html.
