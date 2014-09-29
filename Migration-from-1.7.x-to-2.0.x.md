@@ -49,3 +49,32 @@ Example of configuration with 2 nodes replicated (no sharding):
 
 If you execute this command against a node1, OrientDB will assign the cluster-id where node1 is master, i.e. #13:232. With node2 would be different: it couldn't never be #13.
 
+### Asynchronous replication
+
+OrientDB 2.0 supports configurable execution mode through the new variable "executionMode". It can be:
+- "undefined", the default, means synchronous
+- "synchronous", to work in synchronous mode
+- "asynchronous", to work in asynchronous mode 
+
+```json
+{
+    "autoDeploy": true,
+    "hotAlignment": false,
+    "executionMode": "undefined",
+    "readQuorum": 1,
+    "writeQuorum": 2,
+    "failureAvailableNodesLessQuorum": false,
+    "readYourWrites": true,
+    "clusters": {
+        "internal": {
+        },
+        "index": {
+        },
+        "*": {
+            "servers" : [ "<NEW_NODE>" ]
+        }
+    }
+}
+```
+
+Set to "asynchronous" to speed up the distributed replication.
