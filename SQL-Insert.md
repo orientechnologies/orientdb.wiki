@@ -53,7 +53,7 @@ insert into Profile cluster profile_recent set name = 'Jay', surname = 'Miner'
 ### Insert several records at the same time
 
 ```sql
-insert into Profile(name,surname) VALUES ('Jay','Miner'),('Frank','Hermier),('Emily','Saut')
+insert into Profile(name,surname) VALUES ('Jay','Miner'),('Frank','Hermier'),('Emily','Saut')
 ```
 
 ### Insert a new record adding a relationship
