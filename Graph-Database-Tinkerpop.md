@@ -311,6 +311,16 @@ OrientDB supports custom types for vertices and edges in an Object Oriented mann
 
 OrientDB added few variants to the Blueprints methods to work with types.
 
+### Create vertices and edges in specific clusters
+
+By default each class has one cluster with the same name. You can add multiple clusters to the class to allow OrientDB to write vertices and edges on multiple files. Furthermore working in [Distributed Mode](Distributed-Architecture.md) each cluster can be configured to be managed by a different server.
+
+Example:
+```java
+// SAVE THE VERTEX INTO THE CLUSTER 'PERSON_USA' ASSIGNED TO THE NODE 'USA'
+graph.addVertex("class:Person,cluster:Person_usa");
+```
+
 ### Retrieve vertices and edges by type
 
 To retrieve all the vertices of `Person` class use the special `getVerticesOfClass(String className)` method:
