@@ -40,11 +40,11 @@ In this case `first()` function doesn't aggregate everything in only one record,
 |[bothE()](SQL-Functions.md#bothE)|                               | [intersect()](SQL-Functions.md#intersect)   | [coalescence()](SQL-Functions.md#coalescence)
 |[outV()](SQL-Functions.md#outV)  | [avg()](SQL-Functions.md#avg) | [distinct()](SQL-Functions.md#distinct)     | [uuid()](SQL-Functions.md#uuid)|
 |[inV()](SQL-Functions.md#inV)    | [count()](SQL-Functions.md#count) | [expand()](SQL-Functions.md#expand)| 
-|[traversedElement()](SQL-Functions.md#traversedelement) | [mode](SQL-Functions.md#mode)                        | [union()](SQL-Functions.md#union)|
-|[traversedVertex()](SQL-Functions.md#traversedvertex) | [median](SQL-Functions.md#median)                      | [flatten()](SQL-Functions.md#flatten)|
-|[traversedEdge()](SQL-Functions.md#traversededge) | [percentile](SQL-Functions.md#percentile)                  | [last()](SQL-Functions.md#last)|
-|[shortestPath()](SQL-Functions.md#shortestpath) | [variance](SQL-Functions.md#variance)| |
-|[dijkstra()](SQL-Functions.md#dijkstra) | [stddev](SQL-Functions.md#stddev)| |
+|[traversedElement()](SQL-Functions.md#traversedelement) | [mode()](SQL-Functions.md#mode)                        | [union()](SQL-Functions.md#union)|
+|[traversedVertex()](SQL-Functions.md#traversedvertex) | [median()](SQL-Functions.md#median)                      | [flatten()](SQL-Functions.md#flatten)|
+|[traversedEdge()](SQL-Functions.md#traversededge) | [percentile()](SQL-Functions.md#percentile)                  | [last()](SQL-Functions.md#last)|
+|[shortestPath()](SQL-Functions.md#shortestpath) | [variance()](SQL-Functions.md#variance)| |
+|[dijkstra()](SQL-Functions.md#dijkstra) | [stddev()](SQL-Functions.md#stddev)| |
 
 ### Functions by name
 
@@ -56,11 +56,11 @@ In this case `first()` function doesn't aggregate everything in only one record,
 |[format()](SQL-Functions.md#format) | [first()](SQL-Functions.md#first) | [flatten()](SQL-Functions.md#flatten) | [ifnull()](SQL-Functions.md#ifnull) |
 |[in()](SQL-Functions.md#in) | [inE()](SQL-Functions.md#inE) | [inV()](SQL-Functions.md#inV) | [intersect()](SQL-Functions.md#intersect) |
 |[list()](SQL-Functions.md#list) | [map()](SQL-Functions.md#map) | [min()](SQL-Functions.md#min) | [max()](SQL-Functions.md#max) |
-|[median](SQL-Functions.md#median) | [mode](SQL-Functions.md#mode) | [out()](SQL-Functions.md#out) |[outE()](SQL-Functions.md#outE) | 
-|[outV()](SQL-Functions.md#outV) | [percentile](SQL-Functions.md#percentile) | [set()](SQL-Functions.md#set) | [shortestPath()](SQL-Functions.md#shortestpath) | 
-|[stddev](SQL-Functions.md#stddev) | [sum()](SQL-Functions.md#sum)|[sysdate()](SQL-Functions.md#sysdate)|[traversedElement()](SQL-Functions.md#traversedelement) |
+|[median()](SQL-Functions.md#median) | [mode()](SQL-Functions.md#mode) | [out()](SQL-Functions.md#out) |[outE()](SQL-Functions.md#outE) | 
+|[outV()](SQL-Functions.md#outV) | [percentile()](SQL-Functions.md#percentile) | [set()](SQL-Functions.md#set) | [shortestPath()](SQL-Functions.md#shortestpath) | 
+|[stddev()](SQL-Functions.md#stddev)|[sum()](SQL-Functions.md#sum)|[sysdate()](SQL-Functions.md#sysdate)|[traversedElement()](SQL-Functions.md#traversedelement) |
 | [traversedEdge()](SQL-Functions.md#traversededge) | [traversedVertex()](SQL-Functions.md#traversedvertex) | [union()](SQL-Functions.md#union) | [uuid()](SQL-Functions.md#uuid)|
-|[variance](SQL-Functions.md#variance) |
+|[variance()](SQL-Functions.md#variance) |
 
 ### out()
 
