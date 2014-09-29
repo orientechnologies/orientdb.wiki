@@ -39,7 +39,41 @@ We completely removed Level2 cache. Now only Level1 and Storage DiskCache are us
 ### No more LOCAL engine
 We completely drop the long deprecated [LOCAL Storage](Local-Storage). If your database was created using "[LOCAL:](Local-Storage)" then you have to export it with the version you was using, then import it in a fresh new database created with OrientDB 2.0.
 
-## Multi-Master replication
+## Server
+### First run ask for root password
+
+At first run, OrientDB asks for the root's password. Leave it blank to auto generate it (like with 1.7.x). This is the message:
+
+```
++----------------------------------------------------+
+|          WARNING: FIRST RUN CONFIGURATION          |
++----------------------------------------------------+
+| This is the first time the server is running.      |
+| Please type a password of your choice for the      |
+| 'root' user or leave it blank to auto-generate it. |
++----------------------------------------------------+
+
+Root password [BLANK=auto generate it]: _
+```
+
+## Distributed
+### First run ask for node name
+
+At first run as distributed, OrientDB asks for the node name. Leave it blank to auto generate it (like with 1.7.x). This is the message:
+
+```
++----------------------------------------------------+
+|    WARNING: FIRST DISTRIBUTED RUN CONFIGURATION    |
++----------------------------------------------------+
+| This is the first time that the server is running  |
+| as distributed. Please type the name you want      |
+| to assign to the current server node.              |
++----------------------------------------------------+
+
+Node name [BLANK=auto generate it]: _
+```
+
+### Multi-Master replication
 
 With OrientDB 2.0 each record cluster selects assigns the first server node in the `servers` list node as master for insertion only. In 99% of the cases you insert per class, not per cluster. When you work per class, OrientDB auto-select the cluster where the local node is the master. In this way we completely avoid conflicts (like in 1.7.x). 
 
@@ -51,10 +85,10 @@ If you execute this command against a node1, OrientDB will assign the cluster-id
 
 ### Asynchronous replication
 
-OrientDB 2.0 supports configurable execution mode through the new variable "executionMode". It can be:
-- "undefined", the default, means synchronous
-- "synchronous", to work in synchronous mode
-- "asynchronous", to work in asynchronous mode 
+OrientDB 2.0 supports configurable execution mode through the new variable **`executionMode`**. It can be:
+- `undefined`, the default, means synchronous
+- `synchronous`, to work in synchronous mode
+- `asynchronous`, to work in asynchronous mode 
 
 ```json
 {
