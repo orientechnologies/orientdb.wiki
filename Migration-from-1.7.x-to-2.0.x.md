@@ -27,12 +27,14 @@ Now your new database is: /temp/newdb.
 ### Level2 Cache
 We completely removed Level2 cache. Now only Level1 and Storage DiskCache are used. This change should be transparent with code that run on previous versions, unless you enable/disable Level2 cache in your code.
 
-#### Settings
+#### Changes
 
-|1.7.x|2.0.x|
-|----------|-------------|
-|OGlobalConfiguration.CACHE_LEVEL1_ENABLED|OGlobalConfiguration.CACHE_LOCAL_ENABLED|
-|OGlobalConfiguration.CACHE_LEVEL2_ENABLED|Not available|
+|Context|1.7.x|2.0.x|
+|----|----------|-------------|
+|API|ODatabaseRecord.getLevel1Cache()|ODatabaseRecord.getLocalCache()|
+|API|ODatabaseRecord.getLevel2Cache()|Not available|
+|Configuration|OGlobalConfiguration.CACHE_LEVEL1_ENABLED|OGlobalConfiguration.CACHE_LOCAL_ENABLED|
+|Configuration|OGlobalConfiguration.CACHE_LEVEL2_ENABLED|Not available|
 
 ### No more LOCAL engine
 We completely drop the long deprecated [LOCAL Storage](Local-Storage). If your database was created using "[LOCAL:](Local-Storage)" then you have to export it with the version you was using, then import it in a fresh new database created with OrientDB 2.0.
