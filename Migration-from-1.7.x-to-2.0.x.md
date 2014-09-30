@@ -56,6 +56,8 @@ At first run, OrientDB asks for the root's password. Leave it blank to auto gene
 Root password [BLANK=auto generate it]: _
 ```
 
+If you set the system setting or environment variable `ORIENTDB_ROOT_PASSWORD`, then its value will be taken as root password. If it's defined, but empty, a password will be automatically generated.
+
 ## Distributed
 ### First run ask for node name
 
@@ -72,6 +74,9 @@ At first run as distributed, OrientDB asks for the node name. Leave it blank to 
 
 Node name [BLANK=auto generate it]: _
 ```
+
+If you set the system setting or environment variable `ORIENTDB_NODE_NAME`, then its value will be taken as node name. If it's defined, but empty, a name will be automatically generated.
+
 
 ### Multi-Master replication
 
