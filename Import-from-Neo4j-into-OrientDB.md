@@ -11,7 +11,7 @@ In order to export the database in GraphML format, you need the additional [neo4
 Now launch the [Neo4j-Shell](http://docs.neo4j.org/chunked/stable/shell.html) tool located in the `bin` directory and execute the following command:
 
 ```
-export-graphml -o /tmp/out.graphml
+export-graphml -t -o /tmp/out.graphml
 ```
 
 Where `/tmp/out.graphml` is the location to save the file in GraphML format.
@@ -23,7 +23,7 @@ $ bin/neo4j-shell
 Welcome to the Neo4j Shell! Enter 'help' for a list of commands
 NOTE: Remote Neo4j graph database service 'shell' at port 1337
 
-neo4j-sh (0)$ export-graphml -o /tmp/out.graphml
+neo4j-sh (0)$ export-graphml -t -o /tmp/out.graphml
 Wrote to GraphML-file /tmp/out.graphml 0. 100%: nodes = 302 rels = 834 properties = 4221 time 59 sec total 59 sec
 ```
 
