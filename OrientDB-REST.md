@@ -4,9 +4,8 @@ OrientDB RESTful HTTP protocol allows to talk with a [OrientDB Server instance](
 
 ## Available Commands
 
-| | | | |
-|:--------:|:---------:|:-----:|:-----:|
 | [allocation](OrientDB-REST.md#allocation)<br>DB's defragmentation| [batch](OrientDB-REST.md#batch)<br>Batch of commands | [class](OrientDB-REST.md#class)<br>Operations on schema classes | **[cluster](OrientDB-REST.md#cluster)**<br>Operations on clusters |
+|:--------:|:---------:|:-----:|:-----:|
 | **[command](OrientDB-REST.md#command)**<br>Executes commands | **[connect](OrientDB-REST.md#connect)**<br>Create the session | **[database](OrientDB-REST.md#database)**<br>Information about database | **[disconnect](OrientDB-REST.md#disconnect)**<br>Disconnect session |
 | **[document](OrientDB-REST.md#document)**<br>Operations on documents by RID<br>[GET](OrientDB-REST.md#get---document) - [HEAD](OrientDB-REST.md#head---document) - [POST](OrientDB-REST.md#post---document) - [PUT](OrientDB-REST.md#put---document) - [DELETE](OrientDB-REST.md#delete---document)| **[documentbyclass](OrientDB-REST.md#document-by-class)**<br>Operations on documents by Class | **[export](OrientDB-REST.md#export)**<br>Exports a database | **[function](OrientDB-REST.md#function)**<br>Executes a server-side function
 | **[index](OrientDB-REST.md#index)**<br>Operations on indexes | **[listDatabases](OrientDB-REST.md#list-databases)**<br>Available databases | **[property](OrientDB-REST.md#property)**<br>Operations on schema properties | **[query](OrientDB-REST.md#query)**<br>Query |
@@ -92,6 +91,11 @@ The supported special types are:
 - 't' for datetime
 - 's' for short
 - 'e' for Set, because arrays and List are serialized as arrays like [3,4,5]
+- 'x' for links
+- 'n' for linksets
+- 'z' for linklist
+- 'g' for linkbag
+
 
 # HTTP commands #
 
