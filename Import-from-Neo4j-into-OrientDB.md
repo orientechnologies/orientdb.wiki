@@ -28,6 +28,25 @@ Wrote to GraphML-file /tmp/out.graphml 0. 100%: nodes = 302 rels = 834 propertie
 ```
 
 ## 3) Import the database into OrientDB
+### 3a) With OrientDB 2.0.x or further
+```
+$ cd $ORIENTDB_HOME/bin
+$ ./console.sh
+orientdb> create database plocal:/tmp/db/test
+creating database [plocal:/tmp/db/test] using the storage type [plocal]...
+Database created successfully.
+
+Current database is: plocal:/tmp/db/test
+
+orientdb {db=test}> import database /tmp/out.graphml
+
+Importing GRAPHML database database from /tmp/out.graphml...
+Transaction 8 has been committed in 12ms
+```
+
+### 3b) With OrientDB 1.7 or previous
+This method uses the standard Gremlin importer, but doesn't take in consideration any label declared in Neo4j, so everything is imported as V (base Vertex class) and E (base Edge class). After importing you could need to refactor your graph element to fit in a more structured schema.
+
 To import the GraphML file into OrientDB complete the following steps:
 - execute the Gremlin console located in `$ORIENTDB_HOME/bin`
 - create a new graph with the command `g = new OrientGraph("plocal:/tmp/db/test");` specifying the path of your new OrientDB Graph Database, `/tmp/db/test` in this case
