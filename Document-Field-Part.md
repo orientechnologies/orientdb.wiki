@@ -8,7 +8,7 @@ To extract parts you have to use the square brackets.
 
 ### Single item
 
-Example: tags is a EMBEDDEDSED of strings containing the values ['Smart', 'Geek', 'Cool'].
+Example: tags is a EMBEDDEDSET of strings containing the values ['Smart', 'Geek', 'Cool'].
 
 The expression tags[0] will return 'Smart'.
 
@@ -28,12 +28,9 @@ Following the tags example above, the expression tags[1-2] returns ['Geek', 'Coo
 
 Example:
 ```sql
-SELECT * FROM profile WHERE phones[home] like '+39%'
+SELECT * FROM profile WHERE phones['home'] like '+39%'
 ```
-The same is using quotes:
-```
-phones[and phones["home"]('home'].md)
-```
+The same is using double quotes.
 
 You can go in chain (contacts is a map of map):
 ```sql
