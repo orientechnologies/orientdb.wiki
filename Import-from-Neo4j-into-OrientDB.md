@@ -28,7 +28,11 @@ Wrote to GraphML-file /tmp/out.graphml 0. 100%: nodes = 302 rels = 834 propertie
 ```
 
 ## 3) Import the database into OrientDB
+The third and last step can be done in 2 ways, based on the OrientDB version you are using.
+
 ### 3a) With OrientDB 2.0.x or further
+If you have OrientDB 2.0, this is the suggested method because it's easier and is able to import Neo4j labels as OrientDB classes automatically.
+
 ```
 $ cd $ORIENTDB_HOME/bin
 $ ./console.sh
