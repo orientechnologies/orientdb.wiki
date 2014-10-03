@@ -25,6 +25,15 @@ When using POST and PUT the following are important when preparing the contents 
 - Where data or data structure is involved the content is in JSON format
 - For OrientDB SQL or Gremlin the content itself is just text
 
+## Headers ##
+All the requests must have these 2 headers:
+```
+'Accept-Encoding': 'gzip,deflate'
+'Content-Length': <content-length>
+````
+
+Where the `<content-length>` is the length of the request's body.
+
 ## Syntax ##
 
 The REST API is very flexible, with the following features:
