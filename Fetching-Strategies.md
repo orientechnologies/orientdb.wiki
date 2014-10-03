@@ -92,6 +92,12 @@ Export an invoice and all the connected records up to 3rd level of depth:
 invoice.toJSON("fetchPlan:*:3");
 ```
 
+From SQL:
+
+```sql
+select @this.toJSON('fetchPlan:out_Friend:4') from #10:20
+```
+
 **NOTES:**:
 - To avoid looping, the record already traversed by fetching are exported only by their [RIDs](Concepts.md#recordid) (RecordID) form
 - "fetchPlan" setting is case sensitive
