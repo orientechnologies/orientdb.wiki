@@ -7,7 +7,6 @@ OrientDB supports 4 kinds of indexes:
 |[SB-Tree](SB-Tree-index.md)|**YES**|**YES**|**YES**|Good mix of all|the default one is durable and transactional|
 |[Hash](Hash-Index.md)|**YES**|**YES**|no|Super fast lookup, very light on disk|Works like a HashMap so it's faster on punctual lookup (select from xxx where salary = 1000)  and consumes less resources, but you cannot use it for range queries (select from xxx where salary between 1000 and 2000)|
 |[Lucene](https://github.com/orientechnologies/orientdb-lucene)|**YES**|**YES**|**YES**|Good on full-text and spatial indexes|Lucene indexes can be used only for full-text and spatial|
-|MVRB-Tree|no|**YES**|**YES**|Deprecated since v1.6|It's a proprietary algorithm (Open Sourced) with the best of **B+Tree** (the most used by RDBMS and NoSQL products) and **Red-Black Tree**. This means fast insertion and update and fast lookup. It's not durable but it's transactional|
 
 ## What's an index?
 Indexes can be handled like classes (or tables for RDBMS users) using the SQL language and prefixing with "index:" the index name. The index is like a class (or table) with 2 properties:
@@ -57,14 +56,14 @@ Where:
 - **class-name** name of class that automatic index created for. Class with such name must already exist in database
 - **prop-names** comma-separated list of properties for which automatic index is created for. Property with such name must already exist in schema. If property belongs to one of the Map types (LINKMAP, EMBEDDEDMAP) you can specify the keys or values used for index generation. Use "by key" or "by value" expressions for that, if nothing will be specified keys will be used during index creation.
 - **type**, can be any index among the supported ones:
- - **unique**, uses the MVRB-Tree algorithm. Supports range queries.
- - **notunique**, uses the MVRB-Tree algorithm. Supports range queries.
- - **fulltext**, uses the MVRB-Tree algorithm. Supports range queries.
- - **dictionary**, uses the MVRB-Tree algorithm. Supports range queries.
- - **unique_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
- - **notunique_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
- - **fulltext_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
- - **dictionary_hash_index**, uses the HashIndex algorithm. Doesn't supports range queries. Available since 1.5.x.
+ - **unique**, uses the SB-Tree algorithm. Supports range queries.
+ - **notunique**, uses the SB-Tree algorithm. Supports range queries.
+ - **fulltext**, uses the SB-Tree algorithm. Supports range queries.
+ - **dictionary**, uses the SB-Tree algorithm. Supports range queries.
+ - **unique_hash_index**, uses the Hash algorithm. Doesn't supports range queries. Available since 1.5.x.
+ - **notunique_hash_index**, uses the Hash algorithm. Doesn't supports range queries. Available since 1.5.x.
+ - **fulltext_hash_index**, uses the Hash algorithm. Doesn't supports range queries. Available since 1.5.x.
+ - **dictionary_hash_index**, uses the Hash algorithm. Doesn't supports range queries. Available since 1.5.x.
 - **key-type**, is the type of key (Optional). On automatic indexes is auto-determined by reading the target schema property where the index is created. If not specified for manual indexes, at run-time during the first insertion the type will be auto determined by reading the type of the class.
 - **metadata** is a json representing all the additional metadata as key/value
 
