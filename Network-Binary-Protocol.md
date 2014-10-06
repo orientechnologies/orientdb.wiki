@@ -566,27 +566,27 @@ Where the request:
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
  - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
  - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
- - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](http://code.google.com/p/orient/wiki/JavascriptCommand). Since v1.0.
+ - **s** stands for script. It's like passing <code>com.orientechnologies.orient.core.command.script.OCommandScript</code>. Script commands by using any supported server-side scripting like [Javascript command](Javascript-Command.md). Since v1.0.
  - **any other values** is the class name. The command will be created via reflection using the default constructor and invoking the <code>fromStream()</code> method against it
-- **command-payload** is the command's serialized payload (see [Network-Binary-Protocol-Commands](Network Binary Protocol Commands.md))
+- **command-payload** is the command's serialized payload (see [Network-Binary-Protocol-Commands](Network-Binary-Protocol-Commands.md))
 
 Response is different for synchronous and asynchronous request:
 - **synchronous**:
 - **synch-result-type** can be:
-- 'n', means null result
-- 'r', means single record returned
-- 'l', collection of records. The format is:
-- an integer to indicate the collection size
-- all the records one by one
-- 'a', serialized result, a byte[] is sent
+ - 'n', means null result
+ - 'r', means single record returned
+ - 'l', collection of records. The format is:
+  - an integer to indicate the collection size
+  - all the records one by one
+ - 'a', serialized result, a byte[] is sent
 - **synch-result-content**, can only be a record
 - **pre-fetched-record-size**, as the number of pre-fetched records not directly part of the result set but joined to it by fetching
 - **pre-fetched-record** as the pre-fetched record content
 - **asynchronous**:
 - **asynch-result-type** can be:
-- 0: no records remain to be fetched
-- 1: a record is returned as a resultset
-- 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
+ - 0: no records remain to be fetched
+ - 1: a record is returned as a resultset
+ - 2: a record is returned as pre-fetched to be loaded in client's cache only. It's not part of the result set but the client knows that it's available for later access
 - **asynch-result-content**, can only be a record
 
 
@@ -805,4 +805,3 @@ Current release of OrientDB server supports older client versions.
 - version 7: 100% compatible. 1.0rc7-SNAPSHOT - 1.0rc8
 - version 6: 100% compatible. Before 1.0rc7-SNAPSHOT
 - < version 6: not compatible
-
