@@ -373,7 +373,7 @@ HTTP response:
 
 Execute a command against the database. Returns the records affected or the list of records for queries. Command executed via POST can be non-idempotent (look at [Query](#query)).
 
-Syntax: `http://<server>:[<port>]/command/<database>/<language>[/<command-text>][/limit][/<fetchPlan>]`
+Syntax: `http://<server>:[<port>]/command/<database>/<language>[/<command-text>[/limit[/<fetchPlan>]]]`
 content: `<command-text>`
 
 Where:
