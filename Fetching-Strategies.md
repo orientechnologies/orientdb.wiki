@@ -46,7 +46,7 @@ The syntax is:
 ```
 
 Where:
-- **fieldPath**, is the field name path, expected in dot notation, starting from the root record or the wildcard <code>*</code> for "any" field
+- **fieldPath**, is the field name path, expected in dot notation, starting from the root record or the wildcard <code>*</code> for "any" field. The wildcard * can be also at the end of the path to specify all the paths that starts for a name
 - **depth-level**, is the deep level requested:
  - 0 = Load only current record,
  - 1-N = load only the first-Nth connected record,
@@ -59,6 +59,7 @@ Examples with the record tree above:
 - <code>"*:-1"</code>: fetches the entire tree recursively
 - <code>"*:-1 orders:0"</code>: fetches all the records recursively but the "orders" field in root class. Note that in "orders" field will be loaded only its direct content (only records 8:12,8:19,8:23, none of other records inside them will be loaded).
 - <code>"*:0 address.city.country:0"</code>: fetches only not-document fields in the root class and address.city.country field  (records 10:1,11:2,12:3).
+- `"in_*:-2 out_*:-2"`: returns all the properties but edges
 
 ## Circular dependencies
 
@@ -83,7 +84,7 @@ invoice.toJSON("fetchPlan:customer:1");
 Export an invoice, its customer and orders:
 
 ```java
-invoice.toJSON("fetchPlan:customer:1,orders:2");
+invoice.toJSON("fetchPlan:customer:1 orders:2");
 ```
 
 Export an invoice and all the connected records up to 3rd level of depth:
@@ -96,6 +97,11 @@ From SQL:
 
 ```sql
 select @this.toJSON('fetchPlan:out_Friend:4') from #10:20
+```
+
+Export path in outgoing direction by removing all the incoming edges by using wildcards (Since 2.0):
+```sql
+select @this.toJSON('fetchPlan:in_*:-2') from #10:20
 ```
 
 **NOTES:**:
