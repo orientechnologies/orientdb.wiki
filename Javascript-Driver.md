@@ -288,8 +288,7 @@ Return Example 2 (records deleted):
 
 Method that loads a record from the record ID, it returns the record informations in JSON format.
 
-Syntax: {{{<databaseInstance>.load(<recordID>,[_Note: fetchPlan is optional_<br/>
-See [http://code.google.com/p/orient/wiki/FetchingStrategies Fetching Strategies](fetchPlan].md)}}}<br/>)
+Syntax: `<databaseInstance>.load(<recordID>, [fetchPlan]);
 
 Simple Example:
 ```javascript
