@@ -7,6 +7,7 @@ The distributed configuration is made of 3 files under the **config/** directory
 - [default-distributed-db-config.json](Distributed-Configuration.md#default-distributed-db-configjson)
 - [hazelcast.xml](Distributed-Configuration.md#hazelcastxml)
   - [Cloud support](Distributed-Configuration.md#cloud-support)
+- [Asynchronous replication mode](Distributed-Configuration.md#Asynchronous-replication-mode)
 
 ## orientdb-dserver-config.xml
 
@@ -173,10 +174,6 @@ When Multicast is disabled or you prefer to assign Hostnames/IP-addresses manual
 
 For more information look at: [Hazelcast Config TCP/IP](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch14s02.html#ConfigTcpIp).
 
-#### WAN
-
-To setup the Orient server cluster across a WAN look at [Hazelcast Config WAN](http://www.hazelcast.com/docs/3.1/manual/multi_html/ch12.html).
-
 #### Cloud support
 
 Since multicast is disabled on most of the Cloud stacks, you have to change the **config/hazelcast.xml** configuration file based on the Cloud used.
@@ -211,6 +208,30 @@ For more information look at [Hazelcast Config Amazon EC2 Auto Discovery](http:/
 
 ##### Other Cloud providers
 Uses manual IP like explained in [Manual IP](Distributed-Configuration.md#manual-ip).
+
+## Asynchronous replication mode
+
+In order to reduce the latency in WAN, the suggested configuration is to set `executionMode` to "asynchronous". In asynchronous mode any operation is executed on local node and then replicated. In this mode the client doesn't wait for the quorum across all the servers, but receives the response immediately after the local node answer. Example:
+```json
+{
+    "autoDeploy": true,
+    "hotAlignment": false,
+    "executionMode": "asynchronous",
+    "readQuorum": 1,
+    "writeQuorum": 2,
+    "failureAvailableNodesLessQuorum": false,
+    "readYourWrites": true,
+    "clusters": {
+        "internal": {
+        },
+        "index": {
+        },
+        "*": {
+            "servers" : [ "<NEW_NODE>" ]
+        }
+    }
+}
+```
 
 ## Misc
 
