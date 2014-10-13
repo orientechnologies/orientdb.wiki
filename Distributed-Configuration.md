@@ -5,9 +5,9 @@ Look also at [Replication](Replication.md) and pages.
 The distributed configuration is made of 3 files under the **config/** directory:
 - [orientdb-dserver-config.xml](Distributed-Configuration.md#orientdb-dserver-configxml)
 - [default-distributed-db-config.json](Distributed-Configuration.md#default-distributed-db-configjson)
+- [Asynchronous replication mode](Distributed-Configuration.md#asynchronous-replication-mode)
 - [hazelcast.xml](Distributed-Configuration.md#hazelcastxml)
   - [Cloud support](Distributed-Configuration.md#cloud-support)
-- [Asynchronous replication mode](Distributed-Configuration.md#Asynchronous-replication-mode)
 
 ## orientdb-dserver-config.xml
 
