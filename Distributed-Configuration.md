@@ -1,6 +1,6 @@
 # Distributed Configuration
 
-This page is referring to OrientDB v1.7 distributed configuration. Look also at [Replication](Replication.md) and pages.
+Look also at [Replication](Replication.md) and pages.
 
 The distributed configuration is made of 3 files under the **config/** directory:
 - [orientdb-dserver-config.xml](Distributed-Configuration.md#orientdb-dserver-configxml)
@@ -44,6 +44,7 @@ Default **default-distributed-db-config.json** file content:
 {
     "autoDeploy": true,
     "hotAlignment": false,
+    "executionMode": "undefined",
     "readQuorum": 1,
     "writeQuorum": 2,
     "failureAvailableNodesLessQuorum": false,
@@ -66,6 +67,7 @@ Where:
 |---------|-----------|-------------|
 |**autoDeploy**|Auto deploy the database in case the joining node hasn't it. It can be <code>true</code> or <code>false</code>|<code>true</code>|
 |**hotAlignment**|In case a node left the cluster <code>hotAlignment</code> the synchronization queue is left or not for hot alignment when the node will join the cluster again. It can be <code>true</code> or <code>false</code>|<code>true</code>|
+|**executionMode**|. It can be <code>undefined</code> to let to the client to decide per call execution if synchronous (default) or asynchronous. <code>synchronous</code> forces synchronous mode, and  <code>asynchronous</code> forces asynchronous mode|<code>undefined</code>|
 |**readQuorum**|On "read" operation (record read, query and traverse) is the number of responses to be coherent before to send the response to the client. Set to 1 if you don't want this check at read time|<code>1</code>|
 |**writeQuorum**|On "write" operation (any write on database) is the number of responses to be coherent before to send the response to the client. Set to 1 if you don't want this check at write time. Suggested value is N/2+1 where N is the number of replicas. In this way the quorum is reached only if the majority of nodes are coherent|<code>2</code>|
 |**failureAvailableNodesLessQuorum**|Decide to return error when the available nodes are less then quorum. Can be <code>true</code> or <code>false</code>|<code>false</code>|
