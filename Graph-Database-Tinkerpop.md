@@ -5,7 +5,8 @@ To use the Graph API include the following jars in your classpath:
 orient-commons-*.jar
 orientdb-core-*.jar
 blueprints-core-*.jar
-blueprints-orient-graph-*.jar / orientdb-graphdb-*.jar (depending on version)
+orientdb-graphdb-*.jar 
+(blueprints-orient-graph-*.jar only for OrientDB < v1.7)
 ```
 
 If you're connected to a remote server (not local/plocal/memory modes) include also:
