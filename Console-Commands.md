@@ -67,7 +67,7 @@ To know all the commands supported by the Orient console open it and type **help
 |[create link](SQL-Create-Link.md)|Create a link reading a RDBMS JOIN|
 |[create vertex](SQL-Create-Vertex.md)|Create a new vertex|
 |[declare intent](Console-Command-Declare-Intent.md)|Declares an intent|
-|[delete](Console-Command-Delete.md)|Deletes a record from the database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query.md)|
+|[delete](SQL-Delete.md)|Deletes a record from the database using the SQL syntax. To know more about the [SQL syntax go here](SQL-Query.md)|
 |[dictionary keys](Console-Command-Dictionary-Keys.md)|Displays all the keys in the database dictionary|
 |[dictionary get](Console-Command-Dictionary-Get.md)|Loookups for a record using the dictionary. If found set it as the current record|
 |[dictionary put](Console-Command-Dictionary-Put.md)|Inserts or modify an entry in the database dictionary. The entry is composed by key=String, value=record-id|
