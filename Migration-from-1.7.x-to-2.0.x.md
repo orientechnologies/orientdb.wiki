@@ -33,6 +33,8 @@ We moved getStorage() method to ODatabaseRecordInternal.
 ### Level2 Cache
 We completely removed Level2 cache. Now only Level1 and Storage DiskCache are used. This change should be transparent with code that run on previous versions, unless you enable/disable Level2 cache in your code.
 
+Furthermore it's not possible anymore to disable Cache, so method `setEnable()` has been removed.
+
 #### Changes
 
 |Context|1.7.x|2.0.x|
