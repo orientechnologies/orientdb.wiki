@@ -128,6 +128,10 @@ Set to "asynchronous" to speed up the distributed replication.
 
 ## Graph API
 
+### Multi-threading
+Starting from OrientDB 2.0, instances of both classes OrientGraph and OrientGraphNoTx can't be shared across threads. Create and destroy instances from the same thread.
+
+### Edge collections
 OrientDB 2.0 disabled the auto scale of edge. In 1.7.x, if a vertex had 1 edge only, a LINK was used. As soon as a new edge is added the LINK is auto scaled to a LINKSET to host 2 edges. If you want this setting back you have to call these two methods on graph instance (or OrientGraphFactory before to get a Graph instance):
 
     graph.setAutoScaleEdgeType(true);
