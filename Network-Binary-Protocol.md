@@ -213,8 +213,6 @@ Each request has own format depending of the operation requested. The operation 
 <tr><td><a href="#request_record_update">REQUEST_RECORD_UPDATE</a></td><td>32</td><td><Update a record./td><td>yes</td><td></td></tr>
 <tr><td><a href="#request_record_delete">REQUEST_RECORD_DELETE</a></td><td>33</td><td>Delete a record.</td><td>yes</td><td></td></tr>
 <tr><td>REQUEST_RECORD_COPY</td><td>34</td><td>Copy a record.</td><td>yes</td><td></td></tr>
-<tr><td>REQUEST_POSITIONS_HIGHER</td><td>36</td><td>Get a record above the current record.</td><td>yes</td><td>1.3.0</td></tr>
-<tr><td>REQUEST_POSITIONS_LOWER</td><td>37</td><td>Get the record below the current record.</td><td>yes</td><td>1.3.0</td></tr>
 <tr><td>REQUEST_RECORD_CLEAN_OUT</td><td>38</td><td>Clean out record.</td><td>yes</td><td>1.3.0</td></tr>
 <tr><td>REQUEST_POSITIONS_FLOOR</td><td>39</td><td>Get the last record.</td><td>yes</td><td>1.3.0</td></tr>
 <tr><td>REQUEST_COUNT <i>(DEPRECATED)</i></td><td>40</td><td>See REQUEST_DATACLUSTER_COUNT</td><td>no</td><td></td></tr>
