@@ -67,7 +67,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td>Scala runs on top of JVM and it's fully compatible with Java applications like OrientDB</td>
 </tr>
 <tr>
-    <td>[Scala Language page](Scala-Language.md)</td>
+    <td><a href="http://www.orientechnologies.com/docs/last/orientdb.wiki/Scala-Language.html">Scala Page</a></td>
     <td>Native</td>
     <td>Offers suggestions and examples to use it without pains</td>
 </tr>
