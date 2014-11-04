@@ -144,7 +144,7 @@ This is the list of the known drivers to use OrientDB through different language
     </td>
     <td><a href="https://github.com/mogui/pyorient">PyOrient</a></td>
     <td>Binary</td>
-    <td>Is a wrapper over the c library liborient which is a client for the Binary Protocol of the NoSQL Graph-Document DBMS OrientDB (at version 1.0.1)</td>
+    <td>Official Python driver compatible with OrientDB 1.7 and further.</td>
 </tr>
 <tr>
     <td><a href="http://bulbflow.com">Bulbflow project</a></td>
