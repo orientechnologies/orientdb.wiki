@@ -3,17 +3,17 @@
 Look also at [Replication](Replication.md) and pages.
 
 The distributed configuration is made of 3 files under the **config/** directory:
-- [orientdb-dserver-config.xml](Distributed-Configuration.md#orientdb-dserver-configxml)
+- [orientdb-server-config.xml](Distributed-Configuration.md#orientdb-server-configxml)
 - [default-distributed-db-config.json](Distributed-Configuration.md#default-distributed-db-configjson)
 - [Asynchronous replication mode](Distributed-Configuration.md#asynchronous-replication-mode)
 - [hazelcast.xml](Distributed-Configuration.md#hazelcastxml)
   - [Cloud support](Distributed-Configuration.md#cloud-support)
 
-## orientdb-dserver-config.xml
+## orientdb-server-config.xml
 
 To enable and configure the clustering between nodes, add and enable the **OHazelcastPlugin**.  This task is configured as a [Server handler](DB-Server.md#handlers). The default configuration is reported below.
 
-File **orientdb-dserver-config.xml**:
+File **orientdb-server-config.xml**:
 ```xml
 <handler class="com.orientechnologies.orient.server.hazelcast.OHazelcastPlugin">
   <parameters>
