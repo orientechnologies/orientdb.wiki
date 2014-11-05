@@ -1,6 +1,6 @@
 # Binary Protocol
 
-Current protocol version for 2.0-SNAPSHOT: **25**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 2.0-SNAPSHOT: **26**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
 - [Introduction](#introduction)
@@ -490,7 +490,7 @@ Create a new record. Returns the position in the cluster of the new record. New 
 
 ```
 Request: (cluster-id:short)(record-content:bytes)(record-type:byte)(mode:byte)
-Response: (cluster-position:long)(record-version:int)(count-of-collection-changes)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
+Response: (cluster-id:short)(cluster-position:long)(record-version:int)(count-of-collection-changes)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
 Where:
 - **datasegment-id** the segment id to store the data (since version 10 - 1.0-SNAPSHOT). -1 Means default one. Removed since 2.0
@@ -728,6 +728,12 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 Reviewd serialization of index changes in the REQUEST_TX_COMMIT for detais [#2676](https://github.com/orientechnologies/orientdb/issues/2676)
 Removed double serialization of commands parameters, now the parameters are directly serialized in a document see [Network Binary Protocol Commands](Network-Binary-Protocol-Commands.md) and [#2301](https://github.com/orientechnologies/orientdb/issues/2301)
 
+
+## Version 26
+-- added cluster-id in the REQUEST_CREATE_RECORD response.
+
+## Version 25
+
 ## Version 24
  - cluster-type and cluster-dataSegmentId parameters were removed from response for REQUEST_DB_OPEN, REQUEST_DB_RELOAD requests.
  - datasegment-id parameter was removed from REQUEST_RECORD_CREATE request.
@@ -781,6 +787,7 @@ Removed double serialization of commands parameters, now the parameters are dire
 # Compatibility
 
 Current release of OrientDB server supports older client versions.
+- version 26: 100% compatible 2.0-SNAPSHOT
 - version 25: 100% compatible 2.0-SNAPSHOT
 - version 24: 100% compatible 2.0-SNAPSHOT
 - version 23: 100% compatible 2.0-SNAPSHOT
