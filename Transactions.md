@@ -9,8 +9,7 @@ A database transaction, by definition, must be [atomic](Transactions.md#Atomicit
 
 OrientDB is an [ACID](/Transactions.md#acid-properties) compliant DBMS.
 
-**NOTE: OrientDB keeps the transaction on client RAM, so the transaction size is affected by the available RAM (Heap) memory on JVM. For transactions involving many records, consider to split it in multiple transactions.**
-
+**NOTE: OrientDB keeps the transaction on client RAM, so the transaction size is affected by the available RAM (Heap memory) on JVM. For transactions involving many records, consider to split it in multiple transactions.**
 
 ## ACID properties
 ### Atomicity
@@ -37,7 +36,7 @@ Look at this example:
 ### Isolation
 "The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed serially, i.e. one after the other. Providing isolation is the main goal of concurrency control. Depending on concurrency control method, the effects of an incomplete transaction might not even be visible to another transaction." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
-OrientDB has different level of isolation based on the configuration. By using "plocal" and "memory" access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**. Using "remote" access all the commands are executed on the server, so out of transaction scope. Look below for more information.
+OrientDB has different level of isolation based on the configuration. By using `plocal` and `memory` access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**. Using `remote` access all the commands are executed on the server, so out of transaction scope. Look below for more information.
 
 Look at this examples:
 
@@ -92,9 +91,6 @@ If you're using an OrientDB Server connected remotely, if your application crash
 At start-up the OrientDB Engine checks to if it is restarting from a crash. In this case, the auto-recovery phase starts which rolls back all pending transactions.
 
 OrientDB has different levels of durability based on storage type, configuration and settings.
-
-#### Using PLocal storage
-**PLocal** (Paginated-Local) is durable by definition because use a Write Ahead Log (WAL) to recover operations in case of failure. Any change is appended into the WAL before to be applied to the underlying clusters.
 
 ## Transaction types
 ### No Transaction
