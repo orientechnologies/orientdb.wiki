@@ -9,6 +9,9 @@ A database transaction, by definition, must be [atomic](Transactions.md#Atomicit
 
 OrientDB is an [ACID](/Transactions.md#acid-properties) compliant DBMS.
 
+**NOTE: OrientDB keeps the transaction on client RAM, so the transaction size is affected by the available RAM (Heap) memory on JVM. For transactions involving many records, consider to split it in multiple transactions.**
+
+
 ## ACID properties
 ### Atomicity
 "Atomicity requires that each transaction is 'all or nothing': if one part of the transaction fails, the entire transaction fails, and the database state is left unchanged. An atomic system must guarantee atomicity in each and every situation, including power failures, errors, and crashes. To the outside world, a committed transaction appears (by its effects on the database) to be indivisible ("atomic"), and an aborted transaction does not happen." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
@@ -34,7 +37,7 @@ Look at this example:
 ### Isolation
 "The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed serially, i.e. one after the other. Providing isolation is the main goal of concurrency control. Depending on concurrency control method, the effects of an incomplete transaction might not even be visible to another transaction." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
-OrientDB has different level of isolation based on the configuration. By using "plocal" (or the old "local") and "memory" access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**.
+OrientDB has different level of isolation based on the configuration. By using "plocal" and "memory" access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**. Using "remote" access all the commands are executed on the server, so out of transaction scope. Look below for more information.
 
 Look at this examples:
 
@@ -93,34 +96,6 @@ OrientDB has different levels of durability based on storage type, configuration
 #### Using PLocal storage
 **PLocal** (Paginated-Local) is durable by definition because use a Write Ahead Log (WAL) to recover operations in case of failure. Any change is appended into the WAL before to be applied to the underlying clusters.
 
-
-#### Using Local storage
-
-By default **Local** uses the Operating System's Memory Mapping capabilities to speed up access to the underlying file system.
-
-If you have a reliable IO system, such as a RAID hardware device, this is not a problem. However, if you run OrientDB on top of non-reliable hardware (no RAID controller) or you want to reduce database integrity problems on improvise crash of the Server machine, then enable a sync for each transaction log operation.
-
-Via JVM configuration:
-```java
-java ... -Dtx.log.synch=true ...
-```
-
-or via API:
-```java
-OGlobalConfiguration.TX_LOG_SYNCH.setValue(true);
-```
-
-You can also execute a synch against every single database file once transaction commit is completed.
-
-Via JVM configuration:
-```java
-java ... -Dtx.commit.synch=true ...
-```
-or via API:
-```java
-OGlobalConfiguration.TX_COMMIT_SYNCH.setValue(true);
-```
-
 ## Transaction types
 ### No Transaction
 
@@ -131,6 +106,8 @@ Calls to <code>begin()</code>,  <code>commit()</code> and  <code>rollback()</cod
 ### Optimistic Transaction
 
 This mode uses the well known [Multi Version Control System (MVCC)](http://en.wikipedia.org/wiki/Multiversion_concurrency_control) by allowing multiple reads and writes on the same records. The integrity check is made on commit. If the record has been saved by another transaction in the interim, then an OConcurrentModificationException will be thrown. The application can choose either to repeat the transaction or abort it.
+
+**NOTE: OrientDB keeps the transaction on client RAM, so the transaction size is affected by the available RAM (Heap) memory on JVM. For transactions involving many records, consider to split it in multiple transactions.**
 
 With [Graph API](Graph-Database-Tinkerpop.md#transactions) transaction begins automatically, with Document API is explicit by using the **begin()** method. Example with Document API:
 
@@ -159,9 +136,10 @@ At commit time, these temporary records [RecordID](Concepts.md#recordid)s will b
 
 ### Pessimistic Transaction
 
-This mode is not supported yet by the engine, but you can expressly lock records during transaction. All the acquired locks are kept in the transaction until the closing, namely commit() or rollback().
+This mode is not yet supported by the engine.
 
-Look also at [SQL batch](SQL-batch.md).
+## Nested transactions and propagation
+OrientDB doesn't support nested transaction. If further begin() are called after a transaction is already begun, then the current transaction keeps track of call stack to let to the final commit() call to effectively commit the transaction. Look at [Transaction Propagation](Transaction-propagation.md) more information.
 
 ## Record IDs
 
@@ -175,4 +153,7 @@ For further information look at [Transaction tuning](Performance-Tuning.md#wise_
 
 ## Distributed environment
 
-Transactions can be committed across a distributed architecture.
+Transactions can be committed across a distributed architecture. Look at [Distributed Transactions](Distributed-Architecture.md#distributed-transactions) for more information.
+
+
+Transaction-propagation
