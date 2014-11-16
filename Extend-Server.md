@@ -143,40 +143,45 @@ public class OServerCommandGetHello extends OServerCommandAuthenticatedDbAbstrac
   // DECLARE THE PARAMETERS
   private boolean italic = false;
 
-  public OServerCommandGetHello (final OServerCommandConfiguration iConfiguration) {
-    super(iConfiguration.pattern);
-
+  public OServerCommandGetHello(final OServerCommandConfiguration iConfiguration) {
     // PARSE PARAMETERS ON STARTUP
     for (OServerEntryConfiguration par : iConfiguration.parameters) {
-      if (par.name.equals("italic"))
-        italic = Boolean.parseBoolean( par.value );
+      if (par.name.equals("italic")) {
+        italic = Boolean.parseBoolean(par.value);
+      }
     }
   }
 
   @Override
-  public boolean execute(final OHttpRequest iRequest) throws Exception {
+  public boolean execute(final OHttpRequest iRequest, OHttpResponse iResponse) throws Exception {
     // CHECK THE SYNTAX. 3 IS THE NUMBER OF MANDATORY PARAMETERS
-    String[] urlParts = checkSyntax( iRequest.url, 3,
-                   "Syntax error: hello/<database>/<name>");
+    String[] urlParts = checkSyntax(iRequest.url, 3, "Syntax error: hello/<database>/<name>");
+
+    // TELLS TO THE SERVER WHAT I'M DOING (IT'S FOR THE PROFILER)
+    iRequest.data.commandInfo = "Salutation";
+    iRequest.data.commandDetail = "This is just a test";
 
     // GET THE PARAMETERS
     String name = urlParts[2];
 
-    // TELLS TO THE SERVER WHAT I'M DOING (IT'S FOR THE PROFILER)
-    iRequest.data.commandInfo = "Salutation";
-    iRequest.data.commandDetail = result;
-
     // CREATE THE RESULT
     String result = "Hello " + name;
-    if( italic )
+    if (italic) {
       result = "<i>" + result + "</i>";
+    }
 
     // SEND BACK THE RESPONSE AS TEXT
-    sendTextContent(iRequest, OHttpUtils.STATUS_OK_CODE, "OK", null, OHttpUtils.CONTENT_TEXT_PLAIN, result);
+    iResponse.send(OHttpUtils.STATUS_OK_CODE, "OK", null, OHttpUtils.CONTENT_TEXT_PLAIN, result);
 
     // RETURN ALWAYS FALSE, UNLESS YOU WANT TO EXECUTE COMMANDS IN CHAIN
     return false;
   }
+
+  @Override
+  public String[] getNames() {
+    return new String[]{"GET|hello/* POST|hello/*"};
+  }
+}
 ```
 
 Once created the command you need to register them through the **orientdb-server-config.xml** file. Put a new tag <code>&lt;command&gt;</code> under the tag <code>commands</code> of <code>&lt;listener&gt;</code> with attribute <code>protocol="http"</code>:
@@ -214,12 +219,14 @@ Hello Luca
 Below a more complex example taken by official distribution. It is the command that executes queries via HTTP. Note how to get a database instance to execute operation against the database:
 ```java
 public class OServerCommandGetQuery extends OServerCommandAuthenticatedDbAbstract {
-  private static final String[]	NAMES = { "GET|query/*" };
+  private static final String[] NAMES = { "GET|query/*" };
 
   @Override
-  public boolean execute(final OHttpRequest iRequest) throws Exception {
-    String[] urlParts = checkSyntax( iRequest.url, 4,
-                          "Syntax error: query/<database>/sql/<query-text>[/<limit>][/<fetchPlan>].<br/>Limit is optional and is setted to 20 by default. Set expressely to 0 to have no limits.");
+  public boolean execute(OHttpRequest iRequest, OHttpResponse iResponse) throws Exception {
+    String[] urlParts = checkSyntax(
+        iRequest.url,
+        4,
+        "Syntax error: query/<database>/sql/<query-text>[/<limit>][/<fetchPlan>].<br/>Limit is optional and is setted to 20 by default. Set expressely to 0 to have no limits.");
 
     int limit = urlParts.length > 4 ? Integer.parseInt(urlParts[4]) : 20;
     String fetchPlan = urlParts.length > 5 ? urlParts[5] : null;
@@ -234,15 +241,15 @@ public class OServerCommandGetQuery extends OServerCommandAuthenticatedDbAbstrac
 
     try {
       db = getProfiledDatabaseInstance(iRequest);
-      response = (List<OIdentifiable>) db.command(new OSQLSynchQuery<ORecordSchemaAware<?>>(text, limit)
-                  .setFetchPlan(fetchPlan)).execute();
+      response = (List<OIdentifiable>) db.command(new OSQLSynchQuery<OIdentifiable>(text, limit).setFetchPlan(fetchPlan)).execute();
 
     } finally {
-      if (db != null)
-        OSharedDocumentDatabase.release(db);
+      if (db != null) {
+        db.close();
+      }
     }
 
-    sendRecordsContent(iRequest, response, fetchPlan);
+    iResponse.writeRecords(response, fetchPlan);
     return false;
   }
 
@@ -256,3 +263,11 @@ public class OServerCommandGetQuery extends OServerCommandAuthenticatedDbAbstrac
 # Include JARS in the classpath
 
 If your extensions need additional libraries put the additional jar files under the **<code>/lib</code>** folder of the server installation.
+
+# Debug the server
+
+To debug your plugin you can start your server in debug mode. 
+
+Main class: `com.orientechnologies.orient.server.OServerMain`
+JVM parameters: `-server -DORIENTDB_HOME=/opt/orientdb -Dorientdb.www.path=src/site -Djava.util.logging.config.file=${ORIENTDB_HOME}/config/orientdb-server-log.properties -Dorientdb.config.file=${ORIENTDB_HOME}/config/orientdb-server-config.xml`
+
