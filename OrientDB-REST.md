@@ -42,6 +42,7 @@ The REST API is very flexible, with the following features:
 - Support for http and https connections
 - The API itself is case insensitive
 - API can just be used as a wrapper to retrieve (and control) data through requests written in OrientDB SQL or Gremlin
+- You can avoid using `#` for RecordIDs in URLs, if you prefer. Just drop the `#` from the URL and it will still work 
 
 ---
 
