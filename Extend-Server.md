@@ -268,6 +268,9 @@ If your extensions need additional libraries put the additional jar files under 
 
 To debug your plugin you can start your server in debug mode. 
 
-Main class: `com.orientechnologies.orient.server.OServerMain`
-JVM parameters: `-server -DORIENTDB_HOME=/opt/orientdb -Dorientdb.www.path=src/site -Djava.util.logging.config.file=${ORIENTDB_HOME}/config/orientdb-server-log.properties -Dorientdb.config.file=${ORIENTDB_HOME}/config/orientdb-server-config.xml`
+|Parameter|Value|
+|----|----|
+|Main class|`com.orientechnologies.orient.server.OServerMain`|
+|JVM parameters|`-server -DORIENTDB_HOME=/opt/orientdb -Dorientdb.www.path=src/site -Djava.util.logging.config.file=${ORIENTDB_HOME}/config/orientdb-server-log.properties -Dorientdb.config.file=${ORIENTDB_HOME}/config/orientdb-server-config.xml`|
+
 
