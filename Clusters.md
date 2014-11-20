@@ -6,7 +6,7 @@ You can use a cluster to group all the records of a certain type, or by a specif
 - Use the cluster "Person" to group all the records of type "Person". This may at first look very similar to the RDBMS tables, but be aware that the concept is quite different.
 - Use the cluster "Cache" to group all the records most accessed.
 - Use the cluster "Today" to group all the records created today.
-- Use the cluster "!CityCar" to group all the city cars.
+- Use the cluster "CityCar" to group all the city cars.
 
 If you have a background from the RDBMS world, you may benefit to think of a cluster as a table (at least in the beginning). OrientDB uses a cluster per "class" by default, so the similarities may be striking at first. However, as you get more advanced, we strongly recommend that you spend some time understanding clustering and how it differs from RDBMS tables.
 
