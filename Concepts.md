@@ -77,11 +77,7 @@ A Class is a concept taken from the [Object Oriented paradigm](http://en.wikiped
 
 A class can inherit from another, creating a tree of classes. [Inheritance](http://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) means that the sub-class extends the parent one, inheriting all the attributes.
 
-Each class has its own [clusters](Concepts.md#cluster). A class must have at least one cluster defined (its default cluster), but can support multiple ones. When you execute a query against a class, it's automatically propagated to al the clusters that are part of the class. When a new record is created, the cluster that is being selected to store it is picked by using a configurable strategy. The available strategies are:
-- **default**, uses always the Class's ```defaultClusterId``` property. This was the default before 1.7
-- **round-robin**, put the Class's configured clusters in a ring and returns a different cluster every time restarting from the first when the ring is completed
-- **balanced**, checks the records in all the clusters and returns the smaller cluster. This allows the cluster to have all the underlying clusters balanced on size. On adding a new cluster to an existent class, the new empty cluster will be filled before the others because more empty then the others. In distributed configuration when configure clusters on different servers this setting allows to keep the server balanced with the same amount of data. Calculation of cluster size is made every 5 or more seconds to avoid to slow down insertion
-- **local**. This is injected when OrientDB is running in distributed mode. With this strategy the cluster that is the master on current node is always preferred. This avoids conflicts and reduces network latency with remote calls between nodes.
+Each class has its own [clusters](Concepts.md#cluster). A class must have at least one cluster defined (its default cluster), but can support multiple ones. When you execute a query against a class, it's automatically propagated to al the clusters that are part of the class. When a new record is created, the cluster that is being selected to store it is picked by using a [configurable strategy](Cluster-Selection.md). 
 
 When you create a new class by default a new [persistent cluster](Concepts.md#physical_cluster) is created with the same name of the class in lowercase.
 
