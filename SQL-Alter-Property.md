@@ -23,7 +23,8 @@ Supported attribute names are:
 - **NAME**, the property name. Accepts a string as value
 - **NOTNULL**, the property can't be null. Accepts "true" or "false"
 - **REGEXP** the regular expression as constraint. Accepts a string as value. NULL to remove it
-- **TYPE**, the type between those supported:[Types](https://github.com/orientechnologies/orientdb/wiki/Types) Accepts a string as value.
+- **TYPE**, the type between those supported:[Types](https://github.com/orientechnologies/orientdb/wiki/Types) Accepts a string as value
+- **COLLATE**, set the collate to define the strategy of comparison. By default is case sensitive. By setting it yo "ci", any comparison will be case-insensitive
 - **CUSTOM** Set custom properties. Syntax is <code>&lt;name&gt; = &lt;value&gt;</code>. Example: stereotype = icon
 
 ## Examples
@@ -44,6 +45,13 @@ ALTER PROPERTY Account.age MANDATORY true
 
 ```java
 ALTER PROPERTY Account.gender REGEXP [M|F]
+```
+
+
+### Set a field as case insensitive to comparison
+
+```java
+alter property Employee.name collate "ci"
 ```
 
 
