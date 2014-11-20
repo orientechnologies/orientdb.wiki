@@ -119,6 +119,10 @@ Example:
 ```sql
 select from index:dictionary where key = 'Luke'
 ```
+
+#### Case insensitive match
+To set a case-insensitive match in index, set the COLLATE attribute of indexed properties to "ci" (stands for Case Insensitive).
+
 ### Put an entry
 
 Inserts a new entry in the index with *key* and *rid*.
