@@ -35,7 +35,7 @@ The benefits of using different physical places to store records are:
 - sharding large data sets across multiple disks or server instances
 
 There are two types of clusters:
-- **Physical cluster** (known as **local**) which is persistent because it writes directly to the file system
+- **Physical Cluster** (known as **local**) which is persistent because it writes directly to the file system
 - **Memory Cluster** where everything is volatile and will be lost on termination of the process or server if the database is remote
 
 For most cases physical clusters are preferred because the database must be persistent. OrientDB creates physical clusters by default so you don't have to worry too much about it for now.
@@ -71,3 +71,5 @@ Since by default each class has its own cluster, we can query the database's use
     ---+---------+--------------------+--------------------+--------------------+--------------------
 
 The result is identical to `browse class ouser` executed in the classes section because there is only one cluster for the OUser class in this example.
+
+The strategy where OrientDB selects the cluster when inserts a new record is configurable and pluggable. For more information take a look at [Cluster Selection](Cluster-Selection.md).
