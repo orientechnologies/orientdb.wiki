@@ -74,14 +74,91 @@ Below how to execute the "sum" function created before:
 http://localhost:2480/function/demo/sum/3/5
 ```
 
-This will return an HTTP 202 OK with text:
+This will return an HTTP 202 OK with an envelope containing the result of the calculation:
 ```
-8.0
+{"result":[{"@type":"d","@version":0,"value":2}]}
 ```
 
 You can call with HTTP GET method only functions declared as "idempotent". Use HTTP POST to call any functions.
 
 For more information, see [HTTP REST protocol](OrientDB-REST.md#function). To learn how to write server-side function for web applications, see [Server-Side functions](#Server-Side_functions).
+
+
+
+## Function return values in HTTP calls
+
+When calling a function as a REST service, OrientDB encapsulates the result in a JSON and sends it to the client via HTTP.
+The result can be slightly different depending on the return value of the function. Here are some details about different cases:
+
+- a function that returns a number:
+```
+return 31;
+```
+
+result:
+```
+{"result":[{"@type":"d","@version":0,"value":31}]}
+```
+
+- a function that returns a JS object
+```
+return {"a":1, "b":"foo"}
+```
+
+result:
+```
+{"result":[{"@type":"d","@version":0,"value":{"a":1,"b":"foo"}}]}
+```
+
+- a function that returns an array
+```
+return [1, 2, 3]
+```
+
+result:
+```
+{"result":[{"@type":"d","@version":0,"value":[1,2,3]}]}
+```
+
+- a function that returns a query result
+```
+return db.query("select from OUser")
+```
+
+result:
+```
+{
+    "result": [
+        {
+            "@type": "d",
+            "@rid": "#6:0",
+            "@version": 1,
+            "@class": "OUser",
+            "name": "admin",
+            "password": "...",
+            "status": "ACTIVE",
+            "roles": [
+                "#4:0"
+            ],
+            "@fieldTypes": "roles=n"
+        },
+        {
+            "@type": "d",
+            "@rid": "#6:1",
+            "@version": 1,
+            "@class": "OUser",
+            "name": "reader",
+            "password": "...",
+            "status": "ACTIVE",
+            "roles": [
+                "#4:1"
+            ],
+            "@fieldTypes": "roles=n"
+        }
+    ]
+}
+```
+
 
 ## Access to the databases from Functions
 
