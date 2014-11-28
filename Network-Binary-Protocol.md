@@ -725,8 +725,29 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 # History
 
+## Version 27
+
+Since version 27 is introduced an extension to allow use a token based session, if this modality is enabled a few things change in the modality the protocol works.
+
+* in the first negotiation the client should ask for a token based authentication using the token-auth flag
+* the server will reply with a token or an empty byte array that means that it not support token based session and is using a old style session.
+* if the server don't send back the token the client can fail or drop back the the old modality.
+* for each request the client should send the token and the sessionId
+* the sessionId is needed only for match a response to a request
+* if used the token the connections can be shared between users and db of the same server, not needed to have connection associated to db and user.
+
+protocol methods changed:  
+
+REQUEST_DB_OPEN  
+* request add token session flag
+* response add of the token  
+
+REQUEST_CONNECT  
+* request add token session flag
+* response add of the token 
+
 ## Version 26
--- added cluster-id in the REQUEST_CREATE_RECORD response.
+added cluster-id in the REQUEST_CREATE_RECORD response.
 
 ## Version 25
 Reviewd serialization of index changes in the REQUEST_TX_COMMIT for detais [#2676](https://github.com/orientechnologies/orientdb/issues/2676)
