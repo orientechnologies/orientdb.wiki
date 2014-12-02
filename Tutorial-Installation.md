@@ -43,6 +43,11 @@ The Mac OS X, Linux, and UNIX based operating systems typically require you to c
     > chmod 755 bin/*.sh
     > chmod -R 777 config
 
+#### Use inside of OSGi container
+OrientDB uses ConcurrentLinkedHashMap implementation provided by https://code.google.com/p/concurrentlinkedhashmap/ to create LRU based cache. This library actively uses sun.misc package which is usually is not exposed as 
+system package. To overcome this limitation you should add property `org.osgi.framework.system.packages.extra` with value `sun.misc` to list of your framework properties. It may be as simple as passing an argument to the VM starting the platform: 
+
+> java -Dorg.osgi.framework.system.packages.extra=sun.misc
 
 ### Other Resources
 
