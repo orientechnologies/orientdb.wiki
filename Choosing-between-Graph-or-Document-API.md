@@ -10,7 +10,7 @@ In this way:
 
 ## Graph API vs Document API
 
-What about the remaining 20%? In the case where you need a Document Database (keeping the additional OrientDB features, like LINKs) or you came from the Document Database world, using the Document API could be the right choice. 
+What about the remaining 20%? In the case where you need a Document Database (keeping the additional OrientDB features, like LINKs) or you come from the Document Database world, using the Document API could be the right choice. 
 
 These are the Pros and Cons:
 - The Document API is simpler than the Graph API in general.
