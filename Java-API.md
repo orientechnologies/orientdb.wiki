@@ -1,6 +1,6 @@
 # Java API
 
-OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter.
+OrientDB is written 100% in Java. You can use the native Java APIs without any driver or adapter. 
 
 ## Architecture of components
 
@@ -9,6 +9,7 @@ OrientDB is written 100% in Java. You can use the native Java APIs without any d
 OrientDB provides 3 different Java APIs to work with OrientDB. Each one has pros and cons.
 
 ## APIs
+Which API to choose between Graph and Document? Look also at [Graph-or-Document-API?](Graph-or-Document-API%3F.md).
 
 ### Graph API
 
@@ -22,10 +23,9 @@ Handles records as documents. Documents are comprised of fields. Fields can be a
 
 API: [Document API](Document-Database.md)
 
-
 ### Object API
 
-It's the JPA like interface where POJO are automatically bound to the database as documents. Can be used in schema-less or schema-based modes.
+It's the JPA like interface where POJO are automatically bound to the database as documents. Can be used in schema-less or schema-based modes. This API hasn't been improved since OrientDB 1.5. Please consider using Document or Graph API by writing an additional layer of mapping with your POJO.
 
 API: [Object Database](Object-Database.md)
 
