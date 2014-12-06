@@ -8,7 +8,7 @@ In this way:
 - You can still work in Schema-Less, Schema-Full or Hybrid modes.
 - Relationships are modeled as Bidirectional Edges. OrientDB is optimized to use lightweight edges in cases where edges have no properties, so it has the same impact on speed and space as with Document LINKs, but with the additional bonus to have bidirectional connections. This means you can use the `MOVE VERTEX` command to refactor your graph with no broken LINKs.
 
-## Graph API vs Document API
+## Document API
 
 What about the remaining 20%? In the case where you need a Document Database (keeping the additional OrientDB features, like LINKs) or you come from the Document Database world, using the Document API could be the right choice. 
 
