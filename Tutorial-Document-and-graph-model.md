@@ -1,21 +1,6 @@
 # Document and Graph Models
 
-OrientDB supports *Document*, *Graph* and *Key/Value* data models. This combination provides an extended set of features that can be utilized in several different scenarios.
-
-## Key/Value Model
-This is the simplest model of the three. Everything in the database can be reached by a key, where the values can be simple and complex types. OrientDB supports Documents and Graph Elements as values allowing a richer model than the classic Key/Value one. Key/Value model provides "buckets" to group key/value pair in different containers. The most classic use cases with Key/Value Model are:
-- POST the value as payload of the HTTP call -> `/<bucket>/<key>`
-- GET the value as payload from the HTTP call -> `/<bucket>/<key>`
-- DELETE the value by Key, by calling the HTTP call -> `/<bucket>/<key>`
-
-The table below illustrates the comparison between the relational model, the Key/Value model and the OrientDB Key/Value model:
-
-| Relational Model | Key/Value Model   | OrientDB Key/Value Model |
-|------------------|------------------|-------------------------|
-| Table            | Bucket           | [Class](Concepts.md#class) or [Cluster](Clusters.md) |
-| Row              | Key/Value pair   | [Document](Concepts#document) |
-| Column           | not available    | Document fields or Vertex/Edge properties          |
-| Relationship     | not available    | [Link](Concepts.md#relationships)                    |
+The OrientDB engine supports **Graph**, **Document**, **Key/Value** and **Object** models, so you can use OrientDB as replacement for any product of one of these categories. However the main reason why users choose OrientDB is its ability to act as a true **Multi-Model** DBMS by combining all the features of the four models into one. These are not just interfaces to the engine, but it's the engine that was built to supports all four models. This is also the main difference with other DBMSs that claim to be Multi-Model since they just implement an additional layer with an API that mimics additional models, but under the hood they're truly one model therefore limiting speed and scalability.
 
 ## Document Model
 
@@ -27,7 +12,7 @@ The table below illustrates the comparison between the relational model, the doc
 |------------------|------------------|-------------------------|
 | Table            | Collection       | [Class](Concepts.md#class) or [Cluster](Clusters.md) |
 | Row              | Document         | [Document](Concepts#document) |
-| Column           | Key/value pair   | Document fields          |
+| Column           | Key/value pair   | Document field          |
 | Relationship     | not available    | [Link](Concepts.md#relationships)                    |
 
 ## Graph Model
@@ -50,9 +35,33 @@ In addition to mandatory properties each vertex or edge can also hold a set of c
 |------------------|------------------------|------------------------------------------|
 | Table            | Vertex and Edge Class  | [Class](Concepts.md#class) that extends "V" (for Vertex) and "E" (for Edges)|
 | Row              | Vertex                 | Vertex                                   |
-| Columns          | Vertex and Edge properties | Vertex and Edge properties              |
+| Column          | Vertex and Edge property | Vertex and Edge property              |
 | Relationship     | Edge                   | Edge                                     |
 
-## What is the best model for you use case?
+## Key/Value Model
+This is the simplest model of the three. Everything in the database can be reached by a key, where the values can be simple and complex types. OrientDB supports Documents and Graph Elements as values allowing a richer model than the classic Key/Value one. Key/Value model provides "buckets" to group key/value pair in different containers. The most classic use cases with Key/Value Model are:
+- POST the value as payload of the HTTP call -> `/<bucket>/<key>`
+- GET the value as payload from the HTTP call -> `/<bucket>/<key>`
+- DELETE the value by Key, by calling the HTTP call -> `/<bucket>/<key>`
 
-OrientDB supports both Graph and Document models, so you can use OrientDB as replacement for any Document and Graph NoSQL products. However the main reason why users choose OrientDB is its ability to work in such Multi-Model way by mixing both features of two models in one.
+The table below illustrates the comparison between the relational model, the Key/Value model and the OrientDB Key/Value model:
+
+| Relational Model | Key/Value Model   | OrientDB Key/Value Model |
+|------------------|------------------|-------------------------|
+| Table            | Bucket           | [Class](Concepts.md#class) or [Cluster](Clusters.md) |
+| Row              | Key/Value pair   | [Document](Concepts#document) |
+| Column           | not available    | Document field or Vertex/Edge property          |
+| Relationship     | not available    | [Link](Concepts.md#relationships)                    |
+
+## Object Model
+This model has been inherited by [Object Oriented programming](http://en.wikipedia.org/wiki/Object-oriented_programming) and supports **Inheritance** between types (sub-types extends the super-types), **Polymorphism** when you refer to a base class and **Direct binding** from/to Objects used in programming languages.
+
+The table below illustrates the comparison between the relational model, the Object model and the OrientDB Object model:
+
+| Relational Model | Object Model | OrientDB Object Model |
+|------------------|------------------|-------------------------|
+| Table            | Class           | [Class](Concepts.md#class) or [Cluster](Clusters.md) |
+| Row              | Object   | [Document](Concepts#document) or Vertex |
+| Column           | Object property    | Document field or Vertex/Edge property          |
+| Relationship     | Pointer    | [Link](Concepts.md#relationships)                    |
+
