@@ -1,4 +1,4 @@
-# Multi-Models
+# Multi-Model
 
 The OrientDB engine supports **Graph**, **Document**, **Key/Value** and **Object** models, so you can use OrientDB as replacement for any product of one of these categories. However the main reason why users choose OrientDB is its ability to act as a true **Multi-Model** DBMS by combining all the features of the four models into one. These are not just interfaces to the engine, but it's the engine that was built to supports all four models. This is also the main difference with other DBMSs that claim to be Multi-Model since they just implement an additional layer with an API that mimics additional models, but under the hood they're truly one model therefore limiting speed and scalability.
 
