@@ -1,5 +1,5 @@
 # Graph or Document API?
-In OrientDB we created 2 different API: Document and Graph API. Graph API works on top of the Document API.
+In OrientDB we created 2 different API: Document and Graph API. Graph API works on top of the Document API. Document API contains the Document, Key/Value and Object Oriented models.
 
 ``` 
          YOU, THE USER
@@ -11,7 +11,7 @@ In OrientDB we created 2 different API: Document and Graph API. Graph API works 
 +-------------+       \  /
 |  Graph API  |        \/
 +-------------+-----------------+
-|        Document API           |
+|         Document API          |
 +-------------------------------+
 | Key/Value and Object Oriented |
 +-------------------------------+
