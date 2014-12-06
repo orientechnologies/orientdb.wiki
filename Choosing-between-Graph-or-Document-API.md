@@ -1,5 +1,5 @@
 # Graph or Document API?
-In OrientDB we created 2 different API: Document and Graph API. Graph API works on top of the Document API. Document API contains the Document, Key/Value and Object Oriented models.
+In OrientDB, we created 2 different APIs: Document API and Graph API. The Graph API works on top of the Document API. The Document API contains the Document, Key/Value and Object Oriented models.
 
 ``` 
          YOU, THE USER
@@ -18,10 +18,10 @@ In OrientDB we created 2 different API: Document and Graph API. Graph API works 
 ```
 
 ## Graph API 
-With OrientDB 2.0, we improved our Graph API to support [all models in just one Multi-Model](Tutorial-Document-and-graph-model.md) API. This API usually covers 80% of the use cases, so this could be the API you should use if you're starting with OrientDB.
+With OrientDB 2.0, we improved our Graph API to support [all models in just one Multi-Model](Tutorial-Document-and-graph-model.md) API. This API usually covers 80% of use cases, so this could be the default API you should use if you're starting with OrientDB.
 
 In this way:
-- Your Data (records in the RDBMS world) is modeled as Vertices and Edges. You can store properties on both.
+- Your Data ('records' in the RDBMS world) is modeled as Vertices and Edges. You can store properties on both.
 - You can still work in Schema-Less, Schema-Full or Hybrid modes.
 - Relationships are modeled as Bidirectional Edges. OrientDB is optimized to use lightweight edges in cases where edges have no properties, so it has the same impact on speed and space as with Document LINKs, but with the additional bonus to have bidirectional connections. This means you can use the `MOVE VERTEX` command to refactor your graph with no broken LINKs.
 
