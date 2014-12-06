@@ -9,7 +9,7 @@ OrientDB is written 100% in Java. You can use the native Java APIs without any d
 OrientDB provides 3 different Java APIs to work with OrientDB. Each one has pros and cons.
 
 ## APIs
-Which API to choose between Graph and Document? Look also at [Graph-or-Document-API?](Graph-or-Document-API%3F.md).
+Which API to choose between Graph and Document? Look also at [Graph-or-Document-API?](Choosing-between-Graph-or-Document-API.md).
 
 ### Graph API
 
