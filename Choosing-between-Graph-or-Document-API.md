@@ -18,7 +18,7 @@ In OrientDB we created 2 different API: Document and Graph API. Graph API works 
 ```
 
 ## Graph API 
-With OrientDB 2.0, we improved our Graph API to support [all models in just one Multi-Model](Tutorial-Document-and-graph-model.md) API. concepts apply bIn 80% of use cases, this is the API you should use.
+With OrientDB 2.0, we improved our Graph API to support [all models in just one Multi-Model](Tutorial-Document-and-graph-model.md) API. This API usually covers 80% of the use cases, so this could be the API you should use if you're starting with OrientDB.
 
 In this way:
 - Your Data (records in the RDBMS world) is modeled as Vertices and Edges. You can store properties on both.
