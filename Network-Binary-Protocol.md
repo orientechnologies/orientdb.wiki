@@ -300,6 +300,7 @@ Where:
 - client's *protocol-version* as short. Example: 7
 - client's *client-id* as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
 - client's *serialization-impl* the [serialization format](#record-format) required by the client.
+- *token-session* as boolean, true if the client want to use a token based session otherwise false
 - *user-name* as string. Example: "root"
 - *user-password* as string. Example: "kdsjkkasjad"
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
@@ -318,6 +319,7 @@ Where:
 - client's **protocol-version** as short. Example: 7
 - client's **client-id** as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
 - client's *serialization-impl* the [serialization format](#record-format) required by the client.
+- **token-session** as boolean, true if the client want to use a token based session otherwise false
 - **database-name** as string. Example: "demo"
 - **database-type** as string, can be 'document' or 'graph' (since version 8). Example: "document"
 - **user-name** as string. Example: "admin"
