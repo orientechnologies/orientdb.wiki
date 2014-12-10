@@ -292,7 +292,7 @@ This is the first operation requested by the client when it needs to work with t
 
 ```
 Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(user-name:string)(user-password:string)
-Response: (session-id:int)
+Response: (session-id:int)(token:bytes)
 ```
 Where:
 - client's *driver-name* as string. Example: "OrientDB Java client"
@@ -311,7 +311,7 @@ This is the first operation the client should call. It opens a database on the r
 
 ```
 Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
-Response: (session-id:int)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)](cluster-config:bytes.md)(orientdb-release:string)
+Response: (session-id:int)(token:bytes)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)](cluster-config:bytes.md)(orientdb-release:string)
 ```
 Where:
 - client's **driver-name** as string. Example: "OrientDB Java client"
