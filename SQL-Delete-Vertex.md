@@ -5,7 +5,7 @@ This command deletes one or more vertices from the database. Use this command if
 ## Syntax
 
 ```sql
-DELETE VERTEX <rid>|<[<class>] [WHERE <conditions>] [LIMIT <MaxRecords>>]
+DELETE VERTEX <rid>|<class>|FROM (<subquery>) [WHERE <conditions>] [LIMIT <MaxRecords>>]
 ```
 
 The [WHERE](SQL-Where.md) clause is common to the other SQL commands.
