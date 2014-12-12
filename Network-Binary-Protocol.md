@@ -291,18 +291,18 @@ Typically the credentials are those of the OrientDB server administrator. This i
 This is the first operation requested by the client when it needs to work with the server instance. It returns the session id of the client.
 
 ```
-Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(user-name:string)(user-password:string)
+Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(token-session:boolean)(user-name:string)(user-password:string)
 Response: (session-id:int)(token:bytes)
 ```
 Where:
-- client's *driver-name* as string. Example: "OrientDB Java client"
-- client's *driver-version* as string. Example: "1.0rc8-SNAPSHOT"
-- client's *protocol-version* as short. Example: 7
-- client's *client-id* as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
-- client's *serialization-impl* the [serialization format](#record-format) required by the client.
-- *token-session* as boolean, true if the client want to use a token based session otherwise false
-- *user-name* as string. Example: "root"
-- *user-password* as string. Example: "kdsjkkasjad"
+- client's **driver-name** as string. Example: "OrientDB Java client"
+- client's **driver-version** as string. Example: "1.0rc8-SNAPSHOT"
+- client's **protocol-version** as short. Example: 7
+- client's **client-id** as string. Can be null for clients. In clustered configuration is the distributed node ID as TCP host+port. Example: "10.10.10.10:2480"
+- client's **serialization-impl** the [serialization format](#record-format) required by the client.
+- **token-session** as boolean, true if the client want to use a token based session otherwise false
+- **user-name** as string. Example: "root"
+- **user-password** as string. Example: "kdsjkkasjad"
 Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
 
 ## REQUEST_DB_OPEN
@@ -310,10 +310,11 @@ Typically the credentials are those of the OrientDB server administrator. This i
 This is the first operation the client should call. It opens a database on the remote OrientDB Server. Returns the [Session-Id](#Session-Id) to being reused for all the next calls and the list of configured [clusters](Concepts.md#wiki-Cluster).
 
 ```
-Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
+Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(token-session:boolean)(database-name:string)(database-type:string)(user-name:string)(user-password:string)
 Response: (session-id:int)(token:bytes)(num-of-clusters:short)[(cluster-name:string)(cluster-id:short)](cluster-config:bytes.md)(orientdb-release:string)
 ```
 Where:
+request detail:
 - client's **driver-name** as string. Example: "OrientDB Java client"
 - client's **driver-version** as string. Example: "1.0rc8-SNAPSHOT"
 - client's **protocol-version** as short. Example: 7
@@ -326,6 +327,12 @@ Where:
 - **user-password** as string. Example: "admin"
 - **cluster-config** is always null unless you're running in a server clustered configuration.
 - **orientdb-release** as string. Contains version of OrientDB release deployed on server and optionally build number. Example: "1.4.0-SNAPSHOT (build 13)"
+
+response detail : 
+**session-id** the new session id or a match id in case of token auth  
+**token:bytes** the token bytes or empty(size = 0) if the client send token-session=false or the server not support the token based session  
+**num-of-clusters:short** the size of cluster definition array composed by **cluster-name:string** and **cluster-id:short** and **cluster-config**  
+**orientdb-release** the decription of the token release  
 
 ## REQUEST_DB_CREATE
 
