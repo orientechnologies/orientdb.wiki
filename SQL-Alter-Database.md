@@ -12,7 +12,6 @@ Where: **attribute-value** attribute's value to set and **attribute-name** betwe
 - **STATUS** database's status between:
 - **IMPORTING** to set importing status
 - **DEFAULTCLUSTERID** to set the default cluster. By default is 2 = "default"
-- **TYPE** to change the database type. This makes only sense when you want to switch from any database to a graph specifying "graph"
 - **DATEFORMAT** sets the default date format. Look at [Java Date Format](http://docs.oracle.com/javase/6/docs/api/java/text/SimpleDateFormat.html) for more information. Default is "yyyy-MM-dd"
 - **DATETIMEFORMAT** sets the default date time format. Look at [Java Date Format](http://docs.oracle.com/javase/6/docs/api/java/text/SimpleDateFormat.html) for more information. Default is "yyyy-MM-dd HH:mm:ss"
 - **TIMEZONE** set the default timezone. Look at [Java Date TimeZones](http://docs.oracle.com/javase/6/docs/api/java/util/TimeZone.html) for more information. Default is the JVM's default timezone
