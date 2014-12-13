@@ -9,4 +9,4 @@ Below are the limitations of the OrientDB engine:
  - up to 2 Billion per database for schema-full properties
  - there is no limitation regarding the number of properties in schema-less mode. The only concrete limit is the size of the Document where they can be stored. Users have reported no problems working with documents made of 15,000 properties
 - **Indexes** can be up to 2 Billion per database. There are no limitations regarding the number of indexes per class
-- **Queries** can return a maximum of 2 Billion records, no matter the number of the properties per record
+- **Queries** can return a maximum of 2 Billion rows, no matter the number of the properties per record
