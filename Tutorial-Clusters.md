@@ -2,9 +2,9 @@
 
 We've already talked about classes. A class is a logical concept in OrientDB. Clusters are also an important concept in OrientDB. Records (or documents/vertices) are stored in [clusters](Concepts.md#cluster).
 
-### What is a cluster?
+## What is a cluster?
 
-A [cluster](Concepts.md#cluster) is a place where a group of records are stored. Perhaps the best equivalent in the relational world would be a *Table*. By default, OrientDB will create one cluster per class. All the records of a class are stored in the same cluster which has the same name as the class.
+A [cluster](Concepts.md#cluster) is a place where a group of records are stored. Perhaps the best equivalent in the relational world would be a *Table*. By default, OrientDB will create one cluster per class. All the records of a class are stored in the same cluster which has the same name as the class. You can create up to 32,768 (2^15) clusters in a database.
 
 Understanding the concepts of classes and clusters allows you to take advantage of the power of clusters while designing your new database.
 
