@@ -177,6 +177,7 @@ The CSV format is the default for all the versions 0.* and 1.* or for any client
 Each request has own format depending of the operation requested. The operation requested is indicated in the first byte:
 - *1 byte* for the operation. See [Operation types](#Operation_types) for the list
 - **4 bytes** for the [Session-Id](#Session-Id) number as Integer
+- **N bytes** optional token bytes present only if the REQUEST_CONNECT/REQUEST_DB_OPEN return a token.
 - **N bytes** = message content based on the operation type
 
 ## Operation types
@@ -294,7 +295,8 @@ This is the first operation requested by the client when it needs to work with t
 Request: (driver-name:string)(driver-version:string)(protocol-version:short)(client-id:string)(serialization-impl:string)(token-session:boolean)(user-name:string)(user-password:string)
 Response: (session-id:int)(token:bytes)
 ```
-Where:
+Where:  
+request content:  
 - client's **driver-name** as string. Example: "OrientDB Java client"
 - client's **driver-version** as string. Example: "1.0rc8-SNAPSHOT"
 - client's **protocol-version** as short. Example: 7
@@ -303,7 +305,12 @@ Where:
 - **token-session** as boolean, true if the client want to use a token based session otherwise false
 - **user-name** as string. Example: "root"
 - **user-password** as string. Example: "kdsjkkasjad"
-Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.
+Typically the credentials are those of the OrientDB server administrator. This is not the same as the *admin* user for individual databases. It returns the [Session-Id](#Session-Id) to being reused for all the next calls.  
+
+response content:  
+- **session-id** the new session id or a match id in case of token auth  
+- **token:bytes** the token bytes or empty(size = 0) if the client send token-session=false or the server not support the token based session  
+
 
 ## REQUEST_DB_OPEN
 
@@ -328,11 +335,11 @@ request detail:
 - **cluster-config** is always null unless you're running in a server clustered configuration.
 - **orientdb-release** as string. Contains version of OrientDB release deployed on server and optionally build number. Example: "1.4.0-SNAPSHOT (build 13)"
 
-response detail : 
-**session-id** the new session id or a match id in case of token auth  
-**token:bytes** the token bytes or empty(size = 0) if the client send token-session=false or the server not support the token based session  
-**num-of-clusters:short** the size of cluster definition array composed by **cluster-name:string** and **cluster-id:short** and **cluster-config**  
-**orientdb-release** the decription of the token release  
+response detail :   
+- **session-id** the new session id or a match id in case of token auth  
+- **token:bytes** the token bytes or empty(size = 0) if the client send token-session=false or the server not support the token based session  
+- **num-of-clusters:short** the size of cluster definition array composed by **cluster-name:string** and **cluster-id:short** and **cluster-config**  
+-  **orientdb-release** the decription of the token release  
 
 ## REQUEST_DB_CREATE
 
