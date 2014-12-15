@@ -742,7 +742,7 @@ The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. 
 
 # History
 ## Version 28
-Since version 28 the REQUEST_RECORD_LOAD response order is changed from:  
+Since version 28 the [REQUEST_RECORD_LOAD](#request_record_load) response order is changed from:  
 `[(payload-status:byte)[(record-content:bytes)(record-version:int)(record-type:byte)]*]+`
 to:  
 `[(payload-status:byte)[(record-type:byte)(record-version:int)(record-content:bytes)]*]+`
