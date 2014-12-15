@@ -177,7 +177,7 @@ The CSV format is the default for all the versions 0.* and 1.* or for any client
 Each request has own format depending of the operation requested. The operation requested is indicated in the first byte:
 - *1 byte* for the operation. See [Operation types](#Operation_types) for the list
 - **4 bytes** for the [Session-Id](#Session-Id) number as Integer
-- **N bytes** optional token bytes present only if the REQUEST_CONNECT/REQUEST_DB_OPEN return a token.
+- **N bytes** optional token bytes only present if the REQUEST_CONNECT/REQUEST_DB_OPEN return a token.
 - **N bytes** = message content based on the operation type
 
 ## Operation types
@@ -243,6 +243,7 @@ Each request has own format depending of the operation requested. The operation 
 Every request has a response unless the command supports the asynchronous mode (look at the table above).
 - **1 byte**: Success status of the request if succeeded or failed (0=OK, 1=ERROR)
 - **4 bytes**: [Session-Id](#Session-Id) (Integer)
+- **N bytes** optional token, is only present for token based session (REQUEST_CONNECT/REQUEST_DB_OPEN return a token) and is usually empty(N=0) is only filled up by the server when renew of an expiring token is required.
 - **N bytes**: Message content depending on the operation requested
 
 ## Statuses
@@ -485,7 +486,7 @@ Load a record by [RecordID](Concepts.md#RecordID), according to a [fetch plan](F
 
 ```
 Request: (cluster-id:short)(cluster-position:long)(fetch-plan:string)(ignore-cache:byte)(load-tombstones:byte)
-Response: [(payload-status:byte)[(record-content:bytes)(record-version:int)(record-type:byte)]*]+
+Response: [(payload-status:byte)[(record-type:byte)(record-version:int)(record-content:bytes)]*]+
 ```
 Where:
 - **fetch-plan**, the [fetch plan](Fetching-Strategies.md) to use or an empty string
@@ -740,6 +741,11 @@ Where:
 The size of the tree-node on disk (and memory) is fixed to avoid fragmentation. To compute it: 39 bytes + 10 * PAGE-SIZE bytes. For a page-size = 16 you'll have 39 + 160 = 199 bytes.
 
 # History
+## Version 28
+Since version 28 the REQUEST_RECORD_LOAD response order is changed from:  
+`[(payload-status:byte)[(record-content:bytes)(record-version:int)(record-type:byte)]*]+`
+to:  
+`[(payload-status:byte)[(record-type:byte)(record-version:int)(record-content:bytes)]*]+`
 
 ## Version 27
 
