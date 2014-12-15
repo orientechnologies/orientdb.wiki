@@ -51,7 +51,7 @@ OrientDB comes with some jar files contained in the lib directory
 
 |JAR name|Description|When required|Depends on 3rd party jars|
 |-----|-----|------|------|
-|orientdb-core-*.jar|Core library|Always|snappy-*.jar, **Optional Performance Pack**: orientdb-nativeos-*.jar,jna-*.jar and jna-platform-*.jar|
+|orientdb-core-*.jar|Core library|Always|snappy-*.jar as optional, performance pack: orientdb-nativeos-*.jar, jna-*.jar and jna-platform-*.jar|
 |orientdb-client-*.jar|Remote client|When your application talks with a remote server|
 |orientdb-enterprise-*.jar|Base package with the protocol and network classes shared by client and server|When your application talks with a remote server|
 |orientdb-server-*.jar|Server component|It's used by the server component. Include it only if you're embedding a server|
