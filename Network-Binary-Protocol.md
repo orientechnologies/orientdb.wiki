@@ -6,7 +6,7 @@ Current protocol version for 2.0-SNAPSHOT: **26**. Look at [compatibility](#Comp
 - [Introduction](#introduction)
 	- [Connection](#connection)
 	- [Getting started](#getting-started)
-	- [Session-Id](#session-id)
+	- [Session](#session)
 - [Enable debug messages on protocol](#enable-debug-messages-on-protocol)
 - [Exchange](#exchange)
 - [Network message format](#network-message-format)
@@ -91,6 +91,9 @@ The first operation following the socket-level connection must be one of:
 
 In both cases a [Session-Id](#Session-Id) is sent back to the client. The server assigns a unique Session-Id to the client. This value must be used for all further operations against the server. You may open a database after connecting to the server, using the same Session-Id
 
+## Session
+The session managment is implemented in two different way, one stateful another stateless this is choosed in the open/connect operation with a flag, the stateful is based on a [Session-id](#session-id) the stateless is based on a [Token][#token]
+
 ## Session-Id
 
 All the operations that follow the open/connect must contain, as the first parameter, the client **Session-Id** (as Integer, 4 bytes) and it will be sent back on completion of the request just after the result field.
@@ -98,6 +101,10 @@ All the operations that follow the open/connect must contain, as the first param
 *NOTE: In order to create a new server-side connection, the client must send a negative number into the open/connect calls.*
 
 This **Session-Id** can be used into the client to keep track of the requests if it handles multiple session bound to the same connection. In this way the client can implement a sharing policy to save resources. This requires that the client implementation handle the response returned and dispatch it to the correct caller thread.
+
+## Token
+
+All the operation in a stateless session are based on the token, the token is a byte[] that contains all the information for the interaction with the server, the token is acquired at the mement of open or connect, and need to be resend for each request. the session id used in the stateful requests is still there and is used to associate the request to the response. in the response can be resend a token in case of expire renew.
 
 # Enable debug messages on protocol
 
