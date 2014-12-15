@@ -51,11 +51,11 @@ OrientDB comes with some jar files contained in the lib directory
 
 |JAR name|Description|When required|Depends on 3rd party jars|
 |-----|-----|------|------|
-|orientdb-core-*.jar|Core library|Always|snappy-*.jar as optional, performance pack: orientdb-nativeos-*.jar, jna-*.jar and jna-platform-*.jar|
-|orientdb-client-*.jar|Remote client|When your application talks with a remote server|
-|orientdb-enterprise-*.jar|Base package with the protocol and network classes shared by client and server|When your application talks with a remote server|
-|orientdb-server-*.jar|Server component|It's used by the server component. Include it only if you're embedding a server|
-|orientdb-tools-*.jar|Contain the console and console commands|Never, unless you want to execute console command directly by your application. Used by the console application|
-|orientdb-object-*.jar|Contain the Object Database interface|Include it if you're using this interface|javassist.jar, persistence-api-1.0.jar|
-|orientdb-graphdb-*.jar|Contain the GraphDB interface|Include it if you're using this interface|blueprints-core-*.jar|
-|orientdb-distributed-*.jar|Contain the distributed plugin|Include it if you're working with a server cluster|hazelcast-*.jar|
+|`orientdb-core-*.jar`|Core library|Always|`snappy-*.jar` as optional, performance pack: `orientdb-nativeos-*.jar`, `jna-*.jar` and `jna-platform-*.jar`|
+|`orientdb-client-*.jar`|Remote client|When your application talks with a remote server|
+|`orientdb-enterprise-*.jar`|Base package with the protocol and network classes shared by client and server|When your application talks with a remote server|
+|`orientdb-server-*.jar`|Server component|It's used by the server component. Include it only if you're embedding a server|
+|`orientdb-tools-*.jar`|Contain the console and console commands|Never, unless you want to execute console command directly by your application. Used by the console application|
+|`orientdb-object-*.jar`|Contain the Object Database interface|Include it if you're using this interface|`javassist.jar`, `persistence-api-1.0.jar`|
+|`orientdb-graphdb-*.jar`|Contain the GraphDB interface|Include it if you're using this interface|`blueprints-core-*.jar`|
+|`orientdb-distributed-*.jar`|Contain the distributed plugin|Include it if you're working with a server cluster|`hazelcast-*.jar`|
