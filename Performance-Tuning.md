@@ -202,6 +202,11 @@ In case of massive insertion, specially when this operation is made just once, y
 
 By default [WAL (Write Ahead Log)](Write-Ahead-Log.md) is enabled.
 
+### Disable sync on flush of pages
+This setting avoids to execute a sync at OS level when a page is flushed. Disabling this setting will improve throughput on writes:
+
+    -Dstorage.wal.syncOnPageFlush=false
+
 ## Massive Updates
 
 Updates generates "holes" at Storage level because rarely the new record fits perfectly the size of the previous one. Holes are free spaces between data. Holes are recycled but an excessive number of small holes it's the same as having a highly defragmented File System: space is wasted (because small holes can't be easily recycled) and performance degrades when the database growth.
