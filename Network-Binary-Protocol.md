@@ -1,6 +1,6 @@
 # Binary Protocol
 
-Current protocol version for 2.0-SNAPSHOT: **26**. Look at [compatibility](#Compatibility) for retro-compatibility.
+Current protocol version for 2.0-SNAPSHOT: **28**. Look at [compatibility](#Compatibility) for retro-compatibility.
 
 # Table of content
 - [Introduction](#introduction)
@@ -92,7 +92,7 @@ The first operation following the socket-level connection must be one of:
 In both cases a [Session-Id](#Session-Id) is sent back to the client. The server assigns a unique Session-Id to the client. This value must be used for all further operations against the server. You may open a database after connecting to the server, using the same Session-Id
 
 ## Session
-The session managment is implemented in two different way, one stateful another stateless this is choosed in the open/connect operation with a flag, the stateful is based on a [Session-id](#session-id) the stateless is based on a [Token][#token]
+The session managment is implemented in two different way, one stateful another stateless this is choosed in the open/connect operation with a flag, the stateful is based on a [Session-id](#session-id) the stateless is based on a [Token](#token)
 
 ## Session-Id
 
