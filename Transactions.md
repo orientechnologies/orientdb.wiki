@@ -38,7 +38,7 @@ Look at this example:
 
 OrientDB has different levels of isolation based on settings and configuration:
 - **READ COMMITTED**, the default and the only one available with `remote` protocol
-- **REPEATABLE READS**, allowed only with `plocal` and `memory` protocols
+- **REPEATABLE READS**, allowed only with `plocal` and `memory` protocols. This mode consumes more memory than **READ COMMITTED**, because any read, query, etc. keep the records in memory to assure the same copy on further access
 
 To change default Isolation Level, use the Java API:
 
