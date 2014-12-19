@@ -36,7 +36,18 @@ Look at this example:
 ### Isolation
 "The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed serially, i.e. one after the other. Providing isolation is the main goal of concurrency control. Depending on concurrency control method, the effects of an incomplete transaction might not even be visible to another transaction." - [WikiPedia](http://en.wikipedia.org/wiki/ACID)
 
-OrientDB has different level of isolation based on the configuration. By using `plocal` and `memory` access everything has the highest level of isolation: **SERIALIZABLE**. By using the remote protocol it's **READ COMMITTED**. Using `remote` access all the commands are executed on the server, so out of transaction scope. Look below for more information.
+OrientDB has different levels of isolation based on settings and configuration:
+- **READ COMMITTED**, the default and the only one available with `remote` protocol
+- **REPEATABLE READS**, allowed only with `plocal` and `memory` protocols
+
+To change default Isolation Level, use the Java API:
+
+```java
+db.begin()
+db.getTransaction().setIsolationLevel(OTransaction.ISOLATION_LEVEL.REPEATABLE_READ);
+```
+
+Using `remote` access all the commands are executed on the server, so out of transaction scope. Look below for more information.
 
 Look at this examples:
 
