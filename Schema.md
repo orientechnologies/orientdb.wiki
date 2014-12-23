@@ -134,8 +134,6 @@ OClass order = db.getMetadata().getSchema().createClass("Order");
 order.createProperty("id", OType.INTEGER);
 order.createProperty("date", OType.DATE);
 order.createProperty("items", OType.LINKLIST, orderItem);
-
-db.getMetadata().getSchema().save();
 ```
 #### Embedded relationships
 
@@ -183,8 +181,6 @@ OClass order = db.getMetadata().getSchema().createClass("Order");
 order.createProperty("id", OType.INTEGER);
 order.createProperty("date", OType.DATE);
 order.createProperty("items", OType.EMBEDDEDLIST, orderItem);
-
-db.getMetadata().getSchema().save();
 ```
 
 ### Constraints
