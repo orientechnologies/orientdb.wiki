@@ -43,12 +43,12 @@ Change the oversize factor of the class 'Account':
 ALTER CLASS Account OVERSIZE 2
 ```
 
-Adds a cluster by name to a class (since v1.1.0):
+Adds a cluster by name to a class. If the cluster didn't exist, it's created automatically:
 ```
 ALTER CLASS Account ADDCLUSTER account2
 ```
 
-Removes a cluster by id to a class (since v1.1.0):
+Removes a cluster by id to a class without dropping the cluster:
 ```
 ALTER CLASS Account REMOVECLUSTER 34
 ```
