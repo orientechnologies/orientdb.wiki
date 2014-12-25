@@ -15,8 +15,8 @@ Where:
  - **SHORTNAME**, the short name. Accepts a string as value. NULL to remove it
  - **SUPERCLASS**, the superclass name to assign. Accepts a string as value. NULL to remove it
  - **OVERSIZE**, the oversize factor. Accepts a decimal number as value
- - **ADDCLUSTER**, add a cluster to be part of the class (since v1.1.0)
- - **REMOVECLUSTER**, remove a cluster from a class. The cluster will be not deleted. (since v1.1.0)
+ - **ADDCLUSTER**, add a cluster to be part of the class. If the cluster doesn't exist, a physical cluster is created automatically. See also [Create Cluster](SQL-Create-Cluster.md) command.
+ - **REMOVECLUSTER**, remove a cluster from a class. The cluster will be not deleted.
  - **STRICTMODE**, enable or disable the strict mode. With the strict mode enabled you work in schema-full mode and you can't add new properties in record if the class
 - **CLUSTERSELECTION** sets the strategy used on selecting the cluster where to create new records. On class creation the settings is inherited by database's [cluster-selection property](SQL-Alter-Database.md). For more information look also at [Cluster Selection](Cluster-Selection.md). Bundled strategies are:
  - **default**, uses always the Class's ```defaultClusterId``` property. This was the default before 1.7
