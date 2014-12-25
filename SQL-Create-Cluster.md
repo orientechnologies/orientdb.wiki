@@ -1,6 +1,6 @@
 # SQL - CREATE CLUSTER
 
-The **Create Cluster** command creates a new cluster in database. If you want to add the cluster to a class, use the [Alter Class](SQL-Alter-Class.md) command using ADDCLUSTER property.
+The **Create Cluster** command creates a new cluster in database. Once created, the cluster can be used to save records by specifying its name during save. If you want to add the cluster to a class, use rather the [Alter Class](SQL-Alter-Class.md) command using ADDCLUSTER property. 
 
 ## Syntax
 
