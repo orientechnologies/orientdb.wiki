@@ -26,7 +26,13 @@ When querying the "Customer" class, all the involved clusters are scanned:
 
 If you know the location of a customer you're looking for you can query the target cluster *directly*. This avoids scanning the other clusters and optimizes the query:
 
-![Class-Custer](http://www.orientdb.org/images/class-query-cluster.png)
+![Class-Cluster](http://www.orientdb.org/images/class-query-cluster.png)
+
+To add a new cluster to a class, use the [ALTER CLASS](SQL-Alter-Class.md) command. To remove a cluster use REMOVECLUSTER in [ALTER CLASS](SQL-Alter-Class.md) command. Example to create the cluster "Customer_USA" under the "Customer" class:
+```sql
+ALTER CLASS Customer ADDCLUSTER Customer_USA
+```
+
 
 The benefits of using different physical places to store records are:
 - faster queries against clusters because only a sub-set of all the class's clusters must be searched
