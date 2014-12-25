@@ -28,11 +28,10 @@ If you know the location of a customer you're looking for you can query the targ
 
 ![Class-Cluster](http://www.orientdb.org/images/class-query-cluster.png)
 
-To add a new cluster to a class, use the [ALTER CLASS](SQL-Alter-Class.md) command. To remove a cluster use REMOVECLUSTER in [ALTER CLASS](SQL-Alter-Class.md) command. Example to create the cluster "Customer_USA" under the "Customer" class:
+To add a new cluster to a class, use the [ALTER CLASS](SQL-Alter-Class.md) command. To remove a cluster use REMOVECLUSTER in [ALTER CLASS](SQL-Alter-Class.md) command. Example to create the cluster "USA_Customers" under the "Customer" class:
 ```sql
-ALTER CLASS Customer ADDCLUSTER Customer_USA
+ALTER CLASS Customer ADDCLUSTER USA_Customers
 ```
-
 
 The benefits of using different physical places to store records are:
 - faster queries against clusters because only a sub-set of all the class's clusters must be searched
