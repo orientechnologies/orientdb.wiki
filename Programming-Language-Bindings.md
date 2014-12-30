@@ -52,7 +52,7 @@ This is the list of the known drivers to use OrientDB through different language
     </td>
     <td><a href="https://github.com/orientechnologies/PhpOrient">PhpOrient</a></td>
     <td>Binary</td>
-    <td>Official Driver</td>
+    <td><b>Official Driver</b></td>
 </tr>
 <tr>
     <td><a href="https://github.com/AntonTerekhov/OrientDB-PHP">OrientDB-PHP</a></td>
@@ -134,9 +134,9 @@ This is the list of the known drivers to use OrientDB through different language
     <td>
         <center><a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" alt=".Net" height="50px"/></a></center>
     </td>
-    <td><a href="https://github.com/orientechnologies/OrientDB-NET.binary">Official .NET driver for OrientDB</a></td>
+    <td><a href="https://github.com/orientechnologies/OrientDB-NET.binary">.NET driver for OrientDB</a></td>
     <td>Binary</td>
-    <td></td>
+    <td><b>Official Driver</b></td>
 </tr>
 
 <tr>
@@ -145,7 +145,7 @@ This is the list of the known drivers to use OrientDB through different language
     </td>
     <td><a href="https://github.com/orientechnologies/pyorient">PyOrient</a></td>
     <td>Binary</td>
-    <td>Official Python driver compatible with OrientDB 1.7 and further.</td>
+    <td><b>Official Driver</b> for Python, compatible with OrientDB 1.7 and further.</td>
 </tr>
 <tr>
     <td><a href="http://bulbflow.com">Bulbflow project</a></td>
@@ -177,7 +177,7 @@ This is the list of the known drivers to use OrientDB through different language
         <center><a href="http://wuman.github.com/orientdb-android"><img src="https://github.com/wuman/orientdb-android/raw/master/doc/images/orientdb-android-logo.png" alt="Android" height="35px"/></a></center>
     </td>
     <td><a href="http://wuman.github.com/orientdb-android">OrientDB Android</a></td>
-    <td></td>
+    <td>Porting</td>
     <td>OrientDB-Android is a port/fork of OrientDB for the Android platform by <a href="http://blog.wu-man.com/">David Wu</a> </td>
 </tr>
 
