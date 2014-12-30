@@ -51,7 +51,7 @@ ALTER PROPERTY Account.gender REGEXP [M|F]
 ### Set a field as case insensitive to comparison
 
 ```java
-alter property Employee.name collate "ci"
+alter property Employee.name collate ci
 ```
 
 
