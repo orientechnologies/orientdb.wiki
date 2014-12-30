@@ -64,24 +64,35 @@ This is the list of the known drivers to use OrientDB through different language
     <td>Uses <a href="https://github.com/AntonTerekhov/OrientDB-PHP">OrientDB-PHP</a></td>
     <td>High level framework to use OrientDB from PHP</td>
 </tr>
+
+<tr>
+    <td>
+        <center><a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" alt=".Net" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/orientechnologies/OrientDB-NET.binary">.NET driver for OrientDB</a></td>
+    <td>Binary</td>
+    <td><b>Official Driver</b></td>
+</tr>
+
 <tr>
     <td rowspan="3">
-        <center><a href="https://en.wikipedia.org/wiki/Scala_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/en/8/85/Scala_logo.png" alt="Scala" height="30px"/></a></center>
+        <center><a href="http://www.python.org"><img src="http://www.python.org/images/python-logo.gif" alt="Python" height="35px"/></a></center>
     </td>
-    <td>Any&nbsp;Java&nbsp;driver</td>
-    <td>Native</td>
-    <td>Scala runs on top of JVM and it's fully compatible with Java applications like OrientDB</td>
+    <td><a href="https://github.com/orientechnologies/pyorient">PyOrient</a></td>
+    <td>Binary</td>
+    <td><b>Official Driver</b> for Python, compatible with OrientDB 1.7 and further.</td>
 </tr>
 <tr>
-    <td><a href="http://www.orientechnologies.com/docs/last/orientdb.wiki/Scala-Language.html">Scala Page</a></td>
-    <td>Native</td>
-    <td>Offers suggestions and examples to use it without pains</td>
+    <td><a href="http://bulbflow.com">Bulbflow project</a></td>
+    <td>HTTP</td>
+    <td>Uses <a href="https://github.com/tinkerpop/rexster/wiki">Rexter</a> Graph HTTP Server to access to OrientDB database <br/> <a href="https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration">Configure Rexster for OrientDB</a></td>
 </tr>
 <tr>
-    <td><a href="https://github.com/eptx/OrientDBScala">Scala&nbsp;utilities&nbsp;and&nbsp;tests</a></td>
-    <td>Native</td>
-    <td>To help Scala developers using OrientDB</td>
+    <td><a href="https://github.com/emehrkay/Compass">Compass</a></td>
+    <td>HTTP</td>
+    <td></td>
 </tr>
+
 
 <tr>
     <td rowspan="2">
@@ -131,31 +142,22 @@ This is the list of the known drivers to use OrientDB through different language
 </tr>
 
 <tr>
-    <td>
-        <center><a href="http://www.microsoft.com"><img src="http://i.microsoft.com/net/images/chrome/net_logo.jpg" alt=".Net" height="50px"/></a></center>
-    </td>
-    <td><a href="https://github.com/orientechnologies/OrientDB-NET.binary">.NET driver for OrientDB</a></td>
-    <td>Binary</td>
-    <td><b>Official Driver</b></td>
-</tr>
-
-<tr>
     <td rowspan="3">
-        <center><a href="http://www.python.org"><img src="http://www.python.org/images/python-logo.gif" alt="Python" height="35px"/></a></center>
+        <center><a href="https://en.wikipedia.org/wiki/Scala_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/en/8/85/Scala_logo.png" alt="Scala" height="30px"/></a></center>
     </td>
-    <td><a href="https://github.com/orientechnologies/pyorient">PyOrient</a></td>
-    <td>Binary</td>
-    <td><b>Official Driver</b> for Python, compatible with OrientDB 1.7 and further.</td>
+    <td>Any&nbsp;Java&nbsp;driver</td>
+    <td>Native</td>
+    <td>Scala runs on top of JVM and it's fully compatible with Java applications like OrientDB</td>
 </tr>
 <tr>
-    <td><a href="http://bulbflow.com">Bulbflow project</a></td>
-    <td>HTTP</td>
-    <td>Uses <a href="https://github.com/tinkerpop/rexster/wiki">Rexter</a> Graph HTTP Server to access to OrientDB database <br/> <a href="https://github.com/tinkerpop/rexster/wiki/Rexster-Configuration">Configure Rexster for OrientDB</a></td>
+    <td><a href="http://www.orientechnologies.com/docs/last/orientdb.wiki/Scala-Language.html">Scala Page</a></td>
+    <td>Native</td>
+    <td>Offers suggestions and examples to use it without pains</td>
 </tr>
 <tr>
-    <td><a href="https://github.com/emehrkay/Compass">Compass</a></td>
-    <td>HTTP</td>
-    <td></td>
+    <td><a href="https://github.com/eptx/OrientDBScala">Scala&nbsp;utilities&nbsp;and&nbsp;tests</a></td>
+    <td>Native</td>
+    <td>To help Scala developers using OrientDB</td>
 </tr>
 
 <tr>
