@@ -27,19 +27,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td>Native</td>
     <td>For legacy and reporting/Business Intelligence applications and <a href="https://github.com/kirpi4ik/orientdb-jca">JCA&nbsp;integration</a> for J2EE containers</td>
 </tr>
-<tr>
-    <td rowspan="2">
-        <center><a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" alt="JavaScript" height="50px"/></a></center>
-    </td>
-    <td><a href="https://github.com/orientechnologies/orientdb/wiki/Javascript-Driver">Javascript&nbsp;Driver</a></td>
-    <td>HTTP</td>
-    <td>This driver is the simpler way to use OrientDB from JS</td>
-</tr>
-<tr>
-    <td><a href="https://github.com/orientechnologies/orientdb-js">Javascript Graph Driver</a></td>
-    <td>HTTP</td>
-    <td>This driver mimics the [Blueprints](https://github.com/orientechnologies/orientdb/wiki/Graph-Database-Tinkerpop) interface. Use this driver if you're working against graphs.</td>
-</tr>
+
 <tr>
     <td rowspan="3">
         <center><a href="http://nodejs.org"><img src="http://nodejs.org/images/logos/nodejs.png" alt="NodeJs" height="50px"/></a></center>
@@ -58,6 +46,24 @@ This is the list of the known drivers to use OrientDB through different language
     <td>To execute Gremlin queries against a remote OrientDB server</td>
 </tr>
 
+<tr>
+    <td rowspan="3">
+        <center><a href="http://www.php.net/"><img src="http://static.php.net/www.php.net/images/php.gif" alt="PHP" height="50px"/></a></center>
+    </td>
+    <td><a href="https://github.com/orientechnologies/PhpOrient">PhpOrient</a></td>
+    <td>Binary</td>
+    <td>Official Driver</td>
+</tr>
+<tr>
+    <td><a href="https://github.com/AntonTerekhov/OrientDB-PHP">OrientDB-PHP</a></td>
+    <td>Binary</td>
+    <td>This was the first PHP driver for OrientDB, but doesn't support all OrientDB features and it's slow to support new versions of driver protocol.</td>
+</tr>
+<tr>
+    <td><a href="https://github.com/doctrine/orientdb-odm">Doctrine ODM</a></td>
+    <td>Uses <a href="https://github.com/AntonTerekhov/OrientDB-PHP">OrientDB-PHP</a></td>
+    <td>High level framework to use OrientDB from PHP</td>
+</tr>
 <tr>
     <td rowspan="3">
         <center><a href="https://en.wikipedia.org/wiki/Scala_%28programming_language%29"><img src="https://upload.wikimedia.org/wikipedia/en/8/85/Scala_logo.png" alt="Scala" height="30px"/></a></center>
@@ -93,21 +99,21 @@ This is the list of the known drivers to use OrientDB through different language
 
 <tr>
     <td rowspan="2">
-        <center><a href="http://www.php.net/"><img src="http://static.php.net/www.php.net/images/php.gif" alt="PHP" height="50px"/></a></center>
+        <center><a href="http://en.wikipedia.org/wiki/JavaScript"><img src="http://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/150px-Unofficial_JavaScript_logo_2.svg.png" alt="JavaScript" height="50px"/></a></center>
     </td>
-    <td><a href="https://github.com/AntonTerekhov/OrientDB-PHP">OrientDB-PHP</a></td>
-    <td>Binary</td>
-    <td></td>
+    <td><a href="https://github.com/orientechnologies/orientdb/wiki/Javascript-Driver">Javascript&nbsp;Driver</a></td>
+    <td>HTTP</td>
+    <td>This driver is the simpler way to use OrientDB from JS</td>
 </tr>
 <tr>
-    <td><a href="https://github.com/doctrine/orientdb-odm">Doctrine ODM</a></td>
-    <td>Uses <a href="https://github.com/AntonTerekhov/OrientDB-PHP">OrientDB-PHP</a></td>
-    <td>High level framework to use OrientDB from PHP</td>
+    <td><a href="https://github.com/orientechnologies/orientdb-js">Javascript Graph Driver</a></td>
+    <td>HTTP</td>
+    <td>This driver mimics the [Blueprints](https://github.com/orientechnologies/orientdb/wiki/Graph-Database-Tinkerpop) interface. Use this driver if you're working against graphs.</td>
 </tr>
 
 <tr>
     <td rowspan="3">
-        <center><a href="http://www.ruby-lang.org"><img src="http://www.ruby-lang.org/images/logo.gif" alt="Ruby" height="35px"/></a></center>
+        <center><a href="http://www.ruby-lang.org"><img src="https://www.ruby-lang.org/images/header-ruby-logo.png" alt="Ruby" height="35px"/></a></center>
     </td>
     <td><a href="https://github.com/aemadrid/orientdb-jruby">OrientDB-JRuby</a></td>
     <td>Native</td>
@@ -137,7 +143,7 @@ This is the list of the known drivers to use OrientDB through different language
     <td rowspan="3">
         <center><a href="http://www.python.org"><img src="http://www.python.org/images/python-logo.gif" alt="Python" height="35px"/></a></center>
     </td>
-    <td><a href="https://github.com/mogui/pyorient">PyOrient</a></td>
+    <td><a href="https://github.com/orientechnologies/pyorient">PyOrient</a></td>
     <td>Binary</td>
     <td>Official Python driver compatible with OrientDB 1.7 and further.</td>
 </tr>
