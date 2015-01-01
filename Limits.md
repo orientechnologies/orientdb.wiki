@@ -1,6 +1,7 @@
 # Limits
 
 Below are the limitations of the OrientDB engine:
+- **Databases**: There is no limit to the number of databases per server or embedded. Users reported no problem with 1000 databases open
 - **Clusters**: each database can have a maximum of 32,767 clusters (2^15-1)
 - **Records** per cluster (**Documents**, **Vertices** and **Edges** are stored as records): can be up to 9,223,372,036,854,780,000 (2^63-1), namely 9,223,372 Trillion records
 - **Records** per database (**Documents**, **Vertices** and **Edges** are stored as records): can be up to 302,231,454,903,000,000,000,000 (2^78-1), namely 302,231,454,903 Trillion records
