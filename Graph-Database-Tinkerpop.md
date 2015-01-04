@@ -27,13 +27,7 @@ gremlin-groovy-*.jar
 groovy-*.jar
 ```
 
-_NOTE: If you use OrientDB v1.4.x or major with the Deprecated Native API, set this configuration to make the new graphs compatible with the deprecated API:_
-
-```sql
-alter database custom useLightweightEdges=false
-alter database custom useClassForEdgeLabel=false
-alter database custom useClassForVertexLabel=false
-alter database custom useVertexFieldsForEdgeLabels=false
+_NOTE: Starting from v2.0, [Lightweight Edges](Lightweight-Edges.md) are disabled by default when new database are created.
 ```
 
 # Introduction
