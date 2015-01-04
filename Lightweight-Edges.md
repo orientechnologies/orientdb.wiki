@@ -7,10 +7,13 @@ OrientDB supports **Lightweight Edges** from v1.4. **Lightweight Edges** are lik
 By avoiding the creation of the underlying Document, **Lightweight Edges** have the same impact on speed and space as with Document LINKs, but with the additional bonus to have bidirectional connections. This means you can use the MOVE VERTEX command to refactor your graph with no broken LINKs.
 
 ## Regular Edge representation
+Look at the figure below. With Regular Edges both vertices (#10:33 and #10:12) are connected through an Edge Document (#17:11). The outgoing `out_Friend` property in #10:33 document is a set of LINKs with #17:11 as item. Instead, in document #10:12 the relationship is as incoming, so the property `in_Friend` is used with the LINK to the same Edge #17:11.
+
+When you cross this relationship, OrientDB loads the Edge document #17:11 to resolve the other part of the relationship.
 
 ```
 +---------------------+    +---------------------+    +---------------------+  
-|       Vertex        |    |        Edge         |    |       Vertex        |
+|   Account Vertex    |    |     Friend Edge     |    |    Account Vertex   |
 |       #10:33        |    |       #17:11        |    |       #10:12        |
 +---------------------+    +---------------------+    +---------------------+
 |out_Friend: [#17:11] |<-->|out: [#10:33]        |    |                     |
@@ -19,10 +22,12 @@ By avoiding the creation of the underlying Document, **Lightweight Edges** have 
 ```
 
 ## Lightweight Edge representation
+With Lightweight Edge, instead, there is no Edge document, but both vertices (#10:33 and #10:12) are connected directly to each other. The outgoing `out_Friend` property in #10:33 document contains the direct LINK to the vertex #10:12. The same happens on Vertex document #10:12, where the relationship is as incoming and the property `in_Friend` contains the direct LINK to vertex #10:33.
 
+When you cross this relationship, OrientDB doesn't need to load any edge to resolve the other part of the relationship. Furthermore no edge document is created.
 ```
 +---------------------+    +---------------------+
-|       Vertex        |    |       Vertex        |
+|   Account Vertex    |    |    Account Vertex   |
 |       #10:33        |    |       #10:12        |
 +---------------------+    +---------------------+
 |out_Friend: [#10:12] |<-->|in_Friend: [#10:33]  |
