@@ -48,3 +48,14 @@ alter database custom useLightweightEdges=true
 ```
 
 Changing `useLightweightEdges` setting to `true`, will not transform previous edges, but all new edges could be **Lightweight Edges** if they meet the requirements.
+
+## When use Lightweight Edges?
+
+These are the PROS and CONS of Lightweight Edges vs Regular Edges:
+
+PROS:
+- faster in creation and traversing, because don't need an additional document to keep the relationships between 2 vertices
+
+CONS:
+- cannot store properties
+- harder working with Lightweight edges from SQL, because there is no a regular document under the edge
