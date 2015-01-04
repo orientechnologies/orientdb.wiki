@@ -41,6 +41,7 @@ ALTER DATABASE TYPE graph
 ```
 
 ### Use GraphDB created with releases before 1.4
+Starting from v 1.4, OrientDB can use [Lightweight Edges](Lightweight-Edges). After v2.0 this is disabled by default with new databases. To maintain the compatibility with OrientDB 1.4 or minor execute this commands:
 ```sql
 alter database custom useLightweightEdges=false
 alter database custom useClassForEdgeLabel=false
