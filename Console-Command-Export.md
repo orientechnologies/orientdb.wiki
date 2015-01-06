@@ -12,19 +12,19 @@ By default the export command exports the full database, but there are some flag
 ```
 export database <output-file>
       [-excludeAll]
-      [-includeClass <class-name>*]
-      [-excludeClass <class-name>*]
-      [-includeCluster <cluster-name>*]
-      [-excludeCluster <cluster-name>*]
-      [-includeInfo <true|false>]
-      [-includeClusterDefinitions <true|false>]
-      [-includeSchema <true|false>]
-      [-includeSecurity <true|false>]
-      [-includeRecords <true|false>]
-      [-includeIndexDefinitions <true|false>]
-      [-includeManualIndexes <true|false>]
-      [-compressionLevel <0-9>]
-      [-compressionBuffer <bufferSize>]
+      [-includeClass=<class-name>*]
+      [-excludeClass=<class-name>*]
+      [-includeCluster=<cluster-name>*]
+      [-excludeCluster=<cluster-name>*]
+      [-includeInfo=<true|false>]
+      [-includeClusterDefinitions=<true|false>]
+      [-includeSchema=<true|false>]
+      [-includeSecurity=<true|false>]
+      [-includeRecords=<true|false>]
+      [-includeIndexDefinitions=<true|false>]
+      [-includeManualIndexes=<true|false>]
+      [-compressionLevel=<0-9>]
+      [-compressionBuffer=<bufferSize>]
 ```
 
 Where:
