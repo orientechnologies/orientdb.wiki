@@ -104,7 +104,7 @@ HAVING salary > 1000
 This groups all of the salaries by city and extracts the result of aggregates with the total salary greater than 1,000 dollars. In OrientDB the `HAVING` conditions go in a select statement in the predicate:
 
 ```SQL
-SELECT (
+SELECT FROM (
     SELECT city, SUM(salary) AS salary
     FROM Employee
     GROUP BY city
