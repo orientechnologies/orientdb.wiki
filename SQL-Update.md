@@ -16,7 +16,7 @@ UPDATE <class>|cluster:<cluster>|<recordID>
 
 Where:
 - **SET** updates the field
-- **INCREMENT** increments the field by the value. If the record had 10 as a value and "INCREMENT value = 3" is executed, then the new value will be 13. This is useful for atomic updates of counters. Use negative numbers to decrement
+- **INCREMENT** increments the field by the value. If the record had 10 as a value and "INCREMENT value = 3" is executed, then the new value will be 13. This is useful for atomic updates of counters. Use negative numbers to decrement. INCREMENT can be used to implement [sequences](Sequences-and-auto-increment.md) (autoincrement) 
 - **ADD**, adds a new item in collection fields
 - **REMOVE**, removes an item in collection and maps fields
 - **PUT**, puts an entry into map fields
