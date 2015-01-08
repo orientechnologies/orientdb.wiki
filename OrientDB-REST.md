@@ -104,6 +104,7 @@ The supported special types are:
 - 'x' for links
 - 'n' for linksets
 - 'z' for linklist
+- 'm' for linkmap
 - 'g' for linkbag
 
 
