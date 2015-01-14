@@ -15,7 +15,7 @@ OrientDB uses the [Hazelcast Open Source project](http://www.hazelcast.com) to m
 - [Replication](Replication.md) of databases
 - [Sharding](Distributed-Sharding.md)
 - [Distributed Cache](Distributed-Cache.md)
-- [Tutorial to setup a distributed database](Tutorial:-Setup-a-distributed-database.md)
+- [Tutorial to setup a distributed database](Tutorial-Setup-a-distributed-database.md)
 
 ## Creation of records (documents, vertices and edges)
 
