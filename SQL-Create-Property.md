@@ -5,7 +5,7 @@ The **Create Property** command creates a new property in the schema. An existin
 ## Syntax
 
 ```
-CREATE PROPERTY <class>.<property> <type> [<linked-type>|<linked-class>]
+CREATE PROPERTY <class>.<property> <type> [<linked-type>|<linked-class>] [UNSAFE]
 ```
 
 Where:
@@ -45,6 +45,7 @@ Where:
     - **link**
     - **byte**
 - **linked-class**, the contained class in containers (see above).
+- `UNSAFE`, optional, avoid check on existent records. With millions of records this operation could take time. If you are sure the property is new, you can skip the check by using `UNSAFE`. Since 2.0. 
 
 ## Examples
 
