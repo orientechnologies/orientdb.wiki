@@ -13,11 +13,11 @@ This means that OrientDB will consider any record/document/graph element in any 
 Shards, based on clusters, work against indexed and non-indexed class/clusters.
 
 ## Multiple servers per cluster
-You can assign each [cluster](Concepts.md#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID) stands for Disks. The first server in the list will be the master server for that cluster.
+You can assign each [cluster](Concepts.md#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID) stands for Disks. The first server in the list will be the **master server** for that cluster.
 
 This is an example of configuration where the Client [class](Concepts.md#class) has been split in the 3 [clusters](Concepts.md#cluster) client_usa, client_europe and client_china, each one with different configuration:
 - **client_usa**, will be managed by "usa" and "china" nodes
-- **client_europe**, will be managed by all the nodes (it would be equivalent as writing “<NEW_NODE>”, see cluster ‘*’, the default one)
+- **client_europe**, will be managed by all the nodes (it would be equivalent as writing `“<NEW_NODE>”`, see cluster "*", the default one)
 - **client_china**, will be managed only by "china" node
 
 ![image](http://www.orientdb.org/images/distributed-sharding-replica-class.png)
@@ -55,65 +55,48 @@ Example of [distributed database configuration](Distributed-Configuration.md#def
 }
 ```
 
-## Autosharding
+## Cluster Locality 
 
-To enable autosharding, create one cluster per server for all the classes you want to automatic shard. This can be done automatically by OrientDB every time a new class is created by executing this command:
-```sql
-alter database minimumclusters 4
-```
-This will create 4 clusters per every new created class, so the following command will create the "Garden" class with 4 clusters (garden_0, garden_1, garden_2, garden_3):
+OrientDB automatically creates a new [cluster](Concepts.md#cluster) per each class as soon as node joins the distributed cluster. These cluster names have the node name as suffix: `<class>_<node>`. Example: `client_usa`. When a node goes down, the [clusters](Concepts.md#cluster) where the node was master are reassigned to other servers. As soon as that node returns up and running, OrientDB will reassign the previous [clusters](Concepts.md#cluster) where it was master to the same node again following the convention `<class>_<node>`.
 
-```sql
-create class Garden
-```
+This is defined as "Cluster Locality". The local node is always selected when a ne record is created. This avoids conflicts and allow to insert record in parallel on multiple nodes.
 
-By default each class has the [ROUND_ROBIN](SQL-Create-Class.md#cluster-selection-strategy) strategy, where each cluster is used in turn on insertion. This works generally well when you pre-create multiple clusters, but if you add further clusters at existent class, they will be 0 records at the beginning. In this case you can use the [BALANCED](SQL-Create-Class.md#cluster-selection-strategy) strategy to privilege the most empty cluster to be filled faster than others.
+If you want to change permanently the mastership of [clusters](Concepts.md#cluster), rename the cluster with the suffix of the node you want assign as master.
 
-## Define the target cluster/shard
-The application can decide where to insert a new Client. To insert it into the first [cluster](Concepts.md#cluster) the cluster name must be specified.
+## CRUD Operations
+### Create new records
 
-### SQL
+In the configuration above, if a new Client record is created on node USA, then the selected cluster will be `client_usa`, because it's the local cluster for class Client. Now, `client_usa` is managed by both USA and CHINA nodes, so the "create record" operation is sent to both "usa" (locally) and "china" nodes.
 
-```sql
-INSERT INTO Client CLUSTER:client_0 SET name = 'Jay'
-```
+### Update and Delete of records
 
-### Java Graph API
+Updating and Deleting of records always involves all the nodes where the record is stored. No matter the node that receive the update operation. If we update record `#13:22` that is stored on cluster `13`, namely `client_china` in the example above, then the update is sent to nodes: "china", "usa", "europe".
 
-```java
-OrientVertex v = graph.addVertex("class:Client,cluster:client_0");
-v.setProperty("name", "Jay");
-```
+### Read records
 
-### Java Document API
+If the local node has the requested record, the record is read directly from the storage. If it's not present on local server, a forward is executed to any of the nodes that have the requested record. This means a network call to between nodes.
 
-```java
-ODocument doc = new ODocument("Client");
-doc.field("name", "Jay");
-doc.save( "client_0" );
-```
+In case of queries, OrientDB checks where the query target are located and send the query to all the involved servers. This operation is equivalent to a [Map-Reduce](Distributed-Sharding.md#map-reduce). If the query target is 100% managed on local node, the query is simply executed on local node without paying the cost of network call.
 
-## Retrieve records
-### Against a shard
+All the query works by aggregating the result sets from all the involved nodes. 
 
-In both cases, OrientDB will send the record to both “europe” and “usa” nodes, because client_0 has been configured with 2 servers: [ "europe", "usa" ].
-
-All the query works by aggregating the result sets of all the involved nodes. Example of a query against a particular cluster:
-
-```sql
-select from cluster:client_0
-```
-
-### Against all the shards
-This query will be executed against “europe” or “usa” node. Instead this query (against the Class):
+Example of executing this query on node "USA":
 
 ```sql
 select from Client
 ```
 
-Will be executed against all 3 [clusters](Concepts.md#cluster) that made the Client [class](Concepts.md#class), so against all the nodes.
+Since local node (USA) already owns "client_usa" and "client_china", 2/3 of data are local. The missing 1/3 of data is in "client_europe" that is managed only by node "Europe". So the query will be executed on local node "USA" and "Europe" providing the aggregated result back to the client.
 
-## Map/Reduce
+You can query also a particular cluster:
+
+```sql
+select from cluster:client_china
+```
+
+In this case the local node (USA) is used, because `client_china` is hosted on local node.
+
+## Map-Reduce
 OrientDB supports [Map/Reduce](http://en.wikipedia.org/wiki/MapReduce) by using the OrientDB [SQL](SQL.md). The Map/Reduce operation is totally transparent to the developer. When a query involve multiple shards (clusters), OrientDB executes the query against all the involved server nodes (Map operation) and then merge the results (Reduce operation). Example:
 
 ```sql
@@ -125,6 +108,30 @@ select max(amount), count(*), sum(amount) from Client
 In this case the query is executed across all the 3 nodes and then filtered again on starting node.
 
 ![image](http://www.orientdb.org/images/distributed-query-reduce.png)
+
+## Define the target cluster/shard
+The application can decide where to insert a new Client by passing the cluster number or name. Example:
+
+```sql
+INSERT INTO Client CLUSTER:client_usa SET name = 'Jay'
+```
+
+If the node that executes this command is not the master of cluster `client_usa`, an exception is thrown.
+
+### Java Graph API
+
+```java
+OrientVertex v = graph.addVertex("class:Client,cluster:client_usa");
+v.setProperty("name", "Jay");
+```
+
+### Java Document API
+
+```java
+ODocument doc = new ODocument("Client");
+doc.field("name", "Jay");
+doc.save( "client_usa" );
+```
 
 ### Limitation
 
