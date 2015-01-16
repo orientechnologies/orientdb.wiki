@@ -1,8 +1,8 @@
 # Sharding
 
-Many NoSQL products do sharding against an hashed key (see MongoDB or any DHT system like DynamoDB). This wouldn’t work well in a Graph Database where traversing relationships means jumping from a node to another one with very high probability.
+OrientDB supports sharding of data at class level, by using multiple [clusters](Concepts.md#cluster)[clusters] per per [class](Concepts.md#class), where each cluster has own list of server where data is replicated. From a logical point of view all the records stored in clusters that are part of the same class, are records of that class.
 
-So the sharding strategy is in charge to the developer/dba. How? By defining multiple [clusters](Concepts.md#cluster) per [class](Concepts.md#class). Example of splitting the [class](Concepts.md#class) “Client” in 3 [clusters](Concepts.md#cluster):
+Follows an example that split the [class](Concepts.md#class) “Client” in 3 [clusters](Concepts.md#cluster):
 
 [Class](Concepts.md#class) **Client** -> [Clusters](Concepts.md#cluster) [ `client_usa`, `client_europe`, `client_china` ]
 
@@ -59,7 +59,7 @@ Example of [distributed database configuration](Distributed-Configuration.md#def
 
 OrientDB automatically creates a new [cluster](Concepts.md#cluster) per each class as soon as node joins the distributed cluster. These cluster names have the node name as suffix: `<class>_<node>`. Example: `client_usa`. When a node goes down, the [clusters](Concepts.md#cluster) where the node was master are reassigned to other servers. As soon as that node returns up and running, OrientDB will reassign the previous [clusters](Concepts.md#cluster) where it was master to the same node again following the convention `<class>_<node>`.
 
-This is defined as "Cluster Locality". The local node is always selected when a ne record is created. This avoids conflicts and allow to insert record in parallel on multiple nodes.
+This is defined as "Cluster Locality". The local node is always selected when a ne record is created. This avoids conflicts and allow to insert record in parallel on multiple nodes. This means also that in distributed mode you can't select the cluster selection strategy, because "local" strategy is always injected to all the cluster automatically.
 
 If you want to change permanently the mastership of [clusters](Concepts.md#cluster), rename the cluster with the suffix of the node you want assign as master.
 
