@@ -4,7 +4,7 @@ Many NoSQL products do sharding against an hashed key (see MongoDB or any DHT sy
 
 So the sharding strategy is in charge to the developer/dba. How? By defining multiple [clusters](Concepts.md#cluster) per [class](Concepts.md#class). Example of splitting the [class](Concepts.md#class) “Client” in 3 [clusters](Concepts.md#cluster):
 
-[Class](Concepts.md#class) **Client** -> [Clusters](Concepts.md#cluster) [ **client_usa**, **client_europe**, **client_china** ]
+[Class](Concepts.md#class) **Client** -> [Clusters](Concepts.md#cluster) [ `client_usa`, `client_europe`, `client_china` ]
 
 This means that OrientDB will consider any record/document/graph element in any of such [clusters](Concepts.md#cluster) as “Clients” (Client [class](Concepts.md#class) relies on such [clusters](Concepts.md#cluster)). In [Distributed-Architecture](Distributed-Architecture.md) each cluster can be assigned to one or multiple server nodes.
 
@@ -16,9 +16,9 @@ Shards, based on clusters, work against indexed and non-indexed class/clusters.
 You can assign each [cluster](Concepts.md#cluster) to one or more servers. If more servers are enlisted the records will be copied in all the servers. This is similar to what [RAID](http://en.wikipedia.org/wiki/RAID) stands for Disks. The first server in the list will be the **master server** for that cluster.
 
 This is an example of configuration where the Client [class](Concepts.md#class) has been split in the 3 [clusters](Concepts.md#cluster) client_usa, client_europe and client_china, each one with different configuration:
-- **client_usa**, will be managed by "usa" and "china" nodes
-- **client_europe**, will be managed by all the nodes (it would be equivalent as writing `“<NEW_NODE>”`, see cluster "*", the default one)
-- **client_china**, will be managed only by "china" node
+- `client_usa`, will be managed by "usa" and "china" nodes
+- `client_europe`, will be managed by all the nodes (it would be equivalent as writing `“<NEW_NODE>”`, see cluster "*", the default one)
+- `client_china`, will be managed only by "china" node
 
 ![image](http://www.orientdb.org/images/distributed-sharding-replica-class.png)
 
