@@ -80,13 +80,13 @@ In case of queries, OrientDB checks where the query target are located and send 
 
 All the query works by aggregating the result sets from all the involved nodes. 
 
-Example of executing this query on node "USA":
+Example of executing this query on node "usa":
 
 ```sql
 select from Client
 ```
 
-Since local node (USA) already owns "client_usa" and "client_china", 2/3 of data are local. The missing 1/3 of data is in "client_europe" that is managed only by node "Europe". So the query will be executed on local node "USA" and "Europe" providing the aggregated result back to the client.
+Since local node (USA) already owns `client_usa` and `client_china`, 2/3 of data are local. The missing 1/3 of data is in `client_europe` that is managed only by node "Europe". So the query will be executed on local node "usa" and "Europe" providing the aggregated result back to the client.
 
 You can query also a particular cluster:
 
@@ -145,6 +145,6 @@ All the indexes are managed locally to a server. This means that if a class is s
 ## Hot management of distributed configuration
 With Community Edition the distributed configuration cannot be changed at run-time but you have to stop and restart all the nodes. [Enterprise Edition](http://www.orientechnologies.com/orientdb-enterprise) allows to create and drop new shards without stopping the distributed cluster.
 
-By using Enterprise Edition and the [Workbench](http://www.orientechnologies.com/enterprise/last/clustermgmt.html), you can deploy the database to the new server and defining the cluster to assign to it. In this example a new server "usa2" is created where only the cluster "client_1" will be copied. After the deployment, cluster "client_1" will be replicated against nodes "usa" and "usa2".
+By using Enterprise Edition and the [Workbench](http://www.orientechnologies.com/enterprise/last/clustermgmt.html), you can deploy the database to the new server and defining the cluster to assign to it. In this example a new server "usa2" is created where only the cluster `client_usa` will be copied. After the deployment, cluster `client_usa` will be replicated against nodes "usa" and "usa2".
 
 ![image](http://www.orientdb.org/images/distributed-sharding-addserver.png)
