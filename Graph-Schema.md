@@ -54,11 +54,6 @@ In Blueprints Edges has the concept of "label" to distinguish between edge types
     // CREATE THE EDGE
     Edge e = account.addEdge("Lives", address);
 
-| | |
-|----|-----|
-|![](images/warning.png)|For version 2.3.0 and older, you can only access vertex type and edge type management functions through the raw OGraphDatabase object using the "graph.getRawGraph()" method|
-|![](images/warning.png)|For version 2.3.0 and older, you must enable the use of custom types on the raw API by calling "graph.getRawGraph().setUseCustomTypes(true)", otherwise vertices and edges will only be created under OGraphVertex and OGraphEdge and not under your specific classes|
-
 ### Get custom types
 
 To retrieve such custom classes use the methods ``graph.getVertexType(<name>)`` and ``graph.getEdgeType(<name>)``. Example:
@@ -123,7 +118,7 @@ Example:
 
 #### Indexes as constrains
 
-To let to a property value to be UNIQUE use the UNIQUE index as constraint by passing a Paramater object with key "type":
+To let to a property value to be UNIQUE use the UNIQUE index as constraint by passing a Parameter object with key "type":
 
     graph.createKeyIndex("id", Vertex.class, new Parameter("type", "UNIQUE"));
 
