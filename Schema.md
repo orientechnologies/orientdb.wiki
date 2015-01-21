@@ -102,6 +102,7 @@ CLASS=Invoice                 CLASS=Customer
   RID=5:23                       RID=10:2
 ```
 **Record A** will contain the *reference* to the **Record B** in the property called "customer". Note that both records are reachable by any other records since they have a [RecordID](Concepts.md#recordid).
+
 #### 1-1 and N-1 referenced relationships
 
 1-1 and N-1 referenced relationships are expressed using the **LINK** type.
@@ -150,9 +151,9 @@ Example:
 ```java
 SELECT FROM account WHERE address.city = 'Rome'
 ```
-#### 1-1 and N-1 referenced relationships
+#### 1-1 and N-1 embedded relationships
 
-1-1 and N-1 referenced relationships are expressed using the **EMBEDDED** type.
+1-1 and N-1 embedded relationships are expressed using the **EMBEDDED** type.
 
 ```java
 OClass address = database.getMetadata().getSchema().createClass("Address");
@@ -164,9 +165,9 @@ account.createProperty("address", OType.EMBEDDED, address);
 ```
 In this case, records of class "Account" will embed a record of class "Address".
 
-#### 1-N and N-M referenced relationships
+#### 1-N and N-M embedded relationships
 
-1-N and N-M referenced relationships are expressed using the collection of links such as:
+1-N and N-M embedded relationships are expressed using the collection of links such as:
 - **EMBEDDEDLIST**, as an ordered list of records
 - **EMBEDDEDSET**, as an unordered set of records. It doesn't accepts duplicates
 - **EMBEDDEDMAP**, as an ordered map of records as value with key a **String**. It doesn't accepts duplicated keys
