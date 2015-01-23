@@ -27,10 +27,17 @@ Now your new database is: /temp/newdb.
 ### ODocument pin() and unpin() methods
 We removed pin() and unpin() methods to force the cache behavior.
 
+### ODocument protecting of internal methods
+We have hidden some methods considered internal to avoid users call them. However, if your usage of OrientDB is quite advanced and you still need them, you can access from Internal helper classes. Please still consider them as internals and could change in the future. Below the main ones:
+- ORecordAbstract.addListener(), uses ORecordListenerManager.addListener() instead
+
 ### ODatabaseRecord.getStorage()
 We moved getStorage() method to ODatabaseRecordInternal.
 
-### Level2 Cache
+### ODatabaseDocumentPool
+We replaced ODatabaseDocumentPool Java class (now deprecated) with the new, more efficient com.orientechnologies.orient.core.db.OPartitionedDatabasePool.
+
+### Caches
 We completely removed Level2 cache. Now only Level1 and Storage DiskCache are used. This change should be transparent with code that run on previous versions, unless you enable/disable Level2 cache in your code.
 
 Furthermore it's not possible anymore to disable Cache, so method `setEnable()` has been removed.
@@ -94,7 +101,9 @@ Example of configuration with 2 nodes replicated (no sharding):
 
     INSERT INTO Customer (name, surname) VALUES ('Jay', 'Miner')
 
-If you execute this command against a node1, OrientDB will assign the cluster-id where node1 is master, i.e. #13:232. With node2 would be different: it couldn't never be #13.
+If you execute this command against a node1, OrientDB will assign the cluster-id where node1 is master, i.e. #13:232. With node2 would be different: it couldn't never be #13. 
+
+For more information look at: http://www.orientechnologies.com/docs/last/orientdb.wiki/Distributed-Sharding.html.
 
 ### Asynchronous replication
 
@@ -136,4 +145,3 @@ OrientDB 2.0 disabled the auto scale of edge. In 1.7.x, if a vertex had 1 edge o
 
     graph.setAutoScaleEdgeType(true);
     graph.setEdgeContainerEmbedded2TreeThreshold(40);
-
