@@ -42,10 +42,14 @@ The fetch plan comes in form of a String and can be used at run-time on:
 The syntax is:
 
 ```
-<fieldPath>:<depth-level>*
+[[levels]]<fieldPath>:<depth-level>*
 ```
 
 Where:
+- **levels**, optional, tells at which levels the rules must apply. Levels starts from 0. Since 2.1. Supported syntax is:
+ - **level**, example `[0]` to apply only at first level
+ - **ranges**, example `[0-3]` form 0 to 3th level. Ranges can be also partial, like `[-3]` means 0-3 and `[3-]` means form 3rd to infinite
+ - **any**, by using `*`. Example `[*]` to apply at any level
 - **fieldPath**, is the field name path, expected in dot notation, starting from the root record or the wildcard <code>*</code> for "any" field. The wildcard * can be also at the end of the path to specify all the paths that starts for a name
 - **depth-level**, is the deep level requested:
  - 0 = Load only current record,
@@ -59,7 +63,7 @@ Examples with the record tree above:
 - <code>"*:-1"</code>: fetches the entire tree recursively
 - <code>"*:-1 orders:0"</code>: fetches all the records recursively but the "orders" field in root class. Note that in "orders" field will be loaded only its direct content (only records 8:12,8:19,8:23, none of other records inside them will be loaded).
 - <code>"*:0 address.city.country:0"</code>: fetches only not-document fields in the root class and address.city.country field  (records 10:1,11:2,12:3).
-- `"in_*:-2 out_*:-2"`: returns all the properties but edges
+- `"[*]in_*:-2 out_*:-2"`: returns all the properties, but edges (at any level)
 
 ## Circular dependencies
 
