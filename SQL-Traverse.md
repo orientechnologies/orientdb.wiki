@@ -154,6 +154,11 @@ The syntax of the old TRAVERSE operator was:
 SELECT FROM <target> WHERE <field> TRAVERSE[(<minDeep> [,<maxDeep> [,<fields>]])] (<conditions>)
 ```
 
+| | |
+|----|-----|
+|![](images/warning.png)|WARNING: THIS SYNTAX WILL NOT BE SUPPORTED ANYMORE IN v. 2.1|
+
+
 Where:
 - **target** can be one of [listed above](#Query_target)
 - **field** can be:
