@@ -483,7 +483,7 @@ int modified = graph.command(
 If the command modifies the schema (like `create/alter/drop class` and `create/alter/drop property` commands), remember to force updating of the schema of the database instance you're using:
 
 ```java
-db.getMetadata().getSchema().reload();
+graph.getRawGraph().getMetadata().getSchema().reload();
 ```
 
 For more information look at the [available SQL commands](SQL.md).
