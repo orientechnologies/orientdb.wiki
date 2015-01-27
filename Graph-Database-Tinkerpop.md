@@ -455,13 +455,6 @@ for (Vertex v : (Iterable<Vertex>) graph.command(
 }
 ```
 
-### SQL commands
-
-As log as queries you can execute any SQL command like `CREATE VERTEX`, `UPDATE` and `DELETE VERTEX`. In the example below it sets a new property called "local" to true to all the Customers lives in Rome:
-```java
-int modified = graph.command(
-          new OCommandSQL("UPDATE Customer SET local = true WHERE 'Rome' IN out('lives').name")).execute());
-```
 
 To execute asynchronous query:
 ```java
@@ -477,6 +470,23 @@ graph.command(
               }
             } ).execute();
 ```
+
+
+### SQL commands
+
+As log as queries you can execute any SQL command like `CREATE VERTEX`, `UPDATE` and `DELETE VERTEX`. In the example below it sets a new property called "local" to true to all the Customers lives in Rome:
+```java
+int modified = graph.command(
+          new OCommandSQL("UPDATE Customer SET local = true WHERE 'Rome' IN out('lives').name")).execute());
+```
+
+If the command modifies the schema (like `create/alter/drop class` and `create/alter/drop property` commands), remember to force updating of the schema of the database instance you're using:
+
+```java
+db.getMetadata().getSchema().reload();
+```
+
+For more information look at the [available SQL commands](SQL.md).
 
 ### SQL batch
 
