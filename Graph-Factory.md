@@ -7,13 +7,12 @@ ODatabaseDocumentPool pool = new ODatabaseDocumentPool("plocal:/temp/mydb");
 OrientGraph g = new OrientGraph(pool.acquire());
  ```
 
-_NOTE: You could also use a OGraphDatabase instance in place of ODatabaseDocumentPool, but this API has been deprecated since a long time and will be removed in v1.7._
-
-Now everything is simpler, thanks to the new OrientGraphFactory class to manage graphs in easy way (Issue #1971). These are the main features:
+Now everything is simpler, thanks to the new OrientGraphFactory class to manage graphs in easy way. These are the main features:
 - by default acts as a factory by creating new database instances every time
 - can be configured to work as a pool, by recycling database instances
 - if the database doesn’t exist, it’s created automatically (but in "remote" mode)
 - returns transactional and non-transactional instances
+- on `graph.shutdown()` the pooled instance is returned to the pool to be reused
 
 This is the basic way to create the factory, by using the default "admin" user (with "admin" password by default):
 
@@ -40,14 +39,20 @@ OrientGraph txGraph = factory.getTx();
 OrientGraphNoTx noTxGraph = factory.getNoTx();
 ```
 
-Or again you can configure in the factory the instances you want and use the get() method everytime:
+Or again you can configure in the factory the instances you want and use the get() method every time:
 
 ```java
 factory.setTransactional(false);
 OrientGraphNoTx noTxGraph = (OrientGraphNoTx) factory.get();
 ```
 
-Once finished to free all the resources (in case of pool usage), call the close():
+To return the Graph instance to the pool, call the shutdown method on graph instance. `shutdown()` will not close the graph instance, but will keep open and available for the next requester:
+
+```java
+graph.shutdown();
+```
+
+To release all the instances and free all the resources (in case of pool usage), call the close():
 
 ```java
 factory.close();
