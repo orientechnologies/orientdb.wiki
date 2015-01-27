@@ -16,9 +16,9 @@ orientdb-enterprise-*.jar
 
 The Orient Document DB is the base of higher-level implementation like [Object-Database](Object-Database.md) and [Graph-Database](Graph-Database.md). The Document Database API has the following features:
 - supports [Multi threads](#Multi-threading) access
-- supports [#Transactions](Transactions.md)
-- supports [queries](#Query)
-- supports [traverse](#Traverse)
+- supports [Transactions](Transactions.md)
+- supports [Queries](#Query)
+- supports [Traverse](#Traverse)
 - very flexible: can be used in schema-full, schema-less or schema-hybrid mode.
 
 This is an example to store 2 linked documents in the database:
@@ -239,7 +239,14 @@ To execute SQL commands use the <code>command()</code> method passing a OCommand
 int recordsUpdated = db.command(
   new OCommandSQL("update Animal set sold = false")).execute();
 ```
-See all the [SQL Commands](SQL.md).
+
+If the command modifies the schema (like `create/alter/drop class` and `create/alter/drop property` commands), remember to force updating of the schema of the database instance you're using:
+
+```java
+db.getMetadata().getSchema().reload();
+```
+
+For more information look at the [available SQL commands](SQL.md).
 
 ## Traverse records
 
