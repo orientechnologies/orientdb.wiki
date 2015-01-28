@@ -92,4 +92,6 @@ OrientDB Server uses own LogFormatter. To use the same by your application call:
 OLogManager.installCustomFormatter();
 ```
 
-Before 1.0rc2 the custom LogFormatter was installed automatically.
+LogFormatter is installed automatically by Server. To disable it define the setting `orientdb.installCustomFormatter` to `false`. Example:
+
+    java ... -Dorientdb.installCustomFormatter=false=false ...
