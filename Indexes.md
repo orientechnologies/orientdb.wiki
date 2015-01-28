@@ -121,7 +121,11 @@ select from index:dictionary where key = 'Luke'
 ```
 
 #### Case insensitive match
-To set a case-insensitive match in index, set the COLLATE attribute of indexed properties to "ci" (stands for Case Insensitive).
+To set a case-insensitive match in index, set the COLLATE attribute of indexed properties to "ci" (stands for Case Insensitive). Example:
+
+```sql
+create index OUser.name on OUser (name collate ci) UNIQUE
+```
 
 ### Put an entry
 
