@@ -46,12 +46,12 @@ each data structures content is depended to the field type, each type have it's 
 
 ### SHORT,INTEGER,LONG
 The Integer numbers will be serialized as variable size integer
-the serialization of variable size integer is implemented in the same way of [UTF-8](https://en.wikipedia.org/wiki/UTF-8)
--64 < value < 64 1 byte
--8192 < value <  8192 2 byte
--1048576 < value < 1048576 3 byte
--134217728 < value < 134217728 4 byte
--17179869184 < value < 17179869184 5 byte
+it use the same format of protobuf specified [HERE](https://developers.google.com/protocol-buffers/docs/encoding?csw=1)  
+-64 < value < 64 1 byte  
+-8192 < value <  8192 2 byte  
+-1048576 < value < 1048576 3 byte  
+-134217728 < value < 134217728 4 byte  
+-17179869184 < value < 17179869184 5 byte  
 
 all the negative value are translated to positive using the ZigZag encoding
 
