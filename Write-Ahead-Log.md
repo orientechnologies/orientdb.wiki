@@ -6,8 +6,20 @@ You could disable the journal (WAL) for some operations where reliability is not
 
     -storage.useWAL=false
 
+By default, the WAL files are written in the database folder. Since these files can growth very fast, it's a best practice to store in a dedicated partition. WAL are written in append-only mode, so there is not much difference on using a SSD or a normal HDD. If you have a SSD we suggest to use for database files only, not WAL.
 
-This log is not high level log, which is used to log operations on record level. During each page change following values are stored:
+To setup a different location than database folder, set the `WAL_LOCATION`variable.
+
+```java
+OGlobalConfiguration.WAL_LOCATION.setValue("/temp/wal")
+```
+
+or at JVM level:
+```
+java ... -Dstorage.wal.path=/temp/wal ...
+```
+
+This log is not an high level log, which is used to log operations on record level. During each page change following values are stored:
 
 1. offset and length of chunk of bytes which was changed.
 2. previous value of chunk of bytes.
