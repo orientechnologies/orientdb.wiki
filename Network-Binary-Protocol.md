@@ -577,7 +577,7 @@ Where:
 Executes remote commands:
 
 ```
-Request: (mode:byte)(class-name:string)(command-payload-length:int)(command-payload)
+Request: (mode:byte)(command-payload-length:int)(class-name:string)(command-payload)
 Response:
 - synchronous commands: [(synch-result-type:byte)[(synch-result-content:?)]]+
 - asynchronous commands: [(asynch-result-type:byte)[(asynch-result-content:?)]*](pre-fetched-record-size.md)[(pre-fetched-record)]*+
@@ -585,6 +585,7 @@ Response:
 
 Where the request:
 - **mode** can be 'a' for asynchronous mode and 's' for synchronous mode
+- **command-payload-length** is the length of the class-name field plus the command-payload field
 - **class-name** is the class name of the command implementation. There are short form for the most common commands:
  - **q** stands for query as idempotent command. It's like passing <code>com.orientechnologies.orient.core.sql.query.OSQLSynchQuery</code>
  - **c** stands for command as non-idempotent command (insert, update, etc). It's like passing <code>com.orientechnologies.orient.core.sql.OCommandSQL</code>
