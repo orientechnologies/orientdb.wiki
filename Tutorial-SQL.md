@@ -76,6 +76,6 @@ update Employee merge { local : true } where city = 'London'
 ### Delete
 This also respects the ANSI-92 compliant syntax:
 ```sql
-delete Employee where city <> 'London'
+delete from Employee where city <> 'London'
 ```
 
