@@ -16,7 +16,7 @@ surrounds the fact that you can better solve today's data problems with a modern
 - Scalability (often extreme)
 - Smaller footprint
 - Developer productivity
-- Schema flexibility.
+- Schema flexibility
 
 Most of these areas also happen to be requirements of modern web applications. A few years ago, developers designed systems that could handle hundreds of concurrent users. Today it is not uncommon to have a potential target of thousands or millions of users connected and served at the same time.
 
