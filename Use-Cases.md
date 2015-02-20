@@ -4,5 +4,5 @@ This page contains the solution to the most common use cases. Please don't consi
 
 ## Use cases
 
-- [Time Series Use case](Time-Series-use-case.md)
+- [Time Series Use case](Time-series-use-case.md)
 - [Use OrientDB as a Key/Value DBMS](Key-Value-use-case.md)
