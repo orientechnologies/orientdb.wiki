@@ -24,14 +24,19 @@ The header contains the list of fields names of the current record with the asso
 
 field definition
 
-    +--------------------------+-------------------+-------------------------------+----------------+
-    | field_name_length:varint | field_name:byte[] | pointer_to_data_structure:int | data_type:byte |
-    +--------------------------+-------------------+-------------------------------+----------------+
+    +-----------------------------+-------------------+-------------------------------+----------------+
+    | field_name_length|id:varint | field_name:byte[] | pointer_to_data_structure:int | data_type:byte |
+    +-----------------------------+-------------------+-------------------------------+----------------+
 
-**field_name_length** length of the field name, for determinate the end of the header will be stored 0 in this field and not appended any other data  
-**field_name** the field name  
+**field_name_length** varint that describe the field, if positive is the size of the string that fallow next if negative is and id of current property referred in the schema, if is 0 mark the end of the header.      
+**field_name** the field name present only with **field_name_length** > 0  
 **pointer_to_data** a pointer to the data structure in the data segment that contains the field value or 0 if the field is null  
-**data_type** the field type id, the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/wiki/Types)
+**data_type** the field type id, the supported types are defined here[ OType](https://github.com/orientechnologies/orientdb/wiki/Types) present only with **field_name_length** > 0   
+
+###Property ID
+The property Id will be stored in **field_name_length** as negative value, for decode it should translated to positive value and decrased by 1: (**field_name_length** * -1) -1 == propertyId.  
+
+the relative property will be found in the schema, stored in the globalProperty list at the root of the document that rapresent the schema definition.
 
 ## Data
 The data segment is where the data is stored is composed by an array of data structure
