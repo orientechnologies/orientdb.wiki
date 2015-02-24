@@ -1,10 +1,10 @@
 # Multi-Model
 
-The OrientDB engine supports **Graph**, **Document**, **Key/Value** and **Object** models, so you can use OrientDB as replacement for any product of one of these categories. However the main reason why users choose OrientDB is its ability to act as a true **Multi-Model** DBMS by combining all the features of the four models into one. These are not just interfaces to the engine, but it's the engine that was built to supports all four models. This is also the main difference with other DBMSs that claim to be Multi-Model since they just implement an additional layer with an API that mimics additional models, but under the hood they're truly one model therefore limiting speed and scalability.
+The OrientDB engine supports **Graph**, **Document**, **Key/Value**, and **Object** models, so you can use OrientDB as a replacement for a product in any of these categories. However the main reason why users choose OrientDB is its ability to act as a true **Multi-Model** DBMS by combining all the features of the four models into one. These are not just interfaces to the database engine, but the engine, itself, was built to support all four models. This is also the main difference with other DBMSs that claim to be Multi-Model since they just implement an additional layer with an API that mimics additional models, but under the hood they're truly one model therefore limiting speed and scalability.
 
 ## Document Model
 
-The data in this model is stored inside documents. A document is a set of key/value pairs (also referred to as fields or properties) where a key allows access to its value. Values can hold primitive data types, embedded documents or arrays of other values. Documents are not typically forced to have a schema which can be a benefit because they remain flexible and easy to modify. Documents are stored in collections enabling developers to group data as they decide. OrientDB uses the concepts of "[classes](Concepts.md#class)" and "[clusters](Clusters.md)" instead of "collections" for grouping documents. This provides several benefits we will discuss in further sections of the documentation. OrientDB's Document model added the concept of a "[LINK](Concepts.md#relationships)" as a relationship between documents. With OrientDB you can decide whether to embed documents or link them. When you fetch the document all the links are automatically resolved by OrientDB. This is the most important difference with any other Document Databases like MongoDB.
+The data in this model is stored inside documents. A document is a set of key/value pairs (also referred to as fields or properties) where a key allows access to its value. Values can hold primitive data types, embedded documents, or arrays of other values. Documents are not typically forced to have a schema which can be a benefit because they remain flexible and easy to modify. Documents are stored in collections enabling developers to group data as they decide. OrientDB uses the concepts of "[classes](Concepts.md#class)" and "[clusters](Clusters.md)" instead of "collections" for grouping documents. This provides several benefits that we will discuss in further sections of the documentation. OrientDB's Document model adds the concept of a "[LINK](Concepts.md#relationships)" as a relationship between documents. With OrientDB you can decide whether to embed documents or link to them directly. When you fetch the document all the links are automatically resolved by OrientDB. This is the most important difference with any other Document Database like MongoDB.
 
 The table below illustrates the comparison between the relational model, the document model, and the OrientDB document model:
 
@@ -29,7 +29,7 @@ A graph represents a network-like structure consisting of Vertices (also known a
    - link to outgoing Vertex (also known as tail)
    - label that defines the type of connection/relationship between head and tail vertex
 
-In addition to mandatory properties each vertex or edge can also hold a set of custom properties. These properties can be defined by users, which can make vertices and edges appear similar to documents. In the table below, you can find a comparison between the graph model, the relational data model, and the OrientDB graph model:
+In addition to mandatory properties, each vertex or edge can also hold a set of custom properties. These properties can be defined by users, which can make vertices and edges appear similar to documents. In the table below, you can find a comparison between the graph model, the relational data model, and the OrientDB graph model:
 
 | Relational Model | Graph Model            | OrientDB Graph Model                     |
 |------------------|------------------------|------------------------------------------|
@@ -39,7 +39,7 @@ In addition to mandatory properties each vertex or edge can also hold a set of c
 | Relationship     | Edge                   | Edge                                     |
 
 ## Key/Value Model
-This is the simplest model of the three. Everything in the database can be reached by a key, where the values can be simple and complex types. OrientDB supports Documents and Graph Elements as values allowing a richer model than the classic Key/Value one. Key/Value model provides "buckets" to group key/value pair in different containers. The most classic use cases with Key/Value Model are:
+This is the simplest model of the three. Everything in the database can be reached by a key, where the values can be simple and complex types. OrientDB supports Documents and Graph Elements as values allowing a richer model than the classic Key/Value one. The Key/Value model provides "buckets" to group key/value pairs in different containers. The most classic use cases with Key/Value Model are:
 - POST the value as payload of the HTTP call -> `/<bucket>/<key>`
 - GET the value as payload from the HTTP call -> `/<bucket>/<key>`
 - DELETE the value by Key, by calling the HTTP call -> `/<bucket>/<key>`
@@ -56,7 +56,7 @@ The table below illustrates the comparison between the relational model, the Key
 ## Object Model
 This model has been inherited by [Object Oriented programming](http://en.wikipedia.org/wiki/Object-oriented_programming) and supports **Inheritance** between types (sub-types extends the super-types), **Polymorphism** when you refer to a base class, and **Direct binding** from/to Objects used in programming languages.
 
-The table below illustrates the comparison between the relational model, the Object model and the OrientDB Object model:
+The table below illustrates the comparison between the relational model, the Object model, and the OrientDB Object model:
 
 | Relational Model | Object Model | OrientDB Object Model |
 |------------------|------------------|-------------------------|
