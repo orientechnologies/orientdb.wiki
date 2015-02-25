@@ -110,4 +110,4 @@ OrientDB supports variables managed in the context of the command/query. By defa
 |$history|The set of all the records traversed as a Set&lt;ORID&gt;|[TRAVERSE](SQL-Traverse.md)|1.1.0|
 
 
-To set custom variable use the [LET](http://code.google.com/p/orient/wiki/SQLQuery#LET_block) keyword.
+To set custom variable use the [LET](SQL-Query.md#let-block) keyword.
