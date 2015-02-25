@@ -69,7 +69,7 @@ The record never looses its identity unless is deleted. Once deleted its identit
 
 ### Record version
 
-Each record maintains its own version number that is incremented at every update. When a record is created, the version is zero. In optimistic transactions the version is checked in order to avoid conflicts at commit time.
+Each record maintains its own version number that is incremented at every update. In optimistic transactions the version is checked in order to avoid conflicts at commit time.
 
 ## Class
 
