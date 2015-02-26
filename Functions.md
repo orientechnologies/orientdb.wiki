@@ -81,8 +81,9 @@ This will return an HTTP 202 OK with an envelope containing the result of the ca
 
 You can call with HTTP GET method only functions declared as "idempotent". Use HTTP POST to call any functions.
 
-For more information, see [HTTP REST protocol](OrientDB-REST.md#function). To learn how to write server-side function for web applications, see [Server-Side functions](#Server-Side_functions).
+If you're executing the function using HTTP POST method, encode the content and set the HTTP request header to: `"Content-Type: application/json"`.
 
+For more information, see [HTTP REST protocol](OrientDB-REST.md#function). To learn how to write server-side function for web applications, see [Server-Side functions](#Server-Side_functions).
 
 
 ## Function return values in HTTP calls
