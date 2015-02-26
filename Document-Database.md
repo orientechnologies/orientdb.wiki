@@ -250,9 +250,9 @@ For more information look at the [available SQL commands](SQL.md).
 
 ## Traverse records
 
-Traversing is the operation to cross documents by links (relationships). OrientDB is a graph database so this operation is much much more efficient than executing a JOIN in the relational databases. To kwow more about traversing look at the [Java traverse API](Java-Traverse.md).
+Traversing is the operation to cross documents by links (relationships). OrientDB is a graph database so this operation is much much more efficient than executing a JOIN in the relational databases. To know more about traversing look at the [Java traverse API](Java-Traverse.md).
 
-The example below traverses, for each movies, all the connected records up to the 5th depth level.
+The example below traverses, for each movie, all the connected records up to the 5th depth level.
 ```java
 for (OIdentifiable id : new OTraverse()
               .field("in").field("out")
@@ -269,7 +269,7 @@ for (OIdentifiable id : new OTraverse()
 ```
 # Update a document
 
-Any persistent document can be updated using the Java API then calling the db.save() method, or by calling save() method against the document to synchronize the changes to the repository. Behaviour depends on the transaction begun if any. See [Transactions](Transactions.md).
+Any persistent document can be updated by using the Java API and then by calling the db.save() method.  Alternatively, you can call the document's save() method to synchronize the changes to the database. The behaviour depends on the transaction begun, if any.  See [Transactions](Transactions.md).
 ```java
 animal.field( "location", "Nairobi" );
 animal.save();
@@ -285,7 +285,7 @@ for (ODocument animal : database.browseClass("Animal")) {
 ```
 # Delete a document
 
-To delete a document call the delete() method against the document instance loaded. Behaviour depends by the transaction begun if any. See [Transactions](Transactions.md).
+To delete a document call the delete() method on the document instance that's loaded.  The behaviour depends on the transaction begun, if any.  See [Transactions](Transactions.md).
 ```java
 animal.delete();
 ```
@@ -296,22 +296,22 @@ for (ODocument animal : database.browseClass("Animal"))
 ```
 # Transactions
 
-Transactions are a practical way to group a set of operations all together. OrientDB supports [ACID](http://en.wikipedia.org/wiki/ACID) transactions so or all the operations succeed or no one. The database remains always consistent. For more information look at [Transactions](Transactions.md).
+Transactions are a practical way to group a set of operations together.  OrientDB supports [ACID](http://en.wikipedia.org/wiki/ACID) transactions so that all or none of the operations succeed.  The database always remains consistent.  For more information look at [Transactions](Transactions.md).
 
-Transactions are managed at database level. No nested transactions are supported. A database instance can have only one transaction running. The database's methods to handle transactions are:
-- **<code>begin()</code>** to start a new transaction. If a transaction was already running, it's rollbacked and a new one is begun
-- **<code>commit()</code>** makes changes persistent. If an error occurs during commit the transaction is rollbacked and a OTransactionException exception is raised
-- **<code>rollback()</code>** abort a transaction. All the changes will be lost
+Transactions are managed at the database level.  Nested transactions are currently not supported.  A database instance can only have one transaction running.  The database's methods to handle transactions are:
+- **<code>begin()</code>** to start a new transaction. If a transaction was already running, it's rolled back and a new one is begun.
+- **<code>commit()</code>** makes changes persistent. If an error occurs during commit the transaction is rolled back and an OTransactionException exception is raised.
+- **<code>rollback()</code>** aborts a transaction.  All the changes will be lost.
 
 ## Optimistic approach
 
-Current release only supports the [OPTIMISTIC transaction](Transactions.md#optimistic_transaction) where no lock is kept and all is checked at commit time. This improves concurrency but could throw a <code>OConcurrentModificationException</code> exception in case involved records were modified by concurrent clients/threads. In this case the client code can reload updated records and repeat the transaction.
+The current release of OrientDB only supports [OPTIMISTIC transactions](Transactions.md#optimistic_transaction) where no lock is kept and all operations are checked at commit time.  This improves concurrency but can throw an <code>OConcurrentModificationException</code> exception in the case where records are modified by concurrent clients or threads.  In this scenario, the client code can reload the updated records and repeat the transaction.
 
-Optimistic transaction keeps all the changes in memory at client-side level, so if you're a remote storage no messages are sent to the server until commit where all the changes will be transferred in block. This reduce network latency, speed-up the execution and increase the concurrency level. This is a big difference with the Relational DBMS where, during a transaction, changes are early sent to the server.
+Optimistic transactions keep all the changes in memory in the client.  If you're using remote storage no changes are sent to the server until <code>commit()</code> is called.  All the changes will be transferred in a block.  This reduces network latency, speeds-up the execution, and increases concurrency.  This is a big difference compared to most Relational DBMS where, during a transaction, changes are sent immediately to the server.
 
 ## Usage
 
-Transactions are committed only when the <code>commit()</code> method is called and no errors occur at commit time. The most common usage of transactions is to enclose all the database operations inside a try/finally block. On database closing ("finally" block) if a pending transaction is running it will be rollbacked qutomatically. Look at this example:
+Transactions are committed only when the <code>commit()</code> method is called and no errors occur.  The most common usage of transactions is to enclose all the database operations inside a <code>try/finally</code> block.  On closing of the database ("finally" block) if a pending transaction is running it will be rolled back automatically.  Look at this example:
 ```java
 ODatabaseDocumentTx db = new ODatabaseDocumentTx(url);
 db.open("admin", "admin");
@@ -326,19 +326,19 @@ try {
 ```
 # Index API
 
-Even though you can use [Indexes](Indexes.md) through SQL the best and most efficient way is using the Java API.
+Even though you can use [Indices](Indexes.md) via SQL, the best and most efficient way is to use the Java API.
 
-The main class to work against indexes is the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java). To get the implementation of the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java) use:
+The main class to use to work with indices is the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java). To get the implementation of the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java) use:
 ```java
 OIndexManager idxManager = database.getMetadata().getIndexManager();
 ```
-The Index Manager allows to manage the index life-cycle such as creation, deletion and retrieving of an index instance. The most common usage is against a single index. Get the reference to the index by using:
+The Index Manager allows you to manage the index life-cycle for creating, deleting, and retrieving an index instance.  The most common usage is with a single index.  You can get the reference to an index by using:
 ```java
 OIndex<?> idx = database.getMetadata().getIndexManager().getIndex("Profile.name");
 ```
-Where "Profile.name" is the index name. Note that by default OrientDB assigns the name as <code>&lt;class&gt;.&lt;property&gt;</code> for automatic indexes created against a class's property.
+Where "Profile.name" is the index name. Note that by default OrientDB assigns the name as <code>&lt;class&gt;.&lt;property&gt;</code> for automatic indices created against a class's property.
 
-The [OIndex](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndex.java) interface it's similar to a Java Map and provides methods to get, put, remove and count items. Examples of retrieving records using a UNIQUE index against the name and a NOTUNIQUE index against the gender:
+The [OIndex](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndex.java) interface is similar to a Java Map and provides methods to get, put, remove, and count items.  The following are examples of retrieving records using a UNIQUE index against a name field and a NOTUNIQUE index against a gender field:
 ```java
 OIndex<?> nameIdx = database.getMetadata().getIndexManager().getIndex("Profile.name");
 
@@ -354,7 +354,7 @@ Set<OIdentifiable> males = genderIdx.get( "male" );
 for( OIdentifiable male : males )
   printRecord( (ODocument) male.getRecord() );
 ```
-While automatic indexes are managed automatically by OrientDB hooks, the manual indexes can be used to store any value. To create a new entry use the <code>put()</code>:
+While automatic indices are managed automatically by OrientDB hooks, the manual indices can be used to store any value. To create a new entry use the <code>put()</code>:
 ```java
 OIndex<?> addressbook = database.getMetadata().getIndexManager().getIndex("addressbook");
 
