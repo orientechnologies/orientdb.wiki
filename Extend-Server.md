@@ -12,7 +12,7 @@ To customize the OrientDB server you have two powerful tools:
 
 To debug the server while you develop new feature follow [Debug the server](DB-Server.md#debug_the_server).
 
-# Handlers
+# Handlers (Server Plugins)
 
 **Handlers** are plug-ins and starts when OrientDB starts.
 
