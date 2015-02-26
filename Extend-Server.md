@@ -20,13 +20,13 @@ To create a new handler create the class and register it in the OrientDB server 
 
 ## Create the Handler class
 
-A Handler must implements the **[OServerHandler](http://www.google.com/codesearch/p?hl=en#Q2eMNvxgD0M/trunk/server/src/main/java/com/orientechnologies/orient/server/handler/OServerHandler.java&q=OServerHandler%20package:http://orient%5C.googlecode%5C.com&sa=N&cd=1&ct=rc)** interface or extends the **[OServerHandlerAbstract](http://www.google.com/codesearch/p?hl=en#Q2eMNvxgD0M/trunk/server/src/main/java/com/orientechnologies/orient/server/handler/OServerHandlerAbstract.java&q=OServerHandler%20package:http://orient%5C.googlecode%5C.com&d=10)** abstract class.
+A Handler must implements the OServerPlugin interface or extends the OServerPluginAbstract abstract class.
 
 Below an example of a handler that print every 5 seconds a message if the "log" parameters has been configured to be "true":
 ```java
 package orientdb.test;
 
-public class PrinterHandler extends OServerHandlerAbstract {
+public class PrinterHandler extends OServerPluginAbstract {
   private boolean	log = false;
 
   @Override
@@ -59,7 +59,7 @@ Once created register it to the server configuration in **orientdb-server-config
 ```xml
 <orient-server>
   <handlers>
-    <handler class="orientdb.test.DistributedRecordHook">
+    <handler class="orientdb.test.PrinterHandler">
       <parameters>
         <parameter name="log" value="true"/>
       </parameters>
@@ -272,5 +272,4 @@ To debug your plugin you can start your server in debug mode.
 |----|----|
 |Main class|`com.orientechnologies.orient.server.OServerMain`|
 |JVM parameters|`-server -DORIENTDB_HOME=/opt/orientdb -Dorientdb.www.path=src/site -Djava.util.logging.config.file=${ORIENTDB_HOME}/config/orientdb-server-log.properties -Dorientdb.config.file=${ORIENTDB_HOME}/config/orientdb-server-config.xml`|
-
 
