@@ -618,12 +618,13 @@ Response is different for synchronous and asynchronous request:
 Commits a transaction. This operation flushes all the pending changes to the server side.
 ```
 Request: (tx-id:int)(using-tx-log:byte)(tx-entry)*(0-byte indicating end-of-records)
+Where:
+-  tx-entry: (operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)(entry-content)
+ - entry-content for CREATE: (record-content:bytes)
+ - entry-content for UPDATE: (version:record-version)(content-changed:boolean)(record-content:bytes)
+ - entry-content for DELETE: (version:record-version)
+- using-tx-log: use TRUE by default to assure consistency. _NOTE: Disabling the log could speed up execution of transaction, but can't be rollbacked in case of error. This could bring also at inconsistency in indexes as well, because in case of duplicated keys the rollback is not called to restore the index status._
 
-  tx-entry: (operation-type:byte)(cluster-id:short)(cluster-position:long)(record-type:byte)(entry-content)
-
-    entry-content for CREATE: (record-content:bytes)
-    entry-content for UPDATE: (version:record-version)(content-changed:boolean)(record-content:bytes)
-    entry-content for DELETE: (version:record-version)
 
 Response: (created-record-count:int)[(client-specified-cluster-id:short)(client-specified-cluster-position:long)(created-cluster-id:short)(created-cluster-position:long)]*(updated-record-count:int)[(updated-cluster-id:short)(updated-cluster-position:long)(new-record-version:int)]*(count-of-collection-changes:int)[(uuid-most-sig-bits:long)(uuid-least-sig-bits:long)(updated-file-id:long)(updated-page-index:long)(updated-page-offset:int)]*
 ```
