@@ -75,7 +75,7 @@ Each record maintains its own version number that is incremented at every update
 
 A Class is a concept taken from the [Object Oriented paradigm](http://en.wikipedia.org/wiki/Object-oriented_programming). In OrientDB it defines a type of record. It's the closest concept to a Relational DBMS Table. Classes can be schema-less, schema-full, or mixed.
 
-A class can inherit from another, creating a tree of classes. [Inheritance](http://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) means that a sub-class extends a parent class, inheriting all its attributes.
+A class can inherit from another, creating a tree of classes. [Inheritance](http://en.wikipedia.org/wiki/Inheritance_%28object-oriented_programming%29) means that a sub-class extends a parent class, inheriting all its attributes.
 
 Each class has its own [clusters](Concepts.md#cluster). A class must have at least one cluster defined (its default cluster), but can support multiple ones. When you execute a query against a class, it's automatically propagated to all the clusters that are part of the class. When a new record is created, the cluster that is selected to store it is picked by using a [configurable strategy](Cluster-Selection.md). 
 
