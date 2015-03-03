@@ -71,6 +71,7 @@ alter property Client.created default sysdate()
 ### Set a unique id can never change
 ```java
 alter property Client.id default uuid() readonly
+alter property Client.id readonly true
 ```
 
 To create a property use the [Create Property](SQL-Create-Property.md) command, to remove a property use the [Drop Property](SQLRemoveProperty.md) command.
