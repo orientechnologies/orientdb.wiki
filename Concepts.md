@@ -23,13 +23,9 @@
 
 A record is the smallest unit that can be loaded from and stored into the database.
 
-### Record types
+### Document
 
-There are several types of records.
-
-#### Document
-
-Documents are the most flexible record available in OrientDB. They are softly typed and are defined by schema classes with defined constraints, but can also be used in schema-less mode. Documents handle fields in a flexible way. A Document can be easily imported and exported in JSON format. Below is an example of a Document in JSON format:
+Documents are the most flexible record type available in OrientDB. They are softly typed and are defined by schema classes with defined constraints but can also be used in schema-less mode. Documents handle fields in a flexible way. A Document can easily be imported and exported in JSON format. Below is an example of a Document in JSON:
 
 ```json
 {
@@ -48,10 +44,6 @@ Documents are the most flexible record available in OrientDB. They are softly ty
 ```
 OrientDB Documents support complex [relationships](Concepts.md#relationships). From a programmer's perspective this can be seen as a sort of persistent Map<String,Object>.
 
-#### Flat
-
-Records are strings. No fields are supported, no indexing, no schema.
-
 ### RecordID
 
 In OrientDB, each record has an auto assigned Unique ID. The RecordID (or RID) is composed in this way:
@@ -60,7 +52,7 @@ In OrientDB, each record has an auto assigned Unique ID. The RecordID (or RID) i
 ```
 
 Where:
-- cluster is the cluster id. Positive numbers mean persistent records. Negative numbers mean temporary records, like those used in result sets for queries that use projections.
+- cluster is the cluster id. Positive numbers indicate persistent records. Negative numbers indicate temporary records, like those used in result sets for queries that use projections.
 - position is the absolute position of the record inside a cluster.
 
 *NOTE: The prefix character # is mandatory to recognize a RecordID.*
