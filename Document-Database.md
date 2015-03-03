@@ -328,7 +328,7 @@ try {
 
 Even though you can use [Indices](Indexes.md) via SQL, the best and most efficient way is to use the Java API.
 
-The main class to use to work with indices is the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java). To get the implementation of the [IndexManager](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndexManager.java) use:
+The main class to use to work with indices is the [IndexManager](http://www.orientechnologies.com/javadoc/latest/com/orientechnologies/orient/core/index/OIndexManager.html). To get the implementation of the [IndexManager](http://www.orientechnologies.com/javadoc/latest/com/orientechnologies/orient/core/index/OIndexManager.html) use:
 ```java
 OIndexManager idxManager = database.getMetadata().getIndexManager();
 ```
@@ -338,7 +338,7 @@ OIndex<?> idx = database.getMetadata().getIndexManager().getIndex("Profile.name"
 ```
 Where "Profile.name" is the index name. Note that by default OrientDB assigns the name as <code>&lt;class&gt;.&lt;property&gt;</code> for automatic indices created against a class's property.
 
-The [OIndex](http://code.google.com/p/orient/source/browse/trunk/core/src/main/java/com/orientechnologies/orient/core/index/OIndex.java) interface is similar to a Java Map and provides methods to get, put, remove, and count items.  The following are examples of retrieving records using a UNIQUE index against a name field and a NOTUNIQUE index against a gender field:
+The [OIndex](http://www.orientechnologies.com/javadoc/latest/com/orientechnologies/orient/core/index/OIndex.html) interface is similar to a Java Map and provides methods to get, put, remove, and count items.  The following are examples of retrieving records using a UNIQUE index against a name field and a NOTUNIQUE index against a gender field:
 ```java
 OIndex<?> nameIdx = database.getMetadata().getIndexManager().getIndex("Profile.name");
 
