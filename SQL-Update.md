@@ -25,7 +25,7 @@ Where:
 - **LOCK** specifies how the record is locked between the load and the update. It can be a value between:
  - *DEFAULT*, no lock. In case of concurrent update, the MVCC throws an exception
  - *RECORD*, locks the record during the update
-- **UPSERT** updates a record if it already exists, or inserts a new record if it does not, all in a single statement. This avoids the need to execute 2 commands, one for the query and a conditional insert/update. UPSERT requires a WHERE clause and a class target
+- **UPSERT** updates a record if it already exists, or inserts a new record if it does not, all in a single statement. This avoids the need to execute 2 commands, one for the query and a conditional insert/update. UPSERT requires a WHERE clause and a class target. There are limitation on usage of UPSERT. See below.
 - **RETURN** specifies what to return as ```<returning>```. If ```<returning-expression>``` is specified (optional) and returning is BEFORE or AFTER, then the expression value is returned instead of record. ```<returning>``` can be a value between:
  - **COUNT**, the default, returns the number of updated records
  - **BEFORE**, returns the records before the update
@@ -38,6 +38,13 @@ Note that [RecordID](Concepts.md#recordid) must be prefixed with '#'. Example: #
 
 To know more about conditions, take a look at [WHERE conditions](SQL-Where.md).
 
+## Limitation on usage of UPSERT clause
+UPSERT guarantee the atomicity only if a UNIQUE index is created and the lookup on index is done by where condition. 
+
+In this example a unique index on Client.id must be present to guarantee uniqueness on concurrent operations:
+```sql
+update client set id = 23 upsert where id = 23
+```
 ## Examples
 
 ### Example 1: Change the value of a field
