@@ -13,9 +13,9 @@ This wiki is the main source of documentation for developers working with (or co
 |[First Steps](http://www.orientechnologies.com/docs/last/orientdb.wiki/Tutorial-Introduction-to-the-NoSQL-world.html) | [Inheritance](http://www.orientechnologies.com/docs/last/orientdb.wiki/Inheritance.html) | [HTTP API](http://www.orientechnologies.com/docs/last/orientdb.wiki/OrientDB-REST.html) |
 |[Troubleshooting](http://www.orientechnologies.com/docs/last/orientdb.wiki/Troubleshooting.html) |[Security](http://www.orientechnologies.com/docs/last/orientdb.wiki/Security.html)| [Java API](http://www.orientechnologies.com/docs/last/orientdb.wiki/Java-API.html)|
 |[Enterprise Edition](http://www.orientechnologies.com/docs/last/orientdb.wiki/Enterprise-Edition.html)| [Indexes](http://www.orientechnologies.com/docs/last/orientdb.wiki/Indexes.html) | [NodeJS](https://github.com/codemix/oriento)|
-| | [ACID Transactions](http://www.orientechnologies.com/docs/last/orientdb.wiki/Transactions.html) | [PHP](https://github.com/AntonTerekhov/OrientDB-PHP) |
-| | [Functions](http://www.orientechnologies.com/docs/last/orientdb.wiki/Functions.html) | [Javascript](http://www.orientechnologies.com/docs/last/orientdb.wiki/Javascript-Driver.html)|
-| | [Caching Levels](http://www.orientechnologies.com/docs/last/orientdb.wiki/Caching.html) | [Scala](http://www.orientechnologies.com/docs/last/orientdb.wiki/Scala-Language.html) | 
+| | [ACID Transactions](http://www.orientechnologies.com/docs/last/orientdb.wiki/Transactions.html) | [PHP](https://github.com/orientechnologies/PhpOrient) |
+| | [Functions](http://www.orientechnologies.com/docs/last/orientdb.wiki/Functions.html) | [Python](https://github.com/orientechnologies/pyorient)|
+| | [Caching Levels](http://www.orientechnologies.com/docs/last/orientdb.wiki/Caching.html) | [.NET](https://github.com/orientechnologies/OrientDB-NET.binary) | 
 | | [Common Use Cases](http://www.orientechnologies.com/docs/last/orientdb.wiki/Use-Cases.html) | [Other Drivers](http://www.orientechnologies.com/docs/last/orientdb.wiki/Programming-Language-Bindings.html) |
 | | | [Network Binary Protocol](http://www.orientechnologies.com/docs/last/orientdb.wiki/Network-Binary-Protocol.html) |
 | | | [Javadocs](http://www.orientechnologies.com/javadoc/latest/) |
