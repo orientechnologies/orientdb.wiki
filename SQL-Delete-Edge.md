@@ -8,6 +8,10 @@ This command deletes one or more edges from the database. Use this command if yo
 DELETE EDGE <rid>|FROM <rid>|TO <rid>|[<class>] [WHERE <conditions>]> [LIMIT <MaxRecords>]
 ```
 
+Since 2.1 also
+DELETE EDGE "[" <rid> ("," <rid> )* "]"
+
+
 The [WHERE](SQL-Where.md) clause is common to the other SQL commands.
 
 # History and Compatibility
