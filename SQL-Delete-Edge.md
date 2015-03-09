@@ -9,7 +9,7 @@ DELETE EDGE <rid>|FROM <rid>|TO <rid>|[<class>] [WHERE <conditions>]> [LIMIT <Ma
 ```
 
 Since 2.1 also
-DELETE EDGE "[" <rid> ("," <rid> )* "]"
+DELETE EDGE "[" &lt;rid&gt; ("," &lt;rid&gt; )* "]"
 
 
 The [WHERE](SQL-Where.md) clause is common to the other SQL commands.
