@@ -5,12 +5,7 @@ This command deletes one or more edges from the database. Use this command if yo
 ## Syntax
 
 ```sql
-DELETE EDGE <rid>|FROM <rid>|TO <rid>|[<class>] [WHERE <conditions>]> [LIMIT <MaxRecords>]
-```
-
-Since 2.1 also
-```sql
-DELETE EDGE [<rid> (, <rid>)*]
+DELETE EDGE <rid>|[<rid> (, <rid>)*]|FROM <rid>|TO <rid>|[<class>] [WHERE <conditions>]> [LIMIT <MaxRecords>]
 ```
 
 The [WHERE](SQL-Where.md) clause is common to the other SQL commands.
@@ -18,7 +13,10 @@ The [WHERE](SQL-Where.md) clause is common to the other SQL commands.
 # History and Compatibility
 - 1.1: first version
 - 1.4: the command uses the Blueprints API under the hood, so if you're working in Java using the OGraphDatabase API you could experience in some difference how edges are managed. To force the command to work with the "old" API change the GraphDB settings described in [Graph backward compatibility](SQL-Alter-Database.md#use-graphdb-created-with-releases-before-14)
-
+- 2.1:
+```sql
+DELETE EDGE [<rid> (, <rid>)*]
+```
 # Examples
 
 Delete edges where date is a property which might exist in one of more edges between the two vertices:
