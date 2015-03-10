@@ -64,6 +64,10 @@ Vert.x is a lightweight, high performance application platform for the JVM that'
 
 ------
 
+# [Chef](https://supermarket.chef.io/cookbooks/orientdb)
+
+------
+
 <a href="http://tomcat.apache.org"><img width="100" align="left" src="http://tomcat.apache.org/images/tomcat.gif" /></a>
 <br>
 [Apache Tomcat realm](http://wiki.apache.org/tomcat/OrientDBRealm) plugin by [Jonathan Tellier](mailto:jonathan.tellier@gmail.com)
