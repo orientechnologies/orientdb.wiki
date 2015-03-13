@@ -55,7 +55,7 @@ Example:
 
 ```json
 {
-  "@type"  : "d"
+  "@type"  : "d",
   "Name"   : "Test",
   "Data"   : { "@type": "d",
                "value": 0 },
