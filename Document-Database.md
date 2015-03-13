@@ -202,6 +202,61 @@ database.command(
 
 Asynchronous queries are useful to manage big result sets because don't allocate memory to collect results.
 
+### Non-Blocking query (since v2.1)
+
+Both Synchronous and Asynchronous queries are blocking, that means that the first instruction you have after db.query() or db.command().execute() will be executed only after you received all the result-set or last callback was invoked. 
+OrientDB also supports non-blocking queries. The API is very similar to asynchronous queries (you have a callback that is invoked for every record in the result-set), but the behavior is completely different: the execution of your current thread continues without blocking on the db.query() or db.command().execute(), and the callback is invoked by a different thread. That means that in the meantime you can close your db instance and keep on receiving callbacks from the query result.
+
+```java
+Future future = database.command(new OSQLNonBlockingQuery<Object>("select * from animal where name = 'Gipsy'",
+    new OCommandResultListener() {
+      resultCount = 0;
+      @Override
+      public boolean result(Object iRecord) {
+        resultCount++;
+        ODocument doc = (ODocument) iRecord;
+        // DO SOMETHING WITH THE DOCUMENT
+
+        System.out.println("callback "+resultCount+" invoked");
+        return resultCount > 20 ? false : true;
+      }
+
+      @Override
+      public void end() {
+      }
+    })).execute();
+
+System.out.println("query executed");
+
+future.get();
+```
+
+the result of this snippet of code will be something like
+
+```
+query executed
+callback 0 invoked
+callback 1 invoked
+callback 2 invoked
+callback 3 invoked
+callback 4 invoked
+```
+
+but it could also be 
+
+```
+callback 0 invoked
+callback 1 invoked
+query executed
+callback 2 invoked
+callback 3 invoked
+callback 4 invoked
+```
+
+depending on race conditions on the two parallel threads (the one that fires query execution and then continues with "query executed", and the other one that invokes callbacks).
+
+```future.get();``` is a blocking call that returns only after last callback invocation (you can avoid this if you don't need to know when the query terminates).
+
 ### Prepared query
 
 Prepared query are quite similar to the Prepared Statement of JDBC. Prepared queries are pre-parsed so on multiple execution of the same query are faster than classic SQL queries. Furthermore the pre-parsing doesn't allow SQL Injection.
