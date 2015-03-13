@@ -107,6 +107,9 @@ The supported special types are:
 - 'm' for linkmap
 - 'g' for linkbag
 
+## Keep-Alive
+
+*Attention*: OrientDB HTTP API utilizes [Keep-Alive](http://en.wikipedia.org/wiki/HTTP_persistent_connection) feature for better performance: the TCP/IP socket is kept open avoiding the creation of a new one for each command. If you need to re-authenticate, open a new connection avoiding to reuse the already open one. To force closing put "Connection: close" in the request header.
 
 # HTTP commands #
 
