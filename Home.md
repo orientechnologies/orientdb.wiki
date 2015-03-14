@@ -1,8 +1,8 @@
 # What are you looking for?
-## [OrientDB Documentation](http://www.orientechnologies.com/docs/last/index.html)
-## [OrientDB Documentation sources (wiki)](https://github.com/orientechnologies/orientdb-docs/wiki)
+### [OrientDB Documentation](http://www.orientechnologies.com/docs/last/index.html)
+### [OrientDB Documentation sources (wiki)](https://github.com/orientechnologies/orientdb-docs/wiki)
 
-### Resources
+### Additional Resources
 - [User Group](http://www.orientechnologies.com/active-user-community) - Have question, troubles, problems?
 - [Professional Support](http://orientechnologies.com/support)
 - [Training](http://orientechnologies.com/training) - Training and classes.
