@@ -14,6 +14,3 @@
 
 ![image](http://www.orientdb.org/images/orientdb_logo_mid.png)
 
---------
-## Sponsors
-
