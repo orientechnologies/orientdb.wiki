@@ -6,8 +6,8 @@
 - [User Group](http://orientdb.com/active-user-community) - Have question, troubles, problems?
 - [Professional Support](http://orientechnologies.com/support)
 - [Training](http://orientechnologies.com/training) - Training and classes.
-- [Events](http://orientdb.com/events) - Follow OrientDB at the next event!
-- [Team](http://orientdb.com/docs/last/Team.html) - Meet the team behind OrientDB
+- [Events](http://orientdb.com/event) - Follow OrientDB at the next event!
+- [Team](http://orientdb.com/team) - Meet the team behind OrientDB
 - [Contribute](http://orientdb.com/docs/last/Contribute-to-OrientDB.html) - Contribute to the project.
 - [Who is using OrientDB?](http://orientdb.com/customers) - Clients using OrientDB in production.
 
