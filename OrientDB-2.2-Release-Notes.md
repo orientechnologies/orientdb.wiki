@@ -10,8 +10,8 @@ Not yet released
 
 ### High Availability
 
-- Under certain conditions, synchronization of a node was failing - Issues [6999](https://github.com/orientechnologies/orientdb/issues/6999) and [7073](https://github.com/orientechnologies/orientdb/issues/7073)
-
+- Under certain conditions, synchronization of a node was failing - Issues [#6999](https://github.com/orientechnologies/orientdb/issues/6999) and [#7073](https://github.com/orientechnologies/orientdb/issues/7073)
+- An "ODistributedStartupException: Error on registering local node on cluster" was happening when starting a cluster node from a system where Java 7 (instead of 8) was installed. Compatibility with Java 7 has now been restored - Issue [#7059](https://github.com/orientechnologies/orientdb/issues/7059)
 
 ## 2.2.15 - January 19, 2017
 
@@ -58,7 +58,7 @@ Not yet released
 - A refresh issue has been fixed when editing a Vertex: created edges were not shown even if correctly created - [Issue #325](https://github.com/orientechnologies/orientdb-studio/issues/325)
 - Backticks are now used in all Studio-generated queries - [Issue #366](https://github.com/orientechnologies/orientdb-studio/issues/366)
 - "Source" and "Target" vertex frames are now shown when editing an Edge, instead of the "In Edges" and "Out Edges" frames - [Issue #435](https://github.com/orientechnologies/orientdb-studio/issues/435)
-- When moving from the "Graph Editor" tab to another tab, and then returning to the Graph Editor, the previous query was lost. Now it appears again, like the graph. When logging into another database, the graph of the previous database was loaded. Now it is not loaded anymore - [Issue 6923](https://github.com/orientechnologies/orientdb/issues/6923)
+- When moving from the "Graph Editor" tab to another tab, and then returning to the Graph Editor, the previous query was lost. Now it appears again, like the graph. When logging into another database, the graph of the previous database was loaded. Now it is not loaded anymore - [Issue #6923](https://github.com/orientechnologies/orientdb/issues/6923)
 - Edges were not visualized in the Graph Editor if queried directly through a query like `SELECT * FROM E` - [Issue #7039]( https://github.com/orientechnologies/orientdb/issues/7039)
  
 #### Supportability
