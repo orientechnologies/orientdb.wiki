@@ -6,7 +6,11 @@ Not yet released
 
 #### Core 
 
- - fixed bug on dirty management during delete using record api
+- Fixed bug on dirty management during delete using record api
+
+### High Availability
+
+- Under certain conditions, synchronization of a node was failing - Issues [6999](https://github.com/orientechnologies/orientdb/issues/6999) and [7073](https://github.com/orientechnologies/orientdb/issues/7073)
 
 
 ## 2.2.15 - January 19, 2017
