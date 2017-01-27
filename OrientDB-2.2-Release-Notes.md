@@ -5,8 +5,12 @@ Not yet released
 ### Bugs Fixed
 
 #### Core 
-
+- Fixed Issue on binary compare of dates #8227
+- Changed create callback parameter of async save for receive the valid new rid instead of invalid presave rid, issue #7105
 - Fixed bug on dirty management during delete using record api
+
+#### Graph
+- Fixed regression during vertex delete that caused stale pointers #7118
 
 ### High Availability
 
