@@ -6,18 +6,18 @@ Not yet released
 
 #### Studio
 
-- A new OrientDB logo that includes the text "Community" or "Enterprise" is now shown according to the OrientDB Edition in use - Issues [#407](https://github.com/orientechnologies/orientdb-studio/issues/407)
+- A new OrientDB logo that includes the text "Community" or "Enterprise" is now shown according to the OrientDB Edition in use - [Issue #407](https://github.com/orientechnologies/orientdb-studio/issues/407)
 
 ### Bugs Fixed
 
 #### Core 
-- Fixed Issue on binary compare of dates #8227
-- Changed create callback parameter of async save for receive the valid new rid instead of invalid presave rid, issue #7105
+- Fixed Issue on binary compare of dates - Internal Issue #8227
+- Changed create callback parameter of async save for receive the valid new rid instead of invalid presave rid - [Issue #7105](https://github.com/orientechnologies/orientdb/issues/7105)
 - Fixed bug on dirty management during delete using record api
 
 #### Graph
-- Fixed regression introduced in 2.2.15 during vertex delete that caused stale pointers #7118
-- Fixed graph query of properties with kebab-case issue #7128
+- Fixed regression introduced in 2.2.15 during vertex delete that caused stale pointers - [Issue #7118](https://github.com/orientechnologies/orientdb/issues/7118)
+- Fixed graph query of properties with kebab-case issue - [Issue #7128](https://github.com/orientechnologies/orientdb/issues/7128)
 
 #### ETL
 - Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured  [Issue #7109](https://github.com/orientechnologies/orientdb/issues/7109) and [Issue #7119](https://github.com/orientechnologies/orientdb/issues/7119)
