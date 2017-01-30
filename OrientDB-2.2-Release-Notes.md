@@ -2,6 +2,13 @@
 
 Not yet released
 
+### Functionality Added or Changed
+
+#### Studio
+
+- A new OrientDB logo that includes the text "Community" or "Enterprise" is now shown according to the OrientDB Edition in use - Issues [#407](https://github.com/orientechnologies/orientdb-studio/issues/407)
+
+
 ### Bugs Fixed
 
 #### Core 
@@ -12,14 +19,15 @@ Not yet released
 #### Graph
 - Fixed regression during vertex delete that caused stale pointers #7118
 
-### ETL
+#### ETL
 - Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured  [#7109](https://github.com/orientechnologies/orientdb/issues/7109) and  [#7119](https://github.com/orientechnologies/orientdb/issues/7119)
 
 
-### Lucene
+#### Lucene
 - Add to indexes new metadata fields _CLASS and _CLUSTER to enable partitioned queries: [#6594](https://github.com/orientechnologies/orientdb/issues/6594)
 
-### High Availability
+
+#### High Availability
 
 - Under certain conditions, synchronization of a node was failing - Issues [#6999](https://github.com/orientechnologies/orientdb/issues/6999) and [#7073](https://github.com/orientechnologies/orientdb/issues/7073)
 - An "ODistributedStartupException: Error on registering local node on cluster" was happening when starting a cluster node from a system where Java 7 (instead of 8) was installed. Compatibility with Java 7 has now been restored - Issue [#7059](https://github.com/orientechnologies/orientdb/issues/7059)
