@@ -15,6 +15,10 @@ Not yet released
 ### ETL
 - Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured #7109 and #7119
 
+
+### Lucene
+- Add to indexes new metadata fields _CLASS and _CLUSTER to enable partitioned queries: #6594
+
 ### High Availability
 
 - Under certain conditions, synchronization of a node was failing - Issues [#6999](https://github.com/orientechnologies/orientdb/issues/6999) and [#7073](https://github.com/orientechnologies/orientdb/issues/7073)
