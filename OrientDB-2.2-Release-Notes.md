@@ -13,11 +13,11 @@ Not yet released
 - Fixed regression during vertex delete that caused stale pointers #7118
 
 ### ETL
-- Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured #7109 and #7119
+- Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured  [#7109](https://github.com/orientechnologies/orientdb/issues/7109) and  [#7119](https://github.com/orientechnologies/orientdb/issues/7119)
 
 
 ### Lucene
-- Add to indexes new metadata fields _CLASS and _CLUSTER to enable partitioned queries: #6594
+- Add to indexes new metadata fields _CLASS and _CLUSTER to enable partitioned queries: [#6594](https://github.com/orientechnologies/orientdb/issues/6594)
 
 ### High Availability
 
