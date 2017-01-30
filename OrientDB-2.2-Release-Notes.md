@@ -27,7 +27,7 @@ Not yet released
 
 #### Studio
 
-- Fulltext Lucene Index was being created as SBTREE - [Issue #422](https://github.com/orientechnologies/orientdb-studio/issues/442)
+- Fulltext Lucene Index was being created as SBTREE - [Issue #442](https://github.com/orientechnologies/orientdb-studio/issues/442)
 
 #### High Availability
 
