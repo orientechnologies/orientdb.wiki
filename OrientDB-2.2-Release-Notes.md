@@ -16,7 +16,8 @@ Not yet released
 - Fixed bug on dirty management during delete using record api
 
 #### Graph
-- Fixed regression during vertex delete that caused stale pointers #7118
+- Fixed regression introduced in 2.2.15 during vertex delete that caused stale pointers #7118
+- Fixed graph query of properties with kebab-case issue #7128
 
 #### ETL
 - Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured  [Issue #7109](https://github.com/orientechnologies/orientdb/issues/7109) and [Issue #7119](https://github.com/orientechnologies/orientdb/issues/7119)
