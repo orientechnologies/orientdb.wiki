@@ -23,15 +23,17 @@ Not yet released
 
 #### ETL
 
-- Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured  [Issue #7109](https://github.com/orientechnologies/orientdb/issues/7109) and [Issue #7119](https://github.com/orientechnologies/orientdb/issues/7119)
+- Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured - [Issue #7109](https://github.com/orientechnologies/orientdb/issues/7109) and [Issue #7119](https://github.com/orientechnologies/orientdb/issues/7119)
 
 #### Lucene
 
-- Add to indexes new metadata fields _CLASS and _CLUSTER to enable partitioned queries: [Issue #6594](https://github.com/orientechnologies/orientdb/issues/6594)
+- Add to indexes new metadata fields _CLASS and _CLUSTER to enable partitioned queries - [Issue #6594](https://github.com/orientechnologies/orientdb/issues/6594)
 
 #### Studio
 
 - Fulltext Lucene Index was being created as SBTREE - [Issue #442](https://github.com/orientechnologies/orientdb-studio/issues/442)
+- 'SEVER' was added as log type in the Studio Servers Management's Logs tab - Internal Issue #8176
+- Edge properties were ignored when creating a new edge by clicking on a vertex from the Graph Editor - [Issue #438](https://github.com/orientechnologies/orientdb-studio/issues/438)
 
 #### High Availability
 
@@ -41,7 +43,7 @@ Not yet released
 
 #### Scripts
 
-- on console.sh split memory option and ssl options [#7084](https://github.com/orientechnologies/orientdb/issues/7084)
+- On console.sh split memory option and ssl options - [Issue #7084](https://github.com/orientechnologies/orientdb/issues/7084)
 
 
 ## 2.2.15 - January 19, 2017
