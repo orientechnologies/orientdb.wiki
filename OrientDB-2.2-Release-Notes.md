@@ -42,6 +42,8 @@ Not yet released
 #### Scripts
 
 - on console.sh split memory option and ssl options [#7084](https://github.com/orientechnologies/orientdb/issues/7084)
+
+
 ## 2.2.15 - January 19, 2017
 
 ### Functionality Added or Changed
