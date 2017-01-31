@@ -11,18 +11,22 @@ Not yet released
 ### Bugs Fixed
 
 #### Core 
+
 - Fixed Issue on binary compare of dates - Internal Issue #8227
 - Changed create callback parameter of async save for receive the valid new rid instead of invalid presave rid - [Issue #7105](https://github.com/orientechnologies/orientdb/issues/7105)
 - Fixed bug on dirty management during delete using record api
 
 #### Graph
+
 - Fixed regression introduced in 2.2.15 during vertex delete that caused stale pointers - [Issue #7118](https://github.com/orientechnologies/orientdb/issues/7118)
 - Fixed graph query of properties with kebab-case issue - [Issue #7128](https://github.com/orientechnologies/orientdb/issues/7128)
 
 #### ETL
+
 - Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured  [Issue #7109](https://github.com/orientechnologies/orientdb/issues/7109) and [Issue #7119](https://github.com/orientechnologies/orientdb/issues/7119)
 
 #### Lucene
+
 - Add to indexes new metadata fields _CLASS and _CLUSTER to enable partitioned queries: [Issue #6594](https://github.com/orientechnologies/orientdb/issues/6594)
 
 #### Studio
@@ -34,6 +38,10 @@ Not yet released
 - Under certain conditions, synchronization of a node was failing - Issues [#6999](https://github.com/orientechnologies/orientdb/issues/6999) and [#7073](https://github.com/orientechnologies/orientdb/issues/7073)
 - An "ODistributedStartupException: Error on registering local node on cluster" was happening when starting a cluster node from a system where Java 7 (instead of 8) was installed. Compatibility with Java 7 has now been restored - [Issue #7059](https://github.com/orientechnologies/orientdb/issues/7059)
 
+
+#### Scripts
+
+- on console.sh split memory option and ssl options [#7084](https://github.com/orientechnologies/orientdb/issues/7084)
 ## 2.2.15 - January 19, 2017
 
 ### Functionality Added or Changed
