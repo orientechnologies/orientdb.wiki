@@ -21,6 +21,10 @@ Not yet released
 - Fixed regression introduced in 2.2.15 during vertex delete that caused stale pointers - [Issue #7118](https://github.com/orientechnologies/orientdb/issues/7118)
 - Fixed graph query of properties with kebab-case issue - [Issue #7128](https://github.com/orientechnologies/orientdb/issues/7128)
 
+#### SQL
+
+- SQL UUID function was returnng a Java Object instead of a String - [Issue 7116](https://github.com/orientechnologies/orientdb/issues/7116)
+
 #### ETL
 
 - Fixed NPE when database type is graph and `"dbAutoDropIfExists": true` is configured - [Issue #7109](https://github.com/orientechnologies/orientdb/issues/7109) and [Issue #7119](https://github.com/orientechnologies/orientdb/issues/7119)
