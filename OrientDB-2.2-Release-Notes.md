@@ -15,6 +15,7 @@ Not yet released
 #### HA
 
 - More verbose logs when the download of a database is skipped because autoDeploy=false
+- Removed, by default, the ping to Hazelcast servers
 
 ### Bugs Fixed
 
@@ -54,7 +55,7 @@ Not yet released
 
 - Under certain conditions, synchronization of a node was failing - Issues [#6999](https://github.com/orientechnologies/orientdb/issues/6999) and [#7073](https://github.com/orientechnologies/orientdb/issues/7073)
 - An "ODistributedStartupException: Error on registering local node on cluster" was happening when starting a cluster node from a system where Java 7 (instead of 8) was installed. Compatibility with Java 7 has now been restored - [Issue #7059](https://github.com/orientechnologies/orientdb/issues/7059)
-
+- Fixed stall in case the current database is newer than the one in the cluster
 
 #### Scripts
 
