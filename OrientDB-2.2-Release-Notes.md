@@ -24,6 +24,7 @@ Not yet released
 #### SQL
 
 - SQL UUID function was returnng a Java Object instead of a String - [Issue 7116](https://github.com/orientechnologies/orientdb/issues/7116)
+- Fixed a NPE on gremlin() function execution with invalid input - [Issue 5714](https://github.com/orientechnologies/orientdb/issues/5714)
 
 #### ETL
 
