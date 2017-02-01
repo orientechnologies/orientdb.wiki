@@ -8,9 +8,13 @@ Not yet released
 
 - A new OrientDB logo that includes the text "Community" or "Enterprise" is now shown according to the OrientDB Edition in use - [Issue #407](https://github.com/orientechnologies/orientdb-studio/issues/407)
 
-### Scripts
+#### Scripts
 
 - "logs" command has been added in orientdb.sh - [Community Contribution #7130](https://github.com/orientechnologies/orientdb/pull/7130)
+
+#### HA
+
+- More verbose logs when the download of a database is skipped because autoDeploy=false
 
 ### Bugs Fixed
 
