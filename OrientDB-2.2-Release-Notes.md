@@ -1,6 +1,4 @@
-## 2.2.16 
-
-Not yet released
+## 2.2.16 - February 02, 2017
 
 ### Functionality Added or Changed
 
