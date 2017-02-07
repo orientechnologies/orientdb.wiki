@@ -2,6 +2,10 @@
 
 Not yet released
 
+#### Core
+Fixed regression on document constructors, [Issue #7150](https://github.com/orientechnologies/orientdb/issues/7150)
+
+
 ## 2.2.16 - February 02, 2017
 
 ### Functionality Added or Changed
