@@ -2,10 +2,30 @@
 
 Not yet released
 
+### Functionality Added or Changed
+
 #### Core
-Fixed regression on document constructors, [Issue #7150](https://github.com/orientechnologies/orientdb/issues/7150)  
-Fixed minor issue on class description management in remote, [Issue #7065](https://github.com/orientechnologies/orientdb/issues/7065)  
-Fixed http double response generation bug.
+
+- Cluster compaction was implemented
+
+#### Scripts
+
+- New 'delay' option in stresstester script
+
+### Bugs Fixed
+
+#### Core
+- Fixed regression on document constructors - [Issue #7150](https://github.com/orientechnologies/orientdb/issues/7150)  
+- Fixed minor issue on class description management in remote - [Issue #7065](https://github.com/orientechnologies/orientdb/issues/7065)  
+- Fixed http double response generation bug
+
+#### SQL
+- Fixed a bug in the MATCH statement when 'optional' attribute was being used on empty vertex classes - Internal Issue #8289
+
+#### JDBC
+
+- - [Issue #7126](https://github.com/orientechnologies/orientdb/issues/7126)
+
 
 ## 2.2.16 - February 02, 2017
 
