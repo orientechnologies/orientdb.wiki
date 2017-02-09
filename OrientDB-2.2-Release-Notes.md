@@ -28,6 +28,8 @@ Not yet released
 
 - - [Issue #7126](https://github.com/orientechnologies/orientdb/issues/7126)
 
+#### HA
+- Fixed ConcurrentModificationException when requesting the database size - [Issue #7149](https://github.com/orientechnologies/orientdb/issues/7149)
 
 ## 2.2.16 - February 02, 2017
 
