@@ -26,7 +26,7 @@ Not yet released
 #### SQL
 - Fixed a bug in the MATCH statement when 'optional' attribute was being used on empty vertex classes - Internal Issue #8289
 
-#### GraphDB
+#### Graph
 
 Fixed validation not triggered correctly in case of transactional graph, [Issue #7144](https://github.com/orientechnologies/orientdb/issues/7144)
 Fixed undo in case of validation exception, [Issue #7145] (https://github.com/orientechnologies/orientdb/issues/7145)
