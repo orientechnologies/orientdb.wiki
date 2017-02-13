@@ -20,6 +20,7 @@ Not yet released
 - Fixed http double response generation bug - [Issue #6474](https://github.com/orientechnologies/orientdb/issues/6474)
 - In very rare cases, during a record update, if the difference between the free space available in the page that will be used to contain the record and the size of the record itself is less than three (freeSapce - recordSize < 3) a record could be truncated. Now fixed - [Issue #7151]
 (https://github.com/orientechnologies/orientdb/issues/7151)
+- Fixed lost of index's metadata when reopened after a complete rebuil [Issue #7125](https://github.com/orientechnologies/orientdb/issues/7125)
 
 #### SQL
 - Fixed a bug in the MATCH statement when 'optional' attribute was being used on empty vertex classes - Internal Issue #8289
