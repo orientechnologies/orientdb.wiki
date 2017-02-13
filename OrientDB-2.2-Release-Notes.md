@@ -11,6 +11,7 @@ Not yet released
 #### Scripts
 
 - New 'delay' option in stresstester script
+- Increase the default heap size on console.sh/.bat to 1GB and let configure via variable ORIENTDB_OPTS_MEMORY [Issue #7169](https://github.com/orientechnologies/orientdb/issues/7169)
 
 ### Bugs Fixed
 
@@ -32,7 +33,7 @@ Fixed undo in case of validation exception, [Issue #7145] (https://github.com/or
 
 #### JDBC
 
-- - [Issue #7126](https://github.com/orientechnologies/orientdb/issues/7126)
+- Improve interaction with managemnt tools about database metadata  [Issue #7126](https://github.com/orientechnologies/orientdb/issues/7126)
 
 #### HA
 - Fixed ConcurrentModificationException when requesting the database size - [Issue #7149](https://github.com/orientechnologies/orientdb/issues/7149)
