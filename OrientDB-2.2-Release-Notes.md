@@ -31,6 +31,9 @@ Not yet released
 Fixed validation not triggered correctly in case of transactional graph, [Issue #7144](https://github.com/orientechnologies/orientdb/issues/7144)
 Fixed undo in case of validation exception, [Issue #7145] (https://github.com/orientechnologies/orientdb/issues/7145)
 
+#### Object
+Fixed wrong record dirty mark on field read
+
 #### JDBC
 
 - Improve interaction with managemnt tools about database metadata  [Issue #7126](https://github.com/orientechnologies/orientdb/issues/7126)
