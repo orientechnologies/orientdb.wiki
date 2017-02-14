@@ -12,7 +12,7 @@ Not yet released
 
 #### Core
 
-- Critical issue which may lead to courrption of record during update was fixed
+- Critical issue which may lead to corruption of record during update was fixed
 
 #### Scripts
 
