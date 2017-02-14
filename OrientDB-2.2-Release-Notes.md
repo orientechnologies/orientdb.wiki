@@ -12,7 +12,7 @@ Not yet released
 
 #### Core
 
-- Cluster compaction was implemented
+- Critical issue which may lead to courrption of record during update was fixed
 
 #### Scripts
 
