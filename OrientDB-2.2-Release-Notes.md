@@ -27,19 +27,23 @@ Not yet released
 - Fixed a bug in the MATCH statement when 'optional' attribute was being used on empty vertex classes - Internal Issue #8289
 
 #### Graph
-
-Fixed validation not triggered correctly in case of transactional graph, [Issue #7144](https://github.com/orientechnologies/orientdb/issues/7144)
-Fixed undo in case of validation exception, [Issue #7145] (https://github.com/orientechnologies/orientdb/issues/7145)
+- Fixed validation not triggered correctly in case of transactional graph - [Issue #7144](https://github.com/orientechnologies/orientdb/issues/7144)
+- Fixed undo in case of validation exception - [Issue #7145] (https://github.com/orientechnologies/orientdb/issues/7145)
 
 #### Object
-Fixed wrong record dirty mark on field read
+- Fixed wrong record dirty mark on field read
 
 #### JDBC
 
-- Improve interaction with managemnt tools about database metadata  [Issue #7126](https://github.com/orientechnologies/orientdb/issues/7126)
+- Improve interaction with managemnt tools about database metadata - [Issue #7126](https://github.com/orientechnologies/orientdb/issues/7126)
 
 #### HA
+
 - Fixed ConcurrentModificationException when requesting the database size - [Issue #7149](https://github.com/orientechnologies/orientdb/issues/7149)
+
+#### Neo4j to OrientDB Importer
+
+- Under Windows, the startup script was filing due to a code comment in a wrong position  
 
 ## 2.2.16 - February 02, 2017
 
