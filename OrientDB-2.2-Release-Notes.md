@@ -35,6 +35,8 @@ Not yet released
 #### Graph
 - Fixed validation not triggered correctly in case of transactional graph - [Issue #7144](https://github.com/orientechnologies/orientdb/issues/7144)
 - Fixed undo in case of validation exception - [Issue #7145] (https://github.com/orientechnologies/orientdb/issues/7145)
+- Fixed gremlin command execution inside a function - [Issue #7096]
+(https://github.com/orientechnologies/orientdb/issues/7096)
 
 #### Object
 - Fixed wrong record dirty mark on field read
