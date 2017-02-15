@@ -53,6 +53,10 @@ Not yet released
 
 - Under Windows, the startup script was filing due to a code comment in a wrong position  
 
+#### Studio
+
+- Fixed schema panel search - [Issue #451](https://github.com/orientechnologies/orientdb-studio/issues/451)
+
 ## 2.2.16 - February 02, 2017
 
 ### Functionality Added or Changed
