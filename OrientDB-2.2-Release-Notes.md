@@ -4,7 +4,7 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
-## 2.2.17 February 16, 2017
+## 2.2.17 - February 16, 2017
 
 ### Important Notes
 
