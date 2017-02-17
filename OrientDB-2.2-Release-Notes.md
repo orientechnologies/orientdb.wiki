@@ -1,8 +1,21 @@
 ## Table of Contents
 
+- 2.2.18
 - [2.2.17](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2217---february-16-2017)
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
+
+## 2.2.18
+
+Not yet released
+
+### Functionality Added or Changed
+
+### Bugs Fixed
+
+#### HA
+
+- Rebooted node does not fetch changes from cluster that occurred while the node was down - Internal Issue #8208
 
 ## 2.2.17 - February 16, 2017
 
