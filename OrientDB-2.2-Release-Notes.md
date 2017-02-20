@@ -15,12 +15,17 @@ Not yet released
 
 - Implemented notification hide on route change - [Issue #437](https://github.com/orientechnologies/orientdb-studio/issues/437)
 - Implemented History navigation with Alt + Up/Down - [Issue #5425](https://github.com/orientechnologies/orientdb/issues/5425)
+- Implemented a better rendering with multiple edges - [Issue #428](https://github.com/orientechnologies/orientdb-studio/issues/428)
 
 ### Bugs Fixed
 
 #### HA
 
 - Rebooted node does not fetch changes from cluster that occurred while the node was down - Internal Issue #8208
+
+#### Studio
+
+- Fixed visualization problem with Match  - [Issue #452](https://github.com/orientechnologies/orientdb-studio/issues/452)
 
 ## 2.2.17 - February 16, 2017
 
