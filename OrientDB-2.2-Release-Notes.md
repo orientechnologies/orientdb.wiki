@@ -14,6 +14,7 @@ Not yet released
 #### Studio
 
 - Implemented notification hide on route change - [Issue #437](https://github.com/orientechnologies/orientdb-studio/issues/437)
+- Implemented History navigation with Alt + Up/Down - [Issue #5425](https://github.com/orientechnologies/orientdb/issues/5425)
 
 ### Bugs Fixed
 
