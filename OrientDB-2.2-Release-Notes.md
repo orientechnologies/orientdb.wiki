@@ -11,6 +11,10 @@ Not yet released
 
 ### Functionality Added or Changed
 
+#### Studio
+
+- Implemented notification hide on route change - [Issue #437](https://github.com/orientechnologies/orientdb-studio/issues/437)
+
 ### Bugs Fixed
 
 #### HA
