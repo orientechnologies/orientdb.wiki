@@ -19,6 +19,9 @@ Not yet released
 
 ### Bugs Fixed
 
+#### Object
+fixed issue on type detection in case of domain with one to one relationship of a class that implement Serializable , issue [#7172](https://github.com/orientechnologies/orientdb/issues/7172)
+
 #### HA
 
 - Rebooted node does not fetch changes from cluster that occurred while the node was down - Internal Issue #8208
