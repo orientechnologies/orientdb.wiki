@@ -20,7 +20,7 @@ Not yet released
 ### Bugs Fixed
 
 #### Object
-fixed issue on type detection in case of domain with one to one relationship of a class that implement Serializable , issue [#7172](https://github.com/orientechnologies/orientdb/issues/7172)
+- Fixed issue on type detection in case of domain with one to one relationship of a class that implement Serializable - [Issue #7172](https://github.com/orientechnologies/orientdb/issues/7172)
 
 #### HA
 
@@ -28,7 +28,7 @@ fixed issue on type detection in case of domain with one to one relationship of 
 
 #### Studio
 
-- Fixed visualization problem with Match  - [Issue #452](https://github.com/orientechnologies/orientdb-studio/issues/452)
+- Fixed visualization problem with Match - [Issue #452](https://github.com/orientechnologies/orientdb-studio/issues/452)
 
 ## 2.2.17 - February 16, 2017
 
