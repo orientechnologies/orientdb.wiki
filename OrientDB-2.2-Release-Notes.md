@@ -16,6 +16,7 @@ Not yet released
 - Implemented notification hide on route change - [Issue #437](https://github.com/orientechnologies/orientdb-studio/issues/437)
 - Implemented History navigation with Alt + Up/Down - [Issue #5425](https://github.com/orientechnologies/orientdb/issues/5425)
 - Implemented a better rendering with multiple edges - [Issue #428](https://github.com/orientechnologies/orientdb-studio/issues/428)
+- Implemented same color generation in Schema and GraphEditor - [Issue #453](https://github.com/orientechnologies/orientdb-studio/issues/453)
 
 ### Bugs Fixed
 
