@@ -20,6 +20,8 @@ Not yet released
 
 ### Bugs Fixed
 
+#### Core
+- Fixed minor issue in ORecordNotFoundException id retention, [Issue #7170] (https://github.com/orientechnologies/orientdb/issues/7172)
 #### Object
 - Fixed issue on type detection in case of domain with one to one relationship of a class that implement Serializable - [Issue #7172](https://github.com/orientechnologies/orientdb/issues/7172)
 
