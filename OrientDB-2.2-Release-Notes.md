@@ -17,6 +17,7 @@ Not yet released
 - Implemented History navigation with Alt + Up/Down - [Issue #5425](https://github.com/orientechnologies/orientdb/issues/5425)
 - Implemented a better rendering with multiple edges - [Issue #428](https://github.com/orientechnologies/orientdb-studio/issues/428)
 - Implemented same color generation in Schema and GraphEditor - [Issue #453](https://github.com/orientechnologies/orientdb-studio/issues/453)
+- Implemented refresh of metadata on Vertex/Edge creation (GraphEditor) - [Issue #454](https://github.com/orientechnologies/orientdb-studio/issues/454)
 
 ### Bugs Fixed
 
