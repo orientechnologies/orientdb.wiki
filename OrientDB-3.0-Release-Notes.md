@@ -6,6 +6,8 @@
 
 Not yet released
 
+** this is an incomplete list - we are working to list all changes ***
+
 ### Functionality Added or Changed
 
 #### Core
