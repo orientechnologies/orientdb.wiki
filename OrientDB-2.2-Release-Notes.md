@@ -19,6 +19,9 @@ Not yet released
 - Implemented same color generation in Schema and GraphEditor - [Issue #453](https://github.com/orientechnologies/orientdb-studio/issues/453)
 - Implemented refresh of metadata on Vertex/Edge creation (GraphEditor) - [Issue #454](https://github.com/orientechnologies/orientdb-studio/issues/454)
 
+#### Core
+Add access of active Intent on database
+
 ### Bugs Fixed
 
 #### Core
