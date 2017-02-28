@@ -29,6 +29,9 @@ Not yet released
 - Fixed minor issue in ORecordNotFoundException id retention, [Issue #7170] (https://github.com/orientechnologies/orientdb/issues/7172) 
 - Fix same content detection for document binary fields  [Issue #7146](https://github.com/orientechnologies/orientdb-studio/issues/7146) 
 
+#### Graph
+- Fix connection strategy management with pool factory, [Issue #7110](https://github.com/orientechnologies/orientdb-studio/issues/7110) 
+
 #### Object
 - Fixed issue on type detection in case of domain with one to one relationship of a class that implement Serializable - [Issue #7172](https://github.com/orientechnologies/orientdb/issues/7172)
 
