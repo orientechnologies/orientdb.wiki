@@ -18,6 +18,7 @@ Not yet released
 - Implemented a better rendering with multiple edges - [Issue #428](https://github.com/orientechnologies/orientdb-studio/issues/428)
 - Implemented same color generation in Schema and GraphEditor - [Issue #453](https://github.com/orientechnologies/orientdb-studio/issues/453)
 - Implemented refresh of metadata on Vertex/Edge creation (GraphEditor) - [Issue #454](https://github.com/orientechnologies/orientdb-studio/issues/454)
+- Implemented Vertex/Edge label template - [Issue #374](https://github.com/orientechnologies/orientdb-studio/issues/374)
 
 #### Core
 - Add access of active Intent on database
