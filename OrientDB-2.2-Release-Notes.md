@@ -21,7 +21,7 @@ Not yet released
 
 #### Core
 Add access of active Intent on database
-
+Fix same content detection for document binary fields  [Issue #7146](https://github.com/orientechnologies/orientdb-studio/issues/7146)
 ### Bugs Fixed
 
 #### Core
