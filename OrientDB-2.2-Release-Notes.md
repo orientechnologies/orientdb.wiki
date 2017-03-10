@@ -44,6 +44,7 @@ Not yet released
 
 - Fixed visualization problem with Match - [Issue #452](https://github.com/orientechnologies/orientdb-studio/issues/452)
 - Fixed color of edges in schema panel - [Issue #457](https://github.com/orientechnologies/orientdb-studio/issues/457)
+- Fixed visibility issue in Backup Management with Firefox/IE - [Issue #7195](https://github.com/orientechnologies/orientdb/issues/7195)
 
 ## 2.2.17 - February 16, 2017
 
