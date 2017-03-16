@@ -40,6 +40,9 @@ Not yet released
 
 - Rebooted node does not fetch changes from cluster that occurred while the node was down - Internal Issue #8208
 
+#### Lucene
+- Fixed NPE in index cursor - [Issue #7156](https://github.com/orientechnologies/orientdb/issues/7156)
+
 #### Studio
 
 - Fixed visualization problem with Match - [Issue #452](https://github.com/orientechnologies/orientdb-studio/issues/452)
