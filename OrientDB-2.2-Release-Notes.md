@@ -33,6 +33,10 @@ Not yet released
 #### Graph
 - Fix connection strategy management with pool factory, [Issue #7110](https://github.com/orientechnologies/orientdb-studio/issues/7110) 
 
+#### Server
+
+- Fixed response on HTTP API `db.create` - [Issue #7244](https://github.com/orientechnologies/orientdb/issues/7244)
+
 #### Object
 - Fixed issue on type detection in case of domain with one to one relationship of a class that implement Serializable - [Issue #7172](https://github.com/orientechnologies/orientdb/issues/7172)
 
