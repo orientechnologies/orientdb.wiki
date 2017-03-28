@@ -29,6 +29,8 @@ Not yet released
 - Fixed minor issue in ORecordNotFoundException id retention, [Issue #7170] (https://github.com/orientechnologies/orientdb/issues/7172) 
 - Fix same content detection for document binary fields  [Issue #7146](https://github.com/orientechnologies/orientdb-studio/issues/7146) 
 - Fixed live query with record level security - [Issue #7213](https://github.com/orientechnologies/orientdb/issues/7213)
+- Fixed internal clusters detection for security and jdbc - [Issue #7182] (https://github.com/orientechnologies/orientdb/issues/7182)
+- Fixed ReadOnly and Mandatory handling with default values for document deserialized from JSON - [Issue #7211](https://github.com/orientechnologies/orientdb/issues/7211)
 
 #### Graph
 - Fix connection strategy management with pool factory, [Issue #7110](https://github.com/orientechnologies/orientdb-studio/issues/7110) 
