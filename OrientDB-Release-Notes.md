@@ -1,2 +1,2 @@
-- [OrientDB 2.2 Release Notes](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes)
 - [OrientDB 3.0 Release Notes](https://github.com/orientechnologies/orientdb/wiki/OrientDB-3.0-Release-Notes)
+- [OrientDB 2.2 Release Notes](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes)
