@@ -23,6 +23,10 @@ Not yet released
 #### Core
 - Add access of active Intent on database
 
+#### HA
+
+- Dump of statistics on SIGTRAP (`kill -5 <pid>`)
+
 ### Bugs Fixed
 
 #### Core
@@ -32,6 +36,9 @@ Not yet released
 - Fixed internal clusters detection for security and jdbc - [Issue #7182](https://github.com/orientechnologies/orientdb/issues/7182)
 - Fixed ReadOnly and Mandatory handling with default values for document deserialized from JSON - [Issue #7211](https://github.com/orientechnologies/orientdb/issues/7211)
 - Fixed asBoolean method - [Issue #7284](https://github.com/orientechnologies/orientdb/issues/7284)
+- Exception in data restore procedure was fixed
+- Under some circumstances an index was being marked healthy even if the rebuild process didn't complete - [Issue #7274](https://github.com/orientechnologies/orientdb/issues/7274) and Internal Issue #8446 
+- A unclean shutdown was forcing index rebuilds. Now fixed - Internal Issue #8495
 
 #### Graph
 - Fix connection strategy management with pool factory- [Issue #7110](https://github.com/orientechnologies/orientdb/issues/7110) 
@@ -47,6 +54,7 @@ Not yet released
 #### HA
 
 - Rebooted node does not fetch changes from cluster that occurred while the node was down - Internal Issue #8208
+- Fixed bug on distributed lock release
 
 #### Lucene
 - Fixed NPE in index cursor - [Issue #7156](https://github.com/orientechnologies/orientdb/issues/7156)
