@@ -27,6 +27,10 @@ Not yet released
 
 - Dump of statistics on SIGTRAP (`kill -5 <pid>`)
 
+#### Console
+
+- New [LOAD SCRIPT](http://orientdb.com/docs/2.2.x/Console-Command-Load-Script.html) command - [Issue #7273](https://github.com/orientechnologies/orientdb/issues/7273)
+
 ### Bugs Fixed
 
 #### Core
