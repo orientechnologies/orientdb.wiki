@@ -35,6 +35,7 @@ Not yet released
 
 #### Graph
 - Fix connection strategy management with pool factory- [Issue #7110](https://github.com/orientechnologies/orientdb/issues/7110) 
+- Delete of edges that involves supernodes has been optimized and as a result it is now more fast - Internal Issue #8517
 
 #### Server
 
