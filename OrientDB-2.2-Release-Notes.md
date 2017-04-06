@@ -70,6 +70,10 @@ Not yet released
 - Fixed visibility issue in Backup Management with Firefox/IE - [Issue #7195](https://github.com/orientechnologies/orientdb/issues/7195)
 - Fixed bug in Schema Manager with multiple inheritance - [Issue #460](https://github.com/orientechnologies/orientdb-studio/issues/460)
 
+#### ETL
+
+- Fixed wrong mapping of column's names when aliases are used - [Issue #7307](https://github.com/orientechnologies/orientdb/issues/7307)
+
 ## 2.2.17 - February 16, 2017
 
 ### Important Notes
