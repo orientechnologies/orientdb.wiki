@@ -34,7 +34,8 @@ Not yet released
 
 #### HA
 
-- Dump of statistics on SIGTRAP (`kill -5 <pid>`)
+- Dynamic timeouts - [Issue #7323](https://github.com/orientechnologies/orientdb/issues/7323)
+- Dump of statistics on SIGTRAP (`kill -5 <pid>`) - [Issue #7324](https://github.com/orientechnologies/orientdb/issues/7324)
 
 #### Console
 
