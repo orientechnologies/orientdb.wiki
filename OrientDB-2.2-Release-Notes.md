@@ -18,6 +18,7 @@ Not yet released
 
 - Removed in/out properties when adding/editing new edges from the GraphEditor [Issue #7339](https://github.com/orientechnologies/orientdb/issues/7339) and [Issue#464](https://github.com/orientechnologies/orientdb-studio/issues/464)
 - Fixed Graph in memory cache on vertices/edges add/remove [Issue #466](https://github.com/orientechnologies/orientdb-studio/issues/466)
+- Fixed issue with the dropdown menu in New Edge Popup [Issue #465](https://github.com/orientechnologies/orientdb-studio/issues/465)
 
 ## 2.2.18 - April 06, 2017
 
