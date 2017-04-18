@@ -14,7 +14,9 @@ Not yet released
 
 ### Bugs Fixed
 
+#### Studio
 
+- Removed in/out properties when adding/editing new edges from the GraphEditor [Issue #7339](https://github.com/orientechnologies/orientdb/issues/7339)
 
 ## 2.2.18 - April 06, 2017
 
