@@ -13,4 +13,4 @@ Not yet released
  
 ## 3.0.0-M1
 
-For information about what is new and what has changed in OrientDB Release 3.0-M1, please check the [Release 3.0](http://orientdb.com/docs/docs_review_30/release/3.0/) page in the OrientDB documentation.
+For information about what is new and what has changed in OrientDB Release 3.0-M1, please check the [Release 3.0](http://orientdb.com/docs/3.0.x/release/3.0/) page in the OrientDB documentation.
