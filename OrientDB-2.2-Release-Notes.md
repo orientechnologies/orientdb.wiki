@@ -61,6 +61,7 @@ Not yet released
 
 #### JDBC
 
+- Some null values were not included in the result set: field's names mapping from documents to reusultSET has now been improved - Internal Issue #8555
 - Improved data type mapping and Spark compatibility of JDBC driver - Internal Issue #8594
 
 
