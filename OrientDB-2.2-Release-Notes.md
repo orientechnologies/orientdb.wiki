@@ -12,13 +12,46 @@ Not yet released
 
 ### Functionality Added or Changed
 
+- Improved statistic of byte buffer exposed through JMX
+
+#### SQL
+
+- Supported wildcards in exclude() and include() functions - [Issue #4773]()
+- New -force and -full options in HA SYNC DATABASE command
+
+#### HA
+
+- Improved distributed logs 
+  - Information on who is the coordinator server are now printed
+- Added timeout in every lock request
+
 ### Bugs Fixed
+
+#### Core
+
+- Storage name now are registered in case insensitive way - Issues #7358() and #
 
 #### Studio
 
 - Removed in/out properties when adding/editing new edges from the GraphEditor [Issue #7339](https://github.com/orientechnologies/orientdb/issues/7339) and [Issue#464](https://github.com/orientechnologies/orientdb-studio/issues/464)
 - Fixed Graph in memory cache on vertices/edges add/remove [Issue #466](https://github.com/orientechnologies/orientdb-studio/issues/466)
 - Fixed issue with the dropdown menu in New Edge Popup [Issue #465](https://github.com/orientechnologies/orientdb-studio/issues/465)
+
+#### HA
+
+- Fixed bug with re-election of coordinator
+- Fixed deadlock in case multiple servers went down
+- Fixed problem when nodes start at the same time
+- Fixed synchronization issue between nodes in case of high concurrency (many threads running on each available nodes and trying to modify the same vertex)
+
+#### SQL
+
+- Fix parsing of UPDATE statement with multiple SET/ADD/REMOVE... clauses
+
+
+#### JDBC
+
+- Improved data type mapping and Spark compatibility of JDBC driver
 
 ## 2.2.18 - April 06, 2017
 
