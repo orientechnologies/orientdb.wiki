@@ -56,6 +56,7 @@ Not yet released
 
 #### SQL
 
+- Fix index estimation on MATCH statement execution planning - Internal Issue #8562
 - Fix parsing of UPDATE statement with multiple SET/ADD/REMOVE... clauses - [Issue #7362](https://github.com/orientechnologies/orientdb/issues/7362)
 
 
