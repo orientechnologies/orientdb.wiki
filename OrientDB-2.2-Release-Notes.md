@@ -12,12 +12,14 @@ Not yet released
 
 ### Functionality Added or Changed
 
+#### Core
+
 - Improved statistic of byte buffer exposed through JMX
 
 #### SQL
 
-- Supported wildcards in exclude() and include() functions - [Issue #4773]()
-- New -force and -full options in HA SYNC DATABASE command
+- Supported wildcards in `exclude()` and `include()` functions - [Issue #4773](https://github.com/orientechnologies/orientdb/issues/4773)
+- New `-force` and `-full` options in `HA SYNC DATABASE` command - [Issue #7355](https://github.com/orientechnologies/orientdb/issues/7355)
 
 #### HA
 
@@ -29,13 +31,13 @@ Not yet released
 
 #### Core
 
-- Storage name now are registered in case insensitive way - Issues #7358() and #
+- Storage name now are registered in case insensitive way - Issues [#7358](https://github.com/orientechnologies/orientdb/issues/7358) and [#7327](https://github.com/orientechnologies/orientdb/issues/7327)
 
 #### Studio
 
-- Removed in/out properties when adding/editing new edges from the GraphEditor [Issue #7339](https://github.com/orientechnologies/orientdb/issues/7339) and [Issue#464](https://github.com/orientechnologies/orientdb-studio/issues/464)
-- Fixed Graph in memory cache on vertices/edges add/remove [Issue #466](https://github.com/orientechnologies/orientdb-studio/issues/466)
-- Fixed issue with the dropdown menu in New Edge Popup [Issue #465](https://github.com/orientechnologies/orientdb-studio/issues/465)
+- Removed in/out properties when adding/editing new edges from the GraphEditor - Issues [#7339](https://github.com/orientechnologies/orientdb/issues/7339) and [#464](https://github.com/orientechnologies/orientdb-studio/issues/464)
+- Fixed Graph in memory cache on vertices/edges add/remove - [Issue #466](https://github.com/orientechnologies/orientdb-studio/issues/466)
+- Fixed issue with the dropdown menu in New Edge Popup - [Issue #465](https://github.com/orientechnologies/orientdb-studio/issues/465)
 
 #### HA
 
@@ -46,12 +48,13 @@ Not yet released
 
 #### SQL
 
-- Fix parsing of UPDATE statement with multiple SET/ADD/REMOVE... clauses
+- Fix parsing of UPDATE statement with multiple SET/ADD/REMOVE... clauses - [Issue #7362](https://github.com/orientechnologies/orientdb/issues/7362)
 
 
 #### JDBC
 
-- Improved data type mapping and Spark compatibility of JDBC driver
+- Improved data type mapping and Spark compatibility of JDBC driver - Internal Issue #8594
+
 
 ## 2.2.18 - April 06, 2017
 
