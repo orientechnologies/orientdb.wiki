@@ -53,6 +53,7 @@ Not yet released
 - Fixed deadlock in case multiple servers went down
 - Fixed problem when nodes start at the same time
 - Fixed synchronization issue between nodes in case of high concurrency (many threads running on each available nodes and trying to modify the same vertex) - Internal Issue #8371
+- Offline nodes were automatically removed from quorum despite `DISTRIBUTED_AUTO_REMOVE_OFFLINE_SERVERS` was -1 - Internal Issue 8561
 
 #### SQL
 
