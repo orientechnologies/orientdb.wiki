@@ -52,7 +52,7 @@ Not yet released
 - Fixed bug with re-election of coordinator
 - Fixed deadlock in case multiple servers went down
 - Fixed problem when nodes start at the same time
-- Fixed synchronization issue between nodes in case of high concurrency (many threads running on each available nodes and trying to modify the same vertex)
+- Fixed synchronization issue between nodes in case of high concurrency (many threads running on each available nodes and trying to modify the same vertex) - Internal Issue #8371
 
 #### SQL
 
