@@ -15,6 +15,9 @@ Not yet released
 
 ### Bugs Fixed
 
+#### Studio
+
+- Fixed Bug in CSV download - [Issue #7376](https://github.com/orientechnologies/orientdb/issues/7376)
 
 ## 2.2.19 - April 26, 2017
 
