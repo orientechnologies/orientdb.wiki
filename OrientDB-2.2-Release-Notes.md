@@ -15,6 +15,9 @@ Not yet released
 
 ### Bugs Fixed
 
+#### Core
+- Fixed retain of storage instance in the profile after close/delete - [Issue #7320](https://github.com/orientechnologies/orientdb/issues/7320)
+
 #### Studio
 
 - Fixed Bug in CSV download - [Issue #7376](https://github.com/orientechnologies/orientdb/issues/7376)
