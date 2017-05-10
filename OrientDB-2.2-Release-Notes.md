@@ -7,9 +7,7 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
-## 2.2.20
-
-Not yet released
+## 2.2.20 - May 10, 2017
 
 ### Functionality Added or Changed
 
@@ -21,6 +19,9 @@ Not yet released
 #### Studio
 
 - Fixed Bug in CSV download - [Issue #7376](https://github.com/orientechnologies/orientdb/issues/7376)
+
+#### Lucene
+- Fixed bug on date range queries - [Issue #7382](https://github.com/orientechnologies/orientdb/issues/7382)
 
 ## 2.2.19 - April 26, 2017
 
