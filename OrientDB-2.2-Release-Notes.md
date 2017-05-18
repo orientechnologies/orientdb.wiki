@@ -7,6 +7,16 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
+## 2.2.21 
+
+Not yet released
+
+### Functionality Added or Changed
+
+### Bugs Fixed
+
+
+
 ## 2.2.20 - May 10, 2017
 
 ### Functionality Added or Changed
