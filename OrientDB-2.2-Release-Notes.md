@@ -15,7 +15,11 @@ Not yet released
 
 ### Bugs Fixed
 
+#### Core
+Fixed bug on file management after restoring of 2.1.x backup on 2.2.x 
 
+#### Remote
+Fixed bug on client blocked in case of error on message reading
 
 ## 2.2.20 - May 10, 2017
 
