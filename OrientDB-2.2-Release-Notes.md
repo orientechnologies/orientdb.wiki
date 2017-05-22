@@ -21,6 +21,10 @@ Fixed bug on file management after restoring of 2.1.x backup on 2.2.x
 #### Remote
 Fixed bug on client blocked in case of error on message reading
 
+#### Graph
+
+Fixed integration with gremlin for result set of collections, [Issue #7308](https://github.com/orientechnologies/orientdb/issues/7308)
+
 ## 2.2.20 - May 10, 2017
 
 ### Functionality Added or Changed
