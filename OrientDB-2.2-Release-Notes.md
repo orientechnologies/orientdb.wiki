@@ -14,14 +14,24 @@
 ### Bugs Fixed
 
 #### Core
-Fixed bug on file management after restoring of 2.1.x backup on 2.2.x 
+- Fixed bug on file management after restoring of 2.1.x backup on 2.2.x 
 
 #### Remote
-Fixed bug on client blocked in case of error on message reading
+- Fixed bug on client blocked in case of error on message reading
 
 #### Graph
+- Fixed integration with gremlin for result set of collections, [Issue #7308](https://github.com/orientechnologies/orientdb/issues/7308)
 
-Fixed integration with gremlin for result set of collections, [Issue #7308](https://github.com/orientechnologies/orientdb/issues/7308)
+#### High Availability (HA)
+- Improved performance of messages exchange
+- Fixed issue with a recursive call causing a stackoverflow exception. The user receive this problem as huge delay on distributed responses or random errors
+- Unable to create new users in distributed setup [#Issue #7446](https://github.com/orientechnologies/orientdb/issues/7446)
+- Fixed issue in StressTest tool with HA configuration about round-robin-connect strategy that caused the schema to being not updated on concurrent threads
+- Heartbeat message now is Gossip message transfering the server coordinator to check consistency of distributed configuration
+- Fixed locking problem with distributed transactions
+- Fixed issue when exception ODistributedRecordLockedException was raised instead of ORecordDuplicatedException
+- Fixed issue with recycling record position
+- Fixed OSGi dependency of distributed module from graphdb 
 
 ## 2.2.20 - May 10, 2017
 
