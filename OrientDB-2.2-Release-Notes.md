@@ -9,8 +9,6 @@
 
 ## 2.2.21 - May 31, 2017
 
-Not yet released
-
 ### Functionality Added or Changed
 
 ### Bugs Fixed
