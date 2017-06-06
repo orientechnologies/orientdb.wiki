@@ -7,6 +7,15 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
+## 2.2.22 - Not yet released
+
+### Functionality Added or Changed
+
+### Bugs Fixed
+
+#### Server
+- Fixed bug on server startup when automatic backup plugin is disabled [Issue #7473](https://github.com/orientechnologies/orientdb/issues/7473)
+
 ## 2.2.21 - May 31, 2017
 
 ### Functionality Added or Changed
