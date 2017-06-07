@@ -16,6 +16,9 @@
 #### Server
 - Fixed bug on server startup when automatic backup plugin is disabled [Issue #7473](https://github.com/orientechnologies/orientdb/issues/7473)
 
+#### Studio
+- Fixed compilation problem with node > 5 [Issue #472](https://github.com/orientechnologies/orientdb-studio/issues/472)
+
 ## 2.2.21 - May 31, 2017
 
 ### Functionality Added or Changed
