@@ -13,6 +13,9 @@
 
 ### Bugs Fixed
 
+#### Core
+- Fixed bug on toLowerCase/toUpperCase that didn't take care of Locale [Issue #7464](https://github.com/orientechnologies/orientdb/issues/7464)
+
 #### Server
 - Fixed bug on server startup when automatic backup plugin is disabled [Issue #7473](https://github.com/orientechnologies/orientdb/issues/7473)
 
