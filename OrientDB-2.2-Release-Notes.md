@@ -14,10 +14,14 @@
 ### Bugs Fixed
 
 #### Core
-- Fixed bug on toLowerCase/toUpperCase that didn't take care of Locale [Issue #7464](https://github.com/orientechnologies/orientdb/issues/7464)
+- Fixed bug on toLowerCase/toUpperCase that didn't take care of Locale - [Issue #7464](https://github.com/orientechnologies/orientdb/issues/7464)
 
 #### Server
-- Fixed bug on server startup when automatic backup plugin is disabled [Issue #7473](https://github.com/orientechnologies/orientdb/issues/7473)
+- Fixed bug on server startup when automatic backup plugin is disabled - [Issue #7473](https://github.com/orientechnologies/orientdb/issues/7473)
+
+#### SQL
+
+- Use of indexes for range queries when >= and <= operators are used has been optimized -  [Issue #7501](https://github.com/orientechnologies/orientdb/issues/7501)
 
 #### Studio
 - Fixed compilation problem with node > 5 [Issue #472](https://github.com/orientechnologies/orientdb-studio/issues/472)
