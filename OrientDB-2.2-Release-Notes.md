@@ -34,8 +34,11 @@ Not yet released
 - Fixed bug on server startup when automatic backup plugin is disabled - [Issue #7473](https://github.com/orientechnologies/orientdb/issues/7473)
 
 #### SQL
-
 - Use of indexes for range queries when >= and <= operators are used has been optimized -  [Issue #7501](https://github.com/orientechnologies/orientdb/issues/7501)
+
+#### High Availability (HA)
+- Supported Hot upgrade between hotfix versions when running in HA - [Issue #7480](https://github.com/orientechnologies/orientdb/issues/7480)
+- Fixed bug that causes a STARTING server to never go ONLINE
 
 #### Studio
 - Fixed compilation problem with node > 5 [Issue #472](https://github.com/orientechnologies/orientdb-studio/issues/472)
