@@ -24,6 +24,8 @@ Not yet released
 ## 2.2.22 - June 19, 2017
 
 ### Functionality Added or Changed
+#### High Availability (HA)
+- Supported Hot upgrade between hotfix versions when running in HA - [Issue #7480](https://github.com/orientechnologies/orientdb/issues/7480)
 
 ### Bugs Fixed
 
@@ -37,7 +39,6 @@ Not yet released
 - Use of indexes for range queries when >= and <= operators are used has been optimized -  [Issue #7501](https://github.com/orientechnologies/orientdb/issues/7501)
 
 #### High Availability (HA)
-- Supported Hot upgrade between hotfix versions when running in HA - [Issue #7480](https://github.com/orientechnologies/orientdb/issues/7480)
 - Fixed bug that causes a STARTING server to never go ONLINE
 
 #### Studio
@@ -46,6 +47,9 @@ Not yet released
 ## 2.2.21 - May 31, 2017
 
 ### Functionality Added or Changed
+
+#### High Availability (HA)
+- Improved performance of messages exchange
 
 ### Bugs Fixed
 
@@ -57,13 +61,12 @@ Not yet released
 
 #### Graph
 - Fixed integration with gremlin for result set of collections, [Issue #7308](https://github.com/orientechnologies/orientdb/issues/7308)
+- Heartbeat message now is Gossip message transferring the server coordinator to check consistency of distributed configuration
 
 #### High Availability (HA)
-- Improved performance of messages exchange
-- Fixed issue with a recursive call causing a stackoverflow exception. The user receive this problem as huge delay on distributed responses or random errors
+- Fixed issue with a recursive call causing a stack overflow exception. The user receives this problem as huge delay on distributed responses or random errors
 - Unable to create new users in distributed setup [#Issue #7446](https://github.com/orientechnologies/orientdb/issues/7446)
 - Fixed issue in StressTest tool with HA configuration about round-robin-connect strategy that caused the schema to being not updated on concurrent threads
-- Heartbeat message now is Gossip message transfering the server coordinator to check consistency of distributed configuration
 - Fixed locking problem with distributed transactions
 - Fixed issue when exception ODistributedRecordLockedException was raised instead of ORecordDuplicatedException
 - Fixed issue with recycling record position
