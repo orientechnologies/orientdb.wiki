@@ -17,6 +17,10 @@ Not yet released
 
 ### Bugs Fixed
 
+#### SQL
+
+- fixed usage of Lucene index in SQL, when multiple indexes are defined on a property and the query uses LUCENE operator [issue #7513](https://github.com/orientechnologies/orientdb/issues/7513)
+
 #### Studio
 
 - Fixed bug on document create in browse section that didn't show the red bar in case of error - [Issue #468](https://github.com/orientechnologies/orientdb-studio/issues/468) 
