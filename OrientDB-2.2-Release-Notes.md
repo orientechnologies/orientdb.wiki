@@ -25,6 +25,10 @@ Not yet released
 
 - removed misleading log message on long running queries [issue #6889](https://github.com/orientechnologies/orientdb/issues/6889)
 
+#### Server
+
+- Fixed issue on error management on sessions without token - [Issue #7528](https://github.com/orientechnologies/orientdb/issues/7528)
+
 #### Studio
 
 - Fixed bug on document create in browse section that didn't show the red bar in case of error - [Issue #468](https://github.com/orientechnologies/orientdb-studio/issues/468) 
