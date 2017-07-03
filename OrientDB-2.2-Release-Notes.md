@@ -23,6 +23,8 @@ Not yet released
 
 - fixed parsing problem in INSERT FROM SELECT where the SELECT has no target
 
+- removed misleading log message on long running queries [issue #6889](https://github.com/orientechnologies/orientdb/issues/6889)
+
 #### Studio
 
 - Fixed bug on document create in browse section that didn't show the red bar in case of error - [Issue #468](https://github.com/orientechnologies/orientdb-studio/issues/468) 
