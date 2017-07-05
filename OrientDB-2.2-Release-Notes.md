@@ -63,6 +63,10 @@ Not yet released
 #### Studio
 - Fixed compilation problem with node > 5 [Issue #472](https://github.com/orientechnologies/orientdb-studio/issues/472)
 
+#### Lucene
+
+- Fixed bug in OLuceneResultSet#fetchMore with Filters [Issue #7532](https://github.com/orientechnologies/orientdb/issues/7532)
+
 ## 2.2.21 - May 31, 2017
 
 ### Functionality Added or Changed
