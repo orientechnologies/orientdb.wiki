@@ -34,6 +34,10 @@ Not yet released
 - Fixed bug with LinkList/LinkSet when editing/creating Vertex/Edge - [Issue #478](https://github.com/orientechnologies/orientdb-studio/issues/478)
 - Fixed bug on document create in browse section that didn't show the red bar in case of error - [Issue #468](https://github.com/orientechnologies/orientdb-studio/issues/468) 
 
+#### Distributed
+
+- Refreshed active session with updated storage in case of HA SYNC
+
 ## 2.2.22 - June 19, 2017
 
 ### Functionality Added or Changed
