@@ -17,6 +17,10 @@ Not yet released
 
 ### Bugs Fixed
 
+#### Core
+
+- Attempting to remove a non existing field from a class instead of throwing an OSchemaException exception like in 2.1 was dumping an entire stack trace to the logger as an ERROR. As a result in certain conditions logs were filled with unnecessary stack traces, and an ERROR event instead of a WARNING was produced. Now fixed - Internal Issue #8841
+
 #### SQL
 
 - fixed usage of Lucene index in SQL, when multiple indexes are defined on a property and the query uses LUCENE operator [issue #7513](https://github.com/orientechnologies/orientdb/issues/7513)
