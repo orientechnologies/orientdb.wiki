@@ -28,8 +28,10 @@ Not yet released
 
 - Fixed square bracket filtering on maps
 - Fixed usage of Lucene index in SQL, when multiple indexes are defined on a property and the query uses LUCENE operator -  [Issue #7513](https://github.com/orientechnologies/orientdb/issues/7513)
-- Fixed parsing problem in INSERT FROM SELECT where the SELECT has no target
+- Fixed parsing problem in INSERT FROM SELECT where the SELECT has no target - [Issue #7517](https://github.com/orientechnologies/orientdb/issues/7517)
 - Removed misleading log message on long running queries - [Issue #6889](https://github.com/orientechnologies/orientdb/issues/6889)
+- CONFLICT-STRATEGY field was empty after setting a new CONFLICTSTRATEGY using the ALTER CLUSTER command - Internal Issue #8879
+- Fixed NPE that can happen when defining custom record conflict strategies
 
 #### Server
 
@@ -43,10 +45,11 @@ Not yet released
 #### Distributed
 
 - A ClassCastException was being logged each time a distributed transaction was rolled back. Now fixed - Internal Issue #8858
-- Refreshed active session with updated storage in case of HA SYNC
+- Refreshed active session with updated storage in case of HA SYNC - Internal Issue #8804
 
 #### Security
 
+- Fixed vulnerability in SQL for queries on OUser/ORole without the privileges
 
 ## 2.2.22 - June 19, 2017
 
