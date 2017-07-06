@@ -21,14 +21,14 @@ Not yet released
 
 - Attempting to remove a non existing field from a class instead of throwing an OSchemaException exception like in 2.1 was dumping an entire stack trace to the logger as an ERROR. As a result in certain conditions logs were filled with unnecessary stack traces, and an ERROR event instead of a WARNING was produced. Now fixed - Internal Issue #8841
 - A NPE was fixed - Internal Issue #8835
+- A NPE during database upgrade was fixed - Issue [#7512](https://github.com/orientechnologies/orientdb/issues/7512)
 
 #### SQL
 
-- fixed usage of Lucene index in SQL, when multiple indexes are defined on a property and the query uses LUCENE operator [issue #7513](https://github.com/orientechnologies/orientdb/issues/7513)
-
-- fixed parsing problem in INSERT FROM SELECT where the SELECT has no target
-
-- removed misleading log message on long running queries [issue #6889](https://github.com/orientechnologies/orientdb/issues/6889)
+- Fixed square bracket filtering on maps
+- Fixed usage of Lucene index in SQL, when multiple indexes are defined on a property and the query uses LUCENE operator -  [Issue #7513](https://github.com/orientechnologies/orientdb/issues/7513)
+- Fixed parsing problem in INSERT FROM SELECT where the SELECT has no target
+- Removed misleading log message on long running queries [issue #6889](https://github.com/orientechnologies/orientdb/issues/6889)
 
 #### Server
 
