@@ -20,6 +20,7 @@ Not yet released
 #### Core
 
 - Attempting to remove a non existing field from a class instead of throwing an OSchemaException exception like in 2.1 was dumping an entire stack trace to the logger as an ERROR. As a result in certain conditions logs were filled with unnecessary stack traces, and an ERROR event instead of a WARNING was produced. Now fixed - Internal Issue #8841
+- A NPE was fixed - Internal Issue #8835
 
 #### SQL
 
@@ -40,6 +41,7 @@ Not yet released
 
 #### Distributed
 
+- A ClassCastException was being logged each time a distributed transaction was rolled back. Now fixed - Internal Issue #8858
 - Refreshed active session with updated storage in case of HA SYNC
 
 ## 2.2.22 - June 19, 2017
