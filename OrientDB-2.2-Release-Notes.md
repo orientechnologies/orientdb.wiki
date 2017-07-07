@@ -9,11 +9,22 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
+## 2.2.24
+
+Not yet released
+
+### Functionality Added or Changed
+
+### Bugs Fixed
+
 ## 2.2.23 
 
 Not yet released
 
 ### Functionality Added or Changed
+
+#### Teleporter
+- Using Teleporter's user interface included in Studio, it is now possible to map in a visual way the source schema of the RDBMS with the graph model in OrientDB. 
 
 ### Bugs Fixed
 
