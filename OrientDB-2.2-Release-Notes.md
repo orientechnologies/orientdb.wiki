@@ -43,6 +43,7 @@ Not yet released
 - Removed misleading log message on long running queries - [Issue #6889](https://github.com/orientechnologies/orientdb/issues/6889)
 - CONFLICT-STRATEGY field was empty after setting a new CONFLICTSTRATEGY using the ALTER CLUSTER command - Internal Issue #8879
 - Fixed NPE that can happen when defining custom record conflict strategies
+- Fixed SQL transactions with a mix of binary and non-binary filtering strategies - [Issue #7534](https://github.com/orientechnologies/orientdb/issues/7534)
 
 #### Server
 
