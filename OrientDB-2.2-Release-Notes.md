@@ -58,6 +58,7 @@ Not yet released
 
 - A ClassCastException was being logged each time a distributed transaction was rolled back. Now fixed - Internal Issue #8858
 - Refreshed active session with updated storage in case of HA SYNC - Internal Issue #8804
+- Fixed bug during resurrection of a record - Internal Issue #8791
 
 #### Security
 
