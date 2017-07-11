@@ -62,7 +62,7 @@ Not yet released
 
 #### Security
 
-- Fixed vulnerability in SQL for queries on OUser/ORole without the privileges
+- Fixed vulnerability in SQL for queries on OUser/ORole without the privileges. An independent security researcher has reported this vulnerability to Beyond Security’s SecuriTeam Secure Disclosure program.
 
 ## 2.2.22 - June 19, 2017
 
