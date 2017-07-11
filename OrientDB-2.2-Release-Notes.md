@@ -22,6 +22,10 @@ Not yet released
 
 ### Functionality Added or Changed
 
+#### Packaging
+
+- The Teleporter plugin is now integrated into OrientDB Community Edition (previously it was available only in the Enterprise Edition). As a result the package name of OrientDB Community has now been changed in "orientdb-teleporter-community-major.minor.hotfix.format", e.g. "orientdb-teleporter-community-2.2.23.zip"
+
 #### Teleporter
 - Using Teleporter's user interface included in Studio, it is now possible to map in a visual way the source schema of the RDBMS with the graph model in OrientDB. 
 
