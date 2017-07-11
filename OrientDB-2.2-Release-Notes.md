@@ -17,7 +17,7 @@ Not yet released
 
 ### Bugs Fixed
 
-## 2.2.23 
+## 2.2.23 - July 11, 2017
 
 Not yet released
 
