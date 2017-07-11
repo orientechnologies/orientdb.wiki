@@ -20,8 +20,6 @@ Not yet released
 
 ## 2.2.23 - July 11, 2017
 
-Not yet released
-
 ### Functionality Added or Changed
 
 #### Teleporter
