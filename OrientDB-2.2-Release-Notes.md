@@ -18,6 +18,10 @@ Not yet released
 
 ### Bugs Fixed
 
+#### SQL
+
+- Fixed parsing of MOVE VERTEX statement inside batch scrips. Internal issue 8854
+
 ## 2.2.23 - July 11, 2017
 
 ### Functionality Added or Changed
