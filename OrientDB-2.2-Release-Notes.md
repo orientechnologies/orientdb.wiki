@@ -22,6 +22,10 @@ Not yet released
 
 - Fixed parsing of MOVE VERTEX statement inside batch scrips. Internal issue 8854
 
+#### Studio 
+
+- Implemented Custom Conflict Strategy - [Issue #7544](https://github.com/orientechnologies/orientdb/issues/7544)
+
 ## 2.2.23 - July 11, 2017
 
 ### Functionality Added or Changed
