@@ -21,6 +21,7 @@ Not yet released
 #### SQL
 
 - Fixed parsing of MOVE VERTEX statement inside batch scrips. Internal issue 8854
+- Fixed timeout on queries with expand(). Internal issue 8715
 
 #### Studio 
 
