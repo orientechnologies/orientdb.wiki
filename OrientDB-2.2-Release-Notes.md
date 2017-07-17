@@ -24,8 +24,9 @@ Not yet released
 
 #### SQL
 
-- Fixed parsing of MOVE VERTEX statement inside batch scrips - Internal Issue #8854
-- Fixed timeout on queries with expand() - Internal issue #8715
+- Fixed parsing of MOVE VERTEX statement inside batch scrips - Internal Issue #8854  
+- Fixed timeout on queries with expand() - Internal issue #8715  
+- Fixed wrong tracking flag on select insert - [issue #7538](https://github.com/orientechnologies/orientdb/issues/7538)  
 
 #### Studio 
 
@@ -33,7 +34,13 @@ Not yet released
 
 #### Lucene
 
-- Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554)
+- Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554)  
+
+#### Object
+- Fixed bug on convert of nested collections of objects to document structure - [Issue #7548] (https://github.com/orientechnologies/orientdb/issues/7548)  
+
+#### Server
+- Improved shutdown process with early signal to all the execution threads  
 
 ## 2.2.23 - July 11, 2017
 
