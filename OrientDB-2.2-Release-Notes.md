@@ -16,12 +16,16 @@ Not yet released
 
 ### Functionality Added or Changed
 
+#### SQL
+
+- Query timeout strategy is now configurable at a global level using the new global property `query.timeout.defaultStrategy` which accepts "EXCEPTION" or "RETURN" as value - Internal issue #8715
+
 ### Bugs Fixed
 
 #### SQL
 
-- Fixed parsing of MOVE VERTEX statement inside batch scrips. Internal issue 8854
-- Fixed timeout on queries with expand(). Internal issue 8715
+- Fixed parsing of MOVE VERTEX statement inside batch scrips - Internal Issue #8854
+- Fixed timeout on queries with expand() - Internal issue #8715
 
 #### Studio 
 
