@@ -31,6 +31,10 @@ Not yet released
 
 - Implemented Custom Conflict Strategy - [Issue #7544](https://github.com/orientechnologies/orientdb/issues/7544)
 
+#### Lucene
+
+- Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554)
+
 ## 2.2.23 - July 11, 2017
 
 ### Functionality Added or Changed
