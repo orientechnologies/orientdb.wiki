@@ -27,6 +27,7 @@ Not yet released
 - Fixed parsing of MOVE VERTEX statement inside batch scrips - Internal Issue #8854  
 - Fixed timeout on queries with expand() - Internal issue #8715  
 - Fixed wrong tracking flag on select insert - [issue #7538](https://github.com/orientechnologies/orientdb/issues/7538)  
+- Fixed binary comparison of date/datetime [issue #7557](https://github.com/orientechnologies/orientdb/issues/7557)  
 
 #### Studio 
 
