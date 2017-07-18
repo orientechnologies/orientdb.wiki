@@ -9,6 +9,10 @@ Not yet released
 
 ### Functionality Added or Changed
 
+#### SQL
+
+- Added [nested projections](http://orientdb.com/docs/3.0.x/sql/SQL-Projections.html#nested-projections) as a replacement of fetch plans
+
 #### Lucene
 
 
