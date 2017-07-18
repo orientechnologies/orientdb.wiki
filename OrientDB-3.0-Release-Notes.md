@@ -9,6 +9,18 @@ Not yet released
 
 ### Functionality Added or Changed
 
+#### Lucene
+
+
+- New search functions with runtime configuration of query analyzer and query parser behaviour - [Issue #7155](https://github.com/orientechnologies/orientdb/issues/7155)  
+- New More like this - [Issue #7408](https://github.com/orientechnologies/orientdb/issues/7408)
+- Text highlight with configurable tags - [Issue #5191](https://github.com/orientechnologies/orientdb/issues/5191)
+- Boost on mutlifield searches cofigurable - [Issue #5191](https://github.com/orientechnologies/orientdb/issues/5198)
+- Laziness of indexes: when idle the indexes are closed - [Issue #7555](https://github.com/orientechnologies/orientdb/issues/7555)
+
+- _EE_ Cross class search function - [Issue #5069] (https://github.com/orientechnologies/orientdb/issues/5069)
+
+
 ### Bugs Fixed
  
 ## 3.0.0-M1
