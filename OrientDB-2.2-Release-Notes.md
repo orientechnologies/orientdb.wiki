@@ -26,8 +26,8 @@ Not yet released
 
 - Fixed parsing of MOVE VERTEX statement inside batch scrips - Internal Issue #8854  
 - Fixed timeout on queries with expand() - Internal issue #8715  
-- Fixed wrong tracking flag on select insert - [issue #7538](https://github.com/orientechnologies/orientdb/issues/7538)  
-- Fixed binary comparison of date/datetime [issue #7557](https://github.com/orientechnologies/orientdb/issues/7557)  
+- Fixed wrong tracking flag on select insert - [Issue #7538](https://github.com/orientechnologies/orientdb/issues/7538)  
+- Fixed binary comparison of date/datetime [Issue #7557](https://github.com/orientechnologies/orientdb/issues/7557)  
 
 #### Studio 
 
@@ -38,10 +38,14 @@ Not yet released
 - Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554)  
 
 #### Object
-- Fixed bug on convert of nested collections of objects to document structure - [Issue #7548] (https://github.com/orientechnologies/orientdb/issues/7548)  
+- Fixed bug on convert of nested collections of objects to document structure - [Issue #7548](https://github.com/orientechnologies/orientdb/issues/7548)  
 
 #### Server
 - Improved shutdown process with early signal to all the execution threads  
+
+#### HA
+
+- Fixed issue with backup of old database on server startup - Internal Issue #8934
 
 ## 2.2.23 - July 11, 2017
 
