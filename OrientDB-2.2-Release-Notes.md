@@ -26,6 +26,9 @@ Not yet released
 
 - Server Log was filled with warnings 'SEVER OCachePointer.finalize: readers != 0 [OCachePointer]'. Now fixed - [Issue #7388](https://github.com/orientechnologies/orientdb/issues/7388)
 - Under certain conditions, an OIndexException was throw on graph.getVertices - [Issue #7484](https://github.com/orientechnologies/orientdb/issues/7484)
+- Database import now continues even if some single record import fails - [Issue #7550](https://github.com/orientechnologies/orientdb/issues/7550)
+- In case backup of the disk cache state is broken, a warning is now show (previously the server could not be started). This has been implemented as broken backup of the disk cache state does not affect the functionality of database, only its initial performance - [Issue #7558](https://github.com/orientechnologies/orientdb/issues/7558)
+
 
 #### SQL
 
