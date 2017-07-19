@@ -22,6 +22,10 @@ Not yet released
 
 ### Bugs Fixed
 
+#### Core
+
+-  Server Log was filled with warnings 'SEVER OCachePointer.finalize: readers != 0 [OCachePointer]'. Now fixed - [Issue #7388](https://github.com/orientechnologies/orientdb/issues/7388)
+
 #### SQL
 
 - Fixed parsing of MOVE VERTEX statement inside batch scrips - Internal Issue #8854  
@@ -36,6 +40,7 @@ Not yet released
 #### Lucene
 
 - Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554)  
+- - Issues [7555](https://github.com/orientechnologies/orientdb/issues/7555) and [7545](https://github.com/orientechnologies/orientdb/issues/7545)
 
 #### Object
 - Fixed bug on convert of nested collections of objects to document structure - [Issue #7548](https://github.com/orientechnologies/orientdb/issues/7548)  
@@ -46,6 +51,7 @@ Not yet released
 #### HA
 
 - Fixed issue with backup of old database on server startup - Internal Issue #8934
+- Locks were kept for too much time as the background thread that checks the timeout was not working correctly. Now fixed - [Issue #5012](https://github.com/orientechnologies/orientdb/issues/5012)
 
 ## 2.2.23 - July 11, 2017
 
