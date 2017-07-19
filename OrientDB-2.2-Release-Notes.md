@@ -39,7 +39,7 @@ Not yet released
 
 #### Lucene
 
-- Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554)  
+- Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554) & Internal Issue #8929  
 - - Issues [7555](https://github.com/orientechnologies/orientdb/issues/7555) and [7545](https://github.com/orientechnologies/orientdb/issues/7545)
 
 #### Object
