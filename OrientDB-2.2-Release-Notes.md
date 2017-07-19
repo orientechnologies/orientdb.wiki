@@ -61,6 +61,9 @@ Not yet released
 #### Server
 - Improved shutdown process with early signal to all the execution threads  
 
+#### Remote
+- Fixed bug with sequences generation in case of transaction in remote, [Issue #7547] (https://github.com/orientechnologies/orientdb/issues/7547)  
+
 #### HA
 
 - Fixed issue with backup of old database on server startup - Internal Issue #8934
