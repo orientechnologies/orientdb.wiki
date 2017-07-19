@@ -25,15 +25,15 @@ Not yet released
 #### Core
 
 - Server Log was filled with warnings 'SEVER OCachePointer.finalize: readers != 0 [OCachePointer]'. Now fixed - [Issue #7388](https://github.com/orientechnologies/orientdb/issues/7388)
-- Under certain conditions, an OIndexException was throw on graph.getVertices - [Issue #7484](https://github.com/orientechnologies/orientdb/issues/7484)
+- Under certain conditions, an `OIndexException` was thrown on `graph.getVertices` - [Issue #7484](https://github.com/orientechnologies/orientdb/issues/7484)
 - Database import now continues even if some single record import fails - [Issue #7550](https://github.com/orientechnologies/orientdb/issues/7550)
 - In case backup of the disk cache state is broken, a warning is now show (previously the server could not be started). This has been implemented as broken backup of the disk cache state does not affect the functionality of database, only its initial performance - [Issue #7558](https://github.com/orientechnologies/orientdb/issues/7558)
 - `-d64` switch has been added on server startup scripts (`server` and `dsever`). As a result, on systems where both a 32bit and a 64bit JVM is installed, the 64bit JVM will be used by OrientDB - Issue [#7553](https://github.com/orientechnologies/orientdb/issues/7553)
 
 #### SQL
 
-- Fixed parsing of MOVE VERTEX statement inside batch scrips - Internal Issue #8854  
-- Fixed timeout on queries with expand() - Internal issue #8715  
+- Fixed parsing of `MOVE VERTEX` statement inside batch scrips - Internal Issue #8854  
+- Fixed timeout on queries with `expand()` - Internal issue #8715  
 - Fixed wrong tracking flag on select insert - [Issue #7538](https://github.com/orientechnologies/orientdb/issues/7538)  
 - Fixed binary comparison of date/datetime [Issue #7557](https://github.com/orientechnologies/orientdb/issues/7557)  
 
@@ -43,7 +43,7 @@ Not yet released
 
 #### Lucene
 
-- Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554) & Internal Issue #8929  
+- Fixed issue with `OR` condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554) & Internal Issue #8929  
 - 'Laziness' on Lucene indexes (fulltext and spatial): starting with 2.2.24 only after the first access (read or write) the index is opened. If the index is in idle mode for a while (the time is configurable, 20s by default) it is closed. This results in less threads, less file handlers and less used memory.  Useful in case the database has an high number of fulltext or spatial indexes rarely used - Issues [#7555](https://github.com/orientechnologies/orientdb/issues/7555) and [#7545](https://github.com/orientechnologies/orientdb/issues/7545)
 
 #### Object
@@ -56,7 +56,7 @@ Not yet released
 
 - Fixed issue with backup of old database on server startup - Internal Issue #8934
 - Locks were kept for too much time as the background thread that checks the timeout was not working correctly. Now fixed - [Issue #5012](https://github.com/orientechnologies/orientdb/issues/5012)
-- Node-id is now used as suffix of the temporary files used for the distributed backup. This avoids that the files are overlapped in case the nodes are running all on the same machine - partial fix for internal Issue #8923
+- `Node-id` is now used as suffix of the temporary files used for the distributed backup. This avoids that the files are overlapped in case the nodes are running all on the same machine - partial fix for internal Issue #8923
 
 ## 2.2.23 - July 11, 2017
 
