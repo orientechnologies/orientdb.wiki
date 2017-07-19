@@ -24,7 +24,8 @@ Not yet released
 
 #### Core
 
--  Server Log was filled with warnings 'SEVER OCachePointer.finalize: readers != 0 [OCachePointer]'. Now fixed - [Issue #7388](https://github.com/orientechnologies/orientdb/issues/7388)
+- Server Log was filled with warnings 'SEVER OCachePointer.finalize: readers != 0 [OCachePointer]'. Now fixed - [Issue #7388](https://github.com/orientechnologies/orientdb/issues/7388)
+- Under certain conditions, an OIndexException was throw on graph.getVertices - [Issue #7484](https://github.com/orientechnologies/orientdb/issues/7484)
 
 #### SQL
 
@@ -40,7 +41,7 @@ Not yet released
 #### Lucene
 
 - Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554) & Internal Issue #8929  
-- - Issues [7555](https://github.com/orientechnologies/orientdb/issues/7555) and [7545](https://github.com/orientechnologies/orientdb/issues/7545)
+- 'Laziness' on Lucene indexes (fulltext and spatial): starting with 2.2.24 only after the first access (read or write) the index is opened. If the index is in idle mode for a while (the time is configurable, 20s by default) it is closed. This results in less threads, less file handlers and less used memory.  Useful in case the database has an high number of fulltext or spatial indexes rarely used - Issues [7555](https://github.com/orientechnologies/orientdb/issues/7555) and [7545](https://github.com/orientechnologies/orientdb/issues/7545)
 
 #### Object
 - Fixed bug on convert of nested collections of objects to document structure - [Issue #7548](https://github.com/orientechnologies/orientdb/issues/7548)  
