@@ -41,7 +41,7 @@ Not yet released
 #### Lucene
 
 - Fixed issue with OR condition and list fields - [Issue #7554](https://github.com/orientechnologies/orientdb/issues/7554) & Internal Issue #8929  
-- 'Laziness' on Lucene indexes (fulltext and spatial): starting with 2.2.24 only after the first access (read or write) the index is opened. If the index is in idle mode for a while (the time is configurable, 20s by default) it is closed. This results in less threads, less file handlers and less used memory.  Useful in case the database has an high number of fulltext or spatial indexes rarely used - Issues [7555](https://github.com/orientechnologies/orientdb/issues/7555) and [7545](https://github.com/orientechnologies/orientdb/issues/7545)
+- 'Laziness' on Lucene indexes (fulltext and spatial): starting with 2.2.24 only after the first access (read or write) the index is opened. If the index is in idle mode for a while (the time is configurable, 20s by default) it is closed. This results in less threads, less file handlers and less used memory.  Useful in case the database has an high number of fulltext or spatial indexes rarely used - Issues [#7555](https://github.com/orientechnologies/orientdb/issues/7555) and [#7545](https://github.com/orientechnologies/orientdb/issues/7545)
 
 #### Object
 - Fixed bug on convert of nested collections of objects to document structure - [Issue #7548](https://github.com/orientechnologies/orientdb/issues/7548)  
@@ -53,6 +53,7 @@ Not yet released
 
 - Fixed issue with backup of old database on server startup - Internal Issue #8934
 - Locks were kept for too much time as the background thread that checks the timeout was not working correctly. Now fixed - [Issue #5012](https://github.com/orientechnologies/orientdb/issues/5012)
+- Node-id is now used as suffix of the temporary files used for the distributed backup. This avoids that the files are overlapped in case the nodes are running all on the same machine - partial fix for internal Issue #8923
 
 ## 2.2.23 - July 11, 2017
 
