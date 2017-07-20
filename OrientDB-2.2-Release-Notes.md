@@ -25,6 +25,10 @@ Not yet released
 
 ### Functionality Added or Changed
 
+#### Packaging
+
+- The Neo4j Importer plugin is now integrated both in the OrientDB Community Edition and OrientDB Enterprise Edition.
+
 #### SQL
 
 - Query timeout strategy is now configurable at a global level using the new global property `query.timeout.defaultStrategy` which accepts "EXCEPTION" or "RETURN" as value - Internal issue #8715
@@ -49,6 +53,7 @@ Not yet released
 #### Studio 
 
 - Implemented Custom Conflict Strategy - [Issue #7544](https://github.com/orientechnologies/orientdb/issues/7544)
+- Included in Studio a new user interface for the Neo4j Importer plugin, in order to manage more easily your migrations from Neo4j towards OrientDB.
 
 #### Lucene
 
