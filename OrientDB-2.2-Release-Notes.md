@@ -72,6 +72,13 @@ Not yet released
 - `Node-id` is now used as suffix of the temporary files used for the distributed backup. This avoids that the files are overlapped in case the nodes are running all on the same machine - partial fix for internal Issue #8923
 - Recreating a database after dropping it was failing in embedded distributed mode. Now fixed - [Issue #7571](https://github.com/orientechnologies/orientdb/issues/7571)
 
+### Other
+
+#### Neo4j to OrientDB Importer
+
+- Added more tests in the automated test suite
+- Migration / compatibility tests with Neo4j 3.2.2
+
 ## 2.2.23 - July 11, 2017
 
 ### Functionality Added or Changed
@@ -481,3 +488,4 @@ Not yet released
 
 - An export and import operation where lucene indexes were involved was resulting in empty indexes - [Issue #6977](https://github.com/orientechnologies/orientdb/issues/6977)
 - The script gremlin.sh was missing logic to figure out symlinks - [Issue #7057](https://github.com/orientechnologies/orientdb/issues/7056)
+
