@@ -27,7 +27,12 @@ Not yet released
 
 #### Packaging
 
-- The Neo4j Importer plugin is now integrated both in the OrientDB Community Edition and OrientDB Enterprise Edition.
+- A new 'Neo4j to OrientDB Importer' plugin that connects to Neo4j via the Neo4j bolt protocol has now been integrated into both OrientDB Community and Enterprise Editions. This is in addition to the already existing command-line 'Neo4j to OrientDB Importer" tool, that made use of embedded connections via the Java API (and that is still available as an external package).
+
+#### Studio 
+
+- A new graphical user interface to easily perform migrations from Neo4j to OrientDB has been included in Studio - [Issue #432](https://github.com/orientechnologies/orientdb-studio/issues/432)
+- Implemented Custom Conflict Strategy - [Issue #7544](https://github.com/orientechnologies/orientdb/issues/7544)
 
 #### SQL
 
@@ -50,11 +55,6 @@ Not yet released
 - Fixed timeout on queries with `expand()` - Internal issue #8715  
 - Fixed wrong tracking flag on select insert - [Issue #7538](https://github.com/orientechnologies/orientdb/issues/7538)  
 - Fixed binary comparison of date/datetime [Issue #7557](https://github.com/orientechnologies/orientdb/issues/7557)  
-
-#### Studio 
-
-- Implemented Custom Conflict Strategy - [Issue #7544](https://github.com/orientechnologies/orientdb/issues/7544)
-- Included in Studio a new user interface for the Neo4j Importer plugin, in order to manage more easily your migrations from Neo4j towards OrientDB.
 
 #### Lucene
 
