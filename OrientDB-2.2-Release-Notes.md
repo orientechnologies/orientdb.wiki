@@ -25,13 +25,8 @@ Not yet released
 
 ### Functionality Added or Changed
 
-#### Packaging
-
-- A new 'Neo4j to OrientDB Importer' plugin that connects to Neo4j via the Neo4j remote bolt protocol has now been integrated into both OrientDB Community and Enterprise Editions. This is in addition to the already existing command-line 'Neo4j to OrientDB Importer" tool, that made use of embedded connections via the Java API (and that is still available as an external package).
-
 #### Studio 
 
-- A new graphical user interface to easily perform migrations from Neo4j to OrientDB has been included in Studio - [Issue #432](https://github.com/orientechnologies/orientdb-studio/issues/432)
 - Implemented Custom Conflict Strategy - [Issue #7544](https://github.com/orientechnologies/orientdb/issues/7544)
 
 #### SQL
