@@ -42,6 +42,7 @@ Not yet released
 - Database import now continues even if some single record import fails - [Issue #7550](https://github.com/orientechnologies/orientdb/issues/7550)
 - In case backup of the disk cache state is broken, a warning is now show (previously the server could not be started). This has been implemented as broken backup of the disk cache state does not affect the functionality of database, only its initial performance - [Issue #7558](https://github.com/orientechnologies/orientdb/issues/7558)
 - `-d64` switch has been added on server startup scripts (`server` and `dsever`). As a result, on systems where both a 32bit and a 64bit JVM is installed, the 64bit JVM will be used by OrientDB - Issue [#7553](https://github.com/orientechnologies/orientdb/issues/7553)
+- In early versions of OrientDB deleted files did not preserve their ids correctly, as result after upgrade to latest version and creation of the cluster with the same name all cluster files are assigned the same id, so one file overwrites another file in file system and created cluster contains incomplete information about its state. Now fixed - [Issue #7546](https://github.com/orientechnologies/orientdb/issues/7546)
 
 #### SQL
 
@@ -74,6 +75,7 @@ Not yet released
 - Fixed issue with backup of old database on server startup - Internal Issue #8934
 - Locks were kept for too much time as the background thread that checks the timeout was not working correctly. Now fixed - [Issue #5012](https://github.com/orientechnologies/orientdb/issues/5012)
 - `Node-id` is now used as suffix of the temporary files used for the distributed backup. This avoids that the files are overlapped in case the nodes are running all on the same machine - partial fix for internal Issue #8923
+- Recreating a database after dropping it was failing in embedded distributed mode. Now fixed - [Issue #7571](https://github.com/orientechnologies/orientdb/issues/7571)
 
 ## 2.2.23 - July 11, 2017
 
