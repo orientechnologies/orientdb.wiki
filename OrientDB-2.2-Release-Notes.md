@@ -21,8 +21,6 @@ Not yet released
 
 ## 2.2.24 - July 20, 2017
 
-Not yet released
-
 ### Functionality Added or Changed
 
 #### Studio 
