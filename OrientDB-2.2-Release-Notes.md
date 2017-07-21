@@ -19,6 +19,11 @@ Not yet released
 
 ### Bugs Fixed
 
+#### SQL
+
+- Fixed query parsing issue when "in" clause occurs after "or" condition with parentheses [Issue #6834](https://github.com/orientechnologies/orientdb/issues/6834)
+- Fixed exception in select from collection of DATETIME or DATE, using prepared statemen [Issue #7574](https://github.com/orientechnologies/orientdb/issues/7574)
+
 ## 2.2.24 - July 20, 2017
 
 ### Functionality Added or Changed
