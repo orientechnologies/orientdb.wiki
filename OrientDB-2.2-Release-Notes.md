@@ -24,6 +24,7 @@ Not yet released
 - Fixed query parsing issue when "in" clause occurs after "or" condition with parentheses [Issue #6834](https://github.com/orientechnologies/orientdb/issues/6834)
 - Fixed exception in select from collection of DATETIME or DATE, using prepared statement [Issue #7574](https://github.com/orientechnologies/orientdb/issues/7574)
 - Fixed comparison of Short values with IN and CONTAINS in SQL [Issue #7578](https://github.com/orientechnologies/orientdb/issues/7578)
+- Fixed StackOverflow exception when a list of enums is passed as an SQL param [Issue #7418](https://github.com/orientechnologies/orientdb/issues/7418)
 
 ## 2.2.24 - July 20, 2017
 
