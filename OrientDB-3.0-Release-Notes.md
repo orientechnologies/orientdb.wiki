@@ -28,7 +28,7 @@ Not yet released
 - Migrated to new 3.0 API, improvement in field mapping - [Issue #7347](https://github.com/orientechnologies/orientdb/issues/7347)
 
 #### DISTRIBUTED
-- Distributed module was enabled in v M2 (it was still disabled and under review in M1)
+- Distributed module is now enabled in v M2 (it was still disabled and under review in M1)
 
 ### Bugs Fixed
  
