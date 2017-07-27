@@ -30,6 +30,10 @@ Not yet released
 
 ### Functionality Added or Changed
 
+#### Packaging
+
+As new importer plugins will be integrated into OrientDB Community Edition (after the integration of Teleporter, in version 2.2.24), the package name of OrientDB Community has now been changed in "orientdb-community-importers-major.minor.hotfix.format", e.g. "orientdb-community-importers-2.2.24.zip".  
+
 #### Studio 
 
 - Implemented Custom Conflict Strategy - [Issue #7544](https://github.com/orientechnologies/orientdb/issues/7544)
