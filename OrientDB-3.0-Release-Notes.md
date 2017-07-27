@@ -24,6 +24,8 @@ Not yet released
 
 - _EE_ Cross class search function - [Issue #5069](https://github.com/orientechnologies/orientdb/issues/5069)
 
+#### JDBC
+- Migrated to new 3.0 API, improvement in field mapping - [Issue #7347](https://github.com/orientechnologies/orientdb/issues/7347)
 
 ### Bugs Fixed
  
