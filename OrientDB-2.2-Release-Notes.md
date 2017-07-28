@@ -26,6 +26,9 @@ Not yet released
 - Fixed comparison of Short values with IN and CONTAINS in SQL [Issue #7578](https://github.com/orientechnologies/orientdb/issues/7578)
 - Fixed StackOverflow exception when a list of enums is passed as an SQL param [Issue #7418](https://github.com/orientechnologies/orientdb/issues/7418)
 
+#### Server
+- Implemented GZip Compression for static resources [Issue #476](https://github.com/orientechnologies/orientdb-studio/issues/476)
+
 ## 2.2.24 - July 20, 2017
 
 ### Functionality Added or Changed
