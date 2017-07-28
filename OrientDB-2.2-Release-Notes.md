@@ -16,6 +16,7 @@
 Not yet released
 
 ### Functionality Added or Changed
+- Improved java client reconnection handling while distributed [#issue 7509](https://github.com/orientechnologies/orientdb/issues/7509#issuecomment-318439127)
 
 ### Bugs Fixed
 
@@ -28,6 +29,14 @@ Not yet released
 
 #### Server
 - Implemented GZip Compression for static resources [Issue #476](https://github.com/orientechnologies/orientdb-studio/issues/476)
+
+#### Importer
+- Fixed Bug on JSON import in multithreading environment.
+
+#### Distributed
+
+- Fixed bug on HA Sync Cluster that where not migrating part of the cluster.
+
 
 ## 2.2.24 - July 20, 2017
 
