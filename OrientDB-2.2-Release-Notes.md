@@ -51,6 +51,8 @@ Not yet released
 - When executing the `HA SYNC CLUSTER` command, part of the cluster was not migrated. Now fixed - Internal Issue #8982 
 - Fixed issue related to local DC quorum management - Internal Issue #8981
 - Enlarged default timeout for database chunk deployment - Internal Issue #8923
+- Fixed issue that was causing record `version` to be different on different nodes - Internal Issue #9003
+- Fixed issue with distributed sequences
 
 #### Lucene Spatial
 
