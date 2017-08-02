@@ -33,7 +33,7 @@ Not yet released
 #### Core
 - Fixed Bug on JSON import in multithreading environment - Internal Issue #9020
 - Fixed bug with database backup/restoration and cache state file, cache state file is now ignored - [Issue #7601](https://github.com/orientechnologies/orientdb/issues/7601) & Internal Issue #9024
-
+- Improved performance of rid bag compare - Internal Issue #8803
 
 #### SQL
 
@@ -49,6 +49,8 @@ Not yet released
 #### Distributed
 
 - When executing the `HA SYNC CLUSTER` command, part of the cluster was not migrated. Now fixed - Internal Issue #8982 
+- Fixed issue related to local DC quorum management - Internal Issue #8981
+- Enlarged default timeout for database chunk deployment - Internal Issue #8923
 
 #### Lucene Spatial
 
