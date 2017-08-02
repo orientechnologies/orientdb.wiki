@@ -64,6 +64,9 @@ Not yet released
 
 - Fixed lifecycle on the legacy spatial index - [Issue #7585](https://github.com/orientechnologies/orientdb/issues/7585)
 
+#### Console
+
+- Fixed retrieval of custom conflict strategy from remote - Internal Issue #8931
 
 ## 2.2.24 - July 20, 2017
 
