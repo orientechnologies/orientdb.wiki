@@ -11,23 +11,34 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
+## 2.2.26 
+
+Not yet released
+
 ## 2.2.25 - August 02, 2017
 
 ### Functionality Added or Changed
-- Improved java client reconnection handling while distributed [#issue 7509](https://github.com/orientechnologies/orientdb/issues/7509#issuecomment-318439127)
+
+#### Studio
+
+- A new 'Neo4j to OrientDB Importer' plugin that connects to Neo4j via the Neo4j remote bolt protocol has now been integrated into both OrientDB Community and Enterprise Editions. This is in addition to the already existing command-line 'Neo4j to OrientDB Importer" tool, that made use of embedded connections via the Java API (and that is still available as an external package) - [Issue #432](https://github.com/orientechnologies/orientdb-studio/issues/432)
+
+#### Distributed
+
+- Improved java client reconnection when Data Centers are used: two new values for the `-Dnetwork.retry.strategy` option have now been added: `same-dc` and `auto`- [#Issue 7509](https://github.com/orientechnologies/orientdb/issues/7509#issuecomment-318439127) - [Documentation](http://orientdb.com/docs/2.2.x/Data-Centers.html#client-reconnection)
 
 ### Bugs Fixed
 
 #### SQL
 
-- Fixed query parsing issue when "in" clause occurs after "or" condition with parentheses [Issue #6834](https://github.com/orientechnologies/orientdb/issues/6834)
-- Fixed exception in select from collection of DATETIME or DATE, using prepared statement [Issue #7574](https://github.com/orientechnologies/orientdb/issues/7574)
-- Fixed comparison of Short values with IN and CONTAINS in SQL [Issue #7578](https://github.com/orientechnologies/orientdb/issues/7578)
-- Fixed StackOverflow exception when a list of enums is passed as an SQL param [Issue #7418](https://github.com/orientechnologies/orientdb/issues/7418)
-- Fixed usage of `include` function in `Match` statement [Issue #271](https://github.com/orientechnologies/orientjs/issues/271)
+- Fixed query parsing issue when "in" clause occurs after "or" condition with parentheses - [Issue #6834](https://github.com/orientechnologies/orientdb/issues/6834)
+- Fixed exception in select from collection of DATETIME or DATE, using prepared statement - [Issue #7574](https://github.com/orientechnologies/orientdb/issues/7574)
+- Fixed comparison of Short values with IN and CONTAINS in SQL - [Issue #7578](https://github.com/orientechnologies/orientdb/issues/7578)
+- Fixed StackOverflow exception when a list of enums is passed as an SQL param - [Issue #7418](https://github.com/orientechnologies/orientdb/issues/7418)
+- Fixed usage of `include` function in `Match` statement - [Issue #271](https://github.com/orientechnologies/orientjs/issues/271)
 
 #### Server
-- Implemented GZip Compression for static resources [Issue #476](https://github.com/orientechnologies/orientdb-studio/issues/476)
+- Implemented GZip Compression for static resources - [Issue #476](https://github.com/orientechnologies/orientdb-studio/issues/476)
 
 #### Importer
 - Fixed Bug on JSON import in multithreading environment.
@@ -38,15 +49,15 @@
 
 #### Storage
 
-- Fixed bug with database backup/restoration and cache state file, cache state file is now ignored. [Issue #7601](https://github.com/orientechnologies/orientdb/issues/7601)
+- Fixed bug with database backup/restoration and cache state file, cache state file is now ignored - [Issue #7601](https://github.com/orientechnologies/orientdb/issues/7601)
 
 #### Lucene Spatial
 
-- Fixed lifecycle on the legacy spatial index. [Issue 7585](https://github.com/orientechnologies/orientdb/issues/7585)
+- Fixed lifecycle on the legacy spatial index - [Issue #7585](https://github.com/orientechnologies/orientdb/issues/7585)
 
 #### ETL
 
-- Allow set of index engine [7581](https://github.com/orientechnologies/orientdb/issues/7581)
+- Allow set of index engine - [Issue #7581](https://github.com/orientechnologies/orientdb/issues/7581)
 
 ## 2.2.24 - July 20, 2017
 
