@@ -48,7 +48,7 @@ Not yet released
 
 #### Distributed
 
-- Fixed bug on HA Sync Cluster that where not migrating part of the cluster.
+- When executing the `HA SYNC CLUSTER` command, part of the cluster was not migrated. Now fixed - Internal Issue #8982 
 
 #### Lucene Spatial
 
