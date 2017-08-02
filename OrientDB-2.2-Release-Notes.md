@@ -1,5 +1,5 @@
 ## Table of Contents
-- 2.2.25
+- [2.2.25](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2225---august-02-2017)
 - [2.2.24](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2224---july-20-2017)
 - [2.2.23](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2223---july-11-2017)
 - [2.2.22](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2222---june-19-2017)
@@ -11,9 +11,7 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
-## 2.2.25
-
-Not yet released
+## 2.2.25 - August 02, 2017
 
 ### Functionality Added or Changed
 - Improved java client reconnection handling while distributed [#issue 7509](https://github.com/orientechnologies/orientdb/issues/7509#issuecomment-318439127)
@@ -41,6 +39,14 @@ Not yet released
 #### Storage
 
 - Fixed bug with database backup/restoration and cache state file, cache state file is now ignored. [Issue #7601](https://github.com/orientechnologies/orientdb/issues/7601)
+
+#### Lucene Spatial
+
+- Fixed lifecycle on the legacy spatial index. [Issue 7585](https://github.com/orientechnologies/orientdb/issues/7585)
+
+#### ETL
+
+- Allow set of index engine [7581](https://github.com/orientechnologies/orientdb/issues/7581)
 
 ## 2.2.24 - July 20, 2017
 
