@@ -26,9 +26,14 @@ Not yet released
 
 #### Distributed
 
-- Improved java client reconnection when Data Centers are used: two new values for the `-Dnetwork.retry.strategy` option have now been added: `same-dc` and `auto`- [#Issue 7509](https://github.com/orientechnologies/orientdb/issues/7509#issuecomment-318439127) - [Documentation](http://orientdb.com/docs/2.2.x/Data-Centers.html#client-reconnection)
+- Improved java client reconnection when Data Centers are used: two new values for the `-Dnetwork.retry.strategy` option have now been added: `same-dc` and `auto`- [Issue #7509](https://github.com/orientechnologies/orientdb/issues/7509#issuecomment-318439127) - [Documentation](http://orientdb.com/docs/2.2.x/Data-Centers.html#client-reconnection)
 
 ### Bugs Fixed
+
+#### Core
+- Fixed Bug on JSON import in multithreading environment - Internal Issue #9020
+- Fixed bug with database backup/restoration and cache state file, cache state file is now ignored - [Issue #7601](https://github.com/orientechnologies/orientdb/issues/7601) & Internal Issue #9024
+
 
 #### SQL
 
@@ -41,16 +46,9 @@ Not yet released
 #### Server
 - Implemented GZip Compression for static resources - [Issue #476](https://github.com/orientechnologies/orientdb-studio/issues/476)
 
-#### Importer
-- Fixed Bug on JSON import in multithreading environment.
-
 #### Distributed
 
 - Fixed bug on HA Sync Cluster that where not migrating part of the cluster.
-
-#### Storage
-
-- Fixed bug with database backup/restoration and cache state file, cache state file is now ignored - [Issue #7601](https://github.com/orientechnologies/orientdb/issues/7601)
 
 #### Lucene Spatial
 
