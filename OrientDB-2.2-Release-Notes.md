@@ -37,6 +37,9 @@ Not yet released
 
 - Fixed bug on HA Sync Cluster that where not migrating part of the cluster.
 
+#### Storage
+
+- Fixed bug with database backup/restoration and cache state file, cache state file is now ignored. [Issue #7601](https://github.com/orientechnologies/orientdb/issues/7601)
 
 ## 2.2.24 - July 20, 2017
 
@@ -509,4 +512,3 @@ As new importer plugins will be integrated into OrientDB Community Edition (afte
 
 - An export and import operation where lucene indexes were involved was resulting in empty indexes - [Issue #6977](https://github.com/orientechnologies/orientdb/issues/6977)
 - The script gremlin.sh was missing logic to figure out symlinks - [Issue #7057](https://github.com/orientechnologies/orientdb/issues/7056)
-
