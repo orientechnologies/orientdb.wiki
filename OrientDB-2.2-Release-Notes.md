@@ -26,6 +26,7 @@ Not yet released
 - Fixed exception in select from collection of DATETIME or DATE, using prepared statement [Issue #7574](https://github.com/orientechnologies/orientdb/issues/7574)
 - Fixed comparison of Short values with IN and CONTAINS in SQL [Issue #7578](https://github.com/orientechnologies/orientdb/issues/7578)
 - Fixed StackOverflow exception when a list of enums is passed as an SQL param [Issue #7418](https://github.com/orientechnologies/orientdb/issues/7418)
+- Fixed usage of `include` function in `Match` statement [Issue #271](https://github.com/orientechnologies/orientjs/issues/271)
 
 #### Server
 - Implemented GZip Compression for static resources [Issue #476](https://github.com/orientechnologies/orientdb-studio/issues/476)
