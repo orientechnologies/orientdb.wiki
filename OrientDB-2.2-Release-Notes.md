@@ -54,6 +54,7 @@ Not yet released
 #### Distributed
 
 - When executing the `HA SYNC CLUSTER` command, part of the cluster was not migrated. Now fixed - Internal Issue #8982 
+  - Warning: `HA SYNC CLUSTER <cluster-name>` will now trigger an automatic rebuild of the indices defined on the Class the cluster `<cluster-name>` belongs to. Depending on the number of defined indices and amount of data included in the Class this operation can take some time. Furthermore it is important to wait that the sync cluster operation has finished before performing any database operations that involve that cluster.
 - Fixed issue related to local DC quorum management - [Issue #7539](https://github.com/orientechnologies/orientdb/issues/7539) & Internal Issue #8981
 - Enlarged default timeout for database chunk deployment - Internal Issue #8923
 - Fixed issue that was causing record `version` to be different on different nodes - Internal Issue #9003
