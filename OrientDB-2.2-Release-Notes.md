@@ -28,6 +28,10 @@ Not yet released
 
 - Improved java client reconnection when Data Centers are used: two new values for the `-Dnetwork.retry.strategy` option have now been added: `same-dc` and `auto`- [Issue #7509](https://github.com/orientechnologies/orientdb/issues/7509#issuecomment-318439127) - [Documentation](http://orientdb.com/docs/2.2.x/Data-Centers.html#client-reconnection)
 
+#### ETL
+
+- Added support for `algorithm` parameter in index creation - [Issue #7581](https://github.com/orientechnologies/orientdb/issues/7581)
+
 ### Bugs Fixed
 
 #### Core
@@ -42,6 +46,7 @@ Not yet released
 - Fixed comparison of Short values with IN and CONTAINS in SQL - [Issue #7578](https://github.com/orientechnologies/orientdb/issues/7578)
 - Fixed StackOverflow exception when a list of enums is passed as an SQL param - [Issue #7418](https://github.com/orientechnologies/orientdb/issues/7418)
 - Fixed usage of `include` function in `Match` statement - [Issue #271](https://github.com/orientechnologies/orientjs/issues/271)
+- Fixed security checks in SQL to allow reading of own OUser record - [Issue #7549](https://github.com/orientechnologies/orientdb/issues/7549)
 
 #### Server
 - Implemented GZip Compression for static resources - [Issue #476](https://github.com/orientechnologies/orientdb-studio/issues/476)
@@ -49,7 +54,7 @@ Not yet released
 #### Distributed
 
 - When executing the `HA SYNC CLUSTER` command, part of the cluster was not migrated. Now fixed - Internal Issue #8982 
-- Fixed issue related to local DC quorum management - Internal Issue #8981
+- Fixed issue related to local DC quorum management - [Issue #7539](https://github.com/orientechnologies/orientdb/issues/7539) & Internal Issue #8981
 - Enlarged default timeout for database chunk deployment - Internal Issue #8923
 - Fixed issue that was causing record `version` to be different on different nodes - Internal Issue #9003
 - Fixed issue with distributed sequences
@@ -58,9 +63,6 @@ Not yet released
 
 - Fixed lifecycle on the legacy spatial index - [Issue #7585](https://github.com/orientechnologies/orientdb/issues/7585)
 
-#### ETL
-
-- Allow set of index engine - [Issue #7581](https://github.com/orientechnologies/orientdb/issues/7581)
 
 ## 2.2.24 - July 20, 2017
 
