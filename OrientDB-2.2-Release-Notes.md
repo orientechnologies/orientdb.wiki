@@ -14,6 +14,12 @@
 
 ## 2.2.26 
 
+### Functionality Added or Changed
+
+#### Studio
+
+- Implemented removal of permission in Role UI - [Issue #420](https://github.com/orientechnologies/orientdb-studio/issues/420)
+
 Not yet released
 
 ## 2.2.25 - August 02, 2017
