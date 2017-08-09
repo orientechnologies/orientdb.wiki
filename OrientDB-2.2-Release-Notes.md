@@ -190,7 +190,7 @@ As new importer plugins will be integrated into OrientDB Community Edition (afte
 ### Functionality Added or Changed
 
 #### High Availability (HA)
-- Supported Hot upgrade between hotfix versions when running in HA - [Issue #7480](https://github.com/orientechnologies/orientdb/issues/7480)
+- Supported hot / rolling upgrade between hotfix versions when running in HA - [Issue #7480](https://github.com/orientechnologies/orientdb/issues/7480)
 - New SQL Command [HA SET](http://orientdb.com/docs/2.2.x/SQL-HA-Set.html) to change at runtime server role (MASTER or REPLICA), cluster's owner and database status - [Issue #7471](https://github.com/orientechnologies/orientdb/issues/7471)
 
 ### Bugs Fixed
