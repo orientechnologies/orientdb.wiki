@@ -1,11 +1,24 @@
 ## Table of Contents
 
+- 3.0.0-RC1
 - 3.0.0-M2
 - 3.0.0-M1
 
-## 3.0.0-M2
+
+## 3.0.0-RC1
 
 Not yet released
+
+### Bugs Fixed
+
+#### SQL
+
+- Fixed MAXDEPTH in TRAVERSE statement
+
+
+## 3.0.0-M2
+
+28 July 2017
 
 ### Functionality Added or Changed
 
