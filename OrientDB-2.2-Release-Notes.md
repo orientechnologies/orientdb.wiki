@@ -12,7 +12,7 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
-## 2.2.26 
+## 2.2.26 - August 16, 2017
 
 ### Functionality Added or Changed
 
@@ -20,7 +20,18 @@
 
 - Implemented removal of permission in Role UI - [Issue #420](https://github.com/orientechnologies/orientdb-studio/issues/420)
 
-Not yet released
+### Bugs Fixed
+
+#### Core
+
+- Preserve superclass order - [Issue #7460](https://github.com/orientechnologies/orientdb/issues/7460)
+- Fix deadlock on edge unique index - [Issue #7589](https://github.com/orientechnologies/orientdb/issues/7589)
+- OrientDB able to automatically correct direct memory consumption even if flag XX:MaxDirectMemorySize is not set. But because OrientDB allocates direct memory by the big amount of chunks in previous versions amount of memory to be allocated in the last chunk can exceed direct memory limits. This issue was fixed. [Issue #7627](https://github.com/orientechnologies/orientdb/issues/7627)
+- Fix multiple usages of the same sequence in the same TX [Issue #7547](https://github.com/orientechnologies/orientdb/issues/7547)
+
+#### SQL
+
+- Fix DELETE statement parsing with RETURN COUNT [Issue #7598](https://github.com/orientechnologies/orientdb/issues/7598)
 
 ## 2.2.25 - August 02, 2017
 
