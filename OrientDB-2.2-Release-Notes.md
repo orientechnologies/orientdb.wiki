@@ -56,6 +56,11 @@
 
 - The databases that are populated in the connection window are now sorted alphabetically - [Issue #486](https://github.com/orientechnologies/orientdb-studio/issues/486)
 
+#### Distributed
+
+- Under certain conditions, when a node was starting up, a database was mistakenly deleted. Now fixed - Internal Issue #9064
+
+
 
 ## 2.2.25 - August 02, 2017
 
