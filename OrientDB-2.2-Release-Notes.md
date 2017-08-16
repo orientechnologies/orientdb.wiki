@@ -27,7 +27,8 @@
 
 #### Distributed
 
-- Upgraded Hazelcast version to 3.8.4. THIS DOES NOT ALLOW HOT CLUSTER MIGRATION FROM 2.2.25
+- Upgraded Hazelcast version to 3.8.4. 
+  - **Warning: As a result of this change it is not possible to perform a hot (rolling) upgrade from versions <= 2.2.25 to versions > 2.2.25. Rolling upgrades are supported again for upgrades between v1 and v2, where v1 and v2 are equals or higher than 2.2.26**
 
 #### Studio
 
