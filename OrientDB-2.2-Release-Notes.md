@@ -12,6 +12,14 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
+## 2.2.27 - Not yet released
+
+### Functionality Added or Changed
+
+### Bugs Fixed
+
+
+
 ## 2.2.26 - August 16, 2017
 
 ### Functionality Added or Changed
@@ -23,6 +31,7 @@
 #### Studio
 
 - Implemented removal of permission in Role UI - [Issue #420](https://github.com/orientechnologies/orientdb-studio/issues/420)
+- Add a delete button to remove an entry on security panel - [Issue #420](https://github.com/orientechnologies/orientdb-studio/issues/420)
 
 ### Bugs Fixed
 
