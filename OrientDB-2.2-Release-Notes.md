@@ -48,6 +48,10 @@
 
 - Fix DELETE statement parsing with RETURN COUNT [Issue #7598](https://github.com/orientechnologies/orientdb/issues/7598)
 
+#### Lucene
+
+- Lucene Spatial indices were closed incorrectly - [Issue #7585](https://github.com/orientechnologies/orientdb/issues/7585) & Internal Issue #9132
+
 #### Studio
 
 - The databases that are populated in the connection window are now sorted alphabetically - [Issue #486](https://github.com/orientechnologies/orientdb-studio/issues/486)
