@@ -48,6 +48,11 @@
 
 - Fix DELETE statement parsing with RETURN COUNT [Issue #7598](https://github.com/orientechnologies/orientdb/issues/7598)
 
+#### Studio
+
+- The databases that are populated in the connection window are now sorted alphabetically - [Issue #486](https://github.com/orientechnologies/orientdb-studio/issues/486)
+
+
 ## 2.2.25 - August 02, 2017
 
 ### Functionality Added or Changed
