@@ -28,6 +28,7 @@
 - Fix deadlock on edge unique index - [Issue #7589](https://github.com/orientechnologies/orientdb/issues/7589)
 - OrientDB able to automatically correct direct memory consumption even if flag XX:MaxDirectMemorySize is not set. But because OrientDB allocates direct memory by the big amount of chunks in previous versions amount of memory to be allocated in the last chunk can exceed direct memory limits. This issue was fixed. [Issue #7627](https://github.com/orientechnologies/orientdb/issues/7627)
 - Fix multiple usages of the same sequence in the same TX [Issue #7547](https://github.com/orientechnologies/orientdb/issues/7547)
+- Fix possible updated information in cache state file after shutdown/startup [Issue #7601](https://github.com/orientechnologies/orientdb/issues/7601)
 
 #### SQL
 
