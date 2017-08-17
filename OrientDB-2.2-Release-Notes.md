@@ -19,6 +19,9 @@
 
 ### Bugs Fixed
 
+#### SQL
+
+- Fixed NullPointerException on MATCH statement when the filter involves @class attribute
 
 
 ## 2.2.26 - August 16, 2017
