@@ -22,6 +22,7 @@
 #### SQL
 
 - Fixed NullPointerException on MATCH statement when the filter involves @class attribute
+- Fixed LIKE operator to work on links with LET and subquery
 
 
 ## 2.2.26 - August 16, 2017
