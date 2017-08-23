@@ -24,6 +24,9 @@
 - Fixed NullPointerException on MATCH statement when the filter involves @class attribute
 - Fixed LIKE operator to work on links with LET and subquery
 
+#### Studio
+
+- Fixed Issue with server soles in cluster management [Issue #492](https://github.com/orientechnologies/orientdb-studio/issues/492)
 
 ## 2.2.26 - August 16, 2017
 
