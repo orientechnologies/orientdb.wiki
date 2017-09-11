@@ -23,6 +23,7 @@
 
 - Fixed NullPointerException on MATCH statement when the filter involves @class attribute
 - Fixed LIKE operator to work on links with LET and subquery
+- Fixed usage of composite index with IS NULL condition
 
 #### Studio
 
