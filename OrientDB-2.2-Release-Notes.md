@@ -19,6 +19,9 @@
 
 ### Bugs Fixed
 
+#### ETL
+- Fixed skipDuplicates doesn't work in debug mode[Issue #7682](https://github.com/orientechnologies/orientdb/issues/7682)
+
 #### SQL
 
 - Fixed NullPointerException on MATCH statement when the filter involves @class attribute
