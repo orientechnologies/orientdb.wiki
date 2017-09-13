@@ -32,6 +32,10 @@
 
 - Fixed Issue with server soles in cluster management [Issue #492](https://github.com/orientechnologies/orientdb-studio/issues/492)
 
+#### Enterprise
+
+- Improved RAM consumed by the Enterprise Profiler [Issue #7623](https://github.com/orientechnologies/orientdb/issues/7623)
+
 ## 2.2.26 - August 16, 2017
 
 ### Functionality Added or Changed
@@ -71,8 +75,6 @@
 #### Distributed
 
 - Under certain conditions, when a node was starting up, a database was mistakenly deleted. Now fixed - Internal Issue #9064
-
-
 
 ## 2.2.25 - August 02, 2017
 
