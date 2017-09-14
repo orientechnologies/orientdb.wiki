@@ -40,6 +40,9 @@
 
 - Fixed Issue with server soles in cluster management [Issue #492](https://github.com/orientechnologies/orientdb-studio/issues/492)
 
+#### Distributed
+- Fixed issue during fix/rollback of transactions that caused to write a wrong record count.
+
 #### Enterprise
 
 - Improved RAM consumed by the Enterprise Profiler [Issue #7623](https://github.com/orientechnologies/orientdb/issues/7623)
