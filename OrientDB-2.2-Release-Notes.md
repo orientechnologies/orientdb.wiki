@@ -17,6 +17,10 @@
 
 ### Functionality Added or Changed
 
+#### Studio
+
+- Added default query pagination configuration [Issue #494](https://github.com/orientechnologies/orientdb-studio/issues/494)
+
 ### Bugs Fixed
 #### Core
 
