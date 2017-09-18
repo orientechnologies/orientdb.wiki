@@ -26,6 +26,7 @@
 
 - Fixed problems with Direct Buffer allocation [Issue #7665](https://github.com/orientechnologies/orientdb/issues/7665), [Issue #7586](https://github.com/orientechnologies/orientdb/issues/7586) and [Issue #7641](https://github.com/orientechnologies/orientdb/issues/7641)
 - Fixed a corruption problem can happen during power off of a server [Issue #7562](https://github.com/orientechnologies/orientdb/issues/7562)
+- Fixed leak on session clean-up after timeout
 
 #### ETL
 - Fixed "skipDuplicates" doesn't work in debug mode [Issue #7682](https://github.com/orientechnologies/orientdb/issues/7682)
