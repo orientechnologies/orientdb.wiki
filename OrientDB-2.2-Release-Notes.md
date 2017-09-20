@@ -1,4 +1,5 @@
 ## Table of Contents
+- [2.2.28] Draft
 - [2.2.27](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2227---september-16-2017)
 - [2.2.26](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2226---august-16-2017)
 - [2.2.25](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2225---august-02-2017)
@@ -12,6 +13,11 @@
 - [2.2.17](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2217---february-16-2017)
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
+
+## 2.2.28 Draft
+
+### Remote
+Add outdate detection and reload of storage configuration in the case of new clusters
 
 ## 2.2.27 - September 16, 2017
 
