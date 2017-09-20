@@ -15,8 +15,10 @@
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
 ## 2.2.28 Draft
+### Functionality Added or Changed
 
-### Remote
+### Bugs Fixed
+#### Remote
 Add outdate detection and reload of storage configuration in the case of new clusters
 
 ## 2.2.27 - September 16, 2017
