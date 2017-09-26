@@ -1,5 +1,6 @@
 ## Table of Contents
-- [2.2.28] Draft
+- [2.2.29] Draft
+- [2.2.28](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2228---september-26-2017)
 - [2.2.27](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2227---september-16-2017)
 - [2.2.26](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2226---august-16-2017)
 - [2.2.25](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2225---august-02-2017)
@@ -14,11 +15,23 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
-## 2.2.28 Draft
-### Functionality Added or Changed
+
+## 2.2.29 Draft
 
 ### Bugs Fixed
+
+## 2.2.28 - September 26, 2017
+
+### Bugs Fixed
+
+#### Core
+
+- Fix overwrite of disk cache use when set by user API - [Issue #7760](https://github.com/orientechnologies/orientdb/issues/7760)
+- Fix WAL compatibility issue - [Issue #7756](https://github.com/orientechnologies/orientdb/issues/7756)
+- Add a check to block execution of database if data corruption on disk is detected - [Issue #7540](https://github.com/orientechnologies/orientdb/issues/7540)
+
 #### Remote
+
 Add outdate detection and reload of storage configuration in the case of new clusters
 
 ## 2.2.27 - September 16, 2017
