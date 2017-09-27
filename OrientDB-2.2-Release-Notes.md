@@ -20,6 +20,10 @@
 
 ### Bugs Fixed
 
+#### Studio
+
+- Fixed issue in header menu - [Issue #485](https://github.com/orientechnologies/orientdb-studio/issues/485)
+
 ## 2.2.28 - September 26, 2017
 
 ### Bugs Fixed
