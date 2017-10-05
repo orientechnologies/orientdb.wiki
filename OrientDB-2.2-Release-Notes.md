@@ -1,5 +1,5 @@
 ## Table of Contents
-- [2.2.29] Draft
+- [2.2.29](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2229---october-5-2017)
 - [2.2.28](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2228---september-26-2017)
 - [2.2.27](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2227---september-16-2017)
 - [2.2.26](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2226---august-16-2017)
@@ -16,9 +16,16 @@
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
 
-## 2.2.29 Draft
+## 2.2.29 - October 5, 2017
 
 ### Bugs Fixed
+
+#### Core
+
+- Fixed issue on edge creation: in case of high load graphdb cache may contain records with diff content but the same version. This could lead to lost of edge pointers in vertices. - [Issue #7786](https://github.com/orientechnologies/orientdb/issues/7786)
+
+#### Console
+- Fix problem with upper and lowercase js/JS jss/JSS and multi-line scripts - [Issue #7782](https://github.com/orientechnologies/orientdb/issues/7782)
 
 #### Studio
 
