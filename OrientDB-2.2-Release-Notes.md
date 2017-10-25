@@ -20,6 +20,10 @@
 
 ## 2.2.30 - DRAFT
 
+### Bugs Fixed
+
+#### Lucene
+- Fixed issue with lucene in memory due to autoclose. [Issue #7844](https://github.com/orientechnologies/orientdb/issues/7844)
 
 ## 2.2.29 - October 5, 2017
 
