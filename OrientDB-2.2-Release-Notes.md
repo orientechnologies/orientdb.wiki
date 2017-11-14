@@ -36,7 +36,7 @@
 
 #### SQL
 
-- Fixed NPE on Dijkstra funciton - [Issue #7869](https://github.com/orientechnologies/orientdb/issues/7869)
+- Fixed NPE on Dijkstra function - [Issue #7869](https://github.com/orientechnologies/orientdb/issues/7869)
 - Fixed parsing issue with ALTER PROPERTIES with two blank spaced in between - [Issue #7809](https://github.com/orientechnologies/orientdb/issues/7809)
 - Support LET x = RID - [Issue #7633](https://github.com/orientechnologies/orientdb/issues/7633)
 
@@ -54,7 +54,7 @@
 #### SQL
 
 - Added logging of running queries in case of OOM - [Issue #7861](https://github.com/orientechnologies/orientdb/issues/7861) 
-- Added support for keys() and values() funcitons on embedded documents - [Issue #7795](https://github.com/orientechnologies/orientdb/issues/7795) 
+- Added support for keys() and values() functions on embedded documents - [Issue #7795](https://github.com/orientechnologies/orientdb/issues/7795) 
 
 
 
