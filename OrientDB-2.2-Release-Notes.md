@@ -22,8 +22,39 @@
 
 ### Bugs Fixed
 
+#### Core
+
+- Fixed CancellationException on wal close. - [Issue #7808](https://github.com/orientechnologies/orientdb/issues/7808)
+- In previous versions of OrientDB to get the total amount of physical memory on PC we used reflection to call a method of a class which is placed inside "sun" package. In the new version, we merely requesting attribute value of JMX bean from JMX server avoiding any limitations of JDK 9 module system - [Issue #7773](https://github.com/orientechnologies/orientdb/issues/7773)
+- Fixed OSGi compatibility issue  - [Issue #7772](https://github.com/orientechnologies/orientdb/issues/7772)
+
 #### Lucene
+
 - Fixed issue with lucene in memory due to autoclose. [Issue #7844](https://github.com/orientechnologies/orientdb/issues/7844)
+
+#### SQL
+
+- Fixed NPE on Dijkstra funciton - [Issue #7869](https://github.com/orientechnologies/orientdb/issues/7869)
+- Fixed parsing issue with ALTER PROPERTIES with two blank spaced in between - [Issue #7809](https://github.com/orientechnologies/orientdb/issues/7809)
+- Support LET x = RID - [Issue #7633](https://github.com/orientechnologies/orientdb/issues/7633)
+
+#### Distributed
+
+- Inhibit usage of SBTree Ridbags in case of distributed execution - [Issue #7825](https://github.com/orientechnologies/orientdb/issues/7825)
+
+#### Console
+
+- Fixed management of WINCH signal on Win systems - [Issue #7863](https://github.com/orientechnologies/orientdb/issues/7863) 
+
+
+### Functionalities added
+
+#### SQL
+
+- Added logging of running queries in case of OOM - [Issue #7861](https://github.com/orientechnologies/orientdb/issues/7861) 
+- Added support for keys() and values() funcitons on embedded documents - [Issue #7795](https://github.com/orientechnologies/orientdb/issues/7795) 
+
+
 
 ## 2.2.29 - October 5, 2017
 
