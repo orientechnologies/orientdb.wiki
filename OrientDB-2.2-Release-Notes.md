@@ -18,7 +18,9 @@
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
 
-## 2.2.30 - DRAFT
+## 2.2.31 - DRAFT
+
+## 2.2.30 - November 14, 2017
 
 ### Bugs Fixed
 
