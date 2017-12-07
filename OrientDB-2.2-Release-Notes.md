@@ -1,5 +1,6 @@
 ## Table of Contents
-- 2.2.31 DRAFT
+- 2.2.32 DRAFT
+- [2.2.31](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2231---december-7-2017)
 - [2.2.30](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2230---november-14-2017)
 - [2.2.29](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2229---october-5-2017)
 - [2.2.28](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2228---september-26-2017)
@@ -18,7 +19,27 @@
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
 
-## 2.2.31 - DRAFT
+## 2.2.32 - DRAFT
+
+## 2.2.31 - December 7, 2017
+
+#### Core
+
+- Prevent Recoverable exceptions to be logged as ERROR - [Issue #7905](https://github.com/orientechnologies/orientdb/issues/7905)  
+- Prevent StackOverflow while starting in OSGi environment - [Issue #7882](https://github.com/orientechnologies/orientdb/issues/7882)  
+
+### Functionalities added
+
+#### Core
+
+- Treat JVM Error as server crash - [Issue #7908](https://github.com/orientechnologies/orientdb/issues/7908) 
+- Add servlet context listener to init/shutdown ODB gracefully - [Issue #7906](https://github.com/orientechnologies/orientdb/issues/7906) 
+- Manage cgroup (container) limits when calculating memory limits - [Issue #7812](https://github.com/orientechnologies/orientdb/issues/7812) 
+
+
+
+
+
 
 ## 2.2.30 - November 14, 2017
 
