@@ -1,5 +1,6 @@
 ## Table of Contents
-- 2.2.31 DRAFT
+- 2.2.32 DRAFT
+- [2.2.31](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2231---december-11-2017)
 - [2.2.30](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2230---november-14-2017)
 - [2.2.29](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2229---october-5-2017)
 - [2.2.28](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2228---september-26-2017)
@@ -17,8 +18,9 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
+## 2.2.32 - DRAFT
 
-## 2.2.31 - DRAFT
+## 2.2.31 - December 11, 2017
 
 #### Core
 
