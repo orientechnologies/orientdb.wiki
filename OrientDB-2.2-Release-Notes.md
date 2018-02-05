@@ -1,5 +1,6 @@
 ## Table of Contents
-- 2.2.32 DRAFT
+- 2.2.33 DRAFT
+- [2.2.32](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2232---february-05-2018)
 - [2.2.31](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2231---december-11-2017)
 - [2.2.30](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2230---november-14-2017)
 - [2.2.29](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2229---october-5-2017)
@@ -18,7 +19,21 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
-## 2.2.32 - DRAFT
+## 2.2.33 - DRAFT
+
+## 2.2.32 - February 5, 2018
+
+#### Core
+
+- Automatic conversion of tree ridbags to embedded when switching to distributed mode 
+- fix DROP INDEX with invalid index name - [Issue #8007](https://github.com/orientechnologies/orientdb/issues/8007)  
+
+#### SQL
+- Fix ArrayIndexOutOfBoundsException on shortestPath() - [Issue #8013](https://github.com/orientechnologies/orientdb/issues/8013)  
+
+#### Console
+- Fix case sensitivity on CREATE DATABASE - [Issue #7923](https://github.com/orientechnologies/orientdb/issues/7923)  
+
 
 ## 2.2.31 - December 11, 2017
 
