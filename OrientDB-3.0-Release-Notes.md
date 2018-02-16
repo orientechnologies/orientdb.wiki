@@ -1,9 +1,22 @@
 ## Table of Contents
 
+- 3.0.0-RC2 - 16 February 2018
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
 
+
+## 3.0.0-RC2 - 16 February 2018
+
+
+### Bugs Fixed
+
+See https://github.com/orientechnologies/orientdb/issues?q=is%3Aissue+milestone%3A3.0.0-RC2+is%3Acloseda
+
+### Enhancements
+
+#### SQL
+- execution plans are now cached for better performance
 
 ## 3.0.0-RC1 - 18 December 2017
 
