@@ -1,5 +1,6 @@
 ## Table of Contents
-- 2.2.33 DRAFT
+- 2.2.34 DRAFT
+- [2.2.33](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2233---march-05-2018)
 - [2.2.32](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2232---february-05-2018)
 - [2.2.31](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2231---december-11-2017)
 - [2.2.30](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2230---november-14-2017)
@@ -19,7 +20,19 @@
 - [2.2.16](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2216---february-02-2017)
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
-## 2.2.33 - DRAFT
+
+## 2.2.34 - DRAFT
+
+
+## 2.2.33 - March 5, 2018
+
+#### Core
+- Fix Page File index placed in wrong list Warning - [Issue #7971](https://github.com/orientechnologies/orientdb/issues/7971)  
+
+#### SQL
+
+- Fix OOM Exception on Fetching Records with the help of functions - [Issue #8135](https://github.com/orientechnologies/orientdb/issues/8135)  
+
 
 ## 2.2.32 - February 5, 2018
 
