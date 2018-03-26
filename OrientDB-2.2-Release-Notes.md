@@ -24,6 +24,10 @@
 ## 2.2.34 - DRAFT
 
 
+#### Studio
+
+- Fixed issue with Cluster Selection Dropdown - [Issue #8086](https://github.com/orientechnologies/orientdb/issues/8086)
+
 ## 2.2.33 - March 5, 2018
 
 #### Core
