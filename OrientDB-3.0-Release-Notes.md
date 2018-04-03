@@ -1,10 +1,14 @@
 ## Table of Contents
 
-- 3.0.0-RC2 - 27 February 2018
+18
+- 3.0.0 - 4 April 2018
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
 
+## 3.0.0 - 4 April 2018
+
+TODO
 
 ## 3.0.0-RC2 - 27 February 2018
 
