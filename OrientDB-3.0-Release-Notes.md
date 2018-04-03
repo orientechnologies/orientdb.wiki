@@ -8,7 +8,10 @@
 
 ## 3.0.0 - 4 April 2018
 
-TODO
+### Bugs Fixed
+
+See https://github.com/orientechnologies/orientdb/issues?q=is%3Aissue+milestone%3A3.0.0+is%3Aclosed
+
 
 ## 3.0.0-RC2 - 27 February 2018
 
