@@ -12,7 +12,7 @@
 
 See https://github.com/orientechnologies/orientdb/issues?q=is%3Aissue+milestone%3A3.0.0+is%3Aclosed
 
-###Enhancements
+### Enhancements
 
 - Lucene upgraded to v 7.3
 - Geospatial module merged to base Lucene module and with the main distribution. The license is now compatible with Apache 2.0
