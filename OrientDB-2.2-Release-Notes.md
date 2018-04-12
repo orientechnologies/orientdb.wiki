@@ -1,5 +1,6 @@
 ## Table of Contents
-- 2.2.34 DRAFT
+- 2.2.35 DRAFT
+- [2.2.34](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2234---april-12-2018)
 - [2.2.33](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2233---march-05-2018)
 - [2.2.32](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2232---february-05-2018)
 - [2.2.31](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2231---december-11-2017)
@@ -21,12 +22,20 @@
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
 
-## 2.2.34 - DRAFT
+## 2.2.35 - DRAFT
 
+## 2.2.34 - April 12, 2018
 
 #### Studio
 
 - Fixed issue with Cluster Selection Dropdown - [Issue #8086](https://github.com/orientechnologies/orientdb/issues/8086)
+
+#### Core
+
+- Updated dependency to concurrentlinkedhashmap - [Issue #6869](https://github.com/orientechnologies/orientdb/issues/6869)
+- Fix OStorageException on db open - [Issue #7998](https://github.com/orientechnologies/orientdb/issues/7998)
+- Fix WAL problem with full backup - [Issue #8005](https://github.com/orientechnologies/orientdb/issues/8005)
+- Fix indexing issue with encryption at rest enabled - [Issue #8201](https://github.com/orientechnologies/orientdb/issues/8201)
 
 ## 2.2.33 - March 5, 2018
 
