@@ -1,5 +1,6 @@
 ## Table of Contents
-- 2.2.35 DRAFT
+- 2.2.36 DRAFT
+- [2.2.35](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2235---may-10-2018)
 - [2.2.34](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2234---april-12-2018)
 - [2.2.33](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2233---march-05-2018)
 - [2.2.32](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2232---february-05-2018)
@@ -22,7 +23,21 @@
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
 
-## 2.2.35 - DRAFT
+## 2.2.36 - DRAFT
+
+
+## 2.2.35 - May 10, 2018
+
+#### Core
+
+- Fixed "Directory not found" on backup job [Issue #8245](https://github.com/orientechnologies/orientdb/issues/8245)
+- Fixed .toJSON() of arrays [Issue #8236](https://github.com/orientechnologies/orientdb/issues/8236)
+- Fixed error on OCachePointer.incrementReadersReferrer [Issue #8211](https://github.com/orientechnologies/orientdb/issues/8211)
+- Fixed db opening with "reader" user [Issue #7944](https://github.com/orientechnologies/orientdb/issues/7944)
+- Fixed transaction cursor wrong selection [Issue #7919](https://github.com/orientechnologies/orientdb/issues/7919)
+- Fixed ORecordContentNotFoundException [Issue #7753](https://github.com/orientechnologies/orientdb/issues/7753)
+- Implemented auto migration of ridbag trees to embedded [Issue #7752](https://github.com/orientechnologies/orientdb/issues/7752)
+
 
 ## 2.2.34 - April 12, 2018
 
