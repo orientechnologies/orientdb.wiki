@@ -23,7 +23,7 @@
 
 - Fix retrieving function metadata from Java API [Issue #5779](https://github.com/orientechnologies/orientdb/issues/5779)
 - Fix ArrayIndexOutOfBoundsException [Issue #7794](https://github.com/orientechnologies/orientdb/issues/7794)
-- Fix connection reopen in pool [Issue #](https://github.com/orientechnologies/orientdb/issues/8195)
+- Fix connection reopen in pool [Issue #8195](https://github.com/orientechnologies/orientdb/issues/8195)
 - Fix tx visibility issue [Issue #8224](https://github.com/orientechnologies/orientdb/issues/8224)
 - Fix issue with disk space management [Issue #8252](https://github.com/orientechnologies/orientdb/issues/8252)
 
