@@ -1,10 +1,20 @@
 ## Table of Contents
 
 
+- 3.0.1 - 18 May 2018
 - 3.0.0 - 9 April 2018
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.1 - 18 May 2018
+
+### Bugs Fixed
+
+TODO
+
+
 
 ## 3.0.0 - 9 April 2018
 
