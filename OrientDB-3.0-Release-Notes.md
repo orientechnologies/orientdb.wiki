@@ -10,9 +10,35 @@
 
 ## 3.0.1 - 18 May 2018
 
+### Enhancements
+
+#### SQL
+
+- Implement UPSERT EDGE [Issue #4436](https://github.com/orientechnologies/orientdb/issues/4436)
+
 ### Bugs Fixed
 
-TODO
+
+#### Core
+
+- Fix retrieving function metadata from Java API [Issue #5779](https://github.com/orientechnologies/orientdb/issues/5779)
+- Fix ArrayIndexOutOfBoundsException [Issue #7794](https://github.com/orientechnologies/orientdb/issues/7794)
+- Fix connection reopen in pool [Issue #](https://github.com/orientechnologies/orientdb/issues/8195)
+- Fix tx visibility issue [Issue #8224](https://github.com/orientechnologies/orientdb/issues/8224)
+- Fix issue with disk space management [Issue #8252](https://github.com/orientechnologies/orientdb/issues/8252)
+
+#### SQL
+
+- Fix batch script execution [Issue #8263](https://github.com/orientechnologies/orientdb/issues/8263)
+- Fix usage of IN operator with unique hash index [Issue #8270](https://github.com/orientechnologies/orientdb/issues/8270)
+
+#### Object database
+
+- Fix detachAll for and maps [Issue #8256](https://github.com/orientechnologies/orientdb/issues/8256)
+
+
+#### Distributed
+- Fix import in distributed mode [Issue #7268](https://github.com/orientechnologies/orientdb/issues/7268)
 
 
 
