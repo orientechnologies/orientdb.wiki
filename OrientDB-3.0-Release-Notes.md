@@ -11,7 +11,31 @@
 
 ## 3.0.2 - 5 June 2018
 
-TODO
+### Bugs Fixed
+
+#### Core
+
+- fix move vertex [Issue #8303](https://github.com/orientechnologies/orientdb/issues/8303) 
+
+#### Server 
+
+- Fix startup issue on embedded server [Issue #8285](https://github.com/orientechnologies/orientdb/issues/8285) 
+
+#### SQL
+
+- Fix CREATE INDEX with implicit class.property [Issue #8268](https://github.com/orientechnologies/orientdb/issues/8268) 
+- Fix parsing of embedded lists [Issue #8277](https://github.com/orientechnologies/orientdb/issues/8277) 
+- Fix LET block with functions [Issue #8283](https://github.com/orientechnologies/orientdb/issues/8283) 
+- Use new SQL executor in js funcitons [Issue #8286](https://github.com/orientechnologies/orientdb/issues/8286) 
+- Fix SEARCH_FIELDS() function execution in square brackets [Issue #8294](https://github.com/orientechnologies/orientdb/issues/8294) 
+- Fix any() function execution in new SQL executor [Issue #8302](https://github.com/orientechnologies/orientdb/issues/8302) 
+- Fix toJson() function in new SQL executor [Issue #8304](https://github.com/orientechnologies/orientdb/issues/8304) 
+
+
+#### Object 
+
+- Fix propagation of save() [Issue #8272](https://github.com/orientechnologies/orientdb/issues/8272) 
+
 
 ## 3.0.1 - 18 May 2018
 
