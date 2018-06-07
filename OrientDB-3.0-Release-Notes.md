@@ -1,6 +1,6 @@
 ## Table of Contents
 
-
+- 3.0.3 - 
 - 3.0.2 - 5 June 2018
 - 3.0.1 - 18 May 2018
 - 3.0.0 - 9 April 2018
@@ -8,6 +8,13 @@
 - 3.0.0-M2
 - 3.0.0-M1
 
+## 3.0.3 - 
+
+### Bugs Fixed
+
+#### Studio 
+
+- Fix Teleporter Importer UI Failure [Issue #512] (https://github.com/orientechnologies/orientdb-studio/issues/512)
 
 ## 3.0.2 - 5 June 2018
 
