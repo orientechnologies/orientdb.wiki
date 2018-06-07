@@ -14,7 +14,7 @@
 
 #### Studio 
 
-- Fix Teleporter Importer UI Failure [Issue #512] (https://github.com/orientechnologies/orientdb-studio/issues/512)
+- Fix Teleporter Importer UI Failure [Issue #512](https://github.com/orientechnologies/orientdb-studio/issues/512)
 
 ## 3.0.2 - 5 June 2018
 
