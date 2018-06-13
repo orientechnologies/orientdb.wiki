@@ -1,5 +1,6 @@
 ## Table of Contents
-- 2.2.36 DRAFT
+- 2.2.37 DRAFT
+- [2.2.36](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2236---june-12-2018)
 - [2.2.35](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2235---may-10-2018)
 - [2.2.34](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2234---april-12-2018)
 - [2.2.33](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2233---march-05-2018)
@@ -23,7 +24,20 @@
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
 
-## 2.2.36 - DRAFT
+## 2.2.37 - DRAFT
+
+
+## 2.2.36 - June 12, 2018
+
+#### Core
+
+- Fixed security issue with restore of malicious zip files
+- Fixed logger name when publishing Log Record
+
+#### ObjectDB
+
+- Fixed detaching of maps in ObjectDB
+- Fixed propagation of save() on lists and sets in ObjectDB
 
 
 ## 2.2.35 - May 10, 2018
