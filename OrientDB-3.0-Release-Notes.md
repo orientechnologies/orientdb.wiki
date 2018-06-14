@@ -16,6 +16,10 @@
 
 - Fix Teleporter Importer UI Failure [Issue #512](https://github.com/orientechnologies/orientdb-studio/issues/512)
 
+#### OrientDB Gremlin
+
+- Fixed JSON encoding issue [Issue #8327](https://github.com/orientechnologies/orientdb/issues/8327)
+
 ## 3.0.2 - 5 June 2018
 
 ### Bugs Fixed
