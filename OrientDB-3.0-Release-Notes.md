@@ -12,6 +12,10 @@
 
 ### Bugs Fixed
 
+#### SQL
+
+- Fix count() when no records match criteria [Issue #8280](https://github.com/orientechnologies/orientdb/issues/8280)
+
 #### Studio 
 
 - Fix Teleporter Importer UI Failure [Issue #512](https://github.com/orientechnologies/orientdb-studio/issues/512)
