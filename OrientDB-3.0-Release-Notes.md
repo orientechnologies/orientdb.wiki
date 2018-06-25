@@ -12,9 +12,15 @@
 
 ### Bugs Fixed
 
+#### Core
+
+- Fix remote nested TX usage with old SQL executor [Issue #8311](https://github.com/orientechnologies/orientdb/issues/8311)
+- Fix hierarchical role classes [Issue #8338](https://github.com/orientechnologies/orientdb/issues/8338)
+
 #### SQL
 
 - Fix count() when no records match criteria [Issue #8280](https://github.com/orientechnologies/orientdb/issues/8280)
+- Fix lazy execution batch scripts in IF statements [Issue #8305](https://github.com/orientechnologies/orientdb/issues/8305)
 
 #### Studio 
 
