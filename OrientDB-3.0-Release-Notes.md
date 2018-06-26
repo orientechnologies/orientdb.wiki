@@ -31,6 +31,14 @@
 
 - Fixed JSON encoding issue [Issue #8327](https://github.com/orientechnologies/orientdb/issues/8327)
 
+### Enhancements
+
+#### SQL
+
+- FOREACH block in SQL scripts (experimental)
+- WHILE block in SQL scripts (experimental)
+- negative (NOT) patterns in MATCH statements (experimental)
+
 ## 3.0.2 - 5 June 2018
 
 ### Bugs Fixed
