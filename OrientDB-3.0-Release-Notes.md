@@ -34,9 +34,9 @@
 
 #### SQL
 
-- FOREACH block in SQL scripts (experimental)
-- WHILE block in SQL scripts (experimental)
-- negative (NOT) patterns in MATCH statements (experimental)
+- FOREACH block in SQL scripts (experimental) [details here](https://orientdb.com/docs/3.0.x/sql/SQL-batch.html#loops)
+- WHILE block in SQL scripts (experimental) [details here](https://orientdb.com/docs/3.0.x/sql/SQL-batch.html#loops)
+- negative (NOT) patterns in MATCH statements (experimental) [details here](https://orientdb.com/docs/3.0.x/sql/SQL-Match.html#negative-not-patterns)
 
 ## 3.0.2 - 5 June 2018
 
