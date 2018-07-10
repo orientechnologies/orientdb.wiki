@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.4 - 10 July 2018
 - 3.0.3 - 2 July 2018
 - 3.0.2 - 5 June 2018
 - 3.0.1 - 18 May 2018
@@ -7,6 +8,15 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.4 - 10 July 2018
+
+### Bugs Fixed
+
+#### SQL 
+
+- Fix usage of $parent and $current in new SQL executor [Issue #8383](https://github.com/orientechnologies/orientdb/issues/8383)
+- Fix case sensitive cluster names in queries
 
 ## 3.0.3 - 2 July 2018
 
