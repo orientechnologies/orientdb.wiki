@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.5 - 2 August 2018
 - 3.0.4 - 12 July 2018
 - 3.0.3 - 2 July 2018
 - 3.0.2 - 5 June 2018
@@ -8,6 +9,24 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.5 - 2 August 2018
+
+### Bugs Fixed
+
+#### Console
+
+- Fix parsing of MATCH statement in console [Issue #8414](https://github.com/orientechnologies/orientdb/issues/8414)
+- Fix parsing of SELECT/MATCH in console [Issue #8430](https://github.com/orientechnologies/orientdb/issues/8430)
+
+#### SQL
+
+- Fix type conversion with IN operator [Issue #8428](https://github.com/orientechnologies/orientdb/issues/8428)
+- Fix graph traversal projections in SQL [Issue #8415](https://github.com/orientechnologies/orientdb/issues/8415)
+- Fix INSERT with RETURN [Issue #8411](https://github.com/orientechnologies/orientdb/issues/8411)
+- Fix UPDATE EDGE with subqueries [Issue #8406](https://github.com/orientechnologies/orientdb/issues/8406)
+- Fix subqueries with TRAVERSE and projections [Issue #8395](https://github.com/orientechnologies/orientdb/issues/8395)
+
 
 ## 3.0.4 - 12 July 2018
 
