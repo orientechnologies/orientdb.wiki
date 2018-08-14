@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.6 - 14 August 2018
 - 3.0.5 - 2 August 2018
 - 3.0.4 - 12 July 2018
 - 3.0.3 - 2 July 2018
@@ -9,6 +10,18 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.6 - 14 August 2018
+
+### Bugs Fixed
+
+#### Console
+
+- Fix hanging OETL process [Issue #8447](https://github.com/orientechnologies/orientdb/issues/8447)
+
+#### SQL
+
+- Fix usage of indexes on maps by key/value 
 
 ## 3.0.5 - 2 August 2018
 
