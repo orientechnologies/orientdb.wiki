@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.7 - 6 September 2018
 - 3.0.6 - 14 August 2018
 - 3.0.5 - 2 August 2018
 - 3.0.4 - 12 July 2018
@@ -10,6 +11,15 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.7 - 6 September 2018
+
+### Bugs Fixed
+
+#### SQL 
+
+- Fix usage of class aliases for edge traversal [Issue #8505](https://github.com/orientechnologies/orientdb/issues/8505)
+- Fix 
 
 ## 3.0.6 - 14 August 2018
 
