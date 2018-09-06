@@ -19,7 +19,7 @@
 #### SQL 
 
 - Fix usage of class aliases for edge traversal [Issue #8505](https://github.com/orientechnologies/orientdb/issues/8505)
-- Fix 
+- Fix usage of $parent in subqueries [Issue #8412](https://github.com/orientechnologies/orientdb/issues/8412)
 
 ## 3.0.6 - 14 August 2018
 
