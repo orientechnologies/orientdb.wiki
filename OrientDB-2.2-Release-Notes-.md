@@ -1,5 +1,5 @@
 ## Table of Contents
-- 2.2.37 DRAFT
+- [2.2.37](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2237---september-14-2018)
 - [2.2.36](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2236---june-12-2018)
 - [2.2.35](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2235---may-10-2018)
 - [2.2.34](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2234---april-12-2018)
@@ -24,7 +24,16 @@
 - [2.2.15](https://github.com/orientechnologies/orientdb/wiki/OrientDB-2.2-Release-Notes#2215---january-19-2017)
 
 
-## 2.2.37 - DRAFT
+## 2.2.37 - September 14, 2018
+
+#### Core
+
+- Fixed problem with edge properties starting with a number [Issue #8435](https://github.com/orientechnologies/orientdb/issues/8435)
+- Fixed creation of multiple edges in batch SQL script in TX 
+
+#### SQL
+
+- Fixed parsing of Integer.MIN_VALUE [Issue #8365](https://github.com/orientechnologies/orientdb/issues/8365)
 
 
 ## 2.2.36 - June 12, 2018
