@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.8 - 27 September 2018
 - 3.0.7 - 6 September 2018
 - 3.0.6 - 14 August 2018
 - 3.0.5 - 2 August 2018
@@ -11,6 +12,25 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.8 - 27 September 2018
+
+### Bugs Fixed
+
+#### Core
+
+- Fix JSON array serialization with NULL values [Issue #8531](https://github.com/orientechnologies/orientdb/issues/8531)
+
+#### SQL
+
+- Fix multiple edge creation in BATCH scripts [Issue #8444](https://github.com/orientechnologies/orientdb/issues/8444)
+- Fix usage of LUCENE indexes with subqueries [Issue #8521](https://github.com/orientechnologies/orientdb/issues/8521)
+- Fix usage of indexes with subqueries [Issue #8528](https://github.com/orientechnologies/orientdb/issues/8528)
+- Fix ALTER PROPERTY with "name" to work also without quotes [Issue #8541](https://github.com/orientechnologies/orientdb/issues/8541)
+- Fix SQL aggregate projections together with back-tick quoted aliases [Issue #8544](https://github.com/orientechnologies/orientdb/issues/8544)
+- Fix nested SQL INSERT statements [Issue #8555](https://github.com/orientechnologies/orientdb/issues/8555)
+- Fix query caching problem with nested queries [Issue #8563](https://github.com/orientechnologies/orientdb/issues/8563)
+
 
 ## 3.0.7 - 6 September 2018
 
