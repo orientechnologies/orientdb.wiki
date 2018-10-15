@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.9 - 15 October 2018
 - 3.0.8 - 27 September 2018
 - 3.0.7 - 6 September 2018
 - 3.0.6 - 14 August 2018
@@ -12,6 +13,28 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.9 - 15 October 2018
+
+### Bugs Fixed
+
+#### Core
+
+- Fix live queries with ridbags [Issue #8594](https://github.com/orientechnologies/orientdb/issues/8594) 
+#### SQL
+
+- Fix comparison with subqueries [Issue #8540](https://github.com/orientechnologies/orientdb/issues/8540)
+- Fix usage of LET with indexes [Issue #8572](https://github.com/orientechnologies/orientdb/issues/8572)
+- Fix NullPointerException on SQL queries with orphaned links [Issue #8574](https://github.com/orientechnologies/orientdb/issues/8574)
+- Fix UPDATE SET on embedded maps with subqueries [Issue #8583](https://github.com/orientechnologies/orientdb/issues/8583)
+- Fix execution planning of inner TRAVERSE statements [Issue #8592](https://github.com/orientechnologies/orientdb/issues/8592)
+
+### Enhancements
+
+#### HTTP
+
+- Add actual execution time to SQL query requests [Issue #8579](https://github.com/orientechnologies/orientdb/issues/8579)
+
 
 ## 3.0.8 - 27 September 2018
 
