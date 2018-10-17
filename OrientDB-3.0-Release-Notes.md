@@ -28,6 +28,7 @@
 - Fix NullPointerException on SQL queries with orphaned links [Issue #8574](https://github.com/orientechnologies/orientdb/issues/8574)
 - Fix UPDATE SET on embedded maps with subqueries [Issue #8583](https://github.com/orientechnologies/orientdb/issues/8583)
 - Fix execution planning of inner TRAVERSE statements [Issue #8592](https://github.com/orientechnologies/orientdb/issues/8592)
+- Fix usage of "parent" as a projection name in SQL [Issue #8565](https://github.com/orientechnologies/orientdb/issues/8565)
 
 ### Enhancements
 
