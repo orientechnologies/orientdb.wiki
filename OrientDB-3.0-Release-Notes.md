@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.10 - 25 October 2018
 - 3.0.9 - 15 October 2018
 - 3.0.8 - 27 September 2018
 - 3.0.7 - 6 September 2018
@@ -13,6 +14,21 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.10 - 25 October 2018
+
+### Bugs Fixed
+
+#### Core
+
+- Fix potential non-completed atomic operatios 
+
+#### SQL
+- Fix IndexOutOfBounds on traversedElement() function [Issue #8624](https://github.com/orientechnologies/orientdb/issues/8624)
+- Enhance MATCHES condition to allow any expression on the right [Issue #8612](https://github.com/orientechnologies/orientdb/issues/8612)
+- Fix CONTAINS operator on lists of maps [Issue #8604](https://github.com/orientechnologies/orientdb/issues/8604)
+- Fix .append() method to correctly manage quoted strings [Issue #6250](https://github.com/orientechnologies/orientdb/issues/6250)
+
 
 ## 3.0.9 - 15 October 2018
 
