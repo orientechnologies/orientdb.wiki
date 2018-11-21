@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.11 - 21 November 2018
 - 3.0.10 - 25 October 2018
 - 3.0.9 - 15 October 2018
 - 3.0.8 - 27 September 2018
@@ -14,6 +15,26 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.11 - 21 November 2018
+
+### Bugs Fixed
+
+#### SQL
+
+- Fix management of "parent" property names in SQL [Issue #8669](https://github.com/orientechnologies/orientdb/issues/8669)
+- Support parameters for INSERT with CONTENT [Issue #8666](https://github.com/orientechnologies/orientdb/issues/8666)
+- Fix NPE on index chain calculation (query execution planning) [Issue #8665](https://github.com/orientechnologies/orientdb/issues/8665)
+- Fix nested projections with nested star [Issue #8662](https://github.com/orientechnologies/orientdb/issues/8662)
+- Fix CONTAINS operator on list of maps [Issue #8654](https://github.com/orientechnologies/orientdb/issues/8654)
+- Fix UPDATE REMOVE with LINKSET and subqueries [Issue #8647](https://github.com/orientechnologies/orientdb/issues/8647)
+- Fix insert on LINKMAP with subqueries [Issue #8646](https://github.com/orientechnologies/orientdb/issues/8646)
+- Fix SQL GROUP BY with multiple columns that do not appear in the projections [Issue #8625](https://github.com/orientechnologies/orientdb/issues/8625)
+- Fix general count() with no matching records in SQL [Issue #8621](https://github.com/orientechnologies/orientdb/issues/8621)
+
+#### Console
+
+- Fix execution of batch scripts in console with "load script" [Issue #8627](https://github.com/orientechnologies/orientdb/issues/8627)
 
 ## 3.0.10 - 25 October 2018
 
