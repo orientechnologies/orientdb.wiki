@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.12 - 10 December 2018
 - 3.0.11 - 21 November 2018
 - 3.0.10 - 25 October 2018
 - 3.0.9 - 15 October 2018
@@ -15,6 +16,39 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.12 - 10 December 2018
+
+### Bugs Fixed
+
+#### Core
+
+- Fix LINKSET usage in transaction [Issue #8634](https://github.com/orientechnologies/orientdb/issues/8634)
+
+#### Console
+
+- Add checks to avoid wrong db drop from console [Issue #8690](https://github.com/orientechnologies/orientdb/issues/8690)
+
+#### SQL
+
+- Fix decoding of special characters (eg. \n \t ) in SQL strings inside JSON [Issue #8681](https://github.com/orientechnologies/orientdb/issues/8681)
+- Fix calculation of SQL function parameters, also including context and metadata values (eg. LET values) [Issue #8671](https://github.com/orientechnologies/orientdb/issues/8671)
+- Fix SQL CONTAINS with lists of lists [Issue #8653](https://github.com/orientechnologies/orientdb/issues/8653)
+- Fix nested projections on INSERT RETURN statement [Issue #8543](https://github.com/orientechnologies/orientdb/issues/8543)
+
+#### JDBC Driver
+
+- Fix NullPointerException on JDBC getByte() and getBoolean() [Issue #8677](https://github.com/orientechnologies/orientdb/issues/8677)
+- Fix JDBC ResultSet.wasNull() [Issue #8674](https://github.com/orientechnologies/orientdb/issues/8674)
+
+
+
+### Enhancements
+
+#### Console 
+
+- Add --disable-history to OrientDB console [Issue #7890](https://github.com/orientechnologies/orientdb/issues/7890)
 
 ## 3.0.11 - 21 November 2018
 
