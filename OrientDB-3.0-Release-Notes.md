@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.13 - 2 January 2019
 - 3.0.12 - 10 December 2018
 - 3.0.11 - 21 November 2018
 - 3.0.10 - 25 October 2018
@@ -16,6 +17,28 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.13 - 2 January 2019
+
+### Bugs Fixed
+
+#### Studio
+
+- Fix CSV Export [Issue #8335](https://github.com/orientechnologies/orientdb/issues/8335)
+
+#### SQL
+
+- Fix keys()/values() methods [Issue #8705](https://github.com/orientechnologies/orientdb/issues/8705)
+- Fix return of multiple results in batch queries
+- Fix CREATE EDGE to avoid to throw exceptions when vertices do not exist (it was like that already for TO vertices, making the behaviour consistent)
+
+### Enhancements
+
+#### SQL
+
+- Automatic initialisation of embedded collections on SQL UPDATE [Issue #8701](https://github.com/orientechnologies/orientdb/issues/8701)
+- Add lazy traversal on MATCH execution [Issue #](https://github.com/orientechnologies/orientdb/issues/8703)
 
 
 ## 3.0.12 - 10 December 2018
