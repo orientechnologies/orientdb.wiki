@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.14 - 24 January 2019
 - 3.0.13 - 2 January 2019
 - 3.0.12 - 10 December 2018
 - 3.0.11 - 21 November 2018
@@ -18,6 +19,22 @@
 - 3.0.0-M2
 - 3.0.0-M1
 
+
+## 3.0.14 - 24 January 2019
+
+### Bugs Fixed
+
+#### SQL
+- Fix nested projections to support `*:{*}` [Issue #8724](https://github.com/orientechnologies/orientdb/issues/8724)
+- Fix map() function to be recognised as an aggregate function from new SQL executor [Issue #8714](https://github.com/orientechnologies/orientdb/issues/8714)
+- Fix equality of DECIMAL values in SQL (scale) [Issue #8706](https://github.com/orientechnologies/orientdb/issues/8706)
+
+
+### Enhancements
+
+#### Core
+
+- Enhanced tree index performance
 
 ## 3.0.13 - 2 January 2019
 
