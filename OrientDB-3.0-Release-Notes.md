@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.15 - 12 February 2019
 - 3.0.14 - 24 January 2019
 - 3.0.13 - 2 January 2019
 - 3.0.12 - 10 December 2018
@@ -18,6 +19,32 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.15 - 12 February 2019
+
+### Changes
+
+#### Core 
+
+- fixed issue with pool high concurrency when pool run out of resources
+- Implementation of cluster based storage configuration.
+- fixed locking issues on concurrent modification exception when a single node is running in quorum 1
+- CHM based async. cache and WTinyLFU policy are introduced.
+- fixed locking issue on high concurrent transactions on the same records
+- Speed up of allocation of new cache pages
+
+#### SQL
+
+- Fix result set serialisation (null OType)
+- Fix order of execution of LET statements in SQL
+- Fix SELECT FROM INDEX from a subquery [Issue #8745](https://github.com/orientechnologies/orientdb/issues/8745)
+
+#### REST
+
+- Add option to disable return of execution plan from REST/JSON [Issue #8743](https://github.com/orientechnologies/orientdb/issues/8743)
+
+#### TinkerPop2.x
+- Fix moveToClass() in legacy TinkerPop2 API
 
 
 ## 3.0.14 - 24 January 2019
