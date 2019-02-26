@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.16 - 26 February 2019
 - 3.0.15 - 12 February 2019
 - 3.0.14 - 24 January 2019
 - 3.0.13 - 2 January 2019
@@ -19,6 +20,32 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.16 - 26 February 2019
+
+### Changes
+
+
+#### Core
+
+- Optimize disk cache (increased read buffer size, change of management of dirty entries)
+- Fix index iterator (regression in v 3.0.14-15)
+- Optimize metadata update in remote
+- Fix ClassCastException on hash index
+
+#### SQL
+
+- Fix usage of indexes in SQL SELECT when value is a RID [Issue #8765](https://github.com/orientechnologies/orientdb/issues/8765)
+- Fix NullPointerException on SQL ALTER PROPERTY [Issue #8763](https://github.com/orientechnologies/orientdb/issues/8763)
+- Fix query execution planning with batch variables and multiple indexes (index union)
+- Fix execution of scripts in distributed environment
+
+#### Distributed
+
+- Refactor to make sure to allocate record ids inside lock for guarantee order
+- Make sure that in case of sync request timeout the database stay offline
+- Fixed issue in delta sync with record version management
+
 
 ## 3.0.15 - 12 February 2019
 
