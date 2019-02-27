@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- 3.0.16 - 26 February 2019
+- 3.0.16 - 27 February 2019
 - 3.0.15 - 12 February 2019
 - 3.0.14 - 24 January 2019
 - 3.0.13 - 2 January 2019
@@ -21,7 +21,7 @@
 - 3.0.0-M2
 - 3.0.0-M1
 
-## 3.0.16 - 26 February 2019
+## 3.0.16 - 27 February 2019
 
 ### Changes
 
