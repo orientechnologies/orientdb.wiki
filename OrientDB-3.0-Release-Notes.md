@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.17 - 7 March 2019
 - 3.0.16 - 27 February 2019
 - 3.0.15 - 12 February 2019
 - 3.0.14 - 24 January 2019
@@ -20,6 +21,25 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.17 - 7 March 2019
+
+### Changes
+
+#### Core 
+
+- Speedup and fix of new CellBTree indexes
+
+#### SQL
+
+- Fix management of invalid RIDs (too high cluster ID) in SQL
+- Fix DELETE EDGE with remote transaction
+- Fix indexed queries with NULL parameters
+
+#### Distributed
+
+- Made sure that for locking index keys in distributed we make a copy of them to avoid mutation
 
 ## 3.0.16 - 27 February 2019
 
