@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.18 - 21 March 2019
 - 3.0.17 - 7 March 2019
 - 3.0.16 - 27 February 2019
 - 3.0.15 - 12 February 2019
@@ -22,6 +23,54 @@
 - 3.0.0-M2
 - 3.0.0-M1
 
+
+## 3.0.18 - 21 March 2019
+
+### Changes
+
+#### Core
+
+- Forced reload of sequences and functions on remote metadata reload
+- Add internal API to choose cached/not cached execution planning for SQL statements
+- Fix CheckIndexTool with indexes on collections
+- Add test cases for live queries on graph
+- Base implementation for autoclosing storages on timeout
+- Deprecated some not used anymore delete methods
+- Prefetch linked edges and vertices in case of remote delete (performance)
+- DocumentWrapper made serializable back again.
+
+#### SQL
+
+- Fix index creation on complex field names [Issue #8761](https://github.com/orientechnologies/orientdb/issues/8761)
+- Fix array selection on edge traversals in SQL from REST [Issue #8778](https://github.com/orientechnologies/orientdb/issues/8778)
+- Fix usage of positional parameters in subqueries (aggressive cache) [Issue #8809](https://github.com/orientechnologies/orientdb/issues/8809)
+- Enable caching of DELETE VERTEX execution plan
+- Fix nested MATCH path evaluations with WHERE conditions
+- Enhance caching of SQL execution plans for scripts and subqueries
+
+#### Server
+
+- Fix "missing session and token" after a period of time without interacting with OrientDB [issue #8772](https://github.com/orientechnologies/orientdb/issues/8772)
+
+#### Distributed 
+
+- Fix concurrent creation on the same cluster in distributed environment
+- Centralize the management of all set online statements to avoid wrongly blocked requests
+- Removed debug logging from distributed channels
+- Implementation of streamed full incremental backup and made sure that delta sync use the streaming correctly
+- interrupt the sync from the receiver thread in case of connection issues
+- trigger reinstall in case of of network failure on synching a database
+- fixed minor issue in distributed sync logic
+- made sure that the database install works even in case of distributed unlock failure
+- deleted the storage in case of failure of incremental sync
+
+#### JDBC
+
+- Add constructor to JDBC OrientDataSource to use OrientDB instance and DB name
+
+#### General
+
+- review dependency tree (removed findbugs, javamail, beanshell)
 
 ## 3.0.17 - 7 March 2019
 
