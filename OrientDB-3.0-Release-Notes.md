@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.19 - 15 May 2019
 - 3.0.18 - 21 March 2019
 - 3.0.17 - 7 March 2019
 - 3.0.16 - 27 February 2019
@@ -22,6 +23,50 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.19 - 15 May 2019
+
+### Changes
+
+
+#### Core
+
+- Fixed edge delete with link instead of linkbag 
+- Added ability to exclude clusters and indexes from database comparision
+- Fixed usage of the console in background
+- Added javax.activation dependency for v 11 (and following) compatibility
+
+
+#### SQL
+
+- Implemented COMMIT RETRY ELSE {script} AND CONTINUE/FAIL in batch scripts
+- Made SQL script execution consistent with named and positional params
+- Fixed index usage with SELECT * plus other expressions
+- Fix array selection in MATCH statements [Issue #8833](https://github.com/orientechnologies/orientdb/issues/8833)
+- Fixed invalid close of Lucene indexes [Issue #8829](https://github.com/orientechnologies/orientdb/issues/8829) [Issue #8832](https://github.com/orientechnologies/orientdb/issues/8832)
+- Fixed usage of indexes with CONTAINSTEXT in SQL [Issue #8683](https://github.com/orientechnologies/orientdb/issues/8683)
+- Allow usage of LET variables as target in SQL queries in batch scripts
+
+
+#### Distributed
+
+- Enhance quorum failure logging (distributed)
+- fixes for concurrent operations from multiple nodes in distributed
+- make sure to retry the right number of times in all the cases, fixed timeout messages
+- allocation of rid now pre allocate some rids on need and reused them because rid allocation is protected by locks
+- fixed wrong retry of the second phase when was applied correctly
+
+#### JDBC
+
+- Fixed JDBC connection with OrientDataSource(orientDB, dbName) [Issue #8831](https://github.com/orientechnologies/orientdb/issues/8831)
+
+#### Graph (legacy, TinkerPop 2.6)
+
+- Added new graph factory on TinkerPop 2.6 to use new OrientDB v 3.0 instantiation and pooling capabilities
+
+
+
 
 
 ## 3.0.18 - 21 March 2019
