@@ -36,6 +36,11 @@
 - Added ability to exclude clusters and indexes from database comparision
 - Fixed usage of the console in background
 - Added javax.activation dependency for v 11 (and following) compatibility
+- Fixed usage of lightweight edges settings with strict schema for regular edges
+- Do not allow special characters in storage name
+- Fixed STTY in console
+- Fixed client side only index update [Issue #8861](https://github.com/orientechnologies/orientdb/issues/8861)
+- Fixed fall-back to FileChannel for WAL when native IO is not available
 
 
 #### SQL
