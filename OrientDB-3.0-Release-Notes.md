@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.20 - 4 June 2019
 - 3.0.19 - 15 May 2019
 - 3.0.18 - 21 March 2019
 - 3.0.17 - 7 March 2019
@@ -23,6 +24,28 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.20 - 4 June 2019
+
+### Changes
+
+#### Core
+
+- Fix closing of remote TX when no operations are performed
+- Fefactor of url parsing, removed old push logic not used anymore
+- Fixed issue with autotx in case of lightweight edges
+- Moved the logic of sending push messages on the network outside the push manager lock
+- Disk cache pages are preloaded to provide efficient NUMA distribution
+
+#### SQL
+
+- Fix serialization of iterators in result sets (IMPORTANT: Iterator is no longer returned as an OResult property, it is converted to a list instead)
+
+#### Distributed
+
+- re-enabled hosts avaibility update on push request also when fetch hosts is off
+
+
 
 
 ## 3.0.19 - 15 May 2019
