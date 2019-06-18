@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.21 - 18 June 2019
 - 3.0.20 - 4 June 2019
 - 3.0.19 - 15 May 2019
 - 3.0.18 - 21 March 2019
@@ -24,6 +25,32 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+
+## 3.0.21 - 18 June 2019
+
+### Changes
+
+#### Core
+
+- Add error log in case of exception during serialization on the network
+- Fixed issue with token renewal
+- Fixed minor push notification issue in case of distributed node disconnection
+- Fix wrong logging on class creation with wrong superclass
+- Minor fix in field raw search encoding
+
+#### SQL
+
+- Fix `--fix-links` on repair database [Issue #8897](https://github.com/orientechnologies/orientdb/issues/8897)
+- Allow execution of plain SQL functions and expressions as statements in SQL scripts
+- Fix FIND REFERENCES from subquery
+
+#### Distributed
+
+- Updated to the last hazelcast hotfix
+- Fixed NPE with Round Robin connection strategy
+
 
 ## 3.0.20 - 4 June 2019
 
