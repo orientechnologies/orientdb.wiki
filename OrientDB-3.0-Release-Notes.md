@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.22 - 16 July 2019
 - 3.0.21 - 18 June 2019
 - 3.0.20 - 4 June 2019
 - 3.0.19 - 15 May 2019
@@ -27,6 +28,39 @@
 - 3.0.0-M1
 
 
+
+## 3.0.22 - 16 July 2019
+
+### Changes
+
+IMPORTANT: This release introduces a new configuration parameter to limit the number of heap objects used for sql ORDER BY operations (ie. ORDER BY that are performed without using an index). The limit is set to 500.000 by default, but it can be changed setting 'query.maxHeapElementsAllowedPerOp' global configuration property (`-1` means infinite). If the limit is exceeded, the query is aborted. It is intended as a safeguard against OutOfMemory in case of heavy queries.
+
+#### Core
+
+- Implementation of support of minimum resource in pool size
+- Fix incorrect check of magic number [Issue #8932](https://github.com/orientechnologies/orientdb/issues/8932)
+- Fix ClassCastException from NodeJS driver [Issue https://github.com/orientechnologies/orientjs/issues/377](https://github.com/orientechnologies/orientjs/issues/377)
+- Fix consistency of DELETE EDGE in noTx
+- Fix rename of JS functions [Issue #8940](https://github.com/orientechnologies/orientdb/issues/8940)
+- fixed network deserializer for avoid to mark records dirty during deserialization
+- Made sure to the thread local in case of pool close
+
+#### SQL
+
+- Fix reverse traversal of bothE and bothV in MATCH execution [Issue #8915](https://github.com/orientechnologies/orientdb/issues/8915)
+- Fix usage of fulltext hash indexes in new SQL executor [Issue #8693](https://github.com/orientechnologies/orientdb/issues/8693)
+- Fix usage of @Class in SQL projections for embedded documents
+- Fix depth-frist TRAVERSE with multiple entry points
+- Fix fetch from RIDs in SQL to properly set `$current` value
+- Fix temporary ID in CREATE VERTEX query with tx [Issue #8949](https://github.com/orientechnologies/orientdb/issues/8949)
+- Fix automatic conversion of ridbags and removal from ridbags from SQL
+- Fix PROFILE queries
+- Add global configuration 'query.maxHeapElementsAllowedPerOp' to limit the number of elements allowed for ORDER BY in heap. The default value is set to 500.000, when this limit is reached the query fails.
+
+#### Distributed
+
+- add checks to avoid to use distributed instances when the server is running in standalone
+- fixed distributed locking issue in case of exception while transaction processing
 
 ## 3.0.21 - 18 June 2019
 
