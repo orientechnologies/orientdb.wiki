@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.23 - 21 August 2019
 - 3.0.22 - 16 July 2019
 - 3.0.21 - 18 June 2019
 - 3.0.20 - 4 June 2019
@@ -26,6 +27,47 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.23 - 21 August 2019
+
+### Changes
+
+#### Core
+
+- Improve memory management in case of query abort for exceeded limit of records in ORDER BY
+- Check and set record serializer before save (avoids problems saving records created before the DB was open)
+- Add validation for property value types on OResult
+- Add null check on edge traversal
+- Removed ridbag thread local management, used session instead
+- Add delayed ridbag delete for avoid concurrency issue on read
+- Refactor for use methods that do not use the cache for load the tree on delete
+- Add mark of ridbags to delete to make sure to no leak data on the disk
+- Moved the ridbag delete in the same lock of the ridbag cache
+
+
+#### SQL
+
+- Log query when CREATE EDGE fails
+- Add automatic TX in SQL when deleting vertices
+- Fix CONTAINSANY with subqueries and edge traversal
+- Fix usage of unionAll() as a plain condition in LET blocks [Issue #8955](https://github.com/orientechnologies/orientdb/issues/8955)
+
+
+#### Distributed
+
+- Add distributed lock unlock in case of crash of distributed operation
+- Re-enabled unlock on timeout for long pending transaction
+- simplified the logic for wait for all partitions before execute a distributed operation
+- Added support for -locks option for distributed lock (HA STATUS)
+
+#### ETL
+
+- Add option to ETL command transformer to return input instead of command result (`returnInput=true`)
+- Fix ETL loader to handle situations where actual data loading is made through SQL
+- Fix ETL Link transformer to let it save the record (fixes cases where you have SQL transformers after LINK transformers)
+- Support new SQL executor in ETL command transformer (with a flag, `newSqlExecutor=true`, set to false by default for backward compatibility)
+
+
 
 
 
