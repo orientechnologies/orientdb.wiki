@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.24 - 8 October 2019
 - 3.0.23 - 21 August 2019
 - 3.0.22 - 16 July 2019
 - 3.0.21 - 18 June 2019
@@ -27,6 +28,53 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+
+## 3.0.24 - 8 October 2019
+
+### Changes
+
+#### Core
+
+- Added listener unsubscribe on socket close exception
+- Fixed issue with params document and dirty manager
+- Avoided to lazy load record when running a toString of ridbag or linkset
+- Removed no need call in lock for remote rollback
+- Moved query parameters failable logic from network context to failable pre-network context
+- fixed vertex and edge copy() to return the right instance for graph document types
+- Fix CREATE EDGE from graph editor [Issue #9008](https://github.com/orientechnologies/orientdb/issues/9008)
+- made sure to not load the record from the disc in case of merge of collections
+- removed custom deletes from edge creation that was used to handle noTx errors, that is not needed anymore because we run everytime in tx
+- Add validation of OFunction names
+- Fix database import with record properties containing dots
+- Server side rollback now do rollback only if there is a operation active, otherwise does nothing
+- Added callback for before/after locks
+- Fix creation of sequences in tx
+- Fix usage of large fields (> 32k) as Lucene index keys [Issue #9020](https://github.com/orientechnologies/orientdb/issues/9020)
+- Fixed issue on configuration with pool and storage remote creation
+
+
+#### SQL
+
+- Reduce synchronization contention when SQL statement and execution plan caches are disabled
+- Add experimental support for field traversal in MATCH statement
+- Fix NullPointerException on edge creation with null vertices
+- Fixed string format type in distributed exceptions
+- Fix LIKE operator with '%' pattern
+Fix update of newly created document using variables in a SQL batch script [Issue #9000](https://github.com/orientechnologies/orientdb/issues/9000)
+
+
+#### Distributed
+
+- Minor improvement on the distributed excpetions messages
+- Add custom serialization for distributed network, that validate links
+- Fixed typo + name of the response node
+- Fixed quorum '0' not reached
+- Added listeners for tracing distributed requests
+
+
+
 
 ## 3.0.23 - 21 August 2019
 
