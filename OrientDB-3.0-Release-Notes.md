@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.25 - 11 November 2019
 - 3.0.24 - 8 October 2019
 - 3.0.23 - 21 August 2019
 - 3.0.22 - 16 July 2019
@@ -28,6 +29,39 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.25 - 11 November 2019
+
+### Changes
+
+#### Core
+
+- Fix delete of LUCENE indexes directory (port from 2.2.x)
+- Deadlock during deletion of tree rid bag was fixed
+- Fix of page allocation after crash in index
+- Deadlock during deletion of out of dated ridbag was fixed
+- Files are fsynced before close
+- Storage IDs are made persistent
+- Storage IDs are tracked by OrientDB
+- Storage IDs are made unique across OrientDB instances
+
+#### SQL
+
+- Fix edge creation in batch script with properties coming from previous statements
+- Fix CONTAINSANY for subqueries [Issue #9048](https://github.com/orientechnologies/orientdb/issues/9048)
+- Fix CONTAINSALL to work with subqueries [Issue #8961](https://github.com/orientechnologies/orientdb/issues/8961)
+
+
+#### Distributed
+
+- Improvement of distributed locks for keys
+- Added callbacks for monitoring
+- Added logs for mvcc and index check
+- Fixed NPE on distributed coordination
+- Added playload notification for commit
+- Changed quorum calc by counting only masters
+- Added fix for SplitBrainIT
 
 
 
