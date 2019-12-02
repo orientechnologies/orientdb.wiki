@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.26 - 2 December 2019
 - 3.0.25 - 11 November 2019
 - 3.0.24 - 8 October 2019
 - 3.0.23 - 21 August 2019
@@ -29,6 +30,22 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.26 - 2 December 2019
+
+### Changes
+
+#### Core
+
+- Added storage profiler
+- Speed up of index page split operation (fixes reliability of distributed operations)
+- Fixed issue with delete vertex/edge using the identity
+
+
+#### Console
+
+- Enable usage of 'width' setting with all the console commands
 
 
 ## 3.0.25 - 11 November 2019
