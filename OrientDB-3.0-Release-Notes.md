@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- 3.0.27 - 7 Januarey 2020
+- 3.0.27 - 7 January 2020
 - 3.0.26 - 2 December 2019
 - 3.0.25 - 11 November 2019
 - 3.0.24 - 8 October 2019
