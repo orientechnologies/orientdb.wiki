@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.27 - 7 Januarey 2020
 - 3.0.26 - 2 December 2019
 - 3.0.25 - 11 November 2019
 - 3.0.24 - 8 October 2019
@@ -30,6 +31,37 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.27 - 7 January 2020
+
+### Changes
+
+#### Core
+
+- Statistics of execution of transaction was added.
+- Fix remote index creation with special characters for properties
+- Fix DROP CLASS with special characters
+- Optimize database export using streams
+
+#### SQL
+
+- Fixed MATCH execution planning with RID
+- Fixed complex optional patterns in MATCH statement
+- Fix RETURN of multipe result sets as a collection 
+- Fix TRAVERSE in batch, with newly created vertices and edges (in tx) [Issue #9096](https://github.com/orientechnologies/orientdb/issues/9096)
+- Added traversal through map elements [see Issue #9099](https://github.com/orientechnologies/orientdb/issues/9099)
+
+
+
+#### Distributed
+
+- add timed notification for still running transaction from executer to the coordinator for extend waiting timeout
+- made sure to run truncate operations all from the storage to avoid quorum 1 issues. [Issue #9073](https://github.com/orientechnologies/orientdb/issues/9073)
+- fixed scheduling of task in case of re-enqueue of request
+- Fix timer task cancellation
+- Added keys in ha status -locks
+
 
 
 ## 3.0.26 - 2 December 2019
