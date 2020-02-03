@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.28 - 3 February 2020
 - 3.0.27 - 7 January 2020
 - 3.0.26 - 2 December 2019
 - 3.0.25 - 11 November 2019
@@ -31,6 +32,36 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.28 - 3 February 2020
+
+### Changes
+
+#### Core
+
+- Optimize import of ridbags (import database)
+- Fix import database with no manual indexes defined
+- Fix NPE in geospatial query with subquery [Issue #9105](https://github.com/orientechnologies/orientdb/issues/9105)
+- Add option for disable support for custom types, disabled custom types by default
+- Fix for hazelcast event handling implementation to not block on distributed lock management
+- Fix error with spacial functions in projection [Issue #8788](https://github.com/orientechnologies/orientdb/issues/8788)
+- Made sure that private configurations settings are not accessible from settings fetching API
+- Fix Fulltext Index with Lucene: boost option does not work [Issue #9118](https://github.com/orientechnologies/orientdb/issues/9118)
+
+
+#### SQL
+
+- Fix COUNT with ORDER BY when results are empty
+
+
+#### Distributed 
+
+- Fixed issue with lucene index drop in distributed environment
+- Add handling of bail out of execution of a request, terminating multi-queue executiong
+- Fix potential crash that caused install executions to block
+
+
 
 
 ## 3.0.27 - 7 January 2020
