@@ -36,6 +36,21 @@
 
 ## 3.0.28 - 3 February 2020
 
+> IMPORTANT: In this release, for security reasons, remote scripting was disabled by default (apart from SQL, that is still enabled by default of course). 
+> This impacts execution like following
+```
+db.execute("gremlin", "<some random script here>");
+```
+>To re-enable remote scripting, you have to edit your `orientdb-server-config.xml`, adding the scripting languages you need to OServerSideScriptInterpreter: 
+```
+        <handler class="com.orientechnologies.orient.server.handler.OServerSideScriptInterpreter">
+            <parameters>
+                <parameter value="true" name="enabled"/>
+                <parameter value="SQL,GREMLIN" name="allowedLanguages"/>
+            </parameters>
+        </handler>
+``` 
+
 ### Changes
 
 #### Core
@@ -48,6 +63,7 @@
 - Fix error with spacial functions in projection [Issue #8788](https://github.com/orientechnologies/orientdb/issues/8788)
 - Made sure that private configurations settings are not accessible from settings fetching API
 - Fix Fulltext Index with Lucene: boost option does not work [Issue #9118](https://github.com/orientechnologies/orientdb/issues/9118)
+- Disable remote scripting by default (see above)
 
 
 #### SQL
