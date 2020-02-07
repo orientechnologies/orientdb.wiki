@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- 3.0.28 - 3 February 2020
+- 3.0.28 - 5 February 2020
 - 3.0.27 - 7 January 2020
 - 3.0.26 - 2 December 2019
 - 3.0.25 - 11 November 2019
@@ -34,7 +34,7 @@
 - 3.0.0-M1
 
 
-## 3.0.28 - 3 February 2020
+## 3.0.28 - 5 February 2020
 
 > IMPORTANT: In this release, for security reasons, remote scripting was disabled by default (apart from SQL, that is still enabled by default of course). 
 > This impacts execution like following
