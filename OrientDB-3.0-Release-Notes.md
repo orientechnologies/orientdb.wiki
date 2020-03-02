@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.29 - 3 March 2020
 - 3.0.28 - 5 February 2020
 - 3.0.27 - 7 January 2020
 - 3.0.26 - 2 December 2019
@@ -32,6 +33,36 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+
+## 3.0.29 - 3 March 2020
+
+### Changes
+
+#### Core
+
+- Fix ArrayIndexOutOfException on remote client reconnect
+- Enhance IMPORT DATABASE to better manage supernodes 
+- JS sandboxing
+- Ported fix for restore wal in case of database restore with different name
+- Fix deadlock inside tx
+- Fix unresponsive orientdb / Segment added thread consuming 1 cpu core
+
+#### SQL
+
+- Enhance usage of indexes in execution planning when LET and subqueries are involved
+
+
+#### Console
+
+- Fix cluster creation from console (output message)
+- Fix error on highlight query with empty value [Issue #9134](https://github.com/orientechnologies/orientdb/issues/9134)
+
+#### Distributed
+
+- Add clean up operations in queue in case of reinstall
+
 
 
 ## 3.0.28 - 5 February 2020
