@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.30 - 19 March 2020
 - 3.0.29 - 3 March 2020
 - 3.0.28 - 5 February 2020
 - 3.0.27 - 7 January 2020
@@ -34,6 +35,22 @@
 - 3.0.0-M2
 - 3.0.0-M1
 
+
+
+## 3.0.30 - 19 March 2020
+
+### Changes
+
+#### Core
+
+- Translate optimistic TX operations without locking of high level indexes
+- Fixed issue with index optimizations that caused duplicate entries (indexed EMBEDDEDMAP properties) 
+- Reduce memory footprint for IMPORT DATABASE
+- Profiler data are flushed by batches
+
+#### Distributed
+
+- add support for timed cancel of sync operations in case node do not request chunks anymore
 
 
 ## 3.0.29 - 3 March 2020
