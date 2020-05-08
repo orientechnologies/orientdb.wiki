@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.31 - 6 May 2020
 - 3.0.30 - 19 March 2020
 - 3.0.29 - 3 March 2020
 - 3.0.28 - 5 February 2020
@@ -34,6 +35,45 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+
+## 3.0.31 - 6 May 2020
+
+### Changes
+
+#### Core
+
+- Fixed issue with boosting on metadata
+- removed early fetching of ridbags tree size for avoid disc accees and network error in case of tree remove
+- unbox Ridbags in live query hook
+- fix NPE for write buffer capacity limit during int type overflow
+- fix invalid JSON response generated with NaN (not a number)
+- Fix IMPORT DATABASE for big ridbags
+- fixed porting of current active database for distributed transaction
+- introduced specific executor for push request to avoid blocking behaviour of core executor
+- Added default header for Content-Security-Policy
+- Implemented SameSite cookie for session with configuration
+- introduced specific executor for push request to avoid blocking behaviour of core executor
+- forced disconnection of client in case of issue reading a message from the network
+- add logging of client IOException in case is not triggered by a disconnection
+- made sure to queue only one event for notification type in push notification
+
+
+
+#### SQL
+
+- Fixes to OSQLFunctionShortestPath and OSTDistanceFunction
+- Fix UPDATE SET of nested collection elements
+
+
+#### Distributed 
+
+- Changed the re-enqueue delay to follow the retry delay configuration
+- fixed issue for use of wrong database instance while running a distributed second phase
+
+
+
 
 
 
