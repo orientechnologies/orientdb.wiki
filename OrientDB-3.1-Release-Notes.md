@@ -1,5 +1,13 @@
 ## Table of Contents
 
+- 3.1.0 - 1 June 2020
+- 3.1.0-beta1 - 25 october 2019
+
+
+## 3.1.0 - 1 June 2020
+
+Official 3.1 release, see [What's New](https://orientdb.com/docs/3.1.x/release/3.1/What-is-new-in-OrientDB-3.1.html)
+
 ## 3.1.0-beta1 - 25 october 2019
 
 ### New features
