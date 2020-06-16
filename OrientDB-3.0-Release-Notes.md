@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.32 - 17 June 2020
 - 3.0.31 - 6 May 2020
 - 3.0.30 - 19 March 2020
 - 3.0.29 - 3 March 2020
@@ -35,6 +36,37 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+
+
+## 3.0.32 - 17 June 2020
+
+### Changes
+
+#### Core
+
+- fixed push thread executor to use the correct runnable
+- fixed metadata push in case of already consumed messages
+- add network timeout while reading request from the server
+- managed the shutdown of binary socket in case of java Error
+- Phantom records are skipped during index updates.
+- optimize db import using tree index for rid rebinding and doing batch saves during ridbag import
+- add implementatio for automatic close for idle sockets
+- WAL is not backed up in case of the error and kept untouched.
+- Fix management of ONative#findMemoryGCRoot. [Issue #9229](https://github.com/orientechnologies/orientdb/issues/9229) 
+- Improve exception management on script execution
+
+#### SQL
+
+- Fix usage of `$matched` in MATCH statements
+- Fix count(*) with LIMIT
+
+#### Distributed
+
+- hardening of node disconnection logic
+- add minor check for avoid starting a request when there is no quorum of nodes
+
 
 
 
