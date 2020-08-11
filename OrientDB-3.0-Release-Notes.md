@@ -1,5 +1,7 @@
 ## Table of Contents
 
+
+- 3.0.33 - 12 August 2020
 - 3.0.32 - 17 June 2020
 - 3.0.31 - 6 May 2020
 - 3.0.30 - 19 March 2020
@@ -36,6 +38,50 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+
+## 3.0.33 - 12 August 2020
+
+### Changes
+
+#### Core
+
+- Improve management of WAL buffer
+- Fix NPE on WAL flush
+- Fix current() for sequences
+- Silent load of data from the disk cache was implemented
+- Limit of byte buffer in WAL is quantified by page size
+- Optimization of memory consumption of disk cache
+- Byte buffers are protected by lock in WAL cache [Issue #9270](https://github.com/orientechnologies/orientdb/issues/9270)
+- Lock protection was removed from WAL
+- Ensure that file writes are finished on close
+- Parameter to setup value of minimal compressed record size for WAL was introduced
+- Add timer shutdown on remote context close
+- Infinite loop in case of restore was fixed
+- Index check was removed from database check
+- Started remote connection timer thread only if needed and made it daemon
+- Managed correctly storage frozen status from transactions and sync
+- Fix unconditional interruption [Issue #9344](https://github.com/orientechnologies/orientdb/issues/9344)
+- Bug in releasing of memory after incremental backup is fixed
+- Error check for the background write operation is performed periodically
+- Log message about interruption of execution of thread was added
+- Optimize data type checks on property creation
+- JNA based memory allocation replaced by Unsafe to speed up freeing of memory during server close
+- Add validation for embedded collections when creating properties in the schema
+- Fix csv export (http) to also use schema to infer columns
+
+#### SQL
+
+- Better manage exceptions on script executions 
+- Improve TIMEOUT on SELECT
+
+
+#### Distributed
+
+- add configuration for disable automatic creation of cluster when new node joins
+- add flag to disable automatic sync in case of node error
+
 
 
 
