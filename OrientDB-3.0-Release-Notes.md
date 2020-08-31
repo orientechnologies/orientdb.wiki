@@ -1,6 +1,7 @@
 ## Table of Contents
 
 
+- 3.0.34 - 31 August 2020
 - 3.0.33 - 12 August 2020
 - 3.0.32 - 17 June 2020
 - 3.0.31 - 6 May 2020
@@ -39,6 +40,20 @@
 - 3.0.0-M2
 - 3.0.0-M1
 
+
+
+## 3.0.34 - 31 August 2020
+
+### Changes
+
+#### Core
+
+- Improve logging of errors related to exceeded packet size (remote binary)
+- Prevention of closing of files which are processed by background writer
+
+#### SQL
+
+- Fix usage of composite indexes with index chains
 
 
 ## 3.0.33 - 12 August 2020
