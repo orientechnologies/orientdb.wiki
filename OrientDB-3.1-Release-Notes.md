@@ -8,7 +8,7 @@
 
 
 
-## 3.1.2 - 20 August 2020
+## 3.1.3 - 30 September 2020
 
 
 ### Changes
