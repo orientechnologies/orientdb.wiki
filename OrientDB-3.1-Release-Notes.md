@@ -1,13 +1,47 @@
 ## Table of Contents
 
+- 3.1.3 - 30 September 2020
 - 3.1.2 - 20 August 2020
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
 
 
+
 ## 3.1.2 - 20 August 2020
 
+
+### Changes
+
+#### Core
+
+- Use SequenceOrderType.ORDER_POSITIVE as default for sequence order type
+- Events in WAL are fired only once
+- Fix NPE during acquiring of component lock 
+- Stop accepting new requests if limit of memory consumption is reached [Issue #9387](https://github.com/orientechnologies/orientdb/issues/9387)
+- Prevention of deletion of WAL segment if data is not written in that segment yet
+- Fix security context creation to avoid race conditions (deadlock)
+- StorageStartupMetadata made durable. During backup of database in distributed storage all file operations are checked on success and DB move made atomic.
+
+
+#### SQL 
+
+- Fix usage of composite indexes with index chains
+- Fix usage of indexes with subqueries (colleciton results)
+- Fix NPE on count() on non existing class
+- Fix shortestPath() with multiple edge types [Issue #9388](https://github.com/orientechnologies/orientdb/issues/9388)
+
+#### Distributed
+
+- make sure to return valid value on distributed status even if no value present
+- update to Hazelcast 3.12.8
+- avoided to run database sync from message executor
+- serialized rid allocation execution for distributed
+- reduced length of locking of whole cluster for insert to only messages executions
+- add check for ridbag missing in delta deserialization
+
+
+## 3.1.2 - 20 August 2020
 
 
 ### Changes
