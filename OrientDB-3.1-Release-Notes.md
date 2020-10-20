@@ -1,10 +1,36 @@
 ## Table of Contents
 
+- 3.1.4 - 21 October 2020
 - 3.1.3 - 30 September 2020
 - 3.1.2 - 20 August 2020
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+## 3.1.4 - 21 October 2020
+
+
+### Changes
+
+#### Core
+
+- DirectIO support was removed because of stability issues
+- Missed ridbag containers are created on storage open
+- Re-try in backup if atomic moves are not supported. Empty backup directory is created
+- Handled the case when the locale is not defined in the database
+- Fix index iterations in TX with both create and delete of the same element. Resolves [Issue #9402](https://github.com/orientechnologies/orientdb/issues/9402)
+- Disc deserialization do not mark dirty collections anymore
+- Errors during cluster truncation are not re-thrown
+- Server memory usage limit was removed
+- Startup metadata are moved without atomic move if such option is not supported
+- If Bonsai tree already deleted we do not try to delete it again
+
+
+#### TinkerPop 2.6
+
+- Fix backward compatibility issue with custom TinkerPop predicates
+
 
 
 
