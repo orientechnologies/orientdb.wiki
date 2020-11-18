@@ -1,6 +1,7 @@
 ## Table of Contents
 
 
+- 3.0.35 - 18 November 2020
 - 3.0.34 - 31 August 2020
 - 3.0.33 - 12 August 2020
 - 3.0.32 - 17 June 2020
@@ -40,6 +41,32 @@
 - 3.0.0-M2
 - 3.0.0-M1
 
+
+## 3.0.35 - 18 November 2020
+
+### Changes
+
+#### Core
+
+- Events in WAL are fired only once
+- Re-open WAL file in case of errors
+- During backup of database in distributed storage all file operations are checked on success and DB move made atomic
+- Storage existence check was improved
+- DirectIO support was removed because of stability issues
+- Re-try in backup if atomic moves are not supported
+- Implement COMMAND_TIMEOUT for all types of command executions
+
+
+#### SQL
+
+- Fix usage of indexes with subqueries (colleciton results)
+- Fix NPE on FOREACH statement with null iterator
+
+#### Distributed
+
+- disable distributed cluster selection when is disabled auto-creation of clusters
+- fixed parsing of multi-host urls
+- fix to avoid to invalidate sessions on node offline when not needed
 
 
 ## 3.0.34 - 31 August 2020
