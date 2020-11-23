@@ -1,11 +1,45 @@
 ## Table of Contents
 
+- 3.1.5 - 23 November 2020
 - 3.1.4 - 21 October 2020
 - 3.1.3 - 30 September 2020
 - 3.1.2 - 20 August 2020
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+## 3.1.5 - 23 November 2020
+
+
+### Changes
+
+#### Core
+
+- Add check to protect of missing index during transaction commit
+- Change logic for deinit to be executed all the time and expect to self clean
+- NPE during check of ridbags was fixed
+- Add internal API to safely interrupt thread execution
+- Implementation of free space map for the V2 cluster
+- Bugs in FreeSpaceMap were fixed
+- FreeSpaceMap bug in cluster rename was fixed
+- Fix security checks for ROOT user (check ALL permission as a fallback)
+- Fix broken conversion within ORecordLazyList [Issue #9421](https://github.com/orientechnologies/orientdb/issues/9421)
+
+#### SQL
+
+- Fix SQL any() and all() calculation
+- Add support for OGlobalConfiguration.COMMAND_TIMEOUT in new SQL executor and all scripts
+- Fix NPE on FOREACH statement with null iterator
+
+#### Distributed
+
+- Make sure distributed install run only when there re no request running
+- Fixed parsing of multi-host urls
+- fixed to avoid to invalidate sessions on node offline when not needed
+- make sure to make remote round robin work even with only one session open close
+
+
 
 
 ## 3.1.4 - 21 October 2020
