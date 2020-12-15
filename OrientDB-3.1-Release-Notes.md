@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.6 - 15 December 2020
 - 3.1.5 - 23 November 2020
 - 3.1.4 - 21 October 2020
 - 3.1.3 - 30 September 2020
@@ -7,6 +8,39 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+## 3.1.6 - 15 December 2020
+
+
+### Changes
+
+#### Core
+
+- Space overhead during replacement of records was fixed
+- Handle correctly the remove of the storage from context in case of open failure
+- Add check for avoid the use of reserver characters in the database name
+- Storage is put in read-only mode in case of internal error
+- Mark dirty is called inside of all modification methods
+- Add check for missing session in remote next url selection
+- Fix warning log about memory limit
+- Reduced lock span on remote OrientDB context
+- Database tries to keep at most single WAL segment which is generated every 10 min
+
+
+#### SQL
+
+- Add OGlobalConfiguration.QUERY_MAX_HEAP_ELEMENTS_ALLOWED_PER_OP checks to DISTINCT SQL execution
+- Fix command timeout
+- Enhance optimizations for count queries with a single indexed condition
+
+
+#### Distributed
+
+- Make first round robin node select more reliable
+- Make sure to cleanup background threads after distributed sync
+- Improve handle of node selection per session
+- Review the startup wait logic for avoid clients to wait long for node getting online
 
 
 ## 3.1.5 - 23 November 2020
