@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.7 - 12 January 2021
 - 3.1.6 - 15 December 2020
 - 3.1.5 - 23 November 2020
 - 3.1.4 - 21 October 2020
@@ -8,6 +9,41 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+
+## 3.1.7 - 12 January 2021
+
+
+### Changes
+
+#### Core
+
+- Fix OCommandExecutorNotFoundException when executing a scheduled function
+- Fix Console optimize 
+- Minor fix in storage error heandling when failing to open a database
+- Implementation of generation of operation id for all operations which update content of the pages
+- MT issue during calculation of operation id was fixed
+- Both operation id and LSN are tracked inside of the page
+- Fix firing of all OSchedule on server start
+- Check wether WAL contains enough information to restore broken database
+- Indication of progress of file scan was added
+
+
+#### SQL
+
+- Fix TIMEOUT RETURN behaviour in SQL
+- Enhance aggregate queries with LIMIT
+
+
+#### Distributed
+
+- Minor fix in hazelcast shutdown, Improved restart testing
+- Remove wrong response count increase on node disconnect, relie on timeout instead
+- Minor fix in distributed listener register
+
+
+
 
 
 ## 3.1.6 - 15 December 2020
