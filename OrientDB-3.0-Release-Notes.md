@@ -1,6 +1,7 @@
 ## Table of Contents
 
 
+- 3.0.36 - 26 January 2021
 - 3.0.35 - 18 November 2020
 - 3.0.34 - 31 August 2020
 - 3.0.33 - 12 August 2020
@@ -40,6 +41,31 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.36 - 26 January 2021
+
+### Changes
+
+#### Core
+
+- Default locale is used if it is not set
+- Add profiling info at database level
+
+#### SQL
+
+- Add timeout to SELECT query based on global configuration
+- Enhance optimisations for count queries with a single indexed condition
+- Fix TIMEOUT RETURN behaviour in SQL
+- Enhance aggregate queries with LIMIT
+- Add statistics for query profiling
+- Enhance index stats with UNIQUE (query execution planning)
+
+#### Distributed
+
+- Fixed use in all cases of flag for disable distributed cluster selection
+- Fix regression in distributed (StackOverflowError)
+
 
 
 ## 3.0.35 - 18 November 2020
