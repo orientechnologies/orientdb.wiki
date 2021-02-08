@@ -1,6 +1,7 @@
 ## Table of Contents
 
 
+- 3.0.37 - 8 February 2021
 - 3.0.36 - 26 January 2021
 - 3.0.35 - 18 November 2020
 - 3.0.34 - 31 August 2020
@@ -41,6 +42,16 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.37 - 8 February 2021
+
+### Changes
+
+#### Distributed
+
+- Fix query timeout in distributed
+
 
 
 ## 3.0.36 - 26 January 2021
