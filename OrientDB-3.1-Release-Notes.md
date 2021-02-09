@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.8 - 9 February 2021
 - 3.1.7 - 12 January 2021
 - 3.1.6 - 15 December 2020
 - 3.1.5 - 23 November 2020
@@ -9,6 +10,31 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+
+## 3.1.8 - 9 February 2021
+
+### Changes
+
+#### Core
+
+- Bug fixes in database restore procedure
+- restoreFrom method was modified to support incremental backup
+- Profiling of direct memory allocations has been implemented
+- Fix creation of edges with special characters in class name
+- Add profiling info at database level
+
+#### SQL
+
+- Enhance index stats with UNIQUE (query execution planning)
+
+#### Distributed
+
+- Fix query timeout in distributed
+- Fix extranction of transactions from WAL (for delta sync)
+- Fix issue in delta sync implementation
+- Fixed current status loading from databsae, transaction order fetching, transaction reapply checks
 
 
 
