@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.9 - 24 February 2021
 - 3.1.8 - 9 February 2021
 - 3.1.7 - 12 January 2021
 - 3.1.6 - 15 December 2020
@@ -11,6 +12,20 @@
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
 
+
+## 3.1.9 - 24 February 2021
+
+### Changes
+
+#### Core
+
+- Update dependencies for reported vulnerabilities
+- Removed not needed lock for client side connection open
+- Fix NPE in exception management
+
+#### Distributed
+
+- Improve management of client connections with nodes that are doing a db sync (fast redirect)
 
 
 ## 3.1.8 - 9 February 2021
