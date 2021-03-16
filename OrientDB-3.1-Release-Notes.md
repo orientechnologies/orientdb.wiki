@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.10 - 16 March 2021
 - 3.1.9 - 24 February 2021
 - 3.1.8 - 9 February 2021
 - 3.1.7 - 12 January 2021
@@ -11,6 +12,29 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+
+## 3.1.9 - 24 February 2021
+
+### Changes
+
+#### Core
+
+- Fix assignment of cluster IDs in import from previous releases
+
+
+#### SQL
+
+- Invalidate SQL statement cache when command timeout changes
+
+
+#### Distributed 
+
+- Fix lucene drop on full sync
+- Fix ClassCastException in Distributed
+
+
 
 
 ## 3.1.9 - 24 February 2021
