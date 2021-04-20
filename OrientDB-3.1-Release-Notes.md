@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.11 - 20 April 2021
 - 3.1.10 - 16 March 2021
 - 3.1.9 - 24 February 2021
 - 3.1.8 - 9 February 2021
@@ -12,6 +13,20 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+
+## 3.1.11 - 20 April 2021
+
+### Changes
+
+#### Core
+
+- Fix command timeout from binary and from Studio
+- Add check for expired sessions in the client side
+- Fix import with links in embedded collections of maps
+- Fixed deadlock on orient shutdown
+
 
 
 
