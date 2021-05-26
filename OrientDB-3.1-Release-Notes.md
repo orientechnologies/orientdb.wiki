@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.12 - 26 May 2021
 - 3.1.11 - 20 April 2021
 - 3.1.10 - 16 March 2021
 - 3.1.9 - 24 February 2021
@@ -13,6 +14,28 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+
+## 3.1.12 - 26 May 2021
+
+### Changes
+
+#### Core
+
+- Optimize addition of index entry in transaction
+- Reload all the shared context after db restore (fixes metadata inconsistency problem)
+- Optimise predicate security checks on property validation
+- Allow concurrent access to active queries stats
+- Allow binary connections without session token (backward compatibility with old drivers, disabled by default for security reasons, it can be enabled with global config network.binary.allowNoToken)
+
+#### SQL
+
+- Fix class name escape in MATCH statements
+- Fix NPE in eval() function
+- Fix funciton parameters count validation
+- Fix management of dot notation for maps (collision with context variables)
+- Fix ORDER BY with big LIMIT
 
 
 
