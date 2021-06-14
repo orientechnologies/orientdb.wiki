@@ -1,6 +1,7 @@
 ## Table of Contents
 
 
+- 3.0.38 - 14 June 2021
 - 3.0.37 - 8 February 2021
 - 3.0.36 - 26 January 2021
 - 3.0.35 - 18 November 2020
@@ -42,6 +43,23 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.38 - 14 June 2021
+
+### Changes
+
+#### Core
+
+- Add check for expired sessions in the client side
+- Allow concurrent access to active queries stats
+- Add security check on cached sequences
+
+
+#### Distributed
+
+- Fix index propagation with collate in distributed
+
 
 
 ## 3.0.37 - 8 February 2021
