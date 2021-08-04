@@ -1,12 +1,3 @@
 <p align="center">
-<a href="http://www.orientechnologies.com/docs">Home</a> - <a href="http://www.orientechnologies.com/download">Download</a> - <a href="http://www.orientechnologies.com/support">Professional Support</a> - <a href="http://www.orientechnologies.com/training">Courses</a></p>
+<a href="http://www.orientdb.org/">Home</a> - <a href="http://www.orientdb.org/download">Download</a>
 <p align="center">Copyright (C) <a href="http://orientechnologies.com">Orient Technologies LTD</a> - All rights reserved.</p>
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-28543690-2', 'orientechnologies.com');
-  ga('send', 'pageview');
-</script>
