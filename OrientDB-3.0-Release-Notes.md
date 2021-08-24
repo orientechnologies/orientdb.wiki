@@ -1,6 +1,7 @@
 ## Table of Contents
 
 
+- 3.0.39 - 24 August 2021
 - 3.0.38 - 14 June 2021
 - 3.0.37 - 8 February 2021
 - 3.0.36 - 26 January 2021
@@ -43,6 +44,25 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+## 3.0.39 - 24 August 2021
+
+### Changes
+
+#### Core
+
+- Fix security checks on class in Remove
+- Fix selection of cluster to consider all cluster in case of autocreate is disabled
+- Graceful shutdown of file operations in case of thread interruption was implemented
+
+#### SQL
+
+- Enhance live queries to allow projections
+- Fix query timeout features
+
+
+
 
 
 ## 3.0.38 - 14 June 2021
