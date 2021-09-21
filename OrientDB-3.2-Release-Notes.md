@@ -1,7 +1,29 @@
 ## Table of Contents
 
-- 3.2.0 - 29 April 2021
+- 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
+- 3.2.0 - 29 April 2021
+
+
+
+## 3.2.2 - 21 September 2021
+
+### Changes
+
+#### Core
+
+- Fix management of predicate security on DELETE
+- Minor performance fix in listing on databases during subscribe on push notifications
+- Minor fix in server users password reading
+- Automatic renew token in distributed channel when close to expire
+- Import: removed unused v3 approach and started using parser for brokenrids
+- Fix Studio login
+
+#### Distributed
+
+- Removed distributed logging not needed anymore
+
+
 
 
 ## 3.2.1 - 8 September 2021
