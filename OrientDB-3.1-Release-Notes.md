@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.13 - 28 September 2021
 - 3.1.12 - 26 May 2021
 - 3.1.11 - 20 April 2021
 - 3.1.10 - 16 March 2021
@@ -14,6 +15,54 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+
+
+## 3.1.13 - 28 September 2021
+
+### Changes
+
+#### Core
+
+- Add security check on cached sequences
+- Optimise security checks, record save, field conversion
+- Errors in space management of indexes were fixed.
+- Optimise views management
+- Optimization in internal hook for security operations
+- Fix security checks on Class in remote
+- Fix StackOverflow error when adding the owner document to OTracked
+- minor refactor to linearize document entry logic
+- add option for disable advanced security checks
+- Check that prevents restore of database in another version after crash was introduced
+- Exceptions inside the reads do not put storage in read mode. Reads are interrupted by interruption of thread.
+- Allow choice of storage cluster version via global config
+- removed not needed page change event tracking
+- delete all the PageOperations WAL entries
+- removed operation tracking atomic operation, and removed flag usage in relative tests
+- Read and write channels are separated.
+- Synchronize view updates
+- minor performance fix in listing on databases during subscribe on push notifications
+
+#### SQL
+
+- Implement DROP CLASS with parameter
+- Fix UPDATE UPSERT with cluster as target
+- Enhance live queries to allow projections
+- Fix management of embedded objects on Live Query DELETE
+- Implement support for index chains in SQL with CONTAINSANY
+- better support tree ridbag in remote
+
+
+
+#### Distributed
+
+- Optimise query execution planning in distributed
+- ported fix for avoid distributed cluster selection when disabled
+- minor fix in delta sync, for avoid triggering a full sync
+- automatic renew token in distributed channel when close to expire
+- removed specialization of token for the distributed case
+- fixed reconnect of distributed to reduce session and delay on error
 
 
 
