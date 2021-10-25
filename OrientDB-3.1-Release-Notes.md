@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.14 - 25 October 2021
 - 3.1.13 - 28 September 2021
 - 3.1.12 - 26 May 2021
 - 3.1.11 - 20 April 2021
@@ -15,6 +16,30 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+
+
+
+## 3.1.14 - 25 October 2021
+
+### Changes
+
+#### Core
+- Improve logging
+- Import - Fix RID conversion in list of embedded objects
+- Making segments to have the same maximum size
+- Fix illegal memory access in Unsafe byte array comparator
+- Fix bug when second attempt to close disk cache causes cleanup of file registry
+- Add method in local cache to clear referred record instances
+- Add property for generate and hold database instance id (for incremental backup)
+- Fix DB backup UUID checks
+- Minor refactor to avoid cache clear on rollback
+
+
+#### Distributed
+- Add quorum in error message for not enough nodes online
+
+
 
 
 
