@@ -1,6 +1,7 @@
 ## Table of Contents
 
 
+- 3.0.40 - 8 November 2021
 - 3.0.39 - 24 August 2021
 - 3.0.38 - 14 June 2021
 - 3.0.37 - 8 February 2021
@@ -44,6 +45,24 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+
+## 3.0.40 - 8 November 2021
+
+### Changes
+
+#### Core
+
+- Enhance global timeout management to take write operations into consideration
+- Add property to generate and hold database instance id
+- Add method in local cache to clear referred record instances, add record clear logic in case of clear of local cache
+- Fix excessive logging of OInterruptedException
+- removed clean of local cache during rollback, add remove of specific rollbacked record from local cache
+
+#### SQL
+
+- Optimise live query execution in remote (Send results in batches)
 
 
 ## 3.0.39 - 24 August 2021
