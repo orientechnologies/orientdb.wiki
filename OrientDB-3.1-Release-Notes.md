@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.15 - 10 November 2021
 - 3.1.14 - 25 October 2021
 - 3.1.13 - 28 September 2021
 - 3.1.12 - 26 May 2021
@@ -17,6 +18,34 @@
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
 
+
+
+## 3.1.15 - 10 November 2021
+
+### Changes
+
+#### Core
+
+
+- BinaryBTree: unsigned byte array comparison is implemented inside the bucket
+- BinaryBTree : key prefix is stored inside of leaf pages
+- BinaryBTree : iteration over a tree was implemented
+- add removed of changed record from the cache in case of rollback of microtrasnsactions
+- minor fix to avoid a storage to go to read only if the backup fail
+- minor fix in the loop resolution of temporary ids
+- minor fix in storage validation logic
+
+
+#### Distributed
+
+- removed cleanup of locks on shutdown from HZ lock manager, try finally should already cover all cases
+- additional cleanups in case of full sync failure
+- refactor distributed startup to avoid to deadlock on remote databases install
+- minor fix on record id reset in case of distributed concurrent creation
+
+#### SQL
+
+- Add new interfacte for live query batch and optimise live query execution in remote (Send results in batches)
 
 
 
