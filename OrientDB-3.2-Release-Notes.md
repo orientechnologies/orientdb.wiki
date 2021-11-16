@@ -1,10 +1,62 @@
 ## Table of Contents
 
+- 3.2.3 - 16 November 2021
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
 
+
+## 3.2.3 - 16 November 2021
+
+### Changes
+
+#### Core
+
+- start implementing support for Java 17
+- made sure that the client network deserializer is used in most of the places
+- merged Basic Transaction interface in Transation interface
+- minor refactor to remove all storage usages from abstract database
+- Fix of IT tests, to make them work under Java 17
+- Import - Fix RID conversion in list of embedded objects
+- Fix illegal memory access in Unsafe byte array comparator
+- All threads given a name and default exception handler
+- add method in local cache to clear referred record instances
+- add property for generate and hold database instance id
+- Fix DB backup UUID checks
+- removed redundant cache clear from rollback operations
+- minor refactor to avoid cache clear on rollback
+- Reduce log level on JSON serializer
+- updated icu dependency to keep only one dependency jar in the final package
+- removed cleanup of locks on shutdown from HZ lock manager, try finally should already cover all cases
+- minor fix to avoid a storage to go to read only if the backup fail
+- update fix to avoid deadlock, to avoid the start to block
+- minor fix in the loop resolution of temporary ids
+- minor fix in storage validation logic
+- minor fix on server startup logic
+
+
+
+#### SQL
+
+- Fix corner cases of LET expression evaluation with $current
+- Add new interfacte for live query batch. Optimise live query execution in remote (Send results in batches)
+
+#### Distributed
+
+- refactor of distributed drop to move distributed drop logic outside the listener and in the distributed context
+- fix drop in case of distriubed environment with distributed disabled
+- fixed reconnect of distributed to reduce session and delay on error
+- add quorum in error message for not enough nodes online
+- removed quorum all for index changes
+- additional cleanups in case of full sync failure
+- refactor distributed startup to avoid to deadlock on remote databases install
+- minor fix on record id reset in case of distributed concurrent creation
+- minor fix on sync backup reset
+
+#### ETL
+
+- Fix ETL execution with LINK transformers
 
 ## 3.2.2 - 21 September 2021
 
