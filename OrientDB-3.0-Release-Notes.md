@@ -1,6 +1,7 @@
 ## Table of Contents
 
 
+- 3.0.41 - 6 December 2021
 - 3.0.40 - 8 November 2021
 - 3.0.39 - 24 August 2021
 - 3.0.38 - 14 June 2021
@@ -45,6 +46,17 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+
+
+## 3.0.41 - 6 December 2021
+
+### Changes
+
+#### Core
+
+- Improve timeout exception management for Gremlin queries
+- Revert clear of local cache during rollback
 
 
 
