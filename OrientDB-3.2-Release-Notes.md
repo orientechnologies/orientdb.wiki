@@ -1,10 +1,45 @@
 ## Table of Contents
 
+- 3.2.4 - 28 December 2021
 - 3.2.3 - 16 November 2021
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
+## 3.2.4 - 28 December 2021
+
+### Changes
+
+#### Core
+- Fix of bug when removal of entry from the BTree causing damage of the tree structure.
+- add some methods in internal database API for avoid to use storage interface
+- reduce use of direct storage API where is not needed
+- Remove Log4J testing dependencies
+- Fix npe on traversal of graph
+
+#### Client
+- refactor: remove of last few usages of storage for client use cases
+- separated the logic for remote ridbag management from the embeded one
+- cleanup of not needed methods in remote index manager
+- completely split the index remote and embedded logic
+- minor refactor in remote storage to remove dependency to core components
+
+#### Distributed
+- removed additional code in distributed module not used anymore
+- add reset of previous sync backup on ddl execution
+- minor fix ddls
+- enabled two phase ddl with retry
+- add tests for new ddl messages serialization and execution
+- first definition of coordination of ddls
+- first definition of new ddl messages for distributed ddls
+- made distributed unit tests more reliable
+- re-enabled distributed in github actions
+- add method for only log distributed sequential
+- removed old delta sync implementation not used anymore
+- minor fix in distributed transaction data test
+- minor fix in transaction data test
+- minor fix in the distributed sequence manager
+- Fix NPE on network reconnect
 
 
 ## 3.2.3 - 16 November 2021
