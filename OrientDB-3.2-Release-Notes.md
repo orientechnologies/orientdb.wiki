@@ -10,18 +10,18 @@
 ### Changes
 
 #### Core
-Restore flag is triggered once physical restore is started.
-Tracking of consistency of atomic operation on restore was added.
-If Unsafe is present it is used for memory allocation/de-allocation.
-Fix toJson() with spaces in map key names.
-Prevention of recursive flow of exception is case of internal error.
-DWL files do not trigger errors during the database backup.
-Fix ORDER BY with LET
+- Restore flag is triggered once physical restore is started.
+- Tracking of consistency of atomic operation on restore was added.
+- If Unsafe is present it is used for memory allocation/de-allocation.
+- Fix toJson() with spaces in map key names.
+- Prevention of recursive flow of exception is case of internal error.
+- DWL files do not trigger errors during the database backup.
+- Fix ORDER BY with LET
 
 #### Distributed
-Minor fix in distributed stat collecting logic
-Check to avoid distributed backup path to be in the same location of databases
-Minor refactor to avoid to do version promises for not changed records
+- Minor fix in distributed stat collecting logic
+- Check to avoid distributed backup path to be in the same location of databases
+- Minor refactor to avoid to do version promises for not changed records
 
 
 ## 3.2.4 - 28 December 2021
