@@ -6,6 +6,8 @@
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
+## 3.2.5 - 14 February 2022
+
 ## 3.2.4 - 28 December 2021
 
 ### Changes
