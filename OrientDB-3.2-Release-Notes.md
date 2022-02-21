@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.2.5 - 14 February 2022
 - 3.2.4 - 28 December 2021
 - 3.2.3 - 16 November 2021
 - 3.2.2 - 21 September 2021
