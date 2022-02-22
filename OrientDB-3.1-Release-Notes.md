@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.16 - 22 February 2022
 - 3.1.15 - 10 November 2021
 - 3.1.14 - 25 October 2021
 - 3.1.13 - 28 September 2021
@@ -18,6 +19,28 @@
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
 
+## 3.1.16 - 22 February 2022
+
+### Changes
+
+#### Core
+- Updated jnr-posix version for m1 support
+- Tracking of consistency of atomic operation on restore was added.
+- If Unsafe is present it is used for memory allocation/de-allocation.
+- Prevention of recursive flow of exception is case of internal error.
+- Bug during removal of items inside BTree is fixed.
+
+#### Distributed
+- Add check to avoid distributed backup path to be in the same location of databases
+- Avoid to lock record with no content changes in distributed
+- Fix NPE on network reconnect
+- Add reset of previous sync backup on ddl execution
+- Add new two phase operations for DDL
+- Minor fix in the distributed sequence manager
+- Minor fix on sync backup reset
+
+#### SQL
+- Fix ORDER BY with LET
 
 
 ## 3.1.15 - 10 November 2021
