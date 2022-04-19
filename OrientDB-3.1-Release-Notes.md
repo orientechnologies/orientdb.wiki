@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.17 - 19 Aprile 2022
 - 3.1.16 - 22 February 2022
 - 3.1.15 - 10 November 2021
 - 3.1.14 - 25 October 2021
@@ -18,6 +19,16 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+## 3.1.17 - 19 April 2022
+
+### Changes
+
+#### Core
+- Binary compatibility issue was fixed.
+
+#### Distributed
+- Minor fix for distributed on deploy database backup in case of source folder and dest folder in different volumes issue #9770
 
 ## 3.1.16 - 22 February 2022
 
