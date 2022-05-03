@@ -1,11 +1,31 @@
 ## Table of Contents
 
+- 3.2.6 - 28 April 2022
 - 3.2.5 - 14 February 2022
 - 3.2.4 - 28 December 2021
 - 3.2.3 - 16 November 2021
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.6 - 28 April 2022
+
+### Changes
+#### Core
+- LSN of latest applied record returned during restore
+- Binary compatibility issue was fixed
+- Update jackson dependency to the latest release
+- Disabled memory pre-allocation by default
+- Ported fix for shortest path, issue #9774
+- Minor update of dependency version
+- Storage state lock was replaced by standard JDK lock
+
+#### Distributed
+
+- Minor fix for distributed on deploy database backup in case of source folder and dest folder in different volumes
+- Fixes on network layer between nodes
+
 
 ## 3.2.5 - 14 February 2022
 ### Changes
