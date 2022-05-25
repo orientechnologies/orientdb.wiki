@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.1.18 - 25 May 2022
 - 3.1.17 - 25 April 2022
 - 3.1.16 - 22 February 2022
 - 3.1.15 - 10 November 2021
@@ -19,6 +20,23 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+## 3.1.18 - 25 May 2022
+
+### Changes
+
+#### Core
+- handle thread interruption while data read and write with correct exception
+- Lucene index fix on delete and rebuild.
+- Exceptions inside the reads do not put storage in read mode. Reads are interrupted by interruption of thread.
+- Support masking of Lucene query in log/exceptions
+
+#### Distributed
+- Install ShutdownLogManager in distributed mode
+- Correct failure when distributed lock not obtained
+- Improvements in between node network to better handle keep alive retries and errors
+
+
 
 ## 3.1.17 - 25 April 2022
 
