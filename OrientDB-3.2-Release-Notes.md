@@ -1,5 +1,5 @@
 ## Table of Contents
-
+- 3.2.7 - 8 June 2022
 - 3.2.6 - 28 April 2022
 - 3.2.5 - 14 February 2022
 - 3.2.4 - 28 December 2021
@@ -7,6 +7,22 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.7 - 8 June 2022
+### Changes
+#### Core
+- fixed delete of lucene indexes 
+- make sure to do a clean metadata re-init after incremental backup database restore
+- handle thread interruption while data read and write with correct exception
+- Speed up of record updates.
+- remove edges with in or out null during bonsai repair,issue  #9806
+- minor correction in composite index creation query
+
+#### Distributed
+- cloned distributed lock keys that may contain a record id for avoid mutation
+- properly handle database instance used by lucene indexes while distributed sync
+- Install ShutdownLogManager in distributed mode
 
 
 ## 3.2.6 - 28 April 2022
