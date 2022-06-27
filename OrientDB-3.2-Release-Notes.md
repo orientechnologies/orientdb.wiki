@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.8 - 26 June 2022
 - 3.2.7 - 8 June 2022
 - 3.2.6 - 28 April 2022
 - 3.2.5 - 14 February 2022
@@ -7,6 +8,28 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.8 - 26 June 2022
+### Changes
+
+#### Core
+- avoid to make the storage read only in case of error in record serialization
+- correct iterable value set during update operations issue #9781
+- avoid to put storage in read only in case of errors during read operations
+- fixed multivalue composite index queries to not return duplicates
+- correct indexes rebalancing causing error on delete operations
+
+#### Console
+- local creation of a database in plocal with console old command will create a admin user
+
+#### Distributed 
+- unblock distributed request handling in case of install error, issue #9815
+- Cap string length in binary channels
+
+#### Lucene
+- Support parameterised metadata in Lucene queries
+- make sure that lucene parsing exception do not set the storage in read only mode, issue #9498
+- Fix the locking in the Lucene indexer
 
 
 ## 3.2.7 - 8 June 2022
