@@ -48,6 +48,24 @@
 - 3.0.0-M2
 - 3.0.0-M1
 
+VERSION 3.0.43 - (June, 28 2022)
+
+### Changes
+#### Core 
+- fixed multivalue composite index queries to not return duplicates
+- remove edges with in or out null during bonsai repair
+- Storage state lock was replaced by standard JDK lock.
+- Fix of locking error during making of fuzzy checkpoint.
+- Speed up of files flush.
+- LSN of latest applied record returned during restore.
+- If Unsafe is present it is used for memory allocation/de-allocation
+- Flag to skip releasing memory back on shutdown is added
+ 
+ 
+#### Distributed
+
+- fix for distributed on deploy database backup in case of source folder and dest folder in different volumes
+
 ## 3.0.42 - 26 January 2022
 
 ### Changes
