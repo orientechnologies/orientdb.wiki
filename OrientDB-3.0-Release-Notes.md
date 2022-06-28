@@ -1,6 +1,6 @@
 ## Table of Contents
 
-
+- 3.0.42 - 28 June 2022
 - 3.0.42 - 26 January 2022
 - 3.0.41 - 6 December 2021
 - 3.0.40 - 8 November 2021
