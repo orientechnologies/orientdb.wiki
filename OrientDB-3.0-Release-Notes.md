@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- 3.0.43 - 09 August 2022
 - 3.0.43 - 28 June 2022
 - 3.0.42 - 26 January 2022
 - 3.0.41 - 6 December 2021
@@ -47,6 +48,13 @@
 - 3.0.0-RC1 - 18 December 2017
 - 3.0.0-M2
 - 3.0.0-M1
+
+## 3.0.44 - 09 August 2022
+
+#### Core
+- Removed some not needed synchronize for sequence logic
+- Release session lock in any case of error
+- Session kill now interrupt the correct thread
 
 ## 3.0.43 - 28 June 2022
 
