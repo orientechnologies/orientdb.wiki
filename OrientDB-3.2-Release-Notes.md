@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.9 - 11 August 2022
 - 3.2.8 - 26 June 2022
 - 3.2.7 - 8 June 2022
 - 3.2.6 - 28 April 2022
@@ -8,6 +9,29 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.9 - 11 August 2022
+### Changes
+#### Core
+- Make sure to drop the database also when drop listeners fail
+- Improve thread pool executors to scale up and down properly
+- Make sure to release lock on close of failed storage
+- Removed background thread to mark storage broken not needed anymore
+- Add missing file extension from list of database files extensions to allow proper cleanup on delete
+- Remove no needed refresh of immutable metadata during index metadata load
+- Avoid that wrong validation value make a database read only
+- Corrected regression on btree v3 value replace
+- Refactor to  simplify  index v3 logic
+- Prevent Live Query thread hot looping on idle queue.
+
+#### Distributed
+- Improved distributed hosts change notification after client optimization
+
+#### Remote
+- Release session lock in any case of error
+
+#### ETL
+- Make sure to close context on process shutdown
 
 ## 3.2.8 - 26 June 2022
 ### Changes
