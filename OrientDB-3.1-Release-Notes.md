@@ -1,5 +1,5 @@
 ## Table of Contents
-
+- 3.1.20 - 1 September 2022
 - 3.1.19 - 18 July 2022
 - 3.1.18 - 25 May 2022
 - 3.1.17 - 25 April 2022
@@ -21,6 +21,21 @@
 - 3.1.1 - 8 July 2020
 - 3.1.0 - 1 June 2020
 - 3.1.0-beta1 - 25 october 2019
+
+## 3.1.19  - September, 1 2022
+### Changes
+#### Core
+- Fix release session lock in any case of error
+- Prevent Live Query thread hot looping on idle queue.
+- Fix regression on btree v3 value replace
+- Fix copy stream to not terminate on 0 byte read.
+- Reduce buffer duplicate calls for improve performances
+- Fixes in logging messages and exceptions
+
+#### Distributed
+- Mark HA STATUS idempotent so it can be used from SQL API.
+- Include individual DB status across cluster in HA STATUS result
+
 
 ## 3.1.19  - 18 July 2022
 ### Changes
