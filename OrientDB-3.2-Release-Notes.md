@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.10 - 15 September 2022
 - 3.2.9 - 11 August 2022
 - 3.2.8 - 26 June 2022
 - 3.2.7 - 8 June 2022
@@ -9,6 +10,37 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.10 - 15 September 2022
+### Changes
+#### Core
+ - Make put of index everytime transactional
+ - Converted all left put operations to use transaction directly
+ - Fix logging of log messages with exceptions
+ - Refactor for simplify index creation logic
+ - Optimization in index write logic
+ - Optimization in ridbag write logic
+ - Optimization in page write logic
+ - Optimization in script pool 
+ - Disabled write operations without atomic operation
+ - Fixes in Json parsing
+ - Re-enabled computation of record sizes for cluster issue #9870
+ - Replaced custom lock implementation with jdk implementation
+ - Avoid to read null values from json for ridbags
+
+#### Client
+ - Automatically start a transaction in the client side if a script started it server side
+
+#### Lucene
+ - Correct lucene remove after transactional index operations refactor
+ - Make sure rebuild of lucene works after refactor
+
+#### Distributed
+ - Fix copyStream to not terminate on 0 byte read
+ - Mark HA STATUS idempotent so it can be used from SQL API.
+ - Include individual DB status across cluster in HA STATUS result
+ - Add exception details to some logging that lost stack traces.
+
 
 ## 3.2.9 - 11 August 2022
 ### Changes
