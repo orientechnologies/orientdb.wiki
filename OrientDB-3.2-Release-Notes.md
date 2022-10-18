@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.11 - 19 October 2022
 - 3.2.10 - 15 September 2022
 - 3.2.9 - 11 August 2022
 - 3.2.8 - 26 June 2022
@@ -10,6 +11,20 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.11 - 19 October 2022
+### Changes
+#### Core 
+ - Use correct configuration to run javascript functions on truffle script engine of graal
+ - Minimize duplicate logic in index searching for query engine
+ - Add caching of graal Context with relative database functions
+ - Reduced allocations in query engine
+ - Add possibility to unload cached information for specific script executor
+ - Optimized the cluster computation in query engine
+ - Disabled the sharding check logic for distributed
+ - Removed dependencies not used anymore
+ - Correct query interrupt based on command timeout configuration
+ - Minor updates of dependencies 
 
 ## 3.2.10 - 15 September 2022
 ### Changes
