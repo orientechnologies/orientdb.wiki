@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.12 - 10 November 2022
 - 3.2.11 - 19 October 2022
 - 3.2.10 - 15 September 2022
 - 3.2.9 - 11 August 2022
@@ -11,6 +12,30 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.12 - 10 November 2022
+
+### Changes
+#### Core 
+- Add timeout check in next query page fetching
+- Updated dependencies
+- Optimized Security Policies checks
+- Optimized query engine property fetching and filtering
+- Removed not used anymore dependencies
+- Fix in truncate clusters logic
+- Improved string caching logic
+- Made the direct memory pointer soft reference to retain it and reduce the allocation overhead
+- Add a correct error message when opening a not existing database in a in memory context
+- Fix regression in sql function execution after refactor, issue #9888
+- Optimization in storage record reading
+- Fix OClass.setCustom() in ditributed setup
+
+#### Console
+- Fix regression database creation, issue #9889
+
+#### Enterprise
+- Limited the maximum number of metrics kept in memory
+- Made query statements metrics ognostic of values
 
 ## 3.2.11 - 19 October 2022
 ### Changes
