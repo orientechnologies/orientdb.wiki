@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.13 - 1 December 2022
 - 3.2.12 - 10 November 2022
 - 3.2.11 - 19 October 2022
 - 3.2.10 - 15 September 2022
@@ -12,6 +13,26 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.13 - 1 December 2022
+
+### Core
+- Make sure to use high level transactions in all index change cases
+- Made index rebuild batch changes in transaction
+- Fix view unlocking in case of refresh error
+- Optimized update of vertices that use ridbag trees
+- Fix regression on OResult hash code, issue #9900
+- Ignore index corrupted errors on drop
+- Batched view refreshing in transaction
+- Optimized of usage of read/write lock in storage
+- Fix check of index type also on chained indexes 
+- Reduced usage of modifiable schema to reduce contention on read/write lock
+- Fix waiting for last task in ViewManager close
+- Fix running of ddl while incremental backup is running do not block anymore other write operations.
+- Fix invalid cluster id do not make storage readonly
+
+### Distributed
+- Fix in handling of node missing on refresh
 
 ## 3.2.12 - 10 November 2022
 
