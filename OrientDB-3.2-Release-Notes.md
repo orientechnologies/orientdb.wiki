@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.14 - 23 December 2022
 - 3.2.13 - 1 December 2022
 - 3.2.12 - 10 November 2022
 - 3.2.11 - 19 October 2022
@@ -13,6 +14,20 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.14 - 23 December 2022
+### Core
+- Optimization on graph delete operations (issue #9821)
+- Fix on remote deserialization of specific exception
+- Fix on index logic for multi-page split
+- Fix limit of index key size, now it fail with a user message when the key is over the maximum size (10Kb)
+- Optimization in index write
+- Optimization of security checks in writes
+- Fix wrongly oversize WAL records
+- Fix views locking logic to update the view atomically
+- Fix failing schedule of view if previous view fail to refresh
+- Add support of indexing of embedded types in views
+- Fixed script poll release issue  
 
 ## 3.2.13 - 1 December 2022
 
