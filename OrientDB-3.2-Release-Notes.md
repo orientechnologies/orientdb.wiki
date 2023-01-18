@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.15 - 17 January 2023
 - 3.2.14 - 23 December 2022
 - 3.2.13 - 1 December 2022
 - 3.2.12 - 10 November 2022
@@ -14,6 +15,24 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.15 - 17 January 2023
+### Core
+- give more clear error when view metadata are not correct on view creation
+- improved validation of embedded types to avoid use of vertices and edges in embedded
+- handle additional case for shape type conversion in query engine
+- removed not needed synchronization in views structures
+- reduced logging of the security module
+- minor fix for no-tx changes on lucene indexes
+- removed duplicate logic in index implementation
+- reduced the thread local lookups and database isClosed checks
+- removed some locale translate done only on specific use cases
+- avoid to update the index manager when there are no changes
+- replaced storage error state lock with atomic reference
+- removed server and client dependency from lucene module
+
+### Distributed
+- minor fix on view creation and refresh in case of distributed environment
 
 ## 3.2.14 - 23 December 2022
 ### Core
