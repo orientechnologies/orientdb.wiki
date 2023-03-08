@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.17 - 9 March 2023
 - 3.2.16 - 8 February 2023
 - 3.2.15 - 17 January 2023
 - 3.2.14 - 23 December 2022
@@ -16,6 +17,37 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.17 - 9 March 2023
+### Changes
+#### Core 
+- update dependencies 
+- make sure to make view query wait for drop and create operations
+- changed security checks for the import logic to avoid spurious failures
+- optimizations in disk cache implementation 
+- pre-check cluster existence to avoid storage to go in read only mode in case of duplicate cluster
+- add check to avoid failure when engines are unloaded, issue #9629
+- removed not used configurations
+- moved clean-up of old structures out of the view refresh window
+- replaced global executor with context executor
+- use correct index in immutable view metadata
+- add configuration for define the max number of threads for the context executor
+
+#### Server
+- make sure to print the right protocol for studio address when ssl is enabled
+
+#### Client
+- minor fix on view metadata serialization and demineralization over network
+
+#### Distributed
+
+- Removed not used single cluster management in distributed sync
+
+#### Spatial
+
+- Fix spacial function filtering when used trough the new query engine
+
 
 ## 3.2.16 - 8 February 2023
 ### Core
