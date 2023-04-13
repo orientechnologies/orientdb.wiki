@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.17 - 13 April 2023
 - 3.2.17 - 9 March 2023
 - 3.2.16 - 8 February 2023
 - 3.2.15 - 17 January 2023
@@ -17,6 +18,30 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.18 - 13 April 2023
+### Changes
+
+#### Core
+- Add a specific executor, for all the io operations
+- Make sure to use the context executor for all background ops
+- Fix automatically remove null links on write of embedded ridbags, issue #9767
+- Make sure to use the plugin class loader to load the plugin class
+- Avoid repeated distributed database shutdowns
+- Fix race in registering installing database to guard against concurrent installs
+- Upgraded dependencies
+- Minor fix on embedded storage reload
+- Increased separation of schema logic for remote and embedded cases
+
+
+#### Remote
+- Corrected edge iteration in remote after commit, with relative test case issue #9805
+
+#### Gremlin
+- Upgraded to the last release of gremlin libraries
+
+#### Agent
+- Removed not needed dependencies, to reduce the agent bundle size
 
 
 ## 3.2.17 - 9 March 2023
