@@ -1,5 +1,6 @@
 ## Table of Contents
-- 3.2.17 - 13 April 2023
+- 3.2.19 - 11 May 2023
+- 3.2.18 - 13 April 2023
 - 3.2.17 - 9 March 2023
 - 3.2.16 - 8 February 2023
 - 3.2.15 - 17 January 2023
@@ -18,6 +19,31 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.19 - 11 May 2023
+
+### Changes
+
+#### Core
+
+- Correct the class for scanning vertex on graph repair, issue #9970
+- Reduced some dependencies from external libraries
+- Removed not needed implementations in native logic
+- Removed the need to load a native library to check some system settings
+- Moved sources in main modules to avoid split packages, issue #8001
+- Minor fix for new internal experimental configuration store
+- Revert upgrade of minor dependency that cause issues on older OS
+- Minor fixes from static analysis
+- Make sure to unblock other storage open operations only when migration is complete, issue #9974
+
+#### Distributed
+
+- Deduplication and simplification of distributed logic
+- Removed operation waiting flow not needed any more
+- Avoid startup failure in case of rebalancing failure
+- Avoid that failure on load of database block the server starting
+- Add command to fetch distributed configuration from SQL
 
 ## 3.2.18 - 13 April 2023
 ### Changes
