@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.20 - 15 June 2023
 - 3.2.19 - 11 May 2023
 - 3.2.18 - 13 April 2023
 - 3.2.17 - 9 March 2023
@@ -19,6 +20,27 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.20 - 15 June 2023
+
+### Changes
+
+#### Core
+
+- Refactor in query engines for execution simplification
+- Corrected failure to wait for migration when storage is reused, issue #9974
+- Made last refresh time of views persistent
+- Minor fix in views to skip refresh of deleted views
+
+#### Distributed
+
+- Reduced logging logic that is not used anymore
+- Inverted order of finish check for chunks to avoid leaving data in the buffer, issue #9985
+
+#### Client
+
+- Make sure that client executor pool size never have size 0
 
 
 ## 3.2.19 - 11 May 2023
