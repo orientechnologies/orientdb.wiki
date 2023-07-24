@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.21 - 25 July 2023
 - 3.2.20 - 15 June 2023
 - 3.2.19 - 11 May 2023
 - 3.2.18 - 13 April 2023
@@ -21,6 +22,16 @@
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
+## 3.2.21 - 25 July 2023
+
+### Changes
+
+#### Core
+ - Make sure to reload correctly view index informations on context restart
+ - Changed logic for tracking the cluster and index views in the queries
+ - Optimized view refresh using batch transactions
+ - use everytime the most specific index when multiple are found
+ - Update build dependencies to most recente versions
 
 ## 3.2.20 - 15 June 2023
 
