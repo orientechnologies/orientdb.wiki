@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.22 - 17 August 2023
 - 3.2.21 - 25 July 2023
 - 3.2.20 - 15 June 2023
 - 3.2.19 - 11 May 2023
@@ -21,6 +22,21 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.22 - 17 August 2023
+
+### Changes
+
+#### Core 
+ - Optimizations of escaping in serialization of json strings
+ - Avoid to store in result metadata not network serializable values, issue #10004
+ - Re-enable transaction methods in scripts issue #9690
+ - Optimization index rebuild with transactions
+ - Minor optimization in free space map logic
+ - Fix space reuse, only use spaces in pages that have enough of it, issue #10005 
+
+
 
 ## 3.2.21 - 25 July 2023
 
