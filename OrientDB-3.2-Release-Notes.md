@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.23 - 21 September 2023
 - 3.2.22 - 17 August 2023
 - 3.2.21 - 25 July 2023
 - 3.2.20 - 15 June 2023
@@ -22,6 +23,30 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.23 - 21 September 2023
+
+### Changes
+
+#### Core
+ - Optimization to avoid load record from indexes that do not match the target class
+ - Correct delete query in new query engine to consider also binary record
+ - Avoid to create temporary records in query engine equal operator
+ - Correct the delete edge with single from or to
+ - Correct optimization of count queries, issue #10021
+ - Moved logic for truncate cluster to the database layer
+ - Avoid to scan all the database files for identify a database, issue #10024
+ - Add check to avoid to try lock not existing ridbags
+
+#### Remote
+ - Avoid to cast to the underlying specific type while reading a ridbag from the network, issue #9499
+ - Minor fix for lookup of remote session from thread local
+
+#### Lucene
+ - Make sure that lucene functions do no fail when no class is defined
+
+#### Distributed
+ - Correct distributed metadata query
 
 
 ## 3.2.22 - 17 August 2023
