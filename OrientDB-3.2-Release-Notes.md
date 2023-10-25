@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.24 - 26 October 2023
 - 3.2.23 - 21 September 2023
 - 3.2.22 - 17 August 2023
 - 3.2.21 - 25 July 2023
@@ -23,6 +24,22 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.24 - 26 October 2023
+### Changes
+#### Core
+
+ - Optimized OResult to load records lazily
+ - Optimized OResult to avoid early load of link in properties
+ - Minor optimizations in the query engine runtime 
+ - Fix insert into index step to use the right value
+ - Minor dependencies updates
+ - Fix regression in rid comparison in case of embedded query
+ - Fix regression in direct insert into index query
+ - Fix regression in update index step
+ - Avoid storage to go in read only mode if index key type validation fails
+
 
 ## 3.2.23 - 21 September 2023
 
