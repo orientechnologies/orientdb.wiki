@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.25 - 30 November 2023
 - 3.2.24 - 26 October 2023
 - 3.2.23 - 21 September 2023
 - 3.2.22 - 17 August 2023
@@ -25,6 +26,15 @@
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
+## 3.2.25 - 30 Novembre 2023
+### Changes
+#### Core
+ - Add support of @fieldTypes in the json from new query engine
+ - Add support for multiple json or parameter in insert content in the query engine
+
+#### Lucene 
+ - Correct lucene search on class function
+ - Fix query engine integration with geospatial lucene
 
 ## 3.2.24 - 26 October 2023
 ### Changes
