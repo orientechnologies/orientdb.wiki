@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.26 - 9 January 2024
 - 3.2.25 - 30 November 2023
 - 3.2.24 - 26 October 2023
 - 3.2.23 - 21 September 2023
@@ -26,7 +27,26 @@
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
-## 3.2.25 - 30 Novembre 2023
+## 3.2.26 - 9 January 2024
+### Changes
+
+#### Core
+
+- Corrected order by with database locale
+- Used the correct property name in alter property statement propagation
+- Make sure that old query engine use public schema API for create property
+- Re-enabled tests for bonsai tree with fixes
+- Simplification of index implementation in storage and lucene
+- Introduced executor for tracking submitter in case of exception
+- Simplification and optimization in query engine results
+- Corrected insert content query to respect default values
+
+#### Distributed 
+- Report DDL query errors in distributed correctly
+- Make sure the distributed index drop works in the same way of embedded
+- Minor change in configuration reading on context initialization
+
+## 3.2.25 - 30 November 2023
 ### Changes
 #### Core
  - Add support of @fieldTypes in the json from new query engine
