@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.30 - 24 May 2024
 - 3.2.29 - 5 March 2024
 - 3.2.28 - 21 February 2024
 - 3.2.27 - 26 January 2024
@@ -29,6 +30,16 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.30 - 24 May 2024
+### Changes
+
+#### Core
+- Fix disk compatibility on some specific CPU architectures
+
+### Tool
+- Add Support of preserving record ids on database import
 
 ## 3.2.29 - 6 March 2024
 ### Changes
