@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.30 - 19 June 2024
 - 3.2.30 - 24 May 2024
 - 3.2.29 - 5 March 2024
 - 3.2.28 - 21 February 2024
@@ -31,6 +32,24 @@
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
+## 3.2.31 - 19 June 2024
+### Changes
+#### Core
+
+- Reduced logging for block size detecting
+- Add support of empty array as from target of query
+- Make sure to run let query every record when there is a context variable
+- Make sure to be able to start and load databases on startup also when not run in distributed mode
+
+#### Tools
+
+- Add skipping of failed record on import, improved import logging add content of failed record
+- Corrected parsing of rid to allow white space around it in import
+- Corrected imported to avoid to terminate in case of failure to read a record
+
+#### Distributed
+
+- Make sure to retry to install the database later if it fail to install the first time
 
 ## 3.2.30 - 24 May 2024
 ### Changes
