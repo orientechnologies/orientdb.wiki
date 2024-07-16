@@ -32,6 +32,25 @@
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
+
+## 3.2.32 - 18 July 2024
+### Changes
+#### Core
+
+- Fix bug in SQL engine variable name resolution
+- Keep order for asSet() function
+- Minor optimization in query engine class/cluster filtering
+- Make sure to load record from database all the times by query engine
+- Make sure that toJson of list of ids get expanded, issue #10264
+
+#### Lucene
+
+- Fix IndexReader ref leak when Lucene index modified and read in transaction
+
+#### Security Module
+
+- Removed copied code in favor of dependency
+
 ## 3.2.31 - 19 June 2024
 ### Changes
 #### Core
