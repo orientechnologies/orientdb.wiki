@@ -1,5 +1,5 @@
 ## Table of Contents
-- 3.2.34 - 29 August 2024
+- 3.2.34 - 1 October 2024
 - 3.2.33 - 29 August 2024
 - 3.2.32 - 18 July 2024
 - 3.2.31 - 19 June 2024
@@ -35,7 +35,7 @@
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
 
-## 3.2.34 - 01 September 2024
+## 3.2.34 - 01 October 2024
 ### Changes
 #### Core
 - Minor correction on value conversion for comparison in queries
