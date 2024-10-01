@@ -1,5 +1,6 @@
 ## Table of Contents
-- 3.2.32 - 29 August 2024
+- 3.2.34 - 29 August 2024
+- 3.2.33 - 29 August 2024
 - 3.2.32 - 18 July 2024
 - 3.2.31 - 19 June 2024
 - 3.2.30 - 24 May 2024
@@ -33,6 +34,24 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+## 3.2.34 - 01 September 2024
+### Changes
+#### Core
+- Minor correction on value conversion for comparison in queries
+- Corrected implementation of tracing executor to trace source properly
+- Minor fix on storage open failure
+- Correct set of target class when query target a cluster
+
+#### Client
+- Minor fix on retrying next host from client
+
+#### Distributed
+- make sure to ignore empty response from distributed requests
+- Refactor distributed configuration management to be handled by distributed context 
+
+#### Server
+- Minor fix on wait for shutdown
 
 ## 3.2.33 - 29 August 2024
 ### Changes
