@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.35 - 29 October 2024
 - 3.2.34 - 1 October 2024
 - 3.2.33 - 29 August 2024
 - 3.2.32 - 18 July 2024
@@ -34,6 +35,21 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.35 - 29 October 2024
+### Changes
+#### Core
+
+- Corrected regression of support of fetch plans in the function toJson in query engine 
+- Make sure to allow dot notation and square brackets for aggregation functions in query engine 
+- Minor fix on index creation query to allow not case sensitive collate names
+- Avoid to use index with partial range for indexes not supporting null values
+- Add support of comparison operators other than equal in chained indexes 
+- Block insert of edges with insert operations
+- Auto convert properties with map value to documents when specified in the schema
+- Corrected create link statement to support link to class
+
 
 ## 3.2.34 - 01 October 2024
 ### Changes
