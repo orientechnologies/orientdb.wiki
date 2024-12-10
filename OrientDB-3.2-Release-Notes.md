@@ -1,4 +1,5 @@
 ## Table of Contents
+- 3.2.36 - 28 November 2024
 - 3.2.35 - 29 October 2024
 - 3.2.34 - 1 October 2024
 - 3.2.33 - 29 August 2024
@@ -35,6 +36,25 @@
 - 3.2.2 - 21 September 2021
 - 3.2.1 - 8 September 2021
 - 3.2.0 - 29 April 2021
+
+
+## 3.2.36 - 28 November 2024
+#### Changes
+
+##### Core
+- Make sure to correctly evaluate return statements in insert and update statements
+- Correct rename of cluster to use every time lower case for low level structures
+- Re-add support for '&&' operator for lucene geo overlap operations in the new query engine
+- Removed multiple records load when checking if a result is a element
+- Handled correctly in condition with collections of collections, issue #10303
+- Re-add support of `@type`, `@size` record attributes and fixed `@version`, issue #10332
+- Minor fix in script executor retry logic
+
+##### Remote
+- make sure to refresh the version of the in context record in the client when updated with a server side query
+
+##### Gremlin
+- Minor fix to guarantee compatibility with future jdk and groovy compatibilty 
 
 
 ## 3.2.35 - 29 October 2024
